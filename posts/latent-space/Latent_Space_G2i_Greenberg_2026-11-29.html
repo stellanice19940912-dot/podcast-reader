@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>走进人工智能训练数据市场——G2i 的加布·格林伯格（Inside the AI Training Data Market — Gabe Greenberg, G2i）</title>
+<style>
+:root{--bg:#0c0a09;--bg-card:#1c1917;--text:#f5f5f4;--text-muted:#a8a29e;--border:#292524;--link:#60a5fa;--tag-bg:#44403c;--tag-text:#d6d3d1;--hl:#854d0e;--shadow:0 1px 2px rgba(0,0,0,.35);--radius:12px;--max:760px}
+html.light{--bg:#f7f5f2;--bg-card:#fff;--text:#1c1917;--text-muted:#78716c;--border:#e7e5e4;--link:#2563eb;--tag-bg:#e7e5e4;--tag-text:#57534e;--hl:#fde68a;--shadow:0 1px 2px rgba(28,25,23,.04)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.8;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:var(--link)}
+.wrap{max-width:var(--max);margin:0 auto;padding:28px 20px 80px}
+header.hero,.card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:28px 24px 22px;box-shadow:var(--shadow);margin-bottom:22px}
+.card{padding:18px 24px}
+.eyebrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.pill{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--tag-bg);color:var(--tag-text);font-weight:500}
+.pill.accent{background:#172554;color:#93c5fd}html.light .pill.accent{background:#eff6ff;color:#2563eb}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 14px;font-weight:700}
+.sub{color:var(--text-muted);font-size:.95rem;margin:0 0 8px}
+.yt-link{word-break:break-all;text-decoration:none;border-bottom:1px solid var(--link)}
+details.meta{margin-top:16px;border-top:1px solid var(--border);padding-top:12px}
+details summary{cursor:pointer;color:var(--text-muted);font-size:.9rem;user-select:none;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▸ ";display:inline-block;transition:transform .15s}
+details[open]>summary::before{transform:rotate(90deg)}
+.meta-grid{display:grid;gap:8px;margin:12px 0 0}
+.meta-row{display:grid;grid-template-columns:88px 1fr;gap:8px;font-size:.88rem}.meta-row dt{color:var(--text-muted)}.meta-row dd{margin:0}
+.intro h3{font-size:.85rem;color:var(--text-muted);margin:14px 0 4px;font-weight:600}.intro h3:first-child{margin-top:0}.intro p{margin:0}.intro ul{margin:0;padding-left:1.2em}
+.verdict{border-left:3px solid var(--link);padding-left:12px}
+.t{color:var(--text-muted);font-variant-numeric:tabular-nums;font-weight:400;font-size:.85em;margin-right:8px}
+.legend{display:flex;flex-wrap:wrap;gap:10px 16px;margin:0 0 22px;padding:0 4px;font-size:13px;color:var(--text-muted)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.legend em{font-style:normal;font-size:11px;margin-left:4px;opacity:.7}
+main.transcript{display:flex;flex-direction:column;gap:14px}
+.turn{display:grid;grid-template-columns:116px 1fr;gap:12px;align-items:start}
+.transcript.plain .turn,.turn.plain{display:block;grid-template-columns:none}
+.transcript.plain .label,.turn.plain .label{display:none}
+.transcript.plain .content,.turn.plain .content{padding:14px 18px;border-radius:12px;background:var(--cbg,rgba(255,255,255,.04));border-left:3px solid var(--c,#3b6ea5)}
+.transcript.plain .content p{margin:0 0 .85em}.transcript.plain .content p:last-child{margin-bottom:0}
+.label{padding-top:10px}
+.badge{display:inline-block;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:8px;white-space:nowrap;max-width:112px;overflow:hidden;text-overflow:ellipsis;background:var(--cbg);color:var(--c)}
+html.light .badge{background:var(--cbgl)}
+.content{background:var(--bg-card);border:1px solid var(--border);border-left:4px solid var(--c);border-radius:var(--radius);padding:14px 18px;box-shadow:var(--shadow);min-width:0}
+.content p{margin:0 0 .85em}.content p:last-child{margin-bottom:0}
+.tag{display:inline-block;font-size:11.5px;line-height:1.4;padding:1px 7px;margin:0 2px;border-radius:6px;background:var(--tag-bg);color:var(--tag-text);font-weight:500;vertical-align:1px}
+.marker-line{text-align:center;padding:4px 0}.marker-line .tag{font-size:12px;opacity:.85}
+footer.note{margin-top:36px;padding-top:16px;border-top:1px solid var(--border);color:var(--text-muted);font-size:.85rem;text-align:center}
+#prog{position:fixed;top:0;left:0;height:3px;background:var(--link);width:0;z-index:50}
+#bar{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--border);display:none;gap:8px;align-items:center;padding:8px 16px;flex-wrap:wrap}html.js #bar{display:flex}
+#bar input,#bar select,button{font:inherit;font-size:13px;padding:4px 10px;border:1px solid var(--border);border-radius:6px;background:var(--bg-card);color:var(--text)}
+button{cursor:pointer}#bar .sp{flex:1}#cnt{font-size:12px;color:var(--text-muted)}
+mark{background:var(--hl);color:inherit;border-radius:2px}mark.cur{outline:2px solid var(--link)}
+.hide{display:none!important}
+#top{position:fixed;right:20px;bottom:24px;width:42px;height:42px;border-radius:50%;display:none}html.js #top.on{display:block}
+@media(max-width:560px){.turn{grid-template-columns:1fr;gap:6px}.label{padding-top:0}.wrap{padding:20px 12px 60px}header.hero{padding:20px 16px}}
+
+
+/* two-layer: summaries → body */
+.summaries{margin:0 0 28px}
+.sum-head{margin:0 0 14px}
+.sum-head h2{font-size:1.15rem;margin:0 0 4px;font-weight:700}
+.sum-hint{margin:0;color:var(--text-muted);font-size:.88rem}
+.sum-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:none}
+.sum-item{margin:0}
+.sum-card{display:block;text-decoration:none;color:inherit;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow);transition:border-color .15s,box-shadow .15s}
+.sum-card:hover{border-color:var(--link);box-shadow:0 0 0 1px var(--link)}
+.sum-top{display:flex;align-items:baseline;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.sum-num{flex:0 0 auto;width:1.6em;height:1.6em;border-radius:50%;background:var(--link);color:#fff;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.sum-title{font-weight:700;font-size:1.02rem;flex:1;min-width:0}
+.sum-go{font-size:12px;color:var(--link);white-space:nowrap;font-weight:500}
+.sum-body{margin:0 0 .7em;color:var(--text);font-size:.95rem;line-height:1.75}
+.sum-body:last-child{margin-bottom:0}
+.body-div{margin:28px 0 12px;padding-top:18px;border-top:1px solid var(--border)}
+.body-h{font-size:1.15rem;margin:0;font-weight:700}
+.body-sec{margin:0 0 22px;scroll-margin-top:56px}
+.body-sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 10px;flex-wrap:wrap}
+.body-sec-head h3{font-size:1.05rem;margin:0;font-weight:700}
+.back-sum{font-size:12px;color:var(--link);text-decoration:none;white-space:nowrap}
+.back-sum:hover{text-decoration:underline}
+
+/* per-speaker colors */
+.spk-0{--c:#3b6ea5;--cbg:#25313f;--cbgl:#e7eef4}
+.spk-1{--c:#c0663a;--cbg:#4a2f21;--cbgl:#f7ede7}
+.spk-x{--c:#78716c;--cbg:#36322f;--cbgl:#efeeed}
+</style></head><body>
+<div id="prog"></div>
+<div id="bar"><input id="q" type="search" placeholder="搜索全文…" size="14"><button id="prev" type="button">↑</button><button id="next" type="button">↓</button><span id="cnt"></span>
+<select id="spk"><option value="">全部发言人</option><option value="swyx">肖恩·王（Shawn Wang / swyx）</option><option value="gabe">加布·格林伯格（Gabe Greenberg）</option></select><span class="sp"></span><button id="theme" type="button" title="切换明暗">🌓</button></div>
+<div class="wrap">
+<header class="hero">
+<div class="eyebrow"><span class="pill accent">Latent Space</span><span class="pill">2026-11-28</span></div>
+<h1>走进人工智能训练数据市场——G2i 的加布·格林伯格（Inside the AI Training Data Market — Gabe Greenberg, G2i）</h1>
+<p class="sub">嘉宾：加布·格林伯格（Gabe Greenberg） · 约 32 分钟（1942 秒）</p>
+<p class="sub">链接：<a class="yt-link" href="https://www.youtube.com/watch?v=lCtMq8jegvo" target="_blank" rel="noopener">https://www.youtube.com/watch?v=lCtMq8jegvo</a></p>
+<details class="meta"><summary>元信息 / 字幕说明</summary><dl class="meta-grid"><div class="meta-row"><dt>节目</dt><dd>Latent Space</dd></div><div class="meta-row"><dt>发布时间</dt><dd>2026-11-28</dd></div><div class="meta-row"><dt>时长</dt><dd>约 32 分钟（1942 秒）</dd></div><div class="meta-row"><dt>字幕来源</dt><dd>yt-dlp-chrome-cookies / auto-en-orig</dd></div><div class="meta-row"><dt>视频 ID</dt><dd>lCtMq8jegvo</dd></div></dl></details></header>
+<section class="card intro">
+<h3>一句话概述</h3><p>《Latent Space》在人工智能工程师代码大会（AI Engineer CODE）现场，请到 G2i 创始人兼首席执行官加布·格林伯格（Gabe Greenberg）。G2i 给前沿实验室提供训练用的人数据和计算机使用（computer use）环境：去年营收1500万美元，今年预计约1亿美元，没有风险投资，而且已经盈利，他觉得明年「很容易再翻三倍」。客户大约五到六家前沿实验室。对谈覆盖任务难度（太难就变成评测，太容易就没有训练价值）、实验室如何在几百万美元的试点上快速下单、货架数据打折与独占加价、按平均处理时间（AHT）计价，以及机器人、三维世界模型和 CAD / 机械 / 芯片等下一波需求。</p>
+<h3>核心要点</h3><ul><li>G2i 做的是给实验室训练模型用的人数据和计算机使用基础设施，并从编程扩展到三维模型、STEM 和机械工程。加布称去年营收1500万美元，今年约1亿美元，没有风投、已经盈利，并认为明年可以轻松再翻三倍。他观察到真正有非常成熟内部人数据团队的实验室其实只有一家；因为评测越来越难，合作正在从「买现成数据包」转向需要一起改指令、一起迭代的伙伴关系。</li><li>2023到2024年，一个项目上可以看到6000名中级工程师，更像零工、薪水并不特别高。去年和今年则转向职员级（staff-level）工程师，要做复杂数据集和「品味」工作，不再是那种超大规模项目。机器人等新领域的数据采集量极大，又像从头开始。斯维克斯提到，SWE-bench 曾是业界顶尖评测一年多，其实是本科项目、作者的第一篇论文，提示里甚至写了该怎么修这个漏洞；加布认为业界后来才补上验证，G2i 的价值是把研究带进桌面、帮实验室看到自己圈子外的缺口。</li><li>G2i 从招聘业务长出来：斯维克斯大约十年前就因 G2i 的 React 圈子认识加布。握手网（Handshake）这类 STEM 博士招聘市场也被实验室找上门，大约五家同行差不多同时转向。强化学习环境有很多和正式软件相反的做法：任务、种子数据、验证器缺一不可。任务必须刚好比模型今天会的难几步——太难变成评测，太容易没有训练价值。他们在用自己的多智能体编排平台 ORC（orc.ai）做内部「软件开发工厂」，面试要找已经「吃透智能体」的人；推荐费200到500美元；数据任务则是做出达到质量线的任务才付钱。工程团队几乎都是近一两年先做项目再转正，工程副总裁也是从项目工程经理做上来的。</li><li>实验室买数据没有竞标书。财富100/50企业采购顺利也要6到12个月，常超过12个月，所以所谓「人工智能转型」往往卡在入驻供应商。实验室如果看到想要的东西，流程短得多，可能拿出几百万美元当「零钱」做试点；一位研究人员可以在60秒内花掉1000万美元。一年半前实验室要体量和正确率、要刷榜；现在更要行为和品味，他拿 Opus 的精致程度做对比。质量已经比省下20%价格更重要。出问题常见于安全、漏出的训练材料、供应链，以及同一批人同时给竞争对手做项目；漏斗里可能有6000人，即使一个项目只有500人。过10亿美元规模的公司大概两三家，出事后也不一定被彻底换掉，因为能替补的人不多。</li><li>不是每家实验室都要求独占。把同一份货架数据卖给四家，买方更便宜；只卖给一家独占，就要更贵。真正在乎竞争壁垒的主要是前一两名，货架销售仍是主流。实验室不愿自建，更多是杠杆和复杂度，而不只是钱：如果月均对接6000人、再乘12个月、两年再放大，知识产权和诉讼成本极高；有的实验室试过小团队，后来裁掉大约300人而不是3000人，公关已经不好看。斯维克斯观察到数据预算大约从算力总盘的2%到3%升到4%到6%，他甚至可以一本正经地论证到50%，因为更好的数据能少浪费算力。加布前一晚在晚宴上听到：闲置的算力也是在烧钱，所以有时先买「够好」的现货，而不是等「最好」的定制；一千个长周期任务不可能下周五才开始现做。计价看平均处理时间（AHT），例如职员级软件工程师时薪250美元、做10个小时。交付后大约80%到90%过关，余下约10%要打回返工。</li><li>2026年的主题之一是公司原始数据：有50年历史的化工公司，也有用日历和克拉维约（Klaviyo）的小型美妆公司。濒死的 Y Combinator 创业公司能不能卖掉 Slack 和邮件？三四个前几乎什么都收，现在至少要有数个太字节、十人以上的团队；实验室更看重同一项目在 GitHub、Linear 等处连贯出现，以及语言本身。计算机使用常在跨 Slack、邮件、HubSpot 的近似重名上失败。明年上半年，机器人和三维世界模型仍能签六个月合同——三年前不少工作也能签三到六个月，现在再谈六个月会被笑——法律、金融和计算机使用也还有空间；薄弱处是三维、CAD、机械工程、建筑和芯片设计。加布的控股公司在看一项投资：把推理成本砍掉约50%、数据损失大约只有1%。节目由 G2i 联合主办并赞助；结尾有官网导流，随后加布把 ORC 说成操作系统而非软件工厂，用 Rust 写 SDK，可在各处托管，管多智能体通信和对抗式治理。</li></ul>
+<h3>值得看 / 可跳过</h3><p class="verdict">值得看。这是一档把训练数据生意讲清楚的短对谈（约32分钟），数字密集：1500万到约1亿美元、无风投且盈利、五到六家客户、6000名中级工程师变成职员级、试点几百万美元、研究人员60秒花掉1000万美元、推荐费200到500美元、时薪250美元、过关大约80%到90%、数据预算2%–3%到4%–6%、原始数据要数个太字节和十人以上团队。货架折扣对独占加价、闲置 GPU 倒逼买现货、以及「太难就变成评测」这条产品原则，都比空泛的行业综述有用。自动字幕无稳定说话人标签，按对谈轮次标注主持斯维克斯与嘉宾加布，把握中高。结尾 G2i / ORC 导流已按赞助口播标记。</p>
+<h3>适合人群</h3><p>关心前沿实验室采购、强化学习环境、人数据供应商，或正在做计算机使用、评测和后训练数据的人。</p>
+</section>
+<nav class="summaries" id="summaries">
+<div class="sum-head"><h2>逐段总结</h2><p class="sum-hint">点某一段可跳到下方对应原文</p></div>
+<ol class="sum-list">
+<li class="sum-item">
+<a class="sum-card" href="#sec-s1">
+<div class="sum-top"><span class="sum-num">1</span><span class="sum-title">开场：任务要刚好难一点，以及 G2i 的规模</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">节目从一条产品原则起头：训练任务太难会变成评测（evals），太容易则没有训练价值，必须刚好比模型今天会的难上几步，才能高效训练。对谈录于旧金山的人工智能工程师代码大会（AI Engineer CODE），这是斯维克斯当天第一场播客，嘉宾是 G2i 首席执行官加布·格林伯格。这是该大会第一次与外部伙伴 G2i 联合主办；斯维克斯认识加布大约已有十年，对方还办 React Miami、人工智能工程师迈阿密大会，但这些是副业。G2i 的正业是给实验室提供人数据和计算机使用基础设施，业务从编程延伸到三维模型、STEM 和机械工程。加布用杰文斯悖论（Jevons paradox）解释需求：模型越好、用得越多，要做的事就越多。他给出可公开的规模：去年营收1500万美元，今年预计约1亿美元，没有风险投资，已经盈利，并认为明年「很容易再翻三倍」。客户是大约五到六家前沿实验室，其他实验室也会按自己融到的钱来买不同体量的数据。他透露一个外界不太知道的情况：真正拥有非常成熟内部人数据体系（基础设施和团队）的实验室其实只有一家；近来实验室内部对接研究者和供应商的能力在增强，同时因为评测变难，合作正从现成数据包转向需要从指令往下一起迭代的伙伴关系。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s2">
+<div class="sum-top"><span class="sum-num">2</span><span class="sum-title">从6000名中级标注员到职员级工程师：人数据怎么变了</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">斯维克斯对比了大家熟悉的人类反馈强化学习（RLHF）时期：标注员常常在尼日利亚等地比较「哪段更好读」，模型因此一度很爱用 delve 这类词。加布说行业每六个月就是一次大变。2023到2024年风起时，一个项目上可以看到6000名中级工程师，更像零工，薪水并不特别高。去年和今年则要职员级工程师，做复杂的数据集和「品味」工作，项目形态不再是那种超大规模。机器人等领域的采集量极大，质量差距和细微差别又像从头开始。他批评 SWE-bench 和 SWE-bench Pro 从一开始指令就不好、漏洞很多。斯维克斯补充：尽管 SWE-bench 曾是业界顶尖评测一年多，它其实是本科项目，还是作者发表的第一篇论文；提示和指令里甚至写了该怎么修这个漏洞，作为评测起点并不理想。加布认为能火不一定等于质量高，不过以本科项目而论已经很强，后来业界补上了验证。实验室的研究者往往陷在自己的问题里，G2i 的位置是把研究带上桌、帮他们看到自己圈子以外的缺口。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s3">
+<div class="sum-top"><span class="sum-num">3</span><span class="sum-title">从招聘业务长出来：任务、种子数据和验证器</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">斯维克斯指出 G2i 来自招聘业务，本来就要找到优秀工程师，只是这些人现在做的不是生产项目，而是强化学习环境或数据集。加布同意这是自然演化：握手网（Handshake）等面向 STEM 博士的招聘市场增长并不快，后来也被实验室找上门，大约五家同行差不多同时转向。把网络里最强的人经营好的公司，今天比两年前更占优。斯维克斯本人大约十年前就是通过 G2i 的 React 圈子认识加布的。他们仍保留招聘市场，但已经很小，几乎全部面向实验室。强化学习环境和生产软件有很多相反的做法：除了功能或整仓代码，还要有验证器、任务和放进去的种子数据。加布再次强调那条原则——任务太难变成评测，太容易没有价值，要刚好比模型今天的能力远几步。这既是科学也是艺术，好比从一次只打一桌扑克改成同时打四五桌；他们正在训练一些世界级工程师做这件事，因为这些人以前没做过。未来一到两年的重点，就是把职员级工程师训练到能搭建强化学习环境。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s4">
+<div class="sum-top"><span class="sum-num">4</span><span class="sum-title">怎么筛选「会用智能体」的工程师，推荐费200到500美元</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">在强化学习环境这一侧，本质仍是软件开发，但他们要找已经「吃透智能体」（agentically pilled）的人，否则做不快。测验一直在变：他们有多智能体编排平台 ORC（orc.ai），用来做自己的软件开发工厂，也自动跑安全等事务；脚手架能覆盖很多，仍要另外约30%的人来收尾。早期做法是坐在旁边看对方如何用智能体写代码并追问。加布说三个月前的标准今天可能已经过时，所以大量靠推荐，希望人第一天就能跟上速度。推荐费是200到500美元作为感谢；他们买原始数据给实验室时也会用类似机制。更早的面试会讨论生产应用和强化学习环境的差异，让候选人在电话里做系统设计、设计一个功能，如果30分钟内还理不清该怎么改，就不合适。数据创作一侧会做大规模培训：做出达到质量线的任务才付钱，过不了就停；考察的是标注思路、问题设计和迭代，最终还是「能不能做出来」，就像十年前前端圈不该只考算法。许多工程师后来成为全职组长；工程团队几乎都是近一两年先做项目再进来的，工程副总裁也是推荐来的，先以工程经理身份进具体项目。双方都承认「我们在帮助取代我们自己」，但工作只会更复杂：他举例说 Anthropic 认为 GitHub 不够用，要自己重做。看过「香肠怎么做」之后，后训练也不再那么神秘。工程师会留下、会成长。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s5">
+<div class="sum-top"><span class="sum-num">5</span><span class="sum-title">实验室怎么买数据：没有招标，要的是品味和伙伴</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">买方侧没有竞争性招标，和一般企业正好相反。财富100或财富50的采购顺利也要6到12个月，很多超过12个月，所以他很不喜欢「人工智能转型」这个词——他们往往来不及引入对的供应商，也不一定知道自己要什么，预算也不一定够。实验室则不同：只要你有他们想要的东西，流程短得多，甚至可能拿出几百万美元的额度，几乎像零钱，用来做试点；再大的实验室也能很快行动。一位研究人员可以在60秒内花掉1000万美元，这在非风投、非实验室背景的人看来很惊人，但每天都在发生。一年半前实验室要的是体量和正确率，要看评测上涨；现在更多要行为、品味和差距分析，要的是伙伴。他以 Opus 的精致程度对比其他模型，并说跟这些实验室深聊会感到思考方式不同。市场上卖公司原始数据的供应商很多，但真正能在编程、知识工作等三四个领域做到顶尖、且总可寻址市场在100亿到150亿美元以上的并不多。实验室会按「框架」找人：需要律师就找固定那几家。加布把选供应商比作剪头发：剪得好通常不会换，除非你搞砸，或有人长期用更好的质量而不是只靠便宜20%来挖走客户。搞砸往往出在安全：一个项目可能有500人，漏斗里仍可能经过6000人，要问有多少来自朝鲜、供应链出过什么问题、首席信息安全官是否够强、训练材料或指令有没有外泄、同一批人是否同时给竞争对手做项目。这类事已被曝光，但当事人不一定彻底失去地位，因为能替换的人不多。超过10亿美元规模的公司大概只有两三家，其余都在10亿美元以下。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s6">
+<div class="sum-top"><span class="sum-num">6</span><span class="sum-title">市场会有多大：更贵、更细，以及每家财富500强里的新实验室</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">只有大约五家客户，这门生意的总市场和经常性收入还不好说。加布承认「现在下结论还太早」，但仍愿意猜：一种看法是未来几年会越来越贵，增长空间很大；另一种看法是即使暂时用不上，人们也在囤数据。他再次提到杰文斯悖论：电有过需求饱和的阶段，直到这轮人工智能才被重新推高，但智能不是那样，人们会一直要更多。即使某个评测已经做对，后面还有更长周期、更深、更具体也更贵的问题，比如模型要如何帮助移居火星。机会仍在实验室一侧。他打了个比方：去洛杉矶随便拉个人问「你的电影是什么」，多数人都答得出来；问实验室的研究者「你想做什么创业公司」，他们也都有想法，所以会看到更多新实验室（neo labs），以及更多针对某个痛点做垂直化工具支架（harness）的创业公司。杠杆会继续往上走。最大的数据供应商把赌注押在企业：每家公司都会需要自己的智能，又没有时间和金钱全部自建，于是要人帮忙买数据、建数据集，做实验室在做的整套事。他笑称，未来每家财富500强里都会出现一堆内部的新实验室。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s7">
+<div class="sum-top"><span class="sum-num">7</span><span class="sum-title">货架数据可以卖给对手，自建则要扛下数千人的复杂度</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">斯维克斯以为买方都会要求独占，加布直接说并非如此。有些实验室不但接受、甚至预期你把同一份数据再卖给别人，因为这样他们能拿到更低价：卖给四家的货架数据更便宜，只卖给一家的独占数据更贵。斯维克斯担心这会削弱自己的竞争优势，加布说他们并不总是在乎——向老板汇报时，更常被问的是这笔预算能做多少；真正在乎壁垒的主要是前一两名，其他实验室的心态他并不确定。货架、可打包、可到处卖，几乎仍是主要生意方式，只在更垂直的需求上开始转向定制。那为什么还要找外部、而不是花到一定程度就自建？他澄清：他前面说的那家「更成熟」的实验室，成熟的是供应商管理和基础设施，并不是把全部数据生产收回去；这往往来自首席执行官给了数据「空白支票」，也真正理解数据有多重要。另一家刚融到钱的实验室，六个月前还很缺钱，现在一切都在变，没有数据就做不出好模型。不愿自建更主要是杠杆和复杂度，而不只是财务开销：如果对方知道最终客户是某几家实验室，诉讼会非常多；现在用生成式预训练变换模型（GPT）可以很快写出看起来像样的威胁函，即使还不是正式起诉，也会耗律师时间。若一个月要对接6000人，再乘12个月，两年再放大一百倍，知识产权和编制压力会叠在一起。有些实验室试过更小的内部团队，后来几乎都解散了——裁300人已经不好看，只是还没到3000人。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s8">
+<div class="sum-top"><span class="sum-num">8</span><span class="sum-title">后训练变厚，闲置算力倒逼买现货，按平均处理时间计价</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">斯维克斯观察到后训练已经从薄层变成厚层，有时后训练花掉的浮点运算次数比预训练还多，也因此更需要数据。他把人数据比成一条缩放律：数据开支大约从算力总预算的2%到3%升到4%到6%，他甚至可以一本正经地论证到50%，因为更好的数据能少浪费算力。加布则补充了时间约束：前一晚晚宴上有实验室对他说，算力闲置本身就是在燃烧，所以必须立刻拿到当下能拿到的最好结果；好坏之间他们会权衡，并不总是「最好」，有时是「够好」。这也解释了为什么数据采购在加快：算力已经在那里，他们发现数据不够用。但要做对，就不能隔夜赶工——除非已有货架存货，否则他没法下周五就交付一千个长周期数据单元，而货架货又没那么对准该实验室自己的缺口。所谓「单元」归根结底是一条任务，也可以是标注。斯维克斯以自己做前沿代码任务的经验问：一条任务可以非常大，难度、上下文、评分细则数量差很多，有时一条任务有上百条细则，做两周和做一天的人如果都算「一单元」并不公平。加布给出计价口径：平均处理时间（AHT）。若职员级软件工程师时薪250美元、花10个小时，这通常就是长周期任务，中间还有很多迭代，不能随便丢掉。交付时大约80%到90%可以直接说「这批是好的」，大约10%要打回返工，所以是真正的伙伴关系，很难只把数据扔给供应商就结束。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s9">
+<div class="sum-top"><span class="sum-num">9</span><span class="sum-title">公司原始数据成了2026年主题，濒死创业公司也能卖吗</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">在原始数据这一侧，加布说自己处在「地面零点」，也喜欢听别人讲「我做成了一笔100万美元的原始数据生意」。来源可能是有50年历史的化工公司，也可能是一家用日历和克拉维约（Klaviyo）的小型美妆公司；他认为这会成为2026年的主题。斯维克斯追问：如果自己有一家正在死去的 Y Combinator 创业公司，要不要把 Slack 和邮件卖掉？加布说应该卖，但体量要够才有吸引力。三四个月前几乎什么都有人收，现在至少要有数个太字节的数据，团队最好超过10人。计算机使用容易在跨系统的近似重名上失败，例如 Slack、邮件和 HubSpot 里两个非常接近的名字；到了第三个环境，模型就会把人搞混。反过来，如果同一项目同时出现在 GitHub、Linear 和其他地方，这种跨系统的连贯性，再加上语言本身，才是实验室真正想要的。同一邮箱用在各处或许有帮助，但50人的公司会比3人的更有价值。斯维克斯开玩笑说要不要把员工屏幕全录下来当数据卖，以解决计算机使用；加布笑着说这只是其中一个层次，问题要复杂得多。已有创业公司开始每天从自己公司里抽数据，用来训练自己的智能或对外出售。讨论一旦落到拍字节级数据和强化学习环境的巨大表面，就会非常复杂。即使最好的模型也在变强，但仍然偏慢。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s10">
+<div class="sum-top"><span class="sum-num">10</span><span class="sum-title">明年热门：机器人、三维世界模型，以及软件之外的工程</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">临近收尾，斯维克斯请加布预测明年上半年，以及更远一点的热门领域。加布首先点了机器人和三维模型、三维世界模型。他对比时间尺度：三年前这个行业里，有些工作还能签三到六个月的合同；现在再谈六个月，别人会笑话你，因为时间视野已经变了。但机器人和三维世界模型今天仍可以签六个月合同，说明这里还有很大增长空间。法律和金融也还有空间，计算机使用同样远没做完。整体偏弱的，是三维、CAD、机械工程，以及一切非软件的工程活动；他预计造房子、建筑这类事会逐渐站住。斯维克斯补上芯片设计：芯片更偏形式化可验证，有 Verilog 这类专用语言，模拟芯片也在升温，他自己在这个方向有投资。加布还提到，他们有一家控股公司，正在看一位研究者的项目：挑战现有架构，希望把推理成本砍掉约50%，数据损失大约只有1%。这类对现状更正面的挑战，他认为明年会更多，但能不能做成另说——已经有人试过。接下来两人将在四月的人工智能工程师迈阿密大会继续合作。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s11">
+<div class="sum-top"><span class="sum-num">11</span><span class="sum-title">G2i 与 ORC：他们自己用的多智能体操作系统</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">斯维克斯请想加入专家网络、或想向他们买数据的人去找入口，加布给出的地址是 g2i.ai；若要看面向企业、军方和政府的编程多智能体编排平台，则是 orc.ai。这是本集赞助方的导流，正文里已标为广告省略。随后的产品讨论保留：他们每天都用 ORC，也把它当作自己的数据基础设施底座，但不愿称之为「软件工厂」，而说它「就是操作系统」。有人把很多产品都叫操作系统，加布认为要看谁真能做到。西奥（Theo）曾介绍几位参与创建的工程师给他，加布说从未见过类似的东西。软件工厂只是第一个用例，已有公司拿它处理安全问题，军方也有意向，石油和天然气行业在谈多种需求。企业级要的不是一个路由器，而是更好的多模型协作方式。SDK 用 Rust 写成，可在各处托管；他拿 React 作比，说这是一套更有主张的框架，把多人协作、对抗式治理和智能体之间的通信先管起来，其余则留给使用者在自己的环境里决定。两人约定下周再聊，并对加布来到节目表示感谢。</p>
+</a></li>
+</ol></nav>
+<div class="body-div" id="body"><h2 class="body-h">原文</h2></div>
+<div class="legend"><span class="spk-0">肖恩·王（Shawn Wang / swyx）<em>主持</em></span><span class="spk-1">加布·格林伯格（Gabe Greenberg）<em>嘉宾</em></span></div>
+<main class="transcript" id="main">
+<section class="body-sec" id="sec-s1">
+<div class="body-sec-head"><h3>开场：任务要刚好难一点，以及 G2i 的规模</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-1 guest" data-spk="gabe"><div class="label"><span class="badge" title="加布·格林伯格（Gabe Greenberg）">加布</span></div><div class="content">
+<p>如果把任务出得太难，它们就变成评测了；出得太容易，又没有价值。所以难度要刚好合适：只比模型今天会的远几步，这样才训练得动，而且能高效地训练。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">swyx</span></div><div class="content">
+<p>我们现在在人工智能工程师代码大会（AI Engineer CODE）现场。这是今天第一场播客，嘉宾是 G2i 的首席执行官加布·格林伯格（Gabe Greenberg）。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="gabe"><div class="label"><span class="badge" title="加布·格林伯格（Gabe Greenberg）">加布</span></div><div class="content">
+<p>很高兴来。一直都很愉快。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">swyx</span></div><div class="content">
+<p>这是人工智能工程师大会第一次和外部伙伴 G2i 联合主办。你们做得非常好，和你们团队合作是一件很愉快的事。我认识你大概有十年了。你们还办 React Miami、人工智能工程师迈阿密大会，现在又和我们一起办这场代码大会。不过这些其实是你们的副业。G2i 到底是做什么的？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="gabe"><div class="label"><span class="badge" title="加布·格林伯格（Gabe Greenberg）">加布</span></div><div class="content">
+<p>我们做人数据和计算机使用（computer use），给实验室搭建训练模型用的基础设施。从编程到计算机使用都有，现在也扩展到三维模型、STEM、机械工程这些方向。对更好模型的需求非常大。这里很像杰文斯悖论（Jevons paradox）。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">swyx</span></div><div class="content">
+<p>对，用得越多，就越会发现新的用途，然后需求继续涨。有哪些可以公开拿出来说的规模数字？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="gabe"><div class="label"><span class="badge" title="加布·格林伯格（Gabe Greenberg）">加布</span></div><div class="content">
+<p>去年我们做了1500万美元。今年大概会到1亿美元，没有风险投资。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">swyx</span></div><div class="content">
+<p>天哪。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="gabe"><div class="label"><span class="badge" title="加布·格林伯格（Gabe Greenberg）">加布</span></div><div class="content">
+<p>而且是盈利的公司。我觉得明年很容易再翻三倍。这是一个非常有意思的问题。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">swyx</span></div><div class="content">
+<p>你们只卖给前沿实验室吗？有没有非前沿的实验室？这个市场到底是什么样的？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="gabe"><div class="label"><span class="badge" title="加布·格林伯格（Gabe Greenberg）">加布</span></div><div class="content">
+<p>就是前沿实验室。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">swyx</span></div><div class="content">
+<p>所以大概只有五个客户？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="gabe"><div class="label"><span class="badge" title="加布·格林伯格（Gabe Greenberg）">加布</span></div><div class="content">
+<p>大概五到六个客户。但你会看到其他实验室也开始进来：那些还不是最前面两三名的实验室融到不同规模的钱，就能买不同体量的数据。有一件事外界不太知道，我不会讲到具体名字：真正拥有非常成熟的内部人数据体系的实验室，其实只有一家，包括基础设施和内部团队。最近我看到实验室内部在变，他们怎么对接自己的研究者、怎么对接供应商，都在成长。过去很多是现成数据。现在有一些转向伙伴关系的迹象，因为评测越来越难，你必须从指令开始一路迭代，才能把数据做对。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s2">
+<div class="body-sec-head"><h3>从6000名中级标注员到职员级工程师：人数据怎么变了</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">swyx</span></div><div class="content">
+<p>这也是我一直在观察的事。很多人熟悉的是人类反馈强化学习（RLHF）时期的人工标注：大多是请尼日利亚等地的人判断「这段是不是比另一段更好读」，他们会选某些词，比如 delve，这就是模型曾经很爱用 delve 的原因。人数据后来是怎么变的？现在大家到底要什么？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="gabe"><div class="label"><span class="badge" title="加布·格林伯格（Gabe Greenberg）">加布</span></div><div class="content">
+<p>每六个月就是一次大变，模型本身也是这样。2023、2024年这件事真正起飞时，你会看到一个项目上有6000名工程师，而且是中级工程师，薪水并不特别高，更像零工。快进到去年和今年，你真正要找的是职员级（staff-level）工程师。这是非常复杂的数据集建设，里面有品味工作，也不再是那种超大规模的项目了。形态已经变了。再往前看机器人这类方向，数据采集量极大，几乎又是从头开始。中间是质量差距，是细微差别，也是你帮忙做过的那些评测。评测在变好，大家也更会做了。你看 SWE-bench 或 SWE-bench Pro，从一开始指令就不好，里面有很大的空洞。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">swyx</span></div><div class="content">
+<p>很多人不知道，SWE-bench 虽然当过一年多的业界顶尖评测，其实是一个本科项目。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="gabe"><div class="label"><span class="badge" title="加布·格林伯格（Gabe Greenberg）">加布</span></div><div class="content">
+<p>我以前不知道，但听起来完全说得通。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">swyx</span></div><div class="content">
+<p>那几乎是作者发表的第一篇论文，却就这样火了。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="gabe"><div class="label"><span class="badge" title="加布·格林伯格（Gabe Greenberg）">加布</span></div><div class="content">
+<p>对，因为一件事只要跟的人够多，不一定要足够好，也能先得到关注。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">swyx</span></div><div class="content">
+<p>当然，这仍是我见过最强的本科项目之一。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="gabe"><div class="label"><span class="badge" title="加布·格林伯格（Gabe Greenberg）">加布</span></div><div class="content">
+<p>对，但还是需要大量验证。在那个时间点可以理解；可当你作为评测，把提示和指令写到「这个漏洞该怎么修」那种程度，起点大概就不会太好。后来整个行业把它弄清楚了。前沿之所以有意思，是因为研究者太专注于自己手头的事，他们需要外面的视角。这就是我们进来的位置。我们带到桌上的不只是人，还有研究，帮他们找到缺口，跳出自己那个非常紧的圈子。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s3">
+<div class="body-sec-head"><h3>从招聘业务长出来：任务、种子数据和验证器</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">swyx</span></div><div class="content">
+<p>有一点我想提：你们是从招聘业务过来的。某种意义上这是很自然的下一步——你们本来就要招到聪明、优秀的工程师。如果我是这些人类专家里的一员，唯一有趣的差别是：他们现在做的不是生产项目，而是强化学习环境，或是给别人用的数据集。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="gabe"><div class="label"><span class="badge" title="加布·格林伯格（Gabe Greenberg）">加布</span></div><div class="content">
+<p>对。很多像握手网（Handshake）那样做 STEM、做博士的地方，增长并不快，他们本身也是某种招聘市场，后来实验室找上了他们。这种事大概在我们这类公司里发生了五家，大家都差不多同时转过来，所以就像你说的，是自然演化。另外，那些把网络和社区里最优秀的人经营好的公司，今天会比两年前更合适。我就是在大约十年前通过 G2i 认识你的，当时我们对谁能进门非常挑剔，标准是 React 圈子里最好的那一档，里面有很多细微差别。现在你进到我们的网络里，招聘市场还在，但已经很小了，几乎全部面向实验室。强化学习环境里有很多反模式：你平时该怎么开发软件，和强化学习环境需要什么、代码质量或环境质量该怎么定义，并不一样。这里有验证器，有任务，还有你放进去的种子数据，层次要多得多。这是一个更有意思、也不一样的问题，不再只是一个功能，或整份代码库。做数据集也一样——任务其实很容易出得太难。</p>
+<p>你知道这一点。任务太难，就变成评测；太容易，又没有价值。所以要刚好只比模型今天会的远几步，才能训练，而且能高效训练。这既是科学也是艺术。你必须教人们去做，有点像打扑克：以前一次只打一桌，现在网上可以同时打四五桌。我们是在训练一些世界上最好的工程师做这件事，因为他们以前没做过。这就是我们的重点：在未来一到两年这个时间视野里，把职员级工程师训练到能搭建强化学习环境。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s4">
+<div class="body-sec-head"><h3>怎么筛选「会用智能体」的工程师，推荐费200到500美元</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">swyx</span></div><div class="content">
+<p>你们把生意做得很大。我想弄清楚的是：面试时最低门槛看什么？哪些是可以训练出来的？这套机制怎么搭？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="gabe"><div class="label"><span class="badge" title="加布·格林伯格（Gabe Greenberg）">加布</span></div><div class="content">
+<p>在强化学习环境这一侧，本质仍是软件开发。我们要找的，是已经吃透智能体的人。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">swyx</span></div><div class="content">
+<p>明白。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="gabe"><div class="label"><span class="badge" title="加布·格林伯格（Gabe Greenberg）">加布</span></div><div class="content">
+<p>如果没有这个，你就做不快。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">swyx</span></div><div class="content">
+<p>那用什么测验来判断？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="gabe"><div class="label"><span class="badge" title="加布·格林伯格（Gabe Greenberg）">加布</span></div><div class="content">
+<p>一直在变，我还得再跟工程团队对一下。我们现在有 ORC，也就是 orc.ai，是我们的多智能体编排平台。我们用它搭建了自己的软件开发工厂，它也会自动跑安全等很多事情。所以这是脚手架，但你仍需要另外那大约30%来收尾。一开始的办法，是坐在旁边看对方怎么用智能体写代码，并问他们在做什么。今天的标准是什么，我说不准，因为三个月前的做法现在可能已经过时了。我们做很多推荐，希望人从第一天起就已经是那个速度。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">swyx</span></div><div class="content">
+<p>推荐是指：有人把人介绍进你们的网络，你们会付奖金？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="gabe"><div class="label"><span class="badge" title="加布·格林伯格（Gabe Greenberg）">加布</span></div><div class="content">
+<p>对。大概200到500美元，当作感谢。买原始数据给实验室时，我们也用类似的做法。实验室的需求非常多。五十多年前也有供应商只服务国际商业机器公司（IBM）一家。我们还会和他们讨论反模式。早期我们会谈生产应用和强化学习环境有什么不同，然后让对方设计一个功能，在电话里讲系统设计。如果30分钟内还理不清该怎么改，那就不是合适的人。我们会从速度这些点往下拆。另一侧是数据创作，也就是训练编程或知识工作所需的原始任务。我们会做大规模培训，最终结果是：你能做出达到我们质量线的任务，就付钱；做不到，就过不了。前面会有很多测试，看他们怎么理解标注、怎么构思问题、怎么迭代。但说到最后，还是你能不能做出来。这让我想起十年前前端圈全在考算法，我们却说：你能不能在前端真正做出东西？现在我们又回到了「你能不能执行」。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">swyx</span></div><div class="content">
+<p>做产品，而不是刷题，对吧。我觉得这很有意思。另外，这些人会不会积累出一种长期关系？否则会显得很交易性：你请我做一份工，开头挺有意思，但未必能持续。你们的网络里会不会建立起更长的合作？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="gabe"><div class="label"><span class="badge" title="加布·格林伯格（Gabe Greenberg）">加布</span></div><div class="content">
+<p>我们很多工程师后来成为全职组长。到目前为止，工程团队几乎所有人，都是近一两年先做项目再进来的。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">swyx</span></div><div class="content">
+<p>嗯。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="gabe"><div class="label"><span class="badge" title="加布·格林伯格（Gabe Greenberg）">加布</span></div><div class="content">
+<p>连我们的工程副总裁也是。他们是被推荐来的，路径不太一样，是先以工程经理的身份进入具体项目，然后成长起来。这里面有饥饿感，也有恐惧：我们都在以不同方式被取代。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">swyx</span></div><div class="content">
+<p>而你们在帮助取代我们。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="gabe"><div class="label"><span class="badge" title="加布·格林伯格（Gabe Greenberg）">加布</span></div><div class="content">
+<p>我们在帮助取代我们自己。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">swyx</span></div><div class="content">
+<p>我没意见。我们会找到别的工作。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="gabe"><div class="label"><span class="badge" title="加布·格林伯格（Gabe Greenberg）">加布</span></div><div class="content">
+<p>但那些「别的工作」会更复杂。比如 Anthropic 会说，GitHub 已经不够用了，那我们就自己重做一套。短时间里我们能做的事多得多；如果时间很充足，就能做更复杂、也希望更有用的东西。所以他们会留下，会成长。当你看到香肠是怎么做出来的，后训练也就没有那么神秘了。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s5">
+<div class="body-sec-head"><h3>实验室怎么买数据：没有招标，要的是品味和伙伴</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">swyx</span></div><div class="content">
+<p>很有意思。我还想弄清买方这一侧。他们找上门时到底要什么？会不会有竞争性的招标？还是更像先做一次试跑，做好了才有资格接下后面真正大的单子？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="gabe"><div class="label"><span class="badge" title="加布·格林伯格（Gabe Greenberg）">加布</span></div><div class="content">
+<p>没有竞争性招标。这和一般企业正好相反。先说企业。如果你要进财富100或财富50，采购流程顺利也要6到12个月，很多要12个月以上，光是谈话就这么久。所以所谓的「人工智能转型」——我其实很不喜欢这个词，但他们就这么叫——实际上并没有发生。他们来不及把对的供应商引进来，也不一定知道自己要什么，也不一定有那么大的预算。</p>
+<p>实验室不一样：只要你有他们想要的东西，流程会短得多。他们可能有几百万美元的额度，几乎像口袋里的零钱，用来做试点。即使是很大的实验室，行动也可以很快。他们习惯超大额交易。一位研究人员可以在60秒内花掉1000万美元。如果你不是从风投支持的、实验室那样的世界里出来的，会觉得很震惊，但这每天都在发生。</p>
+<p>所以这件事发生得很快，也没有招标流程。他们要什么？今天要的是伙伴。一年半前，他们要的是体量和正确率，要看评测往上走，要原始的正确性。现在更多关乎行为和品味。你看 Opus，再和其他一些模型比，精致程度就不一样。</p>
+<p>如果你和这些实验室深聊，会感到他们思考方式的差别，而且他们一直在挑战自己怎么想。他们要差距分析，要伙伴关系。现实是，现在卖原始数据、卖公司数据的供应商很多，但市场上真正做到顶尖、覆盖编程、知识工作等两三个领域、总可寻址市场在100亿到150亿美元以上的，其实并不多。于是实验室会按自己的框架去找特定供应商做特定的事，就像我需要律师时知道该找谁。</p>
+<p>这就像剪头发：剪得好，你通常不会换别人。除非你搞砸了，或有人长期用更好的东西把你换掉。他们不是只靠价格挖走客户，而是靠「这个更好」。所以他们愿意为质量付钱。高质量数据现在比省下20%的价格重要得多。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">swyx</span></div><div class="content">
+<p>有没有可以匿名讲的，别人是怎么搞砸的？能糟到什么程度？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="gabe"><div class="label"><span class="badge" title="加布·格林伯格（Gabe Greenberg）">加布</span></div><div class="content">
+<p>你看那些安全问题就知道了。这件事非常容易搞砸，因为这个市场里，即使一个项目上有500人，漏斗里某个阶段仍可能经过6000人。有多少人来自朝鲜？供应链出过多少次问题？你的首席信息安全官有多强？外部发生过哪些攻击？训练材料或指令有没有外泄？是不是有人一边做一个项目，一边给竞争对手做另一个项目？这类事会发生，也被曝光过。但问题在于：他们并不总是会彻底失去地位。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">swyx</span></div><div class="content">
+<p>嗯。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="gabe"><div class="label"><span class="badge" title="加布·格林伯格（Gabe Greenberg）">加布</span></div><div class="content">
+<p>因为还能换上谁呢？能换的并不多。大概只有两三家公司超过10亿美元规模，其他都在10亿美元以下。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s6">
+<div class="body-sec-head"><h3>市场会有多大：更贵、更细，以及每家财富500强里的新实验室</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">swyx</span></div><div class="content">
+<p>关于整个市场，你还有什么观察？有人会说：反正只有五个客户，也许就这样了。这里有没有总可寻址市场的问题，有没有经常性收入的问题？还是现在下结论还太早？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="gabe"><div class="label"><span class="badge" title="加布·格林伯格（Gabe Greenberg）">加布</span></div><div class="content">
+<p>正确的答案是：现在下结论还太早。但我愿意猜一猜。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">swyx</span></div><div class="content">
+<p>请猜。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="gabe"><div class="label"><span class="badge" title="加布·格林伯格（Gabe Greenberg）">加布</span></div><div class="content">
+<p>一种思路是，未来几年一切都会更贵，你的增长空间非常大。另一种思路是，这些数据供应商的增长里，有一部分来自人们即使暂时不需要也在囤数据。这里又有杰文斯悖论。电曾经到过一个阶段，大家并不那么渴望更多，直到这轮人工智能热潮才被重新推高。但智能不是那样，我们就是会一直要更多、更多、更多。就算某个评测上已经做对了，后面永远还有更长周期、更深、更具体也更贵的问题，比如我们要如何移居火星，模型又该如何为此求解。所以实验室这一侧是有机会的。你要是去问实验室里大多数研究者，就像去洛杉矶街上随便拉个人问「你的电影是什么」，多数人都能答上来。你问他们想做什么创业公司，他们都有想法。所以你会看到更多新实验室。</p>
+<p>你也会看到更多创业公司，去做针对某个痛点的垂直化工具支架。我们会继续走到杠杆更高的位置，这让我很兴奋。企业则是一些最大的数据供应商押注的方向。每家公司都会需要自己的智能，又不一定有时间和金钱全部自建，所以他们会需要人帮忙买数据、建数据集，把实验室在做的整套事做一遍。你会在每一家财富500强公司里，看到一堆内部的新实验室。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s7">
+<div class="body-sec-head"><h3>货架数据可以卖给对手，自建则要扛下数千人的复杂度</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">swyx</span></div><div class="content">
+<p>你刚才说只有一家有比较成熟的内部数据体系。这让我想到：花到一定程度，他们总该收回去自己做吧，他们有内部标准。而且跟你合作的人，显然都会有某种独占条款吧？我请你做的工作，不会希望你转头再卖给别人。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="gabe"><div class="label"><span class="badge" title="加布·格林伯格（Gabe Greenberg）">加布</span></div><div class="content">
+<p>其实并非如此。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">swyx</span></div><div class="content">
+<p>展开说说。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="gabe"><div class="label"><span class="badge" title="加布·格林伯格（Gabe Greenberg）">加布</span></div><div class="content">
+<p>有些实验室不但可以接受你把数据再卖给别人，甚至预期如此，因为他们能拿到更低的价格。如果你把货架数据卖给四家，他们付的就更少；如果你只卖给一家、而且是独占，他们就要付得更多。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">swyx</span></div><div class="content">
+<p>可那样我就不再有竞争优势了。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="gabe"><div class="label"><span class="badge" title="加布·格林伯格（Gabe Greenberg）">加布</span></div><div class="content">
+<p>但他们并不总是在乎。因为这件事在向老板汇报时会被冲淡：我有这么多预算，能做这么多事。竞争优势主要只在最前面的一两名那里成立。其他实验室怎么想，我并不确定。所以货架销售几乎是主要生意方式：大家知道它是打包好的，可以卖到任何地方。我会说这是主流模式，只有到更垂直、更小众的需求时，才开始转向。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">swyx</span></div><div class="content">
+<p>如果我处在那个位置，我不会希望开放人工智能公司（OpenAI）从我请你做的事情里受益。这很直接，你们会因此收得更贵，我能理解。我也觉得这会越来越成为知识产权。到了某一步，他们会想自己建。所以到底难在哪里？他们为什么不把数据能力收回到内部？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="gabe"><div class="label"><span class="badge" title="加布·格林伯格（Gabe Greenberg）">加布</span></div><div class="content">
+<p>真正把数据生产全部建在内部的，并没有。我前面说的那一家，更成熟的是供应商管理和基础设施，比其他实验室更完整，也有实验室在跟进，但那是流程问题。这往往来自首席执行官给出数据的「空白支票」，并且理解数据有多重要。再看另一家刚融到钱的实验室，我在公开场合和里面的人坐下聊天，对方说：我们现在钱很多，六个月前还没有，这一切正在改变一切。没有这些，你就做不出好模型，效率也不在。</p>
+<p>他们没有内部团队，原因更多是开销，而且我指的甚至不是财务开销，而是杠杆。你在人数上是被压过的。想象一下，如果那些人知道最终客户是某几家实验室、并且是直接为他们工作，你会收到多少诉讼。尤其现在有了生成式预训练变换模型，你可以对几乎任何人提起诉讼，只要打出那些字，看起来就会很像样。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">swyx</span></div><div class="content">
+<p>我收到过威胁函。还不算诉讼，但已经在消耗律师时间，非常烦人。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="gabe"><div class="label"><span class="badge" title="加布·格林伯格（Gabe Greenberg）">加布</span></div><div class="content">
+<p>那如果你一个月要对接6000人呢？再乘12个月呢？再把这个数在两年里放大一百倍呢？他们在知识产权上已经有够多麻烦，编制往上走也有够多麻烦，不会再想要这些开销和复杂度。复杂度已经够了。和这么多个人打交道极难。有些实验室试过更小的团队，差不多也就这样。后来这些人几乎都会被裁掉，因为又发生了别的事。这在公关上并不好看，但那是300人，不是3000人。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s8">
+<div class="body-sec-head"><h3>后训练变厚，闲置算力倒逼买现货，按平均处理时间计价</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">swyx</span></div><div class="content">
+<p>我之后也许会放一些图来支撑这一点。我很关心的是：大家在后训练上的投入正在大幅增加。它从前是薄薄一层，现在非常厚。有时你花在后训练上的浮点运算次数，比预训练还多。这也需要更多数据，这就是你们进来的位置。如果把人数据也看成一条缩放律，问题就是：你的算力开支是多少？其中百分之多少是数据？如果数据更好，算力会有效多少？</p>
+<p>我看到的答案似乎是：数据开支从整个算力预算的大约2%到3%，升到了4%到6%。而且我完全可以一本正经地论证到50%。只要数据更好，你需要浪费的算力就会更少。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="gabe"><div class="label"><span class="badge" title="加布·格林伯格（Gabe Greenberg）">加布</span></div><div class="content">
+<p>但与此同时，我昨晚在我们那场晚宴上和一家实验室聊过。他们说，说到底，算力闲置在那里，本身就是在燃烧。所以必须立刻拿到当下能拿到的最好结果。好、更好、最好，并不总是「最好」。有时是「够好」。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">swyx</span></div><div class="content">
+<p>明白。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="gabe"><div class="label"><span class="badge" title="加布·格林伯格（Gabe Greenberg）">加布</span></div><div class="content">
+<p>所以他们在和时间约束做权衡。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">swyx</span></div><div class="content">
+<p>这也解释了他们为什么把数据采购抬得这么快：算力反正已经在那里，他们发现自己正在把数据用完，而你们在帮他们找到更多数据。这说得通。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="gabe"><div class="label"><span class="badge" title="加布·格林伯格（Gabe Greenberg）">加布</span></div><div class="content">
+<p>而且要做对，就不能隔夜现做。我没法下周五就交付一千个长周期数据单元，除非你已经有货架存货。而这又回到刚才说的：货架货没那么对准他们自己的缺口和具体需求。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">swyx</span></div><div class="content">
+<p>顺便问一下，你们是这样计价的吗？你说的「单元」是什么？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="gabe"><div class="label"><span class="badge" title="加布·格林伯格（Gabe Greenberg）">加布</span></div><div class="content">
+<p>数据单元，说到底是一条任务。也可以是标注。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">swyx</span></div><div class="content">
+<p>以我做前沿代码任务的经验，一条任务可以非常大。难度、里面有多少上下文、你给它加多少条评分细则，都会差很多。有时一条任务上有上百条细则。如果我做了两周，你做了一天，还都叫「一个单元」，会非常不公平。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="gabe"><div class="label"><span class="badge" title="加布·格林伯格（Gabe Greenberg）">加布</span></div><div class="content">
+<p>平均处理时间，也就是 AHT。计价基本上就是按这个来。如果这要让时薪250美元的职员级软件工程师做10个小时，那大概就是长周期任务，中间还有很多迭代，你也不会想把它随便丢掉。送出去的时候，也许80%、90%可以直接说「这批是好的」，剩下大约10%要返工迭代，然后再送回来。</p>
+<p>所以这是持续的、真正的伙伴关系，很难只是把数据扔给供应商。不过在原始数据上，我们处在地面零点。我很喜欢听人说「我做成了一笔100万美元的原始数据生意」。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s9">
+<div class="body-sec-head"><h3>公司原始数据成了2026年主题，濒死创业公司也能卖吗</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-1 guest" data-spk="gabe"><div class="label"><span class="badge" title="加布·格林伯格（Gabe Greenberg）">加布</span></div><div class="content">
+<p>这里有公司自己的数据：一家有50年历史的化工企业，或一家小型美妆公司，用着日历和克拉维约（Klaviyo）这类工具。我觉得这会成为2026年的主题。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">swyx</span></div><div class="content">
+<p>冒昧问一个不一定相关的问题。如果我有一家正在死去的 Y Combinator 创业公司，应不应该直接把数据卖掉？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="gabe"><div class="label"><span class="badge" title="加布·格林伯格（Gabe Greenberg）">加布</span></div><div class="content">
+<p>那要看有多大。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">swyx</span></div><div class="content">
+<p>我把 Slack、把邮件都给你。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="gabe"><div class="label"><span class="badge" title="加布·格林伯格（Gabe Greenberg）">加布</span></div><div class="content">
+<p>应该卖。但人数和规模要够，才会有吸引力。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">swyx</span></div><div class="content">
+<p>那要多大？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="gabe"><div class="label"><span class="badge" title="加布·格林伯格（Gabe Greenberg）">加布</span></div><div class="content">
+<p>三个月前，什么都可以。四个月前，什么都有人要。现在你至少需要数个太字节的数据，也希望团队超过10人。计算机使用会失败的地方，是跨系统的数据对不上。比如说，Slack、邮件和 HubSpot 里有两个非常接近的名字，到了第三个环境，模型就会把这两个人搞混，把事情做砸。反过来，如果你在 GitHub、Linear 和别的地方都有数据，而且说的是同一个项目，那就非常值钱。这才是他们想要的。</p>
+<p>他们希望看到跨多个系统的连贯性，也希望看到语言本身。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">swyx</span></div><div class="content">
+<p>如果我在这些系统里用的是同一个邮箱，够不够？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="gabe"><div class="label"><span class="badge" title="加布·格林伯格（Gabe Greenberg）">加布</span></div><div class="content">
+<p>也许有用。但如果你有50个人，会比只有3个人更好。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">swyx</span></div><div class="content">
+<p>等等，你这是给我一个创业点子，还是一种很不合适的做法？我是不是该把员工的屏幕全录下来，存起来再当数据卖掉？这样不就能解决计算机使用了吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="gabe"><div class="label"><span class="badge" title="加布·格林伯格（Gabe Greenberg）">加布</span></div><div class="content">
+<p>这个我说不准。因为那只是其中一个层次，这里的层次要多得多。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">swyx</span></div><div class="content">
+<p>我已经在给自己积累「有毒老板」的名声了，因为我会想干什么就干什么，然后说：这是为了科学。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="gabe"><div class="label"><span class="badge" title="加布·格林伯格（Gabe Greenberg）">加布</span></div><div class="content">
+<p>「为了科学」，这是一切的借口。已经有一些创业公司开始想办法，每天从自己公司里产出数据，用来训练自己的智能，或者拿去卖。计算机使用说起来简单直接，可一旦你想到拍字节级的数据，想到这些强化学习环境覆盖的巨大表面，事情就会变得非常复杂。这很有意思，也会让人头大。即使最好的模型也在变强，但它们仍然偏慢。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s10">
+<div class="body-sec-head"><h3>明年热门：机器人、三维世界模型，以及软件之外的工程</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">swyx</span></div><div class="content">
+<p>对，我们在速度上还有很多可提升的地方。我们得收尾了。如果让你预测明年上半年，或者再远一点：在计算机使用、一般编程任务、金融、科学这些领域里，接下来哪些会是热门方向？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="gabe"><div class="label"><span class="badge" title="加布·格林伯格（Gabe Greenberg）">加布</span></div><div class="content">
+<p>机器人，还有三维模型。这个领域里，三年前你还可以为其中一些工作签三到六个月的合同；现在你要是再谈六个月，别人会笑话你，因为时间视野已经不一样了。机器人和三维世界模型，今天仍然可以签六个月合同，所以这里还有很大增长空间。我觉得法律和金融一侧也还有很多空间。</p>
+<p>计算机使用也还有大量空间。整体偏弱的，是三维、CAD、机械工程，以及一切不是软件工程的工程活动。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">swyx</span></div><div class="content">
+<p>嗯。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="gabe"><div class="label"><span class="badge" title="加布·格林伯格（Gabe Greenberg）">加布</span></div><div class="content">
+<p>这些会开始沉淀下来，你会开始看到有人用它来造房子，做类似的事。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">swyx</span></div><div class="content">
+<p>对，建筑是一方面，CAD 和机械工程也是，很多齿轮要咬合在一起。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="gabe"><div class="label"><span class="badge" title="加布·格林伯格（Gabe Greenberg）">加布</span></div><div class="content">
+<p>还有芯片设计。那里有一整块巨大的空间。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">swyx</span></div><div class="content">
+<p>芯片更偏形式化可验证，有 Verilog 这类专用语言。更宽的模拟芯片我知道也在升温，我在那个方向有投资。好，方向确实很多。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="gabe"><div class="label"><span class="badge" title="加布·格林伯格（Gabe Greenberg）">加布</span></div><div class="content">
+<p>而且我觉得，我们会开始看到对现有架构的挑战。我正在看一项投资，我们有一家控股公司，在和一个研究者谈：挑战现有的推理方式，也就是模型如何工作，能不能把推理成本砍掉50%，数据损失大约只有1%。这类事我觉得明年会看到。能不能做成另说，已经有人挑战过了。但会有更正面、更公开的挑战。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">swyx</span></div><div class="content">
+<p>好。令人兴奋的事情很多。谢谢你在建设未来，也谢谢你在帮助建设人工智能。下一场我们应该是一起做迈阿密的人工智能工程师大会。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="gabe"><div class="label"><span class="badge" title="加布·格林伯格（Gabe Greenberg）">加布</span></div><div class="content">
+<p>对，四月。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s11">
+<div class="body-sec-head"><h3>G2i 与 ORC：他们自己用的多智能体操作系统</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">swyx</span></div><div class="content">
+<p>四月。大家可以期待那场活动。另外也给一个行动号召：如果有人想加入你们的专家一侧，或想付钱向你们买数据，该怎么找到你们？</p>
+</div></div>
+<div class="marker-line"><span class="tag">[已省略广告：G2i / ORC]</span></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">swyx</span></div><div class="content">
+<p>而且你们自己也在用。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="gabe"><div class="label"><span class="badge" title="加布·格林伯格（Gabe Greenberg）">加布</span></div><div class="content">
+<p>我们每天都在用。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">swyx</span></div><div class="content">
+<p>这也解释了你们为什么能这么高产地，给别人做出高质量的环境。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="gabe"><div class="label"><span class="badge" title="加布·格林伯格（Gabe Greenberg）">加布</span></div><div class="content">
+<p>我们自己的数据基础设施，也是建在这上面的。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">swyx</span></div><div class="content">
+<p>你们不把它叫做软件工厂。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="gabe"><div class="label"><span class="badge" title="加布·格林伯格（Gabe Greenberg）">加布</span></div><div class="content">
+<p>不叫，因为它是一个操作系统。我们做的就是这个。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">swyx</span></div><div class="content">
+<p>人人都说自己是操作系统。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="gabe"><div class="label"><span class="badge" title="加布·格林伯格（Gabe Greenberg）">加布</span></div><div class="content">
+<p>对，每个人都这么说。那就看谁真正能做到。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">swyx</span></div><div class="content">
+<p>有些确实是真的。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="gabe"><div class="label"><span class="badge" title="加布·格林伯格（Gabe Greenberg）">加布</span></div><div class="content">
+<p>有一部分是真的。西奥（Theo）介绍了几位参与创建的工程师给我。我从未见过类似的东西，真的没有。有意思的是，我们并没有只把它当成软件工厂来用。软件工厂是第一个用例。已经有公司开始用它处理安全问题，军方也想用它做类似的事，石油和天然气行业在跟我们谈各种各样的需求。你就是需要一种更好的方式来同时和多个模型打交道。在企业级，这已经不只是一个路由器。</p>
+<p>而且要有给它们用的软件开发工具包，是用 Rust 写的，可以在各处托管。重点不太一样，不只是可组合的零件。它让我想起 React：更像一套有主张的框架，规定该怎么做多人协作、对抗式治理、智能体之间的通信。这些由我们先管起来，其余的，你在自己的环境里决定怎么做。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">swyx</span></div><div class="content">
+<p>太好了。大家可以期待，我们也一定会再聊。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="gabe"><div class="label"><span class="badge" title="加布·格林伯格（Gabe Greenberg）">加布</span></div><div class="content">
+<p>好，下周见。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">swyx</span></div><div class="content">
+<p>谢谢你来节目。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="gabe"><div class="label"><span class="badge" title="加布·格林伯格（Gabe Greenberg）">加布</span></div><div class="content">
+<p>好的。</p>
+</div></div>
+</section>
+</main><footer class="note">字幕整理稿 · 仅供阅读参考</footer>
+</div>
+<button id="top" type="button" title="回到顶部">↑</button>
+<script id="data" type="application/json">{"channel": "Latent Space", "title": "走进人工智能训练数据市场——G2i 的加布·格林伯格（Inside the AI Training Data Market — Gabe Greenberg, G2i）", "url": "https://www.youtube.com/watch?v=lCtMq8jegvo", "videoId": "lCtMq8jegvo", "published_at": "2026-11-28", "duration": 1942, "caption_source": "yt-dlp-chrome-cookies / auto-en-orig", "guests": ["加布·格林伯格（Gabe Greenberg）"], "speakers": [{"id": "swyx", "name": "肖恩·王（Shawn Wang / swyx）", "role": "host", "short": "swyx"}, {"id": "gabe", "name": "加布·格林伯格（Gabe Greenberg）", "role": "guest", "short": "加布"}], "intro": {"summary": "《Latent Space》在人工智能工程师代码大会（AI Engineer CODE）现场，请到 G2i 创始人兼首席执行官加布·格林伯格（Gabe Greenberg）。G2i 给前沿实验室提供训练用的人数据和计算机使用（computer use）环境：去年营收1500万美元，今年预计约1亿美元，没有风险投资，而且已经盈利，他觉得明年「很容易再翻三倍」。客户大约五到六家前沿实验室。对谈覆盖任务难度（太难就变成评测，太容易就没有训练价值）、实验室如何在几百万美元的试点上快速下单、货架数据打折与独占加价、按平均处理时间（AHT）计价，以及机器人、三维世界模型和 CAD / 机械 / 芯片等下一波需求。", "points": ["G2i 做的是给实验室训练模型用的人数据和计算机使用基础设施，并从编程扩展到三维模型、STEM 和机械工程。加布称去年营收1500万美元，今年约1亿美元，没有风投、已经盈利，并认为明年可以轻松再翻三倍。他观察到真正有非常成熟内部人数据团队的实验室其实只有一家；因为评测越来越难，合作正在从「买现成数据包」转向需要一起改指令、一起迭代的伙伴关系。", "2023到2024年，一个项目上可以看到6000名中级工程师，更像零工、薪水并不特别高。去年和今年则转向职员级（staff-level）工程师，要做复杂数据集和「品味」工作，不再是那种超大规模项目。机器人等新领域的数据采集量极大，又像从头开始。斯维克斯提到，SWE-bench 曾是业界顶尖评测一年多，其实是本科项目、作者的第一篇论文，提示里甚至写了该怎么修这个漏洞；加布认为业界后来才补上验证，G2i 的价值是把研究带进桌面、帮实验室看到自己圈子外的缺口。", "G2i 从招聘业务长出来：斯维克斯大约十年前就因 G2i 的 React 圈子认识加布。握手网（Handshake）这类 STEM 博士招聘市场也被实验室找上门，大约五家同行差不多同时转向。强化学习环境有很多和正式软件相反的做法：任务、种子数据、验证器缺一不可。任务必须刚好比模型今天会的难几步——太难变成评测，太容易没有训练价值。他们在用自己的多智能体编排平台 ORC（orc.ai）做内部「软件开发工厂」，面试要找已经「吃透智能体」的人；推荐费200到500美元；数据任务则是做出达到质量线的任务才付钱。工程团队几乎都是近一两年先做项目再转正，工程副总裁也是从项目工程经理做上来的。", "实验室买数据没有竞标书。财富100/50企业采购顺利也要6到12个月，常超过12个月，所以所谓「人工智能转型」往往卡在入驻供应商。实验室如果看到想要的东西，流程短得多，可能拿出几百万美元当「零钱」做试点；一位研究人员可以在60秒内花掉1000万美元。一年半前实验室要体量和正确率、要刷榜；现在更要行为和品味，他拿 Opus 的精致程度做对比。质量已经比省下20%价格更重要。出问题常见于安全、漏出的训练材料、供应链，以及同一批人同时给竞争对手做项目；漏斗里可能有6000人，即使一个项目只有500人。过10亿美元规模的公司大概两三家，出事后也不一定被彻底换掉，因为能替补的人不多。", "不是每家实验室都要求独占。把同一份货架数据卖给四家，买方更便宜；只卖给一家独占，就要更贵。真正在乎竞争壁垒的主要是前一两名，货架销售仍是主流。实验室不愿自建，更多是杠杆和复杂度，而不只是钱：如果月均对接6000人、再乘12个月、两年再放大，知识产权和诉讼成本极高；有的实验室试过小团队，后来裁掉大约300人而不是3000人，公关已经不好看。斯维克斯观察到数据预算大约从算力总盘的2%到3%升到4%到6%，他甚至可以一本正经地论证到50%，因为更好的数据能少浪费算力。加布前一晚在晚宴上听到：闲置的算力也是在烧钱，所以有时先买「够好」的现货，而不是等「最好」的定制；一千个长周期任务不可能下周五才开始现做。计价看平均处理时间（AHT），例如职员级软件工程师时薪250美元、做10个小时。交付后大约80%到90%过关，余下约10%要打回返工。", "2026年的主题之一是公司原始数据：有50年历史的化工公司，也有用日历和克拉维约（Klaviyo）的小型美妆公司。濒死的 Y Combinator 创业公司能不能卖掉 Slack 和邮件？三四个前几乎什么都收，现在至少要有数个太字节、十人以上的团队；实验室更看重同一项目在 GitHub、Linear 等处连贯出现，以及语言本身。计算机使用常在跨 Slack、邮件、HubSpot 的近似重名上失败。明年上半年，机器人和三维世界模型仍能签六个月合同——三年前不少工作也能签三到六个月，现在再谈六个月会被笑——法律、金融和计算机使用也还有空间；薄弱处是三维、CAD、机械工程、建筑和芯片设计。加布的控股公司在看一项投资：把推理成本砍掉约50%、数据损失大约只有1%。节目由 G2i 联合主办并赞助；结尾有官网导流，随后加布把 ORC 说成操作系统而非软件工厂，用 Rust 写 SDK，可在各处托管，管多智能体通信和对抗式治理。"], "verdict": "值得看。这是一档把训练数据生意讲清楚的短对谈（约32分钟），数字密集：1500万到约1亿美元、无风投且盈利、五到六家客户、6000名中级工程师变成职员级、试点几百万美元、研究人员60秒花掉1000万美元、推荐费200到500美元、时薪250美元、过关大约80%到90%、数据预算2%–3%到4%–6%、原始数据要数个太字节和十人以上团队。货架折扣对独占加价、闲置 GPU 倒逼买现货、以及「太难就变成评测」这条产品原则，都比空泛的行业综述有用。自动字幕无稳定说话人标签，按对谈轮次标注主持斯维克斯与嘉宾加布，把握中高。结尾 G2i / ORC 导流已按赞助口播标记。", "audience": "关心前沿实验室采购、强化学习环境、人数据供应商，或正在做计算机使用、评测和后训练数据的人。"}, "sections": [{"id": "s1", "title": "开场：任务要刚好难一点，以及 G2i 的规模", "start_sec": 0, "summary": "节目从一条产品原则起头：训练任务太难会变成评测（evals），太容易则没有训练价值，必须刚好比模型今天会的难上几步，才能高效训练。对谈录于旧金山的人工智能工程师代码大会（AI Engineer CODE），这是斯维克斯当天第一场播客，嘉宾是 G2i 首席执行官加布·格林伯格。这是该大会第一次与外部伙伴 G2i 联合主办；斯维克斯认识加布大约已有十年，对方还办 React Miami、人工智能工程师迈阿密大会，但这些是副业。G2i 的正业是给实验室提供人数据和计算机使用基础设施，业务从编程延伸到三维模型、STEM 和机械工程。加布用杰文斯悖论（Jevons paradox）解释需求：模型越好、用得越多，要做的事就越多。他给出可公开的规模：去年营收1500万美元，今年预计约1亿美元，没有风险投资，已经盈利，并认为明年「很容易再翻三倍」。客户是大约五到六家前沿实验室，其他实验室也会按自己融到的钱来买不同体量的数据。他透露一个外界不太知道的情况：真正拥有非常成熟内部人数据体系（基础设施和团队）的实验室其实只有一家；近来实验室内部对接研究者和供应商的能力在增强，同时因为评测变难，合作正从现成数据包转向需要从指令往下一起迭代的伙伴关系。"}, {"id": "s2", "title": "从6000名中级标注员到职员级工程师：人数据怎么变了", "start_sec": 164, "summary": "斯维克斯对比了大家熟悉的人类反馈强化学习（RLHF）时期：标注员常常在尼日利亚等地比较「哪段更好读」，模型因此一度很爱用 delve 这类词。加布说行业每六个月就是一次大变。2023到2024年风起时，一个项目上可以看到6000名中级工程师，更像零工，薪水并不特别高。去年和今年则要职员级工程师，做复杂的数据集和「品味」工作，项目形态不再是那种超大规模。机器人等领域的采集量极大，质量差距和细微差别又像从头开始。他批评 SWE-bench 和 SWE-bench Pro 从一开始指令就不好、漏洞很多。斯维克斯补充：尽管 SWE-bench 曾是业界顶尖评测一年多，它其实是本科项目，还是作者发表的第一篇论文；提示和指令里甚至写了该怎么修这个漏洞，作为评测起点并不理想。加布认为能火不一定等于质量高，不过以本科项目而论已经很强，后来业界补上了验证。实验室的研究者往往陷在自己的问题里，G2i 的位置是把研究带上桌、帮他们看到自己圈子以外的缺口。"}, {"id": "s3", "title": "从招聘业务长出来：任务、种子数据和验证器", "start_sec": 319, "summary": "斯维克斯指出 G2i 来自招聘业务，本来就要找到优秀工程师，只是这些人现在做的不是生产项目，而是强化学习环境或数据集。加布同意这是自然演化：握手网（Handshake）等面向 STEM 博士的招聘市场增长并不快，后来也被实验室找上门，大约五家同行差不多同时转向。把网络里最强的人经营好的公司，今天比两年前更占优。斯维克斯本人大约十年前就是通过 G2i 的 React 圈子认识加布的。他们仍保留招聘市场，但已经很小，几乎全部面向实验室。强化学习环境和生产软件有很多相反的做法：除了功能或整仓代码，还要有验证器、任务和放进去的种子数据。加布再次强调那条原则——任务太难变成评测，太容易没有价值，要刚好比模型今天的能力远几步。这既是科学也是艺术，好比从一次只打一桌扑克改成同时打四五桌；他们正在训练一些世界级工程师做这件事，因为这些人以前没做过。未来一到两年的重点，就是把职员级工程师训练到能搭建强化学习环境。"}, {"id": "s4", "title": "怎么筛选「会用智能体」的工程师，推荐费200到500美元", "start_sec": 484, "summary": "在强化学习环境这一侧，本质仍是软件开发，但他们要找已经「吃透智能体」（agentically pilled）的人，否则做不快。测验一直在变：他们有多智能体编排平台 ORC（orc.ai），用来做自己的软件开发工厂，也自动跑安全等事务；脚手架能覆盖很多，仍要另外约30%的人来收尾。早期做法是坐在旁边看对方如何用智能体写代码并追问。加布说三个月前的标准今天可能已经过时，所以大量靠推荐，希望人第一天就能跟上速度。推荐费是200到500美元作为感谢；他们买原始数据给实验室时也会用类似机制。更早的面试会讨论生产应用和强化学习环境的差异，让候选人在电话里做系统设计、设计一个功能，如果30分钟内还理不清该怎么改，就不合适。数据创作一侧会做大规模培训：做出达到质量线的任务才付钱，过不了就停；考察的是标注思路、问题设计和迭代，最终还是「能不能做出来」，就像十年前前端圈不该只考算法。许多工程师后来成为全职组长；工程团队几乎都是近一两年先做项目再进来的，工程副总裁也是推荐来的，先以工程经理身份进具体项目。双方都承认「我们在帮助取代我们自己」，但工作只会更复杂：他举例说 Anthropic 认为 GitHub 不够用，要自己重做。看过「香肠怎么做」之后，后训练也不再那么神秘。工程师会留下、会成长。"}, {"id": "s5", "title": "实验室怎么买数据：没有招标，要的是品味和伙伴", "start_sec": 744, "summary": "买方侧没有竞争性招标，和一般企业正好相反。财富100或财富50的采购顺利也要6到12个月，很多超过12个月，所以他很不喜欢「人工智能转型」这个词——他们往往来不及引入对的供应商，也不一定知道自己要什么，预算也不一定够。实验室则不同：只要你有他们想要的东西，流程短得多，甚至可能拿出几百万美元的额度，几乎像零钱，用来做试点；再大的实验室也能很快行动。一位研究人员可以在60秒内花掉1000万美元，这在非风投、非实验室背景的人看来很惊人，但每天都在发生。一年半前实验室要的是体量和正确率，要看评测上涨；现在更多要行为、品味和差距分析，要的是伙伴。他以 Opus 的精致程度对比其他模型，并说跟这些实验室深聊会感到思考方式不同。市场上卖公司原始数据的供应商很多，但真正能在编程、知识工作等三四个领域做到顶尖、且总可寻址市场在100亿到150亿美元以上的并不多。实验室会按「框架」找人：需要律师就找固定那几家。加布把选供应商比作剪头发：剪得好通常不会换，除非你搞砸，或有人长期用更好的质量而不是只靠便宜20%来挖走客户。搞砸往往出在安全：一个项目可能有500人，漏斗里仍可能经过6000人，要问有多少来自朝鲜、供应链出过什么问题、首席信息安全官是否够强、训练材料或指令有没有外泄、同一批人是否同时给竞争对手做项目。这类事已被曝光，但当事人不一定彻底失去地位，因为能替换的人不多。超过10亿美元规模的公司大概只有两三家，其余都在10亿美元以下。"}, {"id": "s6", "title": "市场会有多大：更贵、更细，以及每家财富500强里的新实验室", "start_sec": 984, "summary": "只有大约五家客户，这门生意的总市场和经常性收入还不好说。加布承认「现在下结论还太早」，但仍愿意猜：一种看法是未来几年会越来越贵，增长空间很大；另一种看法是即使暂时用不上，人们也在囤数据。他再次提到杰文斯悖论：电有过需求饱和的阶段，直到这轮人工智能才被重新推高，但智能不是那样，人们会一直要更多。即使某个评测已经做对，后面还有更长周期、更深、更具体也更贵的问题，比如模型要如何帮助移居火星。机会仍在实验室一侧。他打了个比方：去洛杉矶随便拉个人问「你的电影是什么」，多数人都答得出来；问实验室的研究者「你想做什么创业公司」，他们也都有想法，所以会看到更多新实验室（neo labs），以及更多针对某个痛点做垂直化工具支架（harness）的创业公司。杠杆会继续往上走。最大的数据供应商把赌注押在企业：每家公司都会需要自己的智能，又没有时间和金钱全部自建，于是要人帮忙买数据、建数据集，做实验室在做的整套事。他笑称，未来每家财富500强里都会出现一堆内部的新实验室。"}, {"id": "s7", "title": "货架数据可以卖给对手，自建则要扛下数千人的复杂度", "start_sec": 1125, "summary": "斯维克斯以为买方都会要求独占，加布直接说并非如此。有些实验室不但接受、甚至预期你把同一份数据再卖给别人，因为这样他们能拿到更低价：卖给四家的货架数据更便宜，只卖给一家的独占数据更贵。斯维克斯担心这会削弱自己的竞争优势，加布说他们并不总是在乎——向老板汇报时，更常被问的是这笔预算能做多少；真正在乎壁垒的主要是前一两名，其他实验室的心态他并不确定。货架、可打包、可到处卖，几乎仍是主要生意方式，只在更垂直的需求上开始转向定制。那为什么还要找外部、而不是花到一定程度就自建？他澄清：他前面说的那家「更成熟」的实验室，成熟的是供应商管理和基础设施，并不是把全部数据生产收回去；这往往来自首席执行官给了数据「空白支票」，也真正理解数据有多重要。另一家刚融到钱的实验室，六个月前还很缺钱，现在一切都在变，没有数据就做不出好模型。不愿自建更主要是杠杆和复杂度，而不只是财务开销：如果对方知道最终客户是某几家实验室，诉讼会非常多；现在用生成式预训练变换模型（GPT）可以很快写出看起来像样的威胁函，即使还不是正式起诉，也会耗律师时间。若一个月要对接6000人，再乘12个月，两年再放大一百倍，知识产权和编制压力会叠在一起。有些实验室试过更小的内部团队，后来几乎都解散了——裁300人已经不好看，只是还没到3000人。"}, {"id": "s8", "title": "后训练变厚，闲置算力倒逼买现货，按平均处理时间计价", "start_sec": 1336, "summary": "斯维克斯观察到后训练已经从薄层变成厚层，有时后训练花掉的浮点运算次数比预训练还多，也因此更需要数据。他把人数据比成一条缩放律：数据开支大约从算力总预算的2%到3%升到4%到6%，他甚至可以一本正经地论证到50%，因为更好的数据能少浪费算力。加布则补充了时间约束：前一晚晚宴上有实验室对他说，算力闲置本身就是在燃烧，所以必须立刻拿到当下能拿到的最好结果；好坏之间他们会权衡，并不总是「最好」，有时是「够好」。这也解释了为什么数据采购在加快：算力已经在那里，他们发现数据不够用。但要做对，就不能隔夜赶工——除非已有货架存货，否则他没法下周五就交付一千个长周期数据单元，而货架货又没那么对准该实验室自己的缺口。所谓「单元」归根结底是一条任务，也可以是标注。斯维克斯以自己做前沿代码任务的经验问：一条任务可以非常大，难度、上下文、评分细则数量差很多，有时一条任务有上百条细则，做两周和做一天的人如果都算「一单元」并不公平。加布给出计价口径：平均处理时间（AHT）。若职员级软件工程师时薪250美元、花10个小时，这通常就是长周期任务，中间还有很多迭代，不能随便丢掉。交付时大约80%到90%可以直接说「这批是好的」，大约10%要打回返工，所以是真正的伙伴关系，很难只把数据扔给供应商就结束。"}, {"id": "s9", "title": "公司原始数据成了2026年主题，濒死创业公司也能卖吗", "start_sec": 1494, "summary": "在原始数据这一侧，加布说自己处在「地面零点」，也喜欢听别人讲「我做成了一笔100万美元的原始数据生意」。来源可能是有50年历史的化工公司，也可能是一家用日历和克拉维约（Klaviyo）的小型美妆公司；他认为这会成为2026年的主题。斯维克斯追问：如果自己有一家正在死去的 Y Combinator 创业公司，要不要把 Slack 和邮件卖掉？加布说应该卖，但体量要够才有吸引力。三四个月前几乎什么都有人收，现在至少要有数个太字节的数据，团队最好超过10人。计算机使用容易在跨系统的近似重名上失败，例如 Slack、邮件和 HubSpot 里两个非常接近的名字；到了第三个环境，模型就会把人搞混。反过来，如果同一项目同时出现在 GitHub、Linear 和其他地方，这种跨系统的连贯性，再加上语言本身，才是实验室真正想要的。同一邮箱用在各处或许有帮助，但50人的公司会比3人的更有价值。斯维克斯开玩笑说要不要把员工屏幕全录下来当数据卖，以解决计算机使用；加布笑着说这只是其中一个层次，问题要复杂得多。已有创业公司开始每天从自己公司里抽数据，用来训练自己的智能或对外出售。讨论一旦落到拍字节级数据和强化学习环境的巨大表面，就会非常复杂。即使最好的模型也在变强，但仍然偏慢。"}, {"id": "s10", "title": "明年热门：机器人、三维世界模型，以及软件之外的工程", "start_sec": 1664, "summary": "临近收尾，斯维克斯请加布预测明年上半年，以及更远一点的热门领域。加布首先点了机器人和三维模型、三维世界模型。他对比时间尺度：三年前这个行业里，有些工作还能签三到六个月的合同；现在再谈六个月，别人会笑话你，因为时间视野已经变了。但机器人和三维世界模型今天仍可以签六个月合同，说明这里还有很大增长空间。法律和金融也还有空间，计算机使用同样远没做完。整体偏弱的，是三维、CAD、机械工程，以及一切非软件的工程活动；他预计造房子、建筑这类事会逐渐站住。斯维克斯补上芯片设计：芯片更偏形式化可验证，有 Verilog 这类专用语言，模拟芯片也在升温，他自己在这个方向有投资。加布还提到，他们有一家控股公司，正在看一位研究者的项目：挑战现有架构，希望把推理成本砍掉约50%，数据损失大约只有1%。这类对现状更正面的挑战，他认为明年会更多，但能不能做成另说——已经有人试过。接下来两人将在四月的人工智能工程师迈阿密大会继续合作。"}, {"id": "s11", "title": "G2i 与 ORC：他们自己用的多智能体操作系统", "start_sec": 1830, "summary": "斯维克斯请想加入专家网络、或想向他们买数据的人去找入口，加布给出的地址是 g2i.ai；若要看面向企业、军方和政府的编程多智能体编排平台，则是 orc.ai。这是本集赞助方的导流，正文里已标为广告省略。随后的产品讨论保留：他们每天都用 ORC，也把它当作自己的数据基础设施底座，但不愿称之为「软件工厂」，而说它「就是操作系统」。有人把很多产品都叫操作系统，加布认为要看谁真能做到。西奥（Theo）曾介绍几位参与创建的工程师给他，加布说从未见过类似的东西。软件工厂只是第一个用例，已有公司拿它处理安全问题，军方也有意向，石油和天然气行业在谈多种需求。企业级要的不是一个路由器，而是更好的多模型协作方式。SDK 用 Rust 写成，可在各处托管；他拿 React 作比，说这是一套更有主张的框架，把多人协作、对抗式治理和智能体之间的通信先管起来，其余则留给使用者在自己的环境里决定。两人约定下周再聊，并对加布来到节目表示感谢。"}], "paragraphs": [{"start_sec": 0, "type": "text", "speaker_id": "gabe", "section_id": "s1", "zh": "如果把任务出得太难，它们就变成评测了；出得太容易，又没有价值。所以难度要刚好合适：只比模型今天会的远几步，这样才训练得动，而且能高效地训练。"}, {"start_sec": 15, "type": "text", "speaker_id": "swyx", "section_id": "s1", "zh": "我们现在在人工智能工程师代码大会（AI Engineer CODE）现场。这是今天第一场播客，嘉宾是 G2i 的首席执行官加布·格林伯格（Gabe Greenberg）。"}, {"start_sec": 19, "type": "text", "speaker_id": "gabe", "section_id": "s1", "zh": "很高兴来。一直都很愉快。"}, {"start_sec": 22, "type": "text", "speaker_id": "swyx", "section_id": "s1", "zh": "这是人工智能工程师大会第一次和外部伙伴 G2i 联合主办。你们做得非常好，和你们团队合作是一件很愉快的事。我认识你大概有十年了。你们还办 React Miami、人工智能工程师迈阿密大会，现在又和我们一起办这场代码大会。不过这些其实是你们的副业。G2i 到底是做什么的？"}, {"start_sec": 45, "type": "text", "speaker_id": "gabe", "section_id": "s1", "zh": "我们做人数据和计算机使用（computer use），给实验室搭建训练模型用的基础设施。从编程到计算机使用都有，现在也扩展到三维模型、STEM、机械工程这些方向。对更好模型的需求非常大。这里很像杰文斯悖论（Jevons paradox）。"}, {"start_sec": 72, "type": "text", "speaker_id": "swyx", "section_id": "s1", "zh": "对，用得越多，就越会发现新的用途，然后需求继续涨。有哪些可以公开拿出来说的规模数字？"}, {"start_sec": 81, "type": "text", "speaker_id": "gabe", "section_id": "s1", "zh": "去年我们做了1500万美元。今年大概会到1亿美元，没有风险投资。"}, {"start_sec": 89, "type": "text", "speaker_id": "swyx", "section_id": "s1", "zh": "天哪。"}, {"start_sec": 90, "type": "text", "speaker_id": "gabe", "section_id": "s1", "zh": "而且是盈利的公司。我觉得明年很容易再翻三倍。这是一个非常有意思的问题。"}, {"start_sec": 98, "type": "text", "speaker_id": "swyx", "section_id": "s1", "zh": "你们只卖给前沿实验室吗？有没有非前沿的实验室？这个市场到底是什么样的？"}, {"start_sec": 105, "type": "text", "speaker_id": "gabe", "section_id": "s1", "zh": "就是前沿实验室。"}, {"start_sec": 107, "type": "text", "speaker_id": "swyx", "section_id": "s1", "zh": "所以大概只有五个客户？"}, {"start_sec": 108, "type": "text", "speaker_id": "gabe", "section_id": "s1", "zh": "大概五到六个客户。但你会看到其他实验室也开始进来：那些还不是最前面两三名的实验室融到不同规模的钱，就能买不同体量的数据。有一件事外界不太知道，我不会讲到具体名字：真正拥有非常成熟的内部人数据体系的实验室，其实只有一家，包括基础设施和内部团队。最近我看到实验室内部在变，他们怎么对接自己的研究者、怎么对接供应商，都在成长。过去很多是现成数据。现在有一些转向伙伴关系的迹象，因为评测越来越难，你必须从指令开始一路迭代，才能把数据做对。"}, {"start_sec": 164, "type": "text", "speaker_id": "swyx", "section_id": "s2", "zh": "这也是我一直在观察的事。很多人熟悉的是人类反馈强化学习（RLHF）时期的人工标注：大多是请尼日利亚等地的人判断「这段是不是比另一段更好读」，他们会选某些词，比如 delve，这就是模型曾经很爱用 delve 的原因。人数据后来是怎么变的？现在大家到底要什么？"}, {"start_sec": 189, "type": "text", "speaker_id": "gabe", "section_id": "s2", "zh": "每六个月就是一次大变，模型本身也是这样。2023、2024年这件事真正起飞时，你会看到一个项目上有6000名工程师，而且是中级工程师，薪水并不特别高，更像零工。快进到去年和今年，你真正要找的是职员级（staff-level）工程师。这是非常复杂的数据集建设，里面有品味工作，也不再是那种超大规模的项目了。形态已经变了。再往前看机器人这类方向，数据采集量极大，几乎又是从头开始。中间是质量差距，是细微差别，也是你帮忙做过的那些评测。评测在变好，大家也更会做了。你看 SWE-bench 或 SWE-bench Pro，从一开始指令就不好，里面有很大的空洞。"}, {"start_sec": 253, "type": "text", "speaker_id": "swyx", "section_id": "s2", "zh": "很多人不知道，SWE-bench 虽然当过一年多的业界顶尖评测，其实是一个本科项目。"}, {"start_sec": 263, "type": "text", "speaker_id": "gabe", "section_id": "s2", "zh": "我以前不知道，但听起来完全说得通。"}, {"start_sec": 267, "type": "text", "speaker_id": "swyx", "section_id": "s2", "zh": "那几乎是作者发表的第一篇论文，却就这样火了。"}, {"start_sec": 270, "type": "text", "speaker_id": "gabe", "section_id": "s2", "zh": "对，因为一件事只要跟的人够多，不一定要足够好，也能先得到关注。"}, {"start_sec": 277, "type": "text", "speaker_id": "swyx", "section_id": "s2", "zh": "当然，这仍是我见过最强的本科项目之一。"}, {"start_sec": 280, "type": "text", "speaker_id": "gabe", "section_id": "s2", "zh": "对，但还是需要大量验证。在那个时间点可以理解；可当你作为评测，把提示和指令写到「这个漏洞该怎么修」那种程度，起点大概就不会太好。后来整个行业把它弄清楚了。前沿之所以有意思，是因为研究者太专注于自己手头的事，他们需要外面的视角。这就是我们进来的位置。我们带到桌上的不只是人，还有研究，帮他们找到缺口，跳出自己那个非常紧的圈子。"}, {"start_sec": 319, "type": "text", "speaker_id": "swyx", "section_id": "s3", "zh": "有一点我想提：你们是从招聘业务过来的。某种意义上这是很自然的下一步——你们本来就要招到聪明、优秀的工程师。如果我是这些人类专家里的一员，唯一有趣的差别是：他们现在做的不是生产项目，而是强化学习环境，或是给别人用的数据集。"}, {"start_sec": 353, "type": "text", "speaker_id": "gabe", "section_id": "s3", "zh": "对。很多像握手网（Handshake）那样做 STEM、做博士的地方，增长并不快，他们本身也是某种招聘市场，后来实验室找上了他们。这种事大概在我们这类公司里发生了五家，大家都差不多同时转过来，所以就像你说的，是自然演化。另外，那些把网络和社区里最优秀的人经营好的公司，今天会比两年前更合适。我就是在大约十年前通过 G2i 认识你的，当时我们对谁能进门非常挑剔，标准是 React 圈子里最好的那一档，里面有很多细微差别。现在你进到我们的网络里，招聘市场还在，但已经很小了，几乎全部面向实验室。强化学习环境里有很多反模式：你平时该怎么开发软件，和强化学习环境需要什么、代码质量或环境质量该怎么定义，并不一样。这里有验证器，有任务，还有你放进去的种子数据，层次要多得多。这是一个更有意思、也不一样的问题，不再只是一个功能，或整份代码库。做数据集也一样——任务其实很容易出得太难。"}, {"start_sec": 440, "type": "text", "speaker_id": "gabe", "section_id": "s3", "zh": "你知道这一点。任务太难，就变成评测；太容易，又没有价值。所以要刚好只比模型今天会的远几步，才能训练，而且能高效训练。这既是科学也是艺术。你必须教人们去做，有点像打扑克：以前一次只打一桌，现在网上可以同时打四五桌。我们是在训练一些世界上最好的工程师做这件事，因为他们以前没做过。这就是我们的重点：在未来一到两年这个时间视野里，把职员级工程师训练到能搭建强化学习环境。"}, {"start_sec": 484, "type": "text", "speaker_id": "swyx", "section_id": "s4", "zh": "你们把生意做得很大。我想弄清楚的是：面试时最低门槛看什么？哪些是可以训练出来的？这套机制怎么搭？"}, {"start_sec": 497, "type": "text", "speaker_id": "gabe", "section_id": "s4", "zh": "在强化学习环境这一侧，本质仍是软件开发。我们要找的，是已经吃透智能体的人。"}, {"start_sec": 507, "type": "text", "speaker_id": "swyx", "section_id": "s4", "zh": "明白。"}, {"start_sec": 508, "type": "text", "speaker_id": "gabe", "section_id": "s4", "zh": "如果没有这个，你就做不快。"}, {"start_sec": 509, "type": "text", "speaker_id": "swyx", "section_id": "s4", "zh": "那用什么测验来判断？"}, {"start_sec": 511, "type": "text", "speaker_id": "gabe", "section_id": "s4", "zh": "一直在变，我还得再跟工程团队对一下。我们现在有 ORC，也就是 orc.ai，是我们的多智能体编排平台。我们用它搭建了自己的软件开发工厂，它也会自动跑安全等很多事情。所以这是脚手架，但你仍需要另外那大约30%来收尾。一开始的办法，是坐在旁边看对方怎么用智能体写代码，并问他们在做什么。今天的标准是什么，我说不准，因为三个月前的做法现在可能已经过时了。我们做很多推荐，希望人从第一天起就已经是那个速度。"}, {"start_sec": 552, "type": "text", "speaker_id": "swyx", "section_id": "s4", "zh": "推荐是指：有人把人介绍进你们的网络，你们会付奖金？"}, {"start_sec": 555, "type": "text", "speaker_id": "gabe", "section_id": "s4", "zh": "对。大概200到500美元，当作感谢。买原始数据给实验室时，我们也用类似的做法。实验室的需求非常多。五十多年前也有供应商只服务国际商业机器公司（IBM）一家。我们还会和他们讨论反模式。早期我们会谈生产应用和强化学习环境有什么不同，然后让对方设计一个功能，在电话里讲系统设计。如果30分钟内还理不清该怎么改，那就不是合适的人。我们会从速度这些点往下拆。另一侧是数据创作，也就是训练编程或知识工作所需的原始任务。我们会做大规模培训，最终结果是：你能做出达到我们质量线的任务，就付钱；做不到，就过不了。前面会有很多测试，看他们怎么理解标注、怎么构思问题、怎么迭代。但说到最后，还是你能不能做出来。这让我想起十年前前端圈全在考算法，我们却说：你能不能在前端真正做出东西？现在我们又回到了「你能不能执行」。"}, {"start_sec": 655, "type": "text", "speaker_id": "swyx", "section_id": "s4", "zh": "做产品，而不是刷题，对吧。我觉得这很有意思。另外，这些人会不会积累出一种长期关系？否则会显得很交易性：你请我做一份工，开头挺有意思，但未必能持续。你们的网络里会不会建立起更长的合作？"}, {"start_sec": 674, "type": "text", "speaker_id": "gabe", "section_id": "s4", "zh": "我们很多工程师后来成为全职组长。到目前为止，工程团队几乎所有人，都是近一两年先做项目再进来的。"}, {"start_sec": 687, "type": "text", "speaker_id": "swyx", "section_id": "s4", "zh": "嗯。"}, {"start_sec": 688, "type": "text", "speaker_id": "gabe", "section_id": "s4", "zh": "连我们的工程副总裁也是。他们是被推荐来的，路径不太一样，是先以工程经理的身份进入具体项目，然后成长起来。这里面有饥饿感，也有恐惧：我们都在以不同方式被取代。"}, {"start_sec": 705, "type": "text", "speaker_id": "swyx", "section_id": "s4", "zh": "而你们在帮助取代我们。"}, {"start_sec": 707, "type": "text", "speaker_id": "gabe", "section_id": "s4", "zh": "我们在帮助取代我们自己。"}, {"start_sec": 708, "type": "text", "speaker_id": "swyx", "section_id": "s4", "zh": "我没意见。我们会找到别的工作。"}, {"start_sec": 711, "type": "text", "speaker_id": "gabe", "section_id": "s4", "zh": "但那些「别的工作」会更复杂。比如 Anthropic 会说，GitHub 已经不够用了，那我们就自己重做一套。短时间里我们能做的事多得多；如果时间很充足，就能做更复杂、也希望更有用的东西。所以他们会留下，会成长。当你看到香肠是怎么做出来的，后训练也就没有那么神秘了。"}, {"start_sec": 742, "type": "text", "speaker_id": "swyx", "section_id": "s5", "zh": "很有意思。我还想弄清买方这一侧。他们找上门时到底要什么？会不会有竞争性的招标？还是更像先做一次试跑，做好了才有资格接下后面真正大的单子？"}, {"start_sec": 764, "type": "text", "speaker_id": "gabe", "section_id": "s5", "zh": "没有竞争性招标。这和一般企业正好相反。先说企业。如果你要进财富100或财富50，采购流程顺利也要6到12个月，很多要12个月以上，光是谈话就这么久。所以所谓的「人工智能转型」——我其实很不喜欢这个词，但他们就这么叫——实际上并没有发生。他们来不及把对的供应商引进来，也不一定知道自己要什么，也不一定有那么大的预算。"}, {"start_sec": 797, "type": "text", "speaker_id": "gabe", "section_id": "s5", "zh": "实验室不一样：只要你有他们想要的东西，流程会短得多。他们可能有几百万美元的额度，几乎像口袋里的零钱，用来做试点。即使是很大的实验室，行动也可以很快。他们习惯超大额交易。一位研究人员可以在60秒内花掉1000万美元。如果你不是从风投支持的、实验室那样的世界里出来的，会觉得很震惊，但这每天都在发生。"}, {"start_sec": 830, "type": "text", "speaker_id": "gabe", "section_id": "s5", "zh": "所以这件事发生得很快，也没有招标流程。他们要什么？今天要的是伙伴。一年半前，他们要的是体量和正确率，要看评测往上走，要原始的正确性。现在更多关乎行为和品味。你看 Opus，再和其他一些模型比，精致程度就不一样。"}, {"start_sec": 856, "type": "text", "speaker_id": "gabe", "section_id": "s5", "zh": "如果你和这些实验室深聊，会感到他们思考方式的差别，而且他们一直在挑战自己怎么想。他们要差距分析，要伙伴关系。现实是，现在卖原始数据、卖公司数据的供应商很多，但市场上真正做到顶尖、覆盖编程、知识工作等两三个领域、总可寻址市场在100亿到150亿美元以上的，其实并不多。于是实验室会按自己的框架去找特定供应商做特定的事，就像我需要律师时知道该找谁。"}, {"start_sec": 898, "type": "text", "speaker_id": "gabe", "section_id": "s5", "zh": "这就像剪头发：剪得好，你通常不会换别人。除非你搞砸了，或有人长期用更好的东西把你换掉。他们不是只靠价格挖走客户，而是靠「这个更好」。所以他们愿意为质量付钱。高质量数据现在比省下20%的价格重要得多。"}, {"start_sec": 923, "type": "text", "speaker_id": "swyx", "section_id": "s5", "zh": "有没有可以匿名讲的，别人是怎么搞砸的？能糟到什么程度？"}, {"start_sec": 929, "type": "text", "speaker_id": "gabe", "section_id": "s5", "zh": "你看那些安全问题就知道了。这件事非常容易搞砸，因为这个市场里，即使一个项目上有500人，漏斗里某个阶段仍可能经过6000人。有多少人来自朝鲜？供应链出过多少次问题？你的首席信息安全官有多强？外部发生过哪些攻击？训练材料或指令有没有外泄？是不是有人一边做一个项目，一边给竞争对手做另一个项目？这类事会发生，也被曝光过。但问题在于：他们并不总是会彻底失去地位。"}, {"start_sec": 974, "type": "text", "speaker_id": "swyx", "section_id": "s5", "zh": "嗯。"}, {"start_sec": 974, "type": "text", "speaker_id": "gabe", "section_id": "s5", "zh": "因为还能换上谁呢？能换的并不多。大概只有两三家公司超过10亿美元规模，其他都在10亿美元以下。"}, {"start_sec": 985, "type": "text", "speaker_id": "swyx", "section_id": "s6", "zh": "关于整个市场，你还有什么观察？有人会说：反正只有五个客户，也许就这样了。这里有没有总可寻址市场的问题，有没有经常性收入的问题？还是现在下结论还太早？"}, {"start_sec": 1006, "type": "text", "speaker_id": "gabe", "section_id": "s6", "zh": "正确的答案是：现在下结论还太早。但我愿意猜一猜。"}, {"start_sec": 1009, "type": "text", "speaker_id": "swyx", "section_id": "s6", "zh": "请猜。"}, {"start_sec": 1010, "type": "text", "speaker_id": "gabe", "section_id": "s6", "zh": "一种思路是，未来几年一切都会更贵，你的增长空间非常大。另一种思路是，这些数据供应商的增长里，有一部分来自人们即使暂时不需要也在囤数据。这里又有杰文斯悖论。电曾经到过一个阶段，大家并不那么渴望更多，直到这轮人工智能热潮才被重新推高。但智能不是那样，我们就是会一直要更多、更多、更多。就算某个评测上已经做对了，后面永远还有更长周期、更深、更具体也更贵的问题，比如我们要如何移居火星，模型又该如何为此求解。所以实验室这一侧是有机会的。你要是去问实验室里大多数研究者，就像去洛杉矶街上随便拉个人问「你的电影是什么」，多数人都能答上来。你问他们想做什么创业公司，他们都有想法。所以你会看到更多新实验室。"}, {"start_sec": 1086, "type": "text", "speaker_id": "gabe", "section_id": "s6", "zh": "你也会看到更多创业公司，去做针对某个痛点的垂直化工具支架。我们会继续走到杠杆更高的位置，这让我很兴奋。企业则是一些最大的数据供应商押注的方向。每家公司都会需要自己的智能，又不一定有时间和金钱全部自建，所以他们会需要人帮忙买数据、建数据集，把实验室在做的整套事做一遍。你会在每一家财富500强公司里，看到一堆内部的新实验室。"}, {"start_sec": 1126, "type": "text", "speaker_id": "swyx", "section_id": "s7", "zh": "你刚才说只有一家有比较成熟的内部数据体系。这让我想到：花到一定程度，他们总该收回去自己做吧，他们有内部标准。而且跟你合作的人，显然都会有某种独占条款吧？我请你做的工作，不会希望你转头再卖给别人。"}, {"start_sec": 1143, "type": "text", "speaker_id": "gabe", "section_id": "s7", "zh": "其实并非如此。"}, {"start_sec": 1145, "type": "text", "speaker_id": "swyx", "section_id": "s7", "zh": "展开说说。"}, {"start_sec": 1147, "type": "text", "speaker_id": "gabe", "section_id": "s7", "zh": "有些实验室不但可以接受你把数据再卖给别人，甚至预期如此，因为他们能拿到更低的价格。如果你把货架数据卖给四家，他们付的就更少；如果你只卖给一家、而且是独占，他们就要付得更多。"}, {"start_sec": 1159, "type": "text", "speaker_id": "swyx", "section_id": "s7", "zh": "可那样我就不再有竞争优势了。"}, {"start_sec": 1161, "type": "text", "speaker_id": "gabe", "section_id": "s7", "zh": "但他们并不总是在乎。因为这件事在向老板汇报时会被冲淡：我有这么多预算，能做这么多事。竞争优势主要只在最前面的一两名那里成立。其他实验室怎么想，我并不确定。所以货架销售几乎是主要生意方式：大家知道它是打包好的，可以卖到任何地方。我会说这是主流模式，只有到更垂直、更小众的需求时，才开始转向。"}, {"start_sec": 1197, "type": "text", "speaker_id": "swyx", "section_id": "s7", "zh": "如果我处在那个位置，我不会希望开放人工智能公司（OpenAI）从我请你做的事情里受益。这很直接，你们会因此收得更贵，我能理解。我也觉得这会越来越成为知识产权。到了某一步，他们会想自己建。所以到底难在哪里？他们为什么不把数据能力收回到内部？"}, {"start_sec": 1219, "type": "text", "speaker_id": "gabe", "section_id": "s7", "zh": "真正把数据生产全部建在内部的，并没有。我前面说的那一家，更成熟的是供应商管理和基础设施，比其他实验室更完整，也有实验室在跟进，但那是流程问题。这往往来自首席执行官给出数据的「空白支票」，并且理解数据有多重要。再看另一家刚融到钱的实验室，我在公开场合和里面的人坐下聊天，对方说：我们现在钱很多，六个月前还没有，这一切正在改变一切。没有这些，你就做不出好模型，效率也不在。"}, {"start_sec": 1259, "type": "text", "speaker_id": "gabe", "section_id": "s7", "zh": "他们没有内部团队，原因更多是开销，而且我指的甚至不是财务开销，而是杠杆。你在人数上是被压过的。想象一下，如果那些人知道最终客户是某几家实验室、并且是直接为他们工作，你会收到多少诉讼。尤其现在有了生成式预训练变换模型，你可以对几乎任何人提起诉讼，只要打出那些字，看起来就会很像样。"}, {"start_sec": 1286, "type": "text", "speaker_id": "swyx", "section_id": "s7", "zh": "我收到过威胁函。还不算诉讼，但已经在消耗律师时间，非常烦人。"}, {"start_sec": 1291, "type": "text", "speaker_id": "gabe", "section_id": "s7", "zh": "那如果你一个月要对接6000人呢？再乘12个月呢？再把这个数在两年里放大一百倍呢？他们在知识产权上已经有够多麻烦，编制往上走也有够多麻烦，不会再想要这些开销和复杂度。复杂度已经够了。和这么多个人打交道极难。有些实验室试过更小的团队，差不多也就这样。后来这些人几乎都会被裁掉，因为又发生了别的事。这在公关上并不好看，但那是300人，不是3000人。"}, {"start_sec": 1329, "type": "text", "speaker_id": "swyx", "section_id": "s8", "zh": "我之后也许会放一些图来支撑这一点。我很关心的是：大家在后训练上的投入正在大幅增加。它从前是薄薄一层，现在非常厚。有时你花在后训练上的浮点运算次数，比预训练还多。这也需要更多数据，这就是你们进来的位置。如果把人数据也看成一条缩放律，问题就是：你的算力开支是多少？其中百分之多少是数据？如果数据更好，算力会有效多少？"}, {"start_sec": 1365, "type": "text", "speaker_id": "swyx", "section_id": "s8", "zh": "我看到的答案似乎是：数据开支从整个算力预算的大约2%到3%，升到了4%到6%。而且我完全可以一本正经地论证到50%。只要数据更好，你需要浪费的算力就会更少。"}, {"start_sec": 1381, "type": "text", "speaker_id": "gabe", "section_id": "s8", "zh": "但与此同时，我昨晚在我们那场晚宴上和一家实验室聊过。他们说，说到底，算力闲置在那里，本身就是在燃烧。所以必须立刻拿到当下能拿到的最好结果。好、更好、最好，并不总是「最好」。有时是「够好」。"}, {"start_sec": 1400, "type": "text", "speaker_id": "swyx", "section_id": "s8", "zh": "明白。"}, {"start_sec": 1401, "type": "text", "speaker_id": "gabe", "section_id": "s8", "zh": "所以他们在和时间约束做权衡。"}, {"start_sec": 1402, "type": "text", "speaker_id": "swyx", "section_id": "s8", "zh": "这也解释了他们为什么把数据采购抬得这么快：算力反正已经在那里，他们发现自己正在把数据用完，而你们在帮他们找到更多数据。这说得通。"}, {"start_sec": 1413, "type": "text", "speaker_id": "gabe", "section_id": "s8", "zh": "而且要做对，就不能隔夜现做。我没法下周五就交付一千个长周期数据单元，除非你已经有货架存货。而这又回到刚才说的：货架货没那么对准他们自己的缺口和具体需求。"}, {"start_sec": 1425, "type": "text", "speaker_id": "swyx", "section_id": "s8", "zh": "顺便问一下，你们是这样计价的吗？你说的「单元」是什么？"}, {"start_sec": 1430, "type": "text", "speaker_id": "gabe", "section_id": "s8", "zh": "数据单元，说到底是一条任务。也可以是标注。"}, {"start_sec": 1436, "type": "text", "speaker_id": "swyx", "section_id": "s8", "zh": "以我做前沿代码任务的经验，一条任务可以非常大。难度、里面有多少上下文、你给它加多少条评分细则，都会差很多。有时一条任务上有上百条细则。如果我做了两周，你做了一天，还都叫「一个单元」，会非常不公平。"}, {"start_sec": 1461, "type": "text", "speaker_id": "gabe", "section_id": "s8", "zh": "平均处理时间，也就是 AHT。计价基本上就是按这个来。如果这要让时薪250美元的职员级软件工程师做10个小时，那大概就是长周期任务，中间还有很多迭代，你也不会想把它随便丢掉。送出去的时候，也许80%、90%可以直接说「这批是好的」，剩下大约10%要返工迭代，然后再送回来。"}, {"start_sec": 1489, "type": "text", "speaker_id": "gabe", "section_id": "s8", "zh": "所以这是持续的、真正的伙伴关系，很难只是把数据扔给供应商。不过在原始数据上，我们处在地面零点。我很喜欢听人说「我做成了一笔100万美元的原始数据生意」。"}, {"start_sec": 1509, "type": "text", "speaker_id": "gabe", "section_id": "s9", "zh": "这里有公司自己的数据：一家有50年历史的化工企业，或一家小型美妆公司，用着日历和克拉维约（Klaviyo）这类工具。我觉得这会成为2026年的主题。"}, {"start_sec": 1520, "type": "text", "speaker_id": "swyx", "section_id": "s9", "zh": "冒昧问一个不一定相关的问题。如果我有一家正在死去的 Y Combinator 创业公司，应不应该直接把数据卖掉？"}, {"start_sec": 1526, "type": "text", "speaker_id": "gabe", "section_id": "s9", "zh": "那要看有多大。"}, {"start_sec": 1531, "type": "text", "speaker_id": "swyx", "section_id": "s9", "zh": "我把 Slack、把邮件都给你。"}, {"start_sec": 1533, "type": "text", "speaker_id": "gabe", "section_id": "s9", "zh": "应该卖。但人数和规模要够，才会有吸引力。"}, {"start_sec": 1540, "type": "text", "speaker_id": "swyx", "section_id": "s9", "zh": "那要多大？"}, {"start_sec": 1541, "type": "text", "speaker_id": "gabe", "section_id": "s9", "zh": "三个月前，什么都可以。四个月前，什么都有人要。现在你至少需要数个太字节的数据，也希望团队超过10人。计算机使用会失败的地方，是跨系统的数据对不上。比如说，Slack、邮件和 HubSpot 里有两个非常接近的名字，到了第三个环境，模型就会把这两个人搞混，把事情做砸。反过来，如果你在 GitHub、Linear 和别的地方都有数据，而且说的是同一个项目，那就非常值钱。这才是他们想要的。"}, {"start_sec": 1578, "type": "text", "speaker_id": "gabe", "section_id": "s9", "zh": "他们希望看到跨多个系统的连贯性，也希望看到语言本身。"}, {"start_sec": 1586, "type": "text", "speaker_id": "swyx", "section_id": "s9", "zh": "如果我在这些系统里用的是同一个邮箱，够不够？"}, {"start_sec": 1589, "type": "text", "speaker_id": "gabe", "section_id": "s9", "zh": "也许有用。但如果你有50个人，会比只有3个人更好。"}, {"start_sec": 1592, "type": "text", "speaker_id": "swyx", "section_id": "s9", "zh": "等等，你这是给我一个创业点子，还是一种很不合适的做法？我是不是该把员工的屏幕全录下来，存起来再当数据卖掉？这样不就能解决计算机使用了吗？"}, {"start_sec": 1607, "type": "text", "speaker_id": "gabe", "section_id": "s9", "zh": "这个我说不准。因为那只是其中一个层次，这里的层次要多得多。"}, {"start_sec": 1613, "type": "text", "speaker_id": "swyx", "section_id": "s9", "zh": "我已经在给自己积累「有毒老板」的名声了，因为我会想干什么就干什么，然后说：这是为了科学。"}, {"start_sec": 1619, "type": "text", "speaker_id": "gabe", "section_id": "s9", "zh": "「为了科学」，这是一切的借口。已经有一些创业公司开始想办法，每天从自己公司里产出数据，用来训练自己的智能，或者拿去卖。计算机使用说起来简单直接，可一旦你想到拍字节级的数据，想到这些强化学习环境覆盖的巨大表面，事情就会变得非常复杂。这很有意思，也会让人头大。即使最好的模型也在变强，但它们仍然偏慢。"}, {"start_sec": 1661, "type": "text", "speaker_id": "swyx", "section_id": "s10", "zh": "对，我们在速度上还有很多可提升的地方。我们得收尾了。如果让你预测明年上半年，或者再远一点：在计算机使用、一般编程任务、金融、科学这些领域里，接下来哪些会是热门方向？"}, {"start_sec": 1683, "type": "text", "speaker_id": "gabe", "section_id": "s10", "zh": "机器人，还有三维模型。这个领域里，三年前你还可以为其中一些工作签三到六个月的合同；现在你要是再谈六个月，别人会笑话你，因为时间视野已经不一样了。机器人和三维世界模型，今天仍然可以签六个月合同，所以这里还有很大增长空间。我觉得法律和金融一侧也还有很多空间。"}, {"start_sec": 1721, "type": "text", "speaker_id": "gabe", "section_id": "s10", "zh": "计算机使用也还有大量空间。整体偏弱的，是三维、CAD、机械工程，以及一切不是软件工程的工程活动。"}, {"start_sec": 1739, "type": "text", "speaker_id": "swyx", "section_id": "s10", "zh": "嗯。"}, {"start_sec": 1740, "type": "text", "speaker_id": "gabe", "section_id": "s10", "zh": "这些会开始沉淀下来，你会开始看到有人用它来造房子，做类似的事。"}, {"start_sec": 1748, "type": "text", "speaker_id": "swyx", "section_id": "s10", "zh": "对，建筑是一方面，CAD 和机械工程也是，很多齿轮要咬合在一起。"}, {"start_sec": 1755, "type": "text", "speaker_id": "gabe", "section_id": "s10", "zh": "还有芯片设计。那里有一整块巨大的空间。"}, {"start_sec": 1759, "type": "text", "speaker_id": "swyx", "section_id": "s10", "zh": "芯片更偏形式化可验证，有 Verilog 这类专用语言。更宽的模拟芯片我知道也在升温，我在那个方向有投资。好，方向确实很多。"}, {"start_sec": 1774, "type": "text", "speaker_id": "gabe", "section_id": "s10", "zh": "而且我觉得，我们会开始看到对现有架构的挑战。我正在看一项投资，我们有一家控股公司，在和一个研究者谈：挑战现有的推理方式，也就是模型如何工作，能不能把推理成本砍掉50%，数据损失大约只有1%。这类事我觉得明年会看到。能不能做成另说，已经有人挑战过了。但会有更正面、更公开的挑战。"}, {"start_sec": 1810, "type": "text", "speaker_id": "swyx", "section_id": "s10", "zh": "好。令人兴奋的事情很多。谢谢你在建设未来，也谢谢你在帮助建设人工智能。下一场我们应该是一起做迈阿密的人工智能工程师大会。"}, {"start_sec": 1822, "type": "text", "speaker_id": "gabe", "section_id": "s10", "zh": "对，四月。"}, {"start_sec": 1823, "type": "text", "speaker_id": "swyx", "section_id": "s11", "zh": "四月。大家可以期待那场活动。另外也给一个行动号召：如果有人想加入你们的专家一侧，或想付钱向你们买数据，该怎么找到你们？"}, {"start_sec": 1835, "type": "ad_omitted", "section_id": "s11", "ad_brand": "G2i / ORC"}, {"start_sec": 1848, "type": "text", "speaker_id": "swyx", "section_id": "s11", "zh": "而且你们自己也在用。"}, {"start_sec": 1851, "type": "text", "speaker_id": "gabe", "section_id": "s11", "zh": "我们每天都在用。"}, {"start_sec": 1851, "type": "text", "speaker_id": "swyx", "section_id": "s11", "zh": "这也解释了你们为什么能这么高产地，给别人做出高质量的环境。"}, {"start_sec": 1854, "type": "text", "speaker_id": "gabe", "section_id": "s11", "zh": "我们自己的数据基础设施，也是建在这上面的。"}, {"start_sec": 1856, "type": "text", "speaker_id": "swyx", "section_id": "s11", "zh": "你们不把它叫做软件工厂。"}, {"start_sec": 1858, "type": "text", "speaker_id": "gabe", "section_id": "s11", "zh": "不叫，因为它是一个操作系统。我们做的就是这个。"}, {"start_sec": 1863, "type": "text", "speaker_id": "swyx", "section_id": "s11", "zh": "人人都说自己是操作系统。"}, {"start_sec": 1865, "type": "text", "speaker_id": "gabe", "section_id": "s11", "zh": "对，每个人都这么说。那就看谁真正能做到。"}, {"start_sec": 1869, "type": "text", "speaker_id": "swyx", "section_id": "s11", "zh": "有些确实是真的。"}, {"start_sec": 1871, "type": "text", "speaker_id": "gabe", "section_id": "s11", "zh": "有一部分是真的。西奥（Theo）介绍了几位参与创建的工程师给我。我从未见过类似的东西，真的没有。有意思的是，我们并没有只把它当成软件工厂来用。软件工厂是第一个用例。已经有公司开始用它处理安全问题，军方也想用它做类似的事，石油和天然气行业在跟我们谈各种各样的需求。你就是需要一种更好的方式来同时和多个模型打交道。在企业级，这已经不只是一个路由器。"}, {"start_sec": 1907, "type": "text", "speaker_id": "gabe", "section_id": "s11", "zh": "而且要有给它们用的软件开发工具包，是用 Rust 写的，可以在各处托管。重点不太一样，不只是可组合的零件。它让我想起 React：更像一套有主张的框架，规定该怎么做多人协作、对抗式治理、智能体之间的通信。这些由我们先管起来，其余的，你在自己的环境里决定怎么做。"}, {"start_sec": 1935, "type": "text", "speaker_id": "swyx", "section_id": "s11", "zh": "太好了。大家可以期待，我们也一定会再聊。"}, {"start_sec": 1940, "type": "text", "speaker_id": "gabe", "section_id": "s11", "zh": "好，下周见。"}, {"start_sec": 1940, "type": "text", "speaker_id": "swyx", "section_id": "s11", "zh": "谢谢你来节目。"}, {"start_sec": 1941, "type": "text", "speaker_id": "gabe", "section_id": "s11", "zh": "好的。"}]}</script>
+<script>
+(function(){
+// Progressive enhancement only. Content is static HTML; every feature is isolated so one failure can't affect others.
+function safe(f){try{f()}catch(e){}}
+var doc=document,root=doc.documentElement,$=function(s){return doc.querySelector(s)},all=function(s){return Array.prototype.slice.call(doc.querySelectorAll(s))};
+function mq(q){try{return !!(window.matchMedia&&window.matchMedia(q).matches)}catch(e){return false}}
+var store={get:function(k){try{return window.localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{window.localStorage.setItem(k,v)}catch(e){}}};
+safe(function(){root.classList.add('js')});
+// theme
+safe(function(){
+ if(store.get('tp-theme')==='light')root.classList.add('light');
+ $('#theme').onclick=function(){var l=root.classList.toggle('light');store.set('tp-theme',l?'light':'dark')}});
+safe(function(){$('#spk').onchange=function(e){var v=e.target.value;
+ all('.turn').forEach(function(t){t.classList.toggle('hide',!!v&&t.getAttribute('data-spk')!==v)});all('.marker-line').forEach(function(a){a.classList.toggle('hide',!!v)})}});
+// progress, back-to-top
+safe(function(){p=$('#prog'),top=$('#top');
+ function onS(){safe(function(){var st=window.pageYOffset||root.scrollTop,mh=root.scrollHeight-window.innerHeight;p.style.width=(mh>0?st/mh*100:0)+'%';top.classList.toggle('on',st>600);})}
+ window.addEventListener('scroll',onS);onS();top.onclick=function(){try{window.scrollTo(0,0)}catch(e){}}});
+// search
+safe(function(){var M=doc.querySelector('.wrap'),marks=[],cur=-1,cnt=$('#cnt'),q=$('#q'),tm;
+ function clear(){marks.forEach(function(m){var t=doc.createTextNode(m.textContent),pa=m.parentNode;pa.replaceChild(t,m);pa.normalize()});marks=[];cur=-1}
+ function go(d){if(!marks.length)return;if(cur>=0)marks[cur].classList.remove('cur');cur=(cur+d+marks.length)%marks.length;var m=marks[cur];m.classList.add('cur');
+  try{m.scrollIntoView({block:'center'})}catch(e){m.scrollIntoView()}cnt.textContent=(cur+1)+'/'+marks.length}
+ function run(){safe(function(){clear();var s=q.value.trim();if(!s){cnt.textContent='';return}
+  var sl=s.toLowerCase(),w=doc.createTreeWalker(M,NodeFilter.SHOW_TEXT,null,false),ns=[];while(w.nextNode())ns.push(w.currentNode);
+  ns.forEach(function(n){var t=n.nodeValue,tl=t.toLowerCase(),i=tl.indexOf(sl);if(i<0)return;var fr=doc.createDocumentFragment(),j=0;
+   while(i>=0){fr.appendChild(doc.createTextNode(t.slice(j,i)));var m=doc.createElement('mark');m.textContent=t.slice(i,i+s.length);fr.appendChild(m);marks.push(m);j=i+s.length;i=tl.indexOf(sl,j)}
+   fr.appendChild(doc.createTextNode(t.slice(j)));n.parentNode.replaceChild(fr,n)});
+  cnt.textContent=marks.length?'':'无结果';go(1)})}
+ q.oninput=function(){clearTimeout(tm);tm=setTimeout(run,200)};
+ q.onkeydown=function(e){if(e.key==='Enter')go(e.shiftKey?-1:1)};$('#next').onclick=function(){go(1)};$('#prev').onclick=function(){go(-1)}});
+})();
+</script></body></html>
