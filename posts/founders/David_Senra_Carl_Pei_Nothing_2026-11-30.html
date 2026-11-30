@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>挑战苹果、打造狂热追随｜佩卡尔（Carl Pei），Nothing</title>
+<style>
+:root{--bg:#0c0a09;--bg-card:#1c1917;--text:#f5f5f4;--text-muted:#a8a29e;--border:#292524;--link:#60a5fa;--tag-bg:#44403c;--tag-text:#d6d3d1;--hl:#854d0e;--shadow:0 1px 2px rgba(0,0,0,.35);--radius:12px;--max:760px}
+html.light{--bg:#f7f5f2;--bg-card:#fff;--text:#1c1917;--text-muted:#78716c;--border:#e7e5e4;--link:#2563eb;--tag-bg:#e7e5e4;--tag-text:#57534e;--hl:#fde68a;--shadow:0 1px 2px rgba(28,25,23,.04)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.8;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:var(--link)}
+.wrap{max-width:var(--max);margin:0 auto;padding:28px 20px 80px}
+header.hero,.card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:28px 24px 22px;box-shadow:var(--shadow);margin-bottom:22px}
+.card{padding:18px 24px}
+.eyebrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.pill{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--tag-bg);color:var(--tag-text);font-weight:500}
+.pill.accent{background:#172554;color:#93c5fd}html.light .pill.accent{background:#eff6ff;color:#2563eb}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 14px;font-weight:700}
+.sub{color:var(--text-muted);font-size:.95rem;margin:0 0 8px}
+.yt-link{word-break:break-all;text-decoration:none;border-bottom:1px solid var(--link)}
+details.meta{margin-top:16px;border-top:1px solid var(--border);padding-top:12px}
+details summary{cursor:pointer;color:var(--text-muted);font-size:.9rem;user-select:none;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▸ ";display:inline-block;transition:transform .15s}
+details[open]>summary::before{transform:rotate(90deg)}
+.meta-grid{display:grid;gap:8px;margin:12px 0 0}
+.meta-row{display:grid;grid-template-columns:88px 1fr;gap:8px;font-size:.88rem}.meta-row dt{color:var(--text-muted)}.meta-row dd{margin:0}
+.intro h3{font-size:.85rem;color:var(--text-muted);margin:14px 0 4px;font-weight:600}.intro h3:first-child{margin-top:0}.intro p{margin:0}.intro ul{margin:0;padding-left:1.2em}
+.verdict{border-left:3px solid var(--link);padding-left:12px}
+.t{color:var(--text-muted);font-variant-numeric:tabular-nums;font-weight:400;font-size:.85em;margin-right:8px}
+.legend{display:flex;flex-wrap:wrap;gap:10px 16px;margin:0 0 22px;padding:0 4px;font-size:13px;color:var(--text-muted)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.legend em{font-style:normal;font-size:11px;margin-left:4px;opacity:.7}
+main.transcript{display:flex;flex-direction:column;gap:14px}
+.turn{display:grid;grid-template-columns:116px 1fr;gap:12px;align-items:start}
+.transcript.plain .turn,.turn.plain{display:block;grid-template-columns:none}
+.transcript.plain .label,.turn.plain .label{display:none}
+.transcript.plain .content,.turn.plain .content{padding:14px 18px;border-radius:12px;background:var(--cbg,rgba(255,255,255,.04));border-left:3px solid var(--c,#3b6ea5)}
+.transcript.plain .content p{margin:0 0 .85em}.transcript.plain .content p:last-child{margin-bottom:0}
+.label{padding-top:10px}
+.badge{display:inline-block;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:8px;white-space:nowrap;max-width:112px;overflow:hidden;text-overflow:ellipsis;background:var(--cbg);color:var(--c)}
+html.light .badge{background:var(--cbgl)}
+.content{background:var(--bg-card);border:1px solid var(--border);border-left:4px solid var(--c);border-radius:var(--radius);padding:14px 18px;box-shadow:var(--shadow);min-width:0}
+.content p{margin:0 0 .85em}.content p:last-child{margin-bottom:0}
+.tag{display:inline-block;font-size:11.5px;line-height:1.4;padding:1px 7px;margin:0 2px;border-radius:6px;background:var(--tag-bg);color:var(--tag-text);font-weight:500;vertical-align:1px}
+.marker-line{text-align:center;padding:4px 0}.marker-line .tag{font-size:12px;opacity:.85}
+footer.note{margin-top:36px;padding-top:16px;border-top:1px solid var(--border);color:var(--text-muted);font-size:.85rem;text-align:center}
+#prog{position:fixed;top:0;left:0;height:3px;background:var(--link);width:0;z-index:50}
+#bar{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--border);display:none;gap:8px;align-items:center;padding:8px 16px;flex-wrap:wrap}html.js #bar{display:flex}
+#bar input,#bar select,button{font:inherit;font-size:13px;padding:4px 10px;border:1px solid var(--border);border-radius:6px;background:var(--bg-card);color:var(--text)}
+button{cursor:pointer}#bar .sp{flex:1}#cnt{font-size:12px;color:var(--text-muted)}
+mark{background:var(--hl);color:inherit;border-radius:2px}mark.cur{outline:2px solid var(--link)}
+.hide{display:none!important}
+#top{position:fixed;right:20px;bottom:24px;width:42px;height:42px;border-radius:50%;display:none}html.js #top.on{display:block}
+@media(max-width:560px){.turn{grid-template-columns:1fr;gap:6px}.label{padding-top:0}.wrap{padding:20px 12px 60px}header.hero{padding:20px 16px}}
+
+
+/* two-layer: summaries → body */
+.summaries{margin:0 0 28px}
+.sum-head{margin:0 0 14px}
+.sum-head h2{font-size:1.15rem;margin:0 0 4px;font-weight:700}
+.sum-hint{margin:0;color:var(--text-muted);font-size:.88rem}
+.sum-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:none}
+.sum-item{margin:0}
+.sum-card{display:block;text-decoration:none;color:inherit;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow);transition:border-color .15s,box-shadow .15s}
+.sum-card:hover{border-color:var(--link);box-shadow:0 0 0 1px var(--link)}
+.sum-top{display:flex;align-items:baseline;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.sum-num{flex:0 0 auto;width:1.6em;height:1.6em;border-radius:50%;background:var(--link);color:#fff;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.sum-title{font-weight:700;font-size:1.02rem;flex:1;min-width:0}
+.sum-go{font-size:12px;color:var(--link);white-space:nowrap;font-weight:500}
+.sum-body{margin:0 0 .7em;color:var(--text);font-size:.95rem;line-height:1.75}
+.sum-body:last-child{margin-bottom:0}
+.body-div{margin:28px 0 12px;padding-top:18px;border-top:1px solid var(--border)}
+.body-h{font-size:1.15rem;margin:0;font-weight:700}
+.body-sec{margin:0 0 22px;scroll-margin-top:56px}
+.body-sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 10px;flex-wrap:wrap}
+.body-sec-head h3{font-size:1.05rem;margin:0;font-weight:700}
+.back-sum{font-size:12px;color:var(--link);text-decoration:none;white-space:nowrap}
+.back-sum:hover{text-decoration:underline}
+
+/* per-speaker colors */
+.spk-0{--c:#3b6ea5;--cbg:#25313f;--cbgl:#e7eef4}
+.spk-1{--c:#c0663a;--cbg:#4a2f21;--cbgl:#f7ede7}
+.spk-x{--c:#78716c;--cbg:#36322f;--cbgl:#efeeed}
+</style></head><body>
+<div id="prog"></div>
+<div id="bar"><input id="q" type="search" placeholder="搜索全文…" size="14"><button id="prev" type="button">↑</button><button id="next" type="button">↓</button><span id="cnt"></span>
+<select id="spk"><option value="">全部发言人</option><option value="senra">大卫·森拉（David Senra）</option><option value="pei">佩卡尔（Carl Pei）</option></select><span class="sp"></span><button id="theme" type="button" title="切换明暗">🌓</button></div>
+<div class="wrap">
+<header class="hero">
+<div class="eyebrow"><span class="pill accent">David Senra</span><span class="pill">2026-11-29</span></div>
+<h1>挑战苹果、打造狂热追随｜佩卡尔（Carl Pei），Nothing</h1>
+<p class="sub">嘉宾：佩卡尔（Carl Pei） · 约 68 分钟（4086 秒）</p>
+<p class="sub">链接：<a class="yt-link" href="https://www.youtube.com/watch?v=pm3fH88zpMQ" target="_blank" rel="noopener">https://www.youtube.com/watch?v=pm3fH88zpMQ</a></p>
+<details class="meta"><summary>元信息 / 字幕说明</summary><dl class="meta-grid"><div class="meta-row"><dt>节目</dt><dd>David Senra</dd></div><div class="meta-row"><dt>发布时间</dt><dd>2026-11-29</dd></div><div class="meta-row"><dt>时长</dt><dd>约 68 分钟（4086 秒）</dd></div><div class="meta-row"><dt>字幕来源</dt><dd>普通 yt-dlp 同时请求官方英文字幕（en）与自动英文字幕（en-orig）；en-orig 成功写出（142384 字节）；官方 en 遇 HTTP 429 未能下载。因此最终来源是 yt-dlp-auto（YouTube automatic en-orig）。本批未使用 cookies，也未使用 browser-cdp。中文为全文翻译并按话题分段；赞助口播已标灰（Ramp、Deel、AppLovin）。说话人按主持/嘉宾问答轮次与自动字幕中的 &gt;&gt; 换人标记推断，并对照节目官网 https://www.davidsenra.com/episode/carl-pei 公开页上带说话人标注的转写（该转写同样由语音识别生成，只作专名与换人校对，不作为字幕来源）。主要 ASR 校正：Deal→Deel；11 Labs→ElevenLabs；existential tread→existential dread；minimum viable negative news→minimum viable nugget of news（公开转写更通顺）；官网转写误作 Steve Jobs and Nextel，按 YouTube 自动字幕与节目页 Books mentioned 校正为杰弗里·凯恩（Geoffrey Cain）《史蒂夫·乔布斯在流放中》（Steve Jobs in Exile）；the first 50 years 校正为大卫·波格（David Pogue）《苹果第一个五十年》（Apple: The First 50 Years）；Hynix 写为海力士（SK Hynix）；Router 为 Ramp 的模型路由产品，不是网络路由器。</dd></div><div class="meta-row"><dt>视频 ID</dt><dd>pm3fH88zpMQ</dd></div></dl></details></header>
+<section class="card intro">
+<h3>一句话概述</h3><p>大卫·森拉采访 Nothing 联合创始人兼 CEO 佩卡尔（Carl Pei）。从 2007 年 17 岁前往中国南方、在 eBay 卖 MP3 讲起，到一加（OnePlus）用「砸旧手机换邀请」在两年半里做出约 10 亿美元国际销售、几乎零市场费用，再到 2020 年 30 岁离职创办 Nothing：富士康拒绝后从耳机起步，先做设计书再做产品，并坦陈晚三个月采购内存损失约 1 亿美元。对话还覆盖即将到来的人工智能硬件周期、把子品牌 CMF 做成「印度的苹果」，以及他坚持亲自接收每一笔公司开支邮件、「感受付钱的痛」。</p>
+<h3>核心要点</h3><ul><li>2007 年 17 岁第一次去华南：刚卖掉一个日本动漫网站收回约 4000 美元；在电脑城进 MP3/MP4，经 eBay 和自有网站卖到欧美，每个月仅上架费就要约 3000 美元，第一次大约待了 11 个月。2011 年因给魅族（Meizu）做了约 7 万用户的粉丝站，被对方 CEO 请回中国做国际化，随后进入 OPPO；2013 年底一加在 OPPO 体系内成立。</li><li>一加 1 用邀请制起步：先找 100 个愿意砸掉苹果/索尼/三星手机的「英雄」，邀请本身在 eBay 上被炒到约 400 美元。直销砍掉中间商后，高性能手机卖 350–400 美元，对标三星旗舰约 600–700 美元。他 24 岁接手国际业务，第一年国际团队营收 2 亿美元且盈利，中国团队 1 亿美元；两年半国际销售约 10 亿美元，几乎没有市场费用。</li><li>硬件创业必须制造「非理性热爱」以降低资本成本，否则创始人会被稀释殆尽。他以马斯克时期特斯拉散户推高估值为例：即便对手效率是你的两倍，只要你的资本成本低四倍，你仍能赢。2020 年在斯德哥尔摩约 8 周完成 700 万美元种子轮，只要创始人朋友、不要机构；肯特那位 YC 好友在没有商业计划书的情况下拿了约 350 万美元。富士康因「跟创业公司合作总是亏钱」拒绝后，Nothing 先做耳机 Ear 1，卖出 56 万副才打开手机供应链。</li><li>内存价格约一年涨到八倍（单机从 20 多美元到约 140 美元）。因顾虑「看起来像在做内存交易」晚买了三个月，损失约 1 亿美元；仓库里曾有近 8000 万美元内存库存，当年四次提价，售价几乎翻倍。他引用海力士 CEO 的判断：这种情况可能持续到 2030 年，智能手机出货量今年或比去年低约 20%。他想靠创新（智能体拥有整机权限后的新交互）和印度市场走出去，并把子品牌 CMF 做成更独立的「印度的苹果」。</li><li>小公司要找大公司做不到的事：他亲自在 Instagram 出镜回应评测，并认为三星的职业经理人 CEO 做不到这一点。对标是 MrBeast 的内容数据和乔布斯的产品细节——他真正爱上苹果，是因为初代 iPad 控制中心里拉丝金属音量条会随平板倾斜而转动。公司每一笔开支（包括员工 40 美元的健身费）都会抄送邮件给他，他手动清理，「感受付钱的痛」；并引用格雷厄姆：市场短期是投票机、长期是称重机，没有运营卓越就活不到被称重的那天。</li></ul>
+<h3>值得看 / 可跳过</h3><p class="verdict">值得看：关心消费电子、品牌狂热、硬件供应链和创始人如何活下去的人，约 68 分钟，数字、决策和取舍都很具体。可跳过：完全不关心手机或消费硬件的人；中途 Ramp（含 Router）、Deel、AppLovin 口播可跳过。</p>
+<h3>适合人群</h3><p>消费电子与硬件创业者、品牌与增长从业者，以及关心如何在苹果生态之外做出真正差异的听众。</p>
+</section>
+<nav class="summaries" id="summaries">
+<div class="sum-head"><h2>逐段总结</h2><p class="sum-hint">点某一段可跳到下方对应原文</p></div>
+<ol class="sum-list">
+<li class="sum-item">
+<a class="sum-card" href="#sec-s1">
+<div class="sum-top"><span class="sum-num">1</span><span class="sum-title">17 岁去中国卖 MP3</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">佩卡尔（Carl Pei）说自己去过中国两次。第一次是 2007 年高中毕业后，从斯德哥尔摩前往华南：父亲和报纸都在说中国经济增长很快，他想亲眼看看，也说不出一份计划。他刚卖掉一个日本动漫网站，收回约 4000 美元，父母拦不住。他在电脑城砍价买入 MP3、MP4 和带屏幕的播放器，运回出租屋自拍功能视频，再通过 eBay 和自己的网站卖到欧美；一名瑞典朋友后来过来帮他做客服，这件事做了将近一年。他印象最深的课是「你可以直接去做」：当时每个月仅 eBay 上架费就要约 3000 美元，对 17 岁的他已是大钱，但父母认为这不是正经工作，他不太情愿地回瑞典读书。第一次大约待了 11 个月。<br>第二次是大学期间。他在网上结识同样想创业的朋友，其中一位比他年轻、曾住在英国肯特（Kent）的乔希（Josh）于 2011 年成为当时 Y Combinator 最年轻的入选创始人，激发他准备申请 YC。他回瑞典读了商学院，又跑去工学院学编程。就在这时，他接到中国早期智能手机公司魅族（Meizu）CEO 的电话——他曾给魅族做粉丝站，做到约 7 万用户，连《洛杉矶时报》采访时都由他这个粉丝对外发言。他选择了这份「已经有把握」的邀请，而不是去赌 YC 申请。2011 年他第二次赴华，先在魅族、后进入 OPPO，在中国待了约十年。直到 2013 年底，作为 OPPO 体系一部分的一加（OnePlus）成立，他才真正走进自己做手机的故事；起步时他并不觉得自己已经准备好当创始人。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s2">
+<div class="sum-top"><span class="sum-num">2</span><span class="sum-title">一加与砸手机邀请制</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">一加的第一款产品是手机一加 1（OnePlus One）。公司依托 OPPO 已有的研发平台，一加负责品牌、产品管理和分销，设计由一加自己做，研发成本因此较低；大部分股份仍在集团一方。佩卡尔一开始并不是创始人。当时线下分销仍是主流，高层都围着中国市场转，24 岁的他主动要求接手没人做的国际业务，哪怕只卖掉 1000 台。一年后国际团队做到 2 亿美元营收而且盈利，中国团队是 1 亿。两年半里，仅靠邀请制、几乎没有市场费用，国际销售约 10 亿美元。<br>做法带有《搏击俱乐部》式的「向现状宣战」色彩：先选出 100 个愿意砸掉苹果、索尼或三星手机的「英雄」，公开他们的用户名并赋予其第一批邀请的分享权，私信被求邀请的人刷屏，邀请本身在 eBay 上被炒到约 400 美元。直销砍掉中间商后，高性能手机卖到 350–400 美元，而当时三星旗舰约 600–700 美元。佩卡尔说邀请制的点子来自一次无聊的长途飞行，以及对宗教里牺牲与仪式的观察，并没有系统化操作。森拉问他创办 Nothing 时是否从一开始就有意识地借用这些「狂热」方法去挑战苹果，下一节他给出了关于资本成本的答案。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s3">
+<div class="sum-top"><span class="sum-num">3</span><span class="sum-title">非理性热爱能降低资本成本</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">佩卡尔承认，Nothing 从一开始就有挑战苹果的意识，但动机首先是生存：做硬件需要大量资本，若牌打不好，创始人会被稀释到几乎一无所有。所以必须让品牌产生「非理性的热爱」，把估值做高、把资本成本打下来。他以马斯克时期的特斯拉为例：上市时散户特别多，市盈率、市销率远高于同行。他的判断是：就算对手效率是你的两倍，只要你的资本成本低四倍，你仍然会赢。<br>一加七年里，公司变得更大、更国际化，2017 年还与 T-Mobile 在美国合作上市。他后来才被请为联合创始人，因为国际业务已经大过中国业务。2017 年前后的重组让他开始想自己干，又耐心等了三年，2020 年把辞职当成给自己的 30 岁生日礼物。在中国这十年他一直过着 996（早 9 晚 9、一周六天）。他觉得整个欧洲「太舒服」，并说埃隆是「中国式创始人」——意思是同样猛、想做就做。一位耳机供应商的女老板告诉他，公司从 1.4 万人减到 2300 人，五年里效率大幅提升，营收和利润却在增长。他自己也曾在圣诞节刚抵达桑给巴尔边境，就被老板召回。离开后他原计划用半年看看世界，去了希腊和意大利南部，随即感到强烈的存在性恐惧。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s4">
+<div class="sum-top"><span class="sum-num">4</span><span class="sum-title">豪华度假村里的存在性恐惧</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">在豪华度假村里喝酒、找米其林餐厅的日子不断重复，佩卡尔觉得自己正处在黄金年纪，却有巨大的焦虑：必须在生命结束前做点什么。大约六个月的「旅行」里，他大概只出去了 10 天，就回到瑞典向认识的创始人请教融资。2020 年他起初觉得融资很荒谬——为什么会有人把几百万美元交给他、还要承担全部亏光的风险。斯德哥尔摩社区很开放，一个人介绍下一个人，他在大约 8 周内完成了 700 万美元种子轮。他刻意不收机构的钱，只要朋友、家人和做过事的创始人；很多机构想进都没让进。那位肯特好友在没有商业计划书的情况下就拿了约 350 万美元，成为最早的锚定投资人之一。整轮大约两周关闭。<br>当时的故事很简单：手机行业已经变得无聊，iPhone 的改进是增量的，科技不再令人兴奋，大公司没有创新的激励，他们想做那家把产品重新做有意思的创业公司。投资人愿意出钱，很大程度上是因为他以前做过类似的事。30 岁离开一加时，他可以把股权以较低价格卖回公司，能够停下来过简朴生活，但谈不上财务自由，因为经营者并不持有大部分股份，流动性也不好。他们想从手机起步，但没有人愿意跟一家初创公司一起做手机，于是找到了富士康。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s5">
+<div class="sum-top"><span class="sum-num">5</span><span class="sum-title">富士康拒绝，所以从耳机起步，并给媒体铺面包屑</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">富士康（他们曾为苹果生产 iPhone）明确拒绝了 Nothing：过去和创业公司合作每一次都亏很多钱，哪怕创始人比佩卡尔更有名、钱更多，所以他们不再做初创项目，只服务苹果这类大公司。所有代工厂都拒绝之后，Nothing 改从耳机起步。理由很具体：全球每年大约卖出 10 亿部手机，无线耳机大约 3 亿副，若能在这个品类里做出印记，别人会更有信心帮他们做手机。第一款耳机 Ear 1 卖出 56 万副，手机供应链才被打开。<br>森拉问：一家刚向创始人朋友融了几百万美元的新公司，怎么卖掉 50 万副？佩卡尔的方法是「铺面包屑」：先说一点、几周后再说一点，让记者自己把新旧信息连成故事。一加时期他们就发现，苹果一年一场大型发布只能掀起一轮报道，之后还得自己买媒体；他们把一次发布切成大约 20 个「最小可行的新闻颗粒」，用约四个月逐步揭晓。博客当时在乎流量，报道他们就能吃到「追连载」的流量，于是不得不跟着写，有媒体甚至抱怨「这很烦人，但我们还是得报」。到 2020 年博客流量已经大减，同一套手法变弱，他们把重心转向社交，并用设计、差异化、文化和年轻人群作为进入市场的楔子——因为 2013 年在网上卖手机还很新鲜，2020 年已经人人都在做。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s6">
+<div class="sum-top"><span class="sum-num">6</span><span class="sum-title">不做出差异就没有存在理由</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">森拉拿詹姆斯·戴森和大卫·奥格威「空教堂里救不了灵魂」来比喻 Nothing 的产品：入耳式耳机连充电盒都和一众「苹果仿品」截然不同，先抓住注意力再谈销售。佩卡尔的回应更硬：否则你就没有存在的理由，尤其作为创业公司，没有人会选你。他们给团队的任务书是：整个行业都活在苹果的世界里，苹果一改设计，零售店也会变成换了配色的苹果店翻版，微软零售店就是例子。为了把自己从这种思维里抽离，他们做了一个思想实验：假如第二次世界大战有不同结局、超级大国不是美国，领先的科技公司会是什么样子？设计语言和品牌语言是这样找出来的。<br>共同创办人之一是 Teenage Engineering 的 CEO 耶斯佩尔（Jesper Kouthoofd）。佩卡尔从小就记得他做的广告歌，却是后来才知道那是同一个人；耶斯佩尔还做过时尚品牌 Acne，有一段时间拥有瑞典最多的兰博基尼，办公室中间甚至放过一辆。佩卡尔还在一加时曾拒绝见面，觉得自己该找迪奥、古驰这类更知名的高端品牌抬升定位；被朋友说服见面后，两人只谈了约 20 分钟：科技太无聊了，把它重新做有趣，而且要做到规模。和这些设计师合作的风格是「不要虚的，直接把想法拿出来」，很像乔布斯看广告时的态度——肯·西格尔在《Insanely Simple》里写过，乔布斯不要灵感讲解，只要看到顾客会看到的实际作品，以免被铺垫带偏判断。佩卡尔还观察到，三星这类公司的冰箱、手机、电视团队彼此割裂，往往没有统一的设计语言。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s7">
+<div class="sum-top"><span class="sum-num">7</span><span class="sum-title">先做设计书再做产品</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">佩卡尔希望 Nothing 成为索尼曾经、苹果现在这样的公司：即使看不到 logo，也能立刻认出是谁做的。他们达到这一点的方法，是在做出第一款产品之前先做一本内部设计书，里面有情绪板，也有探索性的产品设计，只印了 8 本，每位设计师一本，并每隔几年更新以刷新设计语言。书不是给顾客看的，目的是统一全公司的设计思考。驱动力被他说成存在性恐惧，以及「为什么我们不能成为下一代消费科技公司」：每家公司都有开始和结束，没有什么能永远持续。他把这比作玩游戏，想拿最高分；而分数，他认为是可持续的市值，不是炒作周期里的市值。<br>森拉对此感到意外，并拿出乔布斯「极其出色的产品」和「不想成为墓地里最有钱的人」来对照。佩卡尔承认市值不是完美指标，但他说需要一种可量化的外部衡量：对消费产品公司，若不能持续创造价值，人们就不会一直购买。他随即说出更关键的一句：「也许是因为我还没有真正开始做产品。」过去 15 年几乎没有新手机公司能活过一两代，他这六年主要在「转盘子」——搭建从设计、制造、品控到物流的端到端能力，找人、找资本、找供应商、让现金流转起来，把自己比成清洁工。市值在这里首先是生存的代理指标；等公司还在，他才能把时间放到产品上。选手机而不是其他硬件，是因为手机是最大众的设备，做成规模之后路会容易很多；在人工智能周期里，他也认为苹果尽管起步慢，仍因分发和生态处于有利位置，而模型正在商品化。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s8">
+<div class="sum-top"><span class="sum-num">8</span><span class="sum-title">即将到来的人工智能硬件周期</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">佩卡尔把产业看成从后端走到应用层、再走到消费和硬件的周期：人工智能已经在服务器、图形处理器和模型上投入了大量资金，企业应用（法律、客服等垂直领域）已经起来，消费端总是更晚，但他认为未来两年会转向消费硬件。过去两年只有零星产品，真正大的是 OpenAI 的发布——他甚至说也许就在录制当天。过去十年消费硬件变化不大，现在连曾经「宣判手机已死」、认为苹果和谷歌已经赢了的公司也在重新考虑；他提到传闻中亚马逊再次做手机、OpenAI 也在做手机。大家会把东西扔到墙上，看什么能粘住，产品市场契合重新变成头等大事。<br>大公司很难冒险：用户和股东会严苛审视，一个只有几亿美元的新机会对已有海量营收的巨头并不那么重要。新创业公司则很难把硬件做成高质量、大规模又有差异，硅谷很多人没有走过从概念到量产的路。Nothing 自认处在中间地带：还没有大到不能转向，却已经有放大和高质量交付的基础设施，也有很多工程师。产品线上他们已有手机、耳机，还有手表（在子品牌上）。Nothing 大约已做出 2000 万台设备。地缘政治是另一层：美国对中国有人工智能出口禁令，美国实验室成果又常被中国对手蒸馏，美国公司很难与多为中国背景的消费硬件厂商合作；若排除中国，能合作的只剩苹果、三星和谷歌，它们各有战略且很难打交道。因此他认为 Nothing 也处在潜在合作的有利位置。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s9">
+<div class="sum-top"><span class="sum-num">9</span><span class="sum-title">价值 1 亿美元的内存采购失误</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">佩卡尔说，Nothing 现在几乎是在同时运营另一家「内存交易公司」。过去大约三个季度，内存成本涨到了原来的约八倍：去年单机一块内存大约 20 多美元，现在约 140 美元。为了对冲，他们必须择时买入，仓库里一度有近 8000 万美元的内存库存，还要分别管理存储、运行内存以及 6GB、8GB、12GB 等不同规格的市场节奏。他们动手晚了三个月，因为担心外界观感：本业是做消费体验，若分心去「倒腾内存」，投资人和行业会把他们看成投机公司。这个面子问题的代价是约 1 亿美元——去年这个时候供应商和内存行业的人就已经在劝他们买。<br>应对八倍涨价的办法是预先采购，比如现货已到八倍时他们可能是按六倍买入，仍比即期便宜一点；同时今年已经四次上调手机售价，现在几乎是一年前的两倍，整个市场都在做同样的事。他引用海力士（SK Hynix）CEO 的判断：这种情况可能持续到 2030 年，明年还会更贵；智能手机出货量已经在下降，他估计今年会比去年低约 20%。他并不认为前面只有艰难的四年，而要用创新走出去：未来手机在智能体拥有整机权限之后，交互可能不再是聊天窗口里的 Grok Bot、Instinct、Muse 或 OpenAI 刚宣布的 Dot。当产品和技术是别人没有的，元器件价格就没那么重要，早期采用者仍会买。他不想永远只做跟风的衍生品，起步阶段那样做只是为了先活下来。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s10">
+<div class="sum-top"><span class="sum-num">10</span><span class="sum-title">把 CMF 做成印度的苹果，以及小公司能做三星做不到的事</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">第二条出路是印度。印度售出的手机里超过 99% 已是本地制造，这要归功于大约十年前开始的本地制造激励；政府现在宣布下一阶段，不只要制造，还要让研发留在印度，以培育类似美国苹果、中国华为那样的国家冠军。苹果或三星成不了印度的国家冠军，没有经验的小团队又带不动研发。Nothing 的想法是把子品牌 CMF 翻转成一家更独立的印度公司，并随着时间把它做成「印度的苹果」。CMF 并不会共享 Nothing 的设计语言，必须自己找到用户并独立活下去。子品牌最初有两个目的：一是学习，新品类（如手表）先放在子品牌上试，搞砸了不伤主品牌；二是更低价格把出货量做上去。在硬件里没有量就什么都不是，供应商跟他们合作是因为相信未来的体量，今天的量还挪不动针，若看不到增长轨迹，对方会把精力转回苹果这类客户。<br>说到品牌沟通，森拉称赞佩卡尔亲自出镜、在 Instagram 上直接回应评测的视频。佩卡尔把这解释为小公司的非对称优势：买元器件更贵、贷款和资源更少，必须找到大公司做不到的事来扳平场地。做内容就是一件，他不认为三星 CEO 能这样做——财阀家族企业里的职业经理人说错一句话可能就是游戏结束，组织也不会允许他们随便开口。即使大公司看见这一套，也无法复制。他同时承认，更长期看，企业质量不应依赖任何单一个人，但起步阶段能用的优势都得用上。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s11">
+<div class="sum-top"><span class="sum-num">11</span><span class="sum-title">对标 MrBeast 与史蒂夫·乔布斯</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">问到社交媒体的影响来源，佩卡尔的答案是 MrBeast。他会问团队：物理上有什么在阻止我们做出和他一样的数据？每个职能都去找该领域最好的标杆，内容如此，工业设计也如此。他没见过 MrBeast；森拉说自己和吉米是朋友，他们在为《Beast Games》建起的「一座城」里录过节目，那一集当时计划 12 月播出，并形容对方从约 11 岁起就极度着迷、近乎自我折磨。更大的标杆是乔布斯。佩卡尔用过 iPod 和 iPhone，却直到 2009–2010 年第一代 iPad 发布会才知道创始人是谁，此后每隔几年都按年龄对标：乔布斯 19 岁创办苹果、约 23 岁上市、30 岁被开除、43 岁回归。佩卡尔现在 37 岁，自称「大概稍稍落后一点」；森拉提醒他，乔布斯 37 岁正在荒野里一次次失败。两人提到正在读的书：杰弗里·凯恩（Geoffrey Cain）的《史蒂夫·乔布斯在流放中》、大卫·波格（David Pogue）的《苹果第一个五十年》，以及森拉从斯德哥尔摩二手书店带回来的 J. W. Ocker 所著《Cult Following》——一本写宗教狂热团体而非公司崇拜的书，他想从中抽取可迁移到品牌的东西。<br>重读乔布斯时，佩卡尔说年轻时是追星，连「做个混蛋」都觉得酷，现在则更看到他作为人的失误和个性，比如想在第一代 Macintosh 里放一张威利·旺卡金券、却被法务拦住。森拉用雷·克洛克的话来概括小公司的优势：「我们只是比别人更认真地对待汉堡。」佩卡尔对此有些惭愧，认为他们只比行业平均多做了一点，离苹果还很远。他真正爱上苹果，是因为第一代 iPad 拟物化控制中心的拉丝金属音量条会随着平板倾斜而转动——连这么小的细节都想到了，他才相信其他交互也被想过。Nothing 也有类似细节：连接普通蓝牙耳机出现通用图标，连接 Nothing 耳机则出现缩小的耳机图形；这不会带来销量，但他想把这样的事做上一千次，而现在只有零星几处，有时还「为设计而设计」。两人都承认自己经常对差距感到愤怒。森拉引入奥格威的「神圣的不满足」，以及乔布斯在《做点了不起的事》里的那句：做出一样伟大的东西之后，再做一次。酷的想法和活下去必须同时成立：活不下来，就做不成那些酷的事。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s12">
+<div class="sum-top"><span class="sum-num">12</span><span class="sum-title">每一笔开支都发邮件</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">佩卡尔会收到公司每一笔开支的邮件，哪怕只是某位员工 40 美元的健身费。他每天手动清理这些邮件，不用人工智能助手，为的是「感受付钱的痛」，好更准确地锁定公司怎么花钱，并直觉地摸到这个有机体的脉搏——钱往外流就是脉搏的一部分。他说这只是某一天忽然想到的办法。森拉指出，这在传记里反复出现：早期安德鲁·卡内基、奥普拉·温弗瑞，以及泰莱达因创始人亨利·辛格尔顿，都会坚持亲自签每一张支票，相当于这件事的模拟版本。盯着资金外流，会对自己的生意了解到很多。<br>为什么非要感受那种痛？佩卡尔说，经营公司时很容易过于理想主义，年轻时他自己也是，很多人会逃避运营和那些无聊的事。他引用——并被森拉补上出处——本杰明·格雷厄姆的话：市场短期是投票机，长期是称重机。但他强调，如果没有运营卓越，你活不到市场来称你的那一天。短期被炒热、成为媒体宠儿然后消失的公司很多；他想做一件能长期存在、甚至活得比自己更久的事，所以才把很多重心放在运营上。森拉以对产品和思考方式的称赞作结，欢迎他每隔半年或一年回来更新；佩卡尔表示感谢。森拉随即收尾，提醒听众订阅并评价，并推荐自己持续近十年、读了 400 多本创业者传记的另一档节目 Founders——这档访谈的许多嘉宾最初都是从那里找到他的。</p>
+</a></li>
+</ol></nav>
+<div class="body-div" id="body"><h2 class="body-h">原文</h2></div>
+<div class="legend"><span class="spk-0">大卫·森拉（David Senra）<em>主持</em></span><span class="spk-1">佩卡尔（Carl Pei）<em>嘉宾</em></span></div>
+<main class="transcript" id="main">
+<section class="body-sec" id="sec-s1">
+<div class="body-sec-head"><h3>17 岁去中国卖 MP3</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>跟我讲讲你决定去中国、去学怎么做硬件这件事。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>其实我去过中国两次。第一次是高中毕业之后。我在斯德哥尔摩（Stockholm）长大，我爸跟我说中国经济增长非常快。我当时挺困惑的，因为我每天就是上网、打游戏。后来报纸上也开始这么写，我就很想亲自去看看。高中一毕业，我就跟父母说：我要去中国。</p>
+<p>他们说：什么意思？把计划拿出来，你到底要去干什么？我说我也不知道要干什么，我就是想看看那边到底在发生什么。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>所以你是跳过大学去做这件事的？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>我休了一个间隔年。在瑞典，高中毕业后间隔一年很常见。我刚卖掉一个网站：我做了一个关于日本动漫的网站，卖了大约 4000 美元，所以父母也拦不住我，我有自己的钱。我就去了。我去了华南，因为我听说制造业在那里。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>那差不多是 20 年前了吧？你第一次去的时候。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>2007 年，对。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>好，20 年前。那你当时为什么要专门跑去制造业所在的华南？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>因为那里就是经济引擎，制造业、出口，都在那边。我对硬件感兴趣，也和刚到那里的经历有关：我会去自动取款机，把瑞典银行卡插进去取出现金，塞进裤袋。当时我还不知道公司怎么运作、对公账户是怎么回事，用的就是一个小孩的个人账户。中国钞票面额很小，我口袋鼓得跟这样一样。</p>
+<p>然后我走到电脑城，开始砍价进货：MP3、MP4，还有带屏幕、能播视频的 MP3。运回租的公寓，自己拍介绍功能的视频，再拿去卖。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>所以你是在中国买东西再卖掉？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>我是在 eBay 和自己的网站上，卖到美国和欧洲。</p>
+<p>后来还有一个瑞典朋友过来帮我做客服。这件事我差不多做了快一年。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>而你做这些的时候，人是住在中国的？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>对。那是第一次。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>第一次你学到了什么？哪怕在那么早的时候，它对你有什么影响？你在那儿到底在学什么？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>我觉得就是：你可以直接去做事情。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>这可能是最好的一课之一。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>我一直就是东做西做：上线网站、跑去中国、在网上卖东西。在那儿的那一年，我每个月光是付给 eBay 的上架费大概就要 3000 美元。对一个 17 岁的人来说，这已经是很大一笔钱，我当时过得还不错。但父母非常担心，他们觉得这不是一份正经工作：你为什么不回去上学？你没有学位，以后找不到正经工作。我不太情愿地回去了。第一次在中国大概待了 11 个月。</p>
+<p>第二次是在大学期间。从高中起我就一直挂在 MSN Messenger 上，想在网上认识同样有创业想法的朋友。其中一位很好的朋友其实比我还年轻，以前住在英国肯特（Kent）。我记得他 2011 年进了 Y Combinator（YC），当时是最年轻的入选创始人。我特别受触动，觉得自己也要去 YC。</p>
+<p>我感觉自己选错了专业，因为我回瑞典读的是商学院，但要做 YC，你得会技术，才能做出最小可行产品。所以我业余时间还跑去斯德哥尔摩的工学院学编程，就是受我朋友乔希（Josh）的启发。我当时在准备 YC 申请。那时候风口是消费互联网，Facebook 也才刚开始起来。</p>
+<p>但后来我接到一个电话，来自中国第一家智能手机公司。我认识他们，是因为我给他们的产品做了一个粉丝站。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>公司叫什么？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>已经不在了，叫魅族（Meizu）。</p>
+<p>他们的 CEO 打电话给我，说：你愿不愿意来中国，帮我们把公司做得更国际化？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>等一下，所以你人在瑞典，却在给一家中国手机制造商做粉丝站？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>对。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>我都能感觉到那位 CEO 的心态：嘿，要不要来干活？</p>
+<p>这太厉害了。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>他们的产品其实相当不错。他们是最早做手机的公司之一，在那之前做的是 MP3。</p>
+<p>我的粉丝站做到了大约 7 万用户，而这家公司不太愿意直接跟媒体打交道。所以当《洛杉矶时报》（LA Times）想写他们的报道时，我这个粉丝成了对外发言人。</p>
+<p>我们就是这样认识的。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>然后在他的邀请下，你就决定再去一次中国。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>我就在想：是去申请 YC、说不定被拒，还是接受这个已经摆在面前的机会？</p>
+<p>我这个人比较懒，与其去申请一件不确定的事，我选择了有把握的那条。</p>
+<p>我喜欢消费互联网，也喜欢硬件，为什么不试试？事后看，这是一个非常好的决定，因为那是 2011 年，正是中国硬件的爆发年份。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>那你在那儿待了多久？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>大概 10 年。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>所以你是在为这家公司工作？这整整十年你都在干什么？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>我先去了这家公司，后来又进了另一家中国智能手机公司 OPPO。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>你是从中国一家手机制造商转到另一家。那「我要自己做手机」这个念头是什么时候开始的？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>那时绝对还没有，我觉得这件事太难了。我需要学习、需要认识人、需要积累能力。直到我上一家公司一加（OnePlus）——它是 OPPO 体系里的——我们在 2013 年底创办了那家公司，也就是我第二次去中国大约两年之后。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>所以一加是在中国起步的。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>对。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s2">
+<div class="body-sec-head"><h3>一加与砸手机邀请制</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>一加的第一款产品是什么？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>是手机，一加 1（OnePlus One）。</p>
+<p>它在美国相当病毒式地传开，因为我们用了邀请制销售：你得砸掉自己的手机，不管是苹果、索尼还是三星，才有机会拿到第一批邀请。拿到邀请之后还可以分享给朋友，后来有点像多层次扩散。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>等等，你们到底是怎么学会自己做手机的？是怎么找到合作方的？这个想法最初从哪来？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>公司是 OPPO 体系的，他们本来就会做手机。</p>
+<p>我们更像前台：做品牌、做产品管理、做分销，但大部分股份在那家公司手里。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>设计是谁做的？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>一加自己做的。不过是基于他们已经开发好的平台，所以研发成本相当低。</p>
+<p>在一加，我得到了很多好机会，因为我们起步时我才 24 岁。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>你是一加的创始人吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>一开始不是。</p>
+<p>因为一开始这是一种新的商业模式：在网上卖手机。那时候大家还是通过线下分销卖手机，新模式是直接面向消费者的线上销售。整个高层管理团队都是围绕中国市场搭起来的。我这个 24 岁的小孩就说：国际业务没人做，让我来吧。哪怕我只卖掉 1000 台，也比没有强，好歹能赚一点。</p>
+<p>于是 24 岁的我，扛下了全部国际业务。我们用那些病毒式营销手法；中国团队则在传统事项上花了很多钱，比如实体店和明星。一年之后，国际团队做了 2 亿美元营收而且是盈利的，中国团队只做了 1 亿。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>你负责的第一年就是 2 亿美元？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>对。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>怎么做到的？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>靠邀请制。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>有那么有效？你们做了 2 亿美元销售？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>加总起来，大约两年半，我们只靠邀请就做了约 10 亿美元，几乎没有市场费用。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>这个你得讲清楚。为什么会这么有效？所以是我先砸掉自己的手机，不管安卓还是 iPhone，然后才获得购买其中一款的权利或机会？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>更内在的逻辑是：我觉得 2013 年再开一家手机公司已经太晚了，市场上已经有那么多手机。所以它必须变成一种狂热，甚至带一点宗教感。我非常喜欢电影《搏击俱乐部》（Fight Club）。</p>
+<p>我们想让品牌感觉像《搏击俱乐部》：你是某种特殊事物的一部分，要向现状宣战。所以得先找到英雄。英雄就是那些愿意牺牲自己昂贵手机的人。我们选了 100 个人，对外宣布：我们要做一件新事，我们厌倦了现状，大家都在将就自己的选择，我们要做出更好的产品。</p>
+<p>如果你要加入，就得报名砸掉自己的手机，告诉我们你用的是哪一款、并且愿意砸掉它。我特别想给这 100 个人赋能，让他们在网上觉得自己是英雄。他们是真正拿到第一批邀请、可以分享给别人的人，而且用户名是公开的。一开始非常疯狂，他们的私信被求邀请的人刷屏。</p>
+<p>有人在 eBay 上把邀请炒到大约 400 美元——不是手机，只是购买手机的权利。事情其实很简单：高性能设备，直接卖给消费者，以前没人这么做过。砍掉大量分销和中间环节之后，我们能把非常强的手机卖到 400 或 350 美元，而当时三星顶级机大概要 600 到 700 美元。</p>
+</div></div>
+<div class="marker-line"><span class="tag">[已省略广告：Ramp]</span></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>除了邀请制本身，你还有没有别的洞见，解释这为什么有效？我喜欢「英雄」这个想法。Nothing 也有一种近乎狂热的追随。在我们见面之前很多年我就听过你，我们大概半年前才认识。我很想听听你对打造这类品牌的想法：不是「我还挺喜欢的」，而是哪怕人群更小，他们对品牌和产品也完全着迷。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>我也不知道，大多数时候我都是在凭感觉走。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>听起来可不是这样。就算是 2013 年「我们需要 100 个英雄」这个想法，到底从哪来的？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>来自对宗教的观察：里面有牺牲，有仪式。但我从来没有系统地做过，只是零星的想法。邀请制这个点子是在一次长途飞行里想出来的，当时很无聊，我就开始在纸上画。很大程度上是直觉，但背后还是有一些洞察。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>你创办 Nothing 的时候，甚至还没有产品，也许连公司名都还没有，你是有意识地要借用这些来自宗教或狂热团体的想法吗？你觉得这是唯一的路，因为你的想法本身就有点荒唐。我们在瑞典见面时也聊过：对，我要挑战苹果。你还在 Instagram 上做视频，说「苹果，我来了」。对一个年轻人来说这很荒诞。Nothing 一开始你就有这个想法吗？</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s3">
+<div class="body-sec-head"><h3>非理性热爱能降低资本成本</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>有的。但你也必须这么做。做硬件，资本成本很关键，你得把资本成本压下来，因为做硬件需要大量资本。</p>
+<p>如果牌打得不好，我们作为创始人会被稀释到几乎什么都不剩。所以必须想办法，让产品或品牌产生一种非理性的热爱，把估值做上去，把资本成本打下来。这有点像看埃隆·马斯克（Elon Musk）在特斯拉（Tesla）那些年：特斯拉上市时，散户投资者比谁都多。</p>
+<p>因为散户更多，市值或市盈率、市销率都远高于同行。从一开始我就想复刻这一点，不是因为我想赚很多钱，而是我觉得这是竞争并取胜的唯一办法：就算你把公司经营得比我有效率一倍，只要我的资本成本比你低四倍，我还是会赢。</p>
+<p>所以我脑子里一直在把这件事铺好。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>回到你在一加学到的东西。第一年就爆发到 2 亿美元，你说两年半国际销售做到 10 亿美元。在那段经历里，关于营销、分销、把手机卖出去，你还学到了什么？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>我看到了端到端价值链的大致轮廓：哪些团队必须协同，哪些流程必须跑通。大概就是这些。我当时很年轻，非常感激能有那么多机会，用别人的钱去犯错、去学习。但我觉得能带走的东西并不算特别多。我在带团队、管团队上犯过很多错。我的第一支团队，因为我人在中国却要做国际销售，我不知道去哪里找人，招来的都是英语老师——因为只有他们英语说得流利。我就那样起步，一路上错了很多。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>所以你最初的团队就是：我需要会说英语的人，而我在中国认识的会英语的，就是教英语的那些人？然后他们就成了公关负责人、市场负责人、客服负责人？</p>
+<p>不过他们有人做成了吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>生意做成了。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>我是说你当时选的那些人。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>有些人现在发展得不错。我们并没有一起合伙做下去，但我很感激曾经一起走过那段路。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>好，现在假设已经进入你在中国的十年里的两年半、三年、三年半。后来发生了什么？你还在一加待了很久吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>待了七年。我们做得更大，更加国际化，在欧洲和美国开设办公室，后来 2017 年还在美国和 T-Mobile 合作上市。公司已经相当大了。然后出现了一些重组，因为我是联合创始人而不是创始人，我觉得创始人开始感到我抢了太多风头。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>等一下，所以是另一个人先创办公司，事后再请你做联合创始人。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>对。他创办公司，重心在中国市场，我做国际市场。然后他说：不然你来做联合创始人吧，因为你这块业务大太多了。</p>
+<p>于是大家一起转向国际。2017 年左右有很多重组。我当时相当正面，我也是股东，也许重组会让公司变得更好，对大家都有好处。但我也开始有另一个念头：为什么不自己干？我比较有耐心，又等了三年。2020 年，我给自己的 30 岁生日礼物，就是辞职。然后我们创办了这家新公司。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>但你离开了中国。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>对。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>接下来去了哪里？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>首先，我本来想先给自己半年，去看看世界。不知道你熟不熟悉 996。</p>
+<p>我们以前就是那样工作的。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>你在中国的时候也是这样？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>整整十年。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>也就是早上 9 点到晚上 9 点，一周六天，对吧？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>我算幸运的：我在瑞典长大，但第一份工作就在中国，从来没有在瑞典公司上过班。如果我先习惯了瑞典那种工作节奏，再要适应会非常难。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>录制开始前我们有过一段很有意思的对话。我很喜欢斯德哥尔摩，它是我最喜欢的城市之一，过去一年半、两年里我大概去了五六次。但你说那里太舒服了。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>太舒服了。我觉得整个欧洲都太舒服了。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>你还说过，最硬核的创始人是在中国找到的。你跟我讲过一句很好玩的话：埃隆是一个「中国式创始人」。这是什么意思？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>就是非常猛，想做就去做。中国创始人相当硬核。我最近跟我们耳机的一位供应商待过一段时间，是一位女性。她说：我们以前有 1.4 万人，现在是 2300 人；过去五年效率大幅提升，同时营收和利润都在增长。然后她会细讲自己做了哪些事。</p>
+<p>那种工作文化相当残酷。有一次圣诞节，我本来要和前任的家人去桑给巴尔（Zanzibar）看野生动物，刚过边境，老板就打电话让我回去，因为还有工作没做完。以前就是那样的生活。所以到了 30 岁，我觉得事情开始认真起来，剩下的时间不多了，我得去看看世界——过去十年一直在拼命工作，几乎没怎么旅行。于是我去希腊参加朋友的婚礼，又去意大利南部待了一阵，然后感到一种非常强烈的存在性恐惧。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s4">
+<div class="body-sec-head"><h3>豪华度假村里的存在性恐惧</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>我正处在人生的黄金年纪，每天却待在豪华度假村里喝酒，找米其林星级餐厅。事情一遍遍重复，于是我感到巨大的焦虑：必须在生命结束前做点什么。大约六个月的旅行里，我大概只出去了 10 天，然后就回了瑞典。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>而且你已经知道：我必须再创办一家公司。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>我必须做点什么。别处我认识的人并不多，但在瑞典认识几位创始人，我就去向他们请教怎么融资。那时候我觉得融资这件事很疯狂——那是 2020 年——为什么会有人给我几百万美元，还要承担全部亏光的风险？所以我得向别人学习。幸运的是，斯德哥尔摩的社区相当开放。</p>
+<p>一个人介绍我认识下一个人。我记得在斯德哥尔摩待了大约 8 周，那段时间就完成了一轮 700 万美元的种子轮。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>这 700 万是向其他创始人融的，还是也有基金？你是向谁融的？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>我有一个原则：种子轮不要机构的钱，只要朋友和家人，尤其是其他创始人。因为这将是一段很长、很艰难的路，我需要那些经历过不同事情的人，以后可以去请教。所以没有机构。很多机构当时都想投，但进来的主要是私人创业者。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>他们都是瑞典创业者吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>不是。就是那位当年住在肯特、我年轻时一起聊天的朋友，我记得他在没有商业计划书的情况下，就拿了这轮里的大约 350 万美元。我们现在依然很亲近，他是最早、也是最大的锚定投资人之一。其余就是散落在世界各地的创业者朋友。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>那时候你怎么说？是「我要做一个 iPhone 的竞争对手」吗？实际的融资故事是什么？这个人没有 BP 就拿了半轮，你到底讲了什么？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>故事大概是：这个行业现在很无聊。我们以前都热爱新 iPhone，会看发布会，但现在变化已经不大了，改进都是增量的。我们来试着做点什么吧。差不多就这些。我觉得很大程度上是因为大家觉得我以前做过类似的事，而且这只是一轮种子，为什么不试试？整个过程非常快，大约两周就关了轮。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>那时你 30 岁，在中国工作了十年。你已经有钱了吗？是不是已经可以几年什么都不做？你做这件事时，实际的财务状况是怎样的？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>我可以停下来，过一种比较简朴的生活，但谈不上多夸张。上一份公司里，很多股份并不在经营者手里，而在集团那边，而且流动性也不是特别好。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>那些股权后来怎么样了？你有没有卖掉？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>我离开的时候，以一个较低的价格卖回给了公司。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>所以最初的想法就这么简单：这个市场存在，地球上每个人都会有一部手机，我想做一款已经存在的产品，但做成更有意思的版本。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>而且科技曾经是能鼓舞人的，曾经很好玩，现在却非常无聊。只剩下几家特别大的公司，它们没有创新的激励，也不必创新，也没有小公司。那我们就来做那家创业公司。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>然后你们是从手机起步的？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>我们想从手机起步，但没有人愿意跟我们一起做手机。我们去找了富士康（Foxconn）。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s5">
+<div class="body-sec-head"><h3>富士康拒绝，所以从耳机起步，并给媒体铺面包屑</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>他们以前给苹果做 iPhone——现在是否还在做我不确定。他们的态度是：我们过去跟创业公司合作过，每一次都亏了很多钱，哪怕那些创始人比你更有名、钱比你更多，我们还是亏了。所以我们不再跟创业公司做了，只跟苹果这类大公司合作。</p>
+<p>我们试过了，所有人都拒绝了我们。于是我们说：那就做耳机吧。为什么？因为这也是一个很大的品类：每年大约售出 10 亿部手机，无线耳机大约是 3 亿副。如果我们能在这个品类里做出印记，别人会更有信心帮我们做手机。我们就这样做了，做了一款耳机 Ear 1，卖出 56 万副，然后才慢慢打开了手机合作伙伴。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>一家刚刚向一群创始人融了几百万美元的全新公司，怎么能卖掉 50 万副？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>我觉得关键是讲故事。讲故事就要把面包屑铺出去，让别人自己把点连起来。我一直是这样想的：我们先在这里说一点，几周后再说一点；等记者写新产品时，他们会把它和旧的那件事连在一起。一切都像是事先铺好的。创办 Nothing 时，我们想的就是：我们希望落地的是怎样一个故事，以及要铺哪些面包屑才能让它发生。</p>
+<p>但这次我们处在劣势。我和团队真正擅长的，是让科技媒体来写我们。我在一加还有另一个洞察：苹果过去每年 9 月为 iPhone 办一场大型发布，只能掀起一轮报道，然后就结束了，之后还得自己掏媒体费用把消息推出去。如果我们能把一次发布切成大约 20 个「最小可行的新闻颗粒」，只要够被报道，那就是我们要做的。</p>
+<p>所以我们不会一次性把所有东西推出去，而是用大约四个月的时间把面包屑铺开。你如果回去翻当时的报道，会看到有媒体写：这很烦人，但我们还是得报，因为能带来流量。博客在乎流量。一旦开始，它就会像滚雪球：很多人在跟踪产品的逐步揭晓，你报道我们就能拿到流量，所以你某种程度上只能跟着玩。</p>
+<p>可到了 2020 年，博客已经失去大量流量，同样的手法效果没有以前好。基本思路还在，但流量比十年前少了很多。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>于是你就把这个洞察换到了社交上，不再把重点放在博客。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>我们试着更多地转向社交。2013 年在网上卖手机还很新鲜，没人这么做；到了 2020 年，已经有太多公司在做，我们必须另找一个进入市场的角度。所以我们选择把重心放在设计、差异化、文化和年轻人群上。你总得找到打进市场的楔子。</p>
+</div></div>
+<div class="marker-line"><span class="tag">[已省略广告：Deel]</span></div>
+</section>
+<section class="body-sec" id="sec-s6">
+<div class="body-sec-head"><h3>不做出差异就没有存在理由</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>这就是我喜欢你的地方，也是我们第一次见面时我就觉得这个人想事情不一样的原因。我老是跟你提起詹姆斯·戴森（James Dyson）。网上都有梗了：跟大卫聊天，最后总要说到那个做吸尘器的人。我现在又在做这个梗。</p>
+<p>我有你们的耳机。那款小的，不是头戴式的，是入耳式。连充电盒看上去都完全不同。你把这个品类里其他产品摆在一起，它们几乎都在模仿苹果。而你做的事很像戴森：走进任何一家店，六台吸尘器都差不多，然后你会看到一台奇怪的、透明的、发紫的；他一开始就做紫色、黄色，做各种疯狂的颜色——不管你喜不喜欢，先抓住你的注意力。大卫·奥格威（David Ogilvy）说：空教堂里救不了灵魂。你还没抓住注意力，就谈不上卖东西。跟你聊天时，我感觉有一种戴森式的、对差异化近乎执着的投入，你们所有东西看起来都完全不同。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>否则你就没有存在的理由。尤其是作为一家创业公司，没有人会选你。我们一开始给团队的任务书是：今天所有人都活在苹果的世界里。只要苹果出新品或改设计，整个行业都会跟。你去看一些零售店，它们就是换了配色的苹果店翻版。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>微软零售店看起来简直一模一样。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>所以很容易陷进去，因为整个世界都处在一种「苹果式」的思维里。我们做了一个思想实验：假设历史是另一种走法，假设第二次世界大战有不同的结局，世界超级大国也许不是美国，而是另一个国家，那么领先的科技公司会是什么样子？就是为了让自己从当下这个苹果世界里抽离出来。</p>
+<p>我们后来的设计语言和品牌语言，就是这样找到的。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>就是在这里，你跟我说过想让我见见另一位帮助共同创办 Nothing 的创始人，他做了非常出色的设计。他们现在做 Teenage Engineering（瑞典设计品牌）。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>对，他是 Teenage Engineering 的 CEO，叫耶斯佩尔（Jesper Kouthoofd）。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>大概是当今还在世的最有才华的创意人之一。而且又是一位来自瑞典的人。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>对。我从小看很多电视，印象最深的广告很多都是他做的，那些让人一直记得的广告歌。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>所以在进入设计之前，他是做广告的。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>他先做广告，后来做了时尚品牌 Acne（Acne Studios），再后来是 Teenage Engineering。但我遇见他时，并不知道那些小时候印在脑子里的广告歌就是他做的。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>所以那些广告歌从童年就留在你脑子里，而你当时并不知道，将来会跟这个人合作。你还跟我说过一件好玩的事，好像他拥有瑞典最多的兰博基尼什么的。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>有一段时间，他拥有瑞典最多的兰博基尼。他们办公室中间还放过一辆兰博基尼。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>你遇见他时，想法是：我们还卖不了手机，没人肯帮我们生产，所以先从耳机起步，对吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>很早以前就有朋友想介绍我们认识，那时我还在上一家公司。我说我没听说过这家公司，不想见——我得跟迪奥（Dior）或古驰（Gucci）合作。我的品牌还不够有名，得先找一个比我更知名、更偏高端的品牌，好往上走。当时我就是这种心态。后来一位共同的朋友说服我去见见他们。</p>
+<p>见面后发现他们非常有创造力。当然，他们没有奢侈时装品牌那种知名度，但产品真的很酷，我就想合作。我和耶斯佩尔只谈了大约 20 分钟：科技太无聊了，让我们把它重新做有趣，而且要做到规模。我觉得 Teenage Engineering 的创造力非常强，但相当小众；从他的角度，也许也希望自己的想法触达更多人。</p>
+<p>因为他们做的是合成器这类音乐产品，而智能手机是大众市场产品，用的人即使不是几十亿，也非常多。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>那就带我走进 Nothing 第一款产品的最初设计想法。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>我们是在和世界上一些最好的设计师合作，所以对我来说其实很轻松。你大概也遇到过：有些创意人会做一大叠演示文稿，先讲策略、情绪板、灵感来源，最后才是想法。前面那些要占掉 70% 的时间，想法只占 30%。但跟这些人合作完全没有这些虚的，直接把想法拿出来就行。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>非常有史蒂夫·乔布斯的味道：别跟我讲你的灵感，把作品拿给我看，我自己能判断好不好。</p>
+<p>他做广告时也是这样。有一本很棒的书叫《极致简单》（Insanely Simple），作者我记得是肯·西格尔（Ken Segall），他曾是乔布斯合作的广告公司的客户总监。广告圈里很多人会先讲灵感、讲来源，乔布斯的态度是：别说了，直接把广告给我看。他可能是我见过思路最清楚的人之一。</p>
+<p>他说：一个单身妈妈翻开这本杂志时，你会在她耳边低语讲解吗？当然不会。我想要的是顾客、也就是看广告的人会得到的同样体验。我不要你的描述，我只要看到实际作品。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>而且那些铺垫可能会影响你，让你把作品判断得比原本更正面。我们还有另一个观察：大多数消费科技公司其实并没有统一的设计语言。团队是割裂的，三星做冰箱的、做手机的、做电视的，是不同团队，彼此也不怎么看。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s7">
+<div class="body-sec-head"><h3>先做设计书再做产品</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>于是每件产品单独看也许都漂亮，但你看不出有共同的设计语言。索尼过去在整个产品组合上肯定有统一的设计语言，苹果现在仍有。我们想成为另一家这样的公司：即使看不到 logo，你也能立刻判断是谁做的。达到这一点的方法，是先做一本书。我们在做出产品之前先做了这本书。书里有一些情绪板，也有我们自己探索性的产品设计。</p>
+<p>我们做了 8 本，每位设计师都有一本。从那以后我们基本上一直在按这本书走，每隔几年更新一次，刷新设计语言。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>所以这本书不是做给潜在顾客的。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>不是，只在内部用，为的是统一全公司的设计思考。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>这又回到你非常擅长讲故事这一点。你是在想：产品的故事是什么，我先把产品的故事写进书里。故事显然会随时间演进，所以你再更新这本书。</p>
+<p>这很特别。到目前为止，播客上还没有人分享过这种想法：在做出产品之前，先做一本讲述产品故事的书。对你来说，这为什么显得这么自然？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>做消费科技的人本来就不多。我们做的就是消费科技产品，当然得这样来。我们想打造一个传奇品牌、一家传奇的产品公司。也许很多人做的是很好的生意，但更关注财务，或者是做企业服务。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>那对你来说，驱动力是什么？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>存在性恐惧，以及做一件有意义的事。我不觉得我们为什么不能成为下一代消费科技公司。今天苹果最强，但每家公司都有开始和结束，没有什么能永远持续，我不觉得我们不能成为下一个。推动我的就是这个。有点像玩游戏，你就是想看看自己能拿到多高的分数。我觉得驱动力就是：我们应该尽力，在这场游戏里拿到最高分。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>那分数是什么？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>我觉得分数是市值。市值反映你为社会创造的价值，但也许是可持续的市值，而不是炒作周期里的市值。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>我跟你聊天时，很意外你会把最高分说成市值。举个例子，我在「创始人工作室」桌上有一张便利贴，观众可能看不到，那基本上是史蒂夫·乔布斯的信条，三个词：极其出色的产品（insanely great products）。</p>
+<p>在我看来，乔布斯会说：我不想成为墓地里最有钱的人，我只想做出世界上最好的产品。他当然希望苹果盈利、可持续，好继续做产品，但源头是产品。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>但你怎么知道自己做出了最好的产品？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>对他来说，就是：我是否做出了让自己自豪的东西。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>好，但我好像需要一种外部的衡量。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>市值最高的公司，却并不总是做出最好的产品。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>对产品公司来说是这样的，对吧？企业服务公司也许不是。但对消费产品公司，如果你不能持续给人们带来价值，他们就不会一直买你的产品。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>有意思的是，你相信市值代表最好的产品公司，而苹果在你看来大概就是世界上最好的产品公司。那世界上第二好的产品公司会是谁？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>第二，但市值最高的那些——你不会真的相信这一点。它们都在上面。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>谁是市值第二高？恰恰就是问题所在。我想说的不是这个。你提到了存在性恐惧，我们就从那儿说起。这种存在性恐惧，是怕没有活出全部潜力，还是看着无聊的科技产品在地球上繁殖？恐惧的源头是什么？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>恐惧在于：我们在地球上的时间非常短。我们空手来、空手走，必须把这段时间用到极致，不能浪费。做一件真正酷的事，才是真正重要的。至于怎么知道自己做成了好事，也许不是市值，但我没有更好的量化方法。目标最好是可以量化的。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>我不知道，很多事情是主观的。我总会回到乔布斯，他是我心目中的英雄。他整件事就是自我判断：这是我能做到的最好的东西。他当然也会和市场里的其他产品比较，然后觉得：这显然就是最好的产品。正因为他真的相信自己的产品是最好的，他才是世界上最好的销售之一——信念是无法抗拒的。我觉得你的用户群体里也有这种东西。我在见到你之前就是这样听说你的：Nothing 到底是什么？为什么欧洲这些人一直在谈论这个手机品牌？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>也许是因为我还没有真正开始做产品。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>你说还没有开始做产品，这是什么意思？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>运营一家做手机的公司非常难。过去 15 年，没有人真正做成这件事，所有尝试过的人，能推出产品的也往往在一两代之后就失败了。对我来说，这就像同时转很多盘子：把从设计、制造、品控到物流的端到端能力搭起来，把后台和基础设施都建好。这一直是我的工作。我有点把自己看成清洁工，该做什么就做什么，好让公司能上到下一个台阶。</p>
+<p>所以我几乎没有怎么参与产品本身，只是在努力招到合适的人、让他们协作，再去找资本、找供应商、让现金流转起来，这类事情。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>这让你前面说的话突然顺多了：我得先活下来。你把市值或财务稳健当作生存的代理指标——它本来也就是。等公司还在，我才能把全部时间花在打造产品、专注产品上。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>内心深处，当我能专注于产品时会更快乐。但到目前为止，过去六年我还没有真正这样做过。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>在所有可以选的产品路径里，你选了地球上最难的一条之一：去和苹果竞争。这跟你的性格、跟你创办这家公司之前是谁有什么关系？为什么要选自己能想到的最难的事？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>智能手机是如此重要的设备。如果让我再开一家硬件公司，除了手机，我不知道还能做什么，因为人们为什么需要其他产品？那些都会非常小众、量也低得多。我一直相信，只要能把一家智能手机公司做到规模，后面的路会容易很多。就像现在这轮人工智能热潮里，尽管苹果在人工智能上偏慢，我仍觉得它处在最有利的位置之一，因为它有分发、有生态，而模型正在商品化。</p>
+<p>所以我一直认为，只要能把手机交到足够多的人手里，我们最终会找到赢的办法。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>好，那跟我讲讲你前面提到的、即将到来的人工智能硬件热潮。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s8">
+<div class="body-sec-head"><h3>即将到来的人工智能硬件周期</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>我觉得市场是按周期发展的。人工智能已经在基础设施一侧投入了大量资金，服务器、图形处理器，现在还有模型。它总是从后端走向应用层。我们也看到企业应用层在起来，比如法律和其他垂直领域、客户服务。消费端总是来得更晚，但我觉得现在这个周期正在转向消费和硬件。</p>
+<p>它离终端用户越来越近。我以为未来两年行业就会走在这条路上。过去两年我们已经看到一些人工智能硬件的零星产品发布，但真正大的是 OpenAI 的发布。我不知道他们什么时候发布，也许就在我们做这期节目的今天。消费硬件正处在一个非常有意思的时刻：过去十年没发生太多事，突然所有人又看见一个重新定义手机、重新定义我们随身设备的机会。</p>
+<p>以前那些已经把手机判了死刑、觉得苹果和谷歌已经赢了手机战争的公司，现在也在重新考虑。这只是我在网上看到的传闻：比如亚马逊又在做手机，也有传言说 OpenAI 在做手机。这一轮新能力和新周期会催生很多新设备，大家都会去试。</p>
+<p>他们会把东西扔到墙上，看什么能粘住。于是产品市场契合变成头等大事。我对这段时期相当兴奋，因为我们已经做完了那些重要但有点无聊的工作：把公司搭起来，让基础设施和物流转起来。现在我们也能参与重新定义这些设备的未来。而且我们的位置相当有利：如果你是一家非常大的公司，很难去冒险，你有庞大的用户和股东，做的每件事都会被严格审视。新机会对你来说也可能不够诱人——如果你已经有海量营收，一个只有几亿美元、甚至更少的新东西，并不那么重要，于是更难下注、更难冒险。</p>
+<p>可如果你是现在才起步的创业公司，首先祝你好运：要把硬件做成高质量、大规模又有差异，非常难；从概念到真正把产品交出去，同样很难。我觉得硅谷很多人并没有真正走过这条路。所以我们处在一种中间地带：还没有大到不能快速转向、不能冒险，同时又有把东西放大、以高质量和高产量交付的基础设施，也有很多工程师。</p>
+<p>这是一个非常令人兴奋的时刻。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>埃隆也讲过类似的话：做原型很容易，制造难得难以置信。你们已经从原型走到制造。你们有手机，有耳机，还有没有其他产品是我们应该知道的？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>还有手表。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>有手表？好，这个我还没见过。是子品牌上的？那你这一生大概做了多少万台设备？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>Nothing 大概做了约 2000 万台。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>2000 万。所以你刚才提到的很多公司，不会去跟苹果合作，但这些人工智能公司也许可以跟你们合作。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>这里还有地缘政治的角度。美国对中国有人工智能出口禁令，而很多美国实验室的成果正在被中国竞争对手蒸馏出去，所以跟中国合作非常敏感。消费硬件公司大多是中国的，中间就像有一堵墙，美国公司无法跟它们合作。如果把中国厂商排除在外，你能合作的对象其实不多。</p>
+<p>剩下的是苹果、三星和谷歌，它们都有自己的战略，也都很大、很难合作。所以我确实觉得，我们在合作这件事上处在非常有利的位置。</p>
+</div></div>
+<div class="marker-line"><span class="tag">[已省略广告：AppLovin]</span></div>
+</section>
+<section class="body-sec" id="sec-s9">
+<div class="body-sec-head"><h3>价值 1 亿美元的内存采购失误</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>你还提到过另一件有意思的事：要把一家硬件公司、尤其是要把它活下去，必须做的那些取舍。</p>
+<p>你先前讲过，大家可能低估了内存成本涨了多少，以及你们为了抵消这种急剧涨价，不得不做的那些权衡。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>我们现在几乎是在同时再运营另一家公司，像一家内存交易公司。过去大概三个季度，内存成本大约涨到了原来的八倍。去年一块内存大概 20 多美元，现在按每部手机算，大约是 140 美元，相当疯狂。为了对冲一部分，我们必须择时买入。今天我们仓库里大概有近 8000 万美元的内存库存，这已经很夸张了。还得不断看市场，决定要不要再买。内存还有不同种类：存储、内存条，还有 6GB、8GB、12GB 这些不同规格，每个市场走法都略有不同，这些都得管。</p>
+<p>我们动得太晚了，因为我们非常在意外界观感。我们的本业是给消费者提供出色的体验，担心如果去做「内存这件事」，外界、投资人或其他人会把我们看成一家投机取巧的公司。所以真正开始囤积内存，比应有的时点晚了三个月。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>这让你们付出了多少代价？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>1 亿美元。</p>
+<p>其实就是自己的面子。如果我们更像理性的生意人，内存肯定会涨。大概去年这个时候我们就都看到了，供应商在说，连内存公司里的人都在说：快买吧，会涨的。我们没买，买得更晚，我记得是今年才开始买。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>等等，你说的「观感」到底是什么，让你们等了三个月？我不太理解。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>那种观感是：我们应该把全部时间和精力放在做出色的消费产品和体验上，为什么还要把注意力分去买内存、当交易员？我们担心的就是这种观感。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>可这是对谁的观感？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>谁知道呢，股东，还有行业。事后看，这有点蠢。</p>
+<p>它让我们付出了 1 亿美元。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>那像你们这样的小公司，怎么应对内存涨到八倍？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>我们预先采购。如果现在市场是八倍，也许我们是按六倍买的，仍然比现货便宜一点。然后我们不得不涨价。今年我们的手机已经涨了四次价。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>是涨到四倍，还是四次不同的调价？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>四次不同的调价。现在价格几乎是一年前的两倍。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>但所有手机制造商都在做同样的事，对吧？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>整个市场都在做同样的事。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>如果内存继续涨呢？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>它很可能会继续涨，那所有人都只能继续提价。我记得海力士（SK Hynix）的 CEO 说过，这种情况会持续到 2030 年。所以明年还会比今年更贵。我们已经看到智能手机出货量在下降，我估计今年会比去年低大约 20%。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>那你们要怎么从这里走出去？前面基本上还有艰难的四年。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>我不这么看。我觉得必须靠创新走出去。有两件非常有意思的事可以做。未来的智能手机该是什么样子？智能体现在非常热，每家公司都在做：有 Grok Bot，有 Instinct，有 Muse，OpenAI 刚宣布了 Dot。它们目前仍是虚拟的，待在聊天窗口里。一旦它们能完全使用一部手机，能做的事会多得多。我们能解锁怎样的用户体验？应用是否还会存在，或交互会变成完全不同的形态？当你真正创新、做出别人没有的产品和技术时，元器件价格就不那么重要了。早期采用者和有钱的人仍然会买。这才是我们真正来这里要做的事。我不想永远只做衍生的、跟风的产品，只是起步阶段我们不得不那样做。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s10">
+<div class="body-sec-head"><h3>把 CMF 做成印度的苹果，以及小公司能做三星做不到的事</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>第二件事是印度，也非常有意思。印度售出的手机里，超过 99% 是本地制造的。政府大约十年前启动了一个激励本地制造的计划，现在又宣布了下一阶段：他们不只想要制造，还想让研发发生在印度，这样才能出现下一代国家冠军。就像美国有苹果、中国有华为，印度也想拥有自己的智能手机产品和公司生态。在这件事上，我觉得我们同样处在相当有利的合作位置。为什么？如果你是苹果或三星这样的大公司，你不会变成印度的国家冠军；如果你是一家缺乏这个领域经验的小公司或创业者，你又没有能力把研发带到这个国家。</p>
+<p>所以，如果我们能用子品牌把这件事搭起来——我们有 Nothing，还有另一个品牌叫 CMF——想法是把 CMF 翻转成一家印度公司，让它更独立，并随着时间把它做成「印度的苹果」。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>CMF 和 Nothing 共享同一套设计语言吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>我觉得不会。它必须找到自己的用户群，并找到独自活下去的办法。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>是什么让你想做一个子品牌？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>最初做子品牌是为了学习。Nothing 是主品牌，每当我们想尝试一个新品类，比如手表，就会先放在子品牌上，让团队积累认知；如果搞砸了，也不会太伤害主品牌。这是第一点。第二，子品牌定价更低。在硬件里，没有量你就什么都不是。如果我们不能持续把智能手机业务做大，供应商会把我们踢出去。</p>
+<p>他们跟我们合作的唯一理由，是相信我们将来能成为大客户。如果不能持续向他们展示这种轨迹，他们就会失去兴趣，因为我们今天的量，对他们来说也挪不动针。为什么不把精力放在苹果那样的客户上？所以我们需要另一个品牌，以更低价格销售，把量做上去。学习和出货量，都是原因。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>我想回到你那种很特别的直觉。从一加借用宗教和狂热团体的想法，到和 Teenage Engineering 的人一起做早期设计，再到这个子品牌。我现在甚至分不清自己是在看 Nothing 的社交媒体，还是你的 Instagram。你们、或者说你，在这上面非常出色。我喜欢那些视频：公司创始人本人出现在画面里，直接回应科技评测人或别人的视频，喜欢什么、不喜欢什么、为什么是这样，都正面回答。这种在 Instagram 上沟通的直觉和才能是从哪来的？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>我是这样想的：作为这个行业里夹在巨头之间的小公司，我们处处都是劣势。没有规模经济，元器件买得更贵，得不到同等的资源，也得不到银行同样的贷款或支持。这些劣势可以列很长一串。你不能只是带着这些劣势活着，否则就竞争不了。你必须找到小公司能做、而大公司做不到的事，把竞争场地稍微扳平一点。我觉得做内容就是其中一件。</p>
+<p>我不觉得三星的 CEO 能这么做。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>我正好也这么想。有些视频有上百万次播放。三星若要拍一支广告、再花钱去推，得花多少钱？而你只是自己、一部手机，再加上好的剪辑。几乎是免费的，付出的只是时间。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>而且他们的组织也不会允许这样做。企业是家族持有的，CEO 是职业经理人。如果你说错一句话，对你来说可能就是游戏结束，所以没有人会越界去讲东西。我觉得在这个行业里，我们是唯一能把心里话直接说出来的公司，为什么不利用这个独特的机会？</p>
+<p>更大的公司即使看见我们在做，也无法进来做同样的事。更长期看，我并不认为这是好事：一家企业的质量长期不应依赖任何单一个人。但在起步阶段，能用的优势都得用上。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>有没有哪些创始人或品牌，影响了你使用社交媒体的方式？</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s11">
+<div class="body-sec-head"><h3>对标 MrBeast 与史蒂夫·乔布斯</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>MrBeast。我常跟团队说：为什么我们不能做出和 MrBeast 一样的数据？物理上有什么在阻止我们？不管我们做什么，如果是内容，就在内容领域里找最好的标杆——我们也面向更年轻的受众。每个职能、每个领域都去找到那根横杆在哪里。做工业设计，就去找工业设计里最好的标杆。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>这很有意思，因为我自己也花很多时间选嘉宾、做对话、在节目上线前把每一集再看一遍，很多切片甚至是我自己剪的。你刚才说的这些独特想法，我都想剪到一起。你见过 MrBeast 吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>没有。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>我和吉米（Jimmy）是朋友。他上过这档节目。我们录那一集时，是在他为《Beast Games》几乎建起的一座城里。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>已经播了？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>还没有，12 月才会出来。但他真的为做节目建了一座城，那是他思考问题的尺度。他非常渴望和顶尖创业者聊天，你们两个聊一定会很有意思。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>他非常着迷。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>最着迷的那种。他大约从 11 岁起就这样，对自己近乎折磨，投入的时间和精力多到难以置信，也就能理解他为什么是世界上最大的创作者。回到你说的对标最强者：内容如此，工业设计也如此。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>最大的那个标杆，我记得是史蒂夫·乔布斯。其实直到第一代 iPad 发布，我才知道乔布斯是谁。我用过 iPod，用过 iPhone，只觉得是很酷的产品，并不知道创始人或 CEO 是谁，也没有看过任何发布会，直到第一场 iPad 发布会。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>那大概得是 2009 年？因为他 2011 年去世。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>对，那是最后的阶段，2009 到 2010 年。</p>
+<p>但在了解他是谁、听过他的故事之后，我就有些着迷了。从那以后，我会拿自己的年龄和他在相同年龄做过的事对标：他什么时候 IPO，什么时候被开除，什么时候做皮克斯（Pixar），什么时候回到苹果，iPod 发布时他多大。每隔几年我都会做一次这种对照。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>目前对得怎么样？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>应该还行，大概稍稍落后一点。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>他 19 岁创办苹果，我记得 23 岁上市，30 岁被开除，43 岁回来，然后走出美国商业史、甚至世界商业史上最伟大的一段历程。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>那我得在 43 岁之前把自己收拾好。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>你现在多少岁？37 吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>对，37。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>至少你现在还不是他 37 岁时的状态：那时候他正在一次次失败。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>他那时正在荒野里。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>有一本书我可以给你，我后面还有一本多余的。其实还有另一本。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>我正在读两本关于苹果的新书。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>哪两本？是《史蒂夫·乔布斯在流放中》（Steve Jobs in Exile）吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>对，还有《苹果第一个五十年》（Apple: The First 50 Years）。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>《第一个五十年》我还不熟悉，得向你要来。我本来也想把《史蒂夫·乔布斯在流放中》给你，我后面有。柜台上还有一本：我刚去斯德哥尔摩看望丹尼尔，那里的二手书店很好，大约三周前这趟旅行我带回来的，叫《狂热追随》（Cult Following）。</p>
+<p>它写的是那些宗教意义上的狂热团体，不是公司崇拜。我的想法是：能不能从他们建立追随的方式里，抽出可以应用到公司上的东西？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>能学的东西非常多。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>里面也有一些很古怪的内容，我甚至不知道会不会专门做一集。但我很着迷。这也是我请你上节目、我们过去大约半年一直在错开联系的原因之一：我很难想到另一家硬件公司——我知道你们还很小——却拥有这种近乎狂热的追随。除了你们，我想不起来还有谁。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>对，因为我觉得其他人都变得过于功能性了：功能是什么，技术是什么，价格是什么。也许我们做大了以后也会走到那一步。但这个领域里没有别的创业公司是这样。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>除了按年龄和乔布斯对标，研究他还有没有让你学到别的？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>每隔几年我都会回到那些关于乔布斯的书，而每次回去之前，我又多积累了几年经验，所以每次读起来都不太一样。更年轻的时候纯粹是追星：太酷了，连他做的那些不好的事对我来说也很酷。我年轻时也试过「做个混蛋」。</p>
+<p>但最近读起来，他变得更像一个普通人。他年轻时也犯过大量错误，也有自己的个性：有些事哪怕 CEO 不该把时间花在上面，他仍非常想做。我昨晚还在听《苹果第一个五十年》，里面写到他想在其中一台电脑里放一张类似威利·旺卡（Willy Wonka）金券的东西。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>早期的 Macintosh，就是第一代 Macintosh。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>然后法务团队拦住了他。为什么要把时间花在这种事上？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>这又回到小公司相对大公司的优势。我们开始录制前也聊过，其中一个优势就是：我更在乎。我们会把更多的用心和爱放进正在做的事情里。我们都读过同一本雷·克洛克（Ray Kroc）关于打造麦当劳的自传。书里最重要的句子之一是：人人都在做汉堡，世界上有无数汉堡店，为什么还需要再开一家，凭什么做成世界上最大的？他的回答是：我们只是比别人更认真地对待汉堡。</p>
+<p>你在几支视频里也说过类似的话，讲你们对产品的用心和爱。我第一次听到，是有人把我这副耳机的充电盒拆开讨论，你的回应大概是：我们当然会做成那样，因为我们在乎，因为我们爱这个产品。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>我觉得我们只是比行业平均水平多做了一点点。谈到这个话题我其实有些惭愧，因为我认为我们本来可以比现在好得多。就像前面说的，我还没有真正开始把重心放在产品上。标杆仍然是苹果。我记得自己真正爱上苹果，是一件非常小的事：在第一代 iPad 上向上滑动，会出来一个小小的控制面板，当时还是拟物化的，看上去像拉丝金属，音量条也是拉丝金属。</p>
+<p>但当你倾斜 iPad 时，那块拉丝金属也会跟着倾斜。我当时想：天哪，这些人连每一个细节都想到了，并尽量做到完美。我因此信任他们——如果连这么小的细节都想到了，其他交互一定也被想过，这一定是最好的产品或最好的公司。跟那个比，我觉得我们还差得非常远。</p>
+<p>举个最近的例子：如果你把普通蓝牙耳机连到我们的手机上，会看到一个小小的蓝牙图标；但如果你把 Nothing 的耳机连上，就会出现 Nothing 的图形，一个缩小版的耳机造型。这是一个很小的细节，不会带来任何销量。但我想把这样的事做上一千次。我们其实还没真正做到，只是这里那里有几处小东西。</p>
+<p>有时我们也有点太自我，不过我觉得苹果有时也会这样：为设计而设计，形式比功能更重要。这些都是我在更多地走向产品时，心里同时在转的一些想法。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>这和我们录制前聊的也是连着的：我们醒来时想的都不是已经做对的事，而是所有还不对的地方。你对产品的爱和用心超过一般大公司——那些公司的创始人已经不在了——但你的注意力却在改进空间上，在和世界最佳标杆之间的那道缺口上。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>对，我经常感到愤怒。我觉得你也是，对吧？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>对。很多创始人都是这样。我常引用大卫·奥格威，他比我会用词，他把这叫做「神圣的不满足」（divine discontent）。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>神圣的不满足。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>这也是我们今天谈了很多、彼此钦佩的那些人的原因。乔布斯 30 岁被赶走时本来可以退休，带着钱去巴黎画画，可他没有。正因为这种不满足，他才有了长达 50 年的事业，从不会躺在功劳上。他在《做点了不起的事》（Make Something Wonderful）里说过——这本书也可以在网上免费读——你做出一样伟大的东西之后该做什么？再做一次。</p>
+<p>他始终处在这种神圣的不满足里。我很喜欢你前面说的：我不想只做衍生的东西。我们已经做出一款很好的手机，难道只想再做几个稍微不同的版本吗？下一形态也许是人工智能，也许是印度那个子品牌。你脑子里推进工作的方式非常清新。我知道你一直在说必须做大、必须活下来，但这里面有一种对这场游戏本身的爱。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>这是一种平衡：你想做很酷的事，但你也必须——</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>活不下来，就做不成那些酷的事。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>必须可行。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>乔布斯也说过类似的话。他希望运营卓越。你到这儿之后说过，公司每一笔开支都会发邮件给你。很多人忽略了早期乔布斯的这一面：如果你注意他职业生涯的前十年，他会骂苹果员工丢掉了那股拼劲，说要盯住每一枚五分镍币，因为镍币会变成两角五。他的重点不是想赚更多钱，而是必须先盈利，才能继续做更多产品。我跟你聊天时感受到的，以及我想在这次对话里讲清楚的，就是同一种东西。你在视频里也说过这一点，而这又回到：你想先活下来，才能在很长的时间里持续创新。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s12">
+<div class="body-sec-head"><h3>每一笔开支都发邮件</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>你说的那封邮件是怎么回事？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>每次出现一笔开支，我都会收到邮件，哪怕只是某位员工 40 美元的健身费用，我也会被抄送。所以我每天都在手动清理这些邮件，不用人工智能助手，就是为了感受付钱的痛。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>你为什么要这么做？最初的想法是什么？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>我只是想感受付钱的痛，好更准确地锁定我们是怎么花钱的。我想直觉地摸到这家公司作为有机体是怎么活着的，而钱往外流，是这种脉搏的一部分。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>这个想法从哪来的？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>有一天忽然就想到了。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>因为这在我读过的传记里反复出现过：早期的安德鲁·卡内基（Andrew Carnegie），奥普拉·温弗瑞（Oprah Winfrey）也这样做过，还有泰莱达因（Teledyne）的创始人亨利·辛格尔顿（Henry Singleton）。</p>
+<p>他们会坚持亲自签每一张支票——其中两个人那个年代还没有邮件，所以那是你这件事的模拟版本。当你盯着资金往外流，会对自己的生意了解到很多。我觉得这是你这边一个非常高明的做法。可你为什么说一定要「感受那种痛」？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>我觉得经营公司时很容易过于理想主义。我年轻时当然也是，而且我经常看到这种情况：人们不去真的做运营，不做那些无聊的事。我忘了是谁说的：市场短期是投票机，长期是称重机。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>本杰明·格雷厄姆（Ben Graham）。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>我也非常认同，但我认为，如果没有运营卓越，你活不到市场来称你的那一天。也许有些公司短期内被炒得很热，人人都是媒体宠儿，然后就消失了。我一直想做一件能长期存在、甚至活得比我更久的事，所以才把很多重心放在运营上。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>卡尔，我非常喜欢你们的产品，也很欣赏你想问题的方式。谢谢你抽时间来做这期。希望你每隔半年、一年再回来，更新一下你正在做的事。谢谢。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="pei"><div class="label"><span class="badge" title="佩卡尔（Carl Pei）">Pei</span></div><div class="content">
+<p>太好了，谢谢邀请我。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>希望你喜欢这一集。请记得在你收听的平台订阅，并留下评价，也欢迎收听我的另一档播客 Founders。将近十年里，我持续读了 400 多本历史上最杰出创业者的传记，寻找你可以在自己工作中使用的想法。你在这档节目里听到的大多数嘉宾，最初都是通过 Founders 找到我的。</p>
+</div></div>
+</section>
+</main><footer class="note">字幕整理稿 · 仅供阅读参考</footer>
+</div>
+<button id="top" type="button" title="回到顶部">↑</button>
+<script id="data" type="application/json">{"channel": "David Senra", "title": "挑战苹果、打造狂热追随｜佩卡尔（Carl Pei），Nothing", "url": "https://www.youtube.com/watch?v=pm3fH88zpMQ", "videoId": "pm3fH88zpMQ", "published_at": "2026-11-29", "duration": 4086, "caption_source": "普通 yt-dlp 同时请求官方英文字幕（en）与自动英文字幕（en-orig）；en-orig 成功写出（142384 字节）；官方 en 遇 HTTP 429 未能下载。因此最终来源是 yt-dlp-auto（YouTube automatic en-orig）。本批未使用 cookies，也未使用 browser-cdp。中文为全文翻译并按话题分段；赞助口播已标灰（Ramp、Deel、AppLovin）。说话人按主持/嘉宾问答轮次与自动字幕中的 \u003e\u003e 换人标记推断，并对照节目官网 https://www.davidsenra.com/episode/carl-pei 公开页上带说话人标注的转写（该转写同样由语音识别生成，只作专名与换人校对，不作为字幕来源）。主要 ASR 校正：Deal→Deel；11 Labs→ElevenLabs；existential tread→existential dread；minimum viable negative news→minimum viable nugget of news（公开转写更通顺）；官网转写误作 Steve Jobs and Nextel，按 YouTube 自动字幕与节目页 Books mentioned 校正为杰弗里·凯恩（Geoffrey Cain）《史蒂夫·乔布斯在流放中》（Steve Jobs in Exile）；the first 50 years 校正为大卫·波格（David Pogue）《苹果第一个五十年》（Apple: The First 50 Years）；Hynix 写为海力士（SK Hynix）；Router 为 Ramp 的模型路由产品，不是网络路由器。", "guests": ["佩卡尔（Carl Pei）"], "speakers": [{"id": "senra", "name": "大卫·森拉（David Senra）", "role": "host", "short": "Senra"}, {"id": "pei", "name": "佩卡尔（Carl Pei）", "role": "guest", "short": "Pei"}], "intro": {"summary": "大卫·森拉采访 Nothing 联合创始人兼 CEO 佩卡尔（Carl Pei）。从 2007 年 17 岁前往中国南方、在 eBay 卖 MP3 讲起，到一加（OnePlus）用「砸旧手机换邀请」在两年半里做出约 10 亿美元国际销售、几乎零市场费用，再到 2020 年 30 岁离职创办 Nothing：富士康拒绝后从耳机起步，先做设计书再做产品，并坦陈晚三个月采购内存损失约 1 亿美元。对话还覆盖即将到来的人工智能硬件周期、把子品牌 CMF 做成「印度的苹果」，以及他坚持亲自接收每一笔公司开支邮件、「感受付钱的痛」。", "points": ["2007 年 17 岁第一次去华南：刚卖掉一个日本动漫网站收回约 4000 美元；在电脑城进 MP3/MP4，经 eBay 和自有网站卖到欧美，每个月仅上架费就要约 3000 美元，第一次大约待了 11 个月。2011 年因给魅族（Meizu）做了约 7 万用户的粉丝站，被对方 CEO 请回中国做国际化，随后进入 OPPO；2013 年底一加在 OPPO 体系内成立。", "一加 1 用邀请制起步：先找 100 个愿意砸掉苹果/索尼/三星手机的「英雄」，邀请本身在 eBay 上被炒到约 400 美元。直销砍掉中间商后，高性能手机卖 350–400 美元，对标三星旗舰约 600–700 美元。他 24 岁接手国际业务，第一年国际团队营收 2 亿美元且盈利，中国团队 1 亿美元；两年半国际销售约 10 亿美元，几乎没有市场费用。", "硬件创业必须制造「非理性热爱」以降低资本成本，否则创始人会被稀释殆尽。他以马斯克时期特斯拉散户推高估值为例：即便对手效率是你的两倍，只要你的资本成本低四倍，你仍能赢。2020 年在斯德哥尔摩约 8 周完成 700 万美元种子轮，只要创始人朋友、不要机构；肯特那位 YC 好友在没有商业计划书的情况下拿了约 350 万美元。富士康因「跟创业公司合作总是亏钱」拒绝后，Nothing 先做耳机 Ear 1，卖出 56 万副才打开手机供应链。", "内存价格约一年涨到八倍（单机从 20 多美元到约 140 美元）。因顾虑「看起来像在做内存交易」晚买了三个月，损失约 1 亿美元；仓库里曾有近 8000 万美元内存库存，当年四次提价，售价几乎翻倍。他引用海力士 CEO 的判断：这种情况可能持续到 2030 年，智能手机出货量今年或比去年低约 20%。他想靠创新（智能体拥有整机权限后的新交互）和印度市场走出去，并把子品牌 CMF 做成更独立的「印度的苹果」。", "小公司要找大公司做不到的事：他亲自在 Instagram 出镜回应评测，并认为三星的职业经理人 CEO 做不到这一点。对标是 MrBeast 的内容数据和乔布斯的产品细节——他真正爱上苹果，是因为初代 iPad 控制中心里拉丝金属音量条会随平板倾斜而转动。公司每一笔开支（包括员工 40 美元的健身费）都会抄送邮件给他，他手动清理，「感受付钱的痛」；并引用格雷厄姆：市场短期是投票机、长期是称重机，没有运营卓越就活不到被称重的那天。"], "verdict": "值得看：关心消费电子、品牌狂热、硬件供应链和创始人如何活下去的人，约 68 分钟，数字、决策和取舍都很具体。可跳过：完全不关心手机或消费硬件的人；中途 Ramp（含 Router）、Deel、AppLovin 口播可跳过。", "audience": "消费电子与硬件创业者、品牌与增长从业者，以及关心如何在苹果生态之外做出真正差异的听众。"}, "sections": [{"id": "s1", "title": "17 岁去中国卖 MP3", "start_sec": 2, "summary": "佩卡尔（Carl Pei）说自己去过中国两次。第一次是 2007 年高中毕业后，从斯德哥尔摩前往华南：父亲和报纸都在说中国经济增长很快，他想亲眼看看，也说不出一份计划。他刚卖掉一个日本动漫网站，收回约 4000 美元，父母拦不住。他在电脑城砍价买入 MP3、MP4 和带屏幕的播放器，运回出租屋自拍功能视频，再通过 eBay 和自己的网站卖到欧美；一名瑞典朋友后来过来帮他做客服，这件事做了将近一年。他印象最深的课是「你可以直接去做」：当时每个月仅 eBay 上架费就要约 3000 美元，对 17 岁的他已是大钱，但父母认为这不是正经工作，他不太情愿地回瑞典读书。第一次大约待了 11 个月。\n第二次是大学期间。他在网上结识同样想创业的朋友，其中一位比他年轻、曾住在英国肯特（Kent）的乔希（Josh）于 2011 年成为当时 Y Combinator 最年轻的入选创始人，激发他准备申请 YC。他回瑞典读了商学院，又跑去工学院学编程。就在这时，他接到中国早期智能手机公司魅族（Meizu）CEO 的电话——他曾给魅族做粉丝站，做到约 7 万用户，连《洛杉矶时报》采访时都由他这个粉丝对外发言。他选择了这份「已经有把握」的邀请，而不是去赌 YC 申请。2011 年他第二次赴华，先在魅族、后进入 OPPO，在中国待了约十年。直到 2013 年底，作为 OPPO 体系一部分的一加（OnePlus）成立，他才真正走进自己做手机的故事；起步时他并不觉得自己已经准备好当创始人。"}, {"id": "s2", "title": "一加与砸手机邀请制", "start_sec": 369, "summary": "一加的第一款产品是手机一加 1（OnePlus One）。公司依托 OPPO 已有的研发平台，一加负责品牌、产品管理和分销，设计由一加自己做，研发成本因此较低；大部分股份仍在集团一方。佩卡尔一开始并不是创始人。当时线下分销仍是主流，高层都围着中国市场转，24 岁的他主动要求接手没人做的国际业务，哪怕只卖掉 1000 台。一年后国际团队做到 2 亿美元营收而且盈利，中国团队是 1 亿。两年半里，仅靠邀请制、几乎没有市场费用，国际销售约 10 亿美元。\n做法带有《搏击俱乐部》式的「向现状宣战」色彩：先选出 100 个愿意砸掉苹果、索尼或三星手机的「英雄」，公开他们的用户名并赋予其第一批邀请的分享权，私信被求邀请的人刷屏，邀请本身在 eBay 上被炒到约 400 美元。直销砍掉中间商后，高性能手机卖到 350–400 美元，而当时三星旗舰约 600–700 美元。佩卡尔说邀请制的点子来自一次无聊的长途飞行，以及对宗教里牺牲与仪式的观察，并没有系统化操作。森拉问他创办 Nothing 时是否从一开始就有意识地借用这些「狂热」方法去挑战苹果，下一节他给出了关于资本成本的答案。"}, {"id": "s3", "title": "非理性热爱能降低资本成本", "start_sec": 746, "summary": "佩卡尔承认，Nothing 从一开始就有挑战苹果的意识，但动机首先是生存：做硬件需要大量资本，若牌打不好，创始人会被稀释到几乎一无所有。所以必须让品牌产生「非理性的热爱」，把估值做高、把资本成本打下来。他以马斯克时期的特斯拉为例：上市时散户特别多，市盈率、市销率远高于同行。他的判断是：就算对手效率是你的两倍，只要你的资本成本低四倍，你仍然会赢。\n一加七年里，公司变得更大、更国际化，2017 年还与 T-Mobile 在美国合作上市。他后来才被请为联合创始人，因为国际业务已经大过中国业务。2017 年前后的重组让他开始想自己干，又耐心等了三年，2020 年把辞职当成给自己的 30 岁生日礼物。在中国这十年他一直过着 996（早 9 晚 9、一周六天）。他觉得整个欧洲「太舒服」，并说埃隆是「中国式创始人」——意思是同样猛、想做就做。一位耳机供应商的女老板告诉他，公司从 1.4 万人减到 2300 人，五年里效率大幅提升，营收和利润却在增长。他自己也曾在圣诞节刚抵达桑给巴尔边境，就被老板召回。离开后他原计划用半年看看世界，去了希腊和意大利南部，随即感到强烈的存在性恐惧。"}, {"id": "s4", "title": "豪华度假村里的存在性恐惧", "start_sec": 1106, "summary": "在豪华度假村里喝酒、找米其林餐厅的日子不断重复，佩卡尔觉得自己正处在黄金年纪，却有巨大的焦虑：必须在生命结束前做点什么。大约六个月的「旅行」里，他大概只出去了 10 天，就回到瑞典向认识的创始人请教融资。2020 年他起初觉得融资很荒谬——为什么会有人把几百万美元交给他、还要承担全部亏光的风险。斯德哥尔摩社区很开放，一个人介绍下一个人，他在大约 8 周内完成了 700 万美元种子轮。他刻意不收机构的钱，只要朋友、家人和做过事的创始人；很多机构想进都没让进。那位肯特好友在没有商业计划书的情况下就拿了约 350 万美元，成为最早的锚定投资人之一。整轮大约两周关闭。\n当时的故事很简单：手机行业已经变得无聊，iPhone 的改进是增量的，科技不再令人兴奋，大公司没有创新的激励，他们想做那家把产品重新做有意思的创业公司。投资人愿意出钱，很大程度上是因为他以前做过类似的事。30 岁离开一加时，他可以把股权以较低价格卖回公司，能够停下来过简朴生活，但谈不上财务自由，因为经营者并不持有大部分股份，流动性也不好。他们想从手机起步，但没有人愿意跟一家初创公司一起做手机，于是找到了富士康。"}, {"id": "s5", "title": "富士康拒绝，所以从耳机起步，并给媒体铺面包屑", "start_sec": 1309, "summary": "富士康（他们曾为苹果生产 iPhone）明确拒绝了 Nothing：过去和创业公司合作每一次都亏很多钱，哪怕创始人比佩卡尔更有名、钱更多，所以他们不再做初创项目，只服务苹果这类大公司。所有代工厂都拒绝之后，Nothing 改从耳机起步。理由很具体：全球每年大约卖出 10 亿部手机，无线耳机大约 3 亿副，若能在这个品类里做出印记，别人会更有信心帮他们做手机。第一款耳机 Ear 1 卖出 56 万副，手机供应链才被打开。\n森拉问：一家刚向创始人朋友融了几百万美元的新公司，怎么卖掉 50 万副？佩卡尔的方法是「铺面包屑」：先说一点、几周后再说一点，让记者自己把新旧信息连成故事。一加时期他们就发现，苹果一年一场大型发布只能掀起一轮报道，之后还得自己买媒体；他们把一次发布切成大约 20 个「最小可行的新闻颗粒」，用约四个月逐步揭晓。博客当时在乎流量，报道他们就能吃到「追连载」的流量，于是不得不跟着写，有媒体甚至抱怨「这很烦人，但我们还是得报」。到 2020 年博客流量已经大减，同一套手法变弱，他们把重心转向社交，并用设计、差异化、文化和年轻人群作为进入市场的楔子——因为 2013 年在网上卖手机还很新鲜，2020 年已经人人都在做。"}, {"id": "s6", "title": "不做出差异就没有存在理由", "start_sec": 1583, "summary": "森拉拿詹姆斯·戴森和大卫·奥格威「空教堂里救不了灵魂」来比喻 Nothing 的产品：入耳式耳机连充电盒都和一众「苹果仿品」截然不同，先抓住注意力再谈销售。佩卡尔的回应更硬：否则你就没有存在的理由，尤其作为创业公司，没有人会选你。他们给团队的任务书是：整个行业都活在苹果的世界里，苹果一改设计，零售店也会变成换了配色的苹果店翻版，微软零售店就是例子。为了把自己从这种思维里抽离，他们做了一个思想实验：假如第二次世界大战有不同结局、超级大国不是美国，领先的科技公司会是什么样子？设计语言和品牌语言是这样找出来的。\n共同创办人之一是 Teenage Engineering 的 CEO 耶斯佩尔（Jesper Kouthoofd）。佩卡尔从小就记得他做的广告歌，却是后来才知道那是同一个人；耶斯佩尔还做过时尚品牌 Acne，有一段时间拥有瑞典最多的兰博基尼，办公室中间甚至放过一辆。佩卡尔还在一加时曾拒绝见面，觉得自己该找迪奥、古驰这类更知名的高端品牌抬升定位；被朋友说服见面后，两人只谈了约 20 分钟：科技太无聊了，把它重新做有趣，而且要做到规模。和这些设计师合作的风格是「不要虚的，直接把想法拿出来」，很像乔布斯看广告时的态度——肯·西格尔在《Insanely Simple》里写过，乔布斯不要灵感讲解，只要看到顾客会看到的实际作品，以免被铺垫带偏判断。佩卡尔还观察到，三星这类公司的冰箱、手机、电视团队彼此割裂，往往没有统一的设计语言。"}, {"id": "s7", "title": "先做设计书再做产品", "start_sec": 1940, "summary": "佩卡尔希望 Nothing 成为索尼曾经、苹果现在这样的公司：即使看不到 logo，也能立刻认出是谁做的。他们达到这一点的方法，是在做出第一款产品之前先做一本内部设计书，里面有情绪板，也有探索性的产品设计，只印了 8 本，每位设计师一本，并每隔几年更新以刷新设计语言。书不是给顾客看的，目的是统一全公司的设计思考。驱动力被他说成存在性恐惧，以及「为什么我们不能成为下一代消费科技公司」：每家公司都有开始和结束，没有什么能永远持续。他把这比作玩游戏，想拿最高分；而分数，他认为是可持续的市值，不是炒作周期里的市值。\n森拉对此感到意外，并拿出乔布斯「极其出色的产品」和「不想成为墓地里最有钱的人」来对照。佩卡尔承认市值不是完美指标，但他说需要一种可量化的外部衡量：对消费产品公司，若不能持续创造价值，人们就不会一直购买。他随即说出更关键的一句：「也许是因为我还没有真正开始做产品。」过去 15 年几乎没有新手机公司能活过一两代，他这六年主要在「转盘子」——搭建从设计、制造、品控到物流的端到端能力，找人、找资本、找供应商、让现金流转起来，把自己比成清洁工。市值在这里首先是生存的代理指标；等公司还在，他才能把时间放到产品上。选手机而不是其他硬件，是因为手机是最大众的设备，做成规模之后路会容易很多；在人工智能周期里，他也认为苹果尽管起步慢，仍因分发和生态处于有利位置，而模型正在商品化。"}, {"id": "s8", "title": "即将到来的人工智能硬件周期", "start_sec": 2399, "summary": "佩卡尔把产业看成从后端走到应用层、再走到消费和硬件的周期：人工智能已经在服务器、图形处理器和模型上投入了大量资金，企业应用（法律、客服等垂直领域）已经起来，消费端总是更晚，但他认为未来两年会转向消费硬件。过去两年只有零星产品，真正大的是 OpenAI 的发布——他甚至说也许就在录制当天。过去十年消费硬件变化不大，现在连曾经「宣判手机已死」、认为苹果和谷歌已经赢了的公司也在重新考虑；他提到传闻中亚马逊再次做手机、OpenAI 也在做手机。大家会把东西扔到墙上，看什么能粘住，产品市场契合重新变成头等大事。\n大公司很难冒险：用户和股东会严苛审视，一个只有几亿美元的新机会对已有海量营收的巨头并不那么重要。新创业公司则很难把硬件做成高质量、大规模又有差异，硅谷很多人没有走过从概念到量产的路。Nothing 自认处在中间地带：还没有大到不能转向，却已经有放大和高质量交付的基础设施，也有很多工程师。产品线上他们已有手机、耳机，还有手表（在子品牌上）。Nothing 大约已做出 2000 万台设备。地缘政治是另一层：美国对中国有人工智能出口禁令，美国实验室成果又常被中国对手蒸馏，美国公司很难与多为中国背景的消费硬件厂商合作；若排除中国，能合作的只剩苹果、三星和谷歌，它们各有战略且很难打交道。因此他认为 Nothing 也处在潜在合作的有利位置。"}, {"id": "s9", "title": "价值 1 亿美元的内存采购失误", "start_sec": 2715, "summary": "佩卡尔说，Nothing 现在几乎是在同时运营另一家「内存交易公司」。过去大约三个季度，内存成本涨到了原来的约八倍：去年单机一块内存大约 20 多美元，现在约 140 美元。为了对冲，他们必须择时买入，仓库里一度有近 8000 万美元的内存库存，还要分别管理存储、运行内存以及 6GB、8GB、12GB 等不同规格的市场节奏。他们动手晚了三个月，因为担心外界观感：本业是做消费体验，若分心去「倒腾内存」，投资人和行业会把他们看成投机公司。这个面子问题的代价是约 1 亿美元——去年这个时候供应商和内存行业的人就已经在劝他们买。\n应对八倍涨价的办法是预先采购，比如现货已到八倍时他们可能是按六倍买入，仍比即期便宜一点；同时今年已经四次上调手机售价，现在几乎是一年前的两倍，整个市场都在做同样的事。他引用海力士（SK Hynix）CEO 的判断：这种情况可能持续到 2030 年，明年还会更贵；智能手机出货量已经在下降，他估计今年会比去年低约 20%。他并不认为前面只有艰难的四年，而要用创新走出去：未来手机在智能体拥有整机权限之后，交互可能不再是聊天窗口里的 Grok Bot、Instinct、Muse 或 OpenAI 刚宣布的 Dot。当产品和技术是别人没有的，元器件价格就没那么重要，早期采用者仍会买。他不想永远只做跟风的衍生品，起步阶段那样做只是为了先活下来。"}, {"id": "s10", "title": "把 CMF 做成印度的苹果，以及小公司能做三星做不到的事", "start_sec": 3005, "summary": "第二条出路是印度。印度售出的手机里超过 99% 已是本地制造，这要归功于大约十年前开始的本地制造激励；政府现在宣布下一阶段，不只要制造，还要让研发留在印度，以培育类似美国苹果、中国华为那样的国家冠军。苹果或三星成不了印度的国家冠军，没有经验的小团队又带不动研发。Nothing 的想法是把子品牌 CMF 翻转成一家更独立的印度公司，并随着时间把它做成「印度的苹果」。CMF 并不会共享 Nothing 的设计语言，必须自己找到用户并独立活下去。子品牌最初有两个目的：一是学习，新品类（如手表）先放在子品牌上试，搞砸了不伤主品牌；二是更低价格把出货量做上去。在硬件里没有量就什么都不是，供应商跟他们合作是因为相信未来的体量，今天的量还挪不动针，若看不到增长轨迹，对方会把精力转回苹果这类客户。\n说到品牌沟通，森拉称赞佩卡尔亲自出镜、在 Instagram 上直接回应评测的视频。佩卡尔把这解释为小公司的非对称优势：买元器件更贵、贷款和资源更少，必须找到大公司做不到的事来扳平场地。做内容就是一件，他不认为三星 CEO 能这样做——财阀家族企业里的职业经理人说错一句话可能就是游戏结束，组织也不会允许他们随便开口。即使大公司看见这一套，也无法复制。他同时承认，更长期看，企业质量不应依赖任何单一个人，但起步阶段能用的优势都得用上。"}, {"id": "s11", "title": "对标 MrBeast 与史蒂夫·乔布斯", "start_sec": 3310, "summary": "问到社交媒体的影响来源，佩卡尔的答案是 MrBeast。他会问团队：物理上有什么在阻止我们做出和他一样的数据？每个职能都去找该领域最好的标杆，内容如此，工业设计也如此。他没见过 MrBeast；森拉说自己和吉米是朋友，他们在为《Beast Games》建起的「一座城」里录过节目，那一集当时计划 12 月播出，并形容对方从约 11 岁起就极度着迷、近乎自我折磨。更大的标杆是乔布斯。佩卡尔用过 iPod 和 iPhone，却直到 2009–2010 年第一代 iPad 发布会才知道创始人是谁，此后每隔几年都按年龄对标：乔布斯 19 岁创办苹果、约 23 岁上市、30 岁被开除、43 岁回归。佩卡尔现在 37 岁，自称「大概稍稍落后一点」；森拉提醒他，乔布斯 37 岁正在荒野里一次次失败。两人提到正在读的书：杰弗里·凯恩（Geoffrey Cain）的《史蒂夫·乔布斯在流放中》、大卫·波格（David Pogue）的《苹果第一个五十年》，以及森拉从斯德哥尔摩二手书店带回来的 J. W. Ocker 所著《Cult Following》——一本写宗教狂热团体而非公司崇拜的书，他想从中抽取可迁移到品牌的东西。\n重读乔布斯时，佩卡尔说年轻时是追星，连「做个混蛋」都觉得酷，现在则更看到他作为人的失误和个性，比如想在第一代 Macintosh 里放一张威利·旺卡金券、却被法务拦住。森拉用雷·克洛克的话来概括小公司的优势：「我们只是比别人更认真地对待汉堡。」佩卡尔对此有些惭愧，认为他们只比行业平均多做了一点，离苹果还很远。他真正爱上苹果，是因为第一代 iPad 拟物化控制中心的拉丝金属音量条会随着平板倾斜而转动——连这么小的细节都想到了，他才相信其他交互也被想过。Nothing 也有类似细节：连接普通蓝牙耳机出现通用图标，连接 Nothing 耳机则出现缩小的耳机图形；这不会带来销量，但他想把这样的事做上一千次，而现在只有零星几处，有时还「为设计而设计」。两人都承认自己经常对差距感到愤怒。森拉引入奥格威的「神圣的不满足」，以及乔布斯在《做点了不起的事》里的那句：做出一样伟大的东西之后，再做一次。酷的想法和活下去必须同时成立：活不下来，就做不成那些酷的事。"}, {"id": "s12", "title": "每一笔开支都发邮件", "start_sec": 3930, "summary": "佩卡尔会收到公司每一笔开支的邮件，哪怕只是某位员工 40 美元的健身费。他每天手动清理这些邮件，不用人工智能助手，为的是「感受付钱的痛」，好更准确地锁定公司怎么花钱，并直觉地摸到这个有机体的脉搏——钱往外流就是脉搏的一部分。他说这只是某一天忽然想到的办法。森拉指出，这在传记里反复出现：早期安德鲁·卡内基、奥普拉·温弗瑞，以及泰莱达因创始人亨利·辛格尔顿，都会坚持亲自签每一张支票，相当于这件事的模拟版本。盯着资金外流，会对自己的生意了解到很多。\n为什么非要感受那种痛？佩卡尔说，经营公司时很容易过于理想主义，年轻时他自己也是，很多人会逃避运营和那些无聊的事。他引用——并被森拉补上出处——本杰明·格雷厄姆的话：市场短期是投票机，长期是称重机。但他强调，如果没有运营卓越，你活不到市场来称你的那一天。短期被炒热、成为媒体宠儿然后消失的公司很多；他想做一件能长期存在、甚至活得比自己更久的事，所以才把很多重心放在运营上。森拉以对产品和思考方式的称赞作结，欢迎他每隔半年或一年回来更新；佩卡尔表示感谢。森拉随即收尾，提醒听众订阅并评价，并推荐自己持续近十年、读了 400 多本创业者传记的另一档节目 Founders——这档访谈的许多嘉宾最初都是从那里找到他的。"}], "paragraphs": [{"start_sec": 2, "type": "text", "speaker_id": "senra", "section_id": "s1", "zh": "跟我讲讲你决定去中国、去学怎么做硬件这件事。"}, {"start_sec": 7, "type": "text", "speaker_id": "pei", "section_id": "s1", "zh": "其实我去过中国两次。第一次是高中毕业之后。我在斯德哥尔摩（Stockholm）长大，我爸跟我说中国经济增长非常快。我当时挺困惑的，因为我每天就是上网、打游戏。后来报纸上也开始这么写，我就很想亲自去看看。高中一毕业，我就跟父母说：我要去中国。"}, {"start_sec": 34, "type": "text", "speaker_id": "pei", "section_id": "s1", "zh": "他们说：什么意思？把计划拿出来，你到底要去干什么？我说我也不知道要干什么，我就是想看看那边到底在发生什么。"}, {"start_sec": 41, "type": "text", "speaker_id": "senra", "section_id": "s1", "zh": "所以你是跳过大学去做这件事的？"}, {"start_sec": 42, "type": "text", "speaker_id": "pei", "section_id": "s1", "zh": "我休了一个间隔年。在瑞典，高中毕业后间隔一年很常见。我刚卖掉一个网站：我做了一个关于日本动漫的网站，卖了大约 4000 美元，所以父母也拦不住我，我有自己的钱。我就去了。我去了华南，因为我听说制造业在那里。"}, {"start_sec": 66, "type": "text", "speaker_id": "senra", "section_id": "s1", "zh": "那差不多是 20 年前了吧？你第一次去的时候。"}, {"start_sec": 70, "type": "text", "speaker_id": "pei", "section_id": "s1", "zh": "2007 年，对。"}, {"start_sec": 71, "type": "text", "speaker_id": "senra", "section_id": "s1", "zh": "好，20 年前。那你当时为什么要专门跑去制造业所在的华南？"}, {"start_sec": 74, "type": "text", "speaker_id": "pei", "section_id": "s1", "zh": "因为那里就是经济引擎，制造业、出口，都在那边。我对硬件感兴趣，也和刚到那里的经历有关：我会去自动取款机，把瑞典银行卡插进去取出现金，塞进裤袋。当时我还不知道公司怎么运作、对公账户是怎么回事，用的就是一个小孩的个人账户。中国钞票面额很小，我口袋鼓得跟这样一样。"}, {"start_sec": 104, "type": "text", "speaker_id": "pei", "section_id": "s1", "zh": "然后我走到电脑城，开始砍价进货：MP3、MP4，还有带屏幕、能播视频的 MP3。运回租的公寓，自己拍介绍功能的视频，再拿去卖。"}, {"start_sec": 127, "type": "text", "speaker_id": "senra", "section_id": "s1", "zh": "所以你是在中国买东西再卖掉？"}, {"start_sec": 129, "type": "text", "speaker_id": "pei", "section_id": "s1", "zh": "我是在 eBay 和自己的网站上，卖到美国和欧洲。"}, {"start_sec": 133, "type": "text", "speaker_id": "pei", "section_id": "s1", "zh": "后来还有一个瑞典朋友过来帮我做客服。这件事我差不多做了快一年。"}, {"start_sec": 137, "type": "text", "speaker_id": "senra", "section_id": "s1", "zh": "而你做这些的时候，人是住在中国的？"}, {"start_sec": 141, "type": "text", "speaker_id": "pei", "section_id": "s1", "zh": "对。那是第一次。"}, {"start_sec": 143, "type": "text", "speaker_id": "senra", "section_id": "s1", "zh": "第一次你学到了什么？哪怕在那么早的时候，它对你有什么影响？你在那儿到底在学什么？"}, {"start_sec": 149, "type": "text", "speaker_id": "pei", "section_id": "s1", "zh": "我觉得就是：你可以直接去做事情。"}, {"start_sec": 150, "type": "text", "speaker_id": "senra", "section_id": "s1", "zh": "这可能是最好的一课之一。"}, {"start_sec": 152, "type": "text", "speaker_id": "pei", "section_id": "s1", "zh": "我一直就是东做西做：上线网站、跑去中国、在网上卖东西。在那儿的那一年，我每个月光是付给 eBay 的上架费大概就要 3000 美元。对一个 17 岁的人来说，这已经是很大一笔钱，我当时过得还不错。但父母非常担心，他们觉得这不是一份正经工作：你为什么不回去上学？你没有学位，以后找不到正经工作。我不太情愿地回去了。第一次在中国大概待了 11 个月。"}, {"start_sec": 187, "type": "text", "speaker_id": "pei", "section_id": "s1", "zh": "第二次是在大学期间。从高中起我就一直挂在 MSN Messenger 上，想在网上认识同样有创业想法的朋友。其中一位很好的朋友其实比我还年轻，以前住在英国肯特（Kent）。我记得他 2011 年进了 Y Combinator（YC），当时是最年轻的入选创始人。我特别受触动，觉得自己也要去 YC。"}, {"start_sec": 216, "type": "text", "speaker_id": "pei", "section_id": "s1", "zh": "我感觉自己选错了专业，因为我回瑞典读的是商学院，但要做 YC，你得会技术，才能做出最小可行产品。所以我业余时间还跑去斯德哥尔摩的工学院学编程，就是受我朋友乔希（Josh）的启发。我当时在准备 YC 申请。那时候风口是消费互联网，Facebook 也才刚开始起来。"}, {"start_sec": 242, "type": "text", "speaker_id": "pei", "section_id": "s1", "zh": "但后来我接到一个电话，来自中国第一家智能手机公司。我认识他们，是因为我给他们的产品做了一个粉丝站。"}, {"start_sec": 249, "type": "text", "speaker_id": "senra", "section_id": "s1", "zh": "公司叫什么？"}, {"start_sec": 250, "type": "text", "speaker_id": "pei", "section_id": "s1", "zh": "已经不在了，叫魅族（Meizu）。"}, {"start_sec": 252, "type": "text", "speaker_id": "pei", "section_id": "s1", "zh": "他们的 CEO 打电话给我，说：你愿不愿意来中国，帮我们把公司做得更国际化？"}, {"start_sec": 260, "type": "text", "speaker_id": "senra", "section_id": "s1", "zh": "等一下，所以你人在瑞典，却在给一家中国手机制造商做粉丝站？"}, {"start_sec": 269, "type": "text", "speaker_id": "pei", "section_id": "s1", "zh": "对。"}, {"start_sec": 270, "type": "text", "speaker_id": "senra", "section_id": "s1", "zh": "我都能感觉到那位 CEO 的心态：嘿，要不要来干活？"}, {"start_sec": 273, "type": "text", "speaker_id": "senra", "section_id": "s1", "zh": "这太厉害了。"}, {"start_sec": 274, "type": "text", "speaker_id": "pei", "section_id": "s1", "zh": "他们的产品其实相当不错。他们是最早做手机的公司之一，在那之前做的是 MP3。"}, {"start_sec": 278, "type": "text", "speaker_id": "pei", "section_id": "s1", "zh": "我的粉丝站做到了大约 7 万用户，而这家公司不太愿意直接跟媒体打交道。所以当《洛杉矶时报》（LA Times）想写他们的报道时，我这个粉丝成了对外发言人。"}, {"start_sec": 295, "type": "text", "speaker_id": "pei", "section_id": "s1", "zh": "我们就是这样认识的。"}, {"start_sec": 299, "type": "text", "speaker_id": "senra", "section_id": "s1", "zh": "然后在他的邀请下，你就决定再去一次中国。"}, {"start_sec": 302, "type": "text", "speaker_id": "pei", "section_id": "s1", "zh": "我就在想：是去申请 YC、说不定被拒，还是接受这个已经摆在面前的机会？"}, {"start_sec": 306, "type": "text", "speaker_id": "pei", "section_id": "s1", "zh": "我这个人比较懒，与其去申请一件不确定的事，我选择了有把握的那条。"}, {"start_sec": 312, "type": "text", "speaker_id": "pei", "section_id": "s1", "zh": "我喜欢消费互联网，也喜欢硬件，为什么不试试？事后看，这是一个非常好的决定，因为那是 2011 年，正是中国硬件的爆发年份。"}, {"start_sec": 326, "type": "text", "speaker_id": "senra", "section_id": "s1", "zh": "那你在那儿待了多久？"}, {"start_sec": 327, "type": "text", "speaker_id": "pei", "section_id": "s1", "zh": "大概 10 年。"}, {"start_sec": 330, "type": "text", "speaker_id": "senra", "section_id": "s1", "zh": "所以你是在为这家公司工作？这整整十年你都在干什么？"}, {"start_sec": 333, "type": "text", "speaker_id": "pei", "section_id": "s1", "zh": "我先去了这家公司，后来又进了另一家中国智能手机公司 OPPO。"}, {"start_sec": 340, "type": "text", "speaker_id": "senra", "section_id": "s1", "zh": "你是从中国一家手机制造商转到另一家。那「我要自己做手机」这个念头是什么时候开始的？"}, {"start_sec": 347, "type": "text", "speaker_id": "pei", "section_id": "s1", "zh": "那时绝对还没有，我觉得这件事太难了。我需要学习、需要认识人、需要积累能力。直到我上一家公司一加（OnePlus）——它是 OPPO 体系里的——我们在 2013 年底创办了那家公司，也就是我第二次去中国大约两年之后。"}, {"start_sec": 367, "type": "text", "speaker_id": "senra", "section_id": "s1", "zh": "所以一加是在中国起步的。"}, {"start_sec": 368, "type": "text", "speaker_id": "pei", "section_id": "s1", "zh": "对。"}, {"start_sec": 369, "type": "text", "speaker_id": "senra", "section_id": "s2", "zh": "一加的第一款产品是什么？"}, {"start_sec": 370, "type": "text", "speaker_id": "pei", "section_id": "s2", "zh": "是手机，一加 1（OnePlus One）。"}, {"start_sec": 372, "type": "text", "speaker_id": "pei", "section_id": "s2", "zh": "它在美国相当病毒式地传开，因为我们用了邀请制销售：你得砸掉自己的手机，不管是苹果、索尼还是三星，才有机会拿到第一批邀请。拿到邀请之后还可以分享给朋友，后来有点像多层次扩散。"}, {"start_sec": 394, "type": "text", "speaker_id": "senra", "section_id": "s2", "zh": "等等，你们到底是怎么学会自己做手机的？是怎么找到合作方的？这个想法最初从哪来？"}, {"start_sec": 399, "type": "text", "speaker_id": "pei", "section_id": "s2", "zh": "公司是 OPPO 体系的，他们本来就会做手机。"}, {"start_sec": 403, "type": "text", "speaker_id": "pei", "section_id": "s2", "zh": "我们更像前台：做品牌、做产品管理、做分销，但大部分股份在那家公司手里。"}, {"start_sec": 411, "type": "text", "speaker_id": "senra", "section_id": "s2", "zh": "设计是谁做的？"}, {"start_sec": 412, "type": "text", "speaker_id": "pei", "section_id": "s2", "zh": "一加自己做的。不过是基于他们已经开发好的平台，所以研发成本相当低。"}, {"start_sec": 419, "type": "text", "speaker_id": "pei", "section_id": "s2", "zh": "在一加，我得到了很多好机会，因为我们起步时我才 24 岁。"}, {"start_sec": 425, "type": "text", "speaker_id": "senra", "section_id": "s2", "zh": "你是一加的创始人吗？"}, {"start_sec": 426, "type": "text", "speaker_id": "pei", "section_id": "s2", "zh": "一开始不是。"}, {"start_sec": 430, "type": "text", "speaker_id": "pei", "section_id": "s2", "zh": "因为一开始这是一种新的商业模式：在网上卖手机。那时候大家还是通过线下分销卖手机，新模式是直接面向消费者的线上销售。整个高层管理团队都是围绕中国市场搭起来的。我这个 24 岁的小孩就说：国际业务没人做，让我来吧。哪怕我只卖掉 1000 台，也比没有强，好歹能赚一点。"}, {"start_sec": 460, "type": "text", "speaker_id": "pei", "section_id": "s2", "zh": "于是 24 岁的我，扛下了全部国际业务。我们用那些病毒式营销手法；中国团队则在传统事项上花了很多钱，比如实体店和明星。一年之后，国际团队做了 2 亿美元营收而且是盈利的，中国团队只做了 1 亿。"}, {"start_sec": 484, "type": "text", "speaker_id": "senra", "section_id": "s2", "zh": "你负责的第一年就是 2 亿美元？"}, {"start_sec": 486, "type": "text", "speaker_id": "pei", "section_id": "s2", "zh": "对。"}, {"start_sec": 487, "type": "text", "speaker_id": "senra", "section_id": "s2", "zh": "怎么做到的？"}, {"start_sec": 488, "type": "text", "speaker_id": "pei", "section_id": "s2", "zh": "靠邀请制。"}, {"start_sec": 490, "type": "text", "speaker_id": "senra", "section_id": "s2", "zh": "有那么有效？你们做了 2 亿美元销售？"}, {"start_sec": 493, "type": "text", "speaker_id": "pei", "section_id": "s2", "zh": "加总起来，大约两年半，我们只靠邀请就做了约 10 亿美元，几乎没有市场费用。"}, {"start_sec": 499, "type": "text", "speaker_id": "senra", "section_id": "s2", "zh": "这个你得讲清楚。为什么会这么有效？所以是我先砸掉自己的手机，不管安卓还是 iPhone，然后才获得购买其中一款的权利或机会？"}, {"start_sec": 510, "type": "text", "speaker_id": "pei", "section_id": "s2", "zh": "更内在的逻辑是：我觉得 2013 年再开一家手机公司已经太晚了，市场上已经有那么多手机。所以它必须变成一种狂热，甚至带一点宗教感。我非常喜欢电影《搏击俱乐部》（Fight Club）。"}, {"start_sec": 523, "type": "text", "speaker_id": "pei", "section_id": "s2", "zh": "我们想让品牌感觉像《搏击俱乐部》：你是某种特殊事物的一部分，要向现状宣战。所以得先找到英雄。英雄就是那些愿意牺牲自己昂贵手机的人。我们选了 100 个人，对外宣布：我们要做一件新事，我们厌倦了现状，大家都在将就自己的选择，我们要做出更好的产品。"}, {"start_sec": 550, "type": "text", "speaker_id": "pei", "section_id": "s2", "zh": "如果你要加入，就得报名砸掉自己的手机，告诉我们你用的是哪一款、并且愿意砸掉它。我特别想给这 100 个人赋能，让他们在网上觉得自己是英雄。他们是真正拿到第一批邀请、可以分享给别人的人，而且用户名是公开的。一开始非常疯狂，他们的私信被求邀请的人刷屏。"}, {"start_sec": 573, "type": "text", "speaker_id": "pei", "section_id": "s2", "zh": "有人在 eBay 上把邀请炒到大约 400 美元——不是手机，只是购买手机的权利。事情其实很简单：高性能设备，直接卖给消费者，以前没人这么做过。砍掉大量分销和中间环节之后，我们能把非常强的手机卖到 400 或 350 美元，而当时三星顶级机大概要 600 到 700 美元。"}, {"start_sec": 602, "type": "ad_omitted", "section_id": "s2", "ad_brand": "Ramp"}, {"start_sec": 657, "type": "text", "speaker_id": "senra", "section_id": "s2", "zh": "除了邀请制本身，你还有没有别的洞见，解释这为什么有效？我喜欢「英雄」这个想法。Nothing 也有一种近乎狂热的追随。在我们见面之前很多年我就听过你，我们大概半年前才认识。我很想听听你对打造这类品牌的想法：不是「我还挺喜欢的」，而是哪怕人群更小，他们对品牌和产品也完全着迷。"}, {"start_sec": 687, "type": "text", "speaker_id": "pei", "section_id": "s2", "zh": "我也不知道，大多数时候我都是在凭感觉走。"}, {"start_sec": 689, "type": "text", "speaker_id": "senra", "section_id": "s2", "zh": "听起来可不是这样。就算是 2013 年「我们需要 100 个英雄」这个想法，到底从哪来的？"}, {"start_sec": 694, "type": "text", "speaker_id": "pei", "section_id": "s2", "zh": "来自对宗教的观察：里面有牺牲，有仪式。但我从来没有系统地做过，只是零星的想法。邀请制这个点子是在一次长途飞行里想出来的，当时很无聊，我就开始在纸上画。很大程度上是直觉，但背后还是有一些洞察。"}, {"start_sec": 717, "type": "text", "speaker_id": "senra", "section_id": "s2", "zh": "你创办 Nothing 的时候，甚至还没有产品，也许连公司名都还没有，你是有意识地要借用这些来自宗教或狂热团体的想法吗？你觉得这是唯一的路，因为你的想法本身就有点荒唐。我们在瑞典见面时也聊过：对，我要挑战苹果。你还在 Instagram 上做视频，说「苹果，我来了」。对一个年轻人来说这很荒诞。Nothing 一开始你就有这个想法吗？"}, {"start_sec": 746, "type": "text", "speaker_id": "pei", "section_id": "s3", "zh": "有的。但你也必须这么做。做硬件，资本成本很关键，你得把资本成本压下来，因为做硬件需要大量资本。"}, {"start_sec": 757, "type": "text", "speaker_id": "pei", "section_id": "s3", "zh": "如果牌打得不好，我们作为创始人会被稀释到几乎什么都不剩。所以必须想办法，让产品或品牌产生一种非理性的热爱，把估值做上去，把资本成本打下来。这有点像看埃隆·马斯克（Elon Musk）在特斯拉（Tesla）那些年：特斯拉上市时，散户投资者比谁都多。"}, {"start_sec": 787, "type": "text", "speaker_id": "pei", "section_id": "s3", "zh": "因为散户更多，市值或市盈率、市销率都远高于同行。从一开始我就想复刻这一点，不是因为我想赚很多钱，而是我觉得这是竞争并取胜的唯一办法：就算你把公司经营得比我有效率一倍，只要我的资本成本比你低四倍，我还是会赢。"}, {"start_sec": 816, "type": "text", "speaker_id": "pei", "section_id": "s3", "zh": "所以我脑子里一直在把这件事铺好。"}, {"start_sec": 820, "type": "text", "speaker_id": "senra", "section_id": "s3", "zh": "回到你在一加学到的东西。第一年就爆发到 2 亿美元，你说两年半国际销售做到 10 亿美元。在那段经历里，关于营销、分销、把手机卖出去，你还学到了什么？"}, {"start_sec": 838, "type": "text", "speaker_id": "pei", "section_id": "s3", "zh": "我看到了端到端价值链的大致轮廓：哪些团队必须协同，哪些流程必须跑通。大概就是这些。我当时很年轻，非常感激能有那么多机会，用别人的钱去犯错、去学习。但我觉得能带走的东西并不算特别多。我在带团队、管团队上犯过很多错。我的第一支团队，因为我人在中国却要做国际销售，我不知道去哪里找人，招来的都是英语老师——因为只有他们英语说得流利。我就那样起步，一路上错了很多。"}, {"start_sec": 878, "type": "text", "speaker_id": "senra", "section_id": "s3", "zh": "所以你最初的团队就是：我需要会说英语的人，而我在中国认识的会英语的，就是教英语的那些人？然后他们就成了公关负责人、市场负责人、客服负责人？"}, {"start_sec": 888, "type": "text", "speaker_id": "senra", "section_id": "s3", "zh": "不过他们有人做成了吗？"}, {"start_sec": 892, "type": "text", "speaker_id": "pei", "section_id": "s3", "zh": "生意做成了。"}, {"start_sec": 894, "type": "text", "speaker_id": "senra", "section_id": "s3", "zh": "我是说你当时选的那些人。"}, {"start_sec": 896, "type": "text", "speaker_id": "pei", "section_id": "s3", "zh": "有些人现在发展得不错。我们并没有一起合伙做下去，但我很感激曾经一起走过那段路。"}, {"start_sec": 906, "type": "text", "speaker_id": "senra", "section_id": "s3", "zh": "好，现在假设已经进入你在中国的十年里的两年半、三年、三年半。后来发生了什么？你还在一加待了很久吗？"}, {"start_sec": 916, "type": "text", "speaker_id": "pei", "section_id": "s3", "zh": "待了七年。我们做得更大，更加国际化，在欧洲和美国开设办公室，后来 2017 年还在美国和 T-Mobile 合作上市。公司已经相当大了。然后出现了一些重组，因为我是联合创始人而不是创始人，我觉得创始人开始感到我抢了太多风头。"}, {"start_sec": 939, "type": "text", "speaker_id": "senra", "section_id": "s3", "zh": "等一下，所以是另一个人先创办公司，事后再请你做联合创始人。"}, {"start_sec": 943, "type": "text", "speaker_id": "pei", "section_id": "s3", "zh": "对。他创办公司，重心在中国市场，我做国际市场。然后他说：不然你来做联合创始人吧，因为你这块业务大太多了。"}, {"start_sec": 953, "type": "text", "speaker_id": "pei", "section_id": "s3", "zh": "于是大家一起转向国际。2017 年左右有很多重组。我当时相当正面，我也是股东，也许重组会让公司变得更好，对大家都有好处。但我也开始有另一个念头：为什么不自己干？我比较有耐心，又等了三年。2020 年，我给自己的 30 岁生日礼物，就是辞职。然后我们创办了这家新公司。"}, {"start_sec": 981, "type": "text", "speaker_id": "senra", "section_id": "s3", "zh": "但你离开了中国。"}, {"start_sec": 982, "type": "text", "speaker_id": "pei", "section_id": "s3", "zh": "对。"}, {"start_sec": 983, "type": "text", "speaker_id": "senra", "section_id": "s3", "zh": "接下来去了哪里？"}, {"start_sec": 986, "type": "text", "speaker_id": "pei", "section_id": "s3", "zh": "首先，我本来想先给自己半年，去看看世界。不知道你熟不熟悉 996。"}, {"start_sec": 991, "type": "text", "speaker_id": "pei", "section_id": "s3", "zh": "我们以前就是那样工作的。"}, {"start_sec": 993, "type": "text", "speaker_id": "senra", "section_id": "s3", "zh": "你在中国的时候也是这样？"}, {"start_sec": 996, "type": "text", "speaker_id": "pei", "section_id": "s3", "zh": "整整十年。"}, {"start_sec": 997, "type": "text", "speaker_id": "senra", "section_id": "s3", "zh": "也就是早上 9 点到晚上 9 点，一周六天，对吧？"}, {"start_sec": 1001, "type": "text", "speaker_id": "pei", "section_id": "s3", "zh": "我算幸运的：我在瑞典长大，但第一份工作就在中国，从来没有在瑞典公司上过班。如果我先习惯了瑞典那种工作节奏，再要适应会非常难。"}, {"start_sec": 1013, "type": "text", "speaker_id": "senra", "section_id": "s3", "zh": "录制开始前我们有过一段很有意思的对话。我很喜欢斯德哥尔摩，它是我最喜欢的城市之一，过去一年半、两年里我大概去了五六次。但你说那里太舒服了。"}, {"start_sec": 1024, "type": "text", "speaker_id": "pei", "section_id": "s3", "zh": "太舒服了。我觉得整个欧洲都太舒服了。"}, {"start_sec": 1026, "type": "text", "speaker_id": "senra", "section_id": "s3", "zh": "你还说过，最硬核的创始人是在中国找到的。你跟我讲过一句很好玩的话：埃隆是一个「中国式创始人」。这是什么意思？"}, {"start_sec": 1037, "type": "text", "speaker_id": "pei", "section_id": "s3", "zh": "就是非常猛，想做就去做。中国创始人相当硬核。我最近跟我们耳机的一位供应商待过一段时间，是一位女性。她说：我们以前有 1.4 万人，现在是 2300 人；过去五年效率大幅提升，同时营收和利润都在增长。然后她会细讲自己做了哪些事。"}, {"start_sec": 1065, "type": "text", "speaker_id": "pei", "section_id": "s3", "zh": "那种工作文化相当残酷。有一次圣诞节，我本来要和前任的家人去桑给巴尔（Zanzibar）看野生动物，刚过边境，老板就打电话让我回去，因为还有工作没做完。以前就是那样的生活。所以到了 30 岁，我觉得事情开始认真起来，剩下的时间不多了，我得去看看世界——过去十年一直在拼命工作，几乎没怎么旅行。于是我去希腊参加朋友的婚礼，又去意大利南部待了一阵，然后感到一种非常强烈的存在性恐惧。"}, {"start_sec": 1106, "type": "text", "speaker_id": "pei", "section_id": "s4", "zh": "我正处在人生的黄金年纪，每天却待在豪华度假村里喝酒，找米其林星级餐厅。事情一遍遍重复，于是我感到巨大的焦虑：必须在生命结束前做点什么。大约六个月的旅行里，我大概只出去了 10 天，然后就回了瑞典。"}, {"start_sec": 1128, "type": "text", "speaker_id": "senra", "section_id": "s4", "zh": "而且你已经知道：我必须再创办一家公司。"}, {"start_sec": 1131, "type": "text", "speaker_id": "pei", "section_id": "s4", "zh": "我必须做点什么。别处我认识的人并不多，但在瑞典认识几位创始人，我就去向他们请教怎么融资。那时候我觉得融资这件事很疯狂——那是 2020 年——为什么会有人给我几百万美元，还要承担全部亏光的风险？所以我得向别人学习。幸运的是，斯德哥尔摩的社区相当开放。"}, {"start_sec": 1156, "type": "text", "speaker_id": "pei", "section_id": "s4", "zh": "一个人介绍我认识下一个人。我记得在斯德哥尔摩待了大约 8 周，那段时间就完成了一轮 700 万美元的种子轮。"}, {"start_sec": 1168, "type": "text", "speaker_id": "senra", "section_id": "s4", "zh": "这 700 万是向其他创始人融的，还是也有基金？你是向谁融的？"}, {"start_sec": 1173, "type": "text", "speaker_id": "pei", "section_id": "s4", "zh": "我有一个原则：种子轮不要机构的钱，只要朋友和家人，尤其是其他创始人。因为这将是一段很长、很艰难的路，我需要那些经历过不同事情的人，以后可以去请教。所以没有机构。很多机构当时都想投，但进来的主要是私人创业者。"}, {"start_sec": 1195, "type": "text", "speaker_id": "senra", "section_id": "s4", "zh": "他们都是瑞典创业者吗？"}, {"start_sec": 1196, "type": "text", "speaker_id": "pei", "section_id": "s4", "zh": "不是。就是那位当年住在肯特、我年轻时一起聊天的朋友，我记得他在没有商业计划书的情况下，就拿了这轮里的大约 350 万美元。我们现在依然很亲近，他是最早、也是最大的锚定投资人之一。其余就是散落在世界各地的创业者朋友。"}, {"start_sec": 1214, "type": "text", "speaker_id": "senra", "section_id": "s4", "zh": "那时候你怎么说？是「我要做一个 iPhone 的竞争对手」吗？实际的融资故事是什么？这个人没有 BP 就拿了半轮，你到底讲了什么？"}, {"start_sec": 1223, "type": "text", "speaker_id": "pei", "section_id": "s4", "zh": "故事大概是：这个行业现在很无聊。我们以前都热爱新 iPhone，会看发布会，但现在变化已经不大了，改进都是增量的。我们来试着做点什么吧。差不多就这些。我觉得很大程度上是因为大家觉得我以前做过类似的事，而且这只是一轮种子，为什么不试试？整个过程非常快，大约两周就关了轮。"}, {"start_sec": 1249, "type": "text", "speaker_id": "senra", "section_id": "s4", "zh": "那时你 30 岁，在中国工作了十年。你已经有钱了吗？是不是已经可以几年什么都不做？你做这件事时，实际的财务状况是怎样的？"}, {"start_sec": 1257, "type": "text", "speaker_id": "pei", "section_id": "s4", "zh": "我可以停下来，过一种比较简朴的生活，但谈不上多夸张。上一份公司里，很多股份并不在经营者手里，而在集团那边，而且流动性也不是特别好。"}, {"start_sec": 1272, "type": "text", "speaker_id": "senra", "section_id": "s4", "zh": "那些股权后来怎么样了？你有没有卖掉？"}, {"start_sec": 1274, "type": "text", "speaker_id": "pei", "section_id": "s4", "zh": "我离开的时候，以一个较低的价格卖回给了公司。"}, {"start_sec": 1281, "type": "text", "speaker_id": "senra", "section_id": "s4", "zh": "所以最初的想法就这么简单：这个市场存在，地球上每个人都会有一部手机，我想做一款已经存在的产品，但做成更有意思的版本。"}, {"start_sec": 1287, "type": "text", "speaker_id": "pei", "section_id": "s4", "zh": "而且科技曾经是能鼓舞人的，曾经很好玩，现在却非常无聊。只剩下几家特别大的公司，它们没有创新的激励，也不必创新，也没有小公司。那我们就来做那家创业公司。"}, {"start_sec": 1299, "type": "text", "speaker_id": "senra", "section_id": "s4", "zh": "然后你们是从手机起步的？"}, {"start_sec": 1300, "type": "text", "speaker_id": "pei", "section_id": "s4", "zh": "我们想从手机起步，但没有人愿意跟我们一起做手机。我们去找了富士康（Foxconn）。"}, {"start_sec": 1309, "type": "text", "speaker_id": "pei", "section_id": "s5", "zh": "他们以前给苹果做 iPhone——现在是否还在做我不确定。他们的态度是：我们过去跟创业公司合作过，每一次都亏了很多钱，哪怕那些创始人比你更有名、钱比你更多，我们还是亏了。所以我们不再跟创业公司做了，只跟苹果这类大公司合作。"}, {"start_sec": 1331, "type": "text", "speaker_id": "pei", "section_id": "s5", "zh": "我们试过了，所有人都拒绝了我们。于是我们说：那就做耳机吧。为什么？因为这也是一个很大的品类：每年大约售出 10 亿部手机，无线耳机大约是 3 亿副。如果我们能在这个品类里做出印记，别人会更有信心帮我们做手机。我们就这样做了，做了一款耳机 Ear 1，卖出 56 万副，然后才慢慢打开了手机合作伙伴。"}, {"start_sec": 1360, "type": "text", "speaker_id": "senra", "section_id": "s5", "zh": "一家刚刚向一群创始人融了几百万美元的全新公司，怎么能卖掉 50 万副？"}, {"start_sec": 1367, "type": "text", "speaker_id": "pei", "section_id": "s5", "zh": "我觉得关键是讲故事。讲故事就要把面包屑铺出去，让别人自己把点连起来。我一直是这样想的：我们先在这里说一点，几周后再说一点；等记者写新产品时，他们会把它和旧的那件事连在一起。一切都像是事先铺好的。创办 Nothing 时，我们想的就是：我们希望落地的是怎样一个故事，以及要铺哪些面包屑才能让它发生。"}, {"start_sec": 1399, "type": "text", "speaker_id": "pei", "section_id": "s5", "zh": "但这次我们处在劣势。我和团队真正擅长的，是让科技媒体来写我们。我在一加还有另一个洞察：苹果过去每年 9 月为 iPhone 办一场大型发布，只能掀起一轮报道，然后就结束了，之后还得自己掏媒体费用把消息推出去。如果我们能把一次发布切成大约 20 个「最小可行的新闻颗粒」，只要够被报道，那就是我们要做的。"}, {"start_sec": 1434, "type": "text", "speaker_id": "pei", "section_id": "s5", "zh": "所以我们不会一次性把所有东西推出去，而是用大约四个月的时间把面包屑铺开。你如果回去翻当时的报道，会看到有媒体写：这很烦人，但我们还是得报，因为能带来流量。博客在乎流量。一旦开始，它就会像滚雪球：很多人在跟踪产品的逐步揭晓，你报道我们就能拿到流量，所以你某种程度上只能跟着玩。"}, {"start_sec": 1466, "type": "text", "speaker_id": "pei", "section_id": "s5", "zh": "可到了 2020 年，博客已经失去大量流量，同样的手法效果没有以前好。基本思路还在，但流量比十年前少了很多。"}, {"start_sec": 1480, "type": "text", "speaker_id": "senra", "section_id": "s5", "zh": "于是你就把这个洞察换到了社交上，不再把重点放在博客。"}, {"start_sec": 1483, "type": "text", "speaker_id": "pei", "section_id": "s5", "zh": "我们试着更多地转向社交。2013 年在网上卖手机还很新鲜，没人这么做；到了 2020 年，已经有太多公司在做，我们必须另找一个进入市场的角度。所以我们选择把重心放在设计、差异化、文化和年轻人群上。你总得找到打进市场的楔子。"}, {"start_sec": 1510, "type": "ad_omitted", "section_id": "s5", "ad_brand": "Deel"}, {"start_sec": 1583, "type": "text", "speaker_id": "senra", "section_id": "s6", "zh": "这就是我喜欢你的地方，也是我们第一次见面时我就觉得这个人想事情不一样的原因。我老是跟你提起詹姆斯·戴森（James Dyson）。网上都有梗了：跟大卫聊天，最后总要说到那个做吸尘器的人。我现在又在做这个梗。"}, {"start_sec": 1597, "type": "text", "speaker_id": "senra", "section_id": "s6", "zh": "我有你们的耳机。那款小的，不是头戴式的，是入耳式。连充电盒看上去都完全不同。你把这个品类里其他产品摆在一起，它们几乎都在模仿苹果。而你做的事很像戴森：走进任何一家店，六台吸尘器都差不多，然后你会看到一台奇怪的、透明的、发紫的；他一开始就做紫色、黄色，做各种疯狂的颜色——不管你喜不喜欢，先抓住你的注意力。大卫·奥格威（David Ogilvy）说：空教堂里救不了灵魂。你还没抓住注意力，就谈不上卖东西。跟你聊天时，我感觉有一种戴森式的、对差异化近乎执着的投入，你们所有东西看起来都完全不同。"}, {"start_sec": 1648, "type": "text", "speaker_id": "pei", "section_id": "s6", "zh": "否则你就没有存在的理由。尤其是作为一家创业公司，没有人会选你。我们一开始给团队的任务书是：今天所有人都活在苹果的世界里。只要苹果出新品或改设计，整个行业都会跟。你去看一些零售店，它们就是换了配色的苹果店翻版。"}, {"start_sec": 1667, "type": "text", "speaker_id": "senra", "section_id": "s6", "zh": "微软零售店看起来简直一模一样。"}, {"start_sec": 1670, "type": "text", "speaker_id": "pei", "section_id": "s6", "zh": "所以很容易陷进去，因为整个世界都处在一种「苹果式」的思维里。我们做了一个思想实验：假设历史是另一种走法，假设第二次世界大战有不同的结局，世界超级大国也许不是美国，而是另一个国家，那么领先的科技公司会是什么样子？就是为了让自己从当下这个苹果世界里抽离出来。"}, {"start_sec": 1698, "type": "text", "speaker_id": "pei", "section_id": "s6", "zh": "我们后来的设计语言和品牌语言，就是这样找到的。"}, {"start_sec": 1704, "type": "text", "speaker_id": "senra", "section_id": "s6", "zh": "就是在这里，你跟我说过想让我见见另一位帮助共同创办 Nothing 的创始人，他做了非常出色的设计。他们现在做 Teenage Engineering（瑞典设计品牌）。"}, {"start_sec": 1713, "type": "text", "speaker_id": "pei", "section_id": "s6", "zh": "对，他是 Teenage Engineering 的 CEO，叫耶斯佩尔（Jesper Kouthoofd）。"}, {"start_sec": 1716, "type": "text", "speaker_id": "senra", "section_id": "s6", "zh": "大概是当今还在世的最有才华的创意人之一。而且又是一位来自瑞典的人。"}, {"start_sec": 1725, "type": "text", "speaker_id": "pei", "section_id": "s6", "zh": "对。我从小看很多电视，印象最深的广告很多都是他做的，那些让人一直记得的广告歌。"}, {"start_sec": 1736, "type": "text", "speaker_id": "senra", "section_id": "s6", "zh": "所以在进入设计之前，他是做广告的。"}, {"start_sec": 1738, "type": "text", "speaker_id": "pei", "section_id": "s6", "zh": "他先做广告，后来做了时尚品牌 Acne（Acne Studios），再后来是 Teenage Engineering。但我遇见他时，并不知道那些小时候印在脑子里的广告歌就是他做的。"}, {"start_sec": 1749, "type": "text", "speaker_id": "senra", "section_id": "s6", "zh": "所以那些广告歌从童年就留在你脑子里，而你当时并不知道，将来会跟这个人合作。你还跟我说过一件好玩的事，好像他拥有瑞典最多的兰博基尼什么的。"}, {"start_sec": 1757, "type": "text", "speaker_id": "pei", "section_id": "s6", "zh": "有一段时间，他拥有瑞典最多的兰博基尼。他们办公室中间还放过一辆兰博基尼。"}, {"start_sec": 1763, "type": "text", "speaker_id": "senra", "section_id": "s6", "zh": "你遇见他时，想法是：我们还卖不了手机，没人肯帮我们生产，所以先从耳机起步，对吗？"}, {"start_sec": 1772, "type": "text", "speaker_id": "pei", "section_id": "s6", "zh": "很早以前就有朋友想介绍我们认识，那时我还在上一家公司。我说我没听说过这家公司，不想见——我得跟迪奥（Dior）或古驰（Gucci）合作。我的品牌还不够有名，得先找一个比我更知名、更偏高端的品牌，好往上走。当时我就是这种心态。后来一位共同的朋友说服我去见见他们。"}, {"start_sec": 1800, "type": "text", "speaker_id": "pei", "section_id": "s6", "zh": "见面后发现他们非常有创造力。当然，他们没有奢侈时装品牌那种知名度，但产品真的很酷，我就想合作。我和耶斯佩尔只谈了大约 20 分钟：科技太无聊了，让我们把它重新做有趣，而且要做到规模。我觉得 Teenage Engineering 的创造力非常强，但相当小众；从他的角度，也许也希望自己的想法触达更多人。"}, {"start_sec": 1830, "type": "text", "speaker_id": "pei", "section_id": "s6", "zh": "因为他们做的是合成器这类音乐产品，而智能手机是大众市场产品，用的人即使不是几十亿，也非常多。"}, {"start_sec": 1837, "type": "text", "speaker_id": "senra", "section_id": "s6", "zh": "那就带我走进 Nothing 第一款产品的最初设计想法。"}, {"start_sec": 1844, "type": "text", "speaker_id": "pei", "section_id": "s6", "zh": "我们是在和世界上一些最好的设计师合作，所以对我来说其实很轻松。你大概也遇到过：有些创意人会做一大叠演示文稿，先讲策略、情绪板、灵感来源，最后才是想法。前面那些要占掉 70% 的时间，想法只占 30%。但跟这些人合作完全没有这些虚的，直接把想法拿出来就行。"}, {"start_sec": 1876, "type": "text", "speaker_id": "senra", "section_id": "s6", "zh": "非常有史蒂夫·乔布斯的味道：别跟我讲你的灵感，把作品拿给我看，我自己能判断好不好。"}, {"start_sec": 1883, "type": "text", "speaker_id": "senra", "section_id": "s6", "zh": "他做广告时也是这样。有一本很棒的书叫《极致简单》（Insanely Simple），作者我记得是肯·西格尔（Ken Segall），他曾是乔布斯合作的广告公司的客户总监。广告圈里很多人会先讲灵感、讲来源，乔布斯的态度是：别说了，直接把广告给我看。他可能是我见过思路最清楚的人之一。"}, {"start_sec": 1903, "type": "text", "speaker_id": "senra", "section_id": "s6", "zh": "他说：一个单身妈妈翻开这本杂志时，你会在她耳边低语讲解吗？当然不会。我想要的是顾客、也就是看广告的人会得到的同样体验。我不要你的描述，我只要看到实际作品。"}, {"start_sec": 1916, "type": "text", "speaker_id": "pei", "section_id": "s6", "zh": "而且那些铺垫可能会影响你，让你把作品判断得比原本更正面。我们还有另一个观察：大多数消费科技公司其实并没有统一的设计语言。团队是割裂的，三星做冰箱的、做手机的、做电视的，是不同团队，彼此也不怎么看。"}, {"start_sec": 1940, "type": "text", "speaker_id": "pei", "section_id": "s7", "zh": "于是每件产品单独看也许都漂亮，但你看不出有共同的设计语言。索尼过去在整个产品组合上肯定有统一的设计语言，苹果现在仍有。我们想成为另一家这样的公司：即使看不到 logo，你也能立刻判断是谁做的。达到这一点的方法，是先做一本书。我们在做出产品之前先做了这本书。书里有一些情绪板，也有我们自己探索性的产品设计。"}, {"start_sec": 1977, "type": "text", "speaker_id": "pei", "section_id": "s7", "zh": "我们做了 8 本，每位设计师都有一本。从那以后我们基本上一直在按这本书走，每隔几年更新一次，刷新设计语言。"}, {"start_sec": 1987, "type": "text", "speaker_id": "senra", "section_id": "s7", "zh": "所以这本书不是做给潜在顾客的。"}, {"start_sec": 1989, "type": "text", "speaker_id": "pei", "section_id": "s7", "zh": "不是，只在内部用，为的是统一全公司的设计思考。"}, {"start_sec": 1995, "type": "text", "speaker_id": "senra", "section_id": "s7", "zh": "这又回到你非常擅长讲故事这一点。你是在想：产品的故事是什么，我先把产品的故事写进书里。故事显然会随时间演进，所以你再更新这本书。"}, {"start_sec": 2008, "type": "text", "speaker_id": "senra", "section_id": "s7", "zh": "这很特别。到目前为止，播客上还没有人分享过这种想法：在做出产品之前，先做一本讲述产品故事的书。对你来说，这为什么显得这么自然？"}, {"start_sec": 2019, "type": "text", "speaker_id": "pei", "section_id": "s7", "zh": "做消费科技的人本来就不多。我们做的就是消费科技产品，当然得这样来。我们想打造一个传奇品牌、一家传奇的产品公司。也许很多人做的是很好的生意，但更关注财务，或者是做企业服务。"}, {"start_sec": 2041, "type": "text", "speaker_id": "senra", "section_id": "s7", "zh": "那对你来说，驱动力是什么？"}, {"start_sec": 2042, "type": "text", "speaker_id": "pei", "section_id": "s7", "zh": "存在性恐惧，以及做一件有意义的事。我不觉得我们为什么不能成为下一代消费科技公司。今天苹果最强，但每家公司都有开始和结束，没有什么能永远持续，我不觉得我们不能成为下一个。推动我的就是这个。有点像玩游戏，你就是想看看自己能拿到多高的分数。我觉得驱动力就是：我们应该尽力，在这场游戏里拿到最高分。"}, {"start_sec": 2076, "type": "text", "speaker_id": "senra", "section_id": "s7", "zh": "那分数是什么？"}, {"start_sec": 2077, "type": "text", "speaker_id": "pei", "section_id": "s7", "zh": "我觉得分数是市值。市值反映你为社会创造的价值，但也许是可持续的市值，而不是炒作周期里的市值。"}, {"start_sec": 2089, "type": "text", "speaker_id": "senra", "section_id": "s7", "zh": "我跟你聊天时，很意外你会把最高分说成市值。举个例子，我在「创始人工作室」桌上有一张便利贴，观众可能看不到，那基本上是史蒂夫·乔布斯的信条，三个词：极其出色的产品（insanely great products）。"}, {"start_sec": 2111, "type": "text", "speaker_id": "senra", "section_id": "s7", "zh": "在我看来，乔布斯会说：我不想成为墓地里最有钱的人，我只想做出世界上最好的产品。他当然希望苹果盈利、可持续，好继续做产品，但源头是产品。"}, {"start_sec": 2125, "type": "text", "speaker_id": "pei", "section_id": "s7", "zh": "但你怎么知道自己做出了最好的产品？"}, {"start_sec": 2128, "type": "text", "speaker_id": "senra", "section_id": "s7", "zh": "对他来说，就是：我是否做出了让自己自豪的东西。"}, {"start_sec": 2130, "type": "text", "speaker_id": "pei", "section_id": "s7", "zh": "好，但我好像需要一种外部的衡量。"}, {"start_sec": 2134, "type": "text", "speaker_id": "senra", "section_id": "s7", "zh": "市值最高的公司，却并不总是做出最好的产品。"}, {"start_sec": 2137, "type": "text", "speaker_id": "pei", "section_id": "s7", "zh": "对产品公司来说是这样的，对吧？企业服务公司也许不是。但对消费产品公司，如果你不能持续给人们带来价值，他们就不会一直买你的产品。"}, {"start_sec": 2149, "type": "text", "speaker_id": "senra", "section_id": "s7", "zh": "有意思的是，你相信市值代表最好的产品公司，而苹果在你看来大概就是世界上最好的产品公司。那世界上第二好的产品公司会是谁？"}, {"start_sec": 2158, "type": "text", "speaker_id": "pei", "section_id": "s7", "zh": "第二，但市值最高的那些——你不会真的相信这一点。它们都在上面。"}, {"start_sec": 2163, "type": "text", "speaker_id": "senra", "section_id": "s7", "zh": "谁是市值第二高？恰恰就是问题所在。我想说的不是这个。你提到了存在性恐惧，我们就从那儿说起。这种存在性恐惧，是怕没有活出全部潜力，还是看着无聊的科技产品在地球上繁殖？恐惧的源头是什么？"}, {"start_sec": 2183, "type": "text", "speaker_id": "pei", "section_id": "s7", "zh": "恐惧在于：我们在地球上的时间非常短。我们空手来、空手走，必须把这段时间用到极致，不能浪费。做一件真正酷的事，才是真正重要的。至于怎么知道自己做成了好事，也许不是市值，但我没有更好的量化方法。目标最好是可以量化的。"}, {"start_sec": 2217, "type": "text", "speaker_id": "senra", "section_id": "s7", "zh": "我不知道，很多事情是主观的。我总会回到乔布斯，他是我心目中的英雄。他整件事就是自我判断：这是我能做到的最好的东西。他当然也会和市场里的其他产品比较，然后觉得：这显然就是最好的产品。正因为他真的相信自己的产品是最好的，他才是世界上最好的销售之一——信念是无法抗拒的。我觉得你的用户群体里也有这种东西。我在见到你之前就是这样听说你的：Nothing 到底是什么？为什么欧洲这些人一直在谈论这个手机品牌？"}, {"start_sec": 2250, "type": "text", "speaker_id": "pei", "section_id": "s7", "zh": "也许是因为我还没有真正开始做产品。"}, {"start_sec": 2253, "type": "text", "speaker_id": "senra", "section_id": "s7", "zh": "你说还没有开始做产品，这是什么意思？"}, {"start_sec": 2255, "type": "text", "speaker_id": "pei", "section_id": "s7", "zh": "运营一家做手机的公司非常难。过去 15 年，没有人真正做成这件事，所有尝试过的人，能推出产品的也往往在一两代之后就失败了。对我来说，这就像同时转很多盘子：把从设计、制造、品控到物流的端到端能力搭起来，把后台和基础设施都建好。这一直是我的工作。我有点把自己看成清洁工，该做什么就做什么，好让公司能上到下一个台阶。"}, {"start_sec": 2290, "type": "text", "speaker_id": "pei", "section_id": "s7", "zh": "所以我几乎没有怎么参与产品本身，只是在努力招到合适的人、让他们协作，再去找资本、找供应商、让现金流转起来，这类事情。"}, {"start_sec": 2305, "type": "text", "speaker_id": "senra", "section_id": "s7", "zh": "这让你前面说的话突然顺多了：我得先活下来。你把市值或财务稳健当作生存的代理指标——它本来也就是。等公司还在，我才能把全部时间花在打造产品、专注产品上。"}, {"start_sec": 2323, "type": "text", "speaker_id": "pei", "section_id": "s7", "zh": "内心深处，当我能专注于产品时会更快乐。但到目前为止，过去六年我还没有真正这样做过。"}, {"start_sec": 2330, "type": "text", "speaker_id": "senra", "section_id": "s7", "zh": "在所有可以选的产品路径里，你选了地球上最难的一条之一：去和苹果竞争。这跟你的性格、跟你创办这家公司之前是谁有什么关系？为什么要选自己能想到的最难的事？"}, {"start_sec": 2350, "type": "text", "speaker_id": "pei", "section_id": "s7", "zh": "智能手机是如此重要的设备。如果让我再开一家硬件公司，除了手机，我不知道还能做什么，因为人们为什么需要其他产品？那些都会非常小众、量也低得多。我一直相信，只要能把一家智能手机公司做到规模，后面的路会容易很多。就像现在这轮人工智能热潮里，尽管苹果在人工智能上偏慢，我仍觉得它处在最有利的位置之一，因为它有分发、有生态，而模型正在商品化。"}, {"start_sec": 2385, "type": "text", "speaker_id": "pei", "section_id": "s7", "zh": "所以我一直认为，只要能把手机交到足够多的人手里，我们最终会找到赢的办法。"}, {"start_sec": 2392, "type": "text", "speaker_id": "senra", "section_id": "s7", "zh": "好，那跟我讲讲你前面提到的、即将到来的人工智能硬件热潮。"}, {"start_sec": 2399, "type": "text", "speaker_id": "pei", "section_id": "s8", "zh": "我觉得市场是按周期发展的。人工智能已经在基础设施一侧投入了大量资金，服务器、图形处理器，现在还有模型。它总是从后端走向应用层。我们也看到企业应用层在起来，比如法律和其他垂直领域、客户服务。消费端总是来得更晚，但我觉得现在这个周期正在转向消费和硬件。"}, {"start_sec": 2434, "type": "text", "speaker_id": "pei", "section_id": "s8", "zh": "它离终端用户越来越近。我以为未来两年行业就会走在这条路上。过去两年我们已经看到一些人工智能硬件的零星产品发布，但真正大的是 OpenAI 的发布。我不知道他们什么时候发布，也许就在我们做这期节目的今天。消费硬件正处在一个非常有意思的时刻：过去十年没发生太多事，突然所有人又看见一个重新定义手机、重新定义我们随身设备的机会。"}, {"start_sec": 2470, "type": "text", "speaker_id": "pei", "section_id": "s8", "zh": "以前那些已经把手机判了死刑、觉得苹果和谷歌已经赢了手机战争的公司，现在也在重新考虑。这只是我在网上看到的传闻：比如亚马逊又在做手机，也有传言说 OpenAI 在做手机。这一轮新能力和新周期会催生很多新设备，大家都会去试。"}, {"start_sec": 2494, "type": "text", "speaker_id": "pei", "section_id": "s8", "zh": "他们会把东西扔到墙上，看什么能粘住。于是产品市场契合变成头等大事。我对这段时期相当兴奋，因为我们已经做完了那些重要但有点无聊的工作：把公司搭起来，让基础设施和物流转起来。现在我们也能参与重新定义这些设备的未来。而且我们的位置相当有利：如果你是一家非常大的公司，很难去冒险，你有庞大的用户和股东，做的每件事都会被严格审视。新机会对你来说也可能不够诱人——如果你已经有海量营收，一个只有几亿美元、甚至更少的新东西，并不那么重要，于是更难下注、更难冒险。"}, {"start_sec": 2532, "type": "text", "speaker_id": "pei", "section_id": "s8", "zh": "可如果你是现在才起步的创业公司，首先祝你好运：要把硬件做成高质量、大规模又有差异，非常难；从概念到真正把产品交出去，同样很难。我觉得硅谷很多人并没有真正走过这条路。所以我们处在一种中间地带：还没有大到不能快速转向、不能冒险，同时又有把东西放大、以高质量和高产量交付的基础设施，也有很多工程师。"}, {"start_sec": 2582, "type": "text", "speaker_id": "pei", "section_id": "s8", "zh": "这是一个非常令人兴奋的时刻。"}, {"start_sec": 2583, "type": "text", "speaker_id": "senra", "section_id": "s8", "zh": "埃隆也讲过类似的话：做原型很容易，制造难得难以置信。你们已经从原型走到制造。你们有手机，有耳机，还有没有其他产品是我们应该知道的？"}, {"start_sec": 2595, "type": "text", "speaker_id": "pei", "section_id": "s8", "zh": "还有手表。"}, {"start_sec": 2596, "type": "text", "speaker_id": "senra", "section_id": "s8", "zh": "有手表？好，这个我还没见过。是子品牌上的？那你这一生大概做了多少万台设备？"}, {"start_sec": 2602, "type": "text", "speaker_id": "pei", "section_id": "s8", "zh": "Nothing 大概做了约 2000 万台。"}, {"start_sec": 2603, "type": "text", "speaker_id": "senra", "section_id": "s8", "zh": "2000 万。所以你刚才提到的很多公司，不会去跟苹果合作，但这些人工智能公司也许可以跟你们合作。"}, {"start_sec": 2612, "type": "text", "speaker_id": "pei", "section_id": "s8", "zh": "这里还有地缘政治的角度。美国对中国有人工智能出口禁令，而很多美国实验室的成果正在被中国竞争对手蒸馏出去，所以跟中国合作非常敏感。消费硬件公司大多是中国的，中间就像有一堵墙，美国公司无法跟它们合作。如果把中国厂商排除在外，你能合作的对象其实不多。"}, {"start_sec": 2641, "type": "text", "speaker_id": "pei", "section_id": "s8", "zh": "剩下的是苹果、三星和谷歌，它们都有自己的战略，也都很大、很难合作。所以我确实觉得，我们在合作这件事上处在非常有利的位置。"}, {"start_sec": 2654, "type": "ad_omitted", "section_id": "s8", "ad_brand": "AppLovin"}, {"start_sec": 2715, "type": "text", "speaker_id": "senra", "section_id": "s9", "zh": "你还提到过另一件有意思的事：要把一家硬件公司、尤其是要把它活下去，必须做的那些取舍。"}, {"start_sec": 2727, "type": "text", "speaker_id": "senra", "section_id": "s9", "zh": "你先前讲过，大家可能低估了内存成本涨了多少，以及你们为了抵消这种急剧涨价，不得不做的那些权衡。"}, {"start_sec": 2741, "type": "text", "speaker_id": "pei", "section_id": "s9", "zh": "我们现在几乎是在同时再运营另一家公司，像一家内存交易公司。过去大概三个季度，内存成本大约涨到了原来的八倍。去年一块内存大概 20 多美元，现在按每部手机算，大约是 140 美元，相当疯狂。为了对冲一部分，我们必须择时买入。今天我们仓库里大概有近 8000 万美元的内存库存，这已经很夸张了。还得不断看市场，决定要不要再买。内存还有不同种类：存储、内存条，还有 6GB、8GB、12GB 这些不同规格，每个市场走法都略有不同，这些都得管。"}, {"start_sec": 2792, "type": "text", "speaker_id": "pei", "section_id": "s9", "zh": "我们动得太晚了，因为我们非常在意外界观感。我们的本业是给消费者提供出色的体验，担心如果去做「内存这件事」，外界、投资人或其他人会把我们看成一家投机取巧的公司。所以真正开始囤积内存，比应有的时点晚了三个月。"}, {"start_sec": 2827, "type": "text", "speaker_id": "senra", "section_id": "s9", "zh": "这让你们付出了多少代价？"}, {"start_sec": 2828, "type": "text", "speaker_id": "pei", "section_id": "s9", "zh": "1 亿美元。"}, {"start_sec": 2829, "type": "text", "speaker_id": "pei", "section_id": "s9", "zh": "其实就是自己的面子。如果我们更像理性的生意人，内存肯定会涨。大概去年这个时候我们就都看到了，供应商在说，连内存公司里的人都在说：快买吧，会涨的。我们没买，买得更晚，我记得是今年才开始买。"}, {"start_sec": 2855, "type": "text", "speaker_id": "senra", "section_id": "s9", "zh": "等等，你说的「观感」到底是什么，让你们等了三个月？我不太理解。"}, {"start_sec": 2859, "type": "text", "speaker_id": "pei", "section_id": "s9", "zh": "那种观感是：我们应该把全部时间和精力放在做出色的消费产品和体验上，为什么还要把注意力分去买内存、当交易员？我们担心的就是这种观感。"}, {"start_sec": 2877, "type": "text", "speaker_id": "senra", "section_id": "s9", "zh": "可这是对谁的观感？"}, {"start_sec": 2878, "type": "text", "speaker_id": "pei", "section_id": "s9", "zh": "谁知道呢，股东，还有行业。事后看，这有点蠢。"}, {"start_sec": 2886, "type": "text", "speaker_id": "pei", "section_id": "s9", "zh": "它让我们付出了 1 亿美元。"}, {"start_sec": 2888, "type": "text", "speaker_id": "senra", "section_id": "s9", "zh": "那像你们这样的小公司，怎么应对内存涨到八倍？"}, {"start_sec": 2890, "type": "text", "speaker_id": "pei", "section_id": "s9", "zh": "我们预先采购。如果现在市场是八倍，也许我们是按六倍买的，仍然比现货便宜一点。然后我们不得不涨价。今年我们的手机已经涨了四次价。"}, {"start_sec": 2908, "type": "text", "speaker_id": "senra", "section_id": "s9", "zh": "是涨到四倍，还是四次不同的调价？"}, {"start_sec": 2909, "type": "text", "speaker_id": "pei", "section_id": "s9", "zh": "四次不同的调价。现在价格几乎是一年前的两倍。"}, {"start_sec": 2915, "type": "text", "speaker_id": "senra", "section_id": "s9", "zh": "但所有手机制造商都在做同样的事，对吧？"}, {"start_sec": 2918, "type": "text", "speaker_id": "pei", "section_id": "s9", "zh": "整个市场都在做同样的事。"}, {"start_sec": 2920, "type": "text", "speaker_id": "senra", "section_id": "s9", "zh": "如果内存继续涨呢？"}, {"start_sec": 2923, "type": "text", "speaker_id": "pei", "section_id": "s9", "zh": "它很可能会继续涨，那所有人都只能继续提价。我记得海力士（SK Hynix）的 CEO 说过，这种情况会持续到 2030 年。所以明年还会比今年更贵。我们已经看到智能手机出货量在下降，我估计今年会比去年低大约 20%。"}, {"start_sec": 2943, "type": "text", "speaker_id": "senra", "section_id": "s9", "zh": "那你们要怎么从这里走出去？前面基本上还有艰难的四年。"}, {"start_sec": 2948, "type": "text", "speaker_id": "pei", "section_id": "s9", "zh": "我不这么看。我觉得必须靠创新走出去。有两件非常有意思的事可以做。未来的智能手机该是什么样子？智能体现在非常热，每家公司都在做：有 Grok Bot，有 Instinct，有 Muse，OpenAI 刚宣布了 Dot。它们目前仍是虚拟的，待在聊天窗口里。一旦它们能完全使用一部手机，能做的事会多得多。我们能解锁怎样的用户体验？应用是否还会存在，或交互会变成完全不同的形态？当你真正创新、做出别人没有的产品和技术时，元器件价格就不那么重要了。早期采用者和有钱的人仍然会买。这才是我们真正来这里要做的事。我不想永远只做衍生的、跟风的产品，只是起步阶段我们不得不那样做。"}, {"start_sec": 3005, "type": "text", "speaker_id": "pei", "section_id": "s10", "zh": "第二件事是印度，也非常有意思。印度售出的手机里，超过 99% 是本地制造的。政府大约十年前启动了一个激励本地制造的计划，现在又宣布了下一阶段：他们不只想要制造，还想让研发发生在印度，这样才能出现下一代国家冠军。就像美国有苹果、中国有华为，印度也想拥有自己的智能手机产品和公司生态。在这件事上，我觉得我们同样处在相当有利的合作位置。为什么？如果你是苹果或三星这样的大公司，你不会变成印度的国家冠军；如果你是一家缺乏这个领域经验的小公司或创业者，你又没有能力把研发带到这个国家。"}, {"start_sec": 3066, "type": "text", "speaker_id": "pei", "section_id": "s10", "zh": "所以，如果我们能用子品牌把这件事搭起来——我们有 Nothing，还有另一个品牌叫 CMF——想法是把 CMF 翻转成一家印度公司，让它更独立，并随着时间把它做成「印度的苹果」。"}, {"start_sec": 3084, "type": "text", "speaker_id": "senra", "section_id": "s10", "zh": "CMF 和 Nothing 共享同一套设计语言吗？"}, {"start_sec": 3088, "type": "text", "speaker_id": "pei", "section_id": "s10", "zh": "我觉得不会。它必须找到自己的用户群，并找到独自活下去的办法。"}, {"start_sec": 3093, "type": "text", "speaker_id": "senra", "section_id": "s10", "zh": "是什么让你想做一个子品牌？"}, {"start_sec": 3096, "type": "text", "speaker_id": "pei", "section_id": "s10", "zh": "最初做子品牌是为了学习。Nothing 是主品牌，每当我们想尝试一个新品类，比如手表，就会先放在子品牌上，让团队积累认知；如果搞砸了，也不会太伤害主品牌。这是第一点。第二，子品牌定价更低。在硬件里，没有量你就什么都不是。如果我们不能持续把智能手机业务做大，供应商会把我们踢出去。"}, {"start_sec": 3128, "type": "text", "speaker_id": "pei", "section_id": "s10", "zh": "他们跟我们合作的唯一理由，是相信我们将来能成为大客户。如果不能持续向他们展示这种轨迹，他们就会失去兴趣，因为我们今天的量，对他们来说也挪不动针。为什么不把精力放在苹果那样的客户上？所以我们需要另一个品牌，以更低价格销售，把量做上去。学习和出货量，都是原因。"}, {"start_sec": 3157, "type": "text", "speaker_id": "senra", "section_id": "s10", "zh": "我想回到你那种很特别的直觉。从一加借用宗教和狂热团体的想法，到和 Teenage Engineering 的人一起做早期设计，再到这个子品牌。我现在甚至分不清自己是在看 Nothing 的社交媒体，还是你的 Instagram。你们、或者说你，在这上面非常出色。我喜欢那些视频：公司创始人本人出现在画面里，直接回应科技评测人或别人的视频，喜欢什么、不喜欢什么、为什么是这样，都正面回答。这种在 Instagram 上沟通的直觉和才能是从哪来的？"}, {"start_sec": 3204, "type": "text", "speaker_id": "pei", "section_id": "s10", "zh": "我是这样想的：作为这个行业里夹在巨头之间的小公司，我们处处都是劣势。没有规模经济，元器件买得更贵，得不到同等的资源，也得不到银行同样的贷款或支持。这些劣势可以列很长一串。你不能只是带着这些劣势活着，否则就竞争不了。你必须找到小公司能做、而大公司做不到的事，把竞争场地稍微扳平一点。我觉得做内容就是其中一件。"}, {"start_sec": 3242, "type": "text", "speaker_id": "pei", "section_id": "s10", "zh": "我不觉得三星的 CEO 能这么做。"}, {"start_sec": 3245, "type": "text", "speaker_id": "senra", "section_id": "s10", "zh": "我正好也这么想。有些视频有上百万次播放。三星若要拍一支广告、再花钱去推，得花多少钱？而你只是自己、一部手机，再加上好的剪辑。几乎是免费的，付出的只是时间。"}, {"start_sec": 3258, "type": "text", "speaker_id": "pei", "section_id": "s10", "zh": "而且他们的组织也不会允许这样做。企业是家族持有的，CEO 是职业经理人。如果你说错一句话，对你来说可能就是游戏结束，所以没有人会越界去讲东西。我觉得在这个行业里，我们是唯一能把心里话直接说出来的公司，为什么不利用这个独特的机会？"}, {"start_sec": 3286, "type": "text", "speaker_id": "pei", "section_id": "s10", "zh": "更大的公司即使看见我们在做，也无法进来做同样的事。更长期看，我并不认为这是好事：一家企业的质量长期不应依赖任何单一个人。但在起步阶段，能用的优势都得用上。"}, {"start_sec": 3304, "type": "text", "speaker_id": "senra", "section_id": "s10", "zh": "有没有哪些创始人或品牌，影响了你使用社交媒体的方式？"}, {"start_sec": 3310, "type": "text", "speaker_id": "pei", "section_id": "s11", "zh": "MrBeast。我常跟团队说：为什么我们不能做出和 MrBeast 一样的数据？物理上有什么在阻止我们？不管我们做什么，如果是内容，就在内容领域里找最好的标杆——我们也面向更年轻的受众。每个职能、每个领域都去找到那根横杆在哪里。做工业设计，就去找工业设计里最好的标杆。"}, {"start_sec": 3338, "type": "text", "speaker_id": "senra", "section_id": "s11", "zh": "这很有意思，因为我自己也花很多时间选嘉宾、做对话、在节目上线前把每一集再看一遍，很多切片甚至是我自己剪的。你刚才说的这些独特想法，我都想剪到一起。你见过 MrBeast 吗？"}, {"start_sec": 3355, "type": "text", "speaker_id": "pei", "section_id": "s11", "zh": "没有。"}, {"start_sec": 3356, "type": "text", "speaker_id": "senra", "section_id": "s11", "zh": "我和吉米（Jimmy）是朋友。他上过这档节目。我们录那一集时，是在他为《Beast Games》几乎建起的一座城里。"}, {"start_sec": 3366, "type": "text", "speaker_id": "pei", "section_id": "s11", "zh": "已经播了？"}, {"start_sec": 3367, "type": "text", "speaker_id": "senra", "section_id": "s11", "zh": "还没有，12 月才会出来。但他真的为做节目建了一座城，那是他思考问题的尺度。他非常渴望和顶尖创业者聊天，你们两个聊一定会很有意思。"}, {"start_sec": 3379, "type": "text", "speaker_id": "pei", "section_id": "s11", "zh": "他非常着迷。"}, {"start_sec": 3381, "type": "text", "speaker_id": "senra", "section_id": "s11", "zh": "最着迷的那种。他大约从 11 岁起就这样，对自己近乎折磨，投入的时间和精力多到难以置信，也就能理解他为什么是世界上最大的创作者。回到你说的对标最强者：内容如此，工业设计也如此。"}, {"start_sec": 3406, "type": "text", "speaker_id": "pei", "section_id": "s11", "zh": "最大的那个标杆，我记得是史蒂夫·乔布斯。其实直到第一代 iPad 发布，我才知道乔布斯是谁。我用过 iPod，用过 iPhone，只觉得是很酷的产品，并不知道创始人或 CEO 是谁，也没有看过任何发布会，直到第一场 iPad 发布会。"}, {"start_sec": 3428, "type": "text", "speaker_id": "senra", "section_id": "s11", "zh": "那大概得是 2009 年？因为他 2011 年去世。"}, {"start_sec": 3430, "type": "text", "speaker_id": "pei", "section_id": "s11", "zh": "对，那是最后的阶段，2009 到 2010 年。"}, {"start_sec": 3434, "type": "text", "speaker_id": "pei", "section_id": "s11", "zh": "但在了解他是谁、听过他的故事之后，我就有些着迷了。从那以后，我会拿自己的年龄和他在相同年龄做过的事对标：他什么时候 IPO，什么时候被开除，什么时候做皮克斯（Pixar），什么时候回到苹果，iPod 发布时他多大。每隔几年我都会做一次这种对照。"}, {"start_sec": 3460, "type": "text", "speaker_id": "senra", "section_id": "s11", "zh": "目前对得怎么样？"}, {"start_sec": 3461, "type": "text", "speaker_id": "pei", "section_id": "s11", "zh": "应该还行，大概稍稍落后一点。"}, {"start_sec": 3465, "type": "text", "speaker_id": "senra", "section_id": "s11", "zh": "他 19 岁创办苹果，我记得 23 岁上市，30 岁被开除，43 岁回来，然后走出美国商业史、甚至世界商业史上最伟大的一段历程。"}, {"start_sec": 3478, "type": "text", "speaker_id": "pei", "section_id": "s11", "zh": "那我得在 43 岁之前把自己收拾好。"}, {"start_sec": 3479, "type": "text", "speaker_id": "senra", "section_id": "s11", "zh": "你现在多少岁？37 吗？"}, {"start_sec": 3482, "type": "text", "speaker_id": "pei", "section_id": "s11", "zh": "对，37。"}, {"start_sec": 3484, "type": "text", "speaker_id": "senra", "section_id": "s11", "zh": "至少你现在还不是他 37 岁时的状态：那时候他正在一次次失败。"}, {"start_sec": 3489, "type": "text", "speaker_id": "pei", "section_id": "s11", "zh": "他那时正在荒野里。"}, {"start_sec": 3493, "type": "text", "speaker_id": "senra", "section_id": "s11", "zh": "有一本书我可以给你，我后面还有一本多余的。其实还有另一本。"}, {"start_sec": 3497, "type": "text", "speaker_id": "pei", "section_id": "s11", "zh": "我正在读两本关于苹果的新书。"}, {"start_sec": 3501, "type": "text", "speaker_id": "senra", "section_id": "s11", "zh": "哪两本？是《史蒂夫·乔布斯在流放中》（Steve Jobs in Exile）吗？"}, {"start_sec": 3502, "type": "text", "speaker_id": "pei", "section_id": "s11", "zh": "对，还有《苹果第一个五十年》（Apple: The First 50 Years）。"}, {"start_sec": 3506, "type": "text", "speaker_id": "senra", "section_id": "s11", "zh": "《第一个五十年》我还不熟悉，得向你要来。我本来也想把《史蒂夫·乔布斯在流放中》给你，我后面有。柜台上还有一本：我刚去斯德哥尔摩看望丹尼尔，那里的二手书店很好，大约三周前这趟旅行我带回来的，叫《狂热追随》（Cult Following）。"}, {"start_sec": 3518, "type": "text", "speaker_id": "senra", "section_id": "s11", "zh": "它写的是那些宗教意义上的狂热团体，不是公司崇拜。我的想法是：能不能从他们建立追随的方式里，抽出可以应用到公司上的东西？"}, {"start_sec": 3528, "type": "text", "speaker_id": "pei", "section_id": "s11", "zh": "能学的东西非常多。"}, {"start_sec": 3530, "type": "text", "speaker_id": "senra", "section_id": "s11", "zh": "里面也有一些很古怪的内容，我甚至不知道会不会专门做一集。但我很着迷。这也是我请你上节目、我们过去大约半年一直在错开联系的原因之一：我很难想到另一家硬件公司——我知道你们还很小——却拥有这种近乎狂热的追随。除了你们，我想不起来还有谁。"}, {"start_sec": 3550, "type": "text", "speaker_id": "pei", "section_id": "s11", "zh": "对，因为我觉得其他人都变得过于功能性了：功能是什么，技术是什么，价格是什么。也许我们做大了以后也会走到那一步。但这个领域里没有别的创业公司是这样。"}, {"start_sec": 3564, "type": "text", "speaker_id": "senra", "section_id": "s11", "zh": "除了按年龄和乔布斯对标，研究他还有没有让你学到别的？"}, {"start_sec": 3567, "type": "text", "speaker_id": "pei", "section_id": "s11", "zh": "每隔几年我都会回到那些关于乔布斯的书，而每次回去之前，我又多积累了几年经验，所以每次读起来都不太一样。更年轻的时候纯粹是追星：太酷了，连他做的那些不好的事对我来说也很酷。我年轻时也试过「做个混蛋」。"}, {"start_sec": 3591, "type": "text", "speaker_id": "pei", "section_id": "s11", "zh": "但最近读起来，他变得更像一个普通人。他年轻时也犯过大量错误，也有自己的个性：有些事哪怕 CEO 不该把时间花在上面，他仍非常想做。我昨晚还在听《苹果第一个五十年》，里面写到他想在其中一台电脑里放一张类似威利·旺卡（Willy Wonka）金券的东西。"}, {"start_sec": 3620, "type": "text", "speaker_id": "senra", "section_id": "s11", "zh": "早期的 Macintosh，就是第一代 Macintosh。"}, {"start_sec": 3623, "type": "text", "speaker_id": "pei", "section_id": "s11", "zh": "然后法务团队拦住了他。为什么要把时间花在这种事上？"}, {"start_sec": 3625, "type": "text", "speaker_id": "senra", "section_id": "s11", "zh": "这又回到小公司相对大公司的优势。我们开始录制前也聊过，其中一个优势就是：我更在乎。我们会把更多的用心和爱放进正在做的事情里。我们都读过同一本雷·克洛克（Ray Kroc）关于打造麦当劳的自传。书里最重要的句子之一是：人人都在做汉堡，世界上有无数汉堡店，为什么还需要再开一家，凭什么做成世界上最大的？他的回答是：我们只是比别人更认真地对待汉堡。"}, {"start_sec": 3652, "type": "text", "speaker_id": "senra", "section_id": "s11", "zh": "你在几支视频里也说过类似的话，讲你们对产品的用心和爱。我第一次听到，是有人把我这副耳机的充电盒拆开讨论，你的回应大概是：我们当然会做成那样，因为我们在乎，因为我们爱这个产品。"}, {"start_sec": 3679, "type": "text", "speaker_id": "pei", "section_id": "s11", "zh": "我觉得我们只是比行业平均水平多做了一点点。谈到这个话题我其实有些惭愧，因为我认为我们本来可以比现在好得多。就像前面说的，我还没有真正开始把重心放在产品上。标杆仍然是苹果。我记得自己真正爱上苹果，是一件非常小的事：在第一代 iPad 上向上滑动，会出来一个小小的控制面板，当时还是拟物化的，看上去像拉丝金属，音量条也是拉丝金属。"}, {"start_sec": 3715, "type": "text", "speaker_id": "pei", "section_id": "s11", "zh": "但当你倾斜 iPad 时，那块拉丝金属也会跟着倾斜。我当时想：天哪，这些人连每一个细节都想到了，并尽量做到完美。我因此信任他们——如果连这么小的细节都想到了，其他交互一定也被想过，这一定是最好的产品或最好的公司。跟那个比，我觉得我们还差得非常远。"}, {"start_sec": 3741, "type": "text", "speaker_id": "pei", "section_id": "s11", "zh": "举个最近的例子：如果你把普通蓝牙耳机连到我们的手机上，会看到一个小小的蓝牙图标；但如果你把 Nothing 的耳机连上，就会出现 Nothing 的图形，一个缩小版的耳机造型。这是一个很小的细节，不会带来任何销量。但我想把这样的事做上一千次。我们其实还没真正做到，只是这里那里有几处小东西。"}, {"start_sec": 3770, "type": "text", "speaker_id": "pei", "section_id": "s11", "zh": "有时我们也有点太自我，不过我觉得苹果有时也会这样：为设计而设计，形式比功能更重要。这些都是我在更多地走向产品时，心里同时在转的一些想法。"}, {"start_sec": 3787, "type": "text", "speaker_id": "senra", "section_id": "s11", "zh": "这和我们录制前聊的也是连着的：我们醒来时想的都不是已经做对的事，而是所有还不对的地方。你对产品的爱和用心超过一般大公司——那些公司的创始人已经不在了——但你的注意力却在改进空间上，在和世界最佳标杆之间的那道缺口上。"}, {"start_sec": 3812, "type": "text", "speaker_id": "pei", "section_id": "s11", "zh": "对，我经常感到愤怒。我觉得你也是，对吧？"}, {"start_sec": 3815, "type": "text", "speaker_id": "senra", "section_id": "s11", "zh": "对。很多创始人都是这样。我常引用大卫·奥格威，他比我会用词，他把这叫做「神圣的不满足」（divine discontent）。"}, {"start_sec": 3824, "type": "text", "speaker_id": "pei", "section_id": "s11", "zh": "神圣的不满足。"}, {"start_sec": 3826, "type": "text", "speaker_id": "senra", "section_id": "s11", "zh": "这也是我们今天谈了很多、彼此钦佩的那些人的原因。乔布斯 30 岁被赶走时本来可以退休，带着钱去巴黎画画，可他没有。正因为这种不满足，他才有了长达 50 年的事业，从不会躺在功劳上。他在《做点了不起的事》（Make Something Wonderful）里说过——这本书也可以在网上免费读——你做出一样伟大的东西之后该做什么？再做一次。"}, {"start_sec": 3853, "type": "text", "speaker_id": "senra", "section_id": "s11", "zh": "他始终处在这种神圣的不满足里。我很喜欢你前面说的：我不想只做衍生的东西。我们已经做出一款很好的手机，难道只想再做几个稍微不同的版本吗？下一形态也许是人工智能，也许是印度那个子品牌。你脑子里推进工作的方式非常清新。我知道你一直在说必须做大、必须活下来，但这里面有一种对这场游戏本身的爱。"}, {"start_sec": 3882, "type": "text", "speaker_id": "pei", "section_id": "s11", "zh": "这是一种平衡：你想做很酷的事，但你也必须——"}, {"start_sec": 3885, "type": "text", "speaker_id": "senra", "section_id": "s11", "zh": "活不下来，就做不成那些酷的事。"}, {"start_sec": 3887, "type": "text", "speaker_id": "pei", "section_id": "s11", "zh": "必须可行。"}, {"start_sec": 3888, "type": "text", "speaker_id": "senra", "section_id": "s11", "zh": "乔布斯也说过类似的话。他希望运营卓越。你到这儿之后说过，公司每一笔开支都会发邮件给你。很多人忽略了早期乔布斯的这一面：如果你注意他职业生涯的前十年，他会骂苹果员工丢掉了那股拼劲，说要盯住每一枚五分镍币，因为镍币会变成两角五。他的重点不是想赚更多钱，而是必须先盈利，才能继续做更多产品。我跟你聊天时感受到的，以及我想在这次对话里讲清楚的，就是同一种东西。你在视频里也说过这一点，而这又回到：你想先活下来，才能在很长的时间里持续创新。"}, {"start_sec": 3930, "type": "text", "speaker_id": "senra", "section_id": "s12", "zh": "你说的那封邮件是怎么回事？"}, {"start_sec": 3931, "type": "text", "speaker_id": "pei", "section_id": "s12", "zh": "每次出现一笔开支，我都会收到邮件，哪怕只是某位员工 40 美元的健身费用，我也会被抄送。所以我每天都在手动清理这些邮件，不用人工智能助手，就是为了感受付钱的痛。"}, {"start_sec": 3950, "type": "text", "speaker_id": "senra", "section_id": "s12", "zh": "你为什么要这么做？最初的想法是什么？"}, {"start_sec": 3952, "type": "text", "speaker_id": "pei", "section_id": "s12", "zh": "我只是想感受付钱的痛，好更准确地锁定我们是怎么花钱的。我想直觉地摸到这家公司作为有机体是怎么活着的，而钱往外流，是这种脉搏的一部分。"}, {"start_sec": 3969, "type": "text", "speaker_id": "senra", "section_id": "s12", "zh": "这个想法从哪来的？"}, {"start_sec": 3970, "type": "text", "speaker_id": "pei", "section_id": "s12", "zh": "有一天忽然就想到了。"}, {"start_sec": 3972, "type": "text", "speaker_id": "senra", "section_id": "s12", "zh": "因为这在我读过的传记里反复出现过：早期的安德鲁·卡内基（Andrew Carnegie），奥普拉·温弗瑞（Oprah Winfrey）也这样做过，还有泰莱达因（Teledyne）的创始人亨利·辛格尔顿（Henry Singleton）。"}, {"start_sec": 3983, "type": "text", "speaker_id": "senra", "section_id": "s12", "zh": "他们会坚持亲自签每一张支票——其中两个人那个年代还没有邮件，所以那是你这件事的模拟版本。当你盯着资金往外流，会对自己的生意了解到很多。我觉得这是你这边一个非常高明的做法。可你为什么说一定要「感受那种痛」？"}, {"start_sec": 4004, "type": "text", "speaker_id": "pei", "section_id": "s12", "zh": "我觉得经营公司时很容易过于理想主义。我年轻时当然也是，而且我经常看到这种情况：人们不去真的做运营，不做那些无聊的事。我忘了是谁说的：市场短期是投票机，长期是称重机。"}, {"start_sec": 4026, "type": "text", "speaker_id": "senra", "section_id": "s12", "zh": "本杰明·格雷厄姆（Ben Graham）。"}, {"start_sec": 4027, "type": "text", "speaker_id": "pei", "section_id": "s12", "zh": "我也非常认同，但我认为，如果没有运营卓越，你活不到市场来称你的那一天。也许有些公司短期内被炒得很热，人人都是媒体宠儿，然后就消失了。我一直想做一件能长期存在、甚至活得比我更久的事，所以才把很多重心放在运营上。"}, {"start_sec": 4049, "type": "text", "speaker_id": "senra", "section_id": "s12", "zh": "卡尔，我非常喜欢你们的产品，也很欣赏你想问题的方式。谢谢你抽时间来做这期。希望你每隔半年、一年再回来，更新一下你正在做的事。谢谢。"}, {"start_sec": 4060, "type": "text", "speaker_id": "pei", "section_id": "s12", "zh": "太好了，谢谢邀请我。"}, {"start_sec": 4062, "type": "text", "speaker_id": "senra", "section_id": "s12", "zh": "希望你喜欢这一集。请记得在你收听的平台订阅，并留下评价，也欢迎收听我的另一档播客 Founders。将近十年里，我持续读了 400 多本历史上最杰出创业者的传记，寻找你可以在自己工作中使用的想法。你在这档节目里听到的大多数嘉宾，最初都是通过 Founders 找到我的。"}]}</script>
+<script>
+(function(){
+// Progressive enhancement only. Content is static HTML; every feature is isolated so one failure can't affect others.
+function safe(f){try{f()}catch(e){}}
+var doc=document,root=doc.documentElement,$=function(s){return doc.querySelector(s)},all=function(s){return Array.prototype.slice.call(doc.querySelectorAll(s))};
+function mq(q){try{return !!(window.matchMedia&&window.matchMedia(q).matches)}catch(e){return false}}
+var store={get:function(k){try{return window.localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{window.localStorage.setItem(k,v)}catch(e){}}};
+safe(function(){root.classList.add('js')});
+// theme
+safe(function(){
+ if(store.get('tp-theme')==='light')root.classList.add('light');
+ $('#theme').onclick=function(){var l=root.classList.toggle('light');store.set('tp-theme',l?'light':'dark')}});
+safe(function(){$('#spk').onchange=function(e){var v=e.target.value;
+ all('.turn').forEach(function(t){t.classList.toggle('hide',!!v&&t.getAttribute('data-spk')!==v)});all('.marker-line').forEach(function(a){a.classList.toggle('hide',!!v)})}});
+// progress, back-to-top
+safe(function(){p=$('#prog'),top=$('#top');
+ function onS(){safe(function(){var st=window.pageYOffset||root.scrollTop,mh=root.scrollHeight-window.innerHeight;p.style.width=(mh>0?st/mh*100:0)+'%';top.classList.toggle('on',st>600);})}
+ window.addEventListener('scroll',onS);onS();top.onclick=function(){try{window.scrollTo(0,0)}catch(e){}}});
+// search
+safe(function(){var M=doc.querySelector('.wrap'),marks=[],cur=-1,cnt=$('#cnt'),q=$('#q'),tm;
+ function clear(){marks.forEach(function(m){var t=doc.createTextNode(m.textContent),pa=m.parentNode;pa.replaceChild(t,m);pa.normalize()});marks=[];cur=-1}
+ function go(d){if(!marks.length)return;if(cur>=0)marks[cur].classList.remove('cur');cur=(cur+d+marks.length)%marks.length;var m=marks[cur];m.classList.add('cur');
+  try{m.scrollIntoView({block:'center'})}catch(e){m.scrollIntoView()}cnt.textContent=(cur+1)+'/'+marks.length}
+ function run(){safe(function(){clear();var s=q.value.trim();if(!s){cnt.textContent='';return}
+  var sl=s.toLowerCase(),w=doc.createTreeWalker(M,NodeFilter.SHOW_TEXT,null,false),ns=[];while(w.nextNode())ns.push(w.currentNode);
+  ns.forEach(function(n){var t=n.nodeValue,tl=t.toLowerCase(),i=tl.indexOf(sl);if(i<0)return;var fr=doc.createDocumentFragment(),j=0;
+   while(i>=0){fr.appendChild(doc.createTextNode(t.slice(j,i)));var m=doc.createElement('mark');m.textContent=t.slice(i,i+s.length);fr.appendChild(m);marks.push(m);j=i+s.length;i=tl.indexOf(sl,j)}
+   fr.appendChild(doc.createTextNode(t.slice(j)));n.parentNode.replaceChild(fr,n)});
+  cnt.textContent=marks.length?'':'无结果';go(1)})}
+ q.oninput=function(){clearTimeout(tm);tm=setTimeout(run,200)};
+ q.onkeydown=function(e){if(e.key==='Enter')go(e.shiftKey?-1:1)};$('#next').onclick=function(){go(1)};$('#prev').onclick=function(){go(-1)}});
+})();
+</script></body></html>
