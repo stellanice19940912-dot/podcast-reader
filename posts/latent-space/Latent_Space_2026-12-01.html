@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>你的大脑不是内存：人格写在湿件里——维伦·贾因（Viren Jain），谷歌研究（Google Research）</title>
+<style>
+:root{--bg:#0c0a09;--bg-card:#1c1917;--text:#f5f5f4;--text-muted:#a8a29e;--border:#292524;--link:#60a5fa;--tag-bg:#44403c;--tag-text:#d6d3d1;--hl:#854d0e;--shadow:0 1px 2px rgba(0,0,0,.35);--radius:12px;--max:760px}
+html.light{--bg:#f7f5f2;--bg-card:#fff;--text:#1c1917;--text-muted:#78716c;--border:#e7e5e4;--link:#2563eb;--tag-bg:#e7e5e4;--tag-text:#57534e;--hl:#fde68a;--shadow:0 1px 2px rgba(28,25,23,.04)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.8;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:var(--link)}
+.wrap{max-width:var(--max);margin:0 auto;padding:28px 20px 80px}
+header.hero,.card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:28px 24px 22px;box-shadow:var(--shadow);margin-bottom:22px}
+.card{padding:18px 24px}
+.eyebrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.pill{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--tag-bg);color:var(--tag-text);font-weight:500}
+.pill.accent{background:#172554;color:#93c5fd}html.light .pill.accent{background:#eff6ff;color:#2563eb}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 14px;font-weight:700}
+.sub{color:var(--text-muted);font-size:.95rem;margin:0 0 8px}
+.yt-link{word-break:break-all;text-decoration:none;border-bottom:1px solid var(--link)}
+details.meta{margin-top:16px;border-top:1px solid var(--border);padding-top:12px}
+details summary{cursor:pointer;color:var(--text-muted);font-size:.9rem;user-select:none;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▸ ";display:inline-block;transition:transform .15s}
+details[open]>summary::before{transform:rotate(90deg)}
+.meta-grid{display:grid;gap:8px;margin:12px 0 0}
+.meta-row{display:grid;grid-template-columns:88px 1fr;gap:8px;font-size:.88rem}.meta-row dt{color:var(--text-muted)}.meta-row dd{margin:0}
+.intro h3{font-size:.85rem;color:var(--text-muted);margin:14px 0 4px;font-weight:600}.intro h3:first-child{margin-top:0}.intro p{margin:0}.intro ul{margin:0;padding-left:1.2em}
+.verdict{border-left:3px solid var(--link);padding-left:12px}
+.t{color:var(--text-muted);font-variant-numeric:tabular-nums;font-weight:400;font-size:.85em;margin-right:8px}
+.legend{display:flex;flex-wrap:wrap;gap:10px 16px;margin:0 0 22px;padding:0 4px;font-size:13px;color:var(--text-muted)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.legend em{font-style:normal;font-size:11px;margin-left:4px;opacity:.7}
+main.transcript{display:flex;flex-direction:column;gap:14px}
+.turn{display:grid;grid-template-columns:116px 1fr;gap:12px;align-items:start}
+.transcript.plain .turn,.turn.plain{display:block;grid-template-columns:none}
+.transcript.plain .label,.turn.plain .label{display:none}
+.transcript.plain .content,.turn.plain .content{padding:14px 18px;border-radius:12px;background:var(--cbg,rgba(255,255,255,.04));border-left:3px solid var(--c,#3b6ea5)}
+.transcript.plain .content p{margin:0 0 .85em}.transcript.plain .content p:last-child{margin-bottom:0}
+.label{padding-top:10px}
+.badge{display:inline-block;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:8px;white-space:nowrap;max-width:112px;overflow:hidden;text-overflow:ellipsis;background:var(--cbg);color:var(--c)}
+html.light .badge{background:var(--cbgl)}
+.content{background:var(--bg-card);border:1px solid var(--border);border-left:4px solid var(--c);border-radius:var(--radius);padding:14px 18px;box-shadow:var(--shadow);min-width:0}
+.content p{margin:0 0 .85em}.content p:last-child{margin-bottom:0}
+.tag{display:inline-block;font-size:11.5px;line-height:1.4;padding:1px 7px;margin:0 2px;border-radius:6px;background:var(--tag-bg);color:var(--tag-text);font-weight:500;vertical-align:1px}
+.marker-line{text-align:center;padding:4px 0}.marker-line .tag{font-size:12px;opacity:.85}
+footer.note{margin-top:36px;padding-top:16px;border-top:1px solid var(--border);color:var(--text-muted);font-size:.85rem;text-align:center}
+#prog{position:fixed;top:0;left:0;height:3px;background:var(--link);width:0;z-index:50}
+#bar{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--border);display:none;gap:8px;align-items:center;padding:8px 16px;flex-wrap:wrap}html.js #bar{display:flex}
+#bar input,#bar select,button{font:inherit;font-size:13px;padding:4px 10px;border:1px solid var(--border);border-radius:6px;background:var(--bg-card);color:var(--text)}
+button{cursor:pointer}#bar .sp{flex:1}#cnt{font-size:12px;color:var(--text-muted)}
+mark{background:var(--hl);color:inherit;border-radius:2px}mark.cur{outline:2px solid var(--link)}
+.hide{display:none!important}
+#top{position:fixed;right:20px;bottom:24px;width:42px;height:42px;border-radius:50%;display:none}html.js #top.on{display:block}
+@media(max-width:560px){.turn{grid-template-columns:1fr;gap:6px}.label{padding-top:0}.wrap{padding:20px 12px 60px}header.hero{padding:20px 16px}}
+
+
+/* two-layer: summaries → body */
+.summaries{margin:0 0 28px}
+.sum-head{margin:0 0 14px}
+.sum-head h2{font-size:1.15rem;margin:0 0 4px;font-weight:700}
+.sum-hint{margin:0;color:var(--text-muted);font-size:.88rem}
+.sum-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:none}
+.sum-item{margin:0}
+.sum-card{display:block;text-decoration:none;color:inherit;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow);transition:border-color .15s,box-shadow .15s}
+.sum-card:hover{border-color:var(--link);box-shadow:0 0 0 1px var(--link)}
+.sum-top{display:flex;align-items:baseline;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.sum-num{flex:0 0 auto;width:1.6em;height:1.6em;border-radius:50%;background:var(--link);color:#fff;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.sum-title{font-weight:700;font-size:1.02rem;flex:1;min-width:0}
+.sum-go{font-size:12px;color:var(--link);white-space:nowrap;font-weight:500}
+.sum-body{margin:0 0 .7em;color:var(--text);font-size:.95rem;line-height:1.75}
+.sum-body:last-child{margin-bottom:0}
+.body-div{margin:28px 0 12px;padding-top:18px;border-top:1px solid var(--border)}
+.body-h{font-size:1.15rem;margin:0;font-weight:700}
+.body-sec{margin:0 0 22px;scroll-margin-top:56px}
+.body-sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 10px;flex-wrap:wrap}
+.body-sec-head h3{font-size:1.05rem;margin:0;font-weight:700}
+.back-sum{font-size:12px;color:var(--link);text-decoration:none;white-space:nowrap}
+.back-sum:hover{text-decoration:underline}
+
+/* per-speaker colors */
+.spk-0{--c:#3b6ea5;--cbg:#25313f;--cbgl:#e7eef4}
+.spk-1{--c:#c0663a;--cbg:#4a2f21;--cbgl:#f7ede7}
+.spk-x{--c:#78716c;--cbg:#36322f;--cbgl:#efeeed}
+</style></head><body>
+<div id="prog"></div>
+<div id="bar"><input id="q" type="search" placeholder="搜索全文…" size="14"><button id="prev" type="button">↑</button><button id="next" type="button">↓</button><span id="cnt"></span>
+<select id="spk"><option value="">全部发言人</option><option value="host">主持人</option><option value="viren">维伦·贾因（Viren Jain）</option></select><span class="sp"></span><button id="theme" type="button" title="切换明暗">🌓</button></div>
+<div class="wrap">
+<header class="hero">
+<div class="eyebrow"><span class="pill accent">Latent Space</span><span class="pill">2026-11-30</span></div>
+<h1>你的大脑不是内存：人格写在湿件里——维伦·贾因（Viren Jain），谷歌研究（Google Research）</h1>
+<p class="sub">嘉宾：维伦·贾因（Viren Jain） · 约 81 分钟（4875 秒）</p>
+<p class="sub">链接：<a class="yt-link" href="https://www.youtube.com/watch?v=wxGF8K5Yk-0" target="_blank" rel="noopener">https://www.youtube.com/watch?v=wxGF8K5Yk-0</a></p>
+<details class="meta"><summary>元信息 / 字幕说明</summary><dl class="meta-grid"><div class="meta-row"><dt>节目</dt><dd>Latent Space</dd></div><div class="meta-row"><dt>发布时间</dt><dd>2026-11-30</dd></div><div class="meta-row"><dt>时长</dt><dd>约 81 分钟（4875 秒）</dd></div><div class="meta-row"><dt>字幕来源</dt><dd>yt-dlp-auto / auto-en-orig</dd></div><div class="meta-row"><dt>视频 ID</dt><dd>wxGF8K5Yk-0</dd></div></dl></details></header>
+<section class="card intro">
+<h3>一句话概述</h3><p>在 Latent Space 的「人工智能做科学」（AI for Science）节目里，主持人采访谷歌研究（Google Research）科学家维伦·贾因（Viren Jain）。谷歌与霍华德·休斯医学研究所（HHMI）简利亚（Janelia）等合作方发布的雄性果蝇中枢神经系统连接组在社交媒体上爆红，单帖浏览约 1700 万次，还被拿去「玩」《我的世界》（Minecraft）、《Beat Saber》、甚至炒比特币（stonkfly）。贾因强调，这些大多不是科学意义上的脑模拟：人们把接线图谱塞进机器学习框架再训练去完成任务，跟果蝇本身关系不大。连接组的目标更像基因组测序——先得到基础数据结构，而不是立刻造出可仿真的人工生命。对谈从 8 纳米级切片、校对和头朝向环吸引子，讲到突触与神经调质的限度、膨胀显微术 LICONN、Neuroglancer、小鼠全脑可能要多少钱、斑马鱼把活动与接线叠在一起，以及「脑上传」到底能不能检验。</p>
+<h3>核心要点</h3><ul><li>脑死亡后若能被救回，人往往还是同一个人：贾因用这个极端例子说明，关键信息主要写在脑和身体的物理结构里，不是像内存（RAM）那样一断电就丢。</li><li>雄性果蝇连接组帖子约 1700 万次浏览（主持人先听到的是 1000 万）；人们用编程智能体拿这套数据玩《我的世界》、光剑节奏游戏甚至交易比特币。贾因说这些大多不是脑模拟，连接组的目标更像基因组：先得到可分析的基础数据结构。</li><li>成像层厚约 8 到 10 纳米，雄性果蝇项目用聚焦离子束扫描电镜（FIB-SEM）把表面汽化后再拍。一立方毫米可产生拍字节或拍体素级数据，描线错误会连锁；HHMI 约 15 人全职校对约一年。雌性果蝇项目曾用 FlyWire 众包，最后仍需专家签核。</li><li>中枢复合体里的环吸引子编码头朝向，再与目标方向做矢量相减，决定飞行路径；这比哺乳动物海马的网格细胞更简单，而且大体不依赖突触可塑性。果蝇里连接强度往往靠突触计数，哺乳动物则还与单个突触的大小和形状相关。</li><li>连接组能看见突触形态和数量，但通常看不到分子身份，也看不到神经调质和激素的体积传递。与奥地利科学技术研究所（ISTA）合作的光学方法 LICONN（2025 年《自然》）借助埃德·博伊登的膨胀显微术，把组织放大后再用普通共聚焦显微镜观察，并有可能同时标出分子信息。</li><li>惠康基金会曾估算，按当时自动重建错误率，小鼠全脑校对约需 80 亿美元；团队的米哈乌·亚努舍夫斯基提出 Pathfinder，错误约降两个数量级，成本可能落到约 8000 万美元量级。斑马鱼幼鱼项目把同一条鱼的行为、钙活动（GCaMP）和连接组叠在一起，用来检验「只有接线够不够」。</li></ul>
+<h3>值得看 / 可跳过</h3><p class="verdict">值得看：想弄清爆款「果蝇脑上传」到底画了什么、没画什么，以及从果蝇扩到小鼠、药物回路和模拟检验的人，会听到大量具体方法、数字和限度。可跳过：完全不关心神经科学或连接组、只想看脑机接口或意识哲学快结论的人——本集约 81 分钟，后段虽问到意识，贾因明确说自己没有比别人更特殊的答案。片中无口播广告。</p>
+<h3>适合人群</h3><p>关注人工智能与科学、神经科学、连接组，或被果蝇脑图病毒梗吸引、想把事实和虚构分开的人；做机器学习、药物发现，或想理解「模拟一个脑需要什么数据」的人也可以看。</p>
+</section>
+<nav class="summaries" id="summaries">
+<div class="sum-head"><h2>逐段总结</h2><p class="sum-hint">点某一段可跳到下方对应原文</p></div>
+<ol class="sum-list">
+<li class="sum-item">
+<a class="sum-card" href="#sec-s1">
+<div class="sum-top"><span class="sum-num">1</span><span class="sum-title">冷开场：大脑不是内存，人格写在湿件里</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">贾因用一个极端例子开场：有人掉进冰里，大脑电活动停止好几分钟，幸运被救回来之后，往往还是同一个人。这说明脑的状态——也就是正在产生的电活动——当然重要，因为正是电活动在驱动行为；但编码「这个人是谁、脑子如何工作」最关键的那些东西，写在脑和身体的物理结构里。如果像电脑内存（RAM）那样，关机就把里面的东西丢掉，那会是另一种计算方案。这个简单故事后来成为整集的主线：连接组要画的，正是那份写在湿件里的结构。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s2">
+<div class="sum-top"><span class="sum-num">2</span><span class="sum-title">爆款果蝇脑图，和那些其实不是「脑上传」的玩法</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">主持人说，同事罗山（Roshan）告诉他：发布黑腹果蝇雄性中枢神经系统时，团队甚至还没确定要不要发社交媒体，结果一看已经有 1000 万次浏览。贾因纠正说，那篇连接组帖子后来大约有 1700 万次浏览，远超预期。数据很好下载，人们用编程智能体把它拿去玩《我的世界》、光剑节奏游戏《Beat Saber》，甚至交易比特币，其中就有 stonkfly 这类梗。贾因的心情并不只是高兴：这些项目大多把接线图谱塞进更大的机器学习框架再训练去完成任务，跟果蝇或它们的连接组没有太大关系，算不上科学意义上的脑模拟。真正的问题更老——冯·诺依曼和图灵在发明计算机之后很快就开始问，怎样在数字系统里表示神经元这类模拟器件。他也强调，连接组项目到目前为止的目标，更像基因组测序：先得到可分析的基础数据结构，弄清自然界用了怎样的回路，而不是立刻造出一只可仿真的果蝇或一个人工生命。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s3">
+<div class="sum-top"><span class="sum-num">3</span><span class="sum-title">如何把一块果蝇脑画成接线图谱</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">起点是嵌在身体里的一块真实组织，终点是计算机里一张描述「谁连谁」的图。多数方法用电子显微镜；这次雄性果蝇项目用聚焦离子束扫描电镜，先给组织表面成像，再把接下来约 8 纳米的组织汽化后重拍，层厚大约 8 到 10 纳米。这是破坏性技术，但切得更薄、数据也更一致，和哈佛等机构先切片再成像的做法不同。数百万张二维图还要缝成三维体积，再像在三维机柜里描线一样追踪每一根神经。一立方毫米组织就可以产生拍字节或拍体素级数据，描线一旦提前终止或拐错分支，挂在这个神经元上的连接就会连锁出错，有点像填错一行的填字游戏，也像 99% 准确率仍不够开很远的自动驾驶。即便自动方法已经相当准，HHMI 仍派出约 15 人全职校对大约一年。能用的自洽约束不多，比如一个神经元不能有两个胞体；许多错误不会留下这种痕迹，人仍要靠「什么形状合理」的先验来判断。雌性果蝇项目曾用 FlyWire 众包，但最难的病例和最终签核通常还是专家来做。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s4">
+<div class="sum-top"><span class="sum-num">4</span><span class="sum-title">图谱揭示了什么：头朝向如何变成飞行路径</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">分割出神经纤维并用另一套管线标出突触之后，才得到细胞之间的连接图。果蝇脑里有数百种细胞类型、十万个以上神经元，定类型是为了知道发放条件、兴奋还是抑制等性质。最惊人的是，现在可以把高层行为一步步追到单个细胞和突触。一个经典例子在中枢复合体：果蝇要导航，必须知道自己朝哪、目标在哪。一部分回路是环吸引子，一圈神经元上的活动「鼓包」跟着头转；哥伦比亚大学的拉里·阿博特及其合作者指出，特定接线基本上在做矢量相减，算出朝向差并交给运动系统。这比哺乳动物海马里编码物理位置的网格细胞更简单，用的是相量表示，而且大体不需要改突触。学习更多发生在蘑菇体，动态部分占全脑的比例也比人小得多。主持人问：如果「状态」很重要，破坏性成像会不会丢掉上传所需的信息？贾因回到开场的冰湖例子：电活动当然是脑子正在做的事，但人格与长期知识主要写在物理结构里，结构为电活动提供因果，而不是像内存那样把状态单独保存。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s5">
+<div class="sum-top"><span class="sum-num">5</span><span class="sum-title">突触能告诉你什么，又告诉不了什么</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">果蝇这张连接组本身大体不含神经化学细节。它给出神经元形态和突触；在果蝇里，两个细胞之间的连接强度往往不由单个突触决定，而由突触数目决定，所以数一数就能近似权重。哺乳动物里单个突触的强度可以差很多，但大小和形状——图像里看得见——与强度相关。贾因把突触定义为突触前到突触后的一个有方向的物理接点，通常在轴突和树突之间，也可以一对多。电子显微镜连接组看不到分子身份，也看不到神经调质或激素那种「分泌出来、在局部体积里扩散、再挂到有受体的细胞上」的通信。他们正尝试从神经元的三维形态预测基因表达，并与奥地利团队合作发展了用光而不是电子的方法 LICONN：不同颜色可以同时标出特定蛋白质、突触类型或神经递质，以及通常的结构细节。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s6">
+<div class="sum-top"><span class="sum-num">6</span><span class="sum-title">膨胀显微术：把脑子变大，再用光来看</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">可见光通常只能分辨到几百纳米，而他们要看的结构在几十纳米，这正是连接组长期依赖电镜的原因。大约十到十五年前，麻省理工学院的埃德·博伊登提出膨胀显微术：把聚合物支架注入组织，留下「影子图像」，洗掉原来的组织后加水膨胀——聚合物和尿不湿是同一类材料——每个方向上最多大约能放大 10 倍。听起来狂，但已经稳定到足以做连接组。与奥地利团队合作的贡献，就是找到适用于连接组的方案并加以验证。关键一步是在洗掉组织之前，把荧光标记接到神经元边界或特定分子上，并钩进支架：等于在毁掉样本之前拍下一张之后还能被拉长的照片，放大后结构大体仍保持比例。一块很小的小鼠脑子，最后可以变成放在桌上用肉眼看得见的东西。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s7">
+<div class="sum-top"><span class="sum-num">7</span><span class="sum-title">用 Neuroglancer 浏览拍字节级脑影像</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">Neuroglancer 由贾因团队的杰里米·梅廷-谢泼德多年前开发，为的是在普通网页浏览器里高效查看拍字节级、底下有数百 TB 的图像，并能分享同一个网址。现场演示的是几年前与哈佛合作的人类皮层项目：约一立方毫米组织，来自一位因癫痫手术而捐出组织的患者。灰度面板是不同轴向的原始电镜切面，左下角则是分割后的三维神经元。放大到约 150 纳米，可以看见两根纤维之间典型的突触凹陷，有时还有囊泡；突触整体大约 50 到 100 纳米，最细的轴突可到 30、40 纳米。这套多束扫描电镜的体素大约是 4×4×30 纳米。光学的 LICONN 分辨率还稍低一些，但 2025 年《自然》论文认为已足够描线和找连接；它用的是现成的蔡司共聚焦显微镜，而不是价值五六百万美元的专用电镜，也因此被寄望让连接组更简单、也许更便宜，并同时读出分子通道。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s8">
+<div class="sum-top"><span class="sum-num">8</span><span class="sum-title">从果蝇扩到小鼠：一年一立方毫米，和 80 亿到 8000 万的校对账</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">采集这一立方毫米人类皮层花了接近一年；果蝇因为分辨率更高、所用技术更慢，时间也差不多。一立方毫米物理上非常小，数据却是拍字节级，大约只相当于小鼠脑子的 0.1% 到约 1%（小鼠全脑大约几百立方毫米）。加快单台显微镜之外，真正的规模来自并行：把脑子切开，用 10 到 30 台显微镜同时采。如果光学显微镜成本降到十分之一，同样预算下就能快上 10 倍。成像之后还有计算分割和校对。惠康基金会几年前按当时自动系统的错误率估算，小鼠全脑最大头是人工校对，大约要 80 亿美元。此后米哈乌·亚努舍夫斯基发展出 Pathfinder，错误约降两个数量级，成本可能落到约 8000 万美元，对一座科学里程碑来说并非没有先例。按通胀调整，人类基因组可能已相当于数十亿美元。整个人类连接组大约比今天的规模还要再大一百万倍，贾因很难想象低于一千美元的人类连接组，但做成第一只小鼠，会倒逼第二次更便宜，因为他在这个领域 20 年里每上一个 10 倍，都必须让方法本身变得更好。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s9">
+<div class="sum-top"><span class="sum-num">9</span><span class="sum-title">脑图谱能用来做什么：从 GLP-1 到求偶与逃跑</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">基因组学可以非侵入测序，现有连接组方法却相当侵入、甚至是致命的，所以近期投资的故事主要不是「死后扫描并上传意识」。贾因认为真正的动力仍是基础神经科学和人类健康：帕金森病、阿尔茨海默病多年来进展有限。一条更直接的临床路径是药物。GLP-1 受体激动剂能穿过血脑屏障，作用于下丘脑和脑干里非常特定的神经元，不仅改变进食，还影响赌博、饮酒等行为——几乎是偶然发现的强力神经科学药物，因为它借用了身体已有的通信系统。若地图既能给出回路，又能给出受体等分子细节，就有可能预测「激动某种受体会改变哪种行为」，这对睡眠、焦虑等新疗法也有意义。果蝇并没有「做完」：生物学没有真正做完的时候，但基本盘已经比较稳。雄性和雌性大约 4% 的神经元差异很大；有一条视觉通路前半段几乎相同，到某个回路却分叉，雄性启动求偶，雌性启动逃跑。接线图本身不能凭空给出行为，但加上神经生理学，就能看见它们接下来跟谁说话，并把上百年的实验拼进同一套数据结构里，有点像有了 AlphaFold 之后再回头理解表型。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s10">
+<div class="sum-top"><span class="sum-num">10</span><span class="sum-title">斑马鱼：把行为、活动和连接组叠在同一条鱼上</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">要认真回答「能不能模拟一个神经系统」，贾因认为需要在不同行为下同时拥有全脑活动和连接组：活动是模拟应当产出的真值，连接组是因果结构，行为把二者锚定在这个生物真正在做的事情上。几乎只有斑马鱼幼鱼能做成这件事，因为它是透明的，光可以进出脑子。这是与哈佛利希特曼、恩格特实验室以及 HHMI 简利亚米沙·阿伦斯实验室的合作：对同一条鱼先用 GCaMP 把钙波动变成荧光，再用光片显微镜在大约八种行为下记录数小时活动，然后把这条鱼——不是同类，就是这一条——做成连接组。项目 2018 年启动，花了四年，中间用过大约 100 条鱼；功能数据在弗吉尼亚采集，再运到剑桥切片筛查。这也是第一个被做成完整连接组的脊椎动物脑子。他们还设立了公开预测基准：仅凭过去 10 秒的神经活动，能否预测接下来几秒。仅靠活动就能预测到一定程度；若连接组驱动的模型即使只是打平这条基线，也已有用，因为可以在计算机里做消融、改接线或激活，再与真鱼对照。这条鱼已经被切碎，验证只能到其他鱼的同源回路里去做，离「在模型里做真实系统做不到的实验」还很远。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s11">
+<div class="sum-top"><span class="sum-num">11</span><span class="sum-title">为单个神经元建模，以及连接组怎样约束理论</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">单个神经元的生物物理模型，反而比系统和回路层面更成熟：人们可以在电的意义上隔离一个细胞，看要多少电流才发放、波形如何、恢复要多久。人工神经网络里的非线性、包括早期常用的 S 形函数，某种意义上正是从这里来的；真实神经元的非线性会随细胞类型和三维形状而变，但哪些细节对回路功能真正重要，仍不清楚。主持人提出脑子必须对噪声稳健，贾因同意：不必知道每个电子的量子态，也能在很大程度上为关键方面建模。连接组的一个主要用途不是驱动模拟，而是约束理论：吸引子、稳态对应记忆这类想法，都会对连接长什么样做出预言，预言若与图谱不符就必须换理论。人类皮层样本里，有些成对神经元的连接强度可比平均强约 50 倍，这对「连接应是平滑分布」的模型构成观察上的约束；不过样本来自癫痫患者，这些超强连接也可能与病理有关，还需要对更正常或其他状况的脑子做更多工作。小鼠和人在总体架构上相当相似，只是人脑大得多。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s12">
+<div class="sum-top"><span class="sum-num">12</span><span class="sum-title">小鼠连接组能解锁什么，以及脑上传与模拟的限度</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">贾因认为，比先模拟皮层更优先的，是理解皮层下结构：呼吸、睡眠这类「家务」，以及 GLP-1 在下丘脑和脑干的作用位点。第一张小鼠连接组能让人离「哪种受体对应哪种行为」近得多；即便只有化学突触这张图，也可以先按形态和已有的基因表达分类指定细胞类型，再推测受体，分子标注则可留给后续金标准。主持人问到的约 1.1 万种果蝇类型，贾因只说脑子里至少有数千种、数目仍有争论。生物智能仍比人工智能数据效率高得多，孩子不必读完整个互联网；但连接组是静态快照，未必是理解可塑性的最好工具。被问到死后破坏性成像并上传意识，他明确说自己没有特殊发言权：模拟一个物理系统是可以想象的，它和意识的关系没有人真正知道。若能用一纸命令去掉一个瓶颈，他在「免费」的图形处理器之外选择了无损分割组织：并行采集的前提是切开脑子却不丢掉后面还要接上的结构。非破坏性成像，比如同步辐射 X 射线，是活跃方向，但给活人做连接组更难想象，磁共振分辨率大约要低一百万倍。他希望听众带走的是：至少在某些小型生物里，神经科学已经可以看着一种真实行为，再在单个细胞和连接的层面解释它是怎么实现的——这是一张原则上可以走通的蓝图，尽管离人们最关心的那些问题还很远。</p>
+</a></li>
+</ol></nav>
+<div class="body-div" id="body"><h2 class="body-h">原文</h2></div>
+<div class="legend"><span class="spk-0">主持人<em>主持</em></span><span class="spk-1">维伦·贾因（Viren Jain）<em>嘉宾</em></span></div>
+<main class="transcript" id="main">
+<section class="body-sec" id="sec-s1">
+<div class="body-sec-head"><h3>冷开场：大脑不是内存，人格写在湿件里</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>人是可以陷入脑死亡的。有人掉进冰里，大脑的电活动会停止好几分钟；但在幸运被救回来的例子里，他们基本上还是同一个人。这像是一场极端实验：脑的状态当然极其重要，大脑正在做的事就是产生电活动；可归根结底，编码「大脑如何工作、它是什么」最关键的那些东西，写在脑和身体的物理结构里。</p>
+<p>如果是反过来，像内存（RAM）那样，电脑一关，内存里的东西就没了——那会是另一种计算方案。这个很简单的故事说明：生物大脑所知道的、以及它如何运作，很大程度上编码在它的物理结构里，而不是像易失内存那样靠「通电时的状态」来保存。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s2">
+<div class="body-sec-head"><h3>爆款果蝇脑图，和那些其实不是「脑上传」的玩法</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>维伦，我昨天听罗山（Roshan）说，你们发布黑腹果蝇（Drosophila）雄性中枢神经系统（CNS）的时候，甚至还没确定要不要发到社交媒体上。后来罗山去查，已经有 1000 万次浏览了。这对谷歌（Google）来说也不算小数。到底发生了什么？跟我们讲讲。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>每次有发布，我们都会讨论要不要发帖、要不要写一篇博客。谷歌每天事情很多，当时也没拿定主意。不管我们原先怎么设想，结果都大出所料：你刚才说的那个数字，后来这篇关于果蝇连接组（connectome）的帖子大约有 1700 万次浏览，很多人开始对这个数据集感兴趣，这是我们谁都没料到的。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>后来还有 stonkfly 之类用它来炒加密货币的玩法。你觉得为什么是这一次火了？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>很难完全说准。一个原因是，这套数据很好下载、很好玩。人们就拿编程智能体（coding agents），把果蝇连接组喂进去，让它玩《我的世界》（Minecraft）、玩光剑节奏游戏《Beat Saber》，甚至真的去交易比特币（Bitcoin）。大家玩得很开心，我完全没想到。这在很多方面只是神经科学里非常具体、非常细致的工作，会这样爆红，相当意外。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>我心情其实很复杂。你看那些东西就知道，它们并不是真的，也并没有展示什么「脑上传」。但与此同时，它给你的工作带来了大量关注，这很好。而且我觉得里面或许有一点真东西，也让很多人兴奋起来。所以我很想先把事实和虚构稍稍分开，再真正挖一挖底下的科学。当然不是脑上传，但那种想法的种子，也许还在。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>更大的问题是：模拟任何一个生物的大脑，到底意味着什么？你需要什么样的数据、用什么方法，又如何判断自己手里的东西真的是「脑的模拟」？这些才是科学上的关键问题。至于那些爆款项目，我并不了解每一个的细节，但大体上说，它们大多算不上科学意义上的脑模拟：人们把这套数据结构放进一个更大的机器学习框架里，再训练它去完成某项任务。那很好玩，但其实跟果蝇、跟它们的连接组没有太大关系。</p>
+<p>那么，真正的脑模拟会是什么样子，你又怎么判断它是模拟？这其实是计算机科学里一个非常老的问题。有意思的是，计算机的发明者，比如冯·诺依曼（von Neumann）和图灵（Turing），几乎在发明计算机的第二天就开始想：能不能在计算机里模拟大脑？冯·诺依曼还写过一本小册子，相当具体地讨论：要把神经元这类模拟器件表示在数字系统里，技术规格得是什么样。这个问题从计算机科学诞生起就在，关键是怎样才能严格地往前推进。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>那这张果蝇脑图，到底在这件事上把我们往前推了多少？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>做出果蝇连接组——其实此刻几乎所有连接组项目——主要目的并不是要造出神经系统的真实模拟。就像测序基因组，并不是为了从基因组里直接造出一个完全人工的人，而是为了理解分子生物学和基因组学的基本原理。到目前为止，连接组学的重心也不是模拟，而是先弄清神经系统的基本结构：自然界用了怎样的回路模式，才让一个生物能做它会做的那些事。把这些回路重建出来，我们才第一次对这些问题有了一些具体洞察。</p>
+<p>至于怎样把这些进展翻译成看起来像模拟的东西，后面可以再谈。我只想先强调：果蝇项目的目标，并不是一定要做出一只果蝇的模拟，而是先做出一套基础数据结构，好用它来分析果蝇神经科学里各式各样的问题。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s3">
+<div class="body-sec-head"><h3>如何把一块果蝇脑画成接线图谱</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>从一个完全外行的角度，你能不能解释一下：这套数据结构长什么样？用了哪些技术把它做出来？整个流程是怎么走的？听起来工程量非常大。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>我先说两端，再讲中间怎么连起来。起点是一块实实在在的组织：某个生物的脑子，还嵌在身体里，里面全是生物学的东西。终点则是计算机里一套相当紧凑、相当抽象的描述：有哪些神经元、谁跟谁相连。它实际上就是一张图。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>是一张图。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>对。问题就是：怎样从世界上这件非常物理的东西，走到这张表示脑内接线的图。这正是我和合作者、我们团队一直在做的事。整个过程大致分两块：一是要把脑子在三维里成像，而且要到纳米级分辨率，因为脑子就是在这个尺度上接线的；二是收集完数据之后还得分析——把一根根「线」描出来，找到连接。数据采集之后、出图之前的这些计算问题，正是我们团队精力最集中的地方。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>我想这步不完全是你们做的，但能不能给我们讲讲实际的物理过程？小小的一块果蝇脑，是怎么切成那么薄的片子、再一张张成像的？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>这个领域有不同技术，大多数用电子显微镜（electron microscopy），也就是用电子来产生衬度、看出组织里有什么。去年我们和奥地利的一个团队还第一次提出了用光子、而不是电子的方法，后面如果感兴趣可以再谈。但大体上，你是把一块组织切成非常薄的切片。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>有多薄？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>这次非常薄，大约是 8 到 10 纳米这个量级。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>哇。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>而且这次用的是聚焦离子束扫描电镜（focused ion beam scanning electron microscopy，FIB-SEM）：先用电子打在组织表面，只给表面成像，然后把接下来约 8 纳米的组织直接汽化掉，再拍新的表面。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>哇。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>所以这是一种破坏性技术，好处是数据比较一致，而且可以切得非常薄，因为你是把它汽化掉，不必把切片完整保存下来。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>也就是说，你们并不像其他某些技术那样真的把组织切成片，而是……</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>这次确实不是。我们和哈佛大学（Harvard）等机构做过别的项目，是先切片再对每一片成像。这一次用的是另一种技术。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>那用电子显微镜拿到这些图像之后呢？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>然后还要经过许多计算步骤，才能变成连接组。首先，这些都是一张张二维图像，得拼进一个连贯的三维空间。有点像手机上的全景功能：拍很多张二维照片，再缝成一张大图。不过这里是数百万张图，而且还是三维而不是二维，本身就是个很大的计算问题。但这还只是开始。接下来得描线。你可以想象：给机房机柜背面拍一张黑白照片，然后要画出所有这些电脑的接线图——没有别的办法，只能挑一根线，用眼睛跟着它看它从哪起、到哪止。脑子基本上就是一个巨大的三维机柜。</p>
+<p>单看一根线，它和另一根并没有本质不同，关键只是它从哪来、到哪去、和哪些神经元接触。所以我们需要一套相当准确、计算量也很大的机器学习方法。这套方法我们开发了很多年，会一根根地追踪：从哪开始、连到哪个细胞、还接触了哪些细胞，并由此重建出这个脑子的连接组。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>难在哪里？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>首先就是数据量。一立方毫米组织就可以产生拍字节（petabytes）或者说拍体素（petavoxels）级的数据。而且错误往往是灾难性的：你在追踪一个神经元时如果提前终止了，或者拐进了另一个神经元的错误分支，那么挂在这个神经元上的所有连接，在某种意义上就都不对了。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>有点像填字游戏：一行填错，整份谜就乱了。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>对，在某种意义上它非常脆弱。你想追得越长，准确率就得越高。这有点像自动驾驶：也许你有 99% 的准确率，但若要开很多英里，那远远不够。我们几乎是在神经组织里「开过去」，从一头开到另一头，不能出太多错，因为后面要用大量人工时间去找错、改错，这个过程叫校对（proofreading）。即便我们的自动方法已经相当准，霍华德·休斯医学研究所（HHMI）的合作者还是投入了大量校对：大约 15 个人全职盯着自动重建的结果，找错、修正，这样干了大约一年。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>哇。重建里有没有某种自洽性？比如做完之后能看出哪里乱了，好知道该去查哪里？还是说这实在太复杂——我猜有些神经元可能跨过成千上万、甚至上百万层切片？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>能用的线索其实不多。有一些很高层的约束，比如神经元有细胞体，也就是胞体（soma），可以把它理解成细胞的「中心」；你不能让两个胞体连在一起，单个神经元也不能有一个以上的胞体。某些错误会造成这种情形，这时你就知道出错了。</p>
+<p>问题是，还有很多错误不会留下这么容易察觉的痕迹。另外，我们知道有些神经元形态更常见、更「合法」，于是可以逐步建立别的推理流程：这个形状像不像我们见过的？人类在看这些数据时，其实经常就是在用关于「什么形状合理」的先验。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>这种重建校验能不能众包？是不是任何人都可以把规则当成游戏来学？有点像 Folding@home 那样的项目。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>完全可以。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>还是说，必须有专业神经科学家才能把重建做对？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>已经有非常认真的项目在利用众包。在这只雄性果蝇之前，其实先有雌性果蝇的项目，大约是去年做的，其中一部分就用了名为 FlyWire 的众包。实际运作是：不同专业程度的人一起做，最后仍由专家处理最难的病例，或做最终确认。你可以训练人们做得更好，也可以充分利用众包，但通常到最后还是需要专家承担相当一部分工作。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s4">
+<div class="body-sec-head"><h3>图谱揭示了什么：头朝向如何变成飞行路径</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>那我们现在有了这张图，到底得到了什么？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>我们现在有的是……</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>或者说，重建过程算完成了吗？我不是说整个科学做完了，是说重建这件事本身做完了没有？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>一旦你用洪泛填充（flood filling）或别的方法把这些「线」分割出来，再用另一套管线找到突触，你大致就知道神经元能走到哪里、会碰到谁。但要在连接组里算作一条连接，两个神经元之间还必须有一个真正的物理突触，也就是两根线之间一种特定的物理结构。找出突触是另一条机器学习管线。这两步都做完，你就有了一张细胞之间的连接图，也就是某种连接组。这时才能开始用它理解这个脑子是怎么工作的。尤其在果蝇里，我们对不同细胞类型已经有大量知识，下一步通常就是走进这张图，问：这个细胞到底是什么？是 T4 细胞还是 T3？果蝇神经科学里已经研究过许多这样的细胞。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>你说的细胞类型到底指什么？是单纯的几何形状，还是某种特定的受体？有多少种类型，它们又怎么连接？这问题有点大，但我想先弄清楚。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>以果蝇脑为例，细胞类型有数百种，但神经元有十万个以上。所谓类型，是一种抽象的聚类：相似的神经元被归在一起，它们可能共享神经递质特性，也可能有相似的形态，或具备神经科学家认为重要的其他性质。弄清每个神经元的类型之所以关键，是因为这样我们才能知道它大概怎么表现：什么条件会让它发放、它是抑制性的还是兴奋性的——这在脑子里是非常根本的性质——以及诸如此类的特点。</p>
+<p>所以第二步通常就是遍历这张连接组，根据形态或其他性质给每个重建出来的细胞定类型。到这一步，你才真正能分析果蝇脑的回路。我觉得这些果蝇连接组项目最惊人的地方在于：我们现在可以取出果蝇的高层行为——它飞来飞去、闻气味、朝食物走、有东西逼近时试图逃跑——并在单个细胞及其连接的层面描述它们是怎么实现的。有些情况下，我们几乎可以一步步追踪信息在果蝇脑里如何被加工，才做出这种行为。某种意义上，这正是神经科学一直想做的事：用神经元及其突触上的计算，去解释生物的行为。而果蝇，是我认为这件事第一次真正开始漂亮地合拢的生物。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>那具体怎么做？随便举刚才那些行为里的一个，你是怎么把行为映射到神经元和它们的兴奋模式上的？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>通常会把很多不同实验结合起来，但最终都以连接组为骨架。现在一个非常有名的例子，在果蝇脑里一个叫中枢复合体（central complex）的区域。它对应的行为本质上是果蝇怎么导航：果蝇在飞，它们得判断下一步朝哪飞，或者怎么飞到想去的地方。它们需要知道两件事：第一，自己现在在哪；第二，想去的目标在哪。知道这两点，原则上就能算出：我得把朝向改掉多少、再沿那个方向飞多久才能到。这听起来是果蝇必须做的一件很基本的事，也的确是。而我们现在已经对果蝇脑里一个特定区域如何完成这件事，有了相当细致的描述。</p>
+<p>从另一组实验里我们看到，脑子的这个部位有一团神经活动，在一个环上编码它当下的「位置」——更准确地说，是它朝哪看、头朝哪。另一部分则编码目标方向。哥伦比亚大学（Columbia）的拉里·阿博特（Larry Abbott）及其合作者发现，这些神经元之间特定的接线，基本上是在做一种矢量相减：算出「想去的地方」和「现在朝向」之间的差别。他们现在对这种接线如何对应到计算这些量所需的代数，有一套很漂亮的数学描述。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>这个回路有多大？涉及多少个神经元？另外，这更像一种静态计算，还是一个明显的动力学系统？它是不是递归的？还是只是一个脉冲穿过去？如果能的话，能不能帮我们在脑子里把它可视化一下？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>完全可以，而且挺有意思。编码当前头朝向的那部分回路，叫做环吸引子（ring attractor），这是神经科学和动力系统里一个很老的理论想法。你去看果蝇脑，它真的就是一圈神经元，上面有一团活动的「鼓包」，会跟着头的转动而移动。这是一个递归网络，在果蝇移动时维持这团活动。而进来的目标信息则更像一个脉冲：它说「我要到那边去」，然后系统把这些量的差别算出来，输出给运动系统，好决定朝哪飞。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>你说的「位置」，是指环境的一张地图吗？这里的位置到底是什么意思？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>这次其实更简单，就是头朝哪。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>是相对于身体的其余部分吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>对。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>明白了。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>因为这会决定它接下来怎么飞。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>也就是说：我得朝头指的那个方向走，可身体现在是这个朝向，所以我得先把身体转过来，再朝那边飞。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>对。这和哺乳动物脑子里的海马（hippocampus）之类结构不太一样。那里有网格细胞（grid cells），编码的是你在物理环境里的位置。果蝇这里其实更简单。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>那我们自己的脑子里，真的有一部分在用笛卡尔坐标系来表示世界吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>在我们的海马里，似乎有这些所谓的网格细胞。你进入一个新的物理环境，不同网格细胞的活动会对应环境中的不同位置，或者说它们活动的某种组合对应不同位置。所以我们脑子里确实有一套结构，在追踪自己在某个物理环境中的位置。不过事情可以相当复杂：现在已经有人证明，即便是心理上的「环境」，比如你要表征的一组概念，脑子有时也会借用这套回路，去表示不同事物构成的心理图景。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>有点像记忆宫殿。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>对，可以这么说。不过要说清楚，那和果蝇里发生的事非常不同。当然，我们也已经开始在人类身上看一些这样的回路。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>果蝇用的是球坐标之类的东西吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>问得好。它其实用的是一种相量表示（phasor representation）：用不同神经元活动的相位来表征事物，然后再用这些相位做某种运算。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>有点像傅里叶那一类？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>没错，有点像。有意思的是，我们现在已经把这些都推出来了，而且它和接线直接相关。你刚才问静态还是动态，这很重要：这些特定回路在某种意义上是静态的——大体上不需要可塑性，不必改突触，就能完成这些计算。</p>
+<p>当然，一谈到学习、记忆，人们通常认为那些计算会涉及突触的改变。而连接组目前是回路的一张静态快照。果蝇脑子里倒是有一个叫蘑菇体（mushroom body）的部分，会实现一定程度的学习，比如哪些气味是有利的、哪些是厌恶的。但和人脑相比，果蝇脑里这种意义上「动态」的比例要小得多。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>我想问的是：这里有没有「状态」？你有一张图，图表示的是一个动力系统的连接。这张图带不带状态？有多少信息其实是某种稳态？我记得有人说过，脑子工作在临界性附近：平均而言，一个神经元会再激活大约一个神经元。你能理解为什么——激活太多，一切会不断亮起来；低于这个水平，信号又会衰减掉，什么都传不出去。</p>
+<p>一旦有了连接组，里面还有多少状态？状态又携带多少信息？我想问的其实是：如果状态很重要，那么「上传」式的模拟在破坏性成像时可能真的会丢掉东西；如果关键信息主要硬接线在连接里，原则上你也许能把一切复原出来。问题有点多，但大概是这个意思。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>我们先把几个词说清楚。可以说，系统的状态就是某个时间点上所有神经元的电活动。它显然会随着连接组以及刺激等输入而演化。状态当然重要，状态就是脑子正在做的事：产生电活动，正是特定的电活动在驱动行为。</p>
+<p>真正的问题是：要理解状态需要什么？哪些因素决定一个神经元发不发放？状态里有没有连接组恢复不出来的东西？这里有一个非常极端的回答：人是可以脑死亡的。有人掉进冰里，大脑电活动停止好几分钟，幸运被救回来之后，基本上还是同一个人。这告诉你：脑的状态当然极其重要，因为它正在产生电活动；但最终编码「大脑如何工作、它是什么」最关键方面的，仍是脑和身体里的物理结构。如果像内存那样，电脑一关东西就没了，那会是另一种计算方案。这个简单的故事说明：生物大脑所知道的、以及它如何运作，很大程度上写在物理结构里。是结构在为电活动提供因果，而不是电活动本身是某种可以单独抽出来保存的东西。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s5">
+<div class="body-sec-head"><h3>突触能告诉你什么，又告诉不了什么</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>好，我们有了连接组，也就是这张接线图。但按我的理解，突触、神经递质，还有我叫不上名字的其他化学物质，在很大程度上介导并存储着脑子里实际的信息。你们这只果蝇的连接组，有没有把这些神经化学的东西也刻画进去？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>就它本身而言，基本上没有。它给你的是每个神经元的细致形态，再加上突触。果蝇里有趣的一点是：两个神经元之间的连接强度，往往不由单个突触决定，而由它们之间有多少个突触决定。所以从我们的连接组里把这点拿出来其实相当容易，只要数一数两个神经元之间有多少个连接就行。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>用神经网络来类比，是不是有点像它们的权重都一样，要么是一要么是零？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>有几分像，然后你再把不同连接的数目加起来。在我们研究过的哺乳动物组织里，情况更具体一些：每个突触在单个突触水平上的强度可以差很多。幸运的是，那里我们也能推断，因为已经确定，突触的大小和形状——这些在图像里看得见——与突触强度相关。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>你能不能给突触下个定义？我能想到好几种意思，有点含糊。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>我这里用的这个词，指的是突触前神经元和突触后神经元之间一个特定的物理连接。它是有方向的，信息基本上从突触前流向突触后，通常是一根轴突和一根树突之间的那一个物理接点。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>相对距离会不会改变强度？它们必须物理接触吗？有没有不同类型的连接？我们刚才把图画成非零即一，实际上会不会更平滑，或者有多条信息通道？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>突触可以有不同「口味」。也可以有一对多的突触：一个突触前，多个突触后，这在果蝇里很常见。哺乳动物里，正如我刚才说的，突触可强可弱，并和大小相关。此外显然还会涉及不同的分子。而这些，无论是关于突触还是关于细胞本身，在电子显微镜连接组里我们都看不到。我们基本上看不到分子的身份这类信息。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>背景里还有离子，我知道它们和信息传递、电传递有关；另外还有神经递质。你其实不知道当时的状态。比方说，如果脑子里突然涌进某种激素，整体状态变了，我们现在是不是没有任何办法判断、模拟或理解这种集体效应？还是说，一旦有了地图，就可以再用光遗传学（optogenetics）之类的方法，把不同策略结合起来去刻画它？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>我不会说我们完全没有办法研究这些。人们已经用很多不同方式在做。但确实，这些细节在我们目前采集到的连接组里，大体是缺失的。我们看不到神经调质的受体；事实上，神经调质或激素的整套通信方式，和突触就不一样。它们是被分泌出来，在一块组织的局部体积里扩散，然后挂到谁有相应受体谁身上。这种通信形式，在我们现有的连接组里基本上看不见。不过我们正在努力，在未来的项目里把这类信息也恢复出来。</p>
+<p>生物学里的信息是一层一层的：你先从某处开始，再靠更好的实验或计算方法不断往上加。事实上我们正在做一个项目，想看看能不能在某种虚拟意义上，把一个神经元的三维细致模型交给某种机器学习系统，让它仅凭这些信息预测这个神经元在表达哪些基因。</p>
+<p>还有另一个项目，是我们去年和奥地利的一个团队合作的：我们发展了一套全新的连接组方法，用光子、用光，而不是电子，叫做 LICONN。它令人兴奋的一个原因是，光可以有不同通道、不同颜色。这样就有可能用一种颜色点亮某种蛋白质，用另一种颜色标出特定类型的突触或神经递质，同时仍保留我们通常在连接组里看到的那些结构细节。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>也就是说，要么改这个生物的基因组，要么用某种荧光染料去结合特定蛋白质，然后用有限几种颜色，把脑子里某些特定的东西标出来。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>正是这样。你会有一套附着在你感兴趣对象上的荧光标记，然后在看到它们的同时，也能看到我们通常采集的那些连接组细节。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s6">
+<div class="body-sec-head"><h3>膨胀显微术：把脑子变大，再用光来看</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>你刚才提到和奥地利一所大学的合作，能具体讲讲吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>你可能先会问：既然光有这些好处，为什么我们不一直用光？问题在于，显微术里常用的光波长，分辨率其实不够。我们要看的结构在几十纳米这个尺度，而可见光通常只能分辨到几百纳米。这正是我们这么久以来一直用电子显微镜做这类工作的原因。那么，怎样才能用上光呢？大约十到十五年前，麻省理工学院（MIT）的埃德·博伊登（Ed Boyden）提出了膨胀显微术（expansion microscopy）。这大概是我职业生涯里见过的最狂的生物学技术想法之一：东西太小，那就把它变大。一方面听起来理所当然，另一方面它居然真的能用，简直不可思议。</p>
+<p>他发明的这套技术现在已经衍生出很多具体方案，但总的概念是：取一块组织，比如一块脑子，注入一种聚合物，让它充当支架，给组织里的一切留下某种「影子图像」。然后把原来的东西去掉。这种聚合物和尿不湿是同一类材料，一加水就会膨胀。等于你先做了组织的负像支架，再用清水把它撑开，每个方向上最多大约能放大 10 倍。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>有孩子的听众，这下一定跟得特别好。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>想法确实非常狂。惊人的是它真的能用，而且稳定到足以做连接组这种非常精细的事。这正是我们和奥地利团队合作的贡献：他们找到了一种适用于连接组的膨胀显微术方案，我们再一起验证、弄清它究竟怎样才能工作。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>有一点我想不通：如果真正的生物组织已经被洗掉了，这还怎么帮得上忙？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>洗掉之前我漏了一步：你会把荧光分子接到你感兴趣的东西上。比如，把荧光分子接到神经元边界曾经所在的位置，得到一张有点像电子显微镜的图像；也可以是我们前面说的那些分子，比如特定类别的突触，或其他你关心的蛋白质。这些标记会被钩进支架里。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>所以你们等于是把细胞完全毁掉、擦掉，但设法把标记恰好留在细胞原来所在的位置。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>对。有点像在毁掉它之前先拍一张非常特定的照片，而这张照片之后还可以被拉长。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>而且拉得很厉害。原来是几十纳米，可见光是几百纳米，大约要放大 10 倍。放大之后，结构大体上还能保持比例吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>对。比如从一块很小的小鼠脑子开始，最后你会得到一样可以放在桌上、用肉眼直接看见的东西。真的很疯狂。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s7">
+<div class="body-sec-head"><h3>用 Neuroglancer 浏览拍字节级脑影像</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>另外一件你们做的事，节奏稍微换一下，但我觉得相关。你们还做了一个浏览器。我在自己的工作里发现，有时候只是把东西打开看一看，就能带来很大的洞察。我想把这个浏览器调出来，聊聊我们看到的是什么。你先给我们讲讲这个，然后我们再看。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>这个应用，或者说这类浏览器，叫做 Neuroglancer，是我团队里的杰里米·梅廷-谢泼德（Jeremy Maitin-Shepard）多年前开发的。它要解决的问题是：假如你有一张拍字节级的图像——我们此刻看的就是这种，底下有数百 TB 的数据——怎样才能在网页浏览器里高效地看它，能放大缩小，还能看到不同层的标注。它就是为此而设计的，现在已经成为连接组学和其他一些领域的标准工具。做成浏览器还有一个非常妙的好处：你随时可以复制网址发给朋友，对方打开就能看到和你一模一样的画面。这种形态本身就让很多人觉得很有吸引力。</p>
+<p>我们现在看的，是几年前和哈佛合作的一个人类皮层连接组项目：从一块脑子里重建了大约一立方毫米的人类皮层。左边、上边和下面那三个灰度面板，是不同轴向的原始数据，相当于 XY、YZ 这样的切面，也就是电子显微镜直接给我们的东西。你会看到许多像圆柱横切面一样的结构，那其实就是脑子里四处穿行的那些「线」被某个角度切到后的截面。我前面说的分割，就是把这些数据变回左下角那种三维重建：把底层的神经元和结构还原出来。我们真正在看的，是某个人的脑子。</p>
+<p>这个脑子有严重的癫痫，患者接受了手术。为了到达真正需要处理的部位，手术中取出了一些其他脑组织。我们非常感激他们决定把这些组织捐给科学。我们得以成像，并开始用连接组方法研究人类皮层的结构。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>这里的尺度是 3 微米，已经比特征尺寸大上百倍了。突触呢？这边这个像端点的东西，是一个突触吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>最容易辨认的办法是回到灰度图。你按空格，然后在其中一个面板里再放大。再稍微平移一下。比如那边可能就是一个突触，再往右一点，那两个结构之间有一块比较暗的区域。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>是这里这个吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>对。那就是突触常见的形态特征。要更有把握还得再做一点工作，但大体就是这样：两根线挨在一起，中间有一个非常特别的凹陷，有时还能在一侧看到小的囊泡。所以，这可能就是这个脑子里的一个突触。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>规模真是惊人。我们现在已经到 150 纳米了。还在往下走。很多听众知道，芯片用的硅工艺已经到个位数纳米。我们谈的这些结构，已经小到和芯片里的结构一个量级。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>对。看突触的整体大小，大概是 50 到 100 纳米；而脑子里最细的那些线，也就是轴突，有时可以到 30、40 纳米宽。我们真的已经进入非常精密的三维组装尺度。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>这套成像方法，实际能分辨到的特征尺寸是多少？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>这种方法用的是多束扫描电镜（multi-beam scanning electron microscope）。XY 平面上大约可以按 4×4 纳米成像，组织则被切成大约 30 纳米厚的切片。所以体素大小大约是 4×4×30 纳米。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>明白了。刚才算是一次比较深的下潜，我只是想先有点手感。那么用膨胀技术，光学方法能达到和这差不多的分辨率吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>也许还没有这么高，要稍低一些。但我们在那篇论文里——那是 2025 年发表在《自然》（Nature）上的——已经证明，它对连接组想做的事足够了：把线描出来，把连接找到。那正是那个项目的主要目标。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>而它打开的，是你同时还能获得神经递质以及其他存在于此的分子信息。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>光学连接组有几件有意思的事。一是我们刚才说的，不同颜色可以对应不同信息通道，这在电子显微镜里很难甚至做不到。二是显微镜本身简单得多。那项研究里我们用的基本是一台现成的蔡司（Zeiss）共聚焦显微镜；而这边这个项目需要的是价值五六百万美元的多束扫描电镜，非常厉害，但也是非常专门的仪器。所以光学连接组的一个希望是：整件事业会因此变得更容易、更简单，也许也更便宜，因为光学显微镜在某种意义上被人理解得更深、优化得更好，也比电镜从根本上更简单。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s8">
+<div class="body-sec-head"><h3>从果蝇扩到小鼠：一年一立方毫米，和 80 亿到 8000 万的校对账</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>规模上怎么看？要多少张图，测量一定体积的通量如何？我想问的是：测一只果蝇花了多久？我知道你们还做了斑马鱼，另外还有这一小块人脑。要放大到更大的生物、让这件事真正跟我们相关，会有多难？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>这是个很好的问题，我们也花很多时间操心、优化这些事。首先是成像时间：有了一块组织，采集数据要多久？这个人类皮层项目里，光是采集这一立方毫米，就接近一年。果蝇其实也差不多，因为我们得用更高一些的分辨率，而且那里用的成像技术比这边更慢。一立方毫米大约只相当于小鼠脑子的 0.1%，或者说大约 1% 这个量级。如果要一年才能做完这么一点，显然还不够快。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>等一下，一立方毫米我们该怎么想象？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>非常小。数据是拍字节级的，但物理上非常微小。一整只小鼠的脑子大概是几百立方毫米。如果这块要一年，我们需要更快的办法。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>生物学里经常是这样：先觉得这件事不可能，第二年就有人拿出巧妙的实验技术，转眼所有人都在一年做一百万个。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>完全是这样。办法有几个。一是把成像加快，我们也在看能不能在加快的同时容忍更多噪声。但根本的办法是并行化：小鼠脑子反正也得切开，那能不能用 10 台、20 台、30 台显微镜，而不是一台？你当然希望每一台都尽量快，但真正把规模做上去的，还是并行。这也是光学方法有意思的原因：如果显微镜成本降到十分之一，同样预算下你就可以快上 10 倍。质量、通量、成本，现在是一场多维度的博弈。我们离对这件事有稳定认识还远得很，很多人在用不同技术和优化往前赶，我觉得它们大概都会各自贡献一点。到某个时候，人们会讨论要不要做整只小鼠脑子，那就必须选定一种策略。不过成像只是过程的一部分。接下来还得做计算分割，这需要大量计算资源；自动重建有多准，还决定后面要花多少校对。我们团队一直在努力提高自动重建的准确率，好让一个项目的校对成本降下来。</p>
+<p>几年前，惠康基金会（Wellcome Trust）做过一项研究：把整只小鼠脑子做成连接组要花多少钱。他们把账算下来，发现按当时自动系统的错误率，最大头是人工校对，大约要 80 亿美元，基本上都是花在人去改算法错误的时间上。从那以后，我团队里的米哈乌·亚努舍夫斯基（Michał Januszewski）发展出一套新的自动方法，叫做 Pathfinder，把错误数量大约降低了两个数量级。这样 80 亿就变成大约 8000 万，也许还能再低一点。这个数字当然还是很大，但作为科学上的一座里程碑，几亿美元这个量级并不是没有先例的，尤其是做某个东西的第一版。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>基因组……</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>没错。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>我记得超过 10 亿美元吧？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>按通货膨胀调整，现在大概已经接近 80 亿、100 亿了。所以这不是人类基因组，只是小鼠连接组，但人们也许仍会有足够的兴趣，拿出几亿美元来做。我们其实觉得，这在目前相当有可能。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>小鼠连接组会不会带来某种根本性的东西，而不只是通往人类的垫脚石？人类基因组能从 10 亿美元降到一千美元，很大程度上是因为用处足够多，规模经济启动了，也倒逼出更巧妙的实验技术。是不是只要先做成一次，就会出现规模经济？还是说，本质上你永远不会有低于一千美元的人类连接组？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>整个人类连接组，规模大约比我们今天所在的位置还要再大一百万倍。所以我很难想象低于一千美元的人类连接组。不过我也没想到会有会说话的电脑，直到它们真的出现——技术里有太多意外，谁知道呢。就像基因组学一样，没有什么是自动发生的：做完一个项目，并不等于你突然就会做得更好。但激励是相似的：如果小鼠要花几亿美元，就会有很多人想，第二次怎样才能便宜一半、甚至便宜 10 倍。我在这个领域做了 20 年，起步时做的东西比现在小一千倍；每往上走一个 10 倍，我们都得想办法更便宜、更高效，因为不能只靠越花越多的钱去做越来越大的体积，必须让方法本身变得更好。往往是在项目做到一半的时候，你才意识到时间到底花在哪、真正的难点在哪，如果能针对那些点想出新办法，就能做得好得多。我有信心：如果做成整只小鼠脑子，我们一路上会学到、发明出大量东西，让第二次容易得多。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s9">
+<div class="body-sec-head"><h3>脑图谱能用来做什么：从 GLP-1 到求偶与逃跑</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>基因组之所以有动力去理解和放大，是因为用处很清楚。你觉得哪些现实的应用，会激励人们把连接组也做到更大的规模？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>先说清楚，基因组学的故事要清晰得多，因为测序本质上可以非侵入地做。而我们现在所有的连接组方法都相当侵入，甚至是致命的。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>也有人赌的是：你可以破坏性地给一个脑子成像，然后把你自己上传上去。这大概是做「意识上传」最完整的办法。这个讨论我们先按下。我只是说，你也可以为这个去论证。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>我会说那是另一种论证，而且不是眼下能推动大量近期投资的那种。真正的问题是：这个领域的兴趣由什么驱动，应用会是什么？到目前为止，主要还是基础神经科学——我们其实并不那么理解脑子这个器官。最清楚的证据是，帕金森病、阿尔茨海默病这些问题，尽管投了很多年很多钱，进展仍然相对有限。人们真正关心的，归根结底是改善人类健康、治疗疾病。</p>
+<p>这里有两条思路。一条是：每当我们把生物学理解得更好，就会立刻出现有临床意义的新想法。不过我其实认为，通往临床还有更直接的路径。比如 GLP-1 受体激动剂这类药。它们在某种意义上其实是神经科学药物：这些小肽能穿过血脑屏障，到达下丘脑和脑干，影响那里非常特定的神经元活动。所以人们发现，它们不仅改变进食，还会影响赌博、饮酒这类认知行为。我们几乎是偶然撞上了一种非常强力的神经科学药物。它们为什么这么有效？我认为，是因为它们借用了身体里已有的通信系统：有非常特定的细胞会响应这些激动剂，而神经系统本来就设置好让它们做特定的事。</p>
+<p>同样，神经系统和身体里大概还有各种受体，等着被出于各种目的去调控。我们缺的是地图。你想要的地图得有两样东西：一是神经元的连接，也就是你想影响的是哪些回路、它们参与什么；二是分子细节，它们有什么样的受体。我觉得连接组学，尤其是配合这些新的光学技术，正在走到可以设想做出这样一张图的地步：比如我们或许能够预测，如果有某种受体的激动剂，就可能影响某种特定行为。睡眠、焦虑等等，都是我们可能想发展新疗法的方向。所以眼下的主要动力仍在基础层：先弄清脑子怎么工作。但我们已经可以开始设想，生产出对下一代药物发现和其他神经相关疗法高度相关的数据。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>连接组有没有通用到这种程度：给一个人的脑子成像，就能得到这些问题所需的完整模型？不同人的脑子有多独特？回到果蝇，你们做了一只雄性、一只雌性，是不是已经把果蝇脑子这个问题解决了？还是说，还需要做更多，问题仍然敞着？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>生物学里没有什么是真正做完的，永远有做不完的东西可以探索。不过我确实觉得，对果蝇的基本盘我们现在已经抓得比较稳。很有意思的是比较雄性和雌性果蝇的脑子，这也是我们这次研究的一大块。大约 4% 的神经元差异很大，却能带来非常不同的行为。举一个例子：果蝇脑里有一条与进入的视觉刺激有关的通路，在脑子里走一段时间时，雄性和雌性的路径是相似、甚至相同的；但到了某个回路，行为就反过来了——在雄性启动求偶，在雌性则启动逃跑的运动程序。回路在此前几乎一模一样，然后分叉，做出完全不同的事。惊人的是，我们现在直接就能在接线图里看见这一点，不只是观察到的现象，而是字面意义上写在我们从雄性和雌性脑子里重建出的连接组中。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>你是怎么看见的？怎么只凭一张连接图就推断出行为？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>我不想说得太满：并不是只靠连接图，而是用这张图，再加上已经做过的其他实验。比如有人注意到某些神经元在特定条件下会变得活跃，现在我们能看见它们为什么会活跃，是哪些输入的组合在驱动它们。而一旦它们活跃起来会怎样，接线图可以看得非常清楚，因为你能看见它们接下来跟谁说话。如果这里出现巨大差异，就很有意思：一个可能走向负责启动复杂求偶行为的脑区，另一个可能走到非常靠近运动系统的地方，去启动逃跑序列。这些你真的可以在接线图里直接看见。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>所以你能把逃跑序列标出来，是因为已经有人刺激过这一小簇神经元，看到它们被激活时果蝇会逃跑。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>对。神经生理学在过去一百年里构成了神经科学活动的主体，它告诉你这个神经元大概参与什么；据此你再拼出它在表征什么、是怎么做到的。然后你看接线图：它是在看到这一组特定视觉特征时亮起来的，接下来又走到哪里。这就变成一场拼图：从这个实验知道回路的这一块，从别处知道另一块，再用连接组把它们串在一起，因为它把所有东西连起来了。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>像数独。另一个想法是：很长一段时间里，我们看的是很多表型实验，比如细胞模型，对蛋白质大概在干什么只有一些概念；现在突然有了 AlphaFold，有了蛋白质模型，你就能在细得多的尺度上理解，为什么会看到那些特定的反应。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>完全是这样。如果要做一句总的判断：生物学常常是你手里有两样东西，却不知道它们怎么相关；然后有人拿出新的一层信息或一个实验，给了你线索，整件事就变得极度能用。连接组在这里做的，就是这件事：让你把关于神经系统的许多不同信息放进同一套数据结构里，并看懂它们。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s10">
+<div class="body-sec-head"><h3>斑马鱼：把行为、活动和连接组叠在同一条鱼上</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>这正好可以接到斑马鱼的工作。你能不能讲讲那个实验？我感觉它的模态不一样，能问、能答的问题也不一样。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>当然。这其实回到你前面关于模拟的问题：怎样才能在神经科学里做一个项目，严格地面对「你能不能拥有某种神经系统的模拟或模型」？大约十年前我们就对这个问题产生了兴趣，开始想：认真做这样一件事，到底需要什么。我们得出的答案是：你需要这样的数据集——在不同行为下，既有整个脑子的神经活动，也有连接组。活动在某种意义上是模拟应当产出的真值，连接组是产生这些活动的物理因果结构，行为则把这一切锚定在这个生物真正在做的事情上。</p>
+<p>当时几乎只有一种生物能做这件事，直到现在大体上也还是：斑马鱼幼鱼，也就是斑马鱼这种鱼的幼体。它特别有利的一点是，尤其在幼体阶段是透明的，光可以进出它的身体和脑子。这是与哈佛两个实验室——利希特曼（Lichtman）实验室和恩格特（Engert）实验室——以及霍华德·休斯医学研究所简利亚研究园区（HHMI Janelia）米沙·阿伦斯（Misha Ahrens）实验室的合作。我们用的是同一条鱼：先用光片显微镜（light sheet microscopy）给它脑子里的活动成像。我们改了它的神经元，让它们随着活动闪烁，再用这种显微镜把闪烁测下来。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>所以是对斑马鱼做了遗传改造，让特定神经元在活跃时真的发光？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>对。这是一种很常见的技术，用一种叫 GCaMP 的蛋白质指示剂，把钙的波动转换成荧光的波动。到现在这已经是相当成熟的做法。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>这就是光遗传学吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>光遗传学不太一样。光遗传学是关于操纵：两者都用光来做神经科学，但光遗传学问的是能不能用光改变神经元的活动，我们这里问的是能不能把活动读出来。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>明白。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>想法是先把活动成像，我们在大约八种不同行为下做了好几个小时，然后再取同一条鱼——不是同一个物种，也不是同一遗传谱系，就是刚刚被成像的那一条——重建它的连接组。这个项目 2018 年启动，实际花了四年，我们在一切顺利配合之前用过大约 100 条鱼。实验非常难，因为功能和结构两边都得有高质量。功能数据在弗吉尼亚采集，再运到剑桥，鱼在那里被切片，并筛查是否足够好。这是一个相当英勇的实验平台，但我们最终在单条鱼上做成了。</p>
+<p>这些年我们一直在处理数据，得到可用的活动形式，也在完成校对过的连接组。现在有了一套数据，你可以看见神经元的活动，再问在特定行为下这些神经元连向谁，并在一个完整的脊椎动物脑子里看这一切如何合在一起。这也是第一次，有一个脊椎动物的整个脑子被做成了连接组。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>所以你们是直接把行为和哪些神经元在亮起来连在一起？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>正是，然后再把这些神经元以及它们如何亮起来，连到下层的突触连接上。这其实就是三层：行为、活动、连接组。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>也就是这个行为下这个神经元亮了，然后你说另一个也亮了？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>对，那是你在活动数据里看到的。接下来的科学问题是：连接组能不能解释这一切？我们现在就在看这个。我们先做的一件事，是就所谓的预测问题设立了一个公开基准：如果只看斑马鱼过去 10 秒的神经活动，能不能仅凭活动本身，预测接下来几秒的活动？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>那也是用光测的，只是还不用连接组去理解它？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>对。我们把它做成公开基准，是为了让更多人开始想这件事、对它产生兴趣。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>那就是你们的基线：如果连这个都打不赢，说明你其实还没有东西。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>这问题其实很有意思。事实是，仅凭过去的神经活动，在一定程度上就能预测未来的神经活动。然后正如你所说，问题变成：如果我再把连接组给你，你能不能做出更有意思的事？比如预测得更好。不过我想说，预测是评估模型、确认它在做合理事情的一种方式，但不是唯一标准。还有一个标准是：你有没有生物学上有用的东西。如果我们有一个由连接组驱动的神经活动模型，哪怕准确率和那些不靠连接组的方法差不多，我们其实就会满意。因为那样就可以在这个模型上问很多问题：在计算机里（in silico）消融一个神经元、改接线、或激活一个神经元，是否能再现真鱼脑子里发生的事。这正是我们认为这套数据现在能够支撑、也仍在进行中的计算研究议程。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>那你们当初怎么设计数据采集，才能现在或将来回答这类问题？你想要能够做这种扰动，实验是怎么设计的？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>先说清楚：这条鱼我们拿不回来了，它已经被切得很碎，基本上汽化了。但我们可以在其他鱼里访问同源的回路。比方说，如果要在控制某种行为的某个脑区、某些细胞类型上做实验，我们可以试着在一条新鱼里找到非常相似的神经元，再在那里做。大体上只能这样走：我们不能回到过去，但可以尽量把回路理解到足够的程度，好知道在新的鱼里该找什么，去验证或收集新信息。我们希望有一天有足够的信心，能在计算模型里做一些在真实实验系统里甚至做不到的实验。现在离那一步还很远，但可以先用不同实验来建立信心。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s11">
+<div class="body-sec-head"><h3>为单个神经元建模，以及连接组怎样约束理论</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>我们谈了很多连接组，也谈了功能上的输入输出。感觉还有一层抽象没怎么谈：给单个神经元以及小群神经元的局部环境建模。这件事现在可行吗？我们有没有足够好的模型？它又会怎样与我们刚才说的另外两层抽象相互作用？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>这问得好。在某些方面，这反而是神经科学里比我们刚才谈的系统或回路层面理解得更好的部分。这些年来，人们已经为单个神经元发展出非常细致的生物物理模型。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>所以取出一个神经元、激活它、看看它是什么样，相对来说更容易——至少比给一立方毫米成像要容易。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>对。很长时间以来，人们就在做这样的实验：在电的意义上把单个神经元隔离出来，人为给它一个电压输入，再看会发生什么。比如要多少电流它才会发放、发放的波形是什么样、要多久才能恢复，诸如此类。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>所以机器学习里大家都用 S 形函数（sigmoid），或者一开始用它，就是因为这个？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>非线性的想法，某种意义上正是从这里来的。人工神经网络的大体想法，也是说：你有许多相似的单元，先做线性计算，再经过一个非线性。真实神经元里的非线性可以差得很多，这正是神经科学里一个有意思的细节。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>它会不会随神经调质之类的局部环境因素而变？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>它会随细胞类型而变，不同类型有时就有不同的非线性。也会随形状而变：真正的神经元是非常复杂的三维形状，电学性质有一部分就由这个形状决定，因为它决定电流如何流动、在何处以何种方式汇合。这些细节都会影响一个神经元具体如何表现。我们对有哪些旋钮、它们会怎样影响单个神经元的最终模型，已经有一定把握。但我要说，我们还不太清楚，这些细节对下一层建模有多重要：如果真正想预测回路的总体功能、它在计算什么，哪些细节关键、哪些不关键，是全部都重要还是只有一部分重要，我们仍在试图搞清楚。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>从系统角度看，它们似乎也必须相当灵活。我相信每个神经元的反应不会完全一样，必须对噪声有一定容忍。如果一切都得调得非常精确，事情根本没法运转。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>这是很好的直觉。比如有人主张永远无法模拟一个大脑，因为你永远不会知道脑子里每一个电子的量子态。我们当然永远也不会知道。但正如你所说，脑子必须真正运转、必须把事情计算出来，它得工作在对许多变量的小波动、甚至大波动都具有稳健性的区间里。一方面，那里也许仍有重要的东西；但我会更乐观一些：我们并不需要知道每个细胞里每个分子的精确位置和状态，也能在很大程度上为系统的关键方面建模。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>我以前是做物理的。一谈到意识，这话题就危险了。意识看起来像是一种涌现现象，可脑子的接线方式并不像人类设计电路那样干净，并没有边界清晰的用途；更多是某种集体行为，平均下来会把东西抹平。这又回到临界性：脑子里大概有某种吸引子，局部涨落会被阻尼到某种必要的、合宜的动力学状态。我很好奇，你觉得这些是不是为大脑回路的大规模模拟提供了一条更好的路。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>做连接组的一个主要目的，并不一定是去驱动脑的模拟，而更是约束关于脑子如何工作的理论。你提到吸引子、动力系统，这正是计算和理论神经科学长期以来用来提出脑模型的语言：不同的稳态对应记忆，诸如此类。这些想法每一种都会对脑子里的连接长什么样做出具体预言，因为要达到那种行为，必须有特定的实现，而这会对连接组如何组织提出要求。我们在果蝇和其他一些生物里已经多少看到了：连接组正在变成约束理论解释的有力工具。如果你的理论做出的预言，和我们现在知道写在连接组里的东西不一致，你可能就得换一个理论。理论要成立，本来就必须能被证伪。我现在还不能给你一个关于「它是什么、不是什么」的总答案，但我们确实开始更能压缩这些在理论上还可能成立的想法空间了。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>有没有一个例子，是我们从连接组里学到的特别有意思的约束？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>比如在我们做的那项人类研究里——这还不算严格意义上的约束，只是一项观察，但取决于你要做什么，它可以变成约束——我们发现，有些神经元彼此之间的连接强度，远超我们的预期：人脑里某一对神经元的连接，可以比平均的成对连接强大约 50 倍。这很有意思。如果你对脑子如何发育、如何工作有一套模型，也许会预期连接强度是比较平滑的分布，平均起来就是那么强。我们却看到了完全不同的东西：有些成对比预期强得多。这在某种意义上就成了约束，因为你可以想象有些理论根本不会给出这种分布。我不会说我们现在已经理解了可塑性和人脑如何工作，但这会成为一套观察的一部分，你现有的理论大概得试着去解释它。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>这也可能带动新的追问：它们为什么这么强？在哪里？是不是在桥接什么重要的东西？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>当然。还要说清楚：这项研究来自一位癫痫患者，所以这些特别强的连接也可能和患者的癫痫状态有关。正因为如此，我们当然还需要对正常脑子、或其他不同状况的患者，做更多的连接组工作。科学就是这样：你尽量做能做的最好实验，有时必须给观察加上限定。这件事上，限定是完全应当的。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>也可以想象在小鼠脑子里做类似的事，再看有多少能迁移到人。我听说小鼠是人脑一个还算不错的模型。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>是的。小鼠脑子和人脑在总体架构层面上其实相当相似，相似的结构在相似的位置。不过人脑除了别的差别之外，要大得多。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s12">
+<div class="body-sec-head"><h3>小鼠连接组能解锁什么，以及脑上传与模拟的限度</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>向前看，假如你已经给整只小鼠脑子成像，或者给一块你认为有意思的人脑区域做了相当大范围的成像，你会想先做的第一个模拟、或想先回答的第一个问题是什么？你能想象的、会回答某个根本问题的第一个有意思的大规模模拟，会是什么？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>事情其实很多。人们谈得最多的是皮层，你们都听说过：它是哺乳动物脑子里演化上较新的部分，在人类中又特别膨大，常被认为驱动了不同哺乳动物物种之间智力上的变化。皮层当然有意思，我们脑子里大量的可塑性和学习大概就发生在那里。可也正因为如此，它更难理解，可能在很大程度上由经验而不是遗传程序塑造。我提皮层，其实是想说：我认为大量价值会首先来自理解皮层下结构。那些不是皮层的部分，控制的是呼吸、睡眠这类非常基本的功能，也就是神经系统在调节我们这个身体时要做的「家务」。我前面说的 GLP-1，至少在脑子里就是作用在这些地方。我觉得那会打开一长串问题：脑子如何产生睡眠、如何维持睡眠，如果我们想调控它，有哪些好的候选。对我而言，比模拟本身更让我兴奋、也会被放在更优先位置的，其实是这些真正能帮助到人的应用。当然，模拟也可能为其中一些问题做贡献：即便只是在短时间尺度上，如果有一个关于信息如何在脑中传播和转换的好模型，对回答这些问题也许至关重要。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>已经有计划中的小鼠项目。现有的物理技术，能不能支撑这种「应用」——我给应用打引号——也就是分子信息足够到让你明白：哦，GLP-1 是结合在这个神经元上的某个口袋里？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>某种意义上，这取决于第一张小鼠连接组会选用哪些技术。我认为无论哪种技术，有了小鼠连接组我们都会离这个问题近得多；只是有些技术会比另一些更近一点。不过，即便我们只有现在这类连接组，也就是化学突触构成的、神经元之间的这张连接图，也已经能让我们近很多。因为分子信息可以用别的办法事后叠加上去：不如同时采集那么好，但一旦有了连接，我们仍有很多选择去猜测特定神经元会有什么样的受体。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>都有哪些办法？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>第一件事，就像在果蝇里一样，一旦有了小鼠连接组，就要给每个细胞指定类型。通过测量细胞里的基因表达等，已经建立起一套相当具体的细胞类型分类。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>果蝇连接组大概是 1.1 万种，对吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>你是说类型的数量？人们对类型的数目仍有争论，但脑子里至少有数千种。这些类型在基因表达等性质上已经被理解得比较清楚，而且常常可以从形态判断一个神经元是什么类型，而这正是这类连接组能提供的。这就已经是一个相当不错的起点：这条参与某功能的回路，是这种类型，因此它可能有哪些受体，我们大概知道。随着时间推移，我们还能把连接所带来的更多上下文加进来，做更细致的事。也许这些叠加已经够用；如果不够，未来的连接组项目就会在获得连接的同时做分子标注，那当然会是那时的金标准。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>回到模拟。我们刚才谈到，最早的一些人工神经网络是受脑子启发的。现在也有人在培养皿里培养小型神经网络去解决一个问题，再把它迁移到硅上。你有没有看到，或能不能设想，一条路能启发变压器（Transformer）、卷积网络之后的下一件事？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>这是个非常好的问题，也是神经科学里的老话题：它能不能给计算机科学启发新想法。显然有过这样的先例。首先，神经网络这个概念本身就来自精神病学和神经科学；强化学习来自心理学和神经科学；你刚才说的卷积网络也是。所以是有先例的。不过我要说，现在要再为机器学习或人工智能贡献一个具有根本重要性的想法，门槛越来越高，因为人工智能正以它自己的方式、而且相当非生物学的方式，迅速向前走。</p>
+<p>尽管如此，我还想做几点观察。生物智能和人工智能之间仍然存在的一个有意思的差别是：生物智能，特别是人类，能用少得多的数据来学习。一个孩子不必把整个互联网读一遍，也能成长为一个还算能干的人。在数据效率这个题目上，仍然有我们并不理解、却相当有意思的东西。我们真的不知道，是什么让生物大脑有这种效率；如果能理解，也许会对人工系统做出有意义的贡献。不过也要说，连接组未必是理解这个问题最好的办法，因为那本质上是关于可塑性、变化和学习的问题，而连接组的静态快照在这方面恰恰是弱点。但对我来说，这仍是我认为生物学还可能做出某种根本贡献的最大一块。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>人们谈脑上传已经有一段时间了，现在甚至有创业公司在做：人死后用破坏性成像把脑子扫描下来，再把意识上传。你觉得这件事的可行性如何？是完全的空想，还是只要资源足够就能做、只是会非常难，甚至有没有可能有朝一日变得近乎常规？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>首先，我不会说自己在这个问题上比别人有什么特别的发言权。其次，模拟是一回事，意识是另一回事，这两件事之间是什么关系，我们其实并不清楚。就科学上能看的部分而言，脑子显然是一个物理系统，我们可以用物理学或已经可靠的抽象去为它的某些部分建模。认为有朝一日我们能测量到足够多，从而以一种现实、有用、真正能表征这个系统的方式为它建模，我觉得是相当合理的。至于那样一个东西和意识是什么关系，我完全不知道，恐怕也没有人知道。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>回到我们前面的对话，意识看起来很可能是某种涌现现象，对单个模型的细节大概也有一定韧性。所以似乎是说得通的，但我也不确定。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>我也不知道。关于这件事的意见谱系非常宽，有些人甚至否认它真正存在。这是个很难的问题。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>这其实是我们总想避开、又很想问的话题，谢谢你愿意回答。很多人都把这件事放在心上。老实说，果蝇连接组之所以能在互联网上戳到那根神经，大概也是因为人们想相信自己在上传一种意识，或者觉得这样想很好玩。</p>
+<p>我们喜欢问所有嘉宾的一个问题是：如果能用一纸命令去掉一个和这件事相关的瓶颈，会是什么？只选一个。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>可以选两个吗？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>可以选两个。对了，每个人都说要更多的图形处理器（GPU），这个可以免费送给你。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>那我就不客气，先要更多的图形处理器。另外一点会比较具体，但从那个角度看也许有意思：如果能无损地把脑组织或任何组织分成不同部分，会极度有帮助。原因是这样的：我前面说，要做到整只小鼠脑子甚至更大的东西，最终都取决于数据采集的并行化，也就是把同一个脑子的不同部分同时拿到不同显微镜上去采。而这归根结底，是你得把脑子切成不同块，同时在切割时不丢掉大量的「原子」，因为后面还要把东西重新接上。这其实是一个相当根本的问题：拿出剪刀或锯子，组织就会四处飞溅。连接组研究者已经想出了好得多的办法，但这仍是个问题。如果能无损地做这件事，你就进入了正轨：只要有足够的显微镜，金钱就能干净地转换成越来越大的连接组。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>你觉得有没有非破坏性的成像机制，有潜力基本上做一次三维扫描？我们有磁共振成像（MRI），分辨率低得多，但可以想象某种疯狂的超级磁共振。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>这里其实有两件不同的事：非破坏性是一回事，还能不能用在活着的人身上是另一回事。在非破坏性这一层，有人在看能不能用 X 射线，实际上是同步辐射产生的光，能量很高、分辨率也很高，可以给组织结构成像。你可以想象，不用把组织切开，就能这样给大块组织成像，这是一个正在进行的研究方向。但要到给一个活人做连接组成像，更难想象有什么样的物理原理能做到。比如磁共振成像的分辨率，基本上要低大约一百万倍。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>即便不能用在活人身上，比如说因为 X 射线太强，但只要能把组织完整留下、不必担心切片造成的损伤，我觉得就会极其有用，原因正是你刚才说的那些。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>对，已经有人在看这些，我们会观察它和其他技术会怎样一起放大。这类事情总是会发生的。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>我们还想问的另一个问题是：你希望大家带走什么？有没有一句最希望听众记住的话？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>我会说，一个有意思的收获是：神经科学现在至少在某些生物身上，已经走到可以看着这个生物真正在做的一种行为，再在单个连接和细胞的层面解释它是怎么实现的。这其实就是神经科学要做的事。在解释人们最关心的那些事情上，我们显然还有很长的路；但在这些小型生物里，我们现在已经有了一张原则上可以怎样走通的蓝图。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>这一集对我来说非常精彩，也非常有启发。我对神经科学几乎一无所知，现在觉得自己知道得多了一些，希望大家也是这样。非常感谢你来和我们聊。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="viren"><div class="label"><span class="badge" title="维伦·贾因（Viren Jain）">贾因</span></div><div class="content">
+<p>我的荣幸。</p>
+</div></div>
+</section>
+</main><footer class="note">字幕整理稿 · 仅供阅读参考</footer>
+</div>
+<button id="top" type="button" title="回到顶部">↑</button>
+<script id="data" type="application/json">{"channel": "Latent Space", "title": "你的大脑不是内存：人格写在湿件里——维伦·贾因（Viren Jain），谷歌研究（Google Research）", "url": "https://www.youtube.com/watch?v=wxGF8K5Yk-0", "videoId": "wxGF8K5Yk-0", "published_at": "2026-11-30", "duration": 4875, "caption_source": "yt-dlp-auto / auto-en-orig", "guests": ["维伦·贾因（Viren Jain）"], "speakers": [{"id": "host", "name": "主持人", "role": "host", "short": "主持"}, {"id": "viren", "name": "维伦·贾因（Viren Jain）", "role": "guest", "short": "贾因"}], "intro": {"summary": "在 Latent Space 的「人工智能做科学」（AI for Science）节目里，主持人采访谷歌研究（Google Research）科学家维伦·贾因（Viren Jain）。谷歌与霍华德·休斯医学研究所（HHMI）简利亚（Janelia）等合作方发布的雄性果蝇中枢神经系统连接组在社交媒体上爆红，单帖浏览约 1700 万次，还被拿去「玩」《我的世界》（Minecraft）、《Beat Saber》、甚至炒比特币（stonkfly）。贾因强调，这些大多不是科学意义上的脑模拟：人们把接线图谱塞进机器学习框架再训练去完成任务，跟果蝇本身关系不大。连接组的目标更像基因组测序——先得到基础数据结构，而不是立刻造出可仿真的人工生命。对谈从 8 纳米级切片、校对和头朝向环吸引子，讲到突触与神经调质的限度、膨胀显微术 LICONN、Neuroglancer、小鼠全脑可能要多少钱、斑马鱼把活动与接线叠在一起，以及「脑上传」到底能不能检验。", "points": ["脑死亡后若能被救回，人往往还是同一个人：贾因用这个极端例子说明，关键信息主要写在脑和身体的物理结构里，不是像内存（RAM）那样一断电就丢。", "雄性果蝇连接组帖子约 1700 万次浏览（主持人先听到的是 1000 万）；人们用编程智能体拿这套数据玩《我的世界》、光剑节奏游戏甚至交易比特币。贾因说这些大多不是脑模拟，连接组的目标更像基因组：先得到可分析的基础数据结构。", "成像层厚约 8 到 10 纳米，雄性果蝇项目用聚焦离子束扫描电镜（FIB-SEM）把表面汽化后再拍。一立方毫米可产生拍字节或拍体素级数据，描线错误会连锁；HHMI 约 15 人全职校对约一年。雌性果蝇项目曾用 FlyWire 众包，最后仍需专家签核。", "中枢复合体里的环吸引子编码头朝向，再与目标方向做矢量相减，决定飞行路径；这比哺乳动物海马的网格细胞更简单，而且大体不依赖突触可塑性。果蝇里连接强度往往靠突触计数，哺乳动物则还与单个突触的大小和形状相关。", "连接组能看见突触形态和数量，但通常看不到分子身份，也看不到神经调质和激素的体积传递。与奥地利科学技术研究所（ISTA）合作的光学方法 LICONN（2025 年《自然》）借助埃德·博伊登的膨胀显微术，把组织放大后再用普通共聚焦显微镜观察，并有可能同时标出分子信息。", "惠康基金会曾估算，按当时自动重建错误率，小鼠全脑校对约需 80 亿美元；团队的米哈乌·亚努舍夫斯基提出 Pathfinder，错误约降两个数量级，成本可能落到约 8000 万美元量级。斑马鱼幼鱼项目把同一条鱼的行为、钙活动（GCaMP）和连接组叠在一起，用来检验「只有接线够不够」。"], "verdict": "值得看：想弄清爆款「果蝇脑上传」到底画了什么、没画什么，以及从果蝇扩到小鼠、药物回路和模拟检验的人，会听到大量具体方法、数字和限度。可跳过：完全不关心神经科学或连接组、只想看脑机接口或意识哲学快结论的人——本集约 81 分钟，后段虽问到意识，贾因明确说自己没有比别人更特殊的答案。片中无口播广告。", "audience": "关注人工智能与科学、神经科学、连接组，或被果蝇脑图病毒梗吸引、想把事实和虚构分开的人；做机器学习、药物发现，或想理解「模拟一个脑需要什么数据」的人也可以看。"}, "sections": [{"id": "s1", "title": "冷开场：大脑不是内存，人格写在湿件里", "start_sec": 0, "summary": "贾因用一个极端例子开场：有人掉进冰里，大脑电活动停止好几分钟，幸运被救回来之后，往往还是同一个人。这说明脑的状态——也就是正在产生的电活动——当然重要，因为正是电活动在驱动行为；但编码「这个人是谁、脑子如何工作」最关键的那些东西，写在脑和身体的物理结构里。如果像电脑内存（RAM）那样，关机就把里面的东西丢掉，那会是另一种计算方案。这个简单故事后来成为整集的主线：连接组要画的，正是那份写在湿件里的结构。"}, {"id": "s2", "title": "爆款果蝇脑图，和那些其实不是「脑上传」的玩法", "start_sec": 53, "summary": "主持人说，同事罗山（Roshan）告诉他：发布黑腹果蝇雄性中枢神经系统时，团队甚至还没确定要不要发社交媒体，结果一看已经有 1000 万次浏览。贾因纠正说，那篇连接组帖子后来大约有 1700 万次浏览，远超预期。数据很好下载，人们用编程智能体把它拿去玩《我的世界》、光剑节奏游戏《Beat Saber》，甚至交易比特币，其中就有 stonkfly 这类梗。贾因的心情并不只是高兴：这些项目大多把接线图谱塞进更大的机器学习框架再训练去完成任务，跟果蝇或它们的连接组没有太大关系，算不上科学意义上的脑模拟。真正的问题更老——冯·诺依曼和图灵在发明计算机之后很快就开始问，怎样在数字系统里表示神经元这类模拟器件。他也强调，连接组项目到目前为止的目标，更像基因组测序：先得到可分析的基础数据结构，弄清自然界用了怎样的回路，而不是立刻造出一只可仿真的果蝇或一个人工生命。"}, {"id": "s3", "title": "如何把一块果蝇脑画成接线图谱", "start_sec": 338, "summary": "起点是嵌在身体里的一块真实组织，终点是计算机里一张描述「谁连谁」的图。多数方法用电子显微镜；这次雄性果蝇项目用聚焦离子束扫描电镜，先给组织表面成像，再把接下来约 8 纳米的组织汽化后重拍，层厚大约 8 到 10 纳米。这是破坏性技术，但切得更薄、数据也更一致，和哈佛等机构先切片再成像的做法不同。数百万张二维图还要缝成三维体积，再像在三维机柜里描线一样追踪每一根神经。一立方毫米组织就可以产生拍字节或拍体素级数据，描线一旦提前终止或拐错分支，挂在这个神经元上的连接就会连锁出错，有点像填错一行的填字游戏，也像 99% 准确率仍不够开很远的自动驾驶。即便自动方法已经相当准，HHMI 仍派出约 15 人全职校对大约一年。能用的自洽约束不多，比如一个神经元不能有两个胞体；许多错误不会留下这种痕迹，人仍要靠「什么形状合理」的先验来判断。雌性果蝇项目曾用 FlyWire 众包，但最难的病例和最终签核通常还是专家来做。"}, {"id": "s4", "title": "图谱揭示了什么：头朝向如何变成飞行路径", "start_sec": 798, "summary": "分割出神经纤维并用另一套管线标出突触之后，才得到细胞之间的连接图。果蝇脑里有数百种细胞类型、十万个以上神经元，定类型是为了知道发放条件、兴奋还是抑制等性质。最惊人的是，现在可以把高层行为一步步追到单个细胞和突触。一个经典例子在中枢复合体：果蝇要导航，必须知道自己朝哪、目标在哪。一部分回路是环吸引子，一圈神经元上的活动「鼓包」跟着头转；哥伦比亚大学的拉里·阿博特及其合作者指出，特定接线基本上在做矢量相减，算出朝向差并交给运动系统。这比哺乳动物海马里编码物理位置的网格细胞更简单，用的是相量表示，而且大体不需要改突触。学习更多发生在蘑菇体，动态部分占全脑的比例也比人小得多。主持人问：如果「状态」很重要，破坏性成像会不会丢掉上传所需的信息？贾因回到开场的冰湖例子：电活动当然是脑子正在做的事，但人格与长期知识主要写在物理结构里，结构为电活动提供因果，而不是像内存那样把状态单独保存。"}, {"id": "s5", "title": "突触能告诉你什么，又告诉不了什么", "start_sec": 1488, "summary": "果蝇这张连接组本身大体不含神经化学细节。它给出神经元形态和突触；在果蝇里，两个细胞之间的连接强度往往不由单个突触决定，而由突触数目决定，所以数一数就能近似权重。哺乳动物里单个突触的强度可以差很多，但大小和形状——图像里看得见——与强度相关。贾因把突触定义为突触前到突触后的一个有方向的物理接点，通常在轴突和树突之间，也可以一对多。电子显微镜连接组看不到分子身份，也看不到神经调质或激素那种「分泌出来、在局部体积里扩散、再挂到有受体的细胞上」的通信。他们正尝试从神经元的三维形态预测基因表达，并与奥地利团队合作发展了用光而不是电子的方法 LICONN：不同颜色可以同时标出特定蛋白质、突触类型或神经递质，以及通常的结构细节。"}, {"id": "s6", "title": "膨胀显微术：把脑子变大，再用光来看", "start_sec": 1818, "summary": "可见光通常只能分辨到几百纳米，而他们要看的结构在几十纳米，这正是连接组长期依赖电镜的原因。大约十到十五年前，麻省理工学院的埃德·博伊登提出膨胀显微术：把聚合物支架注入组织，留下「影子图像」，洗掉原来的组织后加水膨胀——聚合物和尿不湿是同一类材料——每个方向上最多大约能放大 10 倍。听起来狂，但已经稳定到足以做连接组。与奥地利团队合作的贡献，就是找到适用于连接组的方案并加以验证。关键一步是在洗掉组织之前，把荧光标记接到神经元边界或特定分子上，并钩进支架：等于在毁掉样本之前拍下一张之后还能被拉长的照片，放大后结构大体仍保持比例。一块很小的小鼠脑子，最后可以变成放在桌上用肉眼看得见的东西。"}, {"id": "s7", "title": "用 Neuroglancer 浏览拍字节级脑影像", "start_sec": 2033, "summary": "Neuroglancer 由贾因团队的杰里米·梅廷-谢泼德多年前开发，为的是在普通网页浏览器里高效查看拍字节级、底下有数百 TB 的图像，并能分享同一个网址。现场演示的是几年前与哈佛合作的人类皮层项目：约一立方毫米组织，来自一位因癫痫手术而捐出组织的患者。灰度面板是不同轴向的原始电镜切面，左下角则是分割后的三维神经元。放大到约 150 纳米，可以看见两根纤维之间典型的突触凹陷，有时还有囊泡；突触整体大约 50 到 100 纳米，最细的轴突可到 30、40 纳米。这套多束扫描电镜的体素大约是 4×4×30 纳米。光学的 LICONN 分辨率还稍低一些，但 2025 年《自然》论文认为已足够描线和找连接；它用的是现成的蔡司共聚焦显微镜，而不是价值五六百万美元的专用电镜，也因此被寄望让连接组更简单、也许更便宜，并同时读出分子通道。"}, {"id": "s8", "title": "从果蝇扩到小鼠：一年一立方毫米，和 80 亿到 8000 万的校对账", "start_sec": 2398, "summary": "采集这一立方毫米人类皮层花了接近一年；果蝇因为分辨率更高、所用技术更慢，时间也差不多。一立方毫米物理上非常小，数据却是拍字节级，大约只相当于小鼠脑子的 0.1% 到约 1%（小鼠全脑大约几百立方毫米）。加快单台显微镜之外，真正的规模来自并行：把脑子切开，用 10 到 30 台显微镜同时采。如果光学显微镜成本降到十分之一，同样预算下就能快上 10 倍。成像之后还有计算分割和校对。惠康基金会几年前按当时自动系统的错误率估算，小鼠全脑最大头是人工校对，大约要 80 亿美元。此后米哈乌·亚努舍夫斯基发展出 Pathfinder，错误约降两个数量级，成本可能落到约 8000 万美元，对一座科学里程碑来说并非没有先例。按通胀调整，人类基因组可能已相当于数十亿美元。整个人类连接组大约比今天的规模还要再大一百万倍，贾因很难想象低于一千美元的人类连接组，但做成第一只小鼠，会倒逼第二次更便宜，因为他在这个领域 20 年里每上一个 10 倍，都必须让方法本身变得更好。"}, {"id": "s9", "title": "脑图谱能用来做什么：从 GLP-1 到求偶与逃跑", "start_sec": 2772, "summary": "基因组学可以非侵入测序，现有连接组方法却相当侵入、甚至是致命的，所以近期投资的故事主要不是「死后扫描并上传意识」。贾因认为真正的动力仍是基础神经科学和人类健康：帕金森病、阿尔茨海默病多年来进展有限。一条更直接的临床路径是药物。GLP-1 受体激动剂能穿过血脑屏障，作用于下丘脑和脑干里非常特定的神经元，不仅改变进食，还影响赌博、饮酒等行为——几乎是偶然发现的强力神经科学药物，因为它借用了身体已有的通信系统。若地图既能给出回路，又能给出受体等分子细节，就有可能预测「激动某种受体会改变哪种行为」，这对睡眠、焦虑等新疗法也有意义。果蝇并没有「做完」：生物学没有真正做完的时候，但基本盘已经比较稳。雄性和雌性大约 4% 的神经元差异很大；有一条视觉通路前半段几乎相同，到某个回路却分叉，雄性启动求偶，雌性启动逃跑。接线图本身不能凭空给出行为，但加上神经生理学，就能看见它们接下来跟谁说话，并把上百年的实验拼进同一套数据结构里，有点像有了 AlphaFold 之后再回头理解表型。"}, {"id": "s10", "title": "斑马鱼：把行为、活动和连接组叠在同一条鱼上", "start_sec": 3226, "summary": "要认真回答「能不能模拟一个神经系统」，贾因认为需要在不同行为下同时拥有全脑活动和连接组：活动是模拟应当产出的真值，连接组是因果结构，行为把二者锚定在这个生物真正在做的事情上。几乎只有斑马鱼幼鱼能做成这件事，因为它是透明的，光可以进出脑子。这是与哈佛利希特曼、恩格特实验室以及 HHMI 简利亚米沙·阿伦斯实验室的合作：对同一条鱼先用 GCaMP 把钙波动变成荧光，再用光片显微镜在大约八种行为下记录数小时活动，然后把这条鱼——不是同类，就是这一条——做成连接组。项目 2018 年启动，花了四年，中间用过大约 100 条鱼；功能数据在弗吉尼亚采集，再运到剑桥切片筛查。这也是第一个被做成完整连接组的脊椎动物脑子。他们还设立了公开预测基准：仅凭过去 10 秒的神经活动，能否预测接下来几秒。仅靠活动就能预测到一定程度；若连接组驱动的模型即使只是打平这条基线，也已有用，因为可以在计算机里做消融、改接线或激活，再与真鱼对照。这条鱼已经被切碎，验证只能到其他鱼的同源回路里去做，离「在模型里做真实系统做不到的实验」还很远。"}, {"id": "s11", "title": "为单个神经元建模，以及连接组怎样约束理论", "start_sec": 3642, "summary": "单个神经元的生物物理模型，反而比系统和回路层面更成熟：人们可以在电的意义上隔离一个细胞，看要多少电流才发放、波形如何、恢复要多久。人工神经网络里的非线性、包括早期常用的 S 形函数，某种意义上正是从这里来的；真实神经元的非线性会随细胞类型和三维形状而变，但哪些细节对回路功能真正重要，仍不清楚。主持人提出脑子必须对噪声稳健，贾因同意：不必知道每个电子的量子态，也能在很大程度上为关键方面建模。连接组的一个主要用途不是驱动模拟，而是约束理论：吸引子、稳态对应记忆这类想法，都会对连接长什么样做出预言，预言若与图谱不符就必须换理论。人类皮层样本里，有些成对神经元的连接强度可比平均强约 50 倍，这对「连接应是平滑分布」的模型构成观察上的约束；不过样本来自癫痫患者，这些超强连接也可能与病理有关，还需要对更正常或其他状况的脑子做更多工作。小鼠和人在总体架构上相当相似，只是人脑大得多。"}, {"id": "s12", "title": "小鼠连接组能解锁什么，以及脑上传与模拟的限度", "start_sec": 4115, "summary": "贾因认为，比先模拟皮层更优先的，是理解皮层下结构：呼吸、睡眠这类「家务」，以及 GLP-1 在下丘脑和脑干的作用位点。第一张小鼠连接组能让人离「哪种受体对应哪种行为」近得多；即便只有化学突触这张图，也可以先按形态和已有的基因表达分类指定细胞类型，再推测受体，分子标注则可留给后续金标准。主持人问到的约 1.1 万种果蝇类型，贾因只说脑子里至少有数千种、数目仍有争论。生物智能仍比人工智能数据效率高得多，孩子不必读完整个互联网；但连接组是静态快照，未必是理解可塑性的最好工具。被问到死后破坏性成像并上传意识，他明确说自己没有特殊发言权：模拟一个物理系统是可以想象的，它和意识的关系没有人真正知道。若能用一纸命令去掉一个瓶颈，他在「免费」的图形处理器之外选择了无损分割组织：并行采集的前提是切开脑子却不丢掉后面还要接上的结构。非破坏性成像，比如同步辐射 X 射线，是活跃方向，但给活人做连接组更难想象，磁共振分辨率大约要低一百万倍。他希望听众带走的是：至少在某些小型生物里，神经科学已经可以看着一种真实行为，再在单个细胞和连接的层面解释它是怎么实现的——这是一张原则上可以走通的蓝图，尽管离人们最关心的那些问题还很远。"}], "paragraphs": [{"start_sec": 0, "type": "text", "section_id": "s1", "speaker_id": "viren", "zh": "人是可以陷入脑死亡的。有人掉进冰里，大脑的电活动会停止好几分钟；但在幸运被救回来的例子里，他们基本上还是同一个人。这像是一场极端实验：脑的状态当然极其重要，大脑正在做的事就是产生电活动；可归根结底，编码「大脑如何工作、它是什么」最关键的那些东西，写在脑和身体的物理结构里。"}, {"start_sec": 31, "type": "text", "section_id": "s1", "speaker_id": "viren", "zh": "如果是反过来，像内存（RAM）那样，电脑一关，内存里的东西就没了——那会是另一种计算方案。这个很简单的故事说明：生物大脑所知道的、以及它如何运作，很大程度上编码在它的物理结构里，而不是像易失内存那样靠「通电时的状态」来保存。"}, {"start_sec": 53, "type": "text", "section_id": "s2", "speaker_id": "host", "zh": "维伦，我昨天听罗山（Roshan）说，你们发布黑腹果蝇（Drosophila）雄性中枢神经系统（CNS）的时候，甚至还没确定要不要发到社交媒体上。后来罗山去查，已经有 1000 万次浏览了。这对谷歌（Google）来说也不算小数。到底发生了什么？跟我们讲讲。"}, {"start_sec": 69, "type": "text", "section_id": "s2", "speaker_id": "viren", "zh": "每次有发布，我们都会讨论要不要发帖、要不要写一篇博客。谷歌每天事情很多，当时也没拿定主意。不管我们原先怎么设想，结果都大出所料：你刚才说的那个数字，后来这篇关于果蝇连接组（connectome）的帖子大约有 1700 万次浏览，很多人开始对这个数据集感兴趣，这是我们谁都没料到的。"}, {"start_sec": 105, "type": "text", "section_id": "s2", "speaker_id": "host", "zh": "后来还有 stonkfly 之类用它来炒加密货币的玩法。你觉得为什么是这一次火了？"}, {"start_sec": 114, "type": "text", "section_id": "s2", "speaker_id": "viren", "zh": "很难完全说准。一个原因是，这套数据很好下载、很好玩。人们就拿编程智能体（coding agents），把果蝇连接组喂进去，让它玩《我的世界》（Minecraft）、玩光剑节奏游戏《Beat Saber》，甚至真的去交易比特币（Bitcoin）。大家玩得很开心，我完全没想到。这在很多方面只是神经科学里非常具体、非常细致的工作，会这样爆红，相当意外。"}, {"start_sec": 145, "type": "text", "section_id": "s2", "speaker_id": "host", "zh": "我心情其实很复杂。你看那些东西就知道，它们并不是真的，也并没有展示什么「脑上传」。但与此同时，它给你的工作带来了大量关注，这很好。而且我觉得里面或许有一点真东西，也让很多人兴奋起来。所以我很想先把事实和虚构稍稍分开，再真正挖一挖底下的科学。当然不是脑上传，但那种想法的种子，也许还在。"}, {"start_sec": 178, "type": "text", "section_id": "s2", "speaker_id": "viren", "zh": "更大的问题是：模拟任何一个生物的大脑，到底意味着什么？你需要什么样的数据、用什么方法，又如何判断自己手里的东西真的是「脑的模拟」？这些才是科学上的关键问题。至于那些爆款项目，我并不了解每一个的细节，但大体上说，它们大多算不上科学意义上的脑模拟：人们把这套数据结构放进一个更大的机器学习框架里，再训练它去完成某项任务。那很好玩，但其实跟果蝇、跟它们的连接组没有太大关系。"}, {"start_sec": 203, "type": "text", "section_id": "s2", "speaker_id": "viren", "zh": "那么，真正的脑模拟会是什么样子，你又怎么判断它是模拟？这其实是计算机科学里一个非常老的问题。有意思的是，计算机的发明者，比如冯·诺依曼（von Neumann）和图灵（Turing），几乎在发明计算机的第二天就开始想：能不能在计算机里模拟大脑？冯·诺依曼还写过一本小册子，相当具体地讨论：要把神经元这类模拟器件表示在数字系统里，技术规格得是什么样。这个问题从计算机科学诞生起就在，关键是怎样才能严格地往前推进。"}, {"start_sec": 259, "type": "text", "section_id": "s2", "speaker_id": "host", "zh": "那这张果蝇脑图，到底在这件事上把我们往前推了多少？"}, {"start_sec": 263, "type": "text", "section_id": "s2", "speaker_id": "viren", "zh": "做出果蝇连接组——其实此刻几乎所有连接组项目——主要目的并不是要造出神经系统的真实模拟。就像测序基因组，并不是为了从基因组里直接造出一个完全人工的人，而是为了理解分子生物学和基因组学的基本原理。到目前为止，连接组学的重心也不是模拟，而是先弄清神经系统的基本结构：自然界用了怎样的回路模式，才让一个生物能做它会做的那些事。把这些回路重建出来，我们才第一次对这些问题有了一些具体洞察。"}, {"start_sec": 300, "type": "text", "section_id": "s2", "speaker_id": "viren", "zh": "至于怎样把这些进展翻译成看起来像模拟的东西，后面可以再谈。我只想先强调：果蝇项目的目标，并不是一定要做出一只果蝇的模拟，而是先做出一套基础数据结构，好用它来分析果蝇神经科学里各式各样的问题。"}, {"start_sec": 338, "type": "text", "section_id": "s3", "speaker_id": "host", "zh": "从一个完全外行的角度，你能不能解释一下：这套数据结构长什么样？用了哪些技术把它做出来？整个流程是怎么走的？听起来工程量非常大。"}, {"start_sec": 351, "type": "text", "section_id": "s3", "speaker_id": "viren", "zh": "我先说两端，再讲中间怎么连起来。起点是一块实实在在的组织：某个生物的脑子，还嵌在身体里，里面全是生物学的东西。终点则是计算机里一套相当紧凑、相当抽象的描述：有哪些神经元、谁跟谁相连。它实际上就是一张图。"}, {"start_sec": 377, "type": "text", "section_id": "s3", "speaker_id": "host", "zh": "是一张图。"}, {"start_sec": 378, "type": "text", "section_id": "s3", "speaker_id": "viren", "zh": "对。问题就是：怎样从世界上这件非常物理的东西，走到这张表示脑内接线的图。这正是我和合作者、我们团队一直在做的事。整个过程大致分两块：一是要把脑子在三维里成像，而且要到纳米级分辨率，因为脑子就是在这个尺度上接线的；二是收集完数据之后还得分析——把一根根「线」描出来，找到连接。数据采集之后、出图之前的这些计算问题，正是我们团队精力最集中的地方。"}, {"start_sec": 418, "type": "text", "section_id": "s3", "speaker_id": "host", "zh": "我想这步不完全是你们做的，但能不能给我们讲讲实际的物理过程？小小的一块果蝇脑，是怎么切成那么薄的片子、再一张张成像的？"}, {"start_sec": 431, "type": "text", "section_id": "s3", "speaker_id": "viren", "zh": "这个领域有不同技术，大多数用电子显微镜（electron microscopy），也就是用电子来产生衬度、看出组织里有什么。去年我们和奥地利的一个团队还第一次提出了用光子、而不是电子的方法，后面如果感兴趣可以再谈。但大体上，你是把一块组织切成非常薄的切片。"}, {"start_sec": 459, "type": "text", "section_id": "s3", "speaker_id": "host", "zh": "有多薄？"}, {"start_sec": 460, "type": "text", "section_id": "s3", "speaker_id": "viren", "zh": "这次非常薄，大约是 8 到 10 纳米这个量级。"}, {"start_sec": 463, "type": "text", "section_id": "s3", "speaker_id": "host", "zh": "哇。"}, {"start_sec": 464, "type": "text", "section_id": "s3", "speaker_id": "viren", "zh": "而且这次用的是聚焦离子束扫描电镜（focused ion beam scanning electron microscopy，FIB-SEM）：先用电子打在组织表面，只给表面成像，然后把接下来约 8 纳米的组织直接汽化掉，再拍新的表面。"}, {"start_sec": 480, "type": "text", "section_id": "s3", "speaker_id": "host", "zh": "哇。"}, {"start_sec": 481, "type": "text", "section_id": "s3", "speaker_id": "viren", "zh": "所以这是一种破坏性技术，好处是数据比较一致，而且可以切得非常薄，因为你是把它汽化掉，不必把切片完整保存下来。"}, {"start_sec": 490, "type": "text", "section_id": "s3", "speaker_id": "host", "zh": "也就是说，你们并不像其他某些技术那样真的把组织切成片，而是……"}, {"start_sec": 493, "type": "text", "section_id": "s3", "speaker_id": "viren", "zh": "这次确实不是。我们和哈佛大学（Harvard）等机构做过别的项目，是先切片再对每一片成像。这一次用的是另一种技术。"}, {"start_sec": 502, "type": "text", "section_id": "s3", "speaker_id": "host", "zh": "那用电子显微镜拿到这些图像之后呢？"}, {"start_sec": 505, "type": "text", "section_id": "s3", "speaker_id": "viren", "zh": "然后还要经过许多计算步骤，才能变成连接组。首先，这些都是一张张二维图像，得拼进一个连贯的三维空间。有点像手机上的全景功能：拍很多张二维照片，再缝成一张大图。不过这里是数百万张图，而且还是三维而不是二维，本身就是个很大的计算问题。但这还只是开始。接下来得描线。你可以想象：给机房机柜背面拍一张黑白照片，然后要画出所有这些电脑的接线图——没有别的办法，只能挑一根线，用眼睛跟着它看它从哪起、到哪止。脑子基本上就是一个巨大的三维机柜。"}, {"start_sec": 563, "type": "text", "section_id": "s3", "speaker_id": "viren", "zh": "单看一根线，它和另一根并没有本质不同，关键只是它从哪来、到哪去、和哪些神经元接触。所以我们需要一套相当准确、计算量也很大的机器学习方法。这套方法我们开发了很多年，会一根根地追踪：从哪开始、连到哪个细胞、还接触了哪些细胞，并由此重建出这个脑子的连接组。"}, {"start_sec": 593, "type": "text", "section_id": "s3", "speaker_id": "host", "zh": "难在哪里？"}, {"start_sec": 594, "type": "text", "section_id": "s3", "speaker_id": "viren", "zh": "首先就是数据量。一立方毫米组织就可以产生拍字节（petabytes）或者说拍体素（petavoxels）级的数据。而且错误往往是灾难性的：你在追踪一个神经元时如果提前终止了，或者拐进了另一个神经元的错误分支，那么挂在这个神经元上的所有连接，在某种意义上就都不对了。"}, {"start_sec": 619, "type": "text", "section_id": "s3", "speaker_id": "host", "zh": "有点像填字游戏：一行填错，整份谜就乱了。"}, {"start_sec": 625, "type": "text", "section_id": "s3", "speaker_id": "viren", "zh": "对，在某种意义上它非常脆弱。你想追得越长，准确率就得越高。这有点像自动驾驶：也许你有 99% 的准确率，但若要开很多英里，那远远不够。我们几乎是在神经组织里「开过去」，从一头开到另一头，不能出太多错，因为后面要用大量人工时间去找错、改错，这个过程叫校对（proofreading）。即便我们的自动方法已经相当准，霍华德·休斯医学研究所（HHMI）的合作者还是投入了大量校对：大约 15 个人全职盯着自动重建的结果，找错、修正，这样干了大约一年。"}, {"start_sec": 680, "type": "text", "section_id": "s3", "speaker_id": "host", "zh": "哇。重建里有没有某种自洽性？比如做完之后能看出哪里乱了，好知道该去查哪里？还是说这实在太复杂——我猜有些神经元可能跨过成千上万、甚至上百万层切片？"}, {"start_sec": 696, "type": "text", "section_id": "s3", "speaker_id": "viren", "zh": "能用的线索其实不多。有一些很高层的约束，比如神经元有细胞体，也就是胞体（soma），可以把它理解成细胞的「中心」；你不能让两个胞体连在一起，单个神经元也不能有一个以上的胞体。某些错误会造成这种情形，这时你就知道出错了。"}, {"start_sec": 718, "type": "text", "section_id": "s3", "speaker_id": "viren", "zh": "问题是，还有很多错误不会留下这么容易察觉的痕迹。另外，我们知道有些神经元形态更常见、更「合法」，于是可以逐步建立别的推理流程：这个形状像不像我们见过的？人类在看这些数据时，其实经常就是在用关于「什么形状合理」的先验。"}, {"start_sec": 743, "type": "text", "section_id": "s3", "speaker_id": "host", "zh": "这种重建校验能不能众包？是不是任何人都可以把规则当成游戏来学？有点像 Folding@home 那样的项目。"}, {"start_sec": 756, "type": "text", "section_id": "s3", "speaker_id": "viren", "zh": "完全可以。"}, {"start_sec": 757, "type": "text", "section_id": "s3", "speaker_id": "host", "zh": "还是说，必须有专业神经科学家才能把重建做对？"}, {"start_sec": 761, "type": "text", "section_id": "s3", "speaker_id": "viren", "zh": "已经有非常认真的项目在利用众包。在这只雄性果蝇之前，其实先有雌性果蝇的项目，大约是去年做的，其中一部分就用了名为 FlyWire 的众包。实际运作是：不同专业程度的人一起做，最后仍由专家处理最难的病例，或做最终确认。你可以训练人们做得更好，也可以充分利用众包，但通常到最后还是需要专家承担相当一部分工作。"}, {"start_sec": 798, "type": "text", "section_id": "s4", "speaker_id": "host", "zh": "那我们现在有了这张图，到底得到了什么？"}, {"start_sec": 799, "type": "text", "section_id": "s4", "speaker_id": "viren", "zh": "我们现在有的是……"}, {"start_sec": 801, "type": "text", "section_id": "s4", "speaker_id": "host", "zh": "或者说，重建过程算完成了吗？我不是说整个科学做完了，是说重建这件事本身做完了没有？"}, {"start_sec": 806, "type": "text", "section_id": "s4", "speaker_id": "viren", "zh": "一旦你用洪泛填充（flood filling）或别的方法把这些「线」分割出来，再用另一套管线找到突触，你大致就知道神经元能走到哪里、会碰到谁。但要在连接组里算作一条连接，两个神经元之间还必须有一个真正的物理突触，也就是两根线之间一种特定的物理结构。找出突触是另一条机器学习管线。这两步都做完，你就有了一张细胞之间的连接图，也就是某种连接组。这时才能开始用它理解这个脑子是怎么工作的。尤其在果蝇里，我们对不同细胞类型已经有大量知识，下一步通常就是走进这张图，问：这个细胞到底是什么？是 T4 细胞还是 T3？果蝇神经科学里已经研究过许多这样的细胞。"}, {"start_sec": 862, "type": "text", "section_id": "s4", "speaker_id": "host", "zh": "你说的细胞类型到底指什么？是单纯的几何形状，还是某种特定的受体？有多少种类型，它们又怎么连接？这问题有点大，但我想先弄清楚。"}, {"start_sec": 878, "type": "text", "section_id": "s4", "speaker_id": "viren", "zh": "以果蝇脑为例，细胞类型有数百种，但神经元有十万个以上。所谓类型，是一种抽象的聚类：相似的神经元被归在一起，它们可能共享神经递质特性，也可能有相似的形态，或具备神经科学家认为重要的其他性质。弄清每个神经元的类型之所以关键，是因为这样我们才能知道它大概怎么表现：什么条件会让它发放、它是抑制性的还是兴奋性的——这在脑子里是非常根本的性质——以及诸如此类的特点。"}, {"start_sec": 913, "type": "text", "section_id": "s4", "speaker_id": "viren", "zh": "所以第二步通常就是遍历这张连接组，根据形态或其他性质给每个重建出来的细胞定类型。到这一步，你才真正能分析果蝇脑的回路。我觉得这些果蝇连接组项目最惊人的地方在于：我们现在可以取出果蝇的高层行为——它飞来飞去、闻气味、朝食物走、有东西逼近时试图逃跑——并在单个细胞及其连接的层面描述它们是怎么实现的。有些情况下，我们几乎可以一步步追踪信息在果蝇脑里如何被加工，才做出这种行为。某种意义上，这正是神经科学一直想做的事：用神经元及其突触上的计算，去解释生物的行为。而果蝇，是我认为这件事第一次真正开始漂亮地合拢的生物。"}, {"start_sec": 979, "type": "text", "section_id": "s4", "speaker_id": "host", "zh": "那具体怎么做？随便举刚才那些行为里的一个，你是怎么把行为映射到神经元和它们的兴奋模式上的？"}, {"start_sec": 989, "type": "text", "section_id": "s4", "speaker_id": "viren", "zh": "通常会把很多不同实验结合起来，但最终都以连接组为骨架。现在一个非常有名的例子，在果蝇脑里一个叫中枢复合体（central complex）的区域。它对应的行为本质上是果蝇怎么导航：果蝇在飞，它们得判断下一步朝哪飞，或者怎么飞到想去的地方。它们需要知道两件事：第一，自己现在在哪；第二，想去的目标在哪。知道这两点，原则上就能算出：我得把朝向改掉多少、再沿那个方向飞多久才能到。这听起来是果蝇必须做的一件很基本的事，也的确是。而我们现在已经对果蝇脑里一个特定区域如何完成这件事，有了相当细致的描述。"}, {"start_sec": 1019, "type": "text", "section_id": "s4", "speaker_id": "viren", "zh": "从另一组实验里我们看到，脑子的这个部位有一团神经活动，在一个环上编码它当下的「位置」——更准确地说，是它朝哪看、头朝哪。另一部分则编码目标方向。哥伦比亚大学（Columbia）的拉里·阿博特（Larry Abbott）及其合作者发现，这些神经元之间特定的接线，基本上是在做一种矢量相减：算出「想去的地方」和「现在朝向」之间的差别。他们现在对这种接线如何对应到计算这些量所需的代数，有一套很漂亮的数学描述。"}, {"start_sec": 1087, "type": "text", "section_id": "s4", "speaker_id": "host", "zh": "这个回路有多大？涉及多少个神经元？另外，这更像一种静态计算，还是一个明显的动力学系统？它是不是递归的？还是只是一个脉冲穿过去？如果能的话，能不能帮我们在脑子里把它可视化一下？"}, {"start_sec": 1103, "type": "text", "section_id": "s4", "speaker_id": "viren", "zh": "完全可以，而且挺有意思。编码当前头朝向的那部分回路，叫做环吸引子（ring attractor），这是神经科学和动力系统里一个很老的理论想法。你去看果蝇脑，它真的就是一圈神经元，上面有一团活动的「鼓包」，会跟着头的转动而移动。这是一个递归网络，在果蝇移动时维持这团活动。而进来的目标信息则更像一个脉冲：它说「我要到那边去」，然后系统把这些量的差别算出来，输出给运动系统，好决定朝哪飞。"}, {"start_sec": 1146, "type": "text", "section_id": "s4", "speaker_id": "host", "zh": "你说的「位置」，是指环境的一张地图吗？这里的位置到底是什么意思？"}, {"start_sec": 1154, "type": "text", "section_id": "s4", "speaker_id": "viren", "zh": "这次其实更简单，就是头朝哪。"}, {"start_sec": 1159, "type": "text", "section_id": "s4", "speaker_id": "host", "zh": "是相对于身体的其余部分吗？"}, {"start_sec": 1161, "type": "text", "section_id": "s4", "speaker_id": "viren", "zh": "对。"}, {"start_sec": 1162, "type": "text", "section_id": "s4", "speaker_id": "host", "zh": "明白了。"}, {"start_sec": 1163, "type": "text", "section_id": "s4", "speaker_id": "viren", "zh": "因为这会决定它接下来怎么飞。"}, {"start_sec": 1164, "type": "text", "section_id": "s4", "speaker_id": "host", "zh": "也就是说：我得朝头指的那个方向走，可身体现在是这个朝向，所以我得先把身体转过来，再朝那边飞。"}, {"start_sec": 1172, "type": "text", "section_id": "s4", "speaker_id": "viren", "zh": "对。这和哺乳动物脑子里的海马（hippocampus）之类结构不太一样。那里有网格细胞（grid cells），编码的是你在物理环境里的位置。果蝇这里其实更简单。"}, {"start_sec": 1187, "type": "text", "section_id": "s4", "speaker_id": "host", "zh": "那我们自己的脑子里，真的有一部分在用笛卡尔坐标系来表示世界吗？"}, {"start_sec": 1192, "type": "text", "section_id": "s4", "speaker_id": "viren", "zh": "在我们的海马里，似乎有这些所谓的网格细胞。你进入一个新的物理环境，不同网格细胞的活动会对应环境中的不同位置，或者说它们活动的某种组合对应不同位置。所以我们脑子里确实有一套结构，在追踪自己在某个物理环境中的位置。不过事情可以相当复杂：现在已经有人证明，即便是心理上的「环境」，比如你要表征的一组概念，脑子有时也会借用这套回路，去表示不同事物构成的心理图景。"}, {"start_sec": 1235, "type": "text", "section_id": "s4", "speaker_id": "host", "zh": "有点像记忆宫殿。"}, {"start_sec": 1237, "type": "text", "section_id": "s4", "speaker_id": "viren", "zh": "对，可以这么说。不过要说清楚，那和果蝇里发生的事非常不同。当然，我们也已经开始在人类身上看一些这样的回路。"}, {"start_sec": 1247, "type": "text", "section_id": "s4", "speaker_id": "host", "zh": "果蝇用的是球坐标之类的东西吗？"}, {"start_sec": 1248, "type": "text", "section_id": "s4", "speaker_id": "viren", "zh": "问得好。它其实用的是一种相量表示（phasor representation）：用不同神经元活动的相位来表征事物，然后再用这些相位做某种运算。"}, {"start_sec": 1264, "type": "text", "section_id": "s4", "speaker_id": "host", "zh": "有点像傅里叶那一类？"}, {"start_sec": 1265, "type": "text", "section_id": "s4", "speaker_id": "viren", "zh": "没错，有点像。有意思的是，我们现在已经把这些都推出来了，而且它和接线直接相关。你刚才问静态还是动态，这很重要：这些特定回路在某种意义上是静态的——大体上不需要可塑性，不必改突触，就能完成这些计算。"}, {"start_sec": 1291, "type": "text", "section_id": "s4", "speaker_id": "viren", "zh": "当然，一谈到学习、记忆，人们通常认为那些计算会涉及突触的改变。而连接组目前是回路的一张静态快照。果蝇脑子里倒是有一个叫蘑菇体（mushroom body）的部分，会实现一定程度的学习，比如哪些气味是有利的、哪些是厌恶的。但和人脑相比，果蝇脑里这种意义上「动态」的比例要小得多。"}, {"start_sec": 1328, "type": "text", "section_id": "s4", "speaker_id": "host", "zh": "我想问的是：这里有没有「状态」？你有一张图，图表示的是一个动力系统的连接。这张图带不带状态？有多少信息其实是某种稳态？我记得有人说过，脑子工作在临界性附近：平均而言，一个神经元会再激活大约一个神经元。你能理解为什么——激活太多，一切会不断亮起来；低于这个水平，信号又会衰减掉，什么都传不出去。"}, {"start_sec": 1356, "type": "text", "section_id": "s4", "speaker_id": "host", "zh": "一旦有了连接组，里面还有多少状态？状态又携带多少信息？我想问的其实是：如果状态很重要，那么「上传」式的模拟在破坏性成像时可能真的会丢掉东西；如果关键信息主要硬接线在连接里，原则上你也许能把一切复原出来。问题有点多，但大概是这个意思。"}, {"start_sec": 1382, "type": "text", "section_id": "s4", "speaker_id": "viren", "zh": "我们先把几个词说清楚。可以说，系统的状态就是某个时间点上所有神经元的电活动。它显然会随着连接组以及刺激等输入而演化。状态当然重要，状态就是脑子正在做的事：产生电活动，正是特定的电活动在驱动行为。"}, {"start_sec": 1406, "type": "text", "section_id": "s4", "speaker_id": "viren", "zh": "真正的问题是：要理解状态需要什么？哪些因素决定一个神经元发不发放？状态里有没有连接组恢复不出来的东西？这里有一个非常极端的回答：人是可以脑死亡的。有人掉进冰里，大脑电活动停止好几分钟，幸运被救回来之后，基本上还是同一个人。这告诉你：脑的状态当然极其重要，因为它正在产生电活动；但最终编码「大脑如何工作、它是什么」最关键方面的，仍是脑和身体里的物理结构。如果像内存那样，电脑一关东西就没了，那会是另一种计算方案。这个简单的故事说明：生物大脑所知道的、以及它如何运作，很大程度上写在物理结构里。是结构在为电活动提供因果，而不是电活动本身是某种可以单独抽出来保存的东西。"}, {"start_sec": 1488, "type": "text", "section_id": "s5", "speaker_id": "host", "zh": "好，我们有了连接组，也就是这张接线图。但按我的理解，突触、神经递质，还有我叫不上名字的其他化学物质，在很大程度上介导并存储着脑子里实际的信息。你们这只果蝇的连接组，有没有把这些神经化学的东西也刻画进去？"}, {"start_sec": 1515, "type": "text", "section_id": "s5", "speaker_id": "viren", "zh": "就它本身而言，基本上没有。它给你的是每个神经元的细致形态，再加上突触。果蝇里有趣的一点是：两个神经元之间的连接强度，往往不由单个突触决定，而由它们之间有多少个突触决定。所以从我们的连接组里把这点拿出来其实相当容易，只要数一数两个神经元之间有多少个连接就行。"}, {"start_sec": 1545, "type": "text", "section_id": "s5", "speaker_id": "host", "zh": "用神经网络来类比，是不是有点像它们的权重都一样，要么是一要么是零？"}, {"start_sec": 1552, "type": "text", "section_id": "s5", "speaker_id": "viren", "zh": "有几分像，然后你再把不同连接的数目加起来。在我们研究过的哺乳动物组织里，情况更具体一些：每个突触在单个突触水平上的强度可以差很多。幸运的是，那里我们也能推断，因为已经确定，突触的大小和形状——这些在图像里看得见——与突触强度相关。"}, {"start_sec": 1580, "type": "text", "section_id": "s5", "speaker_id": "host", "zh": "你能不能给突触下个定义？我能想到好几种意思，有点含糊。"}, {"start_sec": 1587, "type": "text", "section_id": "s5", "speaker_id": "viren", "zh": "我这里用的这个词，指的是突触前神经元和突触后神经元之间一个特定的物理连接。它是有方向的，信息基本上从突触前流向突触后，通常是一根轴突和一根树突之间的那一个物理接点。"}, {"start_sec": 1606, "type": "text", "section_id": "s5", "speaker_id": "host", "zh": "相对距离会不会改变强度？它们必须物理接触吗？有没有不同类型的连接？我们刚才把图画成非零即一，实际上会不会更平滑，或者有多条信息通道？"}, {"start_sec": 1623, "type": "text", "section_id": "s5", "speaker_id": "viren", "zh": "突触可以有不同「口味」。也可以有一对多的突触：一个突触前，多个突触后，这在果蝇里很常见。哺乳动物里，正如我刚才说的，突触可强可弱，并和大小相关。此外显然还会涉及不同的分子。而这些，无论是关于突触还是关于细胞本身，在电子显微镜连接组里我们都看不到。我们基本上看不到分子的身份这类信息。"}, {"start_sec": 1656, "type": "text", "section_id": "s5", "speaker_id": "host", "zh": "背景里还有离子，我知道它们和信息传递、电传递有关；另外还有神经递质。你其实不知道当时的状态。比方说，如果脑子里突然涌进某种激素，整体状态变了，我们现在是不是没有任何办法判断、模拟或理解这种集体效应？还是说，一旦有了地图，就可以再用光遗传学（optogenetics）之类的方法，把不同策略结合起来去刻画它？"}, {"start_sec": 1691, "type": "text", "section_id": "s5", "speaker_id": "viren", "zh": "我不会说我们完全没有办法研究这些。人们已经用很多不同方式在做。但确实，这些细节在我们目前采集到的连接组里，大体是缺失的。我们看不到神经调质的受体；事实上，神经调质或激素的整套通信方式，和突触就不一样。它们是被分泌出来，在一块组织的局部体积里扩散，然后挂到谁有相应受体谁身上。这种通信形式，在我们现有的连接组里基本上看不见。不过我们正在努力，在未来的项目里把这类信息也恢复出来。"}, {"start_sec": 1711, "type": "text", "section_id": "s5", "speaker_id": "viren", "zh": "生物学里的信息是一层一层的：你先从某处开始，再靠更好的实验或计算方法不断往上加。事实上我们正在做一个项目，想看看能不能在某种虚拟意义上，把一个神经元的三维细致模型交给某种机器学习系统，让它仅凭这些信息预测这个神经元在表达哪些基因。"}, {"start_sec": 1758, "type": "text", "section_id": "s5", "speaker_id": "viren", "zh": "还有另一个项目，是我们去年和奥地利的一个团队合作的：我们发展了一套全新的连接组方法，用光子、用光，而不是电子，叫做 LICONN。它令人兴奋的一个原因是，光可以有不同通道、不同颜色。这样就有可能用一种颜色点亮某种蛋白质，用另一种颜色标出特定类型的突触或神经递质，同时仍保留我们通常在连接组里看到的那些结构细节。"}, {"start_sec": 1789, "type": "text", "section_id": "s5", "speaker_id": "host", "zh": "也就是说，要么改这个生物的基因组，要么用某种荧光染料去结合特定蛋白质，然后用有限几种颜色，把脑子里某些特定的东西标出来。"}, {"start_sec": 1810, "type": "text", "section_id": "s5", "speaker_id": "viren", "zh": "正是这样。你会有一套附着在你感兴趣对象上的荧光标记，然后在看到它们的同时，也能看到我们通常采集的那些连接组细节。"}, {"start_sec": 1818, "type": "text", "section_id": "s6", "speaker_id": "host", "zh": "你刚才提到和奥地利一所大学的合作，能具体讲讲吗？"}, {"start_sec": 1827, "type": "text", "section_id": "s6", "speaker_id": "viren", "zh": "你可能先会问：既然光有这些好处，为什么我们不一直用光？问题在于，显微术里常用的光波长，分辨率其实不够。我们要看的结构在几十纳米这个尺度，而可见光通常只能分辨到几百纳米。这正是我们这么久以来一直用电子显微镜做这类工作的原因。那么，怎样才能用上光呢？大约十到十五年前，麻省理工学院（MIT）的埃德·博伊登（Ed Boyden）提出了膨胀显微术（expansion microscopy）。这大概是我职业生涯里见过的最狂的生物学技术想法之一：东西太小，那就把它变大。一方面听起来理所当然，另一方面它居然真的能用，简直不可思议。"}, {"start_sec": 1849, "type": "text", "section_id": "s6", "speaker_id": "viren", "zh": "他发明的这套技术现在已经衍生出很多具体方案，但总的概念是：取一块组织，比如一块脑子，注入一种聚合物，让它充当支架，给组织里的一切留下某种「影子图像」。然后把原来的东西去掉。这种聚合物和尿不湿是同一类材料，一加水就会膨胀。等于你先做了组织的负像支架，再用清水把它撑开，每个方向上最多大约能放大 10 倍。"}, {"start_sec": 1919, "type": "text", "section_id": "s6", "speaker_id": "host", "zh": "有孩子的听众，这下一定跟得特别好。"}, {"start_sec": 1921, "type": "text", "section_id": "s6", "speaker_id": "viren", "zh": "想法确实非常狂。惊人的是它真的能用，而且稳定到足以做连接组这种非常精细的事。这正是我们和奥地利团队合作的贡献：他们找到了一种适用于连接组的膨胀显微术方案，我们再一起验证、弄清它究竟怎样才能工作。"}, {"start_sec": 1947, "type": "text", "section_id": "s6", "speaker_id": "host", "zh": "有一点我想不通：如果真正的生物组织已经被洗掉了，这还怎么帮得上忙？"}, {"start_sec": 1954, "type": "text", "section_id": "s6", "speaker_id": "viren", "zh": "洗掉之前我漏了一步：你会把荧光分子接到你感兴趣的东西上。比如，把荧光分子接到神经元边界曾经所在的位置，得到一张有点像电子显微镜的图像；也可以是我们前面说的那些分子，比如特定类别的突触，或其他你关心的蛋白质。这些标记会被钩进支架里。"}, {"start_sec": 1978, "type": "text", "section_id": "s6", "speaker_id": "host", "zh": "所以你们等于是把细胞完全毁掉、擦掉，但设法把标记恰好留在细胞原来所在的位置。"}, {"start_sec": 1986, "type": "text", "section_id": "s6", "speaker_id": "viren", "zh": "对。有点像在毁掉它之前先拍一张非常特定的照片，而这张照片之后还可以被拉长。"}, {"start_sec": 1995, "type": "text", "section_id": "s6", "speaker_id": "host", "zh": "而且拉得很厉害。原来是几十纳米，可见光是几百纳米，大约要放大 10 倍。放大之后，结构大体上还能保持比例吗？"}, {"start_sec": 2008, "type": "text", "section_id": "s6", "speaker_id": "viren", "zh": "对。比如从一块很小的小鼠脑子开始，最后你会得到一样可以放在桌上、用肉眼直接看见的东西。真的很疯狂。"}, {"start_sec": 2033, "type": "text", "section_id": "s7", "speaker_id": "host", "zh": "另外一件你们做的事，节奏稍微换一下，但我觉得相关。你们还做了一个浏览器。我在自己的工作里发现，有时候只是把东西打开看一看，就能带来很大的洞察。我想把这个浏览器调出来，聊聊我们看到的是什么。你先给我们讲讲这个，然后我们再看。"}, {"start_sec": 2042, "type": "text", "section_id": "s7", "speaker_id": "viren", "zh": "这个应用，或者说这类浏览器，叫做 Neuroglancer，是我团队里的杰里米·梅廷-谢泼德（Jeremy Maitin-Shepard）多年前开发的。它要解决的问题是：假如你有一张拍字节级的图像——我们此刻看的就是这种，底下有数百 TB 的数据——怎样才能在网页浏览器里高效地看它，能放大缩小，还能看到不同层的标注。它就是为此而设计的，现在已经成为连接组学和其他一些领域的标准工具。做成浏览器还有一个非常妙的好处：你随时可以复制网址发给朋友，对方打开就能看到和你一模一样的画面。这种形态本身就让很多人觉得很有吸引力。"}, {"start_sec": 2076, "type": "text", "section_id": "s7", "speaker_id": "viren", "zh": "我们现在看的，是几年前和哈佛合作的一个人类皮层连接组项目：从一块脑子里重建了大约一立方毫米的人类皮层。左边、上边和下面那三个灰度面板，是不同轴向的原始数据，相当于 XY、YZ 这样的切面，也就是电子显微镜直接给我们的东西。你会看到许多像圆柱横切面一样的结构，那其实就是脑子里四处穿行的那些「线」被某个角度切到后的截面。我前面说的分割，就是把这些数据变回左下角那种三维重建：把底层的神经元和结构还原出来。我们真正在看的，是某个人的脑子。"}, {"start_sec": 2159, "type": "text", "section_id": "s7", "speaker_id": "viren", "zh": "这个脑子有严重的癫痫，患者接受了手术。为了到达真正需要处理的部位，手术中取出了一些其他脑组织。我们非常感激他们决定把这些组织捐给科学。我们得以成像，并开始用连接组方法研究人类皮层的结构。"}, {"start_sec": 2178, "type": "text", "section_id": "s7", "speaker_id": "host", "zh": "这里的尺度是 3 微米，已经比特征尺寸大上百倍了。突触呢？这边这个像端点的东西，是一个突触吗？"}, {"start_sec": 2195, "type": "text", "section_id": "s7", "speaker_id": "viren", "zh": "最容易辨认的办法是回到灰度图。你按空格，然后在其中一个面板里再放大。再稍微平移一下。比如那边可能就是一个突触，再往右一点，那两个结构之间有一块比较暗的区域。"}, {"start_sec": 2218, "type": "text", "section_id": "s7", "speaker_id": "host", "zh": "是这里这个吗？"}, {"start_sec": 2220, "type": "text", "section_id": "s7", "speaker_id": "viren", "zh": "对。那就是突触常见的形态特征。要更有把握还得再做一点工作，但大体就是这样：两根线挨在一起，中间有一个非常特别的凹陷，有时还能在一侧看到小的囊泡。所以，这可能就是这个脑子里的一个突触。"}, {"start_sec": 2240, "type": "text", "section_id": "s7", "speaker_id": "host", "zh": "规模真是惊人。我们现在已经到 150 纳米了。还在往下走。很多听众知道，芯片用的硅工艺已经到个位数纳米。我们谈的这些结构，已经小到和芯片里的结构一个量级。"}, {"start_sec": 2263, "type": "text", "section_id": "s7", "speaker_id": "viren", "zh": "对。看突触的整体大小，大概是 50 到 100 纳米；而脑子里最细的那些线，也就是轴突，有时可以到 30、40 纳米宽。我们真的已经进入非常精密的三维组装尺度。"}, {"start_sec": 2284, "type": "text", "section_id": "s7", "speaker_id": "host", "zh": "这套成像方法，实际能分辨到的特征尺寸是多少？"}, {"start_sec": 2289, "type": "text", "section_id": "s7", "speaker_id": "viren", "zh": "这种方法用的是多束扫描电镜（multi-beam scanning electron microscope）。XY 平面上大约可以按 4×4 纳米成像，组织则被切成大约 30 纳米厚的切片。所以体素大小大约是 4×4×30 纳米。"}, {"start_sec": 2308, "type": "text", "section_id": "s7", "speaker_id": "host", "zh": "明白了。刚才算是一次比较深的下潜，我只是想先有点手感。那么用膨胀技术，光学方法能达到和这差不多的分辨率吗？"}, {"start_sec": 2323, "type": "text", "section_id": "s7", "speaker_id": "viren", "zh": "也许还没有这么高，要稍低一些。但我们在那篇论文里——那是 2025 年发表在《自然》（Nature）上的——已经证明，它对连接组想做的事足够了：把线描出来，把连接找到。那正是那个项目的主要目标。"}, {"start_sec": 2341, "type": "text", "section_id": "s7", "speaker_id": "host", "zh": "而它打开的，是你同时还能获得神经递质以及其他存在于此的分子信息。"}, {"start_sec": 2348, "type": "text", "section_id": "s7", "speaker_id": "viren", "zh": "光学连接组有几件有意思的事。一是我们刚才说的，不同颜色可以对应不同信息通道，这在电子显微镜里很难甚至做不到。二是显微镜本身简单得多。那项研究里我们用的基本是一台现成的蔡司（Zeiss）共聚焦显微镜；而这边这个项目需要的是价值五六百万美元的多束扫描电镜，非常厉害，但也是非常专门的仪器。所以光学连接组的一个希望是：整件事业会因此变得更容易、更简单，也许也更便宜，因为光学显微镜在某种意义上被人理解得更深、优化得更好，也比电镜从根本上更简单。"}, {"start_sec": 2398, "type": "text", "section_id": "s8", "speaker_id": "host", "zh": "规模上怎么看？要多少张图，测量一定体积的通量如何？我想问的是：测一只果蝇花了多久？我知道你们还做了斑马鱼，另外还有这一小块人脑。要放大到更大的生物、让这件事真正跟我们相关，会有多难？"}, {"start_sec": 2419, "type": "text", "section_id": "s8", "speaker_id": "viren", "zh": "这是个很好的问题，我们也花很多时间操心、优化这些事。首先是成像时间：有了一块组织，采集数据要多久？这个人类皮层项目里，光是采集这一立方毫米，就接近一年。果蝇其实也差不多，因为我们得用更高一些的分辨率，而且那里用的成像技术比这边更慢。一立方毫米大约只相当于小鼠脑子的 0.1%，或者说大约 1% 这个量级。如果要一年才能做完这么一点，显然还不够快。"}, {"start_sec": 2457, "type": "text", "section_id": "s8", "speaker_id": "host", "zh": "等一下，一立方毫米我们该怎么想象？"}, {"start_sec": 2459, "type": "text", "section_id": "s8", "speaker_id": "viren", "zh": "非常小。数据是拍字节级的，但物理上非常微小。一整只小鼠的脑子大概是几百立方毫米。如果这块要一年，我们需要更快的办法。"}, {"start_sec": 2474, "type": "text", "section_id": "s8", "speaker_id": "host", "zh": "生物学里经常是这样：先觉得这件事不可能，第二年就有人拿出巧妙的实验技术，转眼所有人都在一年做一百万个。"}, {"start_sec": 2483, "type": "text", "section_id": "s8", "speaker_id": "viren", "zh": "完全是这样。办法有几个。一是把成像加快，我们也在看能不能在加快的同时容忍更多噪声。但根本的办法是并行化：小鼠脑子反正也得切开，那能不能用 10 台、20 台、30 台显微镜，而不是一台？你当然希望每一台都尽量快，但真正把规模做上去的，还是并行。这也是光学方法有意思的原因：如果显微镜成本降到十分之一，同样预算下你就可以快上 10 倍。质量、通量、成本，现在是一场多维度的博弈。我们离对这件事有稳定认识还远得很，很多人在用不同技术和优化往前赶，我觉得它们大概都会各自贡献一点。到某个时候，人们会讨论要不要做整只小鼠脑子，那就必须选定一种策略。不过成像只是过程的一部分。接下来还得做计算分割，这需要大量计算资源；自动重建有多准，还决定后面要花多少校对。我们团队一直在努力提高自动重建的准确率，好让一个项目的校对成本降下来。"}, {"start_sec": 2586, "type": "text", "section_id": "s8", "speaker_id": "viren", "zh": "几年前，惠康基金会（Wellcome Trust）做过一项研究：把整只小鼠脑子做成连接组要花多少钱。他们把账算下来，发现按当时自动系统的错误率，最大头是人工校对，大约要 80 亿美元，基本上都是花在人去改算法错误的时间上。从那以后，我团队里的米哈乌·亚努舍夫斯基（Michał Januszewski）发展出一套新的自动方法，叫做 Pathfinder，把错误数量大约降低了两个数量级。这样 80 亿就变成大约 8000 万，也许还能再低一点。这个数字当然还是很大，但作为科学上的一座里程碑，几亿美元这个量级并不是没有先例的，尤其是做某个东西的第一版。"}, {"start_sec": 2639, "type": "text", "section_id": "s8", "speaker_id": "host", "zh": "基因组……"}, {"start_sec": 2640, "type": "text", "section_id": "s8", "speaker_id": "viren", "zh": "没错。"}, {"start_sec": 2641, "type": "text", "section_id": "s8", "speaker_id": "host", "zh": "我记得超过 10 亿美元吧？"}, {"start_sec": 2643, "type": "text", "section_id": "s8", "speaker_id": "viren", "zh": "按通货膨胀调整，现在大概已经接近 80 亿、100 亿了。所以这不是人类基因组，只是小鼠连接组，但人们也许仍会有足够的兴趣，拿出几亿美元来做。我们其实觉得，这在目前相当有可能。"}, {"start_sec": 2657, "type": "text", "section_id": "s8", "speaker_id": "host", "zh": "小鼠连接组会不会带来某种根本性的东西，而不只是通往人类的垫脚石？人类基因组能从 10 亿美元降到一千美元，很大程度上是因为用处足够多，规模经济启动了，也倒逼出更巧妙的实验技术。是不是只要先做成一次，就会出现规模经济？还是说，本质上你永远不会有低于一千美元的人类连接组？"}, {"start_sec": 2692, "type": "text", "section_id": "s8", "speaker_id": "viren", "zh": "整个人类连接组，规模大约比我们今天所在的位置还要再大一百万倍。所以我很难想象低于一千美元的人类连接组。不过我也没想到会有会说话的电脑，直到它们真的出现——技术里有太多意外，谁知道呢。就像基因组学一样，没有什么是自动发生的：做完一个项目，并不等于你突然就会做得更好。但激励是相似的：如果小鼠要花几亿美元，就会有很多人想，第二次怎样才能便宜一半、甚至便宜 10 倍。我在这个领域做了 20 年，起步时做的东西比现在小一千倍；每往上走一个 10 倍，我们都得想办法更便宜、更高效，因为不能只靠越花越多的钱去做越来越大的体积，必须让方法本身变得更好。往往是在项目做到一半的时候，你才意识到时间到底花在哪、真正的难点在哪，如果能针对那些点想出新办法，就能做得好得多。我有信心：如果做成整只小鼠脑子，我们一路上会学到、发明出大量东西，让第二次容易得多。"}, {"start_sec": 2772, "type": "text", "section_id": "s9", "speaker_id": "host", "zh": "基因组之所以有动力去理解和放大，是因为用处很清楚。你觉得哪些现实的应用，会激励人们把连接组也做到更大的规模？"}, {"start_sec": 2788, "type": "text", "section_id": "s9", "speaker_id": "viren", "zh": "先说清楚，基因组学的故事要清晰得多，因为测序本质上可以非侵入地做。而我们现在所有的连接组方法都相当侵入，甚至是致命的。"}, {"start_sec": 2803, "type": "text", "section_id": "s9", "speaker_id": "host", "zh": "也有人赌的是：你可以破坏性地给一个脑子成像，然后把你自己上传上去。这大概是做「意识上传」最完整的办法。这个讨论我们先按下。我只是说，你也可以为这个去论证。"}, {"start_sec": 2816, "type": "text", "section_id": "s9", "speaker_id": "viren", "zh": "我会说那是另一种论证，而且不是眼下能推动大量近期投资的那种。真正的问题是：这个领域的兴趣由什么驱动，应用会是什么？到目前为止，主要还是基础神经科学——我们其实并不那么理解脑子这个器官。最清楚的证据是，帕金森病、阿尔茨海默病这些问题，尽管投了很多年很多钱，进展仍然相对有限。人们真正关心的，归根结底是改善人类健康、治疗疾病。"}, {"start_sec": 2840, "type": "text", "section_id": "s9", "speaker_id": "viren", "zh": "这里有两条思路。一条是：每当我们把生物学理解得更好，就会立刻出现有临床意义的新想法。不过我其实认为，通往临床还有更直接的路径。比如 GLP-1 受体激动剂这类药。它们在某种意义上其实是神经科学药物：这些小肽能穿过血脑屏障，到达下丘脑和脑干，影响那里非常特定的神经元活动。所以人们发现，它们不仅改变进食，还会影响赌博、饮酒这类认知行为。我们几乎是偶然撞上了一种非常强力的神经科学药物。它们为什么这么有效？我认为，是因为它们借用了身体里已有的通信系统：有非常特定的细胞会响应这些激动剂，而神经系统本来就设置好让它们做特定的事。"}, {"start_sec": 2918, "type": "text", "section_id": "s9", "speaker_id": "viren", "zh": "同样，神经系统和身体里大概还有各种受体，等着被出于各种目的去调控。我们缺的是地图。你想要的地图得有两样东西：一是神经元的连接，也就是你想影响的是哪些回路、它们参与什么；二是分子细节，它们有什么样的受体。我觉得连接组学，尤其是配合这些新的光学技术，正在走到可以设想做出这样一张图的地步：比如我们或许能够预测，如果有某种受体的激动剂，就可能影响某种特定行为。睡眠、焦虑等等，都是我们可能想发展新疗法的方向。所以眼下的主要动力仍在基础层：先弄清脑子怎么工作。但我们已经可以开始设想，生产出对下一代药物发现和其他神经相关疗法高度相关的数据。"}, {"start_sec": 2987, "type": "text", "section_id": "s9", "speaker_id": "host", "zh": "连接组有没有通用到这种程度：给一个人的脑子成像，就能得到这些问题所需的完整模型？不同人的脑子有多独特？回到果蝇，你们做了一只雄性、一只雌性，是不是已经把果蝇脑子这个问题解决了？还是说，还需要做更多，问题仍然敞着？"}, {"start_sec": 3016, "type": "text", "section_id": "s9", "speaker_id": "viren", "zh": "生物学里没有什么是真正做完的，永远有做不完的东西可以探索。不过我确实觉得，对果蝇的基本盘我们现在已经抓得比较稳。很有意思的是比较雄性和雌性果蝇的脑子，这也是我们这次研究的一大块。大约 4% 的神经元差异很大，却能带来非常不同的行为。举一个例子：果蝇脑里有一条与进入的视觉刺激有关的通路，在脑子里走一段时间时，雄性和雌性的路径是相似、甚至相同的；但到了某个回路，行为就反过来了——在雄性启动求偶，在雌性则启动逃跑的运动程序。回路在此前几乎一模一样，然后分叉，做出完全不同的事。惊人的是，我们现在直接就能在接线图里看见这一点，不只是观察到的现象，而是字面意义上写在我们从雄性和雌性脑子里重建出的连接组中。"}, {"start_sec": 3084, "type": "text", "section_id": "s9", "speaker_id": "host", "zh": "你是怎么看见的？怎么只凭一张连接图就推断出行为？"}, {"start_sec": 3086, "type": "text", "section_id": "s9", "speaker_id": "viren", "zh": "我不想说得太满：并不是只靠连接图，而是用这张图，再加上已经做过的其他实验。比如有人注意到某些神经元在特定条件下会变得活跃，现在我们能看见它们为什么会活跃，是哪些输入的组合在驱动它们。而一旦它们活跃起来会怎样，接线图可以看得非常清楚，因为你能看见它们接下来跟谁说话。如果这里出现巨大差异，就很有意思：一个可能走向负责启动复杂求偶行为的脑区，另一个可能走到非常靠近运动系统的地方，去启动逃跑序列。这些你真的可以在接线图里直接看见。"}, {"start_sec": 3130, "type": "text", "section_id": "s9", "speaker_id": "host", "zh": "所以你能把逃跑序列标出来，是因为已经有人刺激过这一小簇神经元，看到它们被激活时果蝇会逃跑。"}, {"start_sec": 3138, "type": "text", "section_id": "s9", "speaker_id": "viren", "zh": "对。神经生理学在过去一百年里构成了神经科学活动的主体，它告诉你这个神经元大概参与什么；据此你再拼出它在表征什么、是怎么做到的。然后你看接线图：它是在看到这一组特定视觉特征时亮起来的，接下来又走到哪里。这就变成一场拼图：从这个实验知道回路的这一块，从别处知道另一块，再用连接组把它们串在一起，因为它把所有东西连起来了。"}, {"start_sec": 3177, "type": "text", "section_id": "s9", "speaker_id": "host", "zh": "像数独。另一个想法是：很长一段时间里，我们看的是很多表型实验，比如细胞模型，对蛋白质大概在干什么只有一些概念；现在突然有了 AlphaFold，有了蛋白质模型，你就能在细得多的尺度上理解，为什么会看到那些特定的反应。"}, {"start_sec": 3200, "type": "text", "section_id": "s9", "speaker_id": "viren", "zh": "完全是这样。如果要做一句总的判断：生物学常常是你手里有两样东西，却不知道它们怎么相关；然后有人拿出新的一层信息或一个实验，给了你线索，整件事就变得极度能用。连接组在这里做的，就是这件事：让你把关于神经系统的许多不同信息放进同一套数据结构里，并看懂它们。"}, {"start_sec": 3226, "type": "text", "section_id": "s10", "speaker_id": "host", "zh": "这正好可以接到斑马鱼的工作。你能不能讲讲那个实验？我感觉它的模态不一样，能问、能答的问题也不一样。"}, {"start_sec": 3238, "type": "text", "section_id": "s10", "speaker_id": "viren", "zh": "当然。这其实回到你前面关于模拟的问题：怎样才能在神经科学里做一个项目，严格地面对「你能不能拥有某种神经系统的模拟或模型」？大约十年前我们就对这个问题产生了兴趣，开始想：认真做这样一件事，到底需要什么。我们得出的答案是：你需要这样的数据集——在不同行为下，既有整个脑子的神经活动，也有连接组。活动在某种意义上是模拟应当产出的真值，连接组是产生这些活动的物理因果结构，行为则把这一切锚定在这个生物真正在做的事情上。"}, {"start_sec": 3263, "type": "text", "section_id": "s10", "speaker_id": "viren", "zh": "当时几乎只有一种生物能做这件事，直到现在大体上也还是：斑马鱼幼鱼，也就是斑马鱼这种鱼的幼体。它特别有利的一点是，尤其在幼体阶段是透明的，光可以进出它的身体和脑子。这是与哈佛两个实验室——利希特曼（Lichtman）实验室和恩格特（Engert）实验室——以及霍华德·休斯医学研究所简利亚研究园区（HHMI Janelia）米沙·阿伦斯（Misha Ahrens）实验室的合作。我们用的是同一条鱼：先用光片显微镜（light sheet microscopy）给它脑子里的活动成像。我们改了它的神经元，让它们随着活动闪烁，再用这种显微镜把闪烁测下来。"}, {"start_sec": 3336, "type": "text", "section_id": "s10", "speaker_id": "host", "zh": "所以是对斑马鱼做了遗传改造，让特定神经元在活跃时真的发光？"}, {"start_sec": 3344, "type": "text", "section_id": "s10", "speaker_id": "viren", "zh": "对。这是一种很常见的技术，用一种叫 GCaMP 的蛋白质指示剂，把钙的波动转换成荧光的波动。到现在这已经是相当成熟的做法。"}, {"start_sec": 3357, "type": "text", "section_id": "s10", "speaker_id": "host", "zh": "这就是光遗传学吗？"}, {"start_sec": 3359, "type": "text", "section_id": "s10", "speaker_id": "viren", "zh": "光遗传学不太一样。光遗传学是关于操纵：两者都用光来做神经科学，但光遗传学问的是能不能用光改变神经元的活动，我们这里问的是能不能把活动读出来。"}, {"start_sec": 3375, "type": "text", "section_id": "s10", "speaker_id": "host", "zh": "明白。"}, {"start_sec": 3376, "type": "text", "section_id": "s10", "speaker_id": "viren", "zh": "想法是先把活动成像，我们在大约八种不同行为下做了好几个小时，然后再取同一条鱼——不是同一个物种，也不是同一遗传谱系，就是刚刚被成像的那一条——重建它的连接组。这个项目 2018 年启动，实际花了四年，我们在一切顺利配合之前用过大约 100 条鱼。实验非常难，因为功能和结构两边都得有高质量。功能数据在弗吉尼亚采集，再运到剑桥，鱼在那里被切片，并筛查是否足够好。这是一个相当英勇的实验平台，但我们最终在单条鱼上做成了。"}, {"start_sec": 3419, "type": "text", "section_id": "s10", "speaker_id": "viren", "zh": "这些年我们一直在处理数据，得到可用的活动形式，也在完成校对过的连接组。现在有了一套数据，你可以看见神经元的活动，再问在特定行为下这些神经元连向谁，并在一个完整的脊椎动物脑子里看这一切如何合在一起。这也是第一次，有一个脊椎动物的整个脑子被做成了连接组。"}, {"start_sec": 3447, "type": "text", "section_id": "s10", "speaker_id": "host", "zh": "所以你们是直接把行为和哪些神经元在亮起来连在一起？"}, {"start_sec": 3451, "type": "text", "section_id": "s10", "speaker_id": "viren", "zh": "正是，然后再把这些神经元以及它们如何亮起来，连到下层的突触连接上。这其实就是三层：行为、活动、连接组。"}, {"start_sec": 3460, "type": "text", "section_id": "s10", "speaker_id": "host", "zh": "也就是这个行为下这个神经元亮了，然后你说另一个也亮了？"}, {"start_sec": 3468, "type": "text", "section_id": "s10", "speaker_id": "viren", "zh": "对，那是你在活动数据里看到的。接下来的科学问题是：连接组能不能解释这一切？我们现在就在看这个。我们先做的一件事，是就所谓的预测问题设立了一个公开基准：如果只看斑马鱼过去 10 秒的神经活动，能不能仅凭活动本身，预测接下来几秒的活动？"}, {"start_sec": 3492, "type": "text", "section_id": "s10", "speaker_id": "host", "zh": "那也是用光测的，只是还不用连接组去理解它？"}, {"start_sec": 3500, "type": "text", "section_id": "s10", "speaker_id": "viren", "zh": "对。我们把它做成公开基准，是为了让更多人开始想这件事、对它产生兴趣。"}, {"start_sec": 3506, "type": "text", "section_id": "s10", "speaker_id": "host", "zh": "那就是你们的基线：如果连这个都打不赢，说明你其实还没有东西。"}, {"start_sec": 3512, "type": "text", "section_id": "s10", "speaker_id": "viren", "zh": "这问题其实很有意思。事实是，仅凭过去的神经活动，在一定程度上就能预测未来的神经活动。然后正如你所说，问题变成：如果我再把连接组给你，你能不能做出更有意思的事？比如预测得更好。不过我想说，预测是评估模型、确认它在做合理事情的一种方式，但不是唯一标准。还有一个标准是：你有没有生物学上有用的东西。如果我们有一个由连接组驱动的神经活动模型，哪怕准确率和那些不靠连接组的方法差不多，我们其实就会满意。因为那样就可以在这个模型上问很多问题：在计算机里（in silico）消融一个神经元、改接线、或激活一个神经元，是否能再现真鱼脑子里发生的事。这正是我们认为这套数据现在能够支撑、也仍在进行中的计算研究议程。"}, {"start_sec": 3573, "type": "text", "section_id": "s10", "speaker_id": "host", "zh": "那你们当初怎么设计数据采集，才能现在或将来回答这类问题？你想要能够做这种扰动，实验是怎么设计的？"}, {"start_sec": 3584, "type": "text", "section_id": "s10", "speaker_id": "viren", "zh": "先说清楚：这条鱼我们拿不回来了，它已经被切得很碎，基本上汽化了。但我们可以在其他鱼里访问同源的回路。比方说，如果要在控制某种行为的某个脑区、某些细胞类型上做实验，我们可以试着在一条新鱼里找到非常相似的神经元，再在那里做。大体上只能这样走：我们不能回到过去，但可以尽量把回路理解到足够的程度，好知道在新的鱼里该找什么，去验证或收集新信息。我们希望有一天有足够的信心，能在计算模型里做一些在真实实验系统里甚至做不到的实验。现在离那一步还很远，但可以先用不同实验来建立信心。"}, {"start_sec": 3642, "type": "text", "section_id": "s11", "speaker_id": "host", "zh": "我们谈了很多连接组，也谈了功能上的输入输出。感觉还有一层抽象没怎么谈：给单个神经元以及小群神经元的局部环境建模。这件事现在可行吗？我们有没有足够好的模型？它又会怎样与我们刚才说的另外两层抽象相互作用？"}, {"start_sec": 3667, "type": "text", "section_id": "s11", "speaker_id": "viren", "zh": "这问得好。在某些方面，这反而是神经科学里比我们刚才谈的系统或回路层面理解得更好的部分。这些年来，人们已经为单个神经元发展出非常细致的生物物理模型。"}, {"start_sec": 3680, "type": "text", "section_id": "s11", "speaker_id": "host", "zh": "所以取出一个神经元、激活它、看看它是什么样，相对来说更容易——至少比给一立方毫米成像要容易。"}, {"start_sec": 3688, "type": "text", "section_id": "s11", "speaker_id": "viren", "zh": "对。很长时间以来，人们就在做这样的实验：在电的意义上把单个神经元隔离出来，人为给它一个电压输入，再看会发生什么。比如要多少电流它才会发放、发放的波形是什么样、要多久才能恢复，诸如此类。"}, {"start_sec": 3708, "type": "text", "section_id": "s11", "speaker_id": "host", "zh": "所以机器学习里大家都用 S 形函数（sigmoid），或者一开始用它，就是因为这个？"}, {"start_sec": 3712, "type": "text", "section_id": "s11", "speaker_id": "viren", "zh": "非线性的想法，某种意义上正是从这里来的。人工神经网络的大体想法，也是说：你有许多相似的单元，先做线性计算，再经过一个非线性。真实神经元里的非线性可以差得很多，这正是神经科学里一个有意思的细节。"}, {"start_sec": 3731, "type": "text", "section_id": "s11", "speaker_id": "host", "zh": "它会不会随神经调质之类的局部环境因素而变？"}, {"start_sec": 3739, "type": "text", "section_id": "s11", "speaker_id": "viren", "zh": "它会随细胞类型而变，不同类型有时就有不同的非线性。也会随形状而变：真正的神经元是非常复杂的三维形状，电学性质有一部分就由这个形状决定，因为它决定电流如何流动、在何处以何种方式汇合。这些细节都会影响一个神经元具体如何表现。我们对有哪些旋钮、它们会怎样影响单个神经元的最终模型，已经有一定把握。但我要说，我们还不太清楚，这些细节对下一层建模有多重要：如果真正想预测回路的总体功能、它在计算什么，哪些细节关键、哪些不关键，是全部都重要还是只有一部分重要，我们仍在试图搞清楚。"}, {"start_sec": 3793, "type": "text", "section_id": "s11", "speaker_id": "host", "zh": "从系统角度看，它们似乎也必须相当灵活。我相信每个神经元的反应不会完全一样，必须对噪声有一定容忍。如果一切都得调得非常精确，事情根本没法运转。"}, {"start_sec": 3811, "type": "text", "section_id": "s11", "speaker_id": "viren", "zh": "这是很好的直觉。比如有人主张永远无法模拟一个大脑，因为你永远不会知道脑子里每一个电子的量子态。我们当然永远也不会知道。但正如你所说，脑子必须真正运转、必须把事情计算出来，它得工作在对许多变量的小波动、甚至大波动都具有稳健性的区间里。一方面，那里也许仍有重要的东西；但我会更乐观一些：我们并不需要知道每个细胞里每个分子的精确位置和状态，也能在很大程度上为系统的关键方面建模。"}, {"start_sec": 3853, "type": "text", "section_id": "s11", "speaker_id": "host", "zh": "我以前是做物理的。一谈到意识，这话题就危险了。意识看起来像是一种涌现现象，可脑子的接线方式并不像人类设计电路那样干净，并没有边界清晰的用途；更多是某种集体行为，平均下来会把东西抹平。这又回到临界性：脑子里大概有某种吸引子，局部涨落会被阻尼到某种必要的、合宜的动力学状态。我很好奇，你觉得这些是不是为大脑回路的大规模模拟提供了一条更好的路。"}, {"start_sec": 3906, "type": "text", "section_id": "s11", "speaker_id": "viren", "zh": "做连接组的一个主要目的，并不一定是去驱动脑的模拟，而更是约束关于脑子如何工作的理论。你提到吸引子、动力系统，这正是计算和理论神经科学长期以来用来提出脑模型的语言：不同的稳态对应记忆，诸如此类。这些想法每一种都会对脑子里的连接长什么样做出具体预言，因为要达到那种行为，必须有特定的实现，而这会对连接组如何组织提出要求。我们在果蝇和其他一些生物里已经多少看到了：连接组正在变成约束理论解释的有力工具。如果你的理论做出的预言，和我们现在知道写在连接组里的东西不一致，你可能就得换一个理论。理论要成立，本来就必须能被证伪。我现在还不能给你一个关于「它是什么、不是什么」的总答案，但我们确实开始更能压缩这些在理论上还可能成立的想法空间了。"}, {"start_sec": 3984, "type": "text", "section_id": "s11", "speaker_id": "host", "zh": "有没有一个例子，是我们从连接组里学到的特别有意思的约束？"}, {"start_sec": 3989, "type": "text", "section_id": "s11", "speaker_id": "viren", "zh": "比如在我们做的那项人类研究里——这还不算严格意义上的约束，只是一项观察，但取决于你要做什么，它可以变成约束——我们发现，有些神经元彼此之间的连接强度，远超我们的预期：人脑里某一对神经元的连接，可以比平均的成对连接强大约 50 倍。这很有意思。如果你对脑子如何发育、如何工作有一套模型，也许会预期连接强度是比较平滑的分布，平均起来就是那么强。我们却看到了完全不同的东西：有些成对比预期强得多。这在某种意义上就成了约束，因为你可以想象有些理论根本不会给出这种分布。我不会说我们现在已经理解了可塑性和人脑如何工作，但这会成为一套观察的一部分，你现有的理论大概得试着去解释它。"}, {"start_sec": 4053, "type": "text", "section_id": "s11", "speaker_id": "host", "zh": "这也可能带动新的追问：它们为什么这么强？在哪里？是不是在桥接什么重要的东西？"}, {"start_sec": 4064, "type": "text", "section_id": "s11", "speaker_id": "viren", "zh": "当然。还要说清楚：这项研究来自一位癫痫患者，所以这些特别强的连接也可能和患者的癫痫状态有关。正因为如此，我们当然还需要对正常脑子、或其他不同状况的患者，做更多的连接组工作。科学就是这样：你尽量做能做的最好实验，有时必须给观察加上限定。这件事上，限定是完全应当的。"}, {"start_sec": 4094, "type": "text", "section_id": "s11", "speaker_id": "host", "zh": "也可以想象在小鼠脑子里做类似的事，再看有多少能迁移到人。我听说小鼠是人脑一个还算不错的模型。"}, {"start_sec": 4102, "type": "text", "section_id": "s11", "speaker_id": "viren", "zh": "是的。小鼠脑子和人脑在总体架构层面上其实相当相似，相似的结构在相似的位置。不过人脑除了别的差别之外，要大得多。"}, {"start_sec": 4115, "type": "text", "section_id": "s12", "speaker_id": "host", "zh": "向前看，假如你已经给整只小鼠脑子成像，或者给一块你认为有意思的人脑区域做了相当大范围的成像，你会想先做的第一个模拟、或想先回答的第一个问题是什么？你能想象的、会回答某个根本问题的第一个有意思的大规模模拟，会是什么？"}, {"start_sec": 4138, "type": "text", "section_id": "s12", "speaker_id": "viren", "zh": "事情其实很多。人们谈得最多的是皮层，你们都听说过：它是哺乳动物脑子里演化上较新的部分，在人类中又特别膨大，常被认为驱动了不同哺乳动物物种之间智力上的变化。皮层当然有意思，我们脑子里大量的可塑性和学习大概就发生在那里。可也正因为如此，它更难理解，可能在很大程度上由经验而不是遗传程序塑造。我提皮层，其实是想说：我认为大量价值会首先来自理解皮层下结构。那些不是皮层的部分，控制的是呼吸、睡眠这类非常基本的功能，也就是神经系统在调节我们这个身体时要做的「家务」。我前面说的 GLP-1，至少在脑子里就是作用在这些地方。我觉得那会打开一长串问题：脑子如何产生睡眠、如何维持睡眠，如果我们想调控它，有哪些好的候选。对我而言，比模拟本身更让我兴奋、也会被放在更优先位置的，其实是这些真正能帮助到人的应用。当然，模拟也可能为其中一些问题做贡献：即便只是在短时间尺度上，如果有一个关于信息如何在脑中传播和转换的好模型，对回答这些问题也许至关重要。"}, {"start_sec": 4242, "type": "text", "section_id": "s12", "speaker_id": "host", "zh": "已经有计划中的小鼠项目。现有的物理技术，能不能支撑这种「应用」——我给应用打引号——也就是分子信息足够到让你明白：哦，GLP-1 是结合在这个神经元上的某个口袋里？"}, {"start_sec": 4265, "type": "text", "section_id": "s12", "speaker_id": "viren", "zh": "某种意义上，这取决于第一张小鼠连接组会选用哪些技术。我认为无论哪种技术，有了小鼠连接组我们都会离这个问题近得多；只是有些技术会比另一些更近一点。不过，即便我们只有现在这类连接组，也就是化学突触构成的、神经元之间的这张连接图，也已经能让我们近很多。因为分子信息可以用别的办法事后叠加上去：不如同时采集那么好，但一旦有了连接，我们仍有很多选择去猜测特定神经元会有什么样的受体。"}, {"start_sec": 4308, "type": "text", "section_id": "s12", "speaker_id": "host", "zh": "都有哪些办法？"}, {"start_sec": 4310, "type": "text", "section_id": "s12", "speaker_id": "viren", "zh": "第一件事，就像在果蝇里一样，一旦有了小鼠连接组，就要给每个细胞指定类型。通过测量细胞里的基因表达等，已经建立起一套相当具体的细胞类型分类。"}, {"start_sec": 4322, "type": "text", "section_id": "s12", "speaker_id": "host", "zh": "果蝇连接组大概是 1.1 万种，对吗？"}, {"start_sec": 4327, "type": "text", "section_id": "s12", "speaker_id": "viren", "zh": "你是说类型的数量？人们对类型的数目仍有争论，但脑子里至少有数千种。这些类型在基因表达等性质上已经被理解得比较清楚，而且常常可以从形态判断一个神经元是什么类型，而这正是这类连接组能提供的。这就已经是一个相当不错的起点：这条参与某功能的回路，是这种类型，因此它可能有哪些受体，我们大概知道。随着时间推移，我们还能把连接所带来的更多上下文加进来，做更细致的事。也许这些叠加已经够用；如果不够，未来的连接组项目就会在获得连接的同时做分子标注，那当然会是那时的金标准。"}, {"start_sec": 4380, "type": "text", "section_id": "s12", "speaker_id": "host", "zh": "回到模拟。我们刚才谈到，最早的一些人工神经网络是受脑子启发的。现在也有人在培养皿里培养小型神经网络去解决一个问题，再把它迁移到硅上。你有没有看到，或能不能设想，一条路能启发变压器（Transformer）、卷积网络之后的下一件事？"}, {"start_sec": 4408, "type": "text", "section_id": "s12", "speaker_id": "viren", "zh": "这是个非常好的问题，也是神经科学里的老话题：它能不能给计算机科学启发新想法。显然有过这样的先例。首先，神经网络这个概念本身就来自精神病学和神经科学；强化学习来自心理学和神经科学；你刚才说的卷积网络也是。所以是有先例的。不过我要说，现在要再为机器学习或人工智能贡献一个具有根本重要性的想法，门槛越来越高，因为人工智能正以它自己的方式、而且相当非生物学的方式，迅速向前走。"}, {"start_sec": 4430, "type": "text", "section_id": "s12", "speaker_id": "viren", "zh": "尽管如此，我还想做几点观察。生物智能和人工智能之间仍然存在的一个有意思的差别是：生物智能，特别是人类，能用少得多的数据来学习。一个孩子不必把整个互联网读一遍，也能成长为一个还算能干的人。在数据效率这个题目上，仍然有我们并不理解、却相当有意思的东西。我们真的不知道，是什么让生物大脑有这种效率；如果能理解，也许会对人工系统做出有意义的贡献。不过也要说，连接组未必是理解这个问题最好的办法，因为那本质上是关于可塑性、变化和学习的问题，而连接组的静态快照在这方面恰恰是弱点。但对我来说，这仍是我认为生物学还可能做出某种根本贡献的最大一块。"}, {"start_sec": 4517, "type": "text", "section_id": "s12", "speaker_id": "host", "zh": "人们谈脑上传已经有一段时间了，现在甚至有创业公司在做：人死后用破坏性成像把脑子扫描下来，再把意识上传。你觉得这件事的可行性如何？是完全的空想，还是只要资源足够就能做、只是会非常难，甚至有没有可能有朝一日变得近乎常规？"}, {"start_sec": 4547, "type": "text", "section_id": "s12", "speaker_id": "viren", "zh": "首先，我不会说自己在这个问题上比别人有什么特别的发言权。其次，模拟是一回事，意识是另一回事，这两件事之间是什么关系，我们其实并不清楚。就科学上能看的部分而言，脑子显然是一个物理系统，我们可以用物理学或已经可靠的抽象去为它的某些部分建模。认为有朝一日我们能测量到足够多，从而以一种现实、有用、真正能表征这个系统的方式为它建模，我觉得是相当合理的。至于那样一个东西和意识是什么关系，我完全不知道，恐怕也没有人知道。"}, {"start_sec": 4595, "type": "text", "section_id": "s12", "speaker_id": "host", "zh": "回到我们前面的对话，意识看起来很可能是某种涌现现象，对单个模型的细节大概也有一定韧性。所以似乎是说得通的，但我也不确定。"}, {"start_sec": 4611, "type": "text", "section_id": "s12", "speaker_id": "viren", "zh": "我也不知道。关于这件事的意见谱系非常宽，有些人甚至否认它真正存在。这是个很难的问题。"}, {"start_sec": 4619, "type": "text", "section_id": "s12", "speaker_id": "host", "zh": "这其实是我们总想避开、又很想问的话题，谢谢你愿意回答。很多人都把这件事放在心上。老实说，果蝇连接组之所以能在互联网上戳到那根神经，大概也是因为人们想相信自己在上传一种意识，或者觉得这样想很好玩。"}, {"start_sec": 4643, "type": "text", "section_id": "s12", "speaker_id": "host", "zh": "我们喜欢问所有嘉宾的一个问题是：如果能用一纸命令去掉一个和这件事相关的瓶颈，会是什么？只选一个。"}, {"start_sec": 4657, "type": "text", "section_id": "s12", "speaker_id": "viren", "zh": "可以选两个吗？"}, {"start_sec": 4658, "type": "text", "section_id": "s12", "speaker_id": "host", "zh": "可以选两个。对了，每个人都说要更多的图形处理器（GPU），这个可以免费送给你。"}, {"start_sec": 4660, "type": "text", "section_id": "s12", "speaker_id": "viren", "zh": "那我就不客气，先要更多的图形处理器。另外一点会比较具体，但从那个角度看也许有意思：如果能无损地把脑组织或任何组织分成不同部分，会极度有帮助。原因是这样的：我前面说，要做到整只小鼠脑子甚至更大的东西，最终都取决于数据采集的并行化，也就是把同一个脑子的不同部分同时拿到不同显微镜上去采。而这归根结底，是你得把脑子切成不同块，同时在切割时不丢掉大量的「原子」，因为后面还要把东西重新接上。这其实是一个相当根本的问题：拿出剪刀或锯子，组织就会四处飞溅。连接组研究者已经想出了好得多的办法，但这仍是个问题。如果能无损地做这件事，你就进入了正轨：只要有足够的显微镜，金钱就能干净地转换成越来越大的连接组。"}, {"start_sec": 4731, "type": "text", "section_id": "s12", "speaker_id": "host", "zh": "你觉得有没有非破坏性的成像机制，有潜力基本上做一次三维扫描？我们有磁共振成像（MRI），分辨率低得多，但可以想象某种疯狂的超级磁共振。"}, {"start_sec": 4749, "type": "text", "section_id": "s12", "speaker_id": "viren", "zh": "这里其实有两件不同的事：非破坏性是一回事，还能不能用在活着的人身上是另一回事。在非破坏性这一层，有人在看能不能用 X 射线，实际上是同步辐射产生的光，能量很高、分辨率也很高，可以给组织结构成像。你可以想象，不用把组织切开，就能这样给大块组织成像，这是一个正在进行的研究方向。但要到给一个活人做连接组成像，更难想象有什么样的物理原理能做到。比如磁共振成像的分辨率，基本上要低大约一百万倍。"}, {"start_sec": 4787, "type": "text", "section_id": "s12", "speaker_id": "host", "zh": "即便不能用在活人身上，比如说因为 X 射线太强，但只要能把组织完整留下、不必担心切片造成的损伤，我觉得就会极其有用，原因正是你刚才说的那些。"}, {"start_sec": 4806, "type": "text", "section_id": "s12", "speaker_id": "viren", "zh": "对，已经有人在看这些，我们会观察它和其他技术会怎样一起放大。这类事情总是会发生的。"}, {"start_sec": 4811, "type": "text", "section_id": "s12", "speaker_id": "host", "zh": "我们还想问的另一个问题是：你希望大家带走什么？有没有一句最希望听众记住的话？"}, {"start_sec": 4822, "type": "text", "section_id": "s12", "speaker_id": "viren", "zh": "我会说，一个有意思的收获是：神经科学现在至少在某些生物身上，已经走到可以看着这个生物真正在做的一种行为，再在单个连接和细胞的层面解释它是怎么实现的。这其实就是神经科学要做的事。在解释人们最关心的那些事情上，我们显然还有很长的路；但在这些小型生物里，我们现在已经有了一张原则上可以怎样走通的蓝图。"}, {"start_sec": 4853, "type": "text", "section_id": "s12", "speaker_id": "host", "zh": "这一集对我来说非常精彩，也非常有启发。我对神经科学几乎一无所知，现在觉得自己知道得多了一些，希望大家也是这样。非常感谢你来和我们聊。"}, {"start_sec": 4866, "type": "text", "section_id": "s12", "speaker_id": "viren", "zh": "我的荣幸。"}]}</script>
+<script>
+(function(){
+// Progressive enhancement only. Content is static HTML; every feature is isolated so one failure can't affect others.
+function safe(f){try{f()}catch(e){}}
+var doc=document,root=doc.documentElement,$=function(s){return doc.querySelector(s)},all=function(s){return Array.prototype.slice.call(doc.querySelectorAll(s))};
+function mq(q){try{return !!(window.matchMedia&&window.matchMedia(q).matches)}catch(e){return false}}
+var store={get:function(k){try{return window.localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{window.localStorage.setItem(k,v)}catch(e){}}};
+safe(function(){root.classList.add('js')});
+// theme
+safe(function(){
+ if(store.get('tp-theme')==='light')root.classList.add('light');
+ $('#theme').onclick=function(){var l=root.classList.toggle('light');store.set('tp-theme',l?'light':'dark')}});
+safe(function(){$('#spk').onchange=function(e){var v=e.target.value;
+ all('.turn').forEach(function(t){t.classList.toggle('hide',!!v&&t.getAttribute('data-spk')!==v)});all('.marker-line').forEach(function(a){a.classList.toggle('hide',!!v)})}});
+// progress, back-to-top
+safe(function(){p=$('#prog'),top=$('#top');
+ function onS(){safe(function(){var st=window.pageYOffset||root.scrollTop,mh=root.scrollHeight-window.innerHeight;p.style.width=(mh>0?st/mh*100:0)+'%';top.classList.toggle('on',st>600);})}
+ window.addEventListener('scroll',onS);onS();top.onclick=function(){try{window.scrollTo(0,0)}catch(e){}}});
+// search
+safe(function(){var M=doc.querySelector('.wrap'),marks=[],cur=-1,cnt=$('#cnt'),q=$('#q'),tm;
+ function clear(){marks.forEach(function(m){var t=doc.createTextNode(m.textContent),pa=m.parentNode;pa.replaceChild(t,m);pa.normalize()});marks=[];cur=-1}
+ function go(d){if(!marks.length)return;if(cur>=0)marks[cur].classList.remove('cur');cur=(cur+d+marks.length)%marks.length;var m=marks[cur];m.classList.add('cur');
+  try{m.scrollIntoView({block:'center'})}catch(e){m.scrollIntoView()}cnt.textContent=(cur+1)+'/'+marks.length}
+ function run(){safe(function(){clear();var s=q.value.trim();if(!s){cnt.textContent='';return}
+  var sl=s.toLowerCase(),w=doc.createTreeWalker(M,NodeFilter.SHOW_TEXT,null,false),ns=[];while(w.nextNode())ns.push(w.currentNode);
+  ns.forEach(function(n){var t=n.nodeValue,tl=t.toLowerCase(),i=tl.indexOf(sl);if(i<0)return;var fr=doc.createDocumentFragment(),j=0;
+   while(i>=0){fr.appendChild(doc.createTextNode(t.slice(j,i)));var m=doc.createElement('mark');m.textContent=t.slice(i,i+s.length);fr.appendChild(m);marks.push(m);j=i+s.length;i=tl.indexOf(sl,j)}
+   fr.appendChild(doc.createTextNode(t.slice(j)));n.parentNode.replaceChild(fr,n)});
+  cnt.textContent=marks.length?'':'无结果';go(1)})}
+ q.oninput=function(){clearTimeout(tm);tm=setTimeout(run,200)};
+ q.onkeydown=function(e){if(e.key==='Enter')go(e.shiftKey?-1:1)};$('#next').onclick=function(){go(1)};$('#prev').onclick=function(){go(-1)}});
+})();
+</script></body></html>
