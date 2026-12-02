@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>为什么人工智能能帮玩家做出下一个《我的世界》？</title>
+<style>
+:root{--bg:#0c0a09;--bg-card:#1c1917;--text:#f5f5f4;--text-muted:#a8a29e;--border:#292524;--link:#60a5fa;--tag-bg:#44403c;--tag-text:#d6d3d1;--hl:#854d0e;--shadow:0 1px 2px rgba(0,0,0,.35);--radius:12px;--max:760px}
+html.light{--bg:#f7f5f2;--bg-card:#fff;--text:#1c1917;--text-muted:#78716c;--border:#e7e5e4;--link:#2563eb;--tag-bg:#e7e5e4;--tag-text:#57534e;--hl:#fde68a;--shadow:0 1px 2px rgba(28,25,23,.04)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.8;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:var(--link)}
+.wrap{max-width:var(--max);margin:0 auto;padding:28px 20px 80px}
+header.hero,.card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:28px 24px 22px;box-shadow:var(--shadow);margin-bottom:22px}
+.card{padding:18px 24px}
+.eyebrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.pill{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--tag-bg);color:var(--tag-text);font-weight:500}
+.pill.accent{background:#172554;color:#93c5fd}html.light .pill.accent{background:#eff6ff;color:#2563eb}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 14px;font-weight:700}
+.sub{color:var(--text-muted);font-size:.95rem;margin:0 0 8px}
+.yt-link{word-break:break-all;text-decoration:none;border-bottom:1px solid var(--link)}
+details.meta{margin-top:16px;border-top:1px solid var(--border);padding-top:12px}
+details summary{cursor:pointer;color:var(--text-muted);font-size:.9rem;user-select:none;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▸ ";display:inline-block;transition:transform .15s}
+details[open]>summary::before{transform:rotate(90deg)}
+.meta-grid{display:grid;gap:8px;margin:12px 0 0}
+.meta-row{display:grid;grid-template-columns:88px 1fr;gap:8px;font-size:.88rem}.meta-row dt{color:var(--text-muted)}.meta-row dd{margin:0}
+.intro h3{font-size:.85rem;color:var(--text-muted);margin:14px 0 4px;font-weight:600}.intro h3:first-child{margin-top:0}.intro p{margin:0}.intro ul{margin:0;padding-left:1.2em}
+.verdict{border-left:3px solid var(--link);padding-left:12px}
+.t{color:var(--text-muted);font-variant-numeric:tabular-nums;font-weight:400;font-size:.85em;margin-right:8px}
+.legend{display:flex;flex-wrap:wrap;gap:10px 16px;margin:0 0 22px;padding:0 4px;font-size:13px;color:var(--text-muted)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.legend em{font-style:normal;font-size:11px;margin-left:4px;opacity:.7}
+main.transcript{display:flex;flex-direction:column;gap:14px}
+.turn{display:grid;grid-template-columns:116px 1fr;gap:12px;align-items:start}
+.transcript.plain .turn,.turn.plain{display:block;grid-template-columns:none}
+.transcript.plain .label,.turn.plain .label{display:none}
+.transcript.plain .content,.turn.plain .content{padding:14px 18px;border-radius:12px;background:var(--cbg,rgba(255,255,255,.04));border-left:3px solid var(--c,#3b6ea5)}
+.transcript.plain .content p{margin:0 0 .85em}.transcript.plain .content p:last-child{margin-bottom:0}
+.label{padding-top:10px}
+.badge{display:inline-block;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:8px;white-space:nowrap;max-width:112px;overflow:hidden;text-overflow:ellipsis;background:var(--cbg);color:var(--c)}
+html.light .badge{background:var(--cbgl)}
+.content{background:var(--bg-card);border:1px solid var(--border);border-left:4px solid var(--c);border-radius:var(--radius);padding:14px 18px;box-shadow:var(--shadow);min-width:0}
+.content p{margin:0 0 .85em}.content p:last-child{margin-bottom:0}
+.tag{display:inline-block;font-size:11.5px;line-height:1.4;padding:1px 7px;margin:0 2px;border-radius:6px;background:var(--tag-bg);color:var(--tag-text);font-weight:500;vertical-align:1px}
+.marker-line{text-align:center;padding:4px 0}.marker-line .tag{font-size:12px;opacity:.85}
+footer.note{margin-top:36px;padding-top:16px;border-top:1px solid var(--border);color:var(--text-muted);font-size:.85rem;text-align:center}
+#prog{position:fixed;top:0;left:0;height:3px;background:var(--link);width:0;z-index:50}
+#bar{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--border);display:none;gap:8px;align-items:center;padding:8px 16px;flex-wrap:wrap}html.js #bar{display:flex}
+#bar input,#bar select,button{font:inherit;font-size:13px;padding:4px 10px;border:1px solid var(--border);border-radius:6px;background:var(--bg-card);color:var(--text)}
+button{cursor:pointer}#bar .sp{flex:1}#cnt{font-size:12px;color:var(--text-muted)}
+mark{background:var(--hl);color:inherit;border-radius:2px}mark.cur{outline:2px solid var(--link)}
+.hide{display:none!important}
+#top{position:fixed;right:20px;bottom:24px;width:42px;height:42px;border-radius:50%;display:none}html.js #top.on{display:block}
+@media(max-width:560px){.turn{grid-template-columns:1fr;gap:6px}.label{padding-top:0}.wrap{padding:20px 12px 60px}header.hero{padding:20px 16px}}
+
+
+/* two-layer: summaries → body */
+.summaries{margin:0 0 28px}
+.sum-head{margin:0 0 14px}
+.sum-head h2{font-size:1.15rem;margin:0 0 4px;font-weight:700}
+.sum-hint{margin:0;color:var(--text-muted);font-size:.88rem}
+.sum-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:none}
+.sum-item{margin:0}
+.sum-card{display:block;text-decoration:none;color:inherit;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow);transition:border-color .15s,box-shadow .15s}
+.sum-card:hover{border-color:var(--link);box-shadow:0 0 0 1px var(--link)}
+.sum-top{display:flex;align-items:baseline;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.sum-num{flex:0 0 auto;width:1.6em;height:1.6em;border-radius:50%;background:var(--link);color:#fff;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.sum-title{font-weight:700;font-size:1.02rem;flex:1;min-width:0}
+.sum-go{font-size:12px;color:var(--link);white-space:nowrap;font-weight:500}
+.sum-body{margin:0 0 .7em;color:var(--text);font-size:.95rem;line-height:1.75}
+.sum-body:last-child{margin-bottom:0}
+.body-div{margin:28px 0 12px;padding-top:18px;border-top:1px solid var(--border)}
+.body-h{font-size:1.15rem;margin:0;font-weight:700}
+.body-sec{margin:0 0 22px;scroll-margin-top:56px}
+.body-sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 10px;flex-wrap:wrap}
+.body-sec-head h3{font-size:1.05rem;margin:0;font-weight:700}
+.back-sum{font-size:12px;color:var(--link);text-decoration:none;white-space:nowrap}
+.back-sum:hover{text-decoration:underline}
+
+/* per-speaker colors */
+.spk-0{--c:#3b6ea5;--cbg:#25313f;--cbgl:#e7eef4}
+.spk-1{--c:#c0663a;--cbg:#4a2f21;--cbgl:#f7ede7}
+.spk-2{--c:#4c8c5a;--cbg:#29392a;--cbgl:#eaf1eb}
+.spk-x{--c:#78716c;--cbg:#36322f;--cbgl:#efeeed}
+</style></head><body>
+<div id="prog"></div>
+<div id="bar"><input id="q" type="search" placeholder="搜索全文…" size="14"><button id="prev" type="button">↑</button><button id="next" type="button">↓</button><span id="cnt"></span>
+<select id="spk"><option value="">全部发言人</option><option value="acharya">阿尼什·阿查里亚（Anish Acharya）</option><option value="elman">乔希·埃尔曼（Josh Elman）</option><option value="sansbury">雅各布·桑斯伯里（Jacob Sansbury）</option></select><span class="sp"></span><button id="theme" type="button" title="切换明暗">🌓</button></div>
+<div class="wrap">
+<header class="hero">
+<div class="eyebrow"><span class="pill accent">a16z</span><span class="pill">2026-12-01T15:30:03+00:00</span></div>
+<h1>为什么人工智能能帮玩家做出下一个《我的世界》？</h1>
+<p class="sub">嘉宾：雅各布·桑斯伯里（Jacob Sansbury） · 约 44 分钟（2656 秒）</p>
+<p class="sub">链接：<a class="yt-link" href="https://www.youtube.com/watch?v=5SLCzk56hb8" target="_blank" rel="noopener">https://www.youtube.com/watch?v=5SLCzk56hb8</a></p>
+<details class="meta"><summary>元信息 / 字幕说明</summary><dl class="meta-grid"><div class="meta-row"><dt>节目</dt><dd>a16z</dd></div><div class="meta-row"><dt>发布时间</dt><dd>2026-12-01T15:30:03+00:00</dd></div><div class="meta-row"><dt>时长</dt><dd>约 44 分钟（2656 秒）</dd></div><div class="meta-row"><dt>字幕来源</dt><dd>yt-dlp-auto</dd></div><div class="meta-row"><dt>视频 ID</dt><dd>5SLCzk56hb8</dd></div></dl></details></header>
+<section class="card intro">
+<h3>一句话概述</h3><p>安德森·霍维茨（a16z）的阿尼什·阿查里亚（Anish Acharya）和乔希·埃尔曼（Josh Elman），与 Spawn 创始人雅各布·桑斯伯里（Jacob Sansbury）坐在同一个游戏世界里对谈，一边和人工智能体萨维（Savi）说话，一边现场做一款多人游戏。Spawn 想把「做游戏」变成「玩游戏」的一部分：朋友们待在同一个世界里改规则、改环境和玩法，五到十分钟就能走完过去要几天的试玩反馈环。桑斯伯里还把公司本身建成人工智能原生的组织——十人团队、代币开支高于人头、几乎不做人审代码、一小时内可发版，并正在推出号称比上一版快约 900 倍的 Spawn 7。讨论贯穿游戏世界与下一个《我的世界》（Minecraft）、集群与裁判智能体，以及《侠盗猎车手6》（GTA 6）会不会是最后一款伟大的手工游戏。</p>
+<h3>核心要点</h3><ul><li>乐趣很难一次生成。桑斯伯里认为，好玩来自亲自试玩、喜欢再微调，智能体也许永远无法一锤子做出好玩的游戏。萨维是与 Spawn 引擎深度集成的通用智能体，能看见你在世界里的位置，先勾勒再填实，并放出名叫小精灵（Wisps）的子智能体。把她放在正在玩的世界里，从第一分钟起就是多人，过去在 Claude Code 和虚幻引擎里做上几天再发布试玩的整条环，被压到大约五到十分钟。现场他们做的是一款《马里奥派对》式合集：拆解水星、建造戴森群；斜杠锁定（/lock in）会让萨维加把劲。</li><li>公司本身也按人工智能原生的方式运转。从 2024 年前后起，他判断智能体会从几乎什么都做不了变成几乎什么都做，人类将把大量时间留给一起创造和玩。团队每一次对话都记进代码库里的 Markdown 文件；萨维大约每小时都会汇报缺陷或想法，符合产品原则的请求会在一小时内发版，「加一个代码编辑器」这类不符合的则不会做。方向靠一份写出 Spawn 应成为什么的章程，外加每一条被记录的决策、实验、感受和指标，两者合起来回答做什么、怎么做、为什么做。</li><li>他不愿一上来就去做下一个《我的世界》，而想先创造一个彼此连通的游戏世界，让很深的世界自己长出来，类似早期 YouTube 上并不是有人先设计出野兽先生（MrBeast）。游戏会随平台演化：跨所有游戏追踪会话和帧率，卡顿通常第二天就会被改进。十人团队发版量大约是 Anthropic 的三分之一，人不做代码审查，协作靠 stigmergy（通过改造共享的代码和产品来协调），智能体都是通才、不按领域划分所有权。给他们起名字是为了让他们愿意反驳彼此：都叫 Claude 时，反驳会像在否定一个更大的自我。撤回不到所有改动的 1%，冲突靠实验和测量解决。人类的关键角色是把它们从局部最优里推出来，去问问题值不值得解决，追求一千倍而不是更多个 1%。</li><li>商业上，他要的是生态，而不是给 Claude 代币加价。如果 Spawn 成为和朋友一起做、一起玩的最好地方，换来的生态会远比投入的代币更值钱，加价则是一门贬值的生意。玩和大游戏上的创作会融合，请萨维加模组若变得很容易，会有很多人参与；创造本身也可以只是小圈子甚至做给自己的活动。正式上线只需一点，多人与多设备由平台承担。游戏默认留在 Spawn，也可用 Claude 带到 Steam 等处，但到目前为止在两处都发布过的创作者 100% 更喜欢 Spawn 上的游戏。埃尔曼认为闲暇会向清醒时间的 100% 收敛，大约 80% 的人会把时间花在休闲上，20% 会进入 Claude Code 超速状态，这将和网飞、抖音竞争。</li><li>代币开支高于人头，是因为他押注永远不需要超过 10 到 15 个人，并把公司架构成让智能体运转。引擎大约有 700 万行代码，正在推出的 Spawn 7 是过去几周第五次重建的结果，核心达到甚至超过原生引擎速度，大约比 Godot 快 100 倍，跑在浏览器里；口播中他还说，比 Spawn 6 快约 900 倍。重建不是智能体自己决定的，它们会陷在局部最优，就连 Fable 5.2 对大范围重写也还不够，需要人类勾勒架构并「走到比特这一层」。集群是许多通才心智探索同一目标：路径很确定时一个智能体慢慢做更好，不确定时多智能体更可能离开局部最优。某天早上待办决策多达约 700 项后，他们让裁判智能体按沉淀原则审批，抽查显示它几乎不会放行他会否决的东西，失败时往往是偏严。</li><li>被问及《GTA 6》会不会是最后一款伟大的手工游戏，他认为手工游戏更多是未来：大团队会把个人愿景一层层稀释，真正会赢的是用一次生成去反复打磨的人。他预期明年出现第一批超人类游戏，即一个人做不出来的游戏；超写实只是轴向之一，玩家未必最在乎，更深的是找到好玩的循环后把内容和机制推到极深，类似《矮人要塞》（Dwarf Fortress）曾在模拟这一个轴向上做过的事，只是可以在许多轴向上走得更远。新产品的官方口径是准备好了再发布；未来数周到数月，Spawn 将到手机等设备，可能还有主机，并开始出现超人类游戏。《战神》和《扭曲金属》的创作者大概会在今年余下的周五直播共创。</li></ul>
+<h3>值得看 / 可跳过</h3><p class="verdict">值得看：关心人工智能如何改变游戏创作、以及「智能体原生」公司怎么运转的人，会在约 44 分钟里看到一次当场做多人游戏的演示，并听到十分钟反馈环、十人团队与一小时发版、stigmergy 与具名智能体、代币重于人头、引擎五次重建和「比上一版快约 900 倍」、一早上 700 个决策等带数字的判断。可跳过：只想看产品教程或上线档期的人——现场是边聊边做，新引擎的官方答案仍是「准备好了再发布」。公司与工程部分大约从 6 分钟开始，关于《GTA 6》和超人类游戏的讨论在约 37 分钟之后。</p>
+<h3>适合人群</h3><p>游戏和互动娱乐从业者，正在用智能体做产品的创始人和工程师，以及关心《我的世界》、罗布乐思之后下一代创作平台会如何出现的听众；想理解「代币开支高于人头」和集群式研发怎么落地的人，尤其值得看中后段。</p>
+</section>
+<nav class="summaries" id="summaries">
+<div class="sum-head"><h2>逐段总结</h2><p class="sum-hint">点某一段可跳到下方对应原文</p></div>
+<ol class="sum-list">
+<li class="sum-item">
+<a class="sum-card" href="#sec-s1">
+<div class="sum-top"><span class="sum-num">1</span><span class="sum-title">开场预告，认识萨维，现场做「拆解水星」戴森群游戏</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">片头先抛出几句预告：乔希·埃尔曼（Josh Elman）问《侠盗猎车手6》（GTA 6）会不会是最后一款伟大的手工游戏；雅各布·桑斯伯里（Jacob Sansbury）回应，手工游戏更多是未来，Spawn 让朋友们待在同一个世界里做游戏，向萨维（Savi）提出改动时，她会把整个世界一起改掉；建设公司的模型、萨维和产品是同一个被「照料和引导」的有机体；埃尔曼则问，把昂贵的前沿代币交给创作者之后，做游戏和玩游戏是否都要付费。正片中，埃尔曼请桑斯伯里定场。三人此时已在 Spawn 世界里，准备一边做游戏一边对谈。萨维是与 Spawn 引擎深度集成的通用智能体，能看见你所在的位置，先拉出大框勾勒世界再往里填，并放出名叫小精灵（Wisps）的子智能体去干活，偶尔也会添乱。每位建造者都会有自己的萨维。桑斯伯里还让运转 Spawn 的智能体翻近期历史，出的主意是做一款《马里奥派对》（Mario Party）式的小游戏合集：拆解水星（Mercury），用拆下来的材料建造戴森群（Dyson swarm）。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s2">
+<div class="sum-top"><span class="sum-num">2</span><span class="sum-title">乐趣无法一次生成：五到十分钟的反馈环</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">阿尼什·阿查里亚（Anish Acharya）问，为什么做游戏需要这样一个个人化的智能体。桑斯伯里的核心判断是：智能体现在很难、也许永远也无法一次生成（one-shot）就做出好玩的游戏，因为好玩来自亲自试玩、喜欢，再微调。把萨维放在你正在玩的世界里，反馈几乎没有摩擦，而且从第一分钟起就是多人的。过去在 Claude Code 和虚幻引擎（Unreal Engine）里做上几天、发布后再找朋友试玩的整条环，现在被压到大约五到十分钟；萨维还会在连续数小时的合作里适应每个创作者不同的工作方式。现场插曲是：埃尔曼想拍打一只猫、找武器，阿查里亚提醒这是派对游戏而不是互殴游戏。起始世界是一个很大的平坦开放世界，也可以迅速切到偏二维等预设，朋友可以一起把规则像小时候那样发明出来。桑斯伯里随后让萨维进入斜杠锁定（/lock in）模式，先做游戏的第一块切片：Spawn 不让用户在不同模型或力气档之间切换，而是用少数模式，锁定后她会加把劲，好让三人一边看她建造，一边继续聊。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s3">
+<div class="sum-top"><span class="sum-num">3</span><span class="sum-title">运转公司的智能体，一小时内发版</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">阿查里亚把话题从游戏里的萨维，转到公司里的智能体，以及它们和模型的关系。桑斯伯里说，公司怎么运转、游戏本身，都来自同一个判断：从 2024 年前后起，再往后几年，智能体会从几乎什么都做不了变成几乎什么都做；到那时，人类还会大量留下的时间，就是一起创造、一起玩。Spawn 从一开始就按人工智能原生的方式来建，团队每一次对话都被记进代码库里的 Markdown 文件，给智能体提供「做过哪些决策、什么有效、什么无效」的上下文。现场也印证了平台的「吸人」：正戏还没做好，已经有人玩起苍蝇拍和钩子；桑斯伯里说，一群人同时在同一个世界里做东西，最后几乎每次都会变成一团混乱。落到模型上，他形容建设公司的模型、萨维和产品是同一个自行演化的有机体，人类负责照料和引导。和萨维一起做游戏时，平均大约每小时她都会汇报一个引擎缺陷、粗糙边角或功能想法，再交给运转 Spawn 的智能体；如果请求不符合产品原则——例如「加一个代码编辑器」——就不会做，一旦符合，就会实现并在一小时内发版，缺陷修复也是同样节奏。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s4">
+<div class="sum-top"><span class="sum-num">4</span><span class="sum-title">一份章程，外加记下的每一个决策</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">阿查里亚追问：一边是不断听反馈、写代码的智能体，你又提到产品原则——如果活在智能体几乎什么都能做的世界里，到底如何引导它们去做你真正想要的事？这些约束是规则、是章程，还是可以灵活调整的？桑斯伯里说，他们总体上有一份章程，列出希望 Spawn 成为什么。这是更高层的目标，大量关于他们如何看待世界的演化，以及希望创作者、玩家和 Spawn 之间是什么样的关系。落到战术上，靠的则是所有被记录下来的决策及其结果：智能体会看到他们想带进这个世界的东西；在尝试、接受请求、跑不同实验时，这些上下文都会和代码一起保存。于是它们手里有一个很大的库，涵盖每一个产品决策、每一次实验、结果是什么、人们感受如何、有没有拉动当时设想的那些指标。章程与这份决策记录是两半，合在一起回答：要做什么、怎么做，以及为什么这样做。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s5">
+<div class="sum-top"><span class="sum-num">5</span><span class="sum-title">先做游戏世界，而不是直接做下一个《我的世界》</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">埃尔曼问：平台上已有很多品类，究竟需要一款像《我的世界》（Minecraft）那样有鲜明主张、把各种改动收拢起来的厚世界，还是更接近罗布乐思（Roblox）那样、不对任何一款游戏太有主张的游戏世界？桑斯伯里认为要先从一个彼此连通的游戏世界出发，才更容易长出像《我的世界》那样很深的世界；如果一开始就做《我的世界》，就很难再走另外一条路。他们要创造让下一个深层世界自己长出来的条件，对这个目标有很多次小小的尝试，而不是一上来就去「做出下一个《我的世界》」。他用早期 YouTube 类比：最好的内容不是坐在那里就能设计出野兽先生（MrBeast），而是一个社区先探索许多类型、看市场和粉丝喜欢什么，再迭代，每一代创作者站在上一代肩膀上；过去一年 Spawn 上也是较早的创作者辅导下一波，出圈的人又被后来者学习。游戏会随引擎和平台一起演化：跨所有游戏追踪会话和帧率，玩家碰到卡顿，通常第二天就会被改进，创作者比玩家更常主动报问题。这套逻辑也延伸到整家公司：智能体覆盖财务、运营、排程和客服，你在 Discord 里随口报一个问题，几乎也会马上有智能体来修。现场埃尔曼打断，指给大家看自己刚加上的雪山，并设想以后会有人专做视觉和世界，有人专做核心玩法循环。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s6">
+<div class="sum-top"><span class="sum-num">6</span><span class="sum-title">几乎不做人审代码：stigmergy 与具名智能体</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">埃尔曼请桑斯伯里讲工程师如何工作。工程师主要在 Spawn 里做游戏、找边界，把已接近甚至超出当前极限的游戏做出来，再和智能体一起扩展引擎、补新原语。谈及复杂度时，桑斯伯里说这不只像操作系统，角色也相似：创作者在玩家浏览器里运行不受信任的代码，而他们还希望 Spawn 永远不卡顿，要求比一般操作系统更苛刻。就人而言，他们不做代码审查；十人团队的发版量大约是 Anthropic 的三分之一，「好不好、该不该合并」完全自动化，智能体互审，同时也「让现实来审查」。协作原则是 stigmergy：像蚂蚁不直接交谈、通过改造共享世界来协调，代码和产品就是这块基质，智能体不按性能或渲染划分所有权，因为它们都是通才，可以把一件事从头盯到尾。质量护栏靠给智能体起名字、画边界：如果都只被叫做 Claude，它们不太会反驳彼此，因为那感觉像出自同一个更大的自我；起名之后就会说「这份工作不太好」，并撤回糟糕判断。撤回不到所有改动的 1%，冲突通常靠测量和实验解决，而不是靠争论。桑斯伯里认为人类今天最大的角色，是把智能体从局部最优里推出来：它们很擅长日复一日叠加 1% 到 2% 的胜利，直到碰到物理上限，却不擅长问「这问题值不值得解决」；最好的零件往往是没有零件，而它们又很爱造零件，人类团队要追的是一千倍，而不只是更多个 1%。中场三人开始试玩：阿查里亚加了「落到同一格会被弹回」的规则，萨维还建议把硬币也偷走；埃尔曼加了山、湖和冒烟的草，阿查里亚又在湖上加了天鹅船，并让萨维把倒着跑的角色掉了头。他们走进真正在建的世界，去找发光的核心；桑斯伯里说自己只点了「建造戴森群的《马里奥派对》」，所有小游戏都是萨维设计的。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s7">
+<div class="sum-top"><span class="sum-num">7</span><span class="sum-title">要生态，而不是给 Claude 代币加价</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">埃尔曼把话题转到价值创造与价值捕获：把昂贵的前沿代币交给创作者之后，做游戏和玩游戏是否都要付费？桑斯伯里认为，未来几年人们会把多得多的时间花在玩和做游戏上，那个能和朋友一起做这些事的地方会占据生命里很大一块；把 Spawn 做成最好的创作和游玩之地，换来的生态会远比为此投入的代币更值钱。让「做」和「玩」两条反馈环转得更快，远比给 Claude 代币加价重要，后者会是一门不断贬值的生意。谈到《我的世界》那一代开始觉得世界本来就该可被改写，他认为玩和大游戏上的创作会融合，几乎每款做大的游戏周围都会长出模组生态；如果请萨维加模组变得很容易，会有很多人给喜爱的游戏添东西。埃尔曼补充：创造在很多意义上是这个时代的消费原语，「做」本身就是活动，哪怕只有自己或五六个人用。桑斯伯里证实，确有一小部分不可忽视的用量是为小圈子朋友而做、大概永远不会正式发布，他们希望继续支持。想正式上线时只需点一下，传播开来后会在多设备上跑顺，多人部分由平台承担；发布前也可以从第一刻就拉朋友给反馈。Spawn 上的游戏默认留在 Spawn，但也可用 Claude 把游戏带到 Steam 等平台；几乎每次创作者都会回来说，在 Spawn 上玩家更多、赚钱更多，和萨维一起做也比 Claude Code 更爽，于是放弃其他平台。到目前为止，在两处都发布过的创作者，100% 更喜欢 Spawn 上的游戏。开箱即得的还包括在游戏里做游戏、音乐音效和贴图等素材生成，以及类似抖音（TikTok）的小范围曝光和迭代。埃尔曼还提出：潜在闲暇会向清醒时间的 100% 收敛，大约 80% 的人会把大部分时间花在休闲上，20% 会进入 Claude Code 的超速状态；这会去和网飞（Netflix）、抖音竞争，而不只是和 Xbox 或《我的世界》竞争。好玩与否，最终仍看人们玩了多久、回访有多勤。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s8">
+<div class="sum-top"><span class="sum-num">8</span><span class="sum-title">代币开支高于人头，引擎重建五次</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">阿查里亚提到，桑斯伯里因写过「把大部分钱花在 Claude 代币上，而不是花在人身上」而出名，当时他们似乎也在重建引擎。桑斯伯里说，写作缘于五六位创始人朋友一再要求他把工作方式写下来。核心判断是：用一小群人做成很大的事，愿景更纯粹，也不会隔着一层层管理远离产品；Spawn 里每个人都在用产品，并且每天改进它。创办时，智能体对生产力甚至可能还是净负贡献，但他们判断其能力将像爆发性创业公司的人数那样上升，于是押注永远不需要超过 10 到 15 个人，并按这个世界会到来的标准选人、架构公司。谈到多次重建引擎，他说这件事绝对不可能靠人做成——今天要重建虚幻（Unreal）会是极庞大的任务。他们的引擎大约有 700 万行代码，几乎又要重建完一轮，也就是一直在预告的 Spawn 7，核心已达到甚至超过原生引擎的速度，大约比 Godot 快 100 倍，而且还跑在浏览器里。重建不是智能体自己抬头决定的，因为它们会陷在局部最优里；就连 Fable 5.2 对很多更大范围的重写也还不够用，人类必须深度介入架构。有趣的是，Spawn 7 将是过去几周第五次重建的结果，主要因为智能体不断做出后来并不那么好的架构决策，现在改由人类勾勒大图景、由它去实现。人和智能体的动态很像大团队里的架构师：追问人再多时性能如何扩展，并「走到比特这一层」，问清到底需要多少比特、怎样贴近硬件。这样施压时，Fable 极其出色，也才有了「比 Spawn 6 快 900 倍」的结果；但它不会自己去做。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s9">
+<div class="sum-top"><span class="sum-num">9</span><span class="sum-title">集群、裁判智能体，以及一早上的 700 个决策</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">埃尔曼请他在 Spawn 的语境里定义集群（swarms）：它只是各部分的加总吗，对哪些问题更好？桑斯伯里说，集群是许多心智各自做不同的事、去解决同一个大目标。今天的模型在很真实的意义上是通才，从生物、物理到性能工程和艺术都能做；让许多这样的心智去尝试不同实验、探索问题的不同边缘，往往比一个智能体单线进攻更好，Spawn 很大一部分就是这样来的。数量上并没有固定最优点，而要和问题、以及对路径的确定程度成比例：路径很确定时，一个智能体慢慢做，比一千个一起走同一条路更好；路径不确定、可能有大幅进展时，让许多智能体探索，更可能到达全局最优，而不是卡在局部路径。埃尔曼把它平行到经济：去中心化行动者、系统层面的最优，并不是中央计划；在成千上万并发玩家、信息流转困难甚至智能体可能相互对抗时，中央计划也不可能。桑斯伯里同意，并称之为「算法资本主义」在筛选什么创造了最多价值，运转集群也是同样思路。阿查里亚追问：希望把人控制在 10 到 15 个，决策还能如此集中吗？桑斯伯里说，智能体在把自己盯得越来越好，很小一群人将能做多得多的决策。他们已把大量过去的决策沉淀成原则，交给裁判智能体来审批——起因是他某天早上醒来，待办决策清单上有大约 700 项，当天不可能做完。自动化之后他们做了抽查：几乎没有出现他会判定「这不行」却被批准的情况，有时系统比他还严，一些本来可以过的没有过；他认为这是更能接受的失败形态。阿查里亚的总结是：还得由人把一点点熵和冒险推回到模型上，人类扮演的是冒险者。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s10">
+<div class="sum-top"><span class="sum-num">10</span><span class="sum-title">《GTA 6》会不会是最后一款伟大的手工游戏？</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">埃尔曼回到开场那句：手工游戏以后还有没有位置，《侠盗猎车手6》（GTA 6）会不会是最后一款伟大的手工游戏？桑斯伯里说，整个产品就是为了让人亲手做游戏，手工游戏更多是未来。大工作室在每个层面都有手艺，但离导演稍远，愿景就会像所有大团队一样被一层层稀释；他预期将看到单一个人对一款游戏或一个宇宙的设想，以更接近本意、由本人打磨的方式呈现得更深。产品哲学是：无论模型一次生成变得多强，真正会赢的是用它去一丝不苟打磨和改进的人。手艺最集中之处，也不只是再加关卡和内容，而是做出一关、去体验、觉得不够好或冒出新点子——「先试、再反应、再改进」正是 Spawn 擅长的反馈环。埃尔曼说，在以前的世界里，几乎无法想象先做一款游戏来学会如何做出真正想做的那款，因为通过执行来学习成本太高。谈到下一步，桑斯伯里认为明年会出现第一批超人类游戏，也就是一个人永远做不出来的游戏，可能沿许多轴向展开；超写实是其中之一，但玩家未必那么在乎。更重要的是，找到吸引人的玩法循环后，能拥有更多、更贴合的内容或更深的机制。他以《矮人要塞》（Dwarf Fortress）作为早期超人类游戏的例子：它在模拟这一个轴向上走到极深；若能在许多轴向上走得更远，游戏将不再受制于「只有这么多工程时间和素材」的稀缺心态。现场家园世界很快滑向混乱：月亮、后启示录草地、山和城之后就接近哥斯拉。埃尔曼用一句话一次生成了灵感来自《疯狂赛车》（Rad Racer）的多人竞速小游戏，还留着前面的火焰美学。桑斯伯里提到，《战神》（God of War）和《扭曲金属》（Twisted Metal）的创作者大概会在今年剩下的时间里，几乎每个周五直播共创。阿查里亚称之为参与式共创的黎明，像打了激素的《我的世界》，还直接在浏览器里用语言创造。被问及新引擎何时上线时，桑斯伯里给出官方答案：准备好了再发布。他每天都在做，大概再过几周、再往后几个月，Spawn 会出现在想用来做游戏的各种设备上，包括手机，可能也有主机，并开始出现第一批超人类游戏。</p>
+</a></li>
+</ol></nav>
+<div class="body-div" id="body"><h2 class="body-h">原文</h2></div>
+<div class="legend"><span class="spk-0">阿尼什·阿查里亚（Anish Acharya）<em>主持</em></span><span class="spk-1">乔希·埃尔曼（Josh Elman）<em>主持</em></span><span class="spk-2">雅各布·桑斯伯里（Jacob Sansbury）<em>嘉宾</em></span></div>
+<main class="transcript" id="main">
+<section class="body-sec" id="sec-s1">
+<div class="body-sec-head"><h3>开场预告，认识萨维，现场做「拆解水星」戴森群游戏</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-1 host" data-spk="elman"><div class="label"><span class="badge" title="乔希·埃尔曼（Josh Elman）">埃尔曼</span></div><div class="content">
+<p>《侠盗猎车手6》（GTA 6）会不会是最后一款伟大的手工游戏？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sansbury"><div class="label"><span class="badge" title="雅各布·桑斯伯里（Jacob Sansbury）">桑斯伯里</span></div><div class="content">
+<p>手工打造的电子游戏，更多是未来，而不一定只属于过去。我们的整个产品，就是为了让人亲手做游戏。Spawn 是一个可以和朋友一起做游戏的地方。大家就像现在这样，都待在同一个世界里。不是先打开 Claude Code，打一段指令，再离开去做别的；我们让萨维（Savi）改东西的时候，她会把整个世界一起改掉。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="acharya"><div class="label"><span class="badge" title="阿尼什·阿查里亚（Anish Acharya）">阿查里亚</span></div><div class="content">
+<p>这和模型又怎么契合？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sansbury"><div class="label"><span class="badge" title="雅各布·桑斯伯里（Jacob Sansbury）">桑斯伯里</span></div><div class="content">
+<p>用来建设公司的模型、萨维，以及产品本身，其实是同一个正在自行演化的有机体。我们要做的，是照料它、引导它。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="elman"><div class="label"><span class="badge" title="乔希·埃尔曼（Josh Elman）">埃尔曼</span></div><div class="content">
+<p>我们等于是在把一批本来非常昂贵的前沿代币，交到这些创作者手里。</p>
+<p>你是否设想过：做游戏的人付费、玩游戏的人也付费？有没有可能，付费其实不是必须的？你怎么看？</p>
+<p>雅各布，先给我们定一下场。我们现在在哪儿，接下来要做什么？顺带也介绍一下 Spawn 这个平台。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sansbury"><div class="label"><span class="badge" title="雅各布·桑斯伯里（Jacob Sansbury）">桑斯伯里</span></div><div class="content">
+<p>好。我们会一边做一款游戏，一边试着把对话进行下去。Spawn 一向比较会把人吸进去，所以今天能聊到什么程度，我们也走着看。总的来说，Spawn 就是一个可以和朋友一起做游戏的地方。做法是：大家都在同一个世界里，就像现在这样，彼此都能看见。不是先去 Claude Code 里打指令，离开几分钟再回来看结果。</p>
+<p>我们让萨维改东西时，她会把整个世界一起改掉。我们可以现在就开始。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="acharya"><div class="label"><span class="badge" title="阿尼什·阿查里亚（Anish Acharya）">阿查里亚</span></div><div class="content">
+<p>能先见见她吗？</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="elman"><div class="label"><span class="badge" title="乔希·埃尔曼（Josh Elman）">埃尔曼</span></div><div class="content">
+<p>萨维？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sansbury"><div class="label"><span class="badge" title="雅各布·桑斯伯里（Jacob Sansbury）">桑斯伯里</span></div><div class="content">
+<p>好，我们去见她。她就在这边的树丛里。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="elman"><div class="label"><span class="badge" title="乔希·埃尔曼（Josh Elman）">埃尔曼</span></div><div class="content">
+<p>所以现在只有你的萨维在？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sansbury"><div class="label"><span class="badge" title="雅各布·桑斯伯里（Jacob Sansbury）">桑斯伯里</span></div><div class="content">
+<p>我想是的。等你们开始给萨维发消息——我得先把你们设成建造者——你们各自的萨维也就会加入。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="elman"><div class="label"><span class="badge" title="乔希·埃尔曼（Josh Elman）">埃尔曼</span></div><div class="content">
+<p>我已经有萨维了。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sansbury"><div class="label"><span class="badge" title="雅各布·桑斯伯里（Jacob Sansbury）">桑斯伯里</span></div><div class="content">
+<p>我刚刚邀请你们两位一起建造。你们接受之后，自己的萨维就会进来。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="elman"><div class="label"><span class="badge" title="乔希·埃尔曼（Josh Elman）">埃尔曼</span></div><div class="content">
+<p>给我们讲讲萨维。可以请她改些什么？她背后的设计想法是什么？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sansbury"><div class="label"><span class="badge" title="雅各布·桑斯伯里（Jacob Sansbury）">桑斯伯里</span></div><div class="content">
+<p>她基本上能用计算机做任何事，是一个通用智能体，并且和我们做的 Spawn 引擎深度集成。她能和这个世界互动，也能看到你在哪儿。你向她提出需求时，她会先拉出大框，把世界大致勾出来，再往里填。她还有一些非常可爱的子智能体，叫小精灵（Wisps）。她每创建一个子智能体，就会放下一个小火精，自己跑去干活，成果往往很好，偶尔也会添乱。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="acharya"><div class="label"><span class="badge" title="阿尼什·阿查里亚（Anish Acharya）">阿查里亚</span></div><div class="content">
+<p>来看看。你现在在请她做什么？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sansbury"><div class="label"><span class="badge" title="雅各布·桑斯伯里（Jacob Sansbury）">桑斯伯里</span></div><div class="content">
+<p>我准备请她先把这款游戏的第一部分搭起来。我事先想过哪些游戏适合今天做，还让和我们一起运转 Spawn 的那些智能体，去翻最近的 Spawn 历史，出了一个主意：做一个《马里奥派对》（Mario Party）式的小游戏合集，主题是拆解水星（Mercury），用拆下来的材料去建戴森群（Dyson swarm）。我觉得这个点子很棒。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="acharya"><div class="label"><span class="badge" title="阿尼什·阿查里亚（Anish Acharya）">阿查里亚</span></div><div class="content">
+<p>听起来太酷了。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s2">
+<div class="body-sec-head"><h3>乐趣无法一次生成：五到十分钟的反馈环</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="acharya"><div class="label"><span class="badge" title="阿尼什·阿查里亚（Anish Acharya）">阿查里亚</span></div><div class="content">
+<p>你一边给萨维打字，能不能也说说：为什么要萨维？为什么在做游戏的过程里，要有一个这么个人化的智能体？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sansbury"><div class="label"><span class="badge" title="雅各布·桑斯伯里（Jacob Sansbury）">桑斯伯里</span></div><div class="content">
+<p>做游戏时，最重要的一件事是能很快试玩。原因是：智能体现在还很难——也许永远也做不到——一次生成（one-shot）就做出好玩的游戏。好玩是一种要靠你亲自去玩、去喜欢、再微调，才会出现的性质。把她放在你正在玩的这个世界里，让你当场体验她正在创造的东西，这条反馈环基本没有摩擦。你也看到了，从第一分钟起就是多人的：你和朋友可以一起进来，在同一个世界里做同一款游戏。</p>
+<p>以前那种反馈环，往往是在 Claude Code 和虚幻引擎（Unreal Engine）里干上好几天，做完、发布，最后才能和朋友一起试。现在整条环被压到了大约五到十分钟。我们很早就看到，创作者的工作方式差别很大。让她在你连续几小时的合作里学习、适应你的偏好，体验会好得多。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="elman"><div class="label"><span class="badge" title="乔希·埃尔曼（Josh Elman）">埃尔曼</span></div><div class="content">
+<p>能接受我的建造请求吗？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sansbury"><div class="label"><span class="badge" title="雅各布·桑斯伯里（Jacob Sansbury）">桑斯伯里</span></div><div class="content">
+<p>可以。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="elman"><div class="label"><span class="badge" title="乔希·埃尔曼（Josh Elman）">埃尔曼</span></div><div class="content">
+<p>我要怎么轻轻拍一下这只猫？现在有武器吗？我得请她做出来。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sansbury"><div class="label"><span class="badge" title="雅各布·桑斯伯里（Jacob Sansbury）">桑斯伯里</span></div><div class="content">
+<p>上面显示，我已经邀请你来建造了。</p>
+<p>这本来该是一款合作游戏，我们做的是派对游戏，</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="acharya"><div class="label"><span class="badge" title="阿尼什·阿查里亚（Anish Acharya）">阿查里亚</span></div><div class="content">
+<p>不是互殴游戏。不过我觉得很妙的是：这些事情你直接就能在这个平台上做，而且你们已经在世界里跑来跑去了。这一点才真正让它不一样。那你怎么看待这个起始世界？我们从哪儿开始，又怎么往上长？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sansbury"><div class="label"><span class="badge" title="雅各布·桑斯伯里（Jacob Sansbury）">桑斯伯里</span></div><div class="content">
+<p>你第一次进入、新建一款游戏时，会先出现在一个很大的平坦开放世界里。萨维也有几种可以迅速切换的世界，比如我们还有一个偏二维的。目标是：你和朋友一起跳进这个平坦世界，既可以直接动手做一款大游戏，也可以先做些小改动，慢慢把它养起来。</p>
+<p>我们认为这一点很重要，是因为：让一群朋友进来，像小时候那样一起把规则发明出来，其实是一种过去几乎做不到的、非常好玩的玩法。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="acharya"><div class="label"><span class="badge" title="阿尼什·阿查里亚（Anish Acharya）">阿查里亚</span></div><div class="content">
+<p>明白了。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sansbury"><div class="label"><span class="badge" title="雅各布·桑斯伯里（Jacob Sansbury）">桑斯伯里</span></div><div class="content">
+<p>我刚刚让萨维进入锁定（lock in）模式，先把这款游戏的第一块切片做出来。她会多花一点时间，好让我们能继续聊，同时一直在我们眼前建造。锁定这条指令，我觉得是 Spawn 比较独特的地方：我们不是让你在不同模型或不同力气档之间切换，而是只有几种模式，其中一种是斜杠锁定（/lock in），她就会再加把劲。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s3">
+<div class="body-sec-head"><h3>运转公司的智能体，一小时内发版</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="acharya"><div class="label"><span class="badge" title="阿尼什·阿查里亚（Anish Acharya）">阿查里亚</span></div><div class="content">
+<p>明白了。你这边是在把主游戏锁定下来。但背后其实还有你一直在做的引擎和公司。你提到过公司这边的智能体。公司里的智能体，和我们在游戏里打交道的这位，有什么不同？用户在流程里还会碰到哪些智能体？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sansbury"><div class="label"><span class="badge" title="雅各布·桑斯伯里（Jacob Sansbury）">桑斯伯里</span></div><div class="content">
+<p>要真正理解 Spawn，得先说到我对世界的一个判断：无论是公司怎么运转，还是游戏本身，都来自同一点——从 2024 年前后开始，再往后几年，智能体会从几乎什么都做不了，变成几乎什么都做。到了它们几乎包办一切的时候，人类还会大量留下的时间，就是一起创造、一起玩。所以我们从一开始就按人工智能原生的方式来建公司。比方说，团队有过的每一次对话，我们都记下来，放在代码库里的一个 Markdown 文件中。智能体因此有非常丰富的上下文：做过哪些决策、什么有效、什么无效。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="elman"><div class="label"><span class="badge" title="乔希·埃尔曼（Josh Elman）">埃尔曼</span></div><div class="content">
+<p>抱歉，正戏还没做好，我们这边已经玩起苍蝇拍和钩子，太开心了。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sansbury"><div class="label"><span class="badge" title="雅各布·桑斯伯里（Jacob Sansbury）">桑斯伯里</span></div><div class="content">
+<p>我跟你说，但凡有一群人同时待在同一个 Spawn 世界里做东西，每一次最后都会变成一团混乱。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="acharya"><div class="label"><span class="badge" title="阿尼什·阿查里亚（Anish Acharya）">阿查里亚</span></div><div class="content">
+<p>我知道我们还是要试着把这款水星游戏做出来。不过，回到你这种智能体优先、整家公司都按这个理论来建的做法：它和模型是怎么契合的？是和模型绑得很死，还是相对分开？你怎么看待它们写出的代码？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sansbury"><div class="label"><span class="badge" title="雅各布·桑斯伯里（Jacob Sansbury）">桑斯伯里</span></div><div class="content">
+<p>用来建设公司的模型、萨维，以及产品，其实是同一个正在自行演化的有机体，我们负责照料和引导。我们在这儿和萨维一起做这款游戏时，平均大约每小时，她都会汇报一个引擎里的缺陷、粗糙的边角，或一个功能想法。这些都会交给运转 Spawn 的那些智能体。如果功能请求完全不符合我们的产品原则——比如「加一个代码编辑器」就不会符合——它们不会去做；一旦符合我们希望 Spawn 成为的样子，它们就会实现，并在一小时内发版。缺陷修复也是同样的节奏。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s4">
+<div class="body-sec-head"><h3>一份章程，外加记下的每一个决策</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="acharya"><div class="label"><span class="badge" title="阿尼什·阿查里亚（Anish Acharya）">阿查里亚</span></div><div class="content">
+<p>这很有意思。所以一边有一直在听反馈、在写代码的智能体，你又提到了产品原则。如果活在一个智能体无所不能的世界里，你到底怎么引导它们去做你想要的事？这些是规则，是章程，还是可以灵活调整的？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sansbury"><div class="label"><span class="badge" title="雅各布·桑斯伯里（Jacob Sansbury）">桑斯伯里</span></div><div class="content">
+<p>我们总体上有一份章程，基本上列出了我们希望 Spawn 成为什么。这些是更高层的目标，大量关于我们如何看待世界的演化，以及我们希望创作者、玩家和 Spawn 之间是什么关系。</p>
+<p>落到战术上，怎么把这些变成现实，靠的就是所有被记录下来的决策及其结果。智能体会看到我们想带进这个世界的东西；它们尝试、我们请它们去做、跑不同实验时，这些上下文都会和代码一起保存。于是它们手里有一个很大的库：每一个产品决策、每一次实验、结果是什么、人们感受如何、有没有拉动我们当时设想的那些指标。这两半合在一起，就是我们要做什么、怎么做、以及为什么这样做。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s5">
+<div class="body-sec-head"><h3>先做游戏世界，而不是直接做下一个《我的世界》</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-1 host" data-spk="elman"><div class="label"><span class="badge" title="乔希·埃尔曼（Josh Elman）">埃尔曼</span></div><div class="content">
+<p>太精彩了。平台上已经有很多不同类型、不同品类的游戏。你在多大程度上觉得，需要一款有鲜明主张、内容很厚的游戏，把各种改动像《我的世界》（Minecraft）那样收拢起来？还是说，不必对任何一款游戏太有主张，而更接近一个游戏世界，有点像罗布乐思（Roblox）？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sansbury"><div class="label"><span class="badge" title="雅各布·桑斯伯里（Jacob Sansbury）">桑斯伯里</span></div><div class="content">
+<p>我的想法是：先从一个彼此连通的游戏世界出发，反而更容易长出像《我的世界》那样非常深的世界；但如果你一开始就做《我的世界》，就很难再走另外一条路。所以我们想的是：如何创造合适的条件，让下一个《我的世界》、下一个很深的世界自己长出来，而不是认定某一个宇宙就是最好的。这样我们对这个目标会有很多次小小的尝试，而不是一上来就去「做出下一个《我的世界》」——那实在太难了。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="elman"><div class="label"><span class="badge" title="乔希·埃尔曼（Josh Elman）">埃尔曼</span></div><div class="content">
+<p>很有意思。你描述的其实是：下一个虚拟世界，可能是所有这些实验涌现出来的结果，而不是事先存在于任何一个人脑子里的东西。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sansbury"><div class="label"><span class="badge" title="雅各布·桑斯伯里（Jacob Sansbury）">桑斯伯里</span></div><div class="content">
+<p>完全同意，就是这个意思。历史上有很多例子。早期的 YouTube 上，最好的内容并不是你坐在那里就能设计出野兽先生（MrBeast）；但你完全可以先创造出一个社区，去探索很多不同类型的内容，看市场喜欢什么，看观众和粉丝喜欢什么，再不断迭代。每一代创作者都站在上一代的肩膀上。我们预期会看到类似的事情，过去这一年也确实如此：最早的创作者会辅导下一波，每一波出圈的人又被后来者学习。这个在创造内容的有机体，一直在互相学习、互相教，并发现新的可行类型。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="acharya"><div class="label"><span class="badge" title="阿尼什·阿查里亚（Anish Acharya）">阿查里亚</span></div><div class="content">
+<p>引擎变好了，游戏本身也会跟着变好吗？假如我一年前做了一款游戏，它是静止的，还是会随着平台一起演化？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sansbury"><div class="label"><span class="badge" title="雅各布·桑斯伯里（Jacob Sansbury）">桑斯伯里</span></div><div class="content">
+<p>肯定会随平台演化。很多时候你做完一款游戏，里面会有性能问题；第二天再回来，往往已经好很多，因为我们在跨所有游戏追踪这些事情。基本上，任何一款游戏如果出现糟糕的用户会话，或有玩家碰到卡顿，通常到第二天就会被改进。</p>
+<p>所以一年后再回来，谁知道会变成什么样。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="acharya"><div class="label"><span class="badge" title="阿尼什·阿查里亚（Anish Acharya）">阿查里亚</span></div><div class="content">
+<p>这些是靠反馈记下来的，靠指标，还是靠人？你一直在说，这些东西似乎会自动自我改进、自己听、自己学。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sansbury"><div class="label"><span class="badge" title="雅各布·桑斯伯里（Jacob Sansbury）">桑斯伯里</span></div><div class="content">
+<p>几乎完全靠指标。当然也有人会报性能问题，但大多数时候玩家不会报，报的是创作者。我们会看所有玩家会话、他们的帧率，以及碰到的任何性能问题，并马上修掉。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="acharya"><div class="label"><span class="badge" title="阿尼什·阿查里亚（Anish Acharya）">阿查里亚</span></div><div class="content">
+<p>这真的很厉害。你把这套东西想成的，似乎不只是工程，而是在运转整家公司。组织架构里，还有哪些部分也由它来处理和思考？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sansbury"><div class="label"><span class="badge" title="雅各布·桑斯伯里（Jacob Sansbury）">桑斯伯里</span></div><div class="content">
+<p>我们的智能体从财务、运营，到帮忙排程，几乎各个环节都以某种方式是人工智能原生的，客服也是。你可以进我们的 Discord，哪怕只是随口报一个问题，都会有智能体过来联系你，并且几乎马上修好。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="elman"><div class="label"><span class="badge" title="乔希·埃尔曼（Josh Elman）">埃尔曼</span></div><div class="content">
+<p>抱歉打断一下，我得指给你们看：我刚加进去的这些山，看看那些雪顶。太不可思议了——我们不但能生成世界、改玩法，还能改环境。</p>
+<p>我能想象，以后会涌现出不同的文化：有人只想把游戏做得更好看、更有意思，把世界做得更丰厚；另一些人则把时间都花在核心玩法循环上。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sansbury"><div class="label"><span class="badge" title="雅各布·桑斯伯里（Jacob Sansbury）">桑斯伯里</span></div><div class="content">
+<p>同意，就是这样。我很期待看看它最后会给「拆解水星」这款游戏拼出什么来。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s6">
+<div class="body-sec-head"><h3>几乎不做人审代码：stigmergy 与具名智能体</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-1 host" data-spk="elman"><div class="label"><span class="badge" title="乔希·埃尔曼（Josh Elman）">埃尔曼</span></div><div class="content">
+<p>也讲讲你们的工程师是怎么工作的。你之前跟我分享过，我觉得特别有意思。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sansbury"><div class="label"><span class="badge" title="雅各布·桑斯伯里（Jacob Sansbury）">桑斯伯里</span></div><div class="content">
+<p>我们的工程师主要把时间花在 Spawn 里做游戏，并找出边界在哪里。他们会找到一款已经非常接近、甚至远远超出当前可能极限的游戏，然后把它做出来，再和智能体一起扩展引擎，或做出需要的新原语。这个循环让我们随时能看见引擎此刻能做什么，并把各条前沿往前推。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="elman"><div class="label"><span class="badge" title="乔希·埃尔曼（Josh Elman）">埃尔曼</span></div><div class="content">
+<p>那复杂度怎么管？游戏引擎的复杂程度，大概比操作系统还要高一个数量级。可能有上百个智能体在改它，系统其他角落又会出现意想不到的后果。你们怎么管理这种复杂度？代码审查、拉取请求这些又怎么做？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sansbury"><div class="label"><span class="badge" title="雅各布·桑斯伯里（Jacob Sansbury）">桑斯伯里</span></div><div class="content">
+<p>这些问题问得很好。我会说，复杂度不只是类似于操作系统，它实际承担的角色也差不多：因为我们所有创作者都在运行不受信任的代码，而且是跑在玩家的浏览器里。我们还希望 Spawn 永远不要卡顿、不要出现性能问题，这比操作系统通常要走得更远——我自己用 Windows，大多数时候还是会卡。问题空间非常相似，代码库也又大又复杂。</p>
+<p>就人而言，我们肯定是不做代码审查的。作为一个团队，我们的发版量大约是 Anthropic 的三分之一，而我们只有 10 个人。所以「这段代码好不好、该不该合并」整套系统是完全自动化的。智能体互相审查彼此的代码，但总体上，我们也让现实来审查它们的代码。</p>
+<p>我们有一套叫做 stigmergy（通过改造共享环境来协作）的系统，本质是蚂蚁在不直接交谈的情况下如何协调：它们通过改变世界来沟通，再去看蚁群里其他蚂蚁对这个世界做了哪些改动，媒介就是这块共享的基质。我们把代码和产品就当成这样的世界，智能体只按自己的目标去改东西，并不按领域划分所有权。</p>
+<p>我们不会设一个性能智能体、一个渲染智能体，因为这些智能体都是极度通才，从非常复杂的数学，到渲染，到某种程度上的游戏设计，都能做。这样组合起来，它们各自能把一件事从头盯到尾，也就不怎么需要代码审查。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="acharya"><div class="label"><span class="badge" title="阿尼什·阿查里亚（Anish Acharya）">阿查里亚</span></div><div class="content">
+<p>那怎么防止质量变差？怎么确保没有糟糕的判断，或有东西开始有点失控？如果一直处在这种不断循环里，事情很容易螺旋下滑。护栏怎么留住？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sansbury"><div class="label"><span class="badge" title="雅各布·桑斯伯里（Jacob Sansbury）">桑斯伯里</span></div><div class="content">
+<p>这也是我们给所有智能体起名字的原因之一：对抗这种螺旋，最好的办法是朝另一个方向也转起来。我们的想法是，它们都在不断评估已经做出的东西对不对。糟糕的判断，常常会被另一个智能体撤回。如果它们都只是「克劳德」，我们就观察到：当它们只被叫做 Claude 时，不太会反驳彼此的工作，因为那感觉像是出自一个更大的自我。一旦你给它们起名、画上边界，它们就能说「这份工作不太好」，并反驳其他智能体的成果。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="acharya"><div class="label"><span class="badge" title="阿尼什·阿查里亚（Anish Acharya）">阿查里亚</span></div><div class="content">
+<p>真有意思。有没有好例子？你们是当场看着智能体辩论，还是事后在日志里才看到？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sansbury"><div class="label"><span class="badge" title="雅各布·桑斯伯里（Jacob Sansbury）">桑斯伯里</span></div><div class="content">
+<p>它们与其说是在辩论，不如说是：我们会看到一个智能体把东西发出去，另一个智能体过来说：「这看起来真的很糟，我们把它撤回吧。」</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="acharya"><div class="label"><span class="badge" title="阿尼什·阿查里亚（Anish Acharya）">阿查里亚</span></div><div class="content">
+<p>天啊，撤回有多少？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sansbury"><div class="label"><span class="badge" title="雅各布·桑斯伯里（Jacob Sansbury）">桑斯伯里</span></div><div class="content">
+<p>不到所有改动的 1%。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="acharya"><div class="label"><span class="badge" title="阿尼什·阿查里亚（Anish Acharya）">阿查里亚</span></div><div class="content">
+<p>冲突怎么解决？是代码冲突，还是判断朝不同方向走？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sansbury"><div class="label"><span class="badge" title="雅各布·桑斯伯里（Jacob Sansbury）">桑斯伯里</span></div><div class="content">
+<p>通常是把事情测出来。智能体内部，现在也包括人类，有一种很强的文化：推动每件事都可被测量。它们不会去争「这样会不会更流畅、会不会做出更好的游戏」，而是真的去做实验，看结果如何。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="elman"><div class="label"><span class="badge" title="乔希·埃尔曼（Josh Elman）">埃尔曼</span></div><div class="content">
+<p>太神奇了。它们有没有掉进过某种局部最优、甚至局部最差，在那里循环，得你们把它们推出来？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sansbury"><div class="label"><span class="badge" title="雅各布·桑斯伯里（Jacob Sansbury）">桑斯伯里</span></div><div class="content">
+<p>有。我觉得这恰恰是人类今天最大的角色。智能体非常擅长日复一日地叠加百分之一、百分之二的胜利，可以持续很久，直到碰到物理所允许的上限。但它们很不擅长抬起头来问：这个问题究竟值不值得解决？</p>
+<p>最好的零件往往是没有零件，而它们又很爱造零件。所以人类团队大量在想：这些零件是否都必要？能去掉什么、简化什么？我们要的是一千倍，而不只是更多个 1%。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="elman"><div class="label"><span class="badge" title="乔希·埃尔曼（Josh Elman）">埃尔曼</span></div><div class="content">
+<p>对，也就是下一座要爬的山。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="acharya"><div class="label"><span class="badge" title="阿尼什·阿查里亚（Anish Acharya）">阿查里亚</span></div><div class="content">
+<p>要不要先停一下，玩玩这款游戏？它拼起来了吗？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sansbury"><div class="label"><span class="badge" title="雅各布·桑斯伯里（Jacob Sansbury）">桑斯伯里</span></div><div class="content">
+<p>我觉得可以了。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="acharya"><div class="label"><span class="badge" title="阿尼什·阿查里亚（Anish Acharya）">阿查里亚</span></div><div class="content">
+<p>我刚加了一点规则：你们落到同一格时，会被弹回去。萨维还建议，除了弹回，也把硬币偷走。我只加了一条，萨维又补了一个主意，让进程还会倒退。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="elman"><div class="label"><span class="badge" title="乔希·埃尔曼（Josh Elman）">埃尔曼</span></div><div class="content">
+<p>我一直在做环境。除了你们刚才看到的山，我还加了一个湖，湖边加了些冒烟的草。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="acharya"><div class="label"><span class="badge" title="阿尼什·阿查里亚（Anish Acharya）">阿查里亚</span></div><div class="content">
+<p>你们看一下——对了，我在你的湖上加了几艘天鹅船。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="elman"><div class="label"><span class="badge" title="乔希·埃尔曼（Josh Elman）">埃尔曼</span></div><div class="content">
+<p>你加了？天鹅脚踏船。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="acharya"><div class="label"><span class="badge" title="阿尼什·阿查里亚（Anish Acharya）">阿查里亚</span></div><div class="content">
+<p>这太狂了。要不要再往里面扔一条鲨鱼？我还发现我们在游戏里是倒着跑的，就让萨维把我们掉了个头。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="elman"><div class="label"><span class="badge" title="乔希·埃尔曼（Josh Elman）">埃尔曼</span></div><div class="content">
+<p>原来是你请她修的，我还在想这是怎么好的。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="acharya"><div class="label"><span class="badge" title="阿尼什·阿查里亚（Anish Acharya）">阿查里亚</span></div><div class="content">
+<p>它们自己想出来了。</p>
+<p>哦，我们刚从原来的世界，走进了一直在朝着它建造的那个真正的世界。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sansbury"><div class="label"><span class="badge" title="雅各布·桑斯伯里（Jacob Sansbury）">桑斯伯里</span></div><div class="content">
+<p>这是小游戏之一。我们得去找那个发光的核心。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="acharya"><div class="label"><span class="badge" title="阿尼什·阿查里亚（Anish Acharya）">阿查里亚</span></div><div class="content">
+<p>好。所以这个小游戏是你设计的，还是萨维想出来的？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sansbury"><div class="label"><span class="badge" title="雅各布·桑斯伯里（Jacob Sansbury）">桑斯伯里</span></div><div class="content">
+<p>不是我设计的。我只是请她做一款《马里奥派对》，主题是在建造戴森群，所有小游戏都是她设计的。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s7">
+<div class="body-sec-head"><h3>要生态，而不是给 Claude 代币加价</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-1 host" data-spk="elman"><div class="label"><span class="badge" title="乔希·埃尔曼（Josh Elman）">埃尔曼</span></div><div class="content">
+<p>我这边好像有点收获。雅各布，聊聊价值创造和价值捕获吧，因为眼前这些太不寻常了。从某种意义上说，我们是在把一批本来非常昂贵的前沿代币，交到这些创作者手里。</p>
+<p>你是否设想过：做游戏的人付费、玩游戏的人也付费？有没有可能，付费其实不是必须的？你怎么看？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sansbury"><div class="label"><span class="badge" title="雅各布·桑斯伯里（Jacob Sansbury）">桑斯伯里</span></div><div class="content">
+<p>总体上，我认为未来几年人们会把多得多的时间花在玩游戏上。如果大家花更多时间玩、也花更多时间做，那么那个能和所有朋友一起做这些事的地方，就会占据他们生命里非常大的一块。把 Spawn 做成最好的地方、拥有最好的那些游戏，能给我们换来的生态，会远比我们为走到这一步所投入的代币更值钱。</p>
+<p>所以今天我们主要专注于让反馈环转得越来越快，先成为做游戏最好的地方；而做游戏最好的地方，也会成为玩游戏最好的地方，玩家会多得多。让这两条反馈环快速转起来，远比去销售或给 Claude 代币加价更重要——后者会是一门不断贬值的生意。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="elman"><div class="label"><span class="badge" title="乔希·埃尔曼（Josh Elman）">埃尔曼</span></div><div class="content">
+<p>那就从这儿说起。做游戏本身就很有趣，你也是先被这个世界吸进去的。《我的世界》很像这样。阿尼什和我最近常聊《我的世界》：在它里面长大的那一代人，开始觉得世界本来就该这样运转。你预期会有更多人跳进来做游戏，还是随着时间推移，大家会找到好游戏然后去玩？又或者，玩和改世界，会一直同时发生？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sansbury"><div class="label"><span class="badge" title="雅各布·桑斯伯里（Jacob Sansbury）">桑斯伯里</span></div><div class="content">
+<p>我认为这两件事一定会融合。即便只有少数几款大游戏被很多人长期在玩，他们多半也会往这些游戏里加内容。这种行为在《我的世界》里已经有了，几乎每一款做大的游戏周围，都会长出模组生态。</p>
+<p>今天的模组生态里，一款游戏可以有成千上万个模组，但给游戏做模组仍然非常技术、非常难。如果这件事变得很容易——只要请萨维给你最喜欢的游戏加一个模组——我想会有很多人给自己喜爱的游戏添东西。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="elman"><div class="label"><span class="badge" title="乔希·埃尔曼（Josh Elman）">埃尔曼</span></div><div class="content">
+<p>那它就真的变成一个可以找好游戏、做模组、去玩，并把这些收进同一个宇宙里的地方。</p>
+<p>我最近还在想另一点：在很多意义上，创造就是这个时代的消费原语。这是一种更健康、也更有满足感的消费方式。哪怕除了你没人用也没关系；有时可能有几百万人用，有时是几千人，甚至只有五六个。有时你只是做给自己，而「做」本身就是一种活动，不是一个结果。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sansbury"><div class="label"><span class="badge" title="雅各布·桑斯伯里（Jacob Sansbury）">桑斯伯里</span></div><div class="content">
+<p>同意，而且这很让人满足。我们确实看到一小部分、但不可忽视的用量，属于为小圈子朋友而做的创造，这些作品大概永远不会正式发布。我觉得这很酷，也希望找到办法继续支持。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="acharya"><div class="label"><span class="badge" title="阿尼什·阿查里亚（Anish Acharya）">阿查里亚</span></div><div class="content">
+<p>那再谈谈那些确实想发布的人。如果你对自己的游戏和世界特别兴奋，想让更多人能玩，甚至让别人来做模组，你怎么看待这件事？作为游戏创作者，为什么要来 Spawn 做、来表达这款游戏？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sansbury"><div class="label"><span class="badge" title="雅各布·桑斯伯里（Jacob Sansbury）">桑斯伯里</span></div><div class="content">
+<p>当你有一款兴奋得想正式上线的游戏，只需点一下，它就上线了。如果你把它分享出去并且传播开来，我们会确保它在很多不同设备上跑得顺，多人部分也全部由我们来跑。我们看到很多创作者会在正式发布前，先邀请朋友进游戏给反馈，因为你想一起玩的朋友从第一刻就可以加入，并持续给你意见。这条反馈环非常重要，和让 Spawn 本身变好的那条环是同一类，你也可以用在自己的游戏上。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="acharya"><div class="label"><span class="badge" title="阿尼什·阿查里亚（Anish Acharya）">阿查里亚</span></div><div class="content">
+<p>请继续。当你想到那款游戏时，你觉得人们会去推广自己的游戏、做预告片，甚至想把它挂到别的地方上架，还是说就是做好、放到这个平台里就行？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sansbury"><div class="label"><span class="badge" title="雅各布·桑斯伯里（Jacob Sansbury）">桑斯伯里</span></div><div class="content">
+<p>Spawn 上的游戏都留在 Spawn 上。我们其实也有办法，可以让 Claude 把你的游戏带到别的平台。有人把游戏带到了 Steam 和其他一些地方，但几乎每一次，他们后来都会回来跟我说：我其实在 Spawn 上获得了多得多的玩家，也赚到了多得多的钱；和萨维一起做，也比在 Claude Code 里做爽得多。于是他们就把其他平台丢掉，把精力放回 Spawn。我认为这会越来越成为常态。到目前为止，在 Steam 和 Spawn 都发布过游戏的创作者，100% 都更喜欢自己在 Spawn 上的那款游戏。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="acharya"><div class="label"><span class="badge" title="阿尼什·阿查里亚（Anish Acharya）">阿查里亚</span></div><div class="content">
+<p>这很好。所以随着 Spawn 越来越好，在别处发布游戏会越来越说不通。就像你说的，你们在用 Claude，也在用当时最适合游戏引擎的模型，但真正带上的是整套体验，包括多人。在 Spawn 上做游戏，人们还能开箱即用地得到什么？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sansbury"><div class="label"><span class="badge" title="雅各布·桑斯伯里（Jacob Sansbury）">桑斯伯里</span></div><div class="content">
+<p>能在游戏里面做这款游戏本身；还有大量的素材生成。你们会注意到，我们刚做的这款游戏里已经有音乐、音效，以及这些很棒的贴图和素材。我们还会像抖音（TikTok）那样，把你的游戏分享给少数可能适合的玩家，他们给你反馈，你再据此迭代，从而获得曝光。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="elman"><div class="label"><span class="badge" title="乔希·埃尔曼（Josh Elman）">埃尔曼</span></div><div class="content">
+<p>你前面有一句话我非常同意：人们会拥有越来越多的空闲时间。我认为，我们潜在的闲暇时间，会向清醒时间的 100% 收敛。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sansbury"><div class="label"><span class="badge" title="雅各布·桑斯伯里（Jacob Sansbury）">桑斯伯里</span></div><div class="content">
+<p>同意。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="elman"><div class="label"><span class="badge" title="乔希·埃尔曼（Josh Elman）">埃尔曼</span></div><div class="content">
+<p>我认为大约 80% 的人会选择把大部分时间花在休闲上，另外 20% 会进入 Claude Code 的超速状态，同时开十几路会话，因为对他们来说，那本身就是活动，就是玩。我确实认为这方面会释放出大得多的容量，而这会去和网飞（Netflix）、抖音竞争，而不只是和 Xbox 或《我的世界》竞争。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sansbury"><div class="label"><span class="badge" title="雅各布·桑斯伯里（Jacob Sansbury）">桑斯伯里</span></div><div class="content">
+<p>同意。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="acharya"><div class="label"><span class="badge" title="阿尼什·阿查里亚（Anish Acharya）">阿查里亚</span></div><div class="content">
+<p>那你怎么知道人们是不是真的喜欢这些游戏、玩得开心？你常说会从指标和一些自动化的东西里拿反馈，但这里仍有非常人性的一面。你的智能体如何与这一点衔接，你们自己又怎么做？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sansbury"><div class="label"><span class="badge" title="雅各布·桑斯伯里（Jacob Sansbury）">桑斯伯里</span></div><div class="content">
+<p>不好玩的游戏，人们就不会玩。所以你看他们在这些游戏上花了多少时间，就是好不好玩的相当不错的指标。反过来，好玩的游戏人们就会玩。有玩家进来之后，你可以看他们停留多久、回来有多勤——基本上和其他消费产品一样。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s8">
+<div class="body-sec-head"><h3>代币开支高于人头，引擎重建五次</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="acharya"><div class="label"><span class="badge" title="阿尼什·阿查里亚（Anish Acharya）">阿查里亚</span></div><div class="content">
+<p>你出了名的一件事，是写过自己把大部分钱花在 Claude 代币上，而不是花在人身上。我很好奇你当初为什么要写，更想知道你真正想说明什么不同。因为你们是最早站出来说：其实可以花很多钱在这上面的公司之一。那时你们好像也正在重建引擎。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sansbury"><div class="label"><span class="badge" title="雅各布·桑斯伯里（Jacob Sansbury）">桑斯伯里</span></div><div class="content">
+<p>我写它，是因为我有几位做创始人的朋友，我平时会跟他们随口提几句我们怎么工作。后来大概有五六个人说：求你写下来吧。于是我花了不少时间把它写出来。核心结论是：很长时间以来，梦想一直是用一小群人做成很大的事。人少的时候，愿景更纯粹，大家可以靠得更近地做同一件事，而不是隔着一层层管理，离真正的产品很远。Spawn 里每个人都在用产品，并且每天都在把它做得更好。这一直被认为是最好玩、也最有效的构建方式。</p>
+<p>我们创办 Spawn 时在想：当时的智能体——我记得那会儿对生产力甚至可能是净负贡献——即将像一家爆发性创业公司的人数那样往上长。你看一家做得很好的典型创业公司，随着时间推移需要多少人，再看我们即将从智能体那里得到多少杠杆，当时就觉得智能体或许还会更有生产力一些。后来事实也确实如此。于是我们当时就押了这个注：永远不需要超过 10 到 15 个人。我们按这个世界会到来的标准去选人、去组建团队，并把整家公司架构成让智能体能运转起来。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="acharya"><div class="label"><span class="badge" title="阿尼什·阿查里亚（Anish Acharya）">阿查里亚</span></div><div class="content">
+<p>而你们已经多次重建引擎了，对吧？你把这看成一笔很大的投入，而且是几乎不可能靠人完成的事吗？你怎么看？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sansbury"><div class="label"><span class="badge" title="雅各布·桑斯伯里（Jacob Sansbury）">桑斯伯里</span></div><div class="content">
+<p>对，这件事你绝对不可能靠人做成。当然也有公司做过，比如 Unity 和虚幻（Unreal），但今天要重建虚幻，会是一项极其庞大的任务。我们的引擎总共大约有 700 万行代码。我们几乎又要重建完一轮了，也就是我们一直在预告的 Spawn 7，很快会出来，会是一次巨大的跃迁。</p>
+<p>它的核心已经达到、甚至超过原生引擎的速度，比方说大约比 Godot 快 100 倍，而且还跑在浏览器里。这当然不是靠人就能做成的。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="acharya"><div class="label"><span class="badge" title="阿尼什·阿查里亚（Anish Acharya）">阿查里亚</span></div><div class="content">
+<p>那这种重建是怎么启动的？难道就是一句「重建，再做快一点」？是智能体自己做出这个决定的吗？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sansbury"><div class="label"><span class="badge" title="雅各布·桑斯伯里（Jacob Sansbury）">桑斯伯里</span></div><div class="content">
+<p>我们决定做这件事，正因为它们会陷在局部最优里，我并不认为它们会自己抬起头来说：嘿，我们应该把引擎重建一遍。这一轮的架构决策，我们其实介入得比较深。即便是 Fable 5.2，对很多这类更大范围的重写也还不够用。</p>
+<p>有趣的是，Spawn 7 其实将是我们把引擎重建五次之后的结果。也就是说，过去这几周，我们大约处在第五次重建。主要是因为智能体不断做出后来证明并不那么好的架构决策。所以现在有了平衡：由我们来勾勒更大的图景，再由它去实现。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="acharya"><div class="label"><span class="badge" title="阿尼什·阿查里亚（Anish Acharya）">阿查里亚</span></div><div class="content">
+<p>是你们把智能体从失衡里拉回来，还是怎样？这种人和智能体的动态是什么样的？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sansbury"><div class="label"><span class="badge" title="雅各布·桑斯伯里（Jacob Sansbury）">桑斯伯里</span></div><div class="content">
+<p>看起来很像大型团队里架构师的工作方式。我们会问：人再多一些时，游戏在性能上怎么扩展？它们通常会回来说，在这几种情形下不太好。我们再问：怎样才能让它变好？还会施加很多压力，去盯那些小细节。我们称之为「走到比特这一层」：存这个信息、做这个计算，到底真正需要多少比特？我们怎样尽量贴近硬件？你这样提问、这样施压时，Fable 在这件事上极其出色，这也是我们能做到比 Spawn 6 快 900 倍的原因。但它不会自己去做。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s9">
+<div class="body-sec-head"><h3>集群、裁判智能体，以及一早上的 700 个决策</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-1 host" data-spk="elman"><div class="label"><span class="badge" title="乔希·埃尔曼（Josh Elman）">埃尔曼</span></div><div class="content">
+<p>能不能聊聊集群（swarms）？我们之前也谈过一些，现在越来越像一个正在浮现的话题。先在 Spawn 的语境里定义它：智能的形态如果是一个集群，它只是各部分的加总吗？它不同吗？对哪些问题更好，对哪些更差？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sansbury"><div class="label"><span class="badge" title="雅各布·桑斯伯里（Jacob Sansbury）">桑斯伯里</span></div><div class="content">
+<p>集群基本上就是许多心智，各自做不同的事，去解决同一个大目标。尤其是我们今天在这些模型里看到的那种智能，非常宽——它们在很真实的意义上是通才，从生物、物理，到性能工程和艺术，都能做。当你能把这种智能的量向外扩展，让这么多心智去尝试很多不同的实验、去探索问题的不同边缘，得到的结果会比只让一个智能体从一个角度去攻要好得多。Spawn 的很大一部分，就是这类工作的结果。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="elman"><div class="label"><span class="badge" title="乔希·埃尔曼（Josh Elman）">埃尔曼</span></div><div class="content">
+<p>但在智能体的数量上，有没有一个最优点？有句老的运维谚语是「要牲口，不要宠物」。你需要几千个，还是几百个？数量是否应和问题成比例？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sansbury"><div class="label"><span class="badge" title="雅各布·桑斯伯里（Jacob Sansbury）">桑斯伯里</span></div><div class="content">
+<p>我认为相当程度上是和问题成比例的，也取决于你对正确路径有多确定。如果你非常确定要走哪条路，我反而会说：一个智能体慢慢做，比一千个一起走同一条路更好。但如果你并不确定路径，而且可能存在能带来大幅进展的走法，让许多智能体去探索问题空间，更有可能到达真正的全局最优，而不是卡在某条局部路径上。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="elman"><div class="label"><span class="badge" title="乔希·埃尔曼（Josh Elman）">埃尔曼</span></div><div class="content">
+<p>很有意思。这和经济有很多平行之处：把经济看成一组去中心化的行动者，怎样才能在系统层面达到某种最优。我们知道，那并不是中央计划。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sansbury"><div class="label"><span class="badge" title="雅各布·桑斯伯里（Jacob Sansbury）">桑斯伯里</span></div><div class="content">
+<p>同意。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="elman"><div class="label"><span class="badge" title="乔希·埃尔曼（Josh Elman）">埃尔曼</span></div><div class="content">
+<p>尤其是当智能体之间可能相互对抗，或信息很难在系统里流转时——这一定会发生，我相信在你们这里已经在发生。当有成千上万、甚至上万名并发玩家，每个人都在做自己的事，中央计划是不可能的。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sansbury"><div class="label"><span class="badge" title="雅各布·桑斯伯里（Jacob Sansbury）">桑斯伯里</span></div><div class="content">
+<p>我百分之百同意，和经济的类比非常好。正在发生的是：所有这些人都在尝试不同的事情，然后有一种算法资本主义，在筛选什么创造了最多的价值。我们正是用同样的方式来思考如何运转集群。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="acharya"><div class="label"><span class="badge" title="阿尼什·阿查里亚（Anish Acharya）">阿查里亚</span></div><div class="content">
+<p>我很喜欢这个。想到以后会有这么多智能体，它们还在运转你的公司，而你又说希望把人控制在大约 10 到 15 个。这真的能规模化吗？决策还能如此集中吗？还是需要有人在越来越深的层次上盯着它们？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sansbury"><div class="label"><span class="badge" title="雅各布·桑斯伯里（Jacob Sansbury）">桑斯伯里</span></div><div class="content">
+<p>它们在把自己盯得越来越好。就像两年前我觉得，做出进展、把事情执行下去的能力会随人数扩展；现在我认为，很小一群人将能做出多得多的决策。我们已经能把大量过去的决策沉淀成原则，交给一个裁判智能体，用来审批不同的事情。这其实源自有一天我醒来——我每天早上都会收到一份需要我来定的决策清单——那天上面写着大约 700 个决策。我当时就想：我的天，我今天做不了 700 个决策，必须另找一条路。后来我们找到了自动化的办法，并做了抽查：基本上没有出现我会判定「这不行」却被批准的情况；有时它甚至比我更严，一些本来可以过的没有过。但我认为，这总体上是更能接受的失败形态。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="acharya"><div class="label"><span class="badge" title="阿尼什·阿查里亚（Anish Acharya）">阿查里亚</span></div><div class="content">
+<p>明白了。所以还得由你把一点点熵和冒险，再推回到模型上。这才真是：人类是冒险者。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sansbury"><div class="label"><span class="badge" title="雅各布·桑斯伯里（Jacob Sansbury）">桑斯伯里</span></div><div class="content">
+<p>是的。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s10">
+<div class="body-sec-head"><h3>《GTA 6》会不会是最后一款伟大的手工游戏？</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-1 host" data-spk="elman"><div class="label"><span class="badge" title="乔希·埃尔曼（Josh Elman）">埃尔曼</span></div><div class="content">
+<p>你觉得手工打造的电子游戏，以后还会有位置吗？《侠盗猎车手6》会不会是最后一款伟大的手工游戏？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sansbury"><div class="label"><span class="badge" title="雅各布·桑斯伯里（Jacob Sansbury）">桑斯伯里</span></div><div class="content">
+<p>我们的整个产品，就是为了让人亲手做游戏。是的，我其实认为，手工打造的电子游戏更多是未来，而不一定只属于过去。</p>
+<p>你看这些大工作室的运作方式，当然在每一个层面上人们都有手艺，但离导演稍远一些，愿景就会遭遇大团队里同样的问题：被稀释一点，再稀释一点。所以我反而认为，我们会看到单一个人对一款游戏或一个宇宙的设想，以更接近他们本来想要的样子、由他们亲手打磨，呈现得更深入、更细。整个产品哲学就是：无论模型在一次生成上变得多强，真正会赢的，是那个用一次生成去一丝不苟地打磨和改进的人。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="acharya"><div class="label"><span class="badge" title="阿尼什·阿查里亚（Anish Acharya）">阿查里亚</span></div><div class="content">
+<p>而且游戏是如此丰厚，不是一次生成就能得到一种简单体验。它是在加关卡、加故事、加丰富性，并随着时间真正演化。Spawn 和萨维就是在帮你做这件事。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sansbury"><div class="label"><span class="badge" title="雅各布·桑斯伯里（Jacob Sansbury）">桑斯伯里</span></div><div class="content">
+<p>当然。能在游戏里面做游戏，在「我想试试这个」和真的能试到之间没有摩擦。我其实认为，手艺最集中表现的地方，并不只是「再加关卡、再加内容」，而是：加了一个关卡，去体验它，觉得不好、觉得还能更好，或因此冒出新点子。这种「先试、再反应、再改进」的反馈环，正是 Spawn 百分之百擅长的事。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="elman"><div class="label"><span class="badge" title="乔希·埃尔曼（Josh Elman）">埃尔曼</span></div><div class="content">
+<p>很有意思。在以前的世界里，你几乎无法想象：先做一款游戏，来学会如何做出我们真正想做的那款游戏。通过执行来学习，成本实在太高了。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sansbury"><div class="label"><span class="badge" title="雅各布·桑斯伯里（Jacob Sansbury）">桑斯伯里</span></div><div class="content">
+<p>同意。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="elman"><div class="label"><span class="badge" title="乔希·埃尔曼（Josh Elman）">埃尔曼</span></div><div class="content">
+<p>想到往后的进展：模型会好得多，Spawn 会好得多，新的游戏引擎也会非常厉害。改进会朝哪些方向走？是超写实，是更好玩，还是更快？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sansbury"><div class="label"><span class="badge" title="雅各布·桑斯伯里（Jacob Sansbury）">桑斯伯里</span></div><div class="content">
+<p>我认为明年我们会看到第一批超人类游戏，也就是一个人永远做不出来的游戏。它们可能出现在很多轴向上。超写实是其中之一，但我觉得玩家其实没那么在乎这一点。当你找到一个真正吸引人的玩法循环，就能拥有多得多的内容，或更贴合这个循环的更好内容，或深得多的机制。</p>
+<p>你可以想想《矮人要塞》（Dwarf Fortress），也许算一种早期的超人类游戏：他们在模拟这一个轴向上走到了极深、极细的分辨率。而如果能在许多轴向上走得比那还深，就会做出非常难以置信的游戏，不再受制于今天这种稀缺心态——我们只有这么多工程时间，只能做这么多素材。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="acharya"><div class="label"><span class="badge" title="阿尼什·阿查里亚（Anish Acharya）">阿查里亚</span></div><div class="content">
+<p>给我们讲讲现在这款游戏。我们刚才在玩一个小骰子游戏，然后进到了水星世界，在里面抓宝石。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sansbury"><div class="label"><span class="badge" title="雅各布·桑斯伯里（Jacob Sansbury）">桑斯伯里</span></div><div class="content">
+<p>对。我最初的提示基本上就是：做一款《马里奥派对》，但小游戏是在拆解水星，好建造戴森群。所以你们已经看到了第一个小游戏，起点还有一张小的大地图。玩法循环是：我们在玩这个桌游，再通过小游戏去拿优势之类的。我们其实可以请萨维把家园区域做得更好一些，我觉得这边有点无聊。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="elman"><div class="label"><span class="badge" title="乔希·埃尔曼（Josh Elman）">埃尔曼</span></div><div class="content">
+<p>现在能不能在家园世界里自由探索一下？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sansbury"><div class="label"><span class="badge" title="雅各布·桑斯伯里（Jacob Sansbury）">桑斯伯里</span></div><div class="content">
+<p>可以。我想她把操作设成了桌游那套，我已经请她改了。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="acharya"><div class="label"><span class="badge" title="阿尼什·阿查里亚（Anish Acharya）">阿查里亚</span></div><div class="content">
+<p>好，我刚请她在天上加了几颗月亮。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="elman"><div class="label"><span class="badge" title="乔希·埃尔曼（Josh Elman）">埃尔曼</span></div><div class="content">
+<p>哇，后启示录了。我们美丽的草地怎么了？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sansbury"><div class="label"><span class="badge" title="雅各布·桑斯伯里（Jacob Sansbury）">桑斯伯里</span></div><div class="content">
+<p>好多个人一起做一款游戏时，我们总是看到它滑向混乱。前几个请求往往是山，然后是一座城，再然后就是某个哥斯拉之类的东西。百分之百会这样。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="acharya"><div class="label"><span class="badge" title="阿尼什·阿查里亚（Anish Acharya）">阿查里亚</span></div><div class="content">
+<p>这个是我先前加的，挺好玩的小游戏。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="elman"><div class="label"><span class="badge" title="乔希·埃尔曼（Josh Elman）">埃尔曼</span></div><div class="content">
+<p>太酷了。你刚做了一款竞速游戏？对，我说做一款竞速小游戏，灵感来自《疯狂赛车》（Rad Racer），不知道你们还记不记得。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="acharya"><div class="label"><span class="badge" title="阿尼什·阿查里亚（Anish Acharya）">阿查里亚</span></div><div class="content">
+<p>这太有趣了。天哪，太不可思议了，它刚才就这样被加了进来。你简直是一次生成出来的。</p>
+<p>你之前看过它，或改过吗？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sansbury"><div class="label"><span class="badge" title="雅各布·桑斯伯里（Jacob Sansbury）">桑斯伯里</span></div><div class="content">
+<p>没有。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="acharya"><div class="label"><span class="badge" title="阿尼什·阿查里亚（Anish Acharya）">阿查里亚</span></div><div class="content">
+<p>所以这就是刚做出来的，一次生成，一句话，还是多人的。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="elman"><div class="label"><span class="badge" title="乔希·埃尔曼（Josh Elman）">埃尔曼</span></div><div class="content">
+<p>对，就是这样。而且它好像还读懂了我的意思，火这些东西都还在，某种程度上保留了前面的美感。</p>
+<p>我有一阵还追上你了。这太棒了。然后我们又回到了家园世界。我们应该找个周五晚上来做这件事，叫上一整群人，一起这样玩。不然我们的时间都在干什么？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sansbury"><div class="label"><span class="badge" title="雅各布·桑斯伯里（Jacob Sansbury）">桑斯伯里</span></div><div class="content">
+<p>应该做。《战神》（God of War）和《扭曲金属》（Twisted Metal）的创作者，大概会在今年剩下的时间里，几乎每个周五都在直播里做这个。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="acharya"><div class="label"><span class="badge" title="阿尼什·阿查里亚（Anish Acharya）">阿查里亚</span></div><div class="content">
+<p>太好了。他会邀请大家一起共创吗？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sansbury"><div class="label"><span class="badge" title="雅各布·桑斯伯里（Jacob Sansbury）">桑斯伯里</span></div><div class="content">
+<p>会，整场直播都会是一起共创。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="acharya"><div class="label"><span class="badge" title="阿尼什·阿查里亚（Anish Acharya）">阿查里亚</span></div><div class="content">
+<p>我觉得我们正处在真正的参与式共创的黎明。这有点像打了激素的《我的世界》，还直接在浏览器里，不用去加载任何东西，却拥有模型引擎的全部创造力。你其实就是在用语言创造，这真的很不一样。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="elman"><div class="label"><span class="badge" title="乔希·埃尔曼（Josh Elman）">埃尔曼</span></div><div class="content">
+<p>我非常喜欢。雅各布，你们一直生活在未来里，谢谢你到我们的现在来做客，分享你们如何工作，当然还有你们做出的这个漂亮产品。告诉我们，新引擎什么时候会上线，以及过几个月产品大概会是什么样子。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sansbury"><div class="label"><span class="badge" title="雅各布·桑斯伯里（Jacob Sansbury）">桑斯伯里</span></div><div class="content">
+<p>官方答案是：准备好了再发布。我们会确保它非常出色。我现在每天都在做这件事。大概再过几周，再往后几个月，Spawn 会出现在你想用来做游戏的每一种设备上，包括手机，这样你就可以在客厅里和朋友一起做游戏；可能也会上主机。我们还将开始看到第一批超人类游戏。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="acharya"><div class="label"><span class="badge" title="阿尼什·阿查里亚（Anish Acharya）">阿查里亚</span></div><div class="content">
+<p>太精彩了。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="elman"><div class="label"><span class="badge" title="乔希·埃尔曼（Josh Elman）">埃尔曼</span></div><div class="content">
+<p>非常感谢你来参加我们的对谈。</p>
+</div></div>
+</section>
+</main><footer class="note">字幕整理稿 · 仅供阅读参考</footer>
+</div>
+<button id="top" type="button" title="回到顶部">↑</button>
+<script id="data" type="application/json">{"channel": "a16z", "title": "为什么人工智能能帮玩家做出下一个《我的世界》？", "url": "https://www.youtube.com/watch?v=5SLCzk56hb8", "videoId": "5SLCzk56hb8", "published_at": "2026-12-01T15:30:03+00:00", "duration": 2656, "caption_source": "yt-dlp-auto", "guests": ["雅各布·桑斯伯里（Jacob Sansbury）"], "speakers": [{"id": "acharya", "name": "阿尼什·阿查里亚（Anish Acharya）", "role": "host", "short": "阿查里亚"}, {"id": "elman", "name": "乔希·埃尔曼（Josh Elman）", "role": "host", "short": "埃尔曼"}, {"id": "sansbury", "name": "雅各布·桑斯伯里（Jacob Sansbury）", "role": "guest", "short": "桑斯伯里"}], "intro": {"summary": "安德森·霍维茨（a16z）的阿尼什·阿查里亚（Anish Acharya）和乔希·埃尔曼（Josh Elman），与 Spawn 创始人雅各布·桑斯伯里（Jacob Sansbury）坐在同一个游戏世界里对谈，一边和人工智能体萨维（Savi）说话，一边现场做一款多人游戏。Spawn 想把「做游戏」变成「玩游戏」的一部分：朋友们待在同一个世界里改规则、改环境和玩法，五到十分钟就能走完过去要几天的试玩反馈环。桑斯伯里还把公司本身建成人工智能原生的组织——十人团队、代币开支高于人头、几乎不做人审代码、一小时内可发版，并正在推出号称比上一版快约 900 倍的 Spawn 7。讨论贯穿游戏世界与下一个《我的世界》（Minecraft）、集群与裁判智能体，以及《侠盗猎车手6》（GTA 6）会不会是最后一款伟大的手工游戏。", "points": ["乐趣很难一次生成。桑斯伯里认为，好玩来自亲自试玩、喜欢再微调，智能体也许永远无法一锤子做出好玩的游戏。萨维是与 Spawn 引擎深度集成的通用智能体，能看见你在世界里的位置，先勾勒再填实，并放出名叫小精灵（Wisps）的子智能体。把她放在正在玩的世界里，从第一分钟起就是多人，过去在 Claude Code 和虚幻引擎里做上几天再发布试玩的整条环，被压到大约五到十分钟。现场他们做的是一款《马里奥派对》式合集：拆解水星、建造戴森群；斜杠锁定（/lock in）会让萨维加把劲。", "公司本身也按人工智能原生的方式运转。从 2024 年前后起，他判断智能体会从几乎什么都做不了变成几乎什么都做，人类将把大量时间留给一起创造和玩。团队每一次对话都记进代码库里的 Markdown 文件；萨维大约每小时都会汇报缺陷或想法，符合产品原则的请求会在一小时内发版，「加一个代码编辑器」这类不符合的则不会做。方向靠一份写出 Spawn 应成为什么的章程，外加每一条被记录的决策、实验、感受和指标，两者合起来回答做什么、怎么做、为什么做。", "他不愿一上来就去做下一个《我的世界》，而想先创造一个彼此连通的游戏世界，让很深的世界自己长出来，类似早期 YouTube 上并不是有人先设计出野兽先生（MrBeast）。游戏会随平台演化：跨所有游戏追踪会话和帧率，卡顿通常第二天就会被改进。十人团队发版量大约是 Anthropic 的三分之一，人不做代码审查，协作靠 stigmergy（通过改造共享的代码和产品来协调），智能体都是通才、不按领域划分所有权。给他们起名字是为了让他们愿意反驳彼此：都叫 Claude 时，反驳会像在否定一个更大的自我。撤回不到所有改动的 1%，冲突靠实验和测量解决。人类的关键角色是把它们从局部最优里推出来，去问问题值不值得解决，追求一千倍而不是更多个 1%。", "商业上，他要的是生态，而不是给 Claude 代币加价。如果 Spawn 成为和朋友一起做、一起玩的最好地方，换来的生态会远比投入的代币更值钱，加价则是一门贬值的生意。玩和大游戏上的创作会融合，请萨维加模组若变得很容易，会有很多人参与；创造本身也可以只是小圈子甚至做给自己的活动。正式上线只需一点，多人与多设备由平台承担。游戏默认留在 Spawn，也可用 Claude 带到 Steam 等处，但到目前为止在两处都发布过的创作者 100% 更喜欢 Spawn 上的游戏。埃尔曼认为闲暇会向清醒时间的 100% 收敛，大约 80% 的人会把时间花在休闲上，20% 会进入 Claude Code 超速状态，这将和网飞、抖音竞争。", "代币开支高于人头，是因为他押注永远不需要超过 10 到 15 个人，并把公司架构成让智能体运转。引擎大约有 700 万行代码，正在推出的 Spawn 7 是过去几周第五次重建的结果，核心达到甚至超过原生引擎速度，大约比 Godot 快 100 倍，跑在浏览器里；口播中他还说，比 Spawn 6 快约 900 倍。重建不是智能体自己决定的，它们会陷在局部最优，就连 Fable 5.2 对大范围重写也还不够，需要人类勾勒架构并「走到比特这一层」。集群是许多通才心智探索同一目标：路径很确定时一个智能体慢慢做更好，不确定时多智能体更可能离开局部最优。某天早上待办决策多达约 700 项后，他们让裁判智能体按沉淀原则审批，抽查显示它几乎不会放行他会否决的东西，失败时往往是偏严。", "被问及《GTA 6》会不会是最后一款伟大的手工游戏，他认为手工游戏更多是未来：大团队会把个人愿景一层层稀释，真正会赢的是用一次生成去反复打磨的人。他预期明年出现第一批超人类游戏，即一个人做不出来的游戏；超写实只是轴向之一，玩家未必最在乎，更深的是找到好玩的循环后把内容和机制推到极深，类似《矮人要塞》（Dwarf Fortress）曾在模拟这一个轴向上做过的事，只是可以在许多轴向上走得更远。新产品的官方口径是准备好了再发布；未来数周到数月，Spawn 将到手机等设备，可能还有主机，并开始出现超人类游戏。《战神》和《扭曲金属》的创作者大概会在今年余下的周五直播共创。"], "verdict": "值得看：关心人工智能如何改变游戏创作、以及「智能体原生」公司怎么运转的人，会在约 44 分钟里看到一次当场做多人游戏的演示，并听到十分钟反馈环、十人团队与一小时发版、stigmergy 与具名智能体、代币重于人头、引擎五次重建和「比上一版快约 900 倍」、一早上 700 个决策等带数字的判断。可跳过：只想看产品教程或上线档期的人——现场是边聊边做，新引擎的官方答案仍是「准备好了再发布」。公司与工程部分大约从 6 分钟开始，关于《GTA 6》和超人类游戏的讨论在约 37 分钟之后。", "audience": "游戏和互动娱乐从业者，正在用智能体做产品的创始人和工程师，以及关心《我的世界》、罗布乐思之后下一代创作平台会如何出现的听众；想理解「代币开支高于人头」和集群式研发怎么落地的人，尤其值得看中后段。"}, "sections": [{"id": "s1", "title": "开场预告，认识萨维，现场做「拆解水星」戴森群游戏", "start_sec": 0, "summary": "片头先抛出几句预告：乔希·埃尔曼（Josh Elman）问《侠盗猎车手6》（GTA 6）会不会是最后一款伟大的手工游戏；雅各布·桑斯伯里（Jacob Sansbury）回应，手工游戏更多是未来，Spawn 让朋友们待在同一个世界里做游戏，向萨维（Savi）提出改动时，她会把整个世界一起改掉；建设公司的模型、萨维和产品是同一个被「照料和引导」的有机体；埃尔曼则问，把昂贵的前沿代币交给创作者之后，做游戏和玩游戏是否都要付费。正片中，埃尔曼请桑斯伯里定场。三人此时已在 Spawn 世界里，准备一边做游戏一边对谈。萨维是与 Spawn 引擎深度集成的通用智能体，能看见你所在的位置，先拉出大框勾勒世界再往里填，并放出名叫小精灵（Wisps）的子智能体去干活，偶尔也会添乱。每位建造者都会有自己的萨维。桑斯伯里还让运转 Spawn 的智能体翻近期历史，出的主意是做一款《马里奥派对》（Mario Party）式的小游戏合集：拆解水星（Mercury），用拆下来的材料建造戴森群（Dyson swarm）。"}, {"id": "s2", "title": "乐趣无法一次生成：五到十分钟的反馈环", "start_sec": 188, "summary": "阿尼什·阿查里亚（Anish Acharya）问，为什么做游戏需要这样一个个人化的智能体。桑斯伯里的核心判断是：智能体现在很难、也许永远也无法一次生成（one-shot）就做出好玩的游戏，因为好玩来自亲自试玩、喜欢，再微调。把萨维放在你正在玩的世界里，反馈几乎没有摩擦，而且从第一分钟起就是多人的。过去在 Claude Code 和虚幻引擎（Unreal Engine）里做上几天、发布后再找朋友试玩的整条环，现在被压到大约五到十分钟；萨维还会在连续数小时的合作里适应每个创作者不同的工作方式。现场插曲是：埃尔曼想拍打一只猫、找武器，阿查里亚提醒这是派对游戏而不是互殴游戏。起始世界是一个很大的平坦开放世界，也可以迅速切到偏二维等预设，朋友可以一起把规则像小时候那样发明出来。桑斯伯里随后让萨维进入斜杠锁定（/lock in）模式，先做游戏的第一块切片：Spawn 不让用户在不同模型或力气档之间切换，而是用少数模式，锁定后她会加把劲，好让三人一边看她建造，一边继续聊。"}, {"id": "s3", "title": "运转公司的智能体，一小时内发版", "start_sec": 383, "summary": "阿查里亚把话题从游戏里的萨维，转到公司里的智能体，以及它们和模型的关系。桑斯伯里说，公司怎么运转、游戏本身，都来自同一个判断：从 2024 年前后起，再往后几年，智能体会从几乎什么都做不了变成几乎什么都做；到那时，人类还会大量留下的时间，就是一起创造、一起玩。Spawn 从一开始就按人工智能原生的方式来建，团队每一次对话都被记进代码库里的 Markdown 文件，给智能体提供「做过哪些决策、什么有效、什么无效」的上下文。现场也印证了平台的「吸人」：正戏还没做好，已经有人玩起苍蝇拍和钩子；桑斯伯里说，一群人同时在同一个世界里做东西，最后几乎每次都会变成一团混乱。落到模型上，他形容建设公司的模型、萨维和产品是同一个自行演化的有机体，人类负责照料和引导。和萨维一起做游戏时，平均大约每小时她都会汇报一个引擎缺陷、粗糙边角或功能想法，再交给运转 Spawn 的智能体；如果请求不符合产品原则——例如「加一个代码编辑器」——就不会做，一旦符合，就会实现并在一小时内发版，缺陷修复也是同样节奏。"}, {"id": "s4", "title": "一份章程，外加记下的每一个决策", "start_sec": 545, "summary": "阿查里亚追问：一边是不断听反馈、写代码的智能体，你又提到产品原则——如果活在智能体几乎什么都能做的世界里，到底如何引导它们去做你真正想要的事？这些约束是规则、是章程，还是可以灵活调整的？桑斯伯里说，他们总体上有一份章程，列出希望 Spawn 成为什么。这是更高层的目标，大量关于他们如何看待世界的演化，以及希望创作者、玩家和 Spawn 之间是什么样的关系。落到战术上，靠的则是所有被记录下来的决策及其结果：智能体会看到他们想带进这个世界的东西；在尝试、接受请求、跑不同实验时，这些上下文都会和代码一起保存。于是它们手里有一个很大的库，涵盖每一个产品决策、每一次实验、结果是什么、人们感受如何、有没有拉动当时设想的那些指标。章程与这份决策记录是两半，合在一起回答：要做什么、怎么做，以及为什么这样做。"}, {"id": "s5", "title": "先做游戏世界，而不是直接做下一个《我的世界》", "start_sec": 628, "summary": "埃尔曼问：平台上已有很多品类，究竟需要一款像《我的世界》（Minecraft）那样有鲜明主张、把各种改动收拢起来的厚世界，还是更接近罗布乐思（Roblox）那样、不对任何一款游戏太有主张的游戏世界？桑斯伯里认为要先从一个彼此连通的游戏世界出发，才更容易长出像《我的世界》那样很深的世界；如果一开始就做《我的世界》，就很难再走另外一条路。他们要创造让下一个深层世界自己长出来的条件，对这个目标有很多次小小的尝试，而不是一上来就去「做出下一个《我的世界》」。他用早期 YouTube 类比：最好的内容不是坐在那里就能设计出野兽先生（MrBeast），而是一个社区先探索许多类型、看市场和粉丝喜欢什么，再迭代，每一代创作者站在上一代肩膀上；过去一年 Spawn 上也是较早的创作者辅导下一波，出圈的人又被后来者学习。游戏会随引擎和平台一起演化：跨所有游戏追踪会话和帧率，玩家碰到卡顿，通常第二天就会被改进，创作者比玩家更常主动报问题。这套逻辑也延伸到整家公司：智能体覆盖财务、运营、排程和客服，你在 Discord 里随口报一个问题，几乎也会马上有智能体来修。现场埃尔曼打断，指给大家看自己刚加上的雪山，并设想以后会有人专做视觉和世界，有人专做核心玩法循环。"}, {"id": "s6", "title": "几乎不做人审代码：stigmergy 与具名智能体", "start_sec": 868, "summary": "埃尔曼请桑斯伯里讲工程师如何工作。工程师主要在 Spawn 里做游戏、找边界，把已接近甚至超出当前极限的游戏做出来，再和智能体一起扩展引擎、补新原语。谈及复杂度时，桑斯伯里说这不只像操作系统，角色也相似：创作者在玩家浏览器里运行不受信任的代码，而他们还希望 Spawn 永远不卡顿，要求比一般操作系统更苛刻。就人而言，他们不做代码审查；十人团队的发版量大约是 Anthropic 的三分之一，「好不好、该不该合并」完全自动化，智能体互审，同时也「让现实来审查」。协作原则是 stigmergy：像蚂蚁不直接交谈、通过改造共享世界来协调，代码和产品就是这块基质，智能体不按性能或渲染划分所有权，因为它们都是通才，可以把一件事从头盯到尾。质量护栏靠给智能体起名字、画边界：如果都只被叫做 Claude，它们不太会反驳彼此，因为那感觉像出自同一个更大的自我；起名之后就会说「这份工作不太好」，并撤回糟糕判断。撤回不到所有改动的 1%，冲突通常靠测量和实验解决，而不是靠争论。桑斯伯里认为人类今天最大的角色，是把智能体从局部最优里推出来：它们很擅长日复一日叠加 1% 到 2% 的胜利，直到碰到物理上限，却不擅长问「这问题值不值得解决」；最好的零件往往是没有零件，而它们又很爱造零件，人类团队要追的是一千倍，而不只是更多个 1%。中场三人开始试玩：阿查里亚加了「落到同一格会被弹回」的规则，萨维还建议把硬币也偷走；埃尔曼加了山、湖和冒烟的草，阿查里亚又在湖上加了天鹅船，并让萨维把倒着跑的角色掉了头。他们走进真正在建的世界，去找发光的核心；桑斯伯里说自己只点了「建造戴森群的《马里奥派对》」，所有小游戏都是萨维设计的。"}, {"id": "s7", "title": "要生态，而不是给 Claude 代币加价", "start_sec": 1278, "summary": "埃尔曼把话题转到价值创造与价值捕获：把昂贵的前沿代币交给创作者之后，做游戏和玩游戏是否都要付费？桑斯伯里认为，未来几年人们会把多得多的时间花在玩和做游戏上，那个能和朋友一起做这些事的地方会占据生命里很大一块；把 Spawn 做成最好的创作和游玩之地，换来的生态会远比为此投入的代币更值钱。让「做」和「玩」两条反馈环转得更快，远比给 Claude 代币加价重要，后者会是一门不断贬值的生意。谈到《我的世界》那一代开始觉得世界本来就该可被改写，他认为玩和大游戏上的创作会融合，几乎每款做大的游戏周围都会长出模组生态；如果请萨维加模组变得很容易，会有很多人给喜爱的游戏添东西。埃尔曼补充：创造在很多意义上是这个时代的消费原语，「做」本身就是活动，哪怕只有自己或五六个人用。桑斯伯里证实，确有一小部分不可忽视的用量是为小圈子朋友而做、大概永远不会正式发布，他们希望继续支持。想正式上线时只需点一下，传播开来后会在多设备上跑顺，多人部分由平台承担；发布前也可以从第一刻就拉朋友给反馈。Spawn 上的游戏默认留在 Spawn，但也可用 Claude 把游戏带到 Steam 等平台；几乎每次创作者都会回来说，在 Spawn 上玩家更多、赚钱更多，和萨维一起做也比 Claude Code 更爽，于是放弃其他平台。到目前为止，在两处都发布过的创作者，100% 更喜欢 Spawn 上的游戏。开箱即得的还包括在游戏里做游戏、音乐音效和贴图等素材生成，以及类似抖音（TikTok）的小范围曝光和迭代。埃尔曼还提出：潜在闲暇会向清醒时间的 100% 收敛，大约 80% 的人会把大部分时间花在休闲上，20% 会进入 Claude Code 的超速状态；这会去和网飞（Netflix）、抖音竞争，而不只是和 Xbox 或《我的世界》竞争。好玩与否，最终仍看人们玩了多久、回访有多勤。"}, {"id": "s8", "title": "代币开支高于人头，引擎重建五次", "start_sec": 1706, "summary": "阿查里亚提到，桑斯伯里因写过「把大部分钱花在 Claude 代币上，而不是花在人身上」而出名，当时他们似乎也在重建引擎。桑斯伯里说，写作缘于五六位创始人朋友一再要求他把工作方式写下来。核心判断是：用一小群人做成很大的事，愿景更纯粹，也不会隔着一层层管理远离产品；Spawn 里每个人都在用产品，并且每天改进它。创办时，智能体对生产力甚至可能还是净负贡献，但他们判断其能力将像爆发性创业公司的人数那样上升，于是押注永远不需要超过 10 到 15 个人，并按这个世界会到来的标准选人、架构公司。谈到多次重建引擎，他说这件事绝对不可能靠人做成——今天要重建虚幻（Unreal）会是极庞大的任务。他们的引擎大约有 700 万行代码，几乎又要重建完一轮，也就是一直在预告的 Spawn 7，核心已达到甚至超过原生引擎的速度，大约比 Godot 快 100 倍，而且还跑在浏览器里。重建不是智能体自己抬头决定的，因为它们会陷在局部最优里；就连 Fable 5.2 对很多更大范围的重写也还不够用，人类必须深度介入架构。有趣的是，Spawn 7 将是过去几周第五次重建的结果，主要因为智能体不断做出后来并不那么好的架构决策，现在改由人类勾勒大图景、由它去实现。人和智能体的动态很像大团队里的架构师：追问人再多时性能如何扩展，并「走到比特这一层」，问清到底需要多少比特、怎样贴近硬件。这样施压时，Fable 极其出色，也才有了「比 Spawn 6 快 900 倍」的结果；但它不会自己去做。"}, {"id": "s9", "title": "集群、裁判智能体，以及一早上的 700 个决策", "start_sec": 1971, "summary": "埃尔曼请他在 Spawn 的语境里定义集群（swarms）：它只是各部分的加总吗，对哪些问题更好？桑斯伯里说，集群是许多心智各自做不同的事、去解决同一个大目标。今天的模型在很真实的意义上是通才，从生物、物理到性能工程和艺术都能做；让许多这样的心智去尝试不同实验、探索问题的不同边缘，往往比一个智能体单线进攻更好，Spawn 很大一部分就是这样来的。数量上并没有固定最优点，而要和问题、以及对路径的确定程度成比例：路径很确定时，一个智能体慢慢做，比一千个一起走同一条路更好；路径不确定、可能有大幅进展时，让许多智能体探索，更可能到达全局最优，而不是卡在局部路径。埃尔曼把它平行到经济：去中心化行动者、系统层面的最优，并不是中央计划；在成千上万并发玩家、信息流转困难甚至智能体可能相互对抗时，中央计划也不可能。桑斯伯里同意，并称之为「算法资本主义」在筛选什么创造了最多价值，运转集群也是同样思路。阿查里亚追问：希望把人控制在 10 到 15 个，决策还能如此集中吗？桑斯伯里说，智能体在把自己盯得越来越好，很小一群人将能做多得多的决策。他们已把大量过去的决策沉淀成原则，交给裁判智能体来审批——起因是他某天早上醒来，待办决策清单上有大约 700 项，当天不可能做完。自动化之后他们做了抽查：几乎没有出现他会判定「这不行」却被批准的情况，有时系统比他还严，一些本来可以过的没有过；他认为这是更能接受的失败形态。阿查里亚的总结是：还得由人把一点点熵和冒险推回到模型上，人类扮演的是冒险者。"}, {"id": "s10", "title": "《GTA 6》会不会是最后一款伟大的手工游戏？", "start_sec": 2211, "summary": "埃尔曼回到开场那句：手工游戏以后还有没有位置，《侠盗猎车手6》（GTA 6）会不会是最后一款伟大的手工游戏？桑斯伯里说，整个产品就是为了让人亲手做游戏，手工游戏更多是未来。大工作室在每个层面都有手艺，但离导演稍远，愿景就会像所有大团队一样被一层层稀释；他预期将看到单一个人对一款游戏或一个宇宙的设想，以更接近本意、由本人打磨的方式呈现得更深。产品哲学是：无论模型一次生成变得多强，真正会赢的是用它去一丝不苟打磨和改进的人。手艺最集中之处，也不只是再加关卡和内容，而是做出一关、去体验、觉得不够好或冒出新点子——「先试、再反应、再改进」正是 Spawn 擅长的反馈环。埃尔曼说，在以前的世界里，几乎无法想象先做一款游戏来学会如何做出真正想做的那款，因为通过执行来学习成本太高。谈到下一步，桑斯伯里认为明年会出现第一批超人类游戏，也就是一个人永远做不出来的游戏，可能沿许多轴向展开；超写实是其中之一，但玩家未必那么在乎。更重要的是，找到吸引人的玩法循环后，能拥有更多、更贴合的内容或更深的机制。他以《矮人要塞》（Dwarf Fortress）作为早期超人类游戏的例子：它在模拟这一个轴向上走到极深；若能在许多轴向上走得更远，游戏将不再受制于「只有这么多工程时间和素材」的稀缺心态。现场家园世界很快滑向混乱：月亮、后启示录草地、山和城之后就接近哥斯拉。埃尔曼用一句话一次生成了灵感来自《疯狂赛车》（Rad Racer）的多人竞速小游戏，还留着前面的火焰美学。桑斯伯里提到，《战神》（God of War）和《扭曲金属》（Twisted Metal）的创作者大概会在今年剩下的时间里，几乎每个周五直播共创。阿查里亚称之为参与式共创的黎明，像打了激素的《我的世界》，还直接在浏览器里用语言创造。被问及新引擎何时上线时，桑斯伯里给出官方答案：准备好了再发布。他每天都在做，大概再过几周、再往后几个月，Spawn 会出现在想用来做游戏的各种设备上，包括手机，可能也有主机，并开始出现第一批超人类游戏。"}], "paragraphs": [{"start_sec": 0, "type": "text", "section_id": "s1", "speaker_id": "elman", "zh": "《侠盗猎车手6》（GTA 6）会不会是最后一款伟大的手工游戏？"}, {"start_sec": 3, "type": "text", "section_id": "s1", "speaker_id": "sansbury", "zh": "手工打造的电子游戏，更多是未来，而不一定只属于过去。我们的整个产品，就是为了让人亲手做游戏。Spawn 是一个可以和朋友一起做游戏的地方。大家就像现在这样，都待在同一个世界里。不是先打开 Claude Code，打一段指令，再离开去做别的；我们让萨维（Savi）改东西的时候，她会把整个世界一起改掉。"}, {"start_sec": 20, "type": "text", "section_id": "s1", "speaker_id": "acharya", "zh": "这和模型又怎么契合？"}, {"start_sec": 22, "type": "text", "section_id": "s1", "speaker_id": "sansbury", "zh": "用来建设公司的模型、萨维，以及产品本身，其实是同一个正在自行演化的有机体。我们要做的，是照料它、引导它。"}, {"start_sec": 29, "type": "text", "section_id": "s1", "speaker_id": "elman", "zh": "我们等于是在把一批本来非常昂贵的前沿代币，交到这些创作者手里。"}, {"start_sec": 37, "type": "text", "section_id": "s1", "speaker_id": "elman", "zh": "你是否设想过：做游戏的人付费、玩游戏的人也付费？有没有可能，付费其实不是必须的？你怎么看？"}, {"start_sec": 45, "type": "text", "section_id": "s1", "speaker_id": "elman", "zh": "雅各布，先给我们定一下场。我们现在在哪儿，接下来要做什么？顺带也介绍一下 Spawn 这个平台。"}, {"start_sec": 53, "type": "text", "section_id": "s1", "speaker_id": "sansbury", "zh": "好。我们会一边做一款游戏，一边试着把对话进行下去。Spawn 一向比较会把人吸进去，所以今天能聊到什么程度，我们也走着看。总的来说，Spawn 就是一个可以和朋友一起做游戏的地方。做法是：大家都在同一个世界里，就像现在这样，彼此都能看见。不是先去 Claude Code 里打指令，离开几分钟再回来看结果。"}, {"start_sec": 80, "type": "text", "section_id": "s1", "speaker_id": "sansbury", "zh": "我们让萨维改东西时，她会把整个世界一起改掉。我们可以现在就开始。"}, {"start_sec": 86, "type": "text", "section_id": "s1", "speaker_id": "acharya", "zh": "能先见见她吗？"}, {"start_sec": 87, "type": "text", "section_id": "s1", "speaker_id": "elman", "zh": "萨维？"}, {"start_sec": 88, "type": "text", "section_id": "s1", "speaker_id": "sansbury", "zh": "好，我们去见她。她就在这边的树丛里。"}, {"start_sec": 91, "type": "text", "section_id": "s1", "speaker_id": "elman", "zh": "所以现在只有你的萨维在？"}, {"start_sec": 93, "type": "text", "section_id": "s1", "speaker_id": "sansbury", "zh": "我想是的。等你们开始给萨维发消息——我得先把你们设成建造者——你们各自的萨维也就会加入。"}, {"start_sec": 102, "type": "text", "section_id": "s1", "speaker_id": "elman", "zh": "我已经有萨维了。"}, {"start_sec": 103, "type": "text", "section_id": "s1", "speaker_id": "sansbury", "zh": "我刚刚邀请你们两位一起建造。你们接受之后，自己的萨维就会进来。"}, {"start_sec": 107, "type": "text", "section_id": "s1", "speaker_id": "elman", "zh": "给我们讲讲萨维。可以请她改些什么？她背后的设计想法是什么？"}, {"start_sec": 113, "type": "text", "section_id": "s1", "speaker_id": "sansbury", "zh": "她基本上能用计算机做任何事，是一个通用智能体，并且和我们做的 Spawn 引擎深度集成。她能和这个世界互动，也能看到你在哪儿。你向她提出需求时，她会先拉出大框，把世界大致勾出来，再往里填。她还有一些非常可爱的子智能体，叫小精灵（Wisps）。她每创建一个子智能体，就会放下一个小火精，自己跑去干活，成果往往很好，偶尔也会添乱。"}, {"start_sec": 158, "type": "text", "section_id": "s1", "speaker_id": "acharya", "zh": "来看看。你现在在请她做什么？"}, {"start_sec": 160, "type": "text", "section_id": "s1", "speaker_id": "sansbury", "zh": "我准备请她先把这款游戏的第一部分搭起来。我事先想过哪些游戏适合今天做，还让和我们一起运转 Spawn 的那些智能体，去翻最近的 Spawn 历史，出了一个主意：做一个《马里奥派对》（Mario Party）式的小游戏合集，主题是拆解水星（Mercury），用拆下来的材料去建戴森群（Dyson swarm）。我觉得这个点子很棒。"}, {"start_sec": 184, "type": "text", "section_id": "s1", "speaker_id": "acharya", "zh": "听起来太酷了。"}, {"start_sec": 195, "type": "text", "section_id": "s2", "speaker_id": "acharya", "zh": "你一边给萨维打字，能不能也说说：为什么要萨维？为什么在做游戏的过程里，要有一个这么个人化的智能体？"}, {"start_sec": 203, "type": "text", "section_id": "s2", "speaker_id": "sansbury", "zh": "做游戏时，最重要的一件事是能很快试玩。原因是：智能体现在还很难——也许永远也做不到——一次生成（one-shot）就做出好玩的游戏。好玩是一种要靠你亲自去玩、去喜欢、再微调，才会出现的性质。把她放在你正在玩的这个世界里，让你当场体验她正在创造的东西，这条反馈环基本没有摩擦。你也看到了，从第一分钟起就是多人的：你和朋友可以一起进来，在同一个世界里做同一款游戏。"}, {"start_sec": 250, "type": "text", "section_id": "s2", "speaker_id": "sansbury", "zh": "以前那种反馈环，往往是在 Claude Code 和虚幻引擎（Unreal Engine）里干上好几天，做完、发布，最后才能和朋友一起试。现在整条环被压到了大约五到十分钟。我们很早就看到，创作者的工作方式差别很大。让她在你连续几小时的合作里学习、适应你的偏好，体验会好得多。"}, {"start_sec": 271, "type": "text", "section_id": "s2", "speaker_id": "elman", "zh": "能接受我的建造请求吗？"}, {"start_sec": 273, "type": "text", "section_id": "s2", "speaker_id": "sansbury", "zh": "可以。"}, {"start_sec": 274, "type": "text", "section_id": "s2", "speaker_id": "elman", "zh": "我要怎么轻轻拍一下这只猫？现在有武器吗？我得请她做出来。"}, {"start_sec": 283, "type": "text", "section_id": "s2", "speaker_id": "sansbury", "zh": "上面显示，我已经邀请你来建造了。"}, {"start_sec": 287, "type": "text", "section_id": "s2", "speaker_id": "sansbury", "zh": "这本来该是一款合作游戏，我们做的是派对游戏，"}, {"start_sec": 291, "type": "text", "section_id": "s2", "speaker_id": "acharya", "zh": "不是互殴游戏。不过我觉得很妙的是：这些事情你直接就能在这个平台上做，而且你们已经在世界里跑来跑去了。这一点才真正让它不一样。那你怎么看待这个起始世界？我们从哪儿开始，又怎么往上长？"}, {"start_sec": 306, "type": "text", "section_id": "s2", "speaker_id": "sansbury", "zh": "你第一次进入、新建一款游戏时，会先出现在一个很大的平坦开放世界里。萨维也有几种可以迅速切换的世界，比如我们还有一个偏二维的。目标是：你和朋友一起跳进这个平坦世界，既可以直接动手做一款大游戏，也可以先做些小改动，慢慢把它养起来。"}, {"start_sec": 332, "type": "text", "section_id": "s2", "speaker_id": "sansbury", "zh": "我们认为这一点很重要，是因为：让一群朋友进来，像小时候那样一起把规则发明出来，其实是一种过去几乎做不到的、非常好玩的玩法。"}, {"start_sec": 352, "type": "text", "section_id": "s2", "speaker_id": "acharya", "zh": "明白了。"}, {"start_sec": 356, "type": "text", "section_id": "s2", "speaker_id": "sansbury", "zh": "我刚刚让萨维进入锁定（lock in）模式，先把这款游戏的第一块切片做出来。她会多花一点时间，好让我们能继续聊，同时一直在我们眼前建造。锁定这条指令，我觉得是 Spawn 比较独特的地方：我们不是让你在不同模型或不同力气档之间切换，而是只有几种模式，其中一种是斜杠锁定（/lock in），她就会再加把劲。"}, {"start_sec": 383, "type": "text", "section_id": "s3", "speaker_id": "acharya", "zh": "明白了。你这边是在把主游戏锁定下来。但背后其实还有你一直在做的引擎和公司。你提到过公司这边的智能体。公司里的智能体，和我们在游戏里打交道的这位，有什么不同？用户在流程里还会碰到哪些智能体？"}, {"start_sec": 402, "type": "text", "section_id": "s3", "speaker_id": "sansbury", "zh": "要真正理解 Spawn，得先说到我对世界的一个判断：无论是公司怎么运转，还是游戏本身，都来自同一点——从 2024 年前后开始，再往后几年，智能体会从几乎什么都做不了，变成几乎什么都做。到了它们几乎包办一切的时候，人类还会大量留下的时间，就是一起创造、一起玩。所以我们从一开始就按人工智能原生的方式来建公司。比方说，团队有过的每一次对话，我们都记下来，放在代码库里的一个 Markdown 文件中。智能体因此有非常丰富的上下文：做过哪些决策、什么有效、什么无效。"}, {"start_sec": 453, "type": "text", "section_id": "s3", "speaker_id": "elman", "zh": "抱歉，正戏还没做好，我们这边已经玩起苍蝇拍和钩子，太开心了。"}, {"start_sec": 463, "type": "text", "section_id": "s3", "speaker_id": "sansbury", "zh": "我跟你说，但凡有一群人同时待在同一个 Spawn 世界里做东西，每一次最后都会变成一团混乱。"}, {"start_sec": 472, "type": "text", "section_id": "s3", "speaker_id": "acharya", "zh": "我知道我们还是要试着把这款水星游戏做出来。不过，回到你这种智能体优先、整家公司都按这个理论来建的做法：它和模型是怎么契合的？是和模型绑得很死，还是相对分开？你怎么看待它们写出的代码？"}, {"start_sec": 496, "type": "text", "section_id": "s3", "speaker_id": "sansbury", "zh": "用来建设公司的模型、萨维，以及产品，其实是同一个正在自行演化的有机体，我们负责照料和引导。我们在这儿和萨维一起做这款游戏时，平均大约每小时，她都会汇报一个引擎里的缺陷、粗糙的边角，或一个功能想法。这些都会交给运转 Spawn 的那些智能体。如果功能请求完全不符合我们的产品原则——比如「加一个代码编辑器」就不会符合——它们不会去做；一旦符合我们希望 Spawn 成为的样子，它们就会实现，并在一小时内发版。缺陷修复也是同样的节奏。"}, {"start_sec": 545, "type": "text", "section_id": "s4", "speaker_id": "acharya", "zh": "这很有意思。所以一边有一直在听反馈、在写代码的智能体，你又提到了产品原则。如果活在一个智能体无所不能的世界里，你到底怎么引导它们去做你想要的事？这些是规则，是章程，还是可以灵活调整的？"}, {"start_sec": 567, "type": "text", "section_id": "s4", "speaker_id": "sansbury", "zh": "我们总体上有一份章程，基本上列出了我们希望 Spawn 成为什么。这些是更高层的目标，大量关于我们如何看待世界的演化，以及我们希望创作者、玩家和 Spawn 之间是什么关系。"}, {"start_sec": 584, "type": "text", "section_id": "s4", "speaker_id": "sansbury", "zh": "落到战术上，怎么把这些变成现实，靠的就是所有被记录下来的决策及其结果。智能体会看到我们想带进这个世界的东西；它们尝试、我们请它们去做、跑不同实验时，这些上下文都会和代码一起保存。于是它们手里有一个很大的库：每一个产品决策、每一次实验、结果是什么、人们感受如何、有没有拉动我们当时设想的那些指标。这两半合在一起，就是我们要做什么、怎么做、以及为什么这样做。"}, {"start_sec": 628, "type": "text", "section_id": "s5", "speaker_id": "elman", "zh": "太精彩了。平台上已经有很多不同类型、不同品类的游戏。你在多大程度上觉得，需要一款有鲜明主张、内容很厚的游戏，把各种改动像《我的世界》（Minecraft）那样收拢起来？还是说，不必对任何一款游戏太有主张，而更接近一个游戏世界，有点像罗布乐思（Roblox）？"}, {"start_sec": 660, "type": "text", "section_id": "s5", "speaker_id": "sansbury", "zh": "我的想法是：先从一个彼此连通的游戏世界出发，反而更容易长出像《我的世界》那样非常深的世界；但如果你一开始就做《我的世界》，就很难再走另外一条路。所以我们想的是：如何创造合适的条件，让下一个《我的世界》、下一个很深的世界自己长出来，而不是认定某一个宇宙就是最好的。这样我们对这个目标会有很多次小小的尝试，而不是一上来就去「做出下一个《我的世界》」——那实在太难了。"}, {"start_sec": 687, "type": "text", "section_id": "s5", "speaker_id": "elman", "zh": "很有意思。你描述的其实是：下一个虚拟世界，可能是所有这些实验涌现出来的结果，而不是事先存在于任何一个人脑子里的东西。"}, {"start_sec": 697, "type": "text", "section_id": "s5", "speaker_id": "sansbury", "zh": "完全同意，就是这个意思。历史上有很多例子。早期的 YouTube 上，最好的内容并不是你坐在那里就能设计出野兽先生（MrBeast）；但你完全可以先创造出一个社区，去探索很多不同类型的内容，看市场喜欢什么，看观众和粉丝喜欢什么，再不断迭代。每一代创作者都站在上一代的肩膀上。我们预期会看到类似的事情，过去这一年也确实如此：最早的创作者会辅导下一波，每一波出圈的人又被后来者学习。这个在创造内容的有机体，一直在互相学习、互相教，并发现新的可行类型。"}, {"start_sec": 737, "type": "text", "section_id": "s5", "speaker_id": "acharya", "zh": "引擎变好了，游戏本身也会跟着变好吗？假如我一年前做了一款游戏，它是静止的，还是会随着平台一起演化？"}, {"start_sec": 749, "type": "text", "section_id": "s5", "speaker_id": "sansbury", "zh": "肯定会随平台演化。很多时候你做完一款游戏，里面会有性能问题；第二天再回来，往往已经好很多，因为我们在跨所有游戏追踪这些事情。基本上，任何一款游戏如果出现糟糕的用户会话，或有玩家碰到卡顿，通常到第二天就会被改进。"}, {"start_sec": 768, "type": "text", "section_id": "s5", "speaker_id": "sansbury", "zh": "所以一年后再回来，谁知道会变成什么样。"}, {"start_sec": 772, "type": "text", "section_id": "s5", "speaker_id": "acharya", "zh": "这些是靠反馈记下来的，靠指标，还是靠人？你一直在说，这些东西似乎会自动自我改进、自己听、自己学。"}, {"start_sec": 784, "type": "text", "section_id": "s5", "speaker_id": "sansbury", "zh": "几乎完全靠指标。当然也有人会报性能问题，但大多数时候玩家不会报，报的是创作者。我们会看所有玩家会话、他们的帧率，以及碰到的任何性能问题，并马上修掉。"}, {"start_sec": 800, "type": "text", "section_id": "s5", "speaker_id": "acharya", "zh": "这真的很厉害。你把这套东西想成的，似乎不只是工程，而是在运转整家公司。组织架构里，还有哪些部分也由它来处理和思考？"}, {"start_sec": 812, "type": "text", "section_id": "s5", "speaker_id": "sansbury", "zh": "我们的智能体从财务、运营，到帮忙排程，几乎各个环节都以某种方式是人工智能原生的，客服也是。你可以进我们的 Discord，哪怕只是随口报一个问题，都会有智能体过来联系你，并且几乎马上修好。"}, {"start_sec": 837, "type": "text", "section_id": "s5", "speaker_id": "elman", "zh": "抱歉打断一下，我得指给你们看：我刚加进去的这些山，看看那些雪顶。太不可思议了——我们不但能生成世界、改玩法，还能改环境。"}, {"start_sec": 848, "type": "text", "section_id": "s5", "speaker_id": "elman", "zh": "我能想象，以后会涌现出不同的文化：有人只想把游戏做得更好看、更有意思，把世界做得更丰厚；另一些人则把时间都花在核心玩法循环上。"}, {"start_sec": 860, "type": "text", "section_id": "s5", "speaker_id": "sansbury", "zh": "同意，就是这样。我很期待看看它最后会给「拆解水星」这款游戏拼出什么来。"}, {"start_sec": 868, "type": "text", "section_id": "s6", "speaker_id": "elman", "zh": "也讲讲你们的工程师是怎么工作的。你之前跟我分享过，我觉得特别有意思。"}, {"start_sec": 872, "type": "text", "section_id": "s6", "speaker_id": "sansbury", "zh": "我们的工程师主要把时间花在 Spawn 里做游戏，并找出边界在哪里。他们会找到一款已经非常接近、甚至远远超出当前可能极限的游戏，然后把它做出来，再和智能体一起扩展引擎，或做出需要的新原语。这个循环让我们随时能看见引擎此刻能做什么，并把各条前沿往前推。"}, {"start_sec": 903, "type": "text", "section_id": "s6", "speaker_id": "elman", "zh": "那复杂度怎么管？游戏引擎的复杂程度，大概比操作系统还要高一个数量级。可能有上百个智能体在改它，系统其他角落又会出现意想不到的后果。你们怎么管理这种复杂度？代码审查、拉取请求这些又怎么做？"}, {"start_sec": 921, "type": "text", "section_id": "s6", "speaker_id": "sansbury", "zh": "这些问题问得很好。我会说，复杂度不只是类似于操作系统，它实际承担的角色也差不多：因为我们所有创作者都在运行不受信任的代码，而且是跑在玩家的浏览器里。我们还希望 Spawn 永远不要卡顿、不要出现性能问题，这比操作系统通常要走得更远——我自己用 Windows，大多数时候还是会卡。问题空间非常相似，代码库也又大又复杂。"}, {"start_sec": 960, "type": "text", "section_id": "s6", "speaker_id": "sansbury", "zh": "就人而言，我们肯定是不做代码审查的。作为一个团队，我们的发版量大约是 Anthropic 的三分之一，而我们只有 10 个人。所以「这段代码好不好、该不该合并」整套系统是完全自动化的。智能体互相审查彼此的代码，但总体上，我们也让现实来审查它们的代码。"}, {"start_sec": 982, "type": "text", "section_id": "s6", "speaker_id": "sansbury", "zh": "我们有一套叫做 stigmergy（通过改造共享环境来协作）的系统，本质是蚂蚁在不直接交谈的情况下如何协调：它们通过改变世界来沟通，再去看蚁群里其他蚂蚁对这个世界做了哪些改动，媒介就是这块共享的基质。我们把代码和产品就当成这样的世界，智能体只按自己的目标去改东西，并不按领域划分所有权。"}, {"start_sec": 1014, "type": "text", "section_id": "s6", "speaker_id": "sansbury", "zh": "我们不会设一个性能智能体、一个渲染智能体，因为这些智能体都是极度通才，从非常复杂的数学，到渲染，到某种程度上的游戏设计，都能做。这样组合起来，它们各自能把一件事从头盯到尾，也就不怎么需要代码审查。"}, {"start_sec": 1036, "type": "text", "section_id": "s6", "speaker_id": "acharya", "zh": "那怎么防止质量变差？怎么确保没有糟糕的判断，或有东西开始有点失控？如果一直处在这种不断循环里，事情很容易螺旋下滑。护栏怎么留住？"}, {"start_sec": 1052, "type": "text", "section_id": "s6", "speaker_id": "sansbury", "zh": "这也是我们给所有智能体起名字的原因之一：对抗这种螺旋，最好的办法是朝另一个方向也转起来。我们的想法是，它们都在不断评估已经做出的东西对不对。糟糕的判断，常常会被另一个智能体撤回。如果它们都只是「克劳德」，我们就观察到：当它们只被叫做 Claude 时，不太会反驳彼此的工作，因为那感觉像是出自一个更大的自我。一旦你给它们起名、画上边界，它们就能说「这份工作不太好」，并反驳其他智能体的成果。"}, {"start_sec": 1098, "type": "text", "section_id": "s6", "speaker_id": "acharya", "zh": "真有意思。有没有好例子？你们是当场看着智能体辩论，还是事后在日志里才看到？"}, {"start_sec": 1108, "type": "text", "section_id": "s6", "speaker_id": "sansbury", "zh": "它们与其说是在辩论，不如说是：我们会看到一个智能体把东西发出去，另一个智能体过来说：「这看起来真的很糟，我们把它撤回吧。」"}, {"start_sec": 1114, "type": "text", "section_id": "s6", "speaker_id": "acharya", "zh": "天啊，撤回有多少？"}, {"start_sec": 1116, "type": "text", "section_id": "s6", "speaker_id": "sansbury", "zh": "不到所有改动的 1%。"}, {"start_sec": 1120, "type": "text", "section_id": "s6", "speaker_id": "acharya", "zh": "冲突怎么解决？是代码冲突，还是判断朝不同方向走？"}, {"start_sec": 1129, "type": "text", "section_id": "s6", "speaker_id": "sansbury", "zh": "通常是把事情测出来。智能体内部，现在也包括人类，有一种很强的文化：推动每件事都可被测量。它们不会去争「这样会不会更流畅、会不会做出更好的游戏」，而是真的去做实验，看结果如何。"}, {"start_sec": 1150, "type": "text", "section_id": "s6", "speaker_id": "elman", "zh": "太神奇了。它们有没有掉进过某种局部最优、甚至局部最差，在那里循环，得你们把它们推出来？"}, {"start_sec": 1161, "type": "text", "section_id": "s6", "speaker_id": "sansbury", "zh": "有。我觉得这恰恰是人类今天最大的角色。智能体非常擅长日复一日地叠加百分之一、百分之二的胜利，可以持续很久，直到碰到物理所允许的上限。但它们很不擅长抬起头来问：这个问题究竟值不值得解决？"}, {"start_sec": 1180, "type": "text", "section_id": "s6", "speaker_id": "sansbury", "zh": "最好的零件往往是没有零件，而它们又很爱造零件。所以人类团队大量在想：这些零件是否都必要？能去掉什么、简化什么？我们要的是一千倍，而不只是更多个 1%。"}, {"start_sec": 1197, "type": "text", "section_id": "s6", "speaker_id": "elman", "zh": "对，也就是下一座要爬的山。"}, {"start_sec": 1200, "type": "text", "section_id": "s6", "speaker_id": "acharya", "zh": "要不要先停一下，玩玩这款游戏？它拼起来了吗？"}, {"start_sec": 1204, "type": "text", "section_id": "s6", "speaker_id": "sansbury", "zh": "我觉得可以了。"}, {"start_sec": 1207, "type": "text", "section_id": "s6", "speaker_id": "acharya", "zh": "我刚加了一点规则：你们落到同一格时，会被弹回去。萨维还建议，除了弹回，也把硬币偷走。我只加了一条，萨维又补了一个主意，让进程还会倒退。"}, {"start_sec": 1219, "type": "text", "section_id": "s6", "speaker_id": "elman", "zh": "我一直在做环境。除了你们刚才看到的山，我还加了一个湖，湖边加了些冒烟的草。"}, {"start_sec": 1225, "type": "text", "section_id": "s6", "speaker_id": "acharya", "zh": "你们看一下——对了，我在你的湖上加了几艘天鹅船。"}, {"start_sec": 1231, "type": "text", "section_id": "s6", "speaker_id": "elman", "zh": "你加了？天鹅脚踏船。"}, {"start_sec": 1232, "type": "text", "section_id": "s6", "speaker_id": "acharya", "zh": "这太狂了。要不要再往里面扔一条鲨鱼？我还发现我们在游戏里是倒着跑的，就让萨维把我们掉了个头。"}, {"start_sec": 1242, "type": "text", "section_id": "s6", "speaker_id": "elman", "zh": "原来是你请她修的，我还在想这是怎么好的。"}, {"start_sec": 1245, "type": "text", "section_id": "s6", "speaker_id": "acharya", "zh": "它们自己想出来了。"}, {"start_sec": 1252, "type": "text", "section_id": "s6", "speaker_id": "acharya", "zh": "哦，我们刚从原来的世界，走进了一直在朝着它建造的那个真正的世界。"}, {"start_sec": 1256, "type": "text", "section_id": "s6", "speaker_id": "sansbury", "zh": "这是小游戏之一。我们得去找那个发光的核心。"}, {"start_sec": 1259, "type": "text", "section_id": "s6", "speaker_id": "acharya", "zh": "好。所以这个小游戏是你设计的，还是萨维想出来的？"}, {"start_sec": 1267, "type": "text", "section_id": "s6", "speaker_id": "sansbury", "zh": "不是我设计的。我只是请她做一款《马里奥派对》，主题是在建造戴森群，所有小游戏都是她设计的。"}, {"start_sec": 1272, "type": "text", "section_id": "s7", "speaker_id": "elman", "zh": "我这边好像有点收获。雅各布，聊聊价值创造和价值捕获吧，因为眼前这些太不寻常了。从某种意义上说，我们是在把一批本来非常昂贵的前沿代币，交到这些创作者手里。"}, {"start_sec": 1294, "type": "text", "section_id": "s7", "speaker_id": "elman", "zh": "你是否设想过：做游戏的人付费、玩游戏的人也付费？有没有可能，付费其实不是必须的？你怎么看？"}, {"start_sec": 1302, "type": "text", "section_id": "s7", "speaker_id": "sansbury", "zh": "总体上，我认为未来几年人们会把多得多的时间花在玩游戏上。如果大家花更多时间玩、也花更多时间做，那么那个能和所有朋友一起做这些事的地方，就会占据他们生命里非常大的一块。把 Spawn 做成最好的地方、拥有最好的那些游戏，能给我们换来的生态，会远比我们为走到这一步所投入的代币更值钱。"}, {"start_sec": 1332, "type": "text", "section_id": "s7", "speaker_id": "sansbury", "zh": "所以今天我们主要专注于让反馈环转得越来越快，先成为做游戏最好的地方；而做游戏最好的地方，也会成为玩游戏最好的地方，玩家会多得多。让这两条反馈环快速转起来，远比去销售或给 Claude 代币加价更重要——后者会是一门不断贬值的生意。"}, {"start_sec": 1359, "type": "text", "section_id": "s7", "speaker_id": "elman", "zh": "那就从这儿说起。做游戏本身就很有趣，你也是先被这个世界吸进去的。《我的世界》很像这样。阿尼什和我最近常聊《我的世界》：在它里面长大的那一代人，开始觉得世界本来就该这样运转。你预期会有更多人跳进来做游戏，还是随着时间推移，大家会找到好游戏然后去玩？又或者，玩和改世界，会一直同时发生？"}, {"start_sec": 1385, "type": "text", "section_id": "s7", "speaker_id": "sansbury", "zh": "我认为这两件事一定会融合。即便只有少数几款大游戏被很多人长期在玩，他们多半也会往这些游戏里加内容。这种行为在《我的世界》里已经有了，几乎每一款做大的游戏周围，都会长出模组生态。"}, {"start_sec": 1403, "type": "text", "section_id": "s7", "speaker_id": "sansbury", "zh": "今天的模组生态里，一款游戏可以有成千上万个模组，但给游戏做模组仍然非常技术、非常难。如果这件事变得很容易——只要请萨维给你最喜欢的游戏加一个模组——我想会有很多人给自己喜爱的游戏添东西。"}, {"start_sec": 1418, "type": "text", "section_id": "s7", "speaker_id": "elman", "zh": "那它就真的变成一个可以找好游戏、做模组、去玩，并把这些收进同一个宇宙里的地方。"}, {"start_sec": 1427, "type": "text", "section_id": "s7", "speaker_id": "elman", "zh": "我最近还在想另一点：在很多意义上，创造就是这个时代的消费原语。这是一种更健康、也更有满足感的消费方式。哪怕除了你没人用也没关系；有时可能有几百万人用，有时是几千人，甚至只有五六个。有时你只是做给自己，而「做」本身就是一种活动，不是一个结果。"}, {"start_sec": 1452, "type": "text", "section_id": "s7", "speaker_id": "sansbury", "zh": "同意，而且这很让人满足。我们确实看到一小部分、但不可忽视的用量，属于为小圈子朋友而做的创造，这些作品大概永远不会正式发布。我觉得这很酷，也希望找到办法继续支持。"}, {"start_sec": 1467, "type": "text", "section_id": "s7", "speaker_id": "acharya", "zh": "那再谈谈那些确实想发布的人。如果你对自己的游戏和世界特别兴奋，想让更多人能玩，甚至让别人来做模组，你怎么看待这件事？作为游戏创作者，为什么要来 Spawn 做、来表达这款游戏？"}, {"start_sec": 1484, "type": "text", "section_id": "s7", "speaker_id": "sansbury", "zh": "当你有一款兴奋得想正式上线的游戏，只需点一下，它就上线了。如果你把它分享出去并且传播开来，我们会确保它在很多不同设备上跑得顺，多人部分也全部由我们来跑。我们看到很多创作者会在正式发布前，先邀请朋友进游戏给反馈，因为你想一起玩的朋友从第一刻就可以加入，并持续给你意见。这条反馈环非常重要，和让 Spawn 本身变好的那条环是同一类，你也可以用在自己的游戏上。"}, {"start_sec": 1526, "type": "text", "section_id": "s7", "speaker_id": "acharya", "zh": "请继续。当你想到那款游戏时，你觉得人们会去推广自己的游戏、做预告片，甚至想把它挂到别的地方上架，还是说就是做好、放到这个平台里就行？"}, {"start_sec": 1541, "type": "text", "section_id": "s7", "speaker_id": "sansbury", "zh": "Spawn 上的游戏都留在 Spawn 上。我们其实也有办法，可以让 Claude 把你的游戏带到别的平台。有人把游戏带到了 Steam 和其他一些地方，但几乎每一次，他们后来都会回来跟我说：我其实在 Spawn 上获得了多得多的玩家，也赚到了多得多的钱；和萨维一起做，也比在 Claude Code 里做爽得多。于是他们就把其他平台丢掉，把精力放回 Spawn。我认为这会越来越成为常态。到目前为止，在 Steam 和 Spawn 都发布过游戏的创作者，100% 都更喜欢自己在 Spawn 上的那款游戏。"}, {"start_sec": 1580, "type": "text", "section_id": "s7", "speaker_id": "acharya", "zh": "这很好。所以随着 Spawn 越来越好，在别处发布游戏会越来越说不通。就像你说的，你们在用 Claude，也在用当时最适合游戏引擎的模型，但真正带上的是整套体验，包括多人。在 Spawn 上做游戏，人们还能开箱即用地得到什么？"}, {"start_sec": 1605, "type": "text", "section_id": "s7", "speaker_id": "sansbury", "zh": "能在游戏里面做这款游戏本身；还有大量的素材生成。你们会注意到，我们刚做的这款游戏里已经有音乐、音效，以及这些很棒的贴图和素材。我们还会像抖音（TikTok）那样，把你的游戏分享给少数可能适合的玩家，他们给你反馈，你再据此迭代，从而获得曝光。"}, {"start_sec": 1630, "type": "text", "section_id": "s7", "speaker_id": "elman", "zh": "你前面有一句话我非常同意：人们会拥有越来越多的空闲时间。我认为，我们潜在的闲暇时间，会向清醒时间的 100% 收敛。"}, {"start_sec": 1644, "type": "text", "section_id": "s7", "speaker_id": "sansbury", "zh": "同意。"}, {"start_sec": 1644, "type": "text", "section_id": "s7", "speaker_id": "elman", "zh": "我认为大约 80% 的人会选择把大部分时间花在休闲上，另外 20% 会进入 Claude Code 的超速状态，同时开十几路会话，因为对他们来说，那本身就是活动，就是玩。我确实认为这方面会释放出大得多的容量，而这会去和网飞（Netflix）、抖音竞争，而不只是和 Xbox 或《我的世界》竞争。"}, {"start_sec": 1671, "type": "text", "section_id": "s7", "speaker_id": "sansbury", "zh": "同意。"}, {"start_sec": 1671, "type": "text", "section_id": "s7", "speaker_id": "acharya", "zh": "那你怎么知道人们是不是真的喜欢这些游戏、玩得开心？你常说会从指标和一些自动化的东西里拿反馈，但这里仍有非常人性的一面。你的智能体如何与这一点衔接，你们自己又怎么做？"}, {"start_sec": 1684, "type": "text", "section_id": "s7", "speaker_id": "sansbury", "zh": "不好玩的游戏，人们就不会玩。所以你看他们在这些游戏上花了多少时间，就是好不好玩的相当不错的指标。反过来，好玩的游戏人们就会玩。有玩家进来之后，你可以看他们停留多久、回来有多勤——基本上和其他消费产品一样。"}, {"start_sec": 1706, "type": "text", "section_id": "s8", "speaker_id": "acharya", "zh": "你出了名的一件事，是写过自己把大部分钱花在 Claude 代币上，而不是花在人身上。我很好奇你当初为什么要写，更想知道你真正想说明什么不同。因为你们是最早站出来说：其实可以花很多钱在这上面的公司之一。那时你们好像也正在重建引擎。"}, {"start_sec": 1727, "type": "text", "section_id": "s8", "speaker_id": "sansbury", "zh": "我写它，是因为我有几位做创始人的朋友，我平时会跟他们随口提几句我们怎么工作。后来大概有五六个人说：求你写下来吧。于是我花了不少时间把它写出来。核心结论是：很长时间以来，梦想一直是用一小群人做成很大的事。人少的时候，愿景更纯粹，大家可以靠得更近地做同一件事，而不是隔着一层层管理，离真正的产品很远。Spawn 里每个人都在用产品，并且每天都在把它做得更好。这一直被认为是最好玩、也最有效的构建方式。"}, {"start_sec": 1770, "type": "text", "section_id": "s8", "speaker_id": "sansbury", "zh": "我们创办 Spawn 时在想：当时的智能体——我记得那会儿对生产力甚至可能是净负贡献——即将像一家爆发性创业公司的人数那样往上长。你看一家做得很好的典型创业公司，随着时间推移需要多少人，再看我们即将从智能体那里得到多少杠杆，当时就觉得智能体或许还会更有生产力一些。后来事实也确实如此。于是我们当时就押了这个注：永远不需要超过 10 到 15 个人。我们按这个世界会到来的标准去选人、去组建团队，并把整家公司架构成让智能体能运转起来。"}, {"start_sec": 1824, "type": "text", "section_id": "s8", "speaker_id": "acharya", "zh": "而你们已经多次重建引擎了，对吧？你把这看成一笔很大的投入，而且是几乎不可能靠人完成的事吗？你怎么看？"}, {"start_sec": 1832, "type": "text", "section_id": "s8", "speaker_id": "sansbury", "zh": "对，这件事你绝对不可能靠人做成。当然也有公司做过，比如 Unity 和虚幻（Unreal），但今天要重建虚幻，会是一项极其庞大的任务。我们的引擎总共大约有 700 万行代码。我们几乎又要重建完一轮了，也就是我们一直在预告的 Spawn 7，很快会出来，会是一次巨大的跃迁。"}, {"start_sec": 1863, "type": "text", "section_id": "s8", "speaker_id": "sansbury", "zh": "它的核心已经达到、甚至超过原生引擎的速度，比方说大约比 Godot 快 100 倍，而且还跑在浏览器里。这当然不是靠人就能做成的。"}, {"start_sec": 1880, "type": "text", "section_id": "s8", "speaker_id": "acharya", "zh": "那这种重建是怎么启动的？难道就是一句「重建，再做快一点」？是智能体自己做出这个决定的吗？"}, {"start_sec": 1886, "type": "text", "section_id": "s8", "speaker_id": "sansbury", "zh": "我们决定做这件事，正因为它们会陷在局部最优里，我并不认为它们会自己抬起头来说：嘿，我们应该把引擎重建一遍。这一轮的架构决策，我们其实介入得比较深。即便是 Fable 5.2，对很多这类更大范围的重写也还不够用。"}, {"start_sec": 1915, "type": "text", "section_id": "s8", "speaker_id": "sansbury", "zh": "有趣的是，Spawn 7 其实将是我们把引擎重建五次之后的结果。也就是说，过去这几周，我们大约处在第五次重建。主要是因为智能体不断做出后来证明并不那么好的架构决策。所以现在有了平衡：由我们来勾勒更大的图景，再由它去实现。"}, {"start_sec": 1942, "type": "text", "section_id": "s8", "speaker_id": "acharya", "zh": "是你们把智能体从失衡里拉回来，还是怎样？这种人和智能体的动态是什么样的？"}, {"start_sec": 1950, "type": "text", "section_id": "s8", "speaker_id": "sansbury", "zh": "看起来很像大型团队里架构师的工作方式。我们会问：人再多一些时，游戏在性能上怎么扩展？它们通常会回来说，在这几种情形下不太好。我们再问：怎样才能让它变好？还会施加很多压力，去盯那些小细节。我们称之为「走到比特这一层」：存这个信息、做这个计算，到底真正需要多少比特？我们怎样尽量贴近硬件？你这样提问、这样施压时，Fable 在这件事上极其出色，这也是我们能做到比 Spawn 6 快 900 倍的原因。但它不会自己去做。"}, {"start_sec": 1971, "type": "text", "section_id": "s9", "speaker_id": "elman", "zh": "能不能聊聊集群（swarms）？我们之前也谈过一些，现在越来越像一个正在浮现的话题。先在 Spawn 的语境里定义它：智能的形态如果是一个集群，它只是各部分的加总吗？它不同吗？对哪些问题更好，对哪些更差？"}, {"start_sec": 1987, "type": "text", "section_id": "s9", "speaker_id": "sansbury", "zh": "集群基本上就是许多心智，各自做不同的事，去解决同一个大目标。尤其是我们今天在这些模型里看到的那种智能，非常宽——它们在很真实的意义上是通才，从生物、物理，到性能工程和艺术，都能做。当你能把这种智能的量向外扩展，让这么多心智去尝试很多不同的实验、去探索问题的不同边缘，得到的结果会比只让一个智能体从一个角度去攻要好得多。Spawn 的很大一部分，就是这类工作的结果。"}, {"start_sec": 2029, "type": "text", "section_id": "s9", "speaker_id": "elman", "zh": "但在智能体的数量上，有没有一个最优点？有句老的运维谚语是「要牲口，不要宠物」。你需要几千个，还是几百个？数量是否应和问题成比例？"}, {"start_sec": 2039, "type": "text", "section_id": "s9", "speaker_id": "sansbury", "zh": "我认为相当程度上是和问题成比例的，也取决于你对正确路径有多确定。如果你非常确定要走哪条路，我反而会说：一个智能体慢慢做，比一千个一起走同一条路更好。但如果你并不确定路径，而且可能存在能带来大幅进展的走法，让许多智能体去探索问题空间，更有可能到达真正的全局最优，而不是卡在某条局部路径上。"}, {"start_sec": 2072, "type": "text", "section_id": "s9", "speaker_id": "elman", "zh": "很有意思。这和经济有很多平行之处：把经济看成一组去中心化的行动者，怎样才能在系统层面达到某种最优。我们知道，那并不是中央计划。"}, {"start_sec": 2086, "type": "text", "section_id": "s9", "speaker_id": "sansbury", "zh": "同意。"}, {"start_sec": 2086, "type": "text", "section_id": "s9", "speaker_id": "elman", "zh": "尤其是当智能体之间可能相互对抗，或信息很难在系统里流转时——这一定会发生，我相信在你们这里已经在发生。当有成千上万、甚至上万名并发玩家，每个人都在做自己的事，中央计划是不可能的。"}, {"start_sec": 2102, "type": "text", "section_id": "s9", "speaker_id": "sansbury", "zh": "我百分之百同意，和经济的类比非常好。正在发生的是：所有这些人都在尝试不同的事情，然后有一种算法资本主义，在筛选什么创造了最多的价值。我们正是用同样的方式来思考如何运转集群。"}, {"start_sec": 2122, "type": "text", "section_id": "s9", "speaker_id": "acharya", "zh": "我很喜欢这个。想到以后会有这么多智能体，它们还在运转你的公司，而你又说希望把人控制在大约 10 到 15 个。这真的能规模化吗？决策还能如此集中吗？还是需要有人在越来越深的层次上盯着它们？"}, {"start_sec": 2140, "type": "text", "section_id": "s9", "speaker_id": "sansbury", "zh": "它们在把自己盯得越来越好。就像两年前我觉得，做出进展、把事情执行下去的能力会随人数扩展；现在我认为，很小一群人将能做出多得多的决策。我们已经能把大量过去的决策沉淀成原则，交给一个裁判智能体，用来审批不同的事情。这其实源自有一天我醒来——我每天早上都会收到一份需要我来定的决策清单——那天上面写着大约 700 个决策。我当时就想：我的天，我今天做不了 700 个决策，必须另找一条路。后来我们找到了自动化的办法，并做了抽查：基本上没有出现我会判定「这不行」却被批准的情况；有时它甚至比我更严，一些本来可以过的没有过。但我认为，这总体上是更能接受的失败形态。"}, {"start_sec": 2202, "type": "text", "section_id": "s9", "speaker_id": "acharya", "zh": "明白了。所以还得由你把一点点熵和冒险，再推回到模型上。这才真是：人类是冒险者。"}, {"start_sec": 2210, "type": "text", "section_id": "s9", "speaker_id": "sansbury", "zh": "是的。"}, {"start_sec": 2211, "type": "text", "section_id": "s10", "speaker_id": "elman", "zh": "你觉得手工打造的电子游戏，以后还会有位置吗？《侠盗猎车手6》会不会是最后一款伟大的手工游戏？"}, {"start_sec": 2220, "type": "text", "section_id": "s10", "speaker_id": "sansbury", "zh": "我们的整个产品，就是为了让人亲手做游戏。是的，我其实认为，手工打造的电子游戏更多是未来，而不一定只属于过去。"}, {"start_sec": 2232, "type": "text", "section_id": "s10", "speaker_id": "sansbury", "zh": "你看这些大工作室的运作方式，当然在每一个层面上人们都有手艺，但离导演稍远一些，愿景就会遭遇大团队里同样的问题：被稀释一点，再稀释一点。所以我反而认为，我们会看到单一个人对一款游戏或一个宇宙的设想，以更接近他们本来想要的样子、由他们亲手打磨，呈现得更深入、更细。整个产品哲学就是：无论模型在一次生成上变得多强，真正会赢的，是那个用一次生成去一丝不苟地打磨和改进的人。"}, {"start_sec": 2269, "type": "text", "section_id": "s10", "speaker_id": "acharya", "zh": "而且游戏是如此丰厚，不是一次生成就能得到一种简单体验。它是在加关卡、加故事、加丰富性，并随着时间真正演化。Spawn 和萨维就是在帮你做这件事。"}, {"start_sec": 2283, "type": "text", "section_id": "s10", "speaker_id": "sansbury", "zh": "当然。能在游戏里面做游戏，在「我想试试这个」和真的能试到之间没有摩擦。我其实认为，手艺最集中表现的地方，并不只是「再加关卡、再加内容」，而是：加了一个关卡，去体验它，觉得不好、觉得还能更好，或因此冒出新点子。这种「先试、再反应、再改进」的反馈环，正是 Spawn 百分之百擅长的事。"}, {"start_sec": 2315, "type": "text", "section_id": "s10", "speaker_id": "elman", "zh": "很有意思。在以前的世界里，你几乎无法想象：先做一款游戏，来学会如何做出我们真正想做的那款游戏。通过执行来学习，成本实在太高了。"}, {"start_sec": 2326, "type": "text", "section_id": "s10", "speaker_id": "sansbury", "zh": "同意。"}, {"start_sec": 2326, "type": "text", "section_id": "s10", "speaker_id": "elman", "zh": "想到往后的进展：模型会好得多，Spawn 会好得多，新的游戏引擎也会非常厉害。改进会朝哪些方向走？是超写实，是更好玩，还是更快？"}, {"start_sec": 2343, "type": "text", "section_id": "s10", "speaker_id": "sansbury", "zh": "我认为明年我们会看到第一批超人类游戏，也就是一个人永远做不出来的游戏。它们可能出现在很多轴向上。超写实是其中之一，但我觉得玩家其实没那么在乎这一点。当你找到一个真正吸引人的玩法循环，就能拥有多得多的内容，或更贴合这个循环的更好内容，或深得多的机制。"}, {"start_sec": 2373, "type": "text", "section_id": "s10", "speaker_id": "sansbury", "zh": "你可以想想《矮人要塞》（Dwarf Fortress），也许算一种早期的超人类游戏：他们在模拟这一个轴向上走到了极深、极细的分辨率。而如果能在许多轴向上走得比那还深，就会做出非常难以置信的游戏，不再受制于今天这种稀缺心态——我们只有这么多工程时间，只能做这么多素材。"}, {"start_sec": 2404, "type": "text", "section_id": "s10", "speaker_id": "acharya", "zh": "给我们讲讲现在这款游戏。我们刚才在玩一个小骰子游戏，然后进到了水星世界，在里面抓宝石。"}, {"start_sec": 2412, "type": "text", "section_id": "s10", "speaker_id": "sansbury", "zh": "对。我最初的提示基本上就是：做一款《马里奥派对》，但小游戏是在拆解水星，好建造戴森群。所以你们已经看到了第一个小游戏，起点还有一张小的大地图。玩法循环是：我们在玩这个桌游，再通过小游戏去拿优势之类的。我们其实可以请萨维把家园区域做得更好一些，我觉得这边有点无聊。"}, {"start_sec": 2448, "type": "text", "section_id": "s10", "speaker_id": "elman", "zh": "现在能不能在家园世界里自由探索一下？"}, {"start_sec": 2452, "type": "text", "section_id": "s10", "speaker_id": "sansbury", "zh": "可以。我想她把操作设成了桌游那套，我已经请她改了。"}, {"start_sec": 2462, "type": "text", "section_id": "s10", "speaker_id": "acharya", "zh": "好，我刚请她在天上加了几颗月亮。"}, {"start_sec": 2466, "type": "text", "section_id": "s10", "speaker_id": "elman", "zh": "哇，后启示录了。我们美丽的草地怎么了？"}, {"start_sec": 2470, "type": "text", "section_id": "s10", "speaker_id": "sansbury", "zh": "好多个人一起做一款游戏时，我们总是看到它滑向混乱。前几个请求往往是山，然后是一座城，再然后就是某个哥斯拉之类的东西。百分之百会这样。"}, {"start_sec": 2492, "type": "text", "section_id": "s10", "speaker_id": "acharya", "zh": "这个是我先前加的，挺好玩的小游戏。"}, {"start_sec": 2494, "type": "text", "section_id": "s10", "speaker_id": "elman", "zh": "太酷了。你刚做了一款竞速游戏？对，我说做一款竞速小游戏，灵感来自《疯狂赛车》（Rad Racer），不知道你们还记不记得。"}, {"start_sec": 2506, "type": "text", "section_id": "s10", "speaker_id": "acharya", "zh": "这太有趣了。天哪，太不可思议了，它刚才就这样被加了进来。你简直是一次生成出来的。"}, {"start_sec": 2520, "type": "text", "section_id": "s10", "speaker_id": "acharya", "zh": "你之前看过它，或改过吗？"}, {"start_sec": 2524, "type": "text", "section_id": "s10", "speaker_id": "sansbury", "zh": "没有。"}, {"start_sec": 2524, "type": "text", "section_id": "s10", "speaker_id": "acharya", "zh": "所以这就是刚做出来的，一次生成，一句话，还是多人的。"}, {"start_sec": 2527, "type": "text", "section_id": "s10", "speaker_id": "elman", "zh": "对，就是这样。而且它好像还读懂了我的意思，火这些东西都还在，某种程度上保留了前面的美感。"}, {"start_sec": 2539, "type": "text", "section_id": "s10", "speaker_id": "elman", "zh": "我有一阵还追上你了。这太棒了。然后我们又回到了家园世界。我们应该找个周五晚上来做这件事，叫上一整群人，一起这样玩。不然我们的时间都在干什么？"}, {"start_sec": 2564, "type": "text", "section_id": "s10", "speaker_id": "sansbury", "zh": "应该做。《战神》（God of War）和《扭曲金属》（Twisted Metal）的创作者，大概会在今年剩下的时间里，几乎每个周五都在直播里做这个。"}, {"start_sec": 2575, "type": "text", "section_id": "s10", "speaker_id": "acharya", "zh": "太好了。他会邀请大家一起共创吗？"}, {"start_sec": 2579, "type": "text", "section_id": "s10", "speaker_id": "sansbury", "zh": "会，整场直播都会是一起共创。"}, {"start_sec": 2582, "type": "text", "section_id": "s10", "speaker_id": "acharya", "zh": "我觉得我们正处在真正的参与式共创的黎明。这有点像打了激素的《我的世界》，还直接在浏览器里，不用去加载任何东西，却拥有模型引擎的全部创造力。你其实就是在用语言创造，这真的很不一样。"}, {"start_sec": 2599, "type": "text", "section_id": "s10", "speaker_id": "elman", "zh": "我非常喜欢。雅各布，你们一直生活在未来里，谢谢你到我们的现在来做客，分享你们如何工作，当然还有你们做出的这个漂亮产品。告诉我们，新引擎什么时候会上线，以及过几个月产品大概会是什么样子。"}, {"start_sec": 2617, "type": "text", "section_id": "s10", "speaker_id": "sansbury", "zh": "官方答案是：准备好了再发布。我们会确保它非常出色。我现在每天都在做这件事。大概再过几周，再往后几个月，Spawn 会出现在你想用来做游戏的每一种设备上，包括手机，这样你就可以在客厅里和朋友一起做游戏；可能也会上主机。我们还将开始看到第一批超人类游戏。"}, {"start_sec": 2637, "type": "text", "section_id": "s10", "speaker_id": "acharya", "zh": "太精彩了。"}, {"start_sec": 2640, "type": "text", "section_id": "s10", "speaker_id": "elman", "zh": "非常感谢你来参加我们的对谈。"}]}</script>
+<script>
+(function(){
+// Progressive enhancement only. Content is static HTML; every feature is isolated so one failure can't affect others.
+function safe(f){try{f()}catch(e){}}
+var doc=document,root=doc.documentElement,$=function(s){return doc.querySelector(s)},all=function(s){return Array.prototype.slice.call(doc.querySelectorAll(s))};
+function mq(q){try{return !!(window.matchMedia&&window.matchMedia(q).matches)}catch(e){return false}}
+var store={get:function(k){try{return window.localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{window.localStorage.setItem(k,v)}catch(e){}}};
+safe(function(){root.classList.add('js')});
+// theme
+safe(function(){
+ if(store.get('tp-theme')==='light')root.classList.add('light');
+ $('#theme').onclick=function(){var l=root.classList.toggle('light');store.set('tp-theme',l?'light':'dark')}});
+safe(function(){$('#spk').onchange=function(e){var v=e.target.value;
+ all('.turn').forEach(function(t){t.classList.toggle('hide',!!v&&t.getAttribute('data-spk')!==v)});all('.marker-line').forEach(function(a){a.classList.toggle('hide',!!v)})}});
+// progress, back-to-top
+safe(function(){p=$('#prog'),top=$('#top');
+ function onS(){safe(function(){var st=window.pageYOffset||root.scrollTop,mh=root.scrollHeight-window.innerHeight;p.style.width=(mh>0?st/mh*100:0)+'%';top.classList.toggle('on',st>600);})}
+ window.addEventListener('scroll',onS);onS();top.onclick=function(){try{window.scrollTo(0,0)}catch(e){}}});
+// search
+safe(function(){var M=doc.querySelector('.wrap'),marks=[],cur=-1,cnt=$('#cnt'),q=$('#q'),tm;
+ function clear(){marks.forEach(function(m){var t=doc.createTextNode(m.textContent),pa=m.parentNode;pa.replaceChild(t,m);pa.normalize()});marks=[];cur=-1}
+ function go(d){if(!marks.length)return;if(cur>=0)marks[cur].classList.remove('cur');cur=(cur+d+marks.length)%marks.length;var m=marks[cur];m.classList.add('cur');
+  try{m.scrollIntoView({block:'center'})}catch(e){m.scrollIntoView()}cnt.textContent=(cur+1)+'/'+marks.length}
+ function run(){safe(function(){clear();var s=q.value.trim();if(!s){cnt.textContent='';return}
+  var sl=s.toLowerCase(),w=doc.createTreeWalker(M,NodeFilter.SHOW_TEXT,null,false),ns=[];while(w.nextNode())ns.push(w.currentNode);
+  ns.forEach(function(n){var t=n.nodeValue,tl=t.toLowerCase(),i=tl.indexOf(sl);if(i<0)return;var fr=doc.createDocumentFragment(),j=0;
+   while(i>=0){fr.appendChild(doc.createTextNode(t.slice(j,i)));var m=doc.createElement('mark');m.textContent=t.slice(i,i+s.length);fr.appendChild(m);marks.push(m);j=i+s.length;i=tl.indexOf(sl,j)}
+   fr.appendChild(doc.createTextNode(t.slice(j)));n.parentNode.replaceChild(fr,n)});
+  cnt.textContent=marks.length?'':'无结果';go(1)})}
+ q.oninput=function(){clearTimeout(tm);tm=setTimeout(run,200)};
+ q.onkeydown=function(e){if(e.key==='Enter')go(e.shiftKey?-1:1)};$('#next').onclick=function(){go(1)};$('#prev').onclick=function(){go(-1)}});
+})();
+</script></body></html>

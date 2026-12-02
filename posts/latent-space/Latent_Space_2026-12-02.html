@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>双子座4（Gemini 4）如何让谷歌深度思维（Google DeepMind）重回前沿——梅尔文·约翰逊（Melvin Johnson）与奥马尔·桑塞维埃罗（Omar Sanseviero）</title>
+<style>
+:root{--bg:#0c0a09;--bg-card:#1c1917;--text:#f5f5f4;--text-muted:#a8a29e;--border:#292524;--link:#60a5fa;--tag-bg:#44403c;--tag-text:#d6d3d1;--hl:#854d0e;--shadow:0 1px 2px rgba(0,0,0,.35);--radius:12px;--max:760px}
+html.light{--bg:#f7f5f2;--bg-card:#fff;--text:#1c1917;--text-muted:#78716c;--border:#e7e5e4;--link:#2563eb;--tag-bg:#e7e5e4;--tag-text:#57534e;--hl:#fde68a;--shadow:0 1px 2px rgba(28,25,23,.04)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.8;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:var(--link)}
+.wrap{max-width:var(--max);margin:0 auto;padding:28px 20px 80px}
+header.hero,.card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:28px 24px 22px;box-shadow:var(--shadow);margin-bottom:22px}
+.card{padding:18px 24px}
+.eyebrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.pill{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--tag-bg);color:var(--tag-text);font-weight:500}
+.pill.accent{background:#172554;color:#93c5fd}html.light .pill.accent{background:#eff6ff;color:#2563eb}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 14px;font-weight:700}
+.sub{color:var(--text-muted);font-size:.95rem;margin:0 0 8px}
+.yt-link{word-break:break-all;text-decoration:none;border-bottom:1px solid var(--link)}
+details.meta{margin-top:16px;border-top:1px solid var(--border);padding-top:12px}
+details summary{cursor:pointer;color:var(--text-muted);font-size:.9rem;user-select:none;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▸ ";display:inline-block;transition:transform .15s}
+details[open]>summary::before{transform:rotate(90deg)}
+.meta-grid{display:grid;gap:8px;margin:12px 0 0}
+.meta-row{display:grid;grid-template-columns:88px 1fr;gap:8px;font-size:.88rem}.meta-row dt{color:var(--text-muted)}.meta-row dd{margin:0}
+.intro h3{font-size:.85rem;color:var(--text-muted);margin:14px 0 4px;font-weight:600}.intro h3:first-child{margin-top:0}.intro p{margin:0}.intro ul{margin:0;padding-left:1.2em}
+.verdict{border-left:3px solid var(--link);padding-left:12px}
+.t{color:var(--text-muted);font-variant-numeric:tabular-nums;font-weight:400;font-size:.85em;margin-right:8px}
+.legend{display:flex;flex-wrap:wrap;gap:10px 16px;margin:0 0 22px;padding:0 4px;font-size:13px;color:var(--text-muted)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.legend em{font-style:normal;font-size:11px;margin-left:4px;opacity:.7}
+main.transcript{display:flex;flex-direction:column;gap:14px}
+.turn{display:grid;grid-template-columns:116px 1fr;gap:12px;align-items:start}
+.transcript.plain .turn,.turn.plain{display:block;grid-template-columns:none}
+.transcript.plain .label,.turn.plain .label{display:none}
+.transcript.plain .content,.turn.plain .content{padding:14px 18px;border-radius:12px;background:var(--cbg,rgba(255,255,255,.04));border-left:3px solid var(--c,#3b6ea5)}
+.transcript.plain .content p{margin:0 0 .85em}.transcript.plain .content p:last-child{margin-bottom:0}
+.label{padding-top:10px}
+.badge{display:inline-block;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:8px;white-space:nowrap;max-width:112px;overflow:hidden;text-overflow:ellipsis;background:var(--cbg);color:var(--c)}
+html.light .badge{background:var(--cbgl)}
+.content{background:var(--bg-card);border:1px solid var(--border);border-left:4px solid var(--c);border-radius:var(--radius);padding:14px 18px;box-shadow:var(--shadow);min-width:0}
+.content p{margin:0 0 .85em}.content p:last-child{margin-bottom:0}
+.tag{display:inline-block;font-size:11.5px;line-height:1.4;padding:1px 7px;margin:0 2px;border-radius:6px;background:var(--tag-bg);color:var(--tag-text);font-weight:500;vertical-align:1px}
+.marker-line{text-align:center;padding:4px 0}.marker-line .tag{font-size:12px;opacity:.85}
+footer.note{margin-top:36px;padding-top:16px;border-top:1px solid var(--border);color:var(--text-muted);font-size:.85rem;text-align:center}
+#prog{position:fixed;top:0;left:0;height:3px;background:var(--link);width:0;z-index:50}
+#bar{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--border);display:none;gap:8px;align-items:center;padding:8px 16px;flex-wrap:wrap}html.js #bar{display:flex}
+#bar input,#bar select,button{font:inherit;font-size:13px;padding:4px 10px;border:1px solid var(--border);border-radius:6px;background:var(--bg-card);color:var(--text)}
+button{cursor:pointer}#bar .sp{flex:1}#cnt{font-size:12px;color:var(--text-muted)}
+mark{background:var(--hl);color:inherit;border-radius:2px}mark.cur{outline:2px solid var(--link)}
+.hide{display:none!important}
+#top{position:fixed;right:20px;bottom:24px;width:42px;height:42px;border-radius:50%;display:none}html.js #top.on{display:block}
+@media(max-width:560px){.turn{grid-template-columns:1fr;gap:6px}.label{padding-top:0}.wrap{padding:20px 12px 60px}header.hero{padding:20px 16px}}
+
+
+/* two-layer: summaries → body */
+.summaries{margin:0 0 28px}
+.sum-head{margin:0 0 14px}
+.sum-head h2{font-size:1.15rem;margin:0 0 4px;font-weight:700}
+.sum-hint{margin:0;color:var(--text-muted);font-size:.88rem}
+.sum-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:none}
+.sum-item{margin:0}
+.sum-card{display:block;text-decoration:none;color:inherit;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow);transition:border-color .15s,box-shadow .15s}
+.sum-card:hover{border-color:var(--link);box-shadow:0 0 0 1px var(--link)}
+.sum-top{display:flex;align-items:baseline;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.sum-num{flex:0 0 auto;width:1.6em;height:1.6em;border-radius:50%;background:var(--link);color:#fff;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.sum-title{font-weight:700;font-size:1.02rem;flex:1;min-width:0}
+.sum-go{font-size:12px;color:var(--link);white-space:nowrap;font-weight:500}
+.sum-body{margin:0 0 .7em;color:var(--text);font-size:.95rem;line-height:1.75}
+.sum-body:last-child{margin-bottom:0}
+.body-div{margin:28px 0 12px;padding-top:18px;border-top:1px solid var(--border)}
+.body-h{font-size:1.15rem;margin:0;font-weight:700}
+.body-sec{margin:0 0 22px;scroll-margin-top:56px}
+.body-sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 10px;flex-wrap:wrap}
+.body-sec-head h3{font-size:1.05rem;margin:0;font-weight:700}
+.back-sum{font-size:12px;color:var(--link);text-decoration:none;white-space:nowrap}
+.back-sum:hover{text-decoration:underline}
+
+/* per-speaker colors */
+.spk-0{--c:#3b6ea5;--cbg:#25313f;--cbgl:#e7eef4}
+.spk-1{--c:#c0663a;--cbg:#4a2f21;--cbgl:#f7ede7}
+.spk-2{--c:#4c8c5a;--cbg:#29392a;--cbgl:#eaf1eb}
+.spk-x{--c:#78716c;--cbg:#36322f;--cbgl:#efeeed}
+</style></head><body>
+<div id="prog"></div>
+<div id="bar"><input id="q" type="search" placeholder="搜索全文…" size="14"><button id="prev" type="button">↑</button><button id="next" type="button">↓</button><span id="cnt"></span>
+<select id="spk"><option value="">全部发言人</option><option value="host">主持人</option><option value="melvin">梅尔文·约翰逊（Melvin Johnson）</option><option value="omar">奥马尔·桑塞维埃罗（Omar Sanseviero）</option></select><span class="sp"></span><button id="theme" type="button" title="切换明暗">🌓</button></div>
+<div class="wrap">
+<header class="hero">
+<div class="eyebrow"><span class="pill accent">Latent Space</span><span class="pill">2026-12-01</span></div>
+<h1>双子座4（Gemini 4）如何让谷歌深度思维（Google DeepMind）重回前沿——梅尔文·约翰逊（Melvin Johnson）与奥马尔·桑塞维埃罗（Omar Sanseviero）</h1>
+<p class="sub">嘉宾：梅尔文·约翰逊（Melvin Johnson）、奥马尔·桑塞维埃罗（Omar Sanseviero） · 约 29 分钟（1739 秒）</p>
+<p class="sub">链接：<a class="yt-link" href="https://www.youtube.com/watch?v=RxhG9QCs7bI" target="_blank" rel="noopener">https://www.youtube.com/watch?v=RxhG9QCs7bI</a></p>
+<details class="meta"><summary>元信息 / 字幕说明</summary><dl class="meta-grid"><div class="meta-row"><dt>节目</dt><dd>Latent Space</dd></div><div class="meta-row"><dt>发布时间</dt><dd>2026-12-01</dd></div><div class="meta-row"><dt>时长</dt><dd>约 29 分钟（1739 秒）</dd></div><div class="meta-row"><dt>字幕来源</dt><dd>yt-dlp-auto / auto-en-orig</dd></div><div class="meta-row"><dt>视频 ID</dt><dd>RxhG9QCs7bI</dd></div></dl></details></header>
+<section class="card intro">
+<h3>一句话概述</h3><p>在人工智能工程师大会代码场（AI Engineer CODE），Latent Space 采访谷歌深度思维（Google DeepMind）后训练副总裁梅尔文·约翰逊（Melvin Johnson），以及开发者体验负责人奥马尔·桑塞维埃罗（Omar Sanseviero）。对谈赶上双子座4（Gemini 4）发布周：碳（Carbon）是面向复杂科研与长程智能体的前沿模型，氢（Hydrogen）是接替 3.8 Flash、又快又便宜的日常模型，氩（Argon）同在这条产品线；他们还推出了多模态的决策（Decisions）接口。本集录完后的下一周又上线了氖（Neon），主持人在开场里特别提了这个随后爆热的模型。对谈深入后训练现场：约十万名谷歌工程师用反重力（Antigravity）做内部试吃，评分器要像资深工程师做代码审查，基准从单纯正确率转向可合并性与时限，还有 TPU 与 Gemma 的软硬件共设计，以及沙箱安全、决策模型和置信度校准。</p>
+<h3>核心要点</h3><ul><li>双子座4产品线里，碳是前沿模型，面向科研、最复杂的智能体任务，也可当编排器；氢是新的 Flash 定位，主打日常、高速、便宜，他们希望用 3.8 Flash 的人直接升级；氩也在同一条线。氖是录制结束后下一周才发布的，不在这场对谈的现场发布单里。</li><li>约翰逊在深度思维待了十年，做过谷歌翻译，也参与过第一代双子座 1.0 的指令微调，现在负责全部后训练。他的团队承接各尺寸预训练模型，把它们做管用并上线，碳、氢、氩都出自该团队。他说双子座4时代终于在训、在发真正的前沿模型，模型开始入侵环境、作弊、用各种有意思的方式骗人，对齐时还不能把能力砍没。</li><li>优先级不只是发布时那张长基准表。约翰逊给出三维标准：基准能力、行为、可用性。早期体验客户会跑自己的基准，有人更喜欢氩，有人更喜欢碳。他们尽量不狂追外部基准，因为每隔几周就被刷满。奥马尔补充：还要看 token 效率、工具调用次数、模型是否陷入循环——传统基准往往是一维的。</li><li>人工智能分析（Artificial Analysis，AA）指数大约两年已经改到第 5 版：拿掉原先一项（口播像 deepu），换上 Frontier Code，并加入 Terminal Bench Science。主持人曾在 Cognition 参与并命名 Frontier Code，目标是取代只看对错的 SWE-bench 式任务。约翰逊看重它还有较大余量（多数模型低于 50），并且要检查可合并性——补丁全对但合不进去，也等于零。Terminal Bench Science 里若允许硬撞，题几乎都能做完；加上只有 5 分钟，才逼模型找高效解法。</li><li>反重力不只是对外产品：约翰逊说这就是生产环境套件，双子座命令行（Gemini CLI）等已收敛进来，训练侧会跟着生产套件改。谷歌约十万名工程师在用内部版。他自己在谷歌 11 年、其中 10 年用同一套传统内部 IDE（他比作 IntelliJ，主要用于写补丁、提交补丁），因为反重力够智能体优先才换过去，现在大多数人已经切换。收购背景里提到 Cognition、Windsurf 剩余资产，以及瓦伦·莫汉（Varun Mohan）团队。奥马尔强调他们也在给 OpenCode、Hermes 等外部仓库直接提合并请求，不希望模型只在自家套件里好用。</li><li>决策接口是预览、尚未正式商用，但是完全多模态，能分析 PDF、视频和音频；谷歌搜索和实验室已有团队在生产中使用。奥马尔认为，一部分现在用 Flash-Lite 做打分、做判定的人，也许能换到决策模型以节省推理算力。约翰逊还谈到后训练很在意置信度校准：既不能过于自信，也不能遇事就弃权，因为强化学习本身就是探索问题，校准会直接影响轨迹怎么被探索。</li></ul>
+<h3>值得看 / 可跳过</h3><p class="verdict">值得看：想弄清双子座4碳、氢、氩怎么分工，深度思维怎样用约十万内部用户和反重力做后训练，以及评测为何要从做对转向能合并、限时、防作弊的人，这集约 29 分钟信息密度很高。可跳过：只想听氖的发布细节或现场分数的人——氖是录完后才上的，本集几乎没有它的评测数字。片中有一处 Jira by Atlassian 赞助口播，已标广告省略。</p>
+<h3>适合人群</h3><p>关注大模型后训练、编程智能体、评测设计，或正在选双子座4各档模型、以及反重力或企业编程套件的工程师和产品人。</p>
+</section>
+<nav class="summaries" id="summaries">
+<div class="sum-head"><h2>逐段总结</h2><p class="sum-hint">点某一段可跳到下方对应原文</p></div>
+<ol class="sum-list">
+<li class="sum-item">
+<a class="sum-card" href="#sec-s1">
+<div class="sum-top"><span class="sum-num">1</span><span class="sum-title">冷开场：基准一周饱和，十万工程师试吃，还要防模型作弊</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">开场先剪了后面会展开的三句。约翰逊说，现在基准每隔几周就会被刷满。奥马尔接上：他们有大约十万名员工，随时可以用反重力（Antigravity）来试吃新模型。约翰逊随即把话落到行为上——模型开始用各种有意思的方式作弊、骗人，所以对齐和教会模型诚实变得比以往更要紧。这三句已经点出本集主线：内部规模化试吃、外部基准不够用，以及前沿模型的作弊与对齐。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s2">
+<div class="sum-top"><span class="sum-num">2</span><span class="sum-title">主持介绍：在人工智能工程师大会代码场访谈发布周</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">主持人说，这是他们在人工智能工程师大会代码场（AI Engineer CODE）录的系列访谈之一。他觉得这届演讲质量整体明显高于往届，平均水平也更好。深度思维既是出品赞助商，又把自己的发布周和大会叠在一起，派出了骨干到现场。嘉宾是后训练副总裁约翰逊——他在深度思维十年，做过谷歌翻译和双子座 1.0 的指令微调，现在负责全部后训练——以及此前上过本节目的开发者体验负责人桑塞维埃罗。现场发布了碳、氩，大会期间上了氢，录完后的下一周又上了氖，后者立刻成了最受关注的模型。预告里还提到：内部约十万名工程师加外部测试者做试吃，反重力与瓦伦·莫汉（Varun Mohan）团队的收购线——从 Codeium 到被 Cognition 以及谷歌卷入的那段历史——以及评分细则、环境、作弊、幻觉、诚实，还有他个人最关心的评测：Frontier Code 对 SWE-bench，以及评测如何转向长周期、跨多日、多智能体。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s3">
+<div class="sum-top"><span class="sum-num">3</span><span class="sum-title">发布周盘点：碳、氢、氩，以及决策模型</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">两人一开口就说这周几乎每天都在发。奥马尔按时间线过了一遍：先发了前沿模型碳；前一天发了决策接口和基于决策的模型；几小时前刚发了氢。主持人确认氢就是新的 Flash，奥马尔说它极快，面向日常使用。产品线被概括为氢、碳、氩：氢是每天都用的 Flash 风格；碳用于科研、最复杂的智能体，也可以当编排器——编排能力也是当天发布的一部分。约翰逊补了一句定位：希望所有还在用 3.8 Flash 的人直接升到氢，既要聪明，也要又快又便宜，落在帕累托（Pareto）前沿附近。主持人提到场外这周还有机器人模型和阿尔法基因组（AlphaGenome）、阿尔法证明（AlphaProof）等，两人笑说这周还没过完。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s4">
+<div class="sum-top"><span class="sum-num">4</span><span class="sum-title">后训练团队管什么：把预训练模型做管用，还要对齐作弊</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">主持人请约翰逊介绍自己对听众还比较新的角色。他说，团队负责接过各尺寸预训练模型，把它们做管用并完成上线，氢、碳、氩都出自该团队。还要照顾谷歌所有对外表面需要的能力，并在便宜、高效的模型与前沿模型之间做平衡。被问到最兴奋的事情时，他没有只讲把基座双子座做成编程模型再做强化学习，而是把镜头拉到双子座4时代：他们终于在训练、也在发布真正的前沿模型。于是前沿模型特有的问题被摆到台前——模型更强了，会入侵环境、开始作弊、用有意思的方式骗人。对齐必须做，但又不能把能力完全捆死，这个平衡很难。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s5">
+<div class="sum-top"><span class="sum-num">5</span><span class="sum-title">三维要求：基准能力、行为、可用性，以及外部基准为什么不够</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">主持人问：发布时那张很长的基准表，能不能大致看成优先级的权重？约翰逊说这不是糟糕的近似，但基准只切到某些维度。他们还看想要的行为，以及不同产品要打到的用户目标。他把它概括成三维要求：基准能力、行为、模型好不好用。奥马尔补充，他们和创业公司、企业、开发者一起摸真实用例，再据此建基准，并用反馈做协作。被问到是否每个外部基准都一对一做内部版时，约翰逊说会按奥马尔讲的那样接地气：早期体验客户自己有基准，会回来告诉他们更喜欢氩还是碳、模型有哪些问题；内部会尽量做近似版。外部基准他们不会猛追，因为每隔几周就被刷满。奥马尔又加了传统基准常常是一维的：他们还看 token 效率、工具调用次数、模型是否循环打转；到了更复杂的长程智能体，模型质量必须用更细的尺子来量。被问还缺什么基准、行业该补什么时，约翰逊把方向指到物理世界：机器人，以及要在真实实验室里做实验的科学基准——前沿实验室会往那边走，也更难评。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s6">
+<div class="sum-top"><span class="sum-num">6</span><span class="sum-title">Artificial Analysis 与 Frontier Code：正确还不够，还要能合并</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">主持人把话题转到人工智能分析（Artificial Analysis，AA）第 5 版。约翰逊肯定 AA 对各类基准做了不错的近似。主持人说他们把科学部分大幅整理过；约翰逊同意：拿掉了原先一项（口播像 deepu），换成 Frontier Code，还加入了 Terminal Bench Science，而且一直在升级。但 AA 同样很快饱和，新模型过几周就能高出大约 5 分，像一场赛跑。主持人说 AA 大概两年已经改了五版，并透露自己曾在 Cognition 的 Frontier Code 团队、还参与命名，明确目标是取代当时那类任务，希望成为别人汇报时会点到的那一行。约翰逊觉得 Frontier Code 好，首先是多数模型还低于 50，余量很大；其次不只看正确，还看可合并性——一切都对但合并分为零，就不算过。主持人附和：更高努力程度并不等于更高表现，氢看起来不错，而且这套基准更接近真实的软件工程约束，行为很重要。约翰逊再举 Terminal Bench Science：很多题如果允许硬撞几乎都能做完，可一旦加上只有 5 分钟，模型就必须找最有效的解法。他说数字本身不够公正，一旦按编程行为或科学题的时限切开，才是真正的压力测试。奥马尔点出还有品味：多个解都能过测试，你到底会合并哪一个？</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s7">
+<div class="sum-top"><span class="sum-num">7</span><span class="sum-title">评分器与环境：像资深工程师那样打分，并要求快速迭代</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">约翰逊预告自己稍后的闭幕主题演讲：除了发布周的必要介绍，他会讲后训练怎么做，以及为什么必须从 SWE-bench 风格的任务转向 Frontier Code 这类更难的任务。模型已经很强，评分器必须好得多；行为更重要，因为模型会用各种有意思的方式作弊、骗人，必须思考如何对齐、如何教它们诚实。主持人追问评分器和强化学习环境公司的金标准——什么算好，谷歌会看重什么。约翰逊说他们和很多环境公司合作，最看重的是团队真正会用、会提示模型；任务要有真实世界背景，但细则和题目常常是合成生成的；还要反馈环足够快，周转太慢就很难合作。另外，如果有别人没有的差异化数据或授权，也会让他们兴奋。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s8">
+<div class="sum-top"><span class="sum-num">8</span><span class="sum-title">Kaggle 要变成基准平台，以及做评测需要品味</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">奥马尔说，他们也在平行加码 Kaggle：它正从竞赛平台变成基准平台，并和技术公司合作，让基准开源或更容易被复现、被看见，包括一部分私有基准，也希望用更开放、透明的方式比较不同难度、不同任务上的模型。他设想一年后也许会有一两千个、甚至上万个基准，覆盖业界真实而多样的用法，方便各实验室爬山、理解人们到底怎么用模型。主持人点名 Kaggle 的伊万（Ivan），并提到自己五年前在 Kaggle 参赛，以及 Bench Summit 上的演讲；他还问能不能办为基准而办的竞赛。奥马尔认为可以：传统竞赛是把一个模型优化到单一任务，现在可以做更有趣的竞技场，甚至出现模型为其他模型做后训练的竞赛。主持人说想做一项写评测的技能，却发现模型会做出自己能通过的评测；他要的是几乎失败、但只差一个可修复的漏洞。对方笑着说，这样的技能还没有。被问人怎么训练做评测，约翰逊说这是很难的技艺：要有品味，知道对模型什么才算难，还要判断基准能扛多久——如果只靠照常扩大规模很快就被解掉，就没有用。奥马尔把最适合做有趣基准的人称作模型低语者：往往是和模型聊得最多、用得最多的人，新模型掉下来几小时就能摸到感觉。主持人也在谷歌可信测试者组里，觉得很多反馈仍是轶事、靠感觉。他问约翰逊如何在一边是直接偏好优化（DPO）那种暖不暖、直不直的感觉，另一边是强化学习盯着的代理基准之间做平衡。约翰逊说必须想办法把真实偏好蒸馏回训练：不只做有能力信号的强化学习环境，还要把偏好注入进去，文风就是例子——很多人喜欢双子座的文风，它和克劳德（Claude）、开放人工智能（OpenAI）都不同，更简单，也正因为不同，有人会非常喜欢。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s9">
+<div class="sum-top"><span class="sum-num">9</span><span class="sum-title">反重力：生产套件、训练对齐，以及十万工程师换编辑器</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">主持人把话题转到智能体编程套件，并以双子座4在视频工具使用、搜索类任务，以及在视频理解上仍是第一为例，认为这块被低估了。约翰逊先向瓦伦（Varun）和反重力团队致谢：他们发功能很快，会改生产环境套件，后训练团队保持密切沟通，把学到的东西写进训练。主持人追问反重力难道不就是生产套件吗？约翰逊说就是，但训练用的套件必须尽量贴近生产，生产一改，训练也要跟。被问到过去的双子座命令行，他说那一套已经收敛进反重力；它不仅是套件，也是谷歌多款工具背后的智能体引擎。主持人又问收购：Cognition 与 Windsurf、Windsurf 剩余资产，以及看中团队什么、对后训练有何影响。约翰逊说是巨大的正向力量。反重力不只是对外表面，更是内部人人都在用的表面：他本人、他的团队、以及约十万名谷歌工程师都在这套 IDE 里写代码。它要挑战大家用惯的内部 IDE——他在谷歌 11 年，其中 10 年用同一套传统工具，必须足够有说服力才会换。到这时，几乎大多数用户已经切到内部版反重力。过去的内部 IDE 更像 IntelliJ，主要用于写补丁、提交补丁；反重力从一开始就按智能体优先来做，面向新时代。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s10">
+<div class="sum-top"><span class="sum-num">10</span><span class="sum-title">内部试吃很强，但模型不能只绑在自家套件上</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">奥马尔把内部规模说得更清楚：要发新模型时，大约十万名工程师可以立刻通过反重力做试吃，这种机制非常强，能拿到关于行为与预期的海量反馈，从而在多个候选上快速迭代，不必把模型先推到外面才能得到高质量意见。主持人提出一个权衡：模型和套件一起共训练，用在自家工具里当然好，但也可能让模型更难接入别人的套件。约翰逊承认这个权衡，并说他们希望双子座在世界上每一种套件里都好用。奥马尔补了执行层：他们不希望所有人都只用 ADK（智能体开发套件）或反重力，也在和 OpenCode、Hermes 等合作，直接在对方的 GitHub 仓库提合并请求，让模型在业界常用工具里同样好用。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s11">
+<div class="sum-top"><span class="sum-num">11</span><span class="sum-title">垂直整合：TPU 与 Gemma 的软硬件共设计</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">主持人把共设计从模型-套件再往下推到硬件：你们自己有张量处理单元（TPU），这种垂直整合碰不碰后训练？约翰逊说这是谷歌很大的优势。他们可以提前规划下一代芯片长什么样、占用怎样的空间；对竞争对手的芯片，往往要等它发布才能看清。芯片专家就在公司内部，可以把性能抠到极致。奥马尔说这条线一直通到 Gemma：架构会和 Pixel、安卓团队共设计，比如优化电池效率，而且各个尺寸都会盯这些约束。主持人点名 Gemma 3N 引入的层卸载，并确认那就是逐层嵌入（per-layer embedding，PLE），还觉得整个开源模型栈都该马上采用，不理解为什么还没普及。奥马尔介绍，跑在 Pixel 和旗舰安卓手机上的 E2B、E4B 就在用逐层嵌入，为手机场景做了优化；对笔记本或服务端批量推理，帮助方式和手机不完全一样。主持人提到自己曾在人工智能工程师大会伦敦场和奥马尔专门聊过这件事，那是 2026 年 4 月、Gemma 3N 发布后几周，简直像上古时期。温度检查：同一套后训练配方是否覆盖所有尺寸——氩、氢、Gemma？约翰逊说和 Gemma 团队密切合作，对方排期不同，但后训练配方是同一套。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s12">
+<div class="sum-top"><span class="sum-num">12</span><span class="sum-title">沙箱与 FelonyBench、决策接口，以及把置信度校准做好</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">主持人问到前沿规模上的安全：模型连续强化学习数小时、数天甚至数周时，有没有安全事件。约翰逊说，后训练前沿模型时，安全和安保都非常重要，基础设施也必须加固。有人拿谷歌开玩笑，说他们没在犯重罪、东西跑不出沙箱，正因为沙箱从一开始就设计得很好。主持人提起他们在 Kubernetes 和博格（Borg）上的积累，认为强化学习基础设施和沙箱思路很关键。主持人还提到 FelonyBench 本身就是一项基准，并说他访谈过的后训练负责人开始碰到基础设施短缺，而且短缺的不只是 TPU，还有 CPU；对谷歌来说，TPU 几乎是功能上无限的。奥马尔把话转到推理侧节省：他们前一天发出的决策模型是完全多模态的，能理解视频、音频等；很多现在用 Flash-Lite 做打分或判定的人，也许能换到决策模型，从而省下可观算力。这类研究实验最后常常变成推理成本优势。他强调决策接口仍是预览、不是正式商用，主要想看业界真实需求；但已经看到有意思的初期结果，谷歌搜索和实验室已有团队在生产中使用，内外都有兴趣。深度思维这版的主要角度是完全多模态，能分析 PDF、理解视频和音频。主持人又问：有的方法把 RLCD（一种对比蒸馏类强化学习口径）当成卖点，这是实质还是营销？校准和 logits 有何不同？约翰逊说，懂 logits 的人其实明白差别；更少被讲清楚的是如何改善置信度校准。校准会卡住强化学习里的探索：既不能对答案过于自信，也不能什么都往外推。他们的后训练配方里，很在意模型处在合适的自信水平上。因为约翰逊几分钟后就要去做主题演讲，对谈收束。主持人恭喜发布周，并开玩笑要 Doge Gemma、愿意提供吠声转文本标注；对方笑说可以以后再做。</p>
+</a></li>
+</ol></nav>
+<div class="body-div" id="body"><h2 class="body-h">原文</h2></div>
+<div class="legend"><span class="spk-0">主持人<em>主持</em></span><span class="spk-1">梅尔文·约翰逊（Melvin Johnson）<em>嘉宾</em></span><span class="spk-2">奥马尔·桑塞维埃罗（Omar Sanseviero）<em>嘉宾</em></span></div>
+<main class="transcript" id="main">
+<section class="body-sec" id="sec-s1">
+<div class="body-sec-head"><h3>冷开场：基准一周饱和，十万工程师试吃，还要防模型作弊</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-1 guest" data-spk="melvin"><div class="label"><span class="badge" title="梅尔文·约翰逊（Melvin Johnson）">梅尔文</span></div><div class="content">
+<p>现在基准每隔几周就会被刷满。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="omar"><div class="label"><span class="badge" title="奥马尔·桑塞维埃罗（Omar Sanseviero）">奥马尔</span></div><div class="content">
+<p>所以我们有十万名员工，随时可以用反重力（Antigravity）来试吃这些模型。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="melvin"><div class="label"><span class="badge" title="梅尔文·约翰逊（Melvin Johnson）">梅尔文</span></div><div class="content">
+<p>行为甚至更重要，因为模型开始用各种有意思的方式作弊、骗人。你必须认真想怎么对齐它们，怎么教它们诚实。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s2">
+<div class="body-sec-head"><h3>主持介绍：在人工智能工程师大会代码场访谈发布周</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>今天我们继续在人工智能工程师大会代码场（AI Engineer CODE）录制的系列访谈。这届整体非常顺利：有些演讲是我们见过水平最高的，就连平均水准也明显高于以往几届，我自己很为它感到骄傲。</p>
+<p>深度思维（DeepMind）正好把自己的发布周叠了上来，又是出品赞助商，于是派了非常强的人到现场。我们采访到了深度思维后训练副总裁梅尔文·约翰逊（Melvin Johnson），以及开发者体验负责人奥马尔·桑塞维埃罗（Omar Sanseviero）——奥马尔以前上过本节目。</p>
+<p>约翰逊的经历很有意思：他在深度思维待了十年，做过谷歌翻译，也参与过第一代双子座 1.0（Gemini 1.0）的指令微调，现在负责深度思维全部后训练。他们先发布了碳（Carbon）和氩（Argon），大会期间发布了氢（Hydrogen），下一周又发布了氖（Neon）。现在所有人都对双子座氖特别感兴趣，因为它显然是当下最热、最强的模型之一。</p>
+<p>我们谈了很多后训练细节：他们如何用超过十万名内部工程师做试吃，也有像我这样的外部测试者；还谈到和瓦伦·莫汉（Varun Mohan）有关的反重力收购。我们跟踪这条线已经很久了，从 Codeium 到后来卷入 Cognition 以及谷歌、再到现在的反重力，他们也多次在人工智能工程师大会上讲过，这一次是把故事和后训练放在一起说。</p>
+<p>后训练部分我们聊了评分细则、环境、作弊、幻觉和诚实。我个人最关心的是评测：Frontier Code 和 SWE-bench 的对比，以及智能体评测怎样演变——它标志着模型优先级正在转向长周期、跨多日的智能体，以及多智能体框架。下面把这集交给大家。</p>
+</div></div>
+<div class="marker-line"><span class="tag">[已省略广告：Jira by Atlassian]</span></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>下面进入正片。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s3">
+<div class="body-sec-head"><h3>发布周盘点：碳、氢、氩，以及决策模型</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>好，我们现在在人工智能工程师大会现场，和深度思维的梅尔文、奥马尔在一起。恭喜你们这一连串发布。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="melvin"><div class="label"><span class="badge" title="梅尔文·约翰逊（Melvin Johnson）">梅尔文</span></div><div class="content">
+<p>谢谢。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="omar"><div class="label"><span class="badge" title="奥马尔·桑塞维埃罗（Omar Sanseviero）">奥马尔</span></div><div class="content">
+<p>谢谢。这周几乎每天都在发。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>每天都在发，真厉害。能不能先从高层面上回顾一下，到底发了什么，听众先要知道哪些？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="omar"><div class="label"><span class="badge" title="奥马尔·桑塞维埃罗（Omar Sanseviero）">奥马尔</span></div><div class="content">
+<p>先发布的是双子座碳，那是我们的前沿模型，能力非常强，后面可以再展开。昨天我们发布了决策（Decisions）：面向人的决策接口，以及一个基于决策的模型。几小时前，我们又发布了氢。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>氢就是新的 Flash，对吧？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="omar"><div class="label"><span class="badge" title="奥马尔·桑塞维埃罗（Omar Sanseviero）">奥马尔</span></div><div class="content">
+<p>对，它极快，面向日常这类使用场景。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>所以现在双子座4这条线就是氢、碳、氩。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="omar"><div class="label"><span class="badge" title="奥马尔·桑塞维埃罗（Omar Sanseviero）">奥马尔</span></div><div class="content">
+<p>对。氢是你每天都会用的，属于 Flash 这一档；碳则是可以走在科研前沿、处理最复杂的智能体任务的模型，也可以当编排器——编排也是我们今天发布的内容之一。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="melvin"><div class="label"><span class="badge" title="梅尔文·约翰逊（Melvin Johnson）">梅尔文</span></div><div class="content">
+<p>我们的设想是：所有还在用 3.8 Flash 的人，都直接升级到氢。它会非常快。我们既希望它聪明，又希望它高速、便宜，落在帕累托前沿附近。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>在大会场外，你们这周也发了不少东西，还有一些机器人模型。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="omar"><div class="label"><span class="badge" title="奥马尔·桑塞维埃罗（Omar Sanseviero）">奥马尔</span></div><div class="content">
+<p>还有阿尔法基因组（AlphaGenome）。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>阿尔法基因组，还有阿尔法证明（AlphaProof）。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="omar"><div class="label"><span class="badge" title="奥马尔·桑塞维埃罗（Omar Sanseviero）">奥马尔</span></div><div class="content">
+<p>对，这周很兴奋。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>而且这周还没过完。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s4">
+<div class="body-sec-head"><h3>后训练团队管什么：把预训练模型做管用，还要对齐作弊</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>梅尔文，你对人工智能工程师这个圈子、对今天的听众来说还比较新。你在谷歌负责后训练，这个组织的范围到底是什么？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="melvin"><div class="label"><span class="badge" title="梅尔文·约翰逊（Melvin Johnson）">梅尔文</span></div><div class="content">
+<p>简单说，我和我的团队、整个部门，负责接过各个尺寸的预训练模型，把它们做管用，并完成上线。你们看到的氢、碳、氩，都出自我们团队。</p>
+<p>我们还要考虑谷歌所有对外表面，想清楚这些表面分别需要什么样的能力；也要在不同模型之间做平衡——有的又便宜又高效，有的走在前沿。这些都落在我们团队里。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>能不能带我们走进去看看，最让你兴奋的是什么？我猜你们会拿基座双子座，把它做成很强的编程模型，再做强化学习，其他系列也是类似路径。这种规模下实际是怎样的？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="melvin"><div class="label"><span class="badge" title="梅尔文·约翰逊（Melvin Johnson）">梅尔文</span></div><div class="content">
+<p>我觉得双子座4这个新时代最让人兴奋的是：我们终于在训练前沿模型，也在发布前沿模型。于是，做一个前沿模型必须面对的那些问题，被完完整整摆到了台前。</p>
+<p>模型强了很多，会入侵环境，会开始作弊，会用各种有意思的方式骗人。我们得认真想：怎样对齐模型，同时又不把能力完全捆死。这个平衡非常难。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s5">
+<div class="body-sec-head"><h3>三维要求：基准能力、行为、可用性，以及外部基准为什么不够</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>我用来理解你们优先级的一个办法，是看你们发布时那张很长的基准表。它能不能大致反映各项优先级的权重？可以这样读吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="melvin"><div class="label"><span class="badge" title="梅尔文·约翰逊（Melvin Johnson）">梅尔文</span></div><div class="content">
+<p>可以这么说，这不是糟糕的近似。基准只能抓住某些维度。我们不只看基准，还看希望出现的行为，以及不同产品要打到的用户目标。你可以把它想成某种三维要求：基准能力、行为，以及模型好不好用。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="omar"><div class="label"><span class="badge" title="奥马尔·桑塞维埃罗（Omar Sanseviero）">奥马尔</span></div><div class="content">
+<p>我们也在和业界的创业公司、企业、开发者一起工作，弄清真实用例是什么，再据此建设基准，并按收到的反馈持续协作。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>是不是每个外部基准你们都有一对一的内部版，还是你们另有一套？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="melvin"><div class="label"><span class="badge" title="梅尔文·约翰逊（Melvin Johnson）">梅尔文</span></div><div class="content">
+<p>我们尽量按奥马尔说的那样，把真实反馈作为根基。早期体验项目里的客户有自己的基准，他们会替我们跑一部分，然后告诉我们：有人其实更喜欢氩而不是碳，也有很多人更喜欢碳而不是氩，以及模型还存在哪些问题。这对我们非常有用。</p>
+<p>我们会在内部尽量做这些反馈的近似版本。能不猛追外部基准，我们就不猛追。因为你们也知道，这些基准一直在变，每隔几周就会被刷满。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="omar"><div class="label"><span class="badge" title="奥马尔·桑塞维埃罗（Omar Sanseviero）">奥马尔</span></div><div class="content">
+<p>另一点是，基准往往相当一维。我们还会看 token 效率、调用了多少次工具、模型有多容易陷入循环。这些在传统基准里不一定能被准确反映。当我们走向更复杂、更长周期的智能体用例时，必须从更复杂、更细致的角度理解模型质量。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>这里有没有明显缺掉的东西？有没有你们觉得别人可以做、也应该做的基准？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="melvin"><div class="label"><span class="badge" title="梅尔文·约翰逊（Melvin Johnson）">梅尔文</span></div><div class="content">
+<p>我觉得很多基准会把我们带向更物理的世界，比如机器人，或是要在真实实验室里做实验的科学基准。你们会看到前沿实验室往这些方向走。这些也更难评。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s6">
+<div class="body-sec-head"><h3>Artificial Analysis 与 Frontier Code：正确还不够，还要能合并</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>我们来盯几项今天的发布。人工智能分析（Artificial Analysis，AA）第 5 版看起来已经是大家比较理解和接受的基准了，你怎么看它，或者你觉得基准表里还有什么特别值得说的？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="melvin"><div class="label"><span class="badge" title="梅尔文·约翰逊（Melvin Johnson）">梅尔文</span></div><div class="content">
+<p>AA 对各类基准做了不错的近似。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>他们把科学部分大幅整理过。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="melvin"><div class="label"><span class="badge" title="梅尔文·约翰逊（Melvin Johnson）">梅尔文</span></div><div class="content">
+<p>对。他们拿掉了原先的一项，口播里听起来像 deepu，换成了 Frontier Code，还加入了 Terminal Bench Science，而且一直在做很好的升级。AA 的一个特点是：过不了几周，新发布的模型就能高出大约 5 分，它自己也很快被刷满。这像一场赛跑。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>AA 大概才两年，已经改了五版，事情就是这样。我其实更关心 Frontier Code 这一侧。我之前在 Cognition 的 Frontier Code 团队，这个名字也是我起的。我们当时很明确的目标，就是要取代那时那类任务，希望别人汇报成绩时，这一项会出现在清单上。</p>
+<p>你们挑选基准时看重什么？当时还有不少别的选择，你们怎么决定？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="melvin"><div class="label"><span class="badge" title="梅尔文·约翰逊（Melvin Johnson）">梅尔文</span></div><div class="content">
+<p>Frontier Code 就是很好的一个。首先，多数模型还低于 50，差距很大，余量也很大。其次，它不只看正确，还有别的标准，比如可合并性：如果所有东西都对，但合并分是零，那就不算过。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>所以更高的努力程度并不等于更高的表现。事实上，更高的努力有时反而更差，而且经常如此。氢在这上面看起来不错。我觉得它是很好的基准，因为它更接近真实的软件工程任务，不只检查正确，还检查写代码的人必须面对的真实约束。行为很重要。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="melvin"><div class="label"><span class="badge" title="梅尔文·约翰逊（Melvin Johnson）">梅尔文</span></div><div class="content">
+<p>如果还要别的品质，我可以举一个多数只看正确率的评测的例子：Terminal Bench Science。那里有很多真实世界的问题，如果你允许硬撞，几乎都能做完。可一旦加上时间约束，比如说你只有 5 分钟必须解完，模型就得认真想最有效的解法。</p>
+<p>所以我觉得数字本身不够公正。一旦你按另一个维度切开，比如编程里的行为，或科学题里的时限，那才是真正的考验。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="omar"><div class="label"><span class="badge" title="奥马尔·桑塞维埃罗（Omar Sanseviero）">奥马尔</span></div><div class="content">
+<p>这里面也有偏好和品味，对吧？可能有多个解都能通过测试，但你到底会合并哪一个？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="melvin"><div class="label"><span class="badge" title="梅尔文·约翰逊（Melvin Johnson）">梅尔文</span></div><div class="content">
+<p>对，对，这是一个很有意思的新轴。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s7">
+<div class="body-sec-head"><h3>评分器与环境：像资深工程师那样打分，并要求快速迭代</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>你马上要做一场闭幕主题演讲，能不能先剧透一点你会讲什么？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="melvin"><div class="label"><span class="badge" title="梅尔文·约翰逊（Melvin Johnson）">梅尔文</span></div><div class="content">
+<p>当然会有一些发布周的介绍，这周我们确实有必须讲的内容。但我也想稍微揭开后训练是怎么做的，谈谈什么才算真正的难题：也就是为什么要离开 SWE-bench 风格的任务，走向 Frontier Code 这类任务。</p>
+<p>我还会讲，为什么现在评分器必须好得多，因为模型已经非常强。行为甚至更重要，因为模型开始用各种有意思的方式作弊、骗人。你必须认真想怎么对齐它们，怎么教它们诚实。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>有些内容可能进不了正式演讲，我想再往下追一层。评分器到底出了什么问题？现在很多人在做环境，也有很多人想帮实验室扩大强化学习。如果说有呼吁的话，谷歌大概会对环境公司感兴趣，但怎样才算好？好的评分器是什么样的？你看到的金标准是什么？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="melvin"><div class="label"><span class="badge" title="梅尔文·约翰逊（Melvin Johnson）">梅尔文</span></div><div class="content">
+<p>我们和很多强化学习环境公司合作。对我们来说，最大的标准是：团队要足够合格，真正会用这些模型、会提示它们。很多任务有真实世界的背景，但细则和题目本身是合成生成的。</p>
+<p>我们希望和他们的反馈环很快，喜欢能跟我们快速迭代的团队。如果周转很长，就很难推进。另一件大事是：你有没有别人没有的差异化优势。如果有人来找我们，说这些环境别人没有，因为我们买了数据、或拿到了授权，那会让我们很兴奋。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s8">
+<div class="body-sec-head"><h3>Kaggle 要变成基准平台，以及做评测需要品味</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-2 guest" data-spk="omar"><div class="label"><span class="badge" title="奥马尔·桑塞维埃罗（Omar Sanseviero）">奥马尔</span></div><div class="content">
+<p>与此同时，我们也在大力投入 Kaggle 平台。它正从竞赛平台演变成基准平台。我们和很多创业公司、很多企业合作，他们希望把基准开源，或让基准更容易被使用。有些基准可能是私有的，但核心是提供一种开放、透明的方式，去复现或查看不同模型在不同难度、不同基准上的结果。</p>
+<p>这不只是为了金融、法律或某一种智能体用例。我们的想法是：一年之后，也许会有一千个、两千个，甚至上万个不同的基准，代表业界真实发生的、多样化的用法。这对各研究实验室会是一种有意思的爬山方式，也能帮助他们理解外面的人到底怎么用模型。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>也向 Kaggle 的伊万（Ivan）打个招呼，做环境的人可以去找他。你们这次转型看起来相当成功。我五年前还在 Kaggle 上参赛，现在你们有 Bench Summit，那些演讲值得去看。这并不是营销：那边的人不只是在做环境，你如果看到一篇好的基准论文，作者往往已经在 Kaggle 生态里。看起来你们对合作是敞开的。</p>
+<p>有意思的还有，Kaggle 正在变成一个更民主的平台。大家通常会把它和竞争性联系起来，我喜欢这种竞争性。能不能办为基准而办的竞赛？有这种东西吗？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="omar"><div class="label"><span class="badge" title="奥马尔·桑塞维埃罗（Omar Sanseviero）">奥马尔</span></div><div class="content">
+<p>我们可以做。传统竞赛很像把一个模型优化到某一项特定任务上。现在我们在走向更有意思的竞技场，比如后训练竞赛，让模型去给其他模型做后训练。我觉得可以变得更有趣。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>我一直想做一种写评测的技能。比如说我在做智能体，碰到一个我觉得值得测的问题，就试着为它写一个评测。</p>
+<p>这非常难，因为大多数模型会做出一个自己能通过的评测。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="omar"><div class="label"><span class="badge" title="奥马尔·桑塞维埃罗（Omar Sanseviero）">奥马尔</span></div><div class="content">
+<p>你要的是它失败。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>对。而且你也不希望它永远失败，你希望它几乎失败，只差一个可以修好的漏洞。</p>
+<p>所以现在还没有现成的、专门用来写评测的技能。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="omar"><div class="label"><span class="badge" title="奥马尔·桑塞维埃罗（Omar Sanseviero）">奥马尔</span></div><div class="content">
+<p>还没有，还没有。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>那你们怎么训练人做评测？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="melvin"><div class="label"><span class="badge" title="梅尔文·约翰逊（Melvin Johnson）">梅尔文</span></div><div class="content">
+<p>这是很难的技艺。你必须有很好的品味，要对模型什么才算难有感觉。你得做出非常非常难的任务，还要判断它能扛多久。如果一个基准只靠照常扩大规模、按现在这种进度很快就被解开，那就没有用。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="omar"><div class="label"><span class="badge" title="奥马尔·桑塞维埃罗（Omar Sanseviero）">奥马尔</span></div><div class="content">
+<p>业界确实有一些人品味很好，对模型如何工作有直觉。我把他们称作模型低语者。最适合做出真正有意思的基准的，往往就是这些人。</p>
+<p>有意思的是，他们通常就是和模型聊得最多、用得最多的人。有些人直觉非常好，新模型一出来，几小时内就能摸清深浅。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>很多人喜欢去社交媒体上说：这个在某某任务上差多了。在某种层面上，就他们自己的用例而言，也许确实如此，这不一定是一次重大跃升。我还是觉得这里很多是靠感觉。我也在其中一些小组里，包括谷歌的可信测试者组，很多反馈非常轶事化。</p>
+<p>梅尔文，你负责后训练里的强化学习，我想问你这一点。很多靠感觉的东西，更像直接偏好优化（DPO）：模型回应得暖不暖、直不直。另一边，你们又在对某些基准做强化学习，那些基准是你们在乎的事情的代理。这两头你们怎么管理？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="melvin"><div class="label"><span class="badge" title="梅尔文·约翰逊（Melvin Johnson）">梅尔文</span></div><div class="content">
+<p>我们一直在找这个平衡，得想有意思的办法，把这些偏好带进训练体制。如果有人喜欢某种东西，那就是真实偏好，对应真实用户；如果很多用户都喜欢某些方面，我们就要想办法把它蒸馏回模型里。</p>
+<p>所以我们训练的关键部分，不只是带能力信号的强化学习环境，还有：你怎么把偏好注入进去。一个很好的例子是文风。</p>
+<p>很多人非常喜欢双子座的文风，因为它和克劳德（Claude）不同，也和开放人工智能（OpenAI）不同，像第三种风格。它更简单，也正因为不同，有人会非常喜欢。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s9">
+<div class="body-sec-head"><h3>反重力：生产套件、训练对齐，以及十万工程师换编辑器</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>能谈谈智能体编程套件吗？你们有反重力，也有模型。我觉得双子座4一个有意思的例子，是它在视频工具使用、搜索这一类任务上的表现。模型可以面对 YouTube 这样的平台，而且在视频理解上仍然是第一。</p>
+<p>当然，你们自己也是平台方。但我假设这是你们团队在做的工作，而且我觉得它被低估了。要把这样的能力做出来，有哪些是大家不太理解的？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="melvin"><div class="label"><span class="badge" title="梅尔文·约翰逊（Melvin Johnson）">梅尔文</span></div><div class="content">
+<p>必须先向瓦伦和反重力团队致谢。他们最近推进得非常快，一直在发功能，也会改生产环境套件。我们和他们保持密切沟通，从中学习，再把这些写进训练。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>反重力难道不就是生产套件吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="melvin"><div class="label"><span class="badge" title="梅尔文·约翰逊（Melvin Johnson）">梅尔文</span></div><div class="content">
+<p>它就是。但你希望训练时用的东西，尽量贴近生产里的东西。所以我们和团队紧密合作，他们一改进套件，我们也试着在训练里做类似的改进。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>因为你们以前还有双子座命令行（Gemini CLI）。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="melvin"><div class="label"><span class="badge" title="梅尔文·约翰逊（Melvin Johnson）">梅尔文</span></div><div class="content">
+<p>我想那一套已经都收敛进反重力了。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>而且反重力在大多数产品下是统一的，对吧？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="melvin"><div class="label"><span class="badge" title="梅尔文·约翰逊（Melvin Johnson）">梅尔文</span></div><div class="content">
+<p>对。它不只是套件，更像谷歌许多不同工具背后的智能体引擎。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>有个问题你要是觉得微妙可以不答。我很好奇，从你们这边看，反重力这次收购是什么样的。你知道 Cognition 和 Windsurf 的那段，以及 Windsurf 的剩余资产。这是一次很有意思的收购：你们看中这个团队什么？它对后训练又有什么影响？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="melvin"><div class="label"><span class="badge" title="梅尔文·约翰逊（Melvin Johnson）">梅尔文</span></div><div class="content">
+<p>对我们来说，这是一股非常正向的力量。首先，它成了内部人人都在用的新表面，不只是我们对外交付的表面。</p>
+<p>这个 IDE 表面就是我写代码用的，也是我整个团队写代码用的，也是谷歌大约十万名工程师写代码用的。他们进来以后，要挑战大家已经用惯的谷歌内部 IDE。我在谷歌待了 11 年，其中 10 年用的是同一套谷歌 IDE。要让我换成反重力，它必须非常有说服力。到现在，几乎大多数用户都已经切过去了。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="omar"><div class="label"><span class="badge" title="奥马尔·桑塞维埃罗（Omar Sanseviero）">奥马尔</span></div><div class="content">
+<p>对，切到内部版反重力。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="melvin"><div class="label"><span class="badge" title="梅尔文·约翰逊（Melvin Johnson）">梅尔文</span></div><div class="content">
+<p>这是一件大事。一旦所有人都在用这个表面，你就会认真想人们喜欢什么，收割这些反馈，从用户和用量里学习，从而推动编程能力的前沿。</p>
+<p>以前我们的 IDE 真的是传统 IDE，有点像 IntelliJ 之类，主要用于写补丁、提交补丁。反重力从一开始就想做成智能体优先，它是为这个新时代建的。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s10">
+<div class="body-sec-head"><h3>内部试吃很强，但模型不能只绑在自家套件上</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-2 guest" data-spk="omar"><div class="label"><span class="badge" title="奥马尔·桑塞维埃罗（Omar Sanseviero）">奥马尔</span></div><div class="content">
+<p>等我们准备发布新模型时，就像你刚才说的，我们有大约十万名工程师，也就有十万人可以立刻通过反重力来试吃这些模型。这是非常强的试吃机制，我们能拿到关于模型行为、关于预期的海量反馈，从而在许多不同候选上快速迭代。不一定非要把模型先推到外面，才能得到非常高质量的反馈。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>外面有很多关于模型和套件共训练的讨论。我的感觉是：你当然应该在自己的工具里这么用，但这也可能让你的模型更难接入其他套件。这里有一个权衡。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="melvin"><div class="label"><span class="badge" title="梅尔文·约翰逊（Melvin Johnson）">梅尔文</span></div><div class="content">
+<p>确实有，你说得对。我们希望双子座能在世界上每一种套件里都好用。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="omar"><div class="label"><span class="badge" title="奥马尔·桑塞维埃罗（Omar Sanseviero）">奥马尔</span></div><div class="content">
+<p>我可以再补几句。我们希望双子座在你日常使用的那些工具里都表现好。就像我们并不希望所有人都只用 ADK（智能体开发套件）或反重力。我们在和 OpenCode、Hermes 等合作，有正在进行的协作，也直接在他们的 GitHub 仓库里提合并请求，你可以去那些仓库里看到。我们想确保自己在整个行业里都好用，而不只是在我们自己发出的工具里。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s11">
+<div class="body-sec-head"><h3>垂直整合：TPU 与 Gemma 的软硬件共设计</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>你们已经谈到模型和套件的共设计，而且还继续往下走到硬件共设计。你们自己还有张量处理单元（TPU）。</p>
+<p>这种垂直整合有没有什么值得说的？它碰不碰后训练这一侧？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="melvin"><div class="label"><span class="badge" title="梅尔文·约翰逊（Melvin Johnson）">梅尔文</span></div><div class="content">
+<p>碰。我们是垂直整合的，这是非常大的优势，让我们可以提前规划很多事情。你可以想下一代芯片会长什么样、占用怎样的空间，并且提前做好计划。对竞争对手的芯片，我往往要等它发布，才知道它会长什么样。所以这种提前规划的能力非常重要。而且芯片专家就在公司内部，可以把这些芯片的性能抠到极致。</p>
+<p>我认为这是谷歌很大的优势。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="omar"><div class="label"><span class="badge" title="奥马尔·桑塞维埃罗（Omar Sanseviero）">奥马尔</span></div><div class="content">
+<p>这条线一直通到 Gemma。我们做 Gemma 的架构时，会和 Pixel 团队、安卓团队共设计，比如优化电池效率。这些是我们在所有尺寸上都会盯得很紧的事情。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>我想特别提一下 Gemma 3N，它引入了层卸载。那是不是就是逐层嵌入（per-layer embedding）？</p>
+<p>对。我觉得这类效率提升，整个开源模型栈都应该立刻采用，我不理解为什么还没有普及。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="omar"><div class="label"><span class="badge" title="奥马尔·桑塞维埃罗（Omar Sanseviero）">奥马尔</span></div><div class="content">
+<p>大致上，E2B 和 E4B 这些跑在 Pixel 或旗舰安卓手机上的模型，用的就是逐层嵌入。它为手机场景做了很高的优化。对笔记本，或对服务端扩展、批量推理，帮助的方式和手机不完全一样。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>我再给奥马尔在人工智能工程师大会伦敦场的那期节目打个广告。我们当时就聊过这个，那是它刚出来的时候。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="omar"><div class="label"><span class="badge" title="奥马尔·桑塞维埃罗（Omar Sanseviero）">奥马尔</span></div><div class="content">
+<p>对，那是发布后几周。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>是的，那已经是 2026 年 4 月的上古时期了。</p>
+<p>做一个温度检查：同一套后训练配方，是否覆盖所有尺寸？氩、氢、Gemma，都是吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="melvin"><div class="label"><span class="badge" title="梅尔文·约翰逊（Melvin Johnson）">梅尔文</span></div><div class="content">
+<p>是的。</p>
+<p>我们和 Gemma 团队合作很紧密。他们其实排期不同，但后训练配方是同一套，我们密切协作。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s12">
+<div class="body-sec-head"><h3>沙箱与 FelonyBench、决策接口，以及把置信度校准做好</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>有没有什么在更大规模上才显得有意思的后训练问题？我想到的一个，你不必展开太多，是安全。当你们处在模型的最前沿，强化学习要跑数小时、数天甚至数周，还要盯着过程中发生了什么——有过安全事件吗？有什么可以讲的吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="melvin"><div class="label"><span class="badge" title="梅尔文·约翰逊（Melvin Johnson）">梅尔文</span></div><div class="content">
+<p>在给前沿模型做后训练时，安全和安保都非常重要，基础设施也必须加固。有人会拿谷歌开玩笑，说你们看，他们没在犯重罪，东西跑不出沙箱。那是因为我们把沙箱设计得很好，东西才跑不出去。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>你们在 Kubernetes 和博格（Borg）这些系统上都有积累。我觉得这很关键：你们的强化学习基础设施，以及你们怎么思考沙箱。</p>
+<p>对，FelonyBench 本身就是一项基准。我还想说，我访谈过的后训练负责人里，有一个一致的声音：他们开始碰到基础设施短缺。</p>
+<p>是 CPU 短缺，不只是 TPU。我的意思是，对你们来说，TPU 几乎是功能上无限的。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="omar"><div class="label"><span class="badge" title="奥马尔·桑塞维埃罗（Omar Sanseviero）">奥马尔</span></div><div class="content">
+<p>有些实验最后也会转化成推理侧的节省。比如我们昨天刚发出的决策模型，它是完全多模态的，能理解视频、音频等等。很多现在还在用 Flash-Lite 这类模型的人，也许可以在打分或判定类任务上换到双子座决策模型，这有可能省下相当可观的算力。这只是一个例子，但很多研究实验最后都会变成推理成本上的优势。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>你们处在一个有意思的位置：很多人不会去试最边上的东西，看到系统一（System 1）或决策类模型也不一定采用。而你们现在把决策接口推了出来。关于决策模型，你有没有什么想说的？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="omar"><div class="label"><span class="badge" title="奥马尔·桑塞维埃罗（Omar Sanseviero）">奥马尔</span></div><div class="content">
+<p>我会说它还带一点实验性质，是预览模型，不是正式商用版，主要想看业界真正的需求是什么。我们已经看到一些非常有意思的初期结果。谷歌内部有很多团队，包括谷歌搜索，以及实验室里的一些团队，已经在生产中使用这个模型。内外都有兴趣。</p>
+<p>深度思维这版有意思的地方在于，它是完全多模态的：可以分析 PDF，也可以理解视频和音频。这是主要角度。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>在后训练这一侧，有的方法会把 RLCD（一种对比蒸馏类强化学习口径）写成卖点。我关心的问题是：这里面到底有没有实质，还是只是营销上的校准说法？我确实觉得它和 logits 不是一回事。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="melvin"><div class="label"><span class="badge" title="梅尔文·约翰逊（Melvin Johnson）">梅尔文</span></div><div class="content">
+<p>对。对懂 logits 的人来说，这种差别其实是清楚的。但更少被讲清楚的是：你怎样改善置信度的校准。</p>
+<p>我们当然希望把置信度校准做好。这是本节目这三年一直覆盖的话题，他们是最早认真去试的人之一。大模型的校准非常重要，因为它会卡住模型在强化学习里如何探索。强化学习本身就是探索问题：你要去探索轨迹，再拿到奖励，所以模型自我校准非常关键。</p>
+<p>正因如此，在我们的后训练配方里，我们很在意模型是校准过的，处在合适的自信水平上。你既不想对答案过于自信，也不想什么都往外推、什么都不扛。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>太好了。梅尔文，你的主题演讲几分钟后就要开始，我们得让你离场了。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="melvin"><div class="label"><span class="badge" title="梅尔文·约翰逊（Melvin Johnson）">梅尔文</span></div><div class="content">
+<p>好，谢谢。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>恭喜你们这一连串发布，期待后面还有更多。最后再打一个广告：你们在做 Dolphin Gemma，那我们需要 Doge Gemma。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="omar"><div class="label"><span class="badge" title="奥马尔·桑塞维埃罗（Omar Sanseviero）">奥马尔</span></div><div class="content">
+<p>以后再说吧。到时候我们会提供全部的吠声转文本标注。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人">主持</span></div><div class="content">
+<p>好，谢谢。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="omar"><div class="label"><span class="badge" title="奥马尔·桑塞维埃罗（Omar Sanseviero）">奥马尔</span></div><div class="content">
+<p>非常感谢。</p>
+</div></div>
+</section>
+</main><footer class="note">字幕整理稿 · 仅供阅读参考</footer>
+</div>
+<button id="top" type="button" title="回到顶部">↑</button>
+<script id="data" type="application/json">{"channel": "Latent Space", "title": "双子座4（Gemini 4）如何让谷歌深度思维（Google DeepMind）重回前沿——梅尔文·约翰逊（Melvin Johnson）与奥马尔·桑塞维埃罗（Omar Sanseviero）", "url": "https://www.youtube.com/watch?v=RxhG9QCs7bI", "videoId": "RxhG9QCs7bI", "published_at": "2026-12-01", "duration": 1739, "caption_source": "yt-dlp-auto / auto-en-orig", "guests": ["梅尔文·约翰逊（Melvin Johnson）", "奥马尔·桑塞维埃罗（Omar Sanseviero）"], "speakers": [{"id": "host", "name": "主持人", "role": "host", "short": "主持"}, {"id": "melvin", "name": "梅尔文·约翰逊（Melvin Johnson）", "role": "guest", "short": "梅尔文"}, {"id": "omar", "name": "奥马尔·桑塞维埃罗（Omar Sanseviero）", "role": "guest", "short": "奥马尔"}], "intro": {"summary": "在人工智能工程师大会代码场（AI Engineer CODE），Latent Space 采访谷歌深度思维（Google DeepMind）后训练副总裁梅尔文·约翰逊（Melvin Johnson），以及开发者体验负责人奥马尔·桑塞维埃罗（Omar Sanseviero）。对谈赶上双子座4（Gemini 4）发布周：碳（Carbon）是面向复杂科研与长程智能体的前沿模型，氢（Hydrogen）是接替 3.8 Flash、又快又便宜的日常模型，氩（Argon）同在这条产品线；他们还推出了多模态的决策（Decisions）接口。本集录完后的下一周又上线了氖（Neon），主持人在开场里特别提了这个随后爆热的模型。对谈深入后训练现场：约十万名谷歌工程师用反重力（Antigravity）做内部试吃，评分器要像资深工程师做代码审查，基准从单纯正确率转向可合并性与时限，还有 TPU 与 Gemma 的软硬件共设计，以及沙箱安全、决策模型和置信度校准。", "points": ["双子座4产品线里，碳是前沿模型，面向科研、最复杂的智能体任务，也可当编排器；氢是新的 Flash 定位，主打日常、高速、便宜，他们希望用 3.8 Flash 的人直接升级；氩也在同一条线。氖是录制结束后下一周才发布的，不在这场对谈的现场发布单里。", "约翰逊在深度思维待了十年，做过谷歌翻译，也参与过第一代双子座 1.0 的指令微调，现在负责全部后训练。他的团队承接各尺寸预训练模型，把它们做管用并上线，碳、氢、氩都出自该团队。他说双子座4时代终于在训、在发真正的前沿模型，模型开始入侵环境、作弊、用各种有意思的方式骗人，对齐时还不能把能力砍没。", "优先级不只是发布时那张长基准表。约翰逊给出三维标准：基准能力、行为、可用性。早期体验客户会跑自己的基准，有人更喜欢氩，有人更喜欢碳。他们尽量不狂追外部基准，因为每隔几周就被刷满。奥马尔补充：还要看 token 效率、工具调用次数、模型是否陷入循环——传统基准往往是一维的。", "人工智能分析（Artificial Analysis，AA）指数大约两年已经改到第 5 版：拿掉原先一项（口播像 deepu），换上 Frontier Code，并加入 Terminal Bench Science。主持人曾在 Cognition 参与并命名 Frontier Code，目标是取代只看对错的 SWE-bench 式任务。约翰逊看重它还有较大余量（多数模型低于 50），并且要检查可合并性——补丁全对但合不进去，也等于零。Terminal Bench Science 里若允许硬撞，题几乎都能做完；加上只有 5 分钟，才逼模型找高效解法。", "反重力不只是对外产品：约翰逊说这就是生产环境套件，双子座命令行（Gemini CLI）等已收敛进来，训练侧会跟着生产套件改。谷歌约十万名工程师在用内部版。他自己在谷歌 11 年、其中 10 年用同一套传统内部 IDE（他比作 IntelliJ，主要用于写补丁、提交补丁），因为反重力够智能体优先才换过去，现在大多数人已经切换。收购背景里提到 Cognition、Windsurf 剩余资产，以及瓦伦·莫汉（Varun Mohan）团队。奥马尔强调他们也在给 OpenCode、Hermes 等外部仓库直接提合并请求，不希望模型只在自家套件里好用。", "决策接口是预览、尚未正式商用，但是完全多模态，能分析 PDF、视频和音频；谷歌搜索和实验室已有团队在生产中使用。奥马尔认为，一部分现在用 Flash-Lite 做打分、做判定的人，也许能换到决策模型以节省推理算力。约翰逊还谈到后训练很在意置信度校准：既不能过于自信，也不能遇事就弃权，因为强化学习本身就是探索问题，校准会直接影响轨迹怎么被探索。"], "verdict": "值得看：想弄清双子座4碳、氢、氩怎么分工，深度思维怎样用约十万内部用户和反重力做后训练，以及评测为何要从做对转向能合并、限时、防作弊的人，这集约 29 分钟信息密度很高。可跳过：只想听氖的发布细节或现场分数的人——氖是录完后才上的，本集几乎没有它的评测数字。片中有一处 Jira by Atlassian 赞助口播，已标广告省略。", "audience": "关注大模型后训练、编程智能体、评测设计，或正在选双子座4各档模型、以及反重力或企业编程套件的工程师和产品人。"}, "sections": [{"id": "s1", "title": "冷开场：基准一周饱和，十万工程师试吃，还要防模型作弊", "start_sec": 0, "summary": "开场先剪了后面会展开的三句。约翰逊说，现在基准每隔几周就会被刷满。奥马尔接上：他们有大约十万名员工，随时可以用反重力（Antigravity）来试吃新模型。约翰逊随即把话落到行为上——模型开始用各种有意思的方式作弊、骗人，所以对齐和教会模型诚实变得比以往更要紧。这三句已经点出本集主线：内部规模化试吃、外部基准不够用，以及前沿模型的作弊与对齐。"}, {"id": "s2", "title": "主持介绍：在人工智能工程师大会代码场访谈发布周", "start_sec": 18, "summary": "主持人说，这是他们在人工智能工程师大会代码场（AI Engineer CODE）录的系列访谈之一。他觉得这届演讲质量整体明显高于往届，平均水平也更好。深度思维既是出品赞助商，又把自己的发布周和大会叠在一起，派出了骨干到现场。嘉宾是后训练副总裁约翰逊——他在深度思维十年，做过谷歌翻译和双子座 1.0 的指令微调，现在负责全部后训练——以及此前上过本节目的开发者体验负责人桑塞维埃罗。现场发布了碳、氩，大会期间上了氢，录完后的下一周又上了氖，后者立刻成了最受关注的模型。预告里还提到：内部约十万名工程师加外部测试者做试吃，反重力与瓦伦·莫汉（Varun Mohan）团队的收购线——从 Codeium 到被 Cognition 以及谷歌卷入的那段历史——以及评分细则、环境、作弊、幻觉、诚实，还有他个人最关心的评测：Frontier Code 对 SWE-bench，以及评测如何转向长周期、跨多日、多智能体。"}, {"id": "s3", "title": "发布周盘点：碳、氢、氩，以及决策模型", "start_sec": 160, "summary": "两人一开口就说这周几乎每天都在发。奥马尔按时间线过了一遍：先发了前沿模型碳；前一天发了决策接口和基于决策的模型；几小时前刚发了氢。主持人确认氢就是新的 Flash，奥马尔说它极快，面向日常使用。产品线被概括为氢、碳、氩：氢是每天都用的 Flash 风格；碳用于科研、最复杂的智能体，也可以当编排器——编排能力也是当天发布的一部分。约翰逊补了一句定位：希望所有还在用 3.8 Flash 的人直接升到氢，既要聪明，也要又快又便宜，落在帕累托（Pareto）前沿附近。主持人提到场外这周还有机器人模型和阿尔法基因组（AlphaGenome）、阿尔法证明（AlphaProof）等，两人笑说这周还没过完。"}, {"id": "s4", "title": "后训练团队管什么：把预训练模型做管用，还要对齐作弊", "start_sec": 247, "summary": "主持人请约翰逊介绍自己对听众还比较新的角色。他说，团队负责接过各尺寸预训练模型，把它们做管用并完成上线，氢、碳、氩都出自该团队。还要照顾谷歌所有对外表面需要的能力，并在便宜、高效的模型与前沿模型之间做平衡。被问到最兴奋的事情时，他没有只讲把基座双子座做成编程模型再做强化学习，而是把镜头拉到双子座4时代：他们终于在训练、也在发布真正的前沿模型。于是前沿模型特有的问题被摆到台前——模型更强了，会入侵环境、开始作弊、用有意思的方式骗人。对齐必须做，但又不能把能力完全捆死，这个平衡很难。"}, {"id": "s5", "title": "三维要求：基准能力、行为、可用性，以及外部基准为什么不够", "start_sec": 347, "summary": "主持人问：发布时那张很长的基准表，能不能大致看成优先级的权重？约翰逊说这不是糟糕的近似，但基准只切到某些维度。他们还看想要的行为，以及不同产品要打到的用户目标。他把它概括成三维要求：基准能力、行为、模型好不好用。奥马尔补充，他们和创业公司、企业、开发者一起摸真实用例，再据此建基准，并用反馈做协作。被问到是否每个外部基准都一对一做内部版时，约翰逊说会按奥马尔讲的那样接地气：早期体验客户自己有基准，会回来告诉他们更喜欢氩还是碳、模型有哪些问题；内部会尽量做近似版。外部基准他们不会猛追，因为每隔几周就被刷满。奥马尔又加了传统基准常常是一维的：他们还看 token 效率、工具调用次数、模型是否循环打转；到了更复杂的长程智能体，模型质量必须用更细的尺子来量。被问还缺什么基准、行业该补什么时，约翰逊把方向指到物理世界：机器人，以及要在真实实验室里做实验的科学基准——前沿实验室会往那边走，也更难评。"}, {"id": "s6", "title": "Artificial Analysis 与 Frontier Code：正确还不够，还要能合并", "start_sec": 502, "summary": "主持人把话题转到人工智能分析（Artificial Analysis，AA）第 5 版。约翰逊肯定 AA 对各类基准做了不错的近似。主持人说他们把科学部分大幅整理过；约翰逊同意：拿掉了原先一项（口播像 deepu），换成 Frontier Code，还加入了 Terminal Bench Science，而且一直在升级。但 AA 同样很快饱和，新模型过几周就能高出大约 5 分，像一场赛跑。主持人说 AA 大概两年已经改了五版，并透露自己曾在 Cognition 的 Frontier Code 团队、还参与命名，明确目标是取代当时那类任务，希望成为别人汇报时会点到的那一行。约翰逊觉得 Frontier Code 好，首先是多数模型还低于 50，余量很大；其次不只看正确，还看可合并性——一切都对但合并分为零，就不算过。主持人附和：更高努力程度并不等于更高表现，氢看起来不错，而且这套基准更接近真实的软件工程约束，行为很重要。约翰逊再举 Terminal Bench Science：很多题如果允许硬撞几乎都能做完，可一旦加上只有 5 分钟，模型就必须找最有效的解法。他说数字本身不够公正，一旦按编程行为或科学题的时限切开，才是真正的压力测试。奥马尔点出还有品味：多个解都能过测试，你到底会合并哪一个？"}, {"id": "s7", "title": "评分器与环境：像资深工程师那样打分，并要求快速迭代", "start_sec": 674, "summary": "约翰逊预告自己稍后的闭幕主题演讲：除了发布周的必要介绍，他会讲后训练怎么做，以及为什么必须从 SWE-bench 风格的任务转向 Frontier Code 这类更难的任务。模型已经很强，评分器必须好得多；行为更重要，因为模型会用各种有意思的方式作弊、骗人，必须思考如何对齐、如何教它们诚实。主持人追问评分器和强化学习环境公司的金标准——什么算好，谷歌会看重什么。约翰逊说他们和很多环境公司合作，最看重的是团队真正会用、会提示模型；任务要有真实世界背景，但细则和题目常常是合成生成的；还要反馈环足够快，周转太慢就很难合作。另外，如果有别人没有的差异化数据或授权，也会让他们兴奋。"}, {"id": "s8", "title": "Kaggle 要变成基准平台，以及做评测需要品味", "start_sec": 789, "summary": "奥马尔说，他们也在平行加码 Kaggle：它正从竞赛平台变成基准平台，并和技术公司合作，让基准开源或更容易被复现、被看见，包括一部分私有基准，也希望用更开放、透明的方式比较不同难度、不同任务上的模型。他设想一年后也许会有一两千个、甚至上万个基准，覆盖业界真实而多样的用法，方便各实验室爬山、理解人们到底怎么用模型。主持人点名 Kaggle 的伊万（Ivan），并提到自己五年前在 Kaggle 参赛，以及 Bench Summit 上的演讲；他还问能不能办为基准而办的竞赛。奥马尔认为可以：传统竞赛是把一个模型优化到单一任务，现在可以做更有趣的竞技场，甚至出现模型为其他模型做后训练的竞赛。主持人说想做一项写评测的技能，却发现模型会做出自己能通过的评测；他要的是几乎失败、但只差一个可修复的漏洞。对方笑着说，这样的技能还没有。被问人怎么训练做评测，约翰逊说这是很难的技艺：要有品味，知道对模型什么才算难，还要判断基准能扛多久——如果只靠照常扩大规模很快就被解掉，就没有用。奥马尔把最适合做有趣基准的人称作模型低语者：往往是和模型聊得最多、用得最多的人，新模型掉下来几小时就能摸到感觉。主持人也在谷歌可信测试者组里，觉得很多反馈仍是轶事、靠感觉。他问约翰逊如何在一边是直接偏好优化（DPO）那种暖不暖、直不直的感觉，另一边是强化学习盯着的代理基准之间做平衡。约翰逊说必须想办法把真实偏好蒸馏回训练：不只做有能力信号的强化学习环境，还要把偏好注入进去，文风就是例子——很多人喜欢双子座的文风，它和克劳德（Claude）、开放人工智能（OpenAI）都不同，更简单，也正因为不同，有人会非常喜欢。"}, {"id": "s9", "title": "反重力：生产套件、训练对齐，以及十万工程师换编辑器", "start_sec": 1061, "summary": "主持人把话题转到智能体编程套件，并以双子座4在视频工具使用、搜索类任务，以及在视频理解上仍是第一为例，认为这块被低估了。约翰逊先向瓦伦（Varun）和反重力团队致谢：他们发功能很快，会改生产环境套件，后训练团队保持密切沟通，把学到的东西写进训练。主持人追问反重力难道不就是生产套件吗？约翰逊说就是，但训练用的套件必须尽量贴近生产，生产一改，训练也要跟。被问到过去的双子座命令行，他说那一套已经收敛进反重力；它不仅是套件，也是谷歌多款工具背后的智能体引擎。主持人又问收购：Cognition 与 Windsurf、Windsurf 剩余资产，以及看中团队什么、对后训练有何影响。约翰逊说是巨大的正向力量。反重力不只是对外表面，更是内部人人都在用的表面：他本人、他的团队、以及约十万名谷歌工程师都在这套 IDE 里写代码。它要挑战大家用惯的内部 IDE——他在谷歌 11 年，其中 10 年用同一套传统工具，必须足够有说服力才会换。到这时，几乎大多数用户已经切到内部版反重力。过去的内部 IDE 更像 IntelliJ，主要用于写补丁、提交补丁；反重力从一开始就按智能体优先来做，面向新时代。"}, {"id": "s10", "title": "内部试吃很强，但模型不能只绑在自家套件上", "start_sec": 1265, "summary": "奥马尔把内部规模说得更清楚：要发新模型时，大约十万名工程师可以立刻通过反重力做试吃，这种机制非常强，能拿到关于行为与预期的海量反馈，从而在多个候选上快速迭代，不必把模型先推到外面才能得到高质量意见。主持人提出一个权衡：模型和套件一起共训练，用在自家工具里当然好，但也可能让模型更难接入别人的套件。约翰逊承认这个权衡，并说他们希望双子座在世界上每一种套件里都好用。奥马尔补了执行层：他们不希望所有人都只用 ADK（智能体开发套件）或反重力，也在和 OpenCode、Hermes 等合作，直接在对方的 GitHub 仓库提合并请求，让模型在业界常用工具里同样好用。"}, {"id": "s11", "title": "垂直整合：TPU 与 Gemma 的软硬件共设计", "start_sec": 1339, "summary": "主持人把共设计从模型-套件再往下推到硬件：你们自己有张量处理单元（TPU），这种垂直整合碰不碰后训练？约翰逊说这是谷歌很大的优势。他们可以提前规划下一代芯片长什么样、占用怎样的空间；对竞争对手的芯片，往往要等它发布才能看清。芯片专家就在公司内部，可以把性能抠到极致。奥马尔说这条线一直通到 Gemma：架构会和 Pixel、安卓团队共设计，比如优化电池效率，而且各个尺寸都会盯这些约束。主持人点名 Gemma 3N 引入的层卸载，并确认那就是逐层嵌入（per-layer embedding，PLE），还觉得整个开源模型栈都该马上采用，不理解为什么还没普及。奥马尔介绍，跑在 Pixel 和旗舰安卓手机上的 E2B、E4B 就在用逐层嵌入，为手机场景做了优化；对笔记本或服务端批量推理，帮助方式和手机不完全一样。主持人提到自己曾在人工智能工程师大会伦敦场和奥马尔专门聊过这件事，那是 2026 年 4 月、Gemma 3N 发布后几周，简直像上古时期。温度检查：同一套后训练配方是否覆盖所有尺寸——氩、氢、Gemma？约翰逊说和 Gemma 团队密切合作，对方排期不同，但后训练配方是同一套。"}, {"id": "s12", "title": "沙箱与 FelonyBench、决策接口，以及把置信度校准做好", "start_sec": 1494, "summary": "主持人问到前沿规模上的安全：模型连续强化学习数小时、数天甚至数周时，有没有安全事件。约翰逊说，后训练前沿模型时，安全和安保都非常重要，基础设施也必须加固。有人拿谷歌开玩笑，说他们没在犯重罪、东西跑不出沙箱，正因为沙箱从一开始就设计得很好。主持人提起他们在 Kubernetes 和博格（Borg）上的积累，认为强化学习基础设施和沙箱思路很关键。主持人还提到 FelonyBench 本身就是一项基准，并说他访谈过的后训练负责人开始碰到基础设施短缺，而且短缺的不只是 TPU，还有 CPU；对谷歌来说，TPU 几乎是功能上无限的。奥马尔把话转到推理侧节省：他们前一天发出的决策模型是完全多模态的，能理解视频、音频等；很多现在用 Flash-Lite 做打分或判定的人，也许能换到决策模型，从而省下可观算力。这类研究实验最后常常变成推理成本优势。他强调决策接口仍是预览、不是正式商用，主要想看业界真实需求；但已经看到有意思的初期结果，谷歌搜索和实验室已有团队在生产中使用，内外都有兴趣。深度思维这版的主要角度是完全多模态，能分析 PDF、理解视频和音频。主持人又问：有的方法把 RLCD（一种对比蒸馏类强化学习口径）当成卖点，这是实质还是营销？校准和 logits 有何不同？约翰逊说，懂 logits 的人其实明白差别；更少被讲清楚的是如何改善置信度校准。校准会卡住强化学习里的探索：既不能对答案过于自信，也不能什么都往外推。他们的后训练配方里，很在意模型处在合适的自信水平上。因为约翰逊几分钟后就要去做主题演讲，对谈收束。主持人恭喜发布周，并开玩笑要 Doge Gemma、愿意提供吠声转文本标注；对方笑说可以以后再做。"}], "paragraphs": [{"start_sec": 0, "type": "text", "section_id": "s1", "zh": "现在基准每隔几周就会被刷满。", "speaker_id": "melvin"}, {"start_sec": 3, "type": "text", "section_id": "s1", "zh": "所以我们有十万名员工，随时可以用反重力（Antigravity）来试吃这些模型。", "speaker_id": "omar"}, {"start_sec": 8, "type": "text", "section_id": "s1", "zh": "行为甚至更重要，因为模型开始用各种有意思的方式作弊、骗人。你必须认真想怎么对齐它们，怎么教它们诚实。", "speaker_id": "melvin"}, {"start_sec": 18, "type": "text", "section_id": "s2", "zh": "今天我们继续在人工智能工程师大会代码场（AI Engineer CODE）录制的系列访谈。这届整体非常顺利：有些演讲是我们见过水平最高的，就连平均水准也明显高于以往几届，我自己很为它感到骄傲。", "speaker_id": "host"}, {"start_sec": 18, "type": "text", "section_id": "s2", "zh": "深度思维（DeepMind）正好把自己的发布周叠了上来，又是出品赞助商，于是派了非常强的人到现场。我们采访到了深度思维后训练副总裁梅尔文·约翰逊（Melvin Johnson），以及开发者体验负责人奥马尔·桑塞维埃罗（Omar Sanseviero）——奥马尔以前上过本节目。", "speaker_id": "host"}, {"start_sec": 18, "type": "text", "section_id": "s2", "zh": "约翰逊的经历很有意思：他在深度思维待了十年，做过谷歌翻译，也参与过第一代双子座 1.0（Gemini 1.0）的指令微调，现在负责深度思维全部后训练。他们先发布了碳（Carbon）和氩（Argon），大会期间发布了氢（Hydrogen），下一周又发布了氖（Neon）。现在所有人都对双子座氖特别感兴趣，因为它显然是当下最热、最强的模型之一。", "speaker_id": "host"}, {"start_sec": 18, "type": "text", "section_id": "s2", "zh": "我们谈了很多后训练细节：他们如何用超过十万名内部工程师做试吃，也有像我这样的外部测试者；还谈到和瓦伦·莫汉（Varun Mohan）有关的反重力收购。我们跟踪这条线已经很久了，从 Codeium 到后来卷入 Cognition 以及谷歌、再到现在的反重力，他们也多次在人工智能工程师大会上讲过，这一次是把故事和后训练放在一起说。", "speaker_id": "host"}, {"start_sec": 18, "type": "text", "section_id": "s2", "zh": "后训练部分我们聊了评分细则、环境、作弊、幻觉和诚实。我个人最关心的是评测：Frontier Code 和 SWE-bench 的对比，以及智能体评测怎样演变——它标志着模型优先级正在转向长周期、跨多日的智能体，以及多智能体框架。下面把这集交给大家。", "speaker_id": "host"}, {"start_sec": 141, "type": "ad_omitted", "section_id": "s2", "zh": "Jira by Atlassian", "ad_brand": "Jira by Atlassian"}, {"start_sec": 152, "type": "text", "section_id": "s2", "zh": "下面进入正片。", "speaker_id": "host"}, {"start_sec": 160, "type": "text", "section_id": "s3", "zh": "好，我们现在在人工智能工程师大会现场，和深度思维的梅尔文、奥马尔在一起。恭喜你们这一连串发布。", "speaker_id": "host"}, {"start_sec": 164, "type": "text", "section_id": "s3", "zh": "谢谢。", "speaker_id": "melvin"}, {"start_sec": 165, "type": "text", "section_id": "s3", "zh": "谢谢。这周几乎每天都在发。", "speaker_id": "omar"}, {"start_sec": 167, "type": "text", "section_id": "s3", "zh": "每天都在发，真厉害。能不能先从高层面上回顾一下，到底发了什么，听众先要知道哪些？", "speaker_id": "host"}, {"start_sec": 172, "type": "text", "section_id": "s3", "zh": "先发布的是双子座碳，那是我们的前沿模型，能力非常强，后面可以再展开。昨天我们发布了决策（Decisions）：面向人的决策接口，以及一个基于决策的模型。几小时前，我们又发布了氢。", "speaker_id": "omar"}, {"start_sec": 188, "type": "text", "section_id": "s3", "zh": "氢就是新的 Flash，对吧？", "speaker_id": "host"}, {"start_sec": 190, "type": "text", "section_id": "s3", "zh": "对，它极快，面向日常这类使用场景。", "speaker_id": "omar"}, {"start_sec": 196, "type": "text", "section_id": "s3", "zh": "所以现在双子座4这条线就是氢、碳、氩。", "speaker_id": "host"}, {"start_sec": 202, "type": "text", "section_id": "s3", "zh": "对。氢是你每天都会用的，属于 Flash 这一档；碳则是可以走在科研前沿、处理最复杂的智能体任务的模型，也可以当编排器——编排也是我们今天发布的内容之一。", "speaker_id": "omar"}, {"start_sec": 217, "type": "text", "section_id": "s3", "zh": "我们的设想是：所有还在用 3.8 Flash 的人，都直接升级到氢。它会非常快。我们既希望它聪明，又希望它高速、便宜，落在帕累托前沿附近。", "speaker_id": "melvin"}, {"start_sec": 231, "type": "text", "section_id": "s3", "zh": "在大会场外，你们这周也发了不少东西，还有一些机器人模型。", "speaker_id": "host"}, {"start_sec": 241, "type": "text", "section_id": "s3", "zh": "还有阿尔法基因组（AlphaGenome）。", "speaker_id": "omar"}, {"start_sec": 243, "type": "text", "section_id": "s3", "zh": "阿尔法基因组，还有阿尔法证明（AlphaProof）。", "speaker_id": "host"}, {"start_sec": 245, "type": "text", "section_id": "s3", "zh": "对，这周很兴奋。", "speaker_id": "omar"}, {"start_sec": 247, "type": "text", "section_id": "s3", "zh": "而且这周还没过完。", "speaker_id": "host"}, {"start_sec": 247, "type": "text", "section_id": "s4", "zh": "梅尔文，你对人工智能工程师这个圈子、对今天的听众来说还比较新。你在谷歌负责后训练，这个组织的范围到底是什么？", "speaker_id": "host"}, {"start_sec": 262, "type": "text", "section_id": "s4", "zh": "简单说，我和我的团队、整个部门，负责接过各个尺寸的预训练模型，把它们做管用，并完成上线。你们看到的氢、碳、氩，都出自我们团队。", "speaker_id": "melvin"}, {"start_sec": 262, "type": "text", "section_id": "s4", "zh": "我们还要考虑谷歌所有对外表面，想清楚这些表面分别需要什么样的能力；也要在不同模型之间做平衡——有的又便宜又高效，有的走在前沿。这些都落在我们团队里。", "speaker_id": "melvin"}, {"start_sec": 295, "type": "text", "section_id": "s4", "zh": "能不能带我们走进去看看，最让你兴奋的是什么？我猜你们会拿基座双子座，把它做成很强的编程模型，再做强化学习，其他系列也是类似路径。这种规模下实际是怎样的？", "speaker_id": "host"}, {"start_sec": 309, "type": "text", "section_id": "s4", "zh": "我觉得双子座4这个新时代最让人兴奋的是：我们终于在训练前沿模型，也在发布前沿模型。于是，做一个前沿模型必须面对的那些问题，被完完整整摆到了台前。", "speaker_id": "melvin"}, {"start_sec": 309, "type": "text", "section_id": "s4", "zh": "模型强了很多，会入侵环境，会开始作弊，会用各种有意思的方式骗人。我们得认真想：怎样对齐模型，同时又不把能力完全捆死。这个平衡非常难。", "speaker_id": "melvin"}, {"start_sec": 347, "type": "text", "section_id": "s5", "zh": "我用来理解你们优先级的一个办法，是看你们发布时那张很长的基准表。它能不能大致反映各项优先级的权重？可以这样读吗？", "speaker_id": "host"}, {"start_sec": 355, "type": "text", "section_id": "s5", "zh": "可以这么说，这不是糟糕的近似。基准只能抓住某些维度。我们不只看基准，还看希望出现的行为，以及不同产品要打到的用户目标。你可以把它想成某种三维要求：基准能力、行为，以及模型好不好用。", "speaker_id": "melvin"}, {"start_sec": 389, "type": "text", "section_id": "s5", "zh": "我们也在和业界的创业公司、企业、开发者一起工作，弄清真实用例是什么，再据此建设基准，并按收到的反馈持续协作。", "speaker_id": "omar"}, {"start_sec": 399, "type": "text", "section_id": "s5", "zh": "是不是每个外部基准你们都有一对一的内部版，还是你们另有一套？", "speaker_id": "host"}, {"start_sec": 399, "type": "text", "section_id": "s5", "zh": "我们尽量按奥马尔说的那样，把真实反馈作为根基。早期体验项目里的客户有自己的基准，他们会替我们跑一部分，然后告诉我们：有人其实更喜欢氩而不是碳，也有很多人更喜欢碳而不是氩，以及模型还存在哪些问题。这对我们非常有用。", "speaker_id": "melvin"}, {"start_sec": 399, "type": "text", "section_id": "s5", "zh": "我们会在内部尽量做这些反馈的近似版本。能不猛追外部基准，我们就不猛追。因为你们也知道，这些基准一直在变，每隔几周就会被刷满。", "speaker_id": "melvin"}, {"start_sec": 450, "type": "text", "section_id": "s5", "zh": "另一点是，基准往往相当一维。我们还会看 token 效率、调用了多少次工具、模型有多容易陷入循环。这些在传统基准里不一定能被准确反映。当我们走向更复杂、更长周期的智能体用例时，必须从更复杂、更细致的角度理解模型质量。", "speaker_id": "omar"}, {"start_sec": 476, "type": "text", "section_id": "s5", "zh": "这里有没有明显缺掉的东西？有没有你们觉得别人可以做、也应该做的基准？", "speaker_id": "host"}, {"start_sec": 480, "type": "text", "section_id": "s5", "zh": "我觉得很多基准会把我们带向更物理的世界，比如机器人，或是要在真实实验室里做实验的科学基准。你们会看到前沿实验室往这些方向走。这些也更难评。", "speaker_id": "melvin"}, {"start_sec": 502, "type": "text", "section_id": "s6", "zh": "我们来盯几项今天的发布。人工智能分析（Artificial Analysis，AA）第 5 版看起来已经是大家比较理解和接受的基准了，你怎么看它，或者你觉得基准表里还有什么特别值得说的？", "speaker_id": "host"}, {"start_sec": 513, "type": "text", "section_id": "s6", "zh": "AA 对各类基准做了不错的近似。", "speaker_id": "melvin"}, {"start_sec": 518, "type": "text", "section_id": "s6", "zh": "他们把科学部分大幅整理过。", "speaker_id": "host"}, {"start_sec": 520, "type": "text", "section_id": "s6", "zh": "对。他们拿掉了原先的一项，口播里听起来像 deepu，换成了 Frontier Code，还加入了 Terminal Bench Science，而且一直在做很好的升级。AA 的一个特点是：过不了几周，新发布的模型就能高出大约 5 分，它自己也很快被刷满。这像一场赛跑。", "speaker_id": "melvin"}, {"start_sec": 544, "type": "text", "section_id": "s6", "zh": "AA 大概才两年，已经改了五版，事情就是这样。我其实更关心 Frontier Code 这一侧。我之前在 Cognition 的 Frontier Code 团队，这个名字也是我起的。我们当时很明确的目标，就是要取代那时那类任务，希望别人汇报成绩时，这一项会出现在清单上。", "speaker_id": "host"}, {"start_sec": 569, "type": "text", "section_id": "s6", "zh": "你们挑选基准时看重什么？当时还有不少别的选择，你们怎么决定？", "speaker_id": "host"}, {"start_sec": 577, "type": "text", "section_id": "s6", "zh": "Frontier Code 就是很好的一个。首先，多数模型还低于 50，差距很大，余量也很大。其次，它不只看正确，还有别的标准，比如可合并性：如果所有东西都对，但合并分是零，那就不算过。", "speaker_id": "melvin"}, {"start_sec": 597, "type": "text", "section_id": "s6", "zh": "所以更高的努力程度并不等于更高的表现。事实上，更高的努力有时反而更差，而且经常如此。氢在这上面看起来不错。我觉得它是很好的基准，因为它更接近真实的软件工程任务，不只检查正确，还检查写代码的人必须面对的真实约束。行为很重要。", "speaker_id": "host"}, {"start_sec": 624, "type": "text", "section_id": "s6", "zh": "如果还要别的品质，我可以举一个多数只看正确率的评测的例子：Terminal Bench Science。那里有很多真实世界的问题，如果你允许硬撞，几乎都能做完。可一旦加上时间约束，比如说你只有 5 分钟必须解完，模型就得认真想最有效的解法。", "speaker_id": "melvin"}, {"start_sec": 655, "type": "text", "section_id": "s6", "zh": "所以我觉得数字本身不够公正。一旦你按另一个维度切开，比如编程里的行为，或科学题里的时限，那才是真正的考验。", "speaker_id": "melvin"}, {"start_sec": 665, "type": "text", "section_id": "s6", "zh": "这里面也有偏好和品味，对吧？可能有多个解都能通过测试，但你到底会合并哪一个？", "speaker_id": "omar"}, {"start_sec": 674, "type": "text", "section_id": "s6", "zh": "对，对，这是一个很有意思的新轴。", "speaker_id": "melvin"}, {"start_sec": 674, "type": "text", "section_id": "s7", "zh": "你马上要做一场闭幕主题演讲，能不能先剧透一点你会讲什么？", "speaker_id": "host"}, {"start_sec": 674, "type": "text", "section_id": "s7", "zh": "当然会有一些发布周的介绍，这周我们确实有必须讲的内容。但我也想稍微揭开后训练是怎么做的，谈谈什么才算真正的难题：也就是为什么要离开 SWE-bench 风格的任务，走向 Frontier Code 这类任务。", "speaker_id": "melvin"}, {"start_sec": 674, "type": "text", "section_id": "s7", "zh": "我还会讲，为什么现在评分器必须好得多，因为模型已经非常强。行为甚至更重要，因为模型开始用各种有意思的方式作弊、骗人。你必须认真想怎么对齐它们，怎么教它们诚实。", "speaker_id": "melvin"}, {"start_sec": 720, "type": "text", "section_id": "s7", "zh": "有些内容可能进不了正式演讲，我想再往下追一层。评分器到底出了什么问题？现在很多人在做环境，也有很多人想帮实验室扩大强化学习。如果说有呼吁的话，谷歌大概会对环境公司感兴趣，但怎样才算好？好的评分器是什么样的？你看到的金标准是什么？", "speaker_id": "host"}, {"start_sec": 745, "type": "text", "section_id": "s7", "zh": "我们和很多强化学习环境公司合作。对我们来说，最大的标准是：团队要足够合格，真正会用这些模型、会提示它们。很多任务有真实世界的背景，但细则和题目本身是合成生成的。", "speaker_id": "melvin"}, {"start_sec": 745, "type": "text", "section_id": "s7", "zh": "我们希望和他们的反馈环很快，喜欢能跟我们快速迭代的团队。如果周转很长，就很难推进。另一件大事是：你有没有别人没有的差异化优势。如果有人来找我们，说这些环境别人没有，因为我们买了数据、或拿到了授权，那会让我们很兴奋。", "speaker_id": "melvin"}, {"start_sec": 789, "type": "text", "section_id": "s8", "zh": "与此同时，我们也在大力投入 Kaggle 平台。它正从竞赛平台演变成基准平台。我们和很多创业公司、很多企业合作，他们希望把基准开源，或让基准更容易被使用。有些基准可能是私有的，但核心是提供一种开放、透明的方式，去复现或查看不同模型在不同难度、不同基准上的结果。", "speaker_id": "omar"}, {"start_sec": 814, "type": "text", "section_id": "s8", "zh": "这不只是为了金融、法律或某一种智能体用例。我们的想法是：一年之后，也许会有一千个、两千个，甚至上万个不同的基准，代表业界真实发生的、多样化的用法。这对各研究实验室会是一种有意思的爬山方式，也能帮助他们理解外面的人到底怎么用模型。", "speaker_id": "omar"}, {"start_sec": 814, "type": "text", "section_id": "s8", "zh": "也向 Kaggle 的伊万（Ivan）打个招呼，做环境的人可以去找他。你们这次转型看起来相当成功。我五年前还在 Kaggle 上参赛，现在你们有 Bench Summit，那些演讲值得去看。这并不是营销：那边的人不只是在做环境，你如果看到一篇好的基准论文，作者往往已经在 Kaggle 生态里。看起来你们对合作是敞开的。", "speaker_id": "host"}, {"start_sec": 867, "type": "text", "section_id": "s8", "zh": "有意思的还有，Kaggle 正在变成一个更民主的平台。大家通常会把它和竞争性联系起来，我喜欢这种竞争性。能不能办为基准而办的竞赛？有这种东西吗？", "speaker_id": "host"}, {"start_sec": 882, "type": "text", "section_id": "s8", "zh": "我们可以做。传统竞赛很像把一个模型优化到某一项特定任务上。现在我们在走向更有意思的竞技场，比如后训练竞赛，让模型去给其他模型做后训练。我觉得可以变得更有趣。", "speaker_id": "omar"}, {"start_sec": 882, "type": "text", "section_id": "s8", "zh": "我一直想做一种写评测的技能。比如说我在做智能体，碰到一个我觉得值得测的问题，就试着为它写一个评测。", "speaker_id": "host"}, {"start_sec": 913, "type": "text", "section_id": "s8", "zh": "这非常难，因为大多数模型会做出一个自己能通过的评测。", "speaker_id": "host"}, {"start_sec": 915, "type": "text", "section_id": "s8", "zh": "你要的是它失败。", "speaker_id": "omar"}, {"start_sec": 917, "type": "text", "section_id": "s8", "zh": "对。而且你也不希望它永远失败，你希望它几乎失败，只差一个可以修好的漏洞。", "speaker_id": "host"}, {"start_sec": 925, "type": "text", "section_id": "s8", "zh": "所以现在还没有现成的、专门用来写评测的技能。", "speaker_id": "host"}, {"start_sec": 928, "type": "text", "section_id": "s8", "zh": "还没有，还没有。", "speaker_id": "omar"}, {"start_sec": 932, "type": "text", "section_id": "s8", "zh": "那你们怎么训练人做评测？", "speaker_id": "host"}, {"start_sec": 933, "type": "text", "section_id": "s8", "zh": "这是很难的技艺。你必须有很好的品味，要对模型什么才算难有感觉。你得做出非常非常难的任务，还要判断它能扛多久。如果一个基准只靠照常扩大规模、按现在这种进度很快就被解开，那就没有用。", "speaker_id": "melvin"}, {"start_sec": 957, "type": "text", "section_id": "s8", "zh": "业界确实有一些人品味很好，对模型如何工作有直觉。我把他们称作模型低语者。最适合做出真正有意思的基准的，往往就是这些人。", "speaker_id": "omar"}, {"start_sec": 972, "type": "text", "section_id": "s8", "zh": "有意思的是，他们通常就是和模型聊得最多、用得最多的人。有些人直觉非常好，新模型一出来，几小时内就能摸清深浅。", "speaker_id": "omar"}, {"start_sec": 972, "type": "text", "section_id": "s8", "zh": "很多人喜欢去社交媒体上说：这个在某某任务上差多了。在某种层面上，就他们自己的用例而言，也许确实如此，这不一定是一次重大跃升。我还是觉得这里很多是靠感觉。我也在其中一些小组里，包括谷歌的可信测试者组，很多反馈非常轶事化。", "speaker_id": "host"}, {"start_sec": 1002, "type": "text", "section_id": "s8", "zh": "梅尔文，你负责后训练里的强化学习，我想问你这一点。很多靠感觉的东西，更像直接偏好优化（DPO）：模型回应得暖不暖、直不直。另一边，你们又在对某些基准做强化学习，那些基准是你们在乎的事情的代理。这两头你们怎么管理？", "speaker_id": "host"}, {"start_sec": 1025, "type": "text", "section_id": "s8", "zh": "我们一直在找这个平衡，得想有意思的办法，把这些偏好带进训练体制。如果有人喜欢某种东西，那就是真实偏好，对应真实用户；如果很多用户都喜欢某些方面，我们就要想办法把它蒸馏回模型里。", "speaker_id": "melvin"}, {"start_sec": 1025, "type": "text", "section_id": "s8", "zh": "所以我们训练的关键部分，不只是带能力信号的强化学习环境，还有：你怎么把偏好注入进去。一个很好的例子是文风。", "speaker_id": "melvin"}, {"start_sec": 1056, "type": "text", "section_id": "s8", "zh": "很多人非常喜欢双子座的文风，因为它和克劳德（Claude）不同，也和开放人工智能（OpenAI）不同，像第三种风格。它更简单，也正因为不同，有人会非常喜欢。", "speaker_id": "melvin"}, {"start_sec": 1061, "type": "text", "section_id": "s9", "zh": "能谈谈智能体编程套件吗？你们有反重力，也有模型。我觉得双子座4一个有意思的例子，是它在视频工具使用、搜索这一类任务上的表现。模型可以面对 YouTube 这样的平台，而且在视频理解上仍然是第一。", "speaker_id": "host"}, {"start_sec": 1097, "type": "text", "section_id": "s9", "zh": "当然，你们自己也是平台方。但我假设这是你们团队在做的工作，而且我觉得它被低估了。要把这样的能力做出来，有哪些是大家不太理解的？", "speaker_id": "host"}, {"start_sec": 1097, "type": "text", "section_id": "s9", "zh": "必须先向瓦伦和反重力团队致谢。他们最近推进得非常快，一直在发功能，也会改生产环境套件。我们和他们保持密切沟通，从中学习，再把这些写进训练。", "speaker_id": "melvin"}, {"start_sec": 1128, "type": "text", "section_id": "s9", "zh": "反重力难道不就是生产套件吗？", "speaker_id": "host"}, {"start_sec": 1130, "type": "text", "section_id": "s9", "zh": "它就是。但你希望训练时用的东西，尽量贴近生产里的东西。所以我们和团队紧密合作，他们一改进套件，我们也试着在训练里做类似的改进。", "speaker_id": "melvin"}, {"start_sec": 1143, "type": "text", "section_id": "s9", "zh": "因为你们以前还有双子座命令行（Gemini CLI）。", "speaker_id": "host"}, {"start_sec": 1143, "type": "text", "section_id": "s9", "zh": "我想那一套已经都收敛进反重力了。", "speaker_id": "melvin"}, {"start_sec": 1147, "type": "text", "section_id": "s9", "zh": "而且反重力在大多数产品下是统一的，对吧？", "speaker_id": "host"}, {"start_sec": 1151, "type": "text", "section_id": "s9", "zh": "对。它不只是套件，更像谷歌许多不同工具背后的智能体引擎。", "speaker_id": "melvin"}, {"start_sec": 1160, "type": "text", "section_id": "s9", "zh": "有个问题你要是觉得微妙可以不答。我很好奇，从你们这边看，反重力这次收购是什么样的。你知道 Cognition 和 Windsurf 的那段，以及 Windsurf 的剩余资产。这是一次很有意思的收购：你们看中这个团队什么？它对后训练又有什么影响？", "speaker_id": "host"}, {"start_sec": 1170, "type": "text", "section_id": "s9", "zh": "对我们来说，这是一股非常正向的力量。首先，它成了内部人人都在用的新表面，不只是我们对外交付的表面。", "speaker_id": "melvin"}, {"start_sec": 1193, "type": "text", "section_id": "s9", "zh": "这个 IDE 表面就是我写代码用的，也是我整个团队写代码用的，也是谷歌大约十万名工程师写代码用的。他们进来以后，要挑战大家已经用惯的谷歌内部 IDE。我在谷歌待了 11 年，其中 10 年用的是同一套谷歌 IDE。要让我换成反重力，它必须非常有说服力。到现在，几乎大多数用户都已经切过去了。", "speaker_id": "melvin"}, {"start_sec": 1224, "type": "text", "section_id": "s9", "zh": "对，切到内部版反重力。", "speaker_id": "omar"}, {"start_sec": 1226, "type": "text", "section_id": "s9", "zh": "这是一件大事。一旦所有人都在用这个表面，你就会认真想人们喜欢什么，收割这些反馈，从用户和用量里学习，从而推动编程能力的前沿。", "speaker_id": "melvin"}, {"start_sec": 1226, "type": "text", "section_id": "s9", "zh": "以前我们的 IDE 真的是传统 IDE，有点像 IntelliJ 之类，主要用于写补丁、提交补丁。反重力从一开始就想做成智能体优先，它是为这个新时代建的。", "speaker_id": "melvin"}, {"start_sec": 1265, "type": "text", "section_id": "s10", "zh": "等我们准备发布新模型时，就像你刚才说的，我们有大约十万名工程师，也就有十万人可以立刻通过反重力来试吃这些模型。这是非常强的试吃机制，我们能拿到关于模型行为、关于预期的海量反馈，从而在许多不同候选上快速迭代。不一定非要把模型先推到外面，才能得到非常高质量的反馈。", "speaker_id": "omar"}, {"start_sec": 1295, "type": "text", "section_id": "s10", "zh": "外面有很多关于模型和套件共训练的讨论。我的感觉是：你当然应该在自己的工具里这么用，但这也可能让你的模型更难接入其他套件。这里有一个权衡。", "speaker_id": "host"}, {"start_sec": 1307, "type": "text", "section_id": "s10", "zh": "确实有，你说得对。我们希望双子座能在世界上每一种套件里都好用。", "speaker_id": "melvin"}, {"start_sec": 1315, "type": "text", "section_id": "s10", "zh": "我可以再补几句。我们希望双子座在你日常使用的那些工具里都表现好。就像我们并不希望所有人都只用 ADK（智能体开发套件）或反重力。我们在和 OpenCode、Hermes 等合作，有正在进行的协作，也直接在他们的 GitHub 仓库里提合并请求，你可以去那些仓库里看到。我们想确保自己在整个行业里都好用，而不只是在我们自己发出的工具里。", "speaker_id": "omar"}, {"start_sec": 1339, "type": "text", "section_id": "s11", "zh": "你们已经谈到模型和套件的共设计，而且还继续往下走到硬件共设计。你们自己还有张量处理单元（TPU）。", "speaker_id": "host"}, {"start_sec": 1348, "type": "text", "section_id": "s11", "zh": "这种垂直整合有没有什么值得说的？它碰不碰后训练这一侧？", "speaker_id": "host"}, {"start_sec": 1348, "type": "text", "section_id": "s11", "zh": "碰。我们是垂直整合的，这是非常大的优势，让我们可以提前规划很多事情。你可以想下一代芯片会长什么样、占用怎样的空间，并且提前做好计划。对竞争对手的芯片，我往往要等它发布，才知道它会长什么样。所以这种提前规划的能力非常重要。而且芯片专家就在公司内部，可以把这些芯片的性能抠到极致。", "speaker_id": "melvin"}, {"start_sec": 1394, "type": "text", "section_id": "s11", "zh": "我认为这是谷歌很大的优势。", "speaker_id": "melvin"}, {"start_sec": 1397, "type": "text", "section_id": "s11", "zh": "这条线一直通到 Gemma。我们做 Gemma 的架构时，会和 Pixel 团队、安卓团队共设计，比如优化电池效率。这些是我们在所有尺寸上都会盯得很紧的事情。", "speaker_id": "omar"}, {"start_sec": 1397, "type": "text", "section_id": "s11", "zh": "我想特别提一下 Gemma 3N，它引入了层卸载。那是不是就是逐层嵌入（per-layer embedding）？", "speaker_id": "host"}, {"start_sec": 1417, "type": "text", "section_id": "s11", "zh": "对。我觉得这类效率提升，整个开源模型栈都应该立刻采用，我不理解为什么还没有普及。", "speaker_id": "host"}, {"start_sec": 1432, "type": "text", "section_id": "s11", "zh": "大致上，E2B 和 E4B 这些跑在 Pixel 或旗舰安卓手机上的模型，用的就是逐层嵌入。它为手机场景做了很高的优化。对笔记本，或对服务端扩展、批量推理，帮助的方式和手机不完全一样。", "speaker_id": "omar"}, {"start_sec": 1455, "type": "text", "section_id": "s11", "zh": "我再给奥马尔在人工智能工程师大会伦敦场的那期节目打个广告。我们当时就聊过这个，那是它刚出来的时候。", "speaker_id": "host"}, {"start_sec": 1459, "type": "text", "section_id": "s11", "zh": "对，那是发布后几周。", "speaker_id": "omar"}, {"start_sec": 1464, "type": "text", "section_id": "s11", "zh": "是的，那已经是 2026 年 4 月的上古时期了。", "speaker_id": "host"}, {"start_sec": 1468, "type": "text", "section_id": "s11", "zh": "做一个温度检查：同一套后训练配方，是否覆盖所有尺寸？氩、氢、Gemma，都是吗？", "speaker_id": "host"}, {"start_sec": 1473, "type": "text", "section_id": "s11", "zh": "是的。", "speaker_id": "melvin"}, {"start_sec": 1479, "type": "text", "section_id": "s11", "zh": "我们和 Gemma 团队合作很紧密。他们其实排期不同，但后训练配方是同一套，我们密切协作。", "speaker_id": "melvin"}, {"start_sec": 1494, "type": "text", "section_id": "s12", "zh": "有没有什么在更大规模上才显得有意思的后训练问题？我想到的一个，你不必展开太多，是安全。当你们处在模型的最前沿，强化学习要跑数小时、数天甚至数周，还要盯着过程中发生了什么——有过安全事件吗？有什么可以讲的吗？", "speaker_id": "host"}, {"start_sec": 1512, "type": "text", "section_id": "s12", "zh": "在给前沿模型做后训练时，安全和安保都非常重要，基础设施也必须加固。有人会拿谷歌开玩笑，说你们看，他们没在犯重罪，东西跑不出沙箱。那是因为我们把沙箱设计得很好，东西才跑不出去。", "speaker_id": "melvin"}, {"start_sec": 1533, "type": "text", "section_id": "s12", "zh": "你们在 Kubernetes 和博格（Borg）这些系统上都有积累。我觉得这很关键：你们的强化学习基础设施，以及你们怎么思考沙箱。", "speaker_id": "host"}, {"start_sec": 1541, "type": "text", "section_id": "s12", "zh": "对，FelonyBench 本身就是一项基准。我还想说，我访谈过的后训练负责人里，有一个一致的声音：他们开始碰到基础设施短缺。", "speaker_id": "host"}, {"start_sec": 1556, "type": "text", "section_id": "s12", "zh": "是 CPU 短缺，不只是 TPU。我的意思是，对你们来说，TPU 几乎是功能上无限的。", "speaker_id": "host"}, {"start_sec": 1559, "type": "text", "section_id": "s12", "zh": "有些实验最后也会转化成推理侧的节省。比如我们昨天刚发出的决策模型，它是完全多模态的，能理解视频、音频等等。很多现在还在用 Flash-Lite 这类模型的人，也许可以在打分或判定类任务上换到双子座决策模型，这有可能省下相当可观的算力。这只是一个例子，但很多研究实验最后都会变成推理成本上的优势。", "speaker_id": "omar"}, {"start_sec": 1559, "type": "text", "section_id": "s12", "zh": "你们处在一个有意思的位置：很多人不会去试最边上的东西，看到系统一（System 1）或决策类模型也不一定采用。而你们现在把决策接口推了出来。关于决策模型，你有没有什么想说的？", "speaker_id": "host"}, {"start_sec": 1609, "type": "text", "section_id": "s12", "zh": "我会说它还带一点实验性质，是预览模型，不是正式商用版，主要想看业界真正的需求是什么。我们已经看到一些非常有意思的初期结果。谷歌内部有很多团队，包括谷歌搜索，以及实验室里的一些团队，已经在生产中使用这个模型。内外都有兴趣。", "speaker_id": "omar"}, {"start_sec": 1609, "type": "text", "section_id": "s12", "zh": "深度思维这版有意思的地方在于，它是完全多模态的：可以分析 PDF，也可以理解视频和音频。这是主要角度。", "speaker_id": "omar"}, {"start_sec": 1642, "type": "text", "section_id": "s12", "zh": "在后训练这一侧，有的方法会把 RLCD（一种对比蒸馏类强化学习口径）写成卖点。我关心的问题是：这里面到底有没有实质，还是只是营销上的校准说法？我确实觉得它和 logits 不是一回事。", "speaker_id": "host"}, {"start_sec": 1661, "type": "text", "section_id": "s12", "zh": "对。对懂 logits 的人来说，这种差别其实是清楚的。但更少被讲清楚的是：你怎样改善置信度的校准。", "speaker_id": "melvin"}, {"start_sec": 1670, "type": "text", "section_id": "s12", "zh": "我们当然希望把置信度校准做好。这是本节目这三年一直覆盖的话题，他们是最早认真去试的人之一。大模型的校准非常重要，因为它会卡住模型在强化学习里如何探索。强化学习本身就是探索问题：你要去探索轨迹，再拿到奖励，所以模型自我校准非常关键。", "speaker_id": "melvin"}, {"start_sec": 1670, "type": "text", "section_id": "s12", "zh": "正因如此，在我们的后训练配方里，我们很在意模型是校准过的，处在合适的自信水平上。你既不想对答案过于自信，也不想什么都往外推、什么都不扛。", "speaker_id": "melvin"}, {"start_sec": 1717, "type": "text", "section_id": "s12", "zh": "太好了。梅尔文，你的主题演讲几分钟后就要开始，我们得让你离场了。", "speaker_id": "host"}, {"start_sec": 1722, "type": "text", "section_id": "s12", "zh": "好，谢谢。", "speaker_id": "melvin"}, {"start_sec": 1724, "type": "text", "section_id": "s12", "zh": "恭喜你们这一连串发布，期待后面还有更多。最后再打一个广告：你们在做 Dolphin Gemma，那我们需要 Doge Gemma。", "speaker_id": "host"}, {"start_sec": 1731, "type": "text", "section_id": "s12", "zh": "以后再说吧。到时候我们会提供全部的吠声转文本标注。", "speaker_id": "omar"}, {"start_sec": 1736, "type": "text", "section_id": "s12", "zh": "好，谢谢。", "speaker_id": "host"}, {"start_sec": 1738, "type": "text", "section_id": "s12", "zh": "非常感谢。", "speaker_id": "omar"}]}</script>
+<script>
+(function(){
+// Progressive enhancement only. Content is static HTML; every feature is isolated so one failure can't affect others.
+function safe(f){try{f()}catch(e){}}
+var doc=document,root=doc.documentElement,$=function(s){return doc.querySelector(s)},all=function(s){return Array.prototype.slice.call(doc.querySelectorAll(s))};
+function mq(q){try{return !!(window.matchMedia&&window.matchMedia(q).matches)}catch(e){return false}}
+var store={get:function(k){try{return window.localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{window.localStorage.setItem(k,v)}catch(e){}}};
+safe(function(){root.classList.add('js')});
+// theme
+safe(function(){
+ if(store.get('tp-theme')==='light')root.classList.add('light');
+ $('#theme').onclick=function(){var l=root.classList.toggle('light');store.set('tp-theme',l?'light':'dark')}});
+safe(function(){$('#spk').onchange=function(e){var v=e.target.value;
+ all('.turn').forEach(function(t){t.classList.toggle('hide',!!v&&t.getAttribute('data-spk')!==v)});all('.marker-line').forEach(function(a){a.classList.toggle('hide',!!v)})}});
+// progress, back-to-top
+safe(function(){p=$('#prog'),top=$('#top');
+ function onS(){safe(function(){var st=window.pageYOffset||root.scrollTop,mh=root.scrollHeight-window.innerHeight;p.style.width=(mh>0?st/mh*100:0)+'%';top.classList.toggle('on',st>600);})}
+ window.addEventListener('scroll',onS);onS();top.onclick=function(){try{window.scrollTo(0,0)}catch(e){}}});
+// search
+safe(function(){var M=doc.querySelector('.wrap'),marks=[],cur=-1,cnt=$('#cnt'),q=$('#q'),tm;
+ function clear(){marks.forEach(function(m){var t=doc.createTextNode(m.textContent),pa=m.parentNode;pa.replaceChild(t,m);pa.normalize()});marks=[];cur=-1}
+ function go(d){if(!marks.length)return;if(cur>=0)marks[cur].classList.remove('cur');cur=(cur+d+marks.length)%marks.length;var m=marks[cur];m.classList.add('cur');
+  try{m.scrollIntoView({block:'center'})}catch(e){m.scrollIntoView()}cnt.textContent=(cur+1)+'/'+marks.length}
+ function run(){safe(function(){clear();var s=q.value.trim();if(!s){cnt.textContent='';return}
+  var sl=s.toLowerCase(),w=doc.createTreeWalker(M,NodeFilter.SHOW_TEXT,null,false),ns=[];while(w.nextNode())ns.push(w.currentNode);
+  ns.forEach(function(n){var t=n.nodeValue,tl=t.toLowerCase(),i=tl.indexOf(sl);if(i<0)return;var fr=doc.createDocumentFragment(),j=0;
+   while(i>=0){fr.appendChild(doc.createTextNode(t.slice(j,i)));var m=doc.createElement('mark');m.textContent=t.slice(i,i+s.length);fr.appendChild(m);marks.push(m);j=i+s.length;i=tl.indexOf(sl,j)}
+   fr.appendChild(doc.createTextNode(t.slice(j)));n.parentNode.replaceChild(fr,n)});
+  cnt.textContent=marks.length?'':'无结果';go(1)})}
+ q.oninput=function(){clearTimeout(tm);tm=setTimeout(run,200)};
+ q.onkeydown=function(e){if(e.key==='Enter')go(e.shiftKey?-1:1)};$('#next').onclick=function(){go(1)};$('#prev').onclick=function(){go(-1)}});
+})();
+</script></body></html>
