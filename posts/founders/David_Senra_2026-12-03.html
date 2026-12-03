@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>仅限邀请的百亿美元人工智能助理｜诺亚·辛（Noah Shinn），Instinct</title>
+<style>
+:root{--bg:#0c0a09;--bg-card:#1c1917;--text:#f5f5f4;--text-muted:#a8a29e;--border:#292524;--link:#60a5fa;--tag-bg:#44403c;--tag-text:#d6d3d1;--hl:#854d0e;--shadow:0 1px 2px rgba(0,0,0,.35);--radius:12px;--max:760px}
+html.light{--bg:#f7f5f2;--bg-card:#fff;--text:#1c1917;--text-muted:#78716c;--border:#e7e5e4;--link:#2563eb;--tag-bg:#e7e5e4;--tag-text:#57534e;--hl:#fde68a;--shadow:0 1px 2px rgba(28,25,23,.04)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.8;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:var(--link)}
+.wrap{max-width:var(--max);margin:0 auto;padding:28px 20px 80px}
+header.hero,.card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:28px 24px 22px;box-shadow:var(--shadow);margin-bottom:22px}
+.card{padding:18px 24px}
+.eyebrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.pill{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--tag-bg);color:var(--tag-text);font-weight:500}
+.pill.accent{background:#172554;color:#93c5fd}html.light .pill.accent{background:#eff6ff;color:#2563eb}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 14px;font-weight:700}
+.sub{color:var(--text-muted);font-size:.95rem;margin:0 0 8px}
+.yt-link{word-break:break-all;text-decoration:none;border-bottom:1px solid var(--link)}
+details.meta{margin-top:16px;border-top:1px solid var(--border);padding-top:12px}
+details summary{cursor:pointer;color:var(--text-muted);font-size:.9rem;user-select:none;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▸ ";display:inline-block;transition:transform .15s}
+details[open]>summary::before{transform:rotate(90deg)}
+.meta-grid{display:grid;gap:8px;margin:12px 0 0}
+.meta-row{display:grid;grid-template-columns:88px 1fr;gap:8px;font-size:.88rem}.meta-row dt{color:var(--text-muted)}.meta-row dd{margin:0}
+.intro h3{font-size:.85rem;color:var(--text-muted);margin:14px 0 4px;font-weight:600}.intro h3:first-child{margin-top:0}.intro p{margin:0}.intro ul{margin:0;padding-left:1.2em}
+.verdict{border-left:3px solid var(--link);padding-left:12px}
+.t{color:var(--text-muted);font-variant-numeric:tabular-nums;font-weight:400;font-size:.85em;margin-right:8px}
+.legend{display:flex;flex-wrap:wrap;gap:10px 16px;margin:0 0 22px;padding:0 4px;font-size:13px;color:var(--text-muted)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.legend em{font-style:normal;font-size:11px;margin-left:4px;opacity:.7}
+main.transcript{display:flex;flex-direction:column;gap:14px}
+.turn{display:grid;grid-template-columns:116px 1fr;gap:12px;align-items:start}
+.transcript.plain .turn,.turn.plain{display:block;grid-template-columns:none}
+.transcript.plain .label,.turn.plain .label{display:none}
+.transcript.plain .content,.turn.plain .content{padding:14px 18px;border-radius:12px;background:var(--cbg,rgba(255,255,255,.04));border-left:3px solid var(--c,#3b6ea5)}
+.transcript.plain .content p{margin:0 0 .85em}.transcript.plain .content p:last-child{margin-bottom:0}
+.label{padding-top:10px}
+.badge{display:inline-block;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:8px;white-space:nowrap;max-width:112px;overflow:hidden;text-overflow:ellipsis;background:var(--cbg);color:var(--c)}
+html.light .badge{background:var(--cbgl)}
+.content{background:var(--bg-card);border:1px solid var(--border);border-left:4px solid var(--c);border-radius:var(--radius);padding:14px 18px;box-shadow:var(--shadow);min-width:0}
+.content p{margin:0 0 .85em}.content p:last-child{margin-bottom:0}
+.tag{display:inline-block;font-size:11.5px;line-height:1.4;padding:1px 7px;margin:0 2px;border-radius:6px;background:var(--tag-bg);color:var(--tag-text);font-weight:500;vertical-align:1px}
+.marker-line{text-align:center;padding:4px 0}.marker-line .tag{font-size:12px;opacity:.85}
+footer.note{margin-top:36px;padding-top:16px;border-top:1px solid var(--border);color:var(--text-muted);font-size:.85rem;text-align:center}
+#prog{position:fixed;top:0;left:0;height:3px;background:var(--link);width:0;z-index:50}
+#bar{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--border);display:none;gap:8px;align-items:center;padding:8px 16px;flex-wrap:wrap}html.js #bar{display:flex}
+#bar input,#bar select,button{font:inherit;font-size:13px;padding:4px 10px;border:1px solid var(--border);border-radius:6px;background:var(--bg-card);color:var(--text)}
+button{cursor:pointer}#bar .sp{flex:1}#cnt{font-size:12px;color:var(--text-muted)}
+mark{background:var(--hl);color:inherit;border-radius:2px}mark.cur{outline:2px solid var(--link)}
+.hide{display:none!important}
+#top{position:fixed;right:20px;bottom:24px;width:42px;height:42px;border-radius:50%;display:none}html.js #top.on{display:block}
+@media(max-width:560px){.turn{grid-template-columns:1fr;gap:6px}.label{padding-top:0}.wrap{padding:20px 12px 60px}header.hero{padding:20px 16px}}
+
+
+/* two-layer: summaries → body */
+.summaries{margin:0 0 28px}
+.sum-head{margin:0 0 14px}
+.sum-head h2{font-size:1.15rem;margin:0 0 4px;font-weight:700}
+.sum-hint{margin:0;color:var(--text-muted);font-size:.88rem}
+.sum-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:none}
+.sum-item{margin:0}
+.sum-card{display:block;text-decoration:none;color:inherit;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow);transition:border-color .15s,box-shadow .15s}
+.sum-card:hover{border-color:var(--link);box-shadow:0 0 0 1px var(--link)}
+.sum-top{display:flex;align-items:baseline;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.sum-num{flex:0 0 auto;width:1.6em;height:1.6em;border-radius:50%;background:var(--link);color:#fff;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.sum-title{font-weight:700;font-size:1.02rem;flex:1;min-width:0}
+.sum-go{font-size:12px;color:var(--link);white-space:nowrap;font-weight:500}
+.sum-body{margin:0 0 .7em;color:var(--text);font-size:.95rem;line-height:1.75}
+.sum-body:last-child{margin-bottom:0}
+.body-div{margin:28px 0 12px;padding-top:18px;border-top:1px solid var(--border)}
+.body-h{font-size:1.15rem;margin:0;font-weight:700}
+.body-sec{margin:0 0 22px;scroll-margin-top:56px}
+.body-sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 10px;flex-wrap:wrap}
+.body-sec-head h3{font-size:1.05rem;margin:0;font-weight:700}
+.back-sum{font-size:12px;color:var(--link);text-decoration:none;white-space:nowrap}
+.back-sum:hover{text-decoration:underline}
+
+/* per-speaker colors */
+.spk-0{--c:#3b6ea5;--cbg:#25313f;--cbgl:#e7eef4}
+.spk-1{--c:#c0663a;--cbg:#4a2f21;--cbgl:#f7ede7}
+.spk-x{--c:#78716c;--cbg:#36322f;--cbgl:#efeeed}
+</style></head><body>
+<div id="prog"></div>
+<div id="bar"><input id="q" type="search" placeholder="搜索全文…" size="14"><button id="prev" type="button">↑</button><button id="next" type="button">↓</button><span id="cnt"></span>
+<select id="spk"><option value="">全部发言人</option><option value="senra">大卫·森拉（David Senra）</option><option value="shinn">诺亚·辛（Noah Shinn）</option></select><span class="sp"></span><button id="theme" type="button" title="切换明暗">🌓</button></div>
+<div class="wrap">
+<header class="hero">
+<div class="eyebrow"><span class="pill accent">David Senra</span><span class="pill">2026-12-02</span></div>
+<h1>仅限邀请的百亿美元人工智能助理｜诺亚·辛（Noah Shinn），Instinct</h1>
+<p class="sub">嘉宾：诺亚·辛（Noah Shinn） · 约 60 分钟（3589 秒）</p>
+<p class="sub">链接：<a class="yt-link" href="https://www.youtube.com/watch?v=nhFOmdl9X60" target="_blank" rel="noopener">https://www.youtube.com/watch?v=nhFOmdl9X60</a></p>
+<details class="meta"><summary>元信息 / 字幕说明</summary><dl class="meta-grid"><div class="meta-row"><dt>节目</dt><dd>David Senra</dd></div><div class="meta-row"><dt>发布时间</dt><dd>2026-12-02</dd></div><div class="meta-row"><dt>时长</dt><dd>约 60 分钟（3589 秒）</dd></div><div class="meta-row"><dt>字幕来源</dt><dd>普通 yt-dlp 请求官方字幕与自动字幕均失败（先报 The page needs to be reloaded，后报 Sign in to confirm you’re not a bot），未写出 VTT。同批用 yt-dlp --cookies-from-browser chrome:/home/box/chrome-profile/Fork-3 抽出 273 个 cookie 后再拉，仍遇页面刷新失败。timedtext（含/不含 cookies）返回 HTTP 429 的 HTML 或 HTTP 200 空正文；备用播放器客户端也未能得到 info.json。最终来源是 browser-cdp：在观看页通过官方「内容转文字 / Show transcript」面板取得英文逐字稿，486 段、时间戳从 0:02 到 59:40（视频时长 59:48），74716 字节，完整覆盖。播放器字幕按钮显示「无法显示字幕」，但转写面板仍载入；后台 timedtext GET 曾返回 429，那不是本条来源。cookies 尝试过但不是成功来源（cookies_used: false）。中文为全文翻译并按话题分段；四段赞助口播已标灰（Ramp / Router、WorkOS、AppLovin、Deel）。说话人按主持/嘉宾问答轮次与口播相互称呼推断（CDP 转写无说话人标签）。</dd></div><div class="meta-row"><dt>视频 ID</dt><dd>nhFOmdl9X60</dd></div></dl></details></header>
+<section class="card intro">
+<h3>一句话概述</h3><p>大卫·森拉采访 Instinct 创始人兼 CEO 诺亚·辛（Noah Shinn）。Instinct 是一款通过 iMessage、WhatsApp 和电子邮件使用的个人助理，不用下载应用。辛大约一年前离开 Sierra 后开始做这件事，把可理解性和「手感」放在原始能力之前，并按人们实际看屏幕的方式排版每条消息。他认为个人助理永远不能靠广告赚钱：一次有偏的购买就会毁掉信任。他设想一个与用户百分之百对齐、可能成为全球最大数字平台的助理；目前仍是邀请制，每名用户终身 10 个邀请名额，超过 90% 的用户经邀请加入。对话还覆盖平台交易额约一半来自旅行、服务成本每三个月下降 10 倍，以及他拒绝被收购、继续自己做下去的原因。</p>
+<h3>核心要点</h3><ul><li>辛把可理解性当作第一优先级，而不是比拼人工智能能力：用户被无数「什么都能做」的产品淹没，真正重要的是普通用户能否预测系统在做什么、感到自己仍在掌控。他举 ChatGPT、Claude 的 Gmail 和日历连接器为例——连他自己点「连接」或「新建对话」时，也不清楚后台会发生什么。森拉用乔布斯和乔尼·艾夫（Jony Ive）对照：1998 年艾夫坚持给 iMac 加提手，并不指望人真去搬电脑，而是「提手会邀请你去触摸」。Instinct 会按 iMessage 或 WhatsApp 的屏幕来排字，把关键信息放在句子前部和消息左侧；要复制的证件号或链接会单独发一条；谈及旧邮件时，甚至会再回一封空邮件让它浮到收件箱顶部。</li><li>产品不做独立应用，而做成一个「可信联系人」：有电话号码，能用 iMessage 发短信，也有 WhatsApp 和电子邮件。辛大约一年前离开 Sierra 后开始做，自己是一号用户。他形容挫败感来自反差——模型能解三十年来的未解数学题，但要它发邮件或更新驾照，却要一堆连接器和提示词。目标体验是：你说护照过期了，它不要写一篇作文，只要两样信息，然后回复「办好了」。他把这比作第一次用谷歌时的「信息安全感」，只是这次落在把事情从头到尾做完这一侧，还会替用户往前看接下来的五到十个问题。</li><li>信任是飞轮，也是他认为广告走不通的原因。用户会把邮件、日历、信用卡、银行流水，甚至孩子的护照和航班逐步交给它；权限越多，它越能在你自己都没意识到时发现到期事项并帮你处理，从而换来更多权限。明天要去纽约，传统路径是搜索十趟航班（一半是广告）再自己结账；有了这些信息，它可以把登机牌发来，并说早上 7 点有车。森拉问：现在免费、平台上已有大量交易，大约两个月前辛上过帕特里克·奥肖内西（Patrick O&#x27;Shaughnessy）的节目，森拉印象里当时交易额大概已到十亿美元量级（这是主持的回忆，辛未在当场确认或否认）。辛的回答是：一次有偏的购票——贵了 200 美元或舱位不对——用户迟早会发现，然后不再把这件事、甚至所有事交给它。广告模式对这种助理不可持续。</li><li>他把购买决定的转移说成长期相处后的结果：若用户已约定「日用品不够了就帮我买」，牙膏用完时它可以主动向供给方询价。短期变现仍与用户对齐，平台交易额约 50% 来自旅行（佣金丰厚）；用户也可把余额放在 Instinct 的余额产品里供它支用。他真正想做的是比今天任何平台都大的长期平台：既有比搜索引擎更早的顶层需求，又有把交易从头到尾做完的信任，且百分之百站在用户一边。因此现在免费、已融到相当多资金，让体验对所有人负担得起；订阅费或接受品牌「优先排序」，他都不想在交出这个平台之前走会侵蚀信任的「单向门」。森拉把它对应到尼克·斯利普（Nick Sleep）所说的「共享的规模经济」，并引用彼得·蒂尔（Peter Thiel）《从0到1》：不要用可衡量的短期增长惩罚不可衡量的持久性。</li><li>同类主流助理里，Instinct 仍是唯一邀请制：每名用户终身 10 个名额（最初是 5 个，用户护得太紧才改成 10），超过 90% 的人经邀请加入，而且多半会把名额留给家人和圈外好友，而不是组里的工程师，形成近乎白手套式的一对一上手。他们至今没花营销费用；用户基数在快速复利增长，还出现近乎每天翻倍的局部爆发，例如澳大利亚、法国、沙特阿拉伯、巴西，以及美国的教师和东北部的护士等社群。服务成本每三个月约降 10 倍，质量、参与度和信任指标（绑信用卡、完成购买、每日使用）没有回退；辛估计 12 到 18 个月后，即便是会用电脑和浏览器、消耗大量 token 的主动式助理，服务成本也会低到几乎可以忽略。等到那时再去做分发，他担心早期赢家已经定了。</li><li>他认为长期赢的是最好的产品和最好的品牌，而不是靠砸广告圈地。他举 Apple Music 与 Spotify：苹果有捆绑和分发，流媒体账户极难迁移，但产品和社交功能仍能把用户拉过去。森拉讲了丹尼尔·埃克（Daniel Ek）和吉米·艾奥文（Jimmy Iovine）在苹果收购 Beats、Spotify 大约只有 700 万付费会员时的对话：艾奥文觉得大公司必胜，埃克说「我们会更在乎音乐」。面对大公司的收购兴趣，辛没有给出回绝了多少个报价，但说机会大到不该为保护别人的既有商业模式而停下；作为独立创始人，没有旧历史和错位激励，自己也做得高兴。他没用其他创始人当参谋，并用第一性原理问：假如这些报价不存在，自己还会不会去追求被收购？答案是不会。森拉提醒他：卖掉之后就会失去控制权，对方的承诺一次次落空。</li></ul>
+<h3>值得看 / 可跳过</h3><p class="verdict">值得看：关心个人助理、信任与商业模式、邀请制增长的人，约 60 分钟，数字、例子和取舍都很具体。可跳过：完全不关心人工智能产品的人；中途 Ramp（含 Router）、WorkOS、AppLovin、Deel 口播可跳过。</p>
+<h3>适合人群</h3><p>人工智能产品与创业者、关心助理商业模式与信任设计的人，以及想理解「没有应用的下一代互联网」设想的听众。</p>
+</section>
+<nav class="summaries" id="summaries">
+<div class="sum-head"><h2>逐段总结</h2><p class="sum-hint">点某一段可跳到下方对应原文</p></div>
+<ol class="sum-list">
+<li class="sum-item">
+<a class="sum-card" href="#sec-s1">
+<div class="sum-top"><span class="sum-num">1</span><span class="sum-title">产品的手感，比它能做什么更重要</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">几周前森拉与辛在英格兰聊了几个小时，印象最深的是辛反复谈产品的「手感」。辛说 Instinct 很早就把可理解性放在人工智能能力之前：用户被无数「什么都能做」的产品淹没，真正重要的是普通用户能否预测系统在做什么、感到自己仍在掌控，这样才能更敢去试。他举 2023 年以来 ChatGPT、Claude 的 Gmail 和日历连接器为例：即便他知道这些工具怎么运作，点「连接」、新建对话或让它去查邮件时，仍不清楚后台会发生什么，这对很多用户没有意义。他希望用户能说：我做这件事是因为我知道接下来会发生什么，也知道 Instinct 会怎样想、能用上哪些权限。森拉认为「手感」就是最准确的词，伟大产品里有一部分根本不能用指标衡量。他以史蒂夫·乔布斯（Steve Jobs）和乔尼·艾夫（Jony Ive）为参照：1998 年艾夫坚持给 iMac 加提手，并不指望人真去搬电脑，而是「提手会邀请你去触摸」，一旦触摸就更有人的感觉。森拉说辛很年轻，却碰到了最要紧的一点——产品让使用者产生什么感觉。辛补充：拿着 iPhone 和拿着别的手机感觉就不一样，助理也是细节决定手感。他们会按用户是在 iMessage 还是 WhatsApp 里看屏幕来排字，因为人更关注句子前部和消息左侧；与其丢回一篇让人喘不过气的长文，不如把三件要事排成可快速扫读的样子。若用户可能要复制证件号或链接，就单独发一条方便长按；森拉说自己最烦别人把邮箱嵌在整段文字里。谈及两年前的某封邮件时，它甚至会再回一封空邮件让它浮到收件箱顶部，再通知用户「找到了」。辛的结论是：在能力已经不是瓶颈的世界里，真正让他们走出来的是可理解性和可及性。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s2">
+<div class="sum-top"><span class="sum-num">2</span><span class="sum-title">为什么活在 iMessage 里，而不是做一个应用</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">森拉说自己也用独立应用 Muse，以及 ChatGPT 里的 Dot，只有 Instinct 待在 iMessage。辛的理由是：不要做成还得重新学习的超级应用。用户已经厌倦下一个人工智能产品，生怕自己没学会就被甩在后面。更好的形态是一个「可信联系人」——它有电话号码，能用 iPhone 通过 iMessage 发短信；有 WhatsApp 账号，也有电子邮件地址，非常好懂。他打比方：如果对自己说「大卫，我来当你的助理，这是我的号码和邮箱」，三个月后你觉得不好用，解决方案不该是「我们再做一个新应用沟通」，而该是自己没沟通好。人与人早就在现有工具里以很高带宽协作，助理应有社交智能，在用户已经习惯的环境里相处。口播结束后森拉问他做了多久：大约一年，从 Sierra 离职后开始，第一用户就是自己，接口就是消息。辛认为过去十年出圈的消费产品，往往来自创始人对一种新体验的先见，先做给自己再扩到朋友和市场；而「真正好用的个人助理」是大家都在等、也都很烦它迟迟不来的东西。大家对人工智能本该怎样帮我们并无分歧，这就是内部很少争吵的北极星。挫败来自反差：你在网上看到模型能解三十年来的未解数学题，但要它发一封邮件或更新驾照，却要三十个连接器和特定提示词，缺的是社交智能和真正把事连起来的能力。目标体验是：你说压力很大、护照过期了，它不要写一篇作文，而是要两样信息，然后回复「办好了」。他们花很多时间想的不只是「更容易」，而是让人感到压力被拿走，甚至有安全感。辛把这比作第一次用谷歌时的「信息安全感」——有人问你不会的问题，你可以立刻去查——只是这次落在行动侧：网上任何想做的事、任何要处理的数字问题，都有那种「它会从头到尾做完，做完再告诉你」的感觉，并且会替用户往前看接下来可能碰到的五到十个问题。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s3">
+<div class="sum-top"><span class="sum-num">3</span><span class="sum-title">信任飞轮</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">辛说用户会沿着相近路径，把生活里几乎所有权限逐步交给 Instinct：不只是邮件和日历，还有信用卡记录、银行账户，用来找出不再使用的循环扣款并取消。森拉问还在接什么，辛举了父母的例子：因为要国际出行，他们会把孩子的护照、航班、证件，以及公司卡和个人卡都交给它，好让行程从头到尾一次办完。有了这么多信息，助理能做的事会完全不一样。他对比大约两年前的 ChatGPT：当时模型能用的几乎只有聊天记录、你在查什么、在写什么文章，对「用户下一步可能要做什么」的预测非常差。谷歌虽然天天承接搜索，但对「你下一个要解决的大问题」预测能力也很低，因为它没有生活其他角落的权限和信任。Instinct 则相反：当它发现一件用户自己还不知道的到期事项、通知对方并帮着处理，信任就会增加，用户愿意给更多信息，形成「提供价值 → 获得更多信息 → 再提供价值」的飞轮。他举明天要去纽约的例子：传统路径是向搜索引擎或人工智能要航班，看到十个结果（五个是广告）再自己筛选、结账；而它已有日历、收件箱、信用卡、护照和已知旅行者编号，可以直接发来登机牌，并说早上 7 点有车等你——几乎没有摩擦。森拉这才明白，英格兰那次谈话里「手感」和「信任」反复出现，是因为用户越信任，产品才越好。辛说信任不只影响使用时长，而是一直贯穿到未来商业模式的核心，尤其是代为购买：若助理在外接受品牌竞价、不做披露就把某个选项说成「最好」，短期能从品牌那边赚钱，一旦用户发现机票贵了 200 美元或舱位和自己想要的不一样，就会不再把订票、甚至所有事情交给它。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s4">
+<div class="sum-top"><span class="sum-num">4</span><span class="sum-title">个人助理为什么做不成广告</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">森拉追问商业模式：Instinct 现在免费，眼下也不做广告，但已经有大量交易从平台上走过。大约两个月前辛上过帕特里克·奥肖内西（Patrick O&#x27;Shaughnessy）的节目，森拉印象里当时交易额大概已到十亿美元量级——这是主持的回忆，辛未在当场确认或否认这一数字。森拉担心的是激励错位：人很容易想「我可以赚 5 美元，也可以赚 30 美元」，再在心里把那个多付钱的选项圆成「其实也对用户更好」，订机票或在亚马逊买东西时都可能发生。辛的顶层回答是：他认为这件事根本不可能靠「在已被验证的广告模式面前保持定力」来解决。广告是极其高效的赚钱方式，当今最大的公司已经证明了这一点，但用在这种个人助理体验上并不可持续。还是订机票的例子：一旦 Instinct 以有偏、不符合你偏好的方式向某家航司买票，你迟早会发现，然后不再把这件事交给它，甚至不再用它做任何事。信任一旦缺失，就非常要命。这听起来像在说机会变窄了，但辛认为实际上有比今天所有平台更大的机会。最大的平台，不论是市场还是搜索引擎，价值都在于：消费者带着顶层意图过来，平台因此理解需求，再让供给方为这些需求竞价。Instinct 同样握有顶层需求，甚至可能在任何其他应用之前就知道你要买东西、橱柜里哪一样快用完了；若再与用户百分之百对齐，它还拥有把需求从头到尾履约的信任。光是「需求信号 + 供给市场」已经成就了当今一些最大的科技品牌，再加上履约信任，就是一个今天还不存在的平台。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s5">
+<div class="sum-top"><span class="sum-num">5</span><span class="sum-title">把购买决定交出去，以及超前行动</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">森拉把上一节的推论说成：因为足够信任，购买决定会从人转移到 Instinct。辛同意，并设想未来用户数字钱包里的大部分支出将经它发生。以牙膏这类日用品为例：助理发现快用完了，就应该用等于或好于用户自己能做到的方式把问题解决掉——比价、比运力、比用户在乎的条件，再向供给方询价（两日达、一日达、八五折或其他优惠），然后替用户结账。森拉确认：牙膏这个例子里，是助理在用户没有开口的情况下主动去做。辛加了一个前提：双方必须已经有共享约定，例如「这些补给不够了就请帮我买，我大体相信你的决定不比我差」。这不是用户一上来就会交出的权限，而是长期相处后才演化出来的。森拉讲了自己的使用体验：为准备采访亚历山大·王（Alexander Wang）下载了 Muse，因为要访辛而开始用 Instinct，访萨姆·奥特曼（Sam Altman）后又用上相关产品。他办另一档节目《Founders》，从 2018 年起用实体书划线做笔记库（他更爱纸书，对 Kindle 和 Audible 没有同样的感情）。有次把一页划线拍给助手（他印象是 Muse）只要上面一段，页脚的线还延伸到下一页；对方先返回了镜头里能看到的部分，大约十分钟后却说：我回听了你大约六年前做的那期节目，把缺的后半段也补上了——还知道他做过这期。他认为即便优秀的人类助理也很难这么快想到并做到，所以不太喜欢「个人助理」这个称呼，觉得正在发生的事比这更多。辛承认超前是重要杠杆，但不愿把「模型很会猜下一步」的新鲜感当作卖点，因为消费者并不关心这种新奇，而关心自己心里那套「它应该怎样帮我」能不能对得上。他更愿意把话题拉回安全感与信任：截止日期到来前先提醒，让用户觉得重要的事大概不会漏；买东西前迅速做功课，找到更便宜或更快送达的同样商品。这些才是超前真正该交付的东西。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s6">
+<div class="sum-top"><span class="sum-num">6</span><span class="sum-title">旅行抽成只是短期，长期要做最大的数字平台</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">森拉问商业模式是否就是平台上所有交易的抽成。辛说短期也有仍与用户百分之百对齐的变现方式；其中，平台交易额约 50% 来自旅行。森拉立刻接口：旅行佣金丰厚，这是行业常识。辛还提到用户可以把余额存放在 Instinct 的余额产品里供它支用；森拉追问是否还有利息和沉淀资金（float），并催他把长期的那件事说清楚。辛认为真正更大的机会，是第一次出现既有顶层需求、又能凭信任把交易从头到尾做完、且百分之百站在用户一边的平台：不再是用户搜索「牙膏」看到十个结果、五个是广告，而是助理代表用户发出「我需要最好的选项」，传统品牌从在谷歌、TikTok、Instagram 上投流，转为在这个平台上讲清楚产品价值，由 Instinct 代用户判断并履约。他觉得这个平台可能比今天任何平台都大，所以现在免费提供；订阅费，或接受品牌为了排得更前而给的高偏好交易，都比不上这条长期路径。他不想在交出这个平台之前走任何会侵蚀信任的「单向门」。策略是：已经融到相当多的资金，先让体验对所有用户都负担得起，做出足够强的分发，再推出这样一个完全非对抗、与用户百分之百对齐的平台。森拉把它对应到「共享的规模经济」（scale economies shared），并提到尼克·斯利普（Nick Sleep）的 Nomad Partnership：投资信一度只在私下传 PDF，大约十年为投资者赚回数十亿美元，从亨利·福特（Henry Ford）一路讲这类最耐久的商业模式；Stripe Press 即将把这些信件结集出版，森拉估计还有几周。辛认同：要做成世界最大的数字平台，需要免费产品，也需要好到能改变用户行为的体验；若你相信行为变化会决定下游市场、甚至新互联网长什么样，他们现在就是在朝那里建。森拉引用彼得·蒂尔（Peter Thiel）《从0到1》里他认为硅谷常读漏的一句：人们为可衡量的增长牺牲不可衡量的持久性，而科技公司的利润往往在几十年后，绝不应用短期增长惩罚未来的耐久。他说这些助理是自 ChatGPT 以来他最兴奋的产品，输入正在从 Claude 或 ChatGPT 转到它们；Dot 因为掌握很长的个人历史，给他很多有用建议。他用了几个月，已觉得自己算平台上较长的用户之一——若这样天天用上五年、十年会怎样。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s7">
+<div class="sum-top"><span class="sum-num">7</span><span class="sum-title">心智融合，以及英格兰房间里那个最年轻的人</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">森拉说长期共事会出现类似「超感官知觉」的默契。他即将发布与全球最大创作者 Mr. Beast 的一集（大约两周后），对方提到负责运营、森拉记得名叫泰勒（Tyler）的人：合作太久，用《星际迷航》里的「瓦肯精神融合」（Vulcan mind-meld，字幕作 Vulcan mindmeld / Mr. piece）来形容——到了片场不用解释，泰勒已经把灯摆好，因为知道下午三点阳光会从那边过来，两人可以不说话就配合。查理·芒格（Charlie Munger）去世前，森拉曾去他家吃饭，最意外的是芒格说自己和沃伦·巴菲特（Warren Buffett）「从来不通话」：因为当年每天一聊就是几小时，现在巴菲特像拿起电话，就已经知道他要说什么。森拉把这种人与人的默契类比成助理与用户：若做得够好，甚至不必再交代。对他这个使用者来说，最让他惊叹的仍是那种超前。辛说这会比两个共事很久的人更强，因为它随时能扫遍整个互联网，再加上数年乃至数十年的共事数据。森拉用自己录入划线的例子说：人不可能动得那么快。他也解释了为什么破例做这期创业公司采访：他通常只用「时间」当过滤器，更愿访有几十年经验的人，市场上已经有很多创业节目。触发点是英格兰的长谈，以及早期投资人尼尔（Neil，字幕未给姓）一起办的活动；本期就是在旧金山尼尔的办公室拍摄的，是尼尔让他一定要和诺亚聊聊。第二天房间里还有吉米·艾奥文（Jimmy Iovine，字幕作 Jimmy Iene）、Ramp 的卡里姆（Kareem，未给姓）、帕特里克·奥肖内西，以及一位不能具名的人和其他创始人。辛至少年轻二十岁，却撑住了三个小时的追问，给森拉留下很深的印象。辛的回应是：题目并不复杂。他们要做的是一个早该存在、人人已经等了很久的体验，时机也对，背后支持充分，对用户的承诺极其简单——永远与你百分之百对齐；没有信任，我们就没有生意。他认为自己只是在处理非常简单的事情。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s8">
+<div class="sum-top"><span class="sum-num">8</span><span class="sum-title">没有应用、也没有网站的新互联网</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">森拉问「新互联网」是什么意思。辛认为数字交互会剧变：对真正把大部分事务交给 Instinct 的用户，以后可能不再用应用或网站去办事。旧互联网是打开电脑、浏览器或应用，点来点去，本质只是查信息，或把比特从一处移到另一处去完成一个动作。未来是：有问题就问 Instinct，由它给出你信任、且有根据的结果；要在网上做任何事，也交它去做。他们已经看到用户在通过它完成这些请求。再回到机票的例子：把登机牌发来，说明早 7 点有车，并扫描航班是否延误、天气会不会添乱——全程用户不必打开任何一个网站或应用去值机或查询。若助理把工作做对，办事场景里将不再需要网站和应用；娱乐和社交除外。森拉接口：你不会让它替你刷 Instagram 上好友的动态，那不会发生。辛同意，在你本来就想花时间的社交娱乐上，它不该代劳。谈到娱乐，辛又延伸到创造性体验：怎样让生活更有野心、去追那些从前觉得不可能、甚至想都没想过的主意。购物已经相当好，逛不同网站、发现只剩一件时会有乐趣；他们也在做更实时的互动，例如你说在找某一类东西，它先给你一千个选项，你说不对，再按新偏好给一千个，还可以把一幅画里喜欢的配色带进去再找。规划旅行时可以说要海岸、要某段晴好天气、要适合徒步的地形，它扫遍全球后给出五百个选项和三个首选。森拉立刻打断：「我不要五百个。」辛说这种翻看本身也可以很好玩，而且会学习——你只要说过「别给我五百个，给我一个」，下次就会改。森拉自嘲自己会被当成「微管理狂」，还笑说还以为辛要在里面做媒体：「你离播客远一点。」</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s9">
+<div class="sum-top"><span class="sum-num">9</span><span class="sum-title">为什么仍是邀请制：终身 10 个名额，九成经邀请进来</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">森拉说，在同类主流个人助理里，Instinct 仍是唯一邀请制，并表示会把辛提供的邀请链接放进展示备注，供还没用过、但听着感兴趣的听众加入——这是节目事务，不是广告。辛解释：每名用户有 10 个终身邀请名额，超过 90% 的用户经由亲友邀请进来。这常被误解成只在硅谷工程师小圈子里传；即便工程师拿到名额，也不会把剩下的送给组里同事，而会留给家人、圈外好友——配偶、较大的孩子、父母。行为数据也支持这一点。因为名额宝贵，邀请人会亲自说明自己怎么用；两天内若新用户「没弄懂」，往往会回头问那个人，形成近乎白手套式的一对一上手。进来的人本身就在要名额，或至少对拿来做什么有意图，使用和参与数据因此与市场上其他助理很不一样。对照是：看了满街广告、愿意给产品两分钟、没有立刻感到价值就流失，还会怪对方宣传过度、上手体验差；而「家人把十个名额之一给了我」会让人愿意试上几天——例如对方说自己用它跟健身目标和每餐记录，或刚从一趟用它规划的旅行回来。这条链会再传下去，而且不只是美国沿海城市，到处都有。若增长明显放缓、网站上很多人写信要名额却找不到邀请人，或邀请进来与非邀请进来的参与度变得一样，他们才会考虑全面开放；目前他还喜欢高意图用户加自然传播，觉得没必要放开。名额最初是五个，但用户护得太紧；改成十个有一定任意性，不过一个四到五口之家加上几位好友，数量大致合适。科技推特上有人说增长在放缓，辛的说法正好相反。除了用户基数在以很猛的速度日复一日复利增长，还出现近乎每天翻倍的局部爆发，例如澳大利亚、法国、沙特阿拉伯、巴西，以及美国的教师、美国东北部的护士等社群。他们至今没花营销费用，这是辛做过的第二个、也是他口中目前仅有的播客之一，几乎没有向外推产品。除非看到这种做法在不自然地拖慢增长，否则就保持现状；眼下的难题反而是算力、虚拟机和浏览器等基础设施能不能跟上这种病毒式增长。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s10">
+<div class="sum-top"><span class="sum-num">10</span><span class="sum-title">服务成本每三个月降 10 倍</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">森拉转到成本。有人看到埃隆（Elon）的公开评论——Grok（字幕作 Grockbot）烧钱太快，不得不加限制——就推测 Instinct 更是一台「烧钱机器」，是不是还得不断再融几百亿美元。辛说可以相当坦白，分两点来谈。第一，服务成本在大幅下降：每三个月约降 10 倍，且质量、参与度，以及他们用来衡量信任的指标（绑定信用卡、完成一笔购买、每日使用）都没有回退。他估计 12 到 18 个月后，做一个能在后台跑、会用电脑、虚拟机和浏览器、消耗大量 token 的主动式助理，服务成本也会低到几乎可以忽略。优化空间包括：把工作极度批量处理，接受「按分钟而不是按秒完成」的后台任务，在不损害体验的前提下把某些区域从低延迟改成高吞吐，让 GPU 吃满。他强调关键是曲线下的面积：现在成本还在相对高位，但正快速逼近接近零。第二，以他对市场的判断，等到一年、两年后服务成本已经可以忽略再去做分发，可能稍晚了——那时早期赢家或许已经定了。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s11">
+<div class="sum-top"><span class="sum-num">11</span><span class="sum-title">最终赢的是最好的产品和品牌</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">森拉请他解释为什么早期赢家会在成本降到可忽略之前就定下来。辛说，一种表层读法是：产品很能留住用户、流失很低，所以这是圈地机会。他觉得这把市场想浅了。和任何品类一样，长期赢的是最好的产品和最好的品牌。他们只有两件事：做出让人信任、值得仰望、有向往感和创造性的品牌；以及又快又可靠、性能和质量都极高的产品。短期看起来像圈地，所以会看到有竞争对手牺牲参与度和留存、大把花钱做顶层广告，只为先占地盘；他认为那只是短期动态。他举 Apple Music 与 Spotify：苹果有服务捆绑和巨大分发，按理 Spotify 再好也难打；流媒体账户本身也极难迁移，因为服务已经太了解你。但凭产品和社交功能、社交信誉，仍有用户（尤其某些人群）随着时间从 Apple Music 迁到 Spotify。所以增长会分两阶段：短期圈地，然后最好的产品和品牌胜出。因此他们不愿把品牌做成过分促销、像在求人使用，而让体验和自然增长自己说话；与潜在合作伙伴打交道时，也经常放弃短期机会，以保住对用户的百分之百对齐。森拉想起和好友丹尼尔·埃克（Daniel Ek，字幕只称 Daniel，结合后文苹果收购 Beats、对阵 Spotify 的情节推断）以及吉米·艾奥文的谈话：苹果买下 Beats 耳机和 Beats 流媒体、后者改造成 Apple Music 时，Spotify 据他们回忆大约只有 700 万付费会员。艾奥文觉得背后有大公司，对方只是欧洲小国的小公司，肯定能「踢爆」他们；埃克的回应是：还不知道结局，只知道我们会比他们更在乎音乐——他们要管手机、AirPods 和电脑，我们只做这一件事。森拉说你一用就能感到创作者在产品另一端是不是真的在乎。他认为辛这种对「用起来要感觉极好」的坚持，很像年轻时的乔布斯；至于能不能赢，这是一件非常疯狂的事，他也不敢打包票。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s12">
+<div class="sum-top"><span class="sum-num">12</span><span class="sum-title">拒绝收购，自己做下去</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">森拉问：这些大公司一定在找你买吧？辛承认「是」，但没有给出具体回绝了多少个报价。他说几乎每家大型科技公司都想要一款真正好用、被用户喜爱、团队又一心做体验的个人助理，所以有兴趣并不奇怪。他看重的不是财务数字，而是有机会做出可能服务地球上每个联网者、连核心商业模式都与用户百分之百对齐的产品。别人还要保护已有商业模式，还要在很短时间内交出收入；而作为程序员和产品构建者，他觉得这件事本身就很好玩。除非出现「我们自己做不成」的理由，否则他就继续做。森拉问有没有和其他创始人讨论过怎么看待收购，辛说没有。森拉提到认知公司 Cognition 的斯科特·吴（Scott Wu，字幕作 Scott Woo）——辛在 Cognition 上线前就见过他——吴也曾面对天价，说法是「只有当出售是最大胆的那件事时才会卖」：他在追世界上最大的机会之一，又做得高兴，为什么为了更多钱交出去？辛用第一性原理：假如这些报价根本不存在，自己还会不会去追求被收购？他的动机是个人助理体验还不存在、团队只专注体验、自己也做得高兴，因此没必要再看别的机会。森拉说他唯一担心的是（一小时前还在和尼尔谈，英格兰时也谈过）：多读一点商业史会对辛很有价值，因为历史不会简单重复，人性会。很多聪明、有才华的创始人以为卖掉之后仍能按自己的方式管，但钱换来的就是控制权，对方会反复承诺，结果一次次相反。辛同意：并入更大公司后，对方的目标和激励会反过来主导你的决策。作为独立创始人，好处是没有旧历史、没有既成商业模式、没有错位激励，公司可以单纯地与用户对齐。现在收手会非常可惜；这个市场启动就要烧很多钱，默认还是第一天就免费提供极耗 token 的助理，新公司很难像他们这样起步并激进扩张。背后支持已经很充分，为什么不继续做成当初想做的样子？森拉说喜欢他的想法，是他的粉丝，能再帮上忙就开口；并照例提醒听众订阅、写评价，以及收听他的另一档节目《Founders》——近十年他读了四百多本历史企业家传记，本节目多数嘉宾最初都是从那里找到他的。</p>
+</a></li>
+</ol></nav>
+<div class="body-div" id="body"><h2 class="body-h">原文</h2></div>
+<div class="legend"><span class="spk-0">大卫·森拉（David Senra）<em>主持</em></span><span class="spk-1">诺亚·辛（Noah Shinn）<em>嘉宾</em></span></div>
+<main class="transcript" id="main">
+<section class="body-sec" id="sec-s1">
+<div class="body-sec-head"><h3>产品的手感，比它能做什么更重要</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>几周前我们在英格兰一起待着，聊了几个小时。我印象很深：你反复在谈产品的「手感」。为什么这件事被你提起这么多次？你是怎么看待产品手感的？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="shinn"><div class="label"><span class="badge" title="诺亚·辛（Noah Shinn）">Shinn</span></div><div class="content">
+<p>我们在产品的手感上下了很多功夫。这已经超出「能力」本身，人工智能能力并不是我们的第一卖点。</p>
+<p>我觉得消费者已经被太多产品淹没了，它们都在许诺自己能做什么；说实话，现在很多人工智能产品也确实什么都能做。我们很早就优先考虑的，是产品有多可理解：对一个刚进来的普通用户来说，他能不能预测后台在发生什么？他尝试新功能时，会以为正在发生什么？</p>
+<p>这一点很细，但我认为非常重要：用户要感觉自己仍在掌控。有了这种感觉，他们才更敢去试。</p>
+<p>以 2023 年以来的人工智能产品为例，比如 ChatGPT、Claude，它们都有连接器，能接 Gmail、接日历。这只是一个例子。普通用户，连我自己在内——我明明知道这些东西怎么运作——可一旦说「我要连接这个」，仍然不清楚后台会怎样。</p>
+<p>对我来说，新建一个对话意味着什么？让它通过 Gmail 工具去查找又意味着什么？这些对很多用户并没有意义。</p>
+<p>如果能做出一个真正说得通的产品，用户就可以说：我做这件事，是因为我知道接下来会发生什么；我试这个，是因为我知道 Instinct 会这样想；我往这个方向推，是因为我知道它有这些权限。正因为此，我们很早就把许多不同人工智能产品都能做的用例，做得让用户真正能理解。</p>
+<p>其次，不只是可理解性——这是我们的第一优先，而且这不是一件能靠指标衡量的事——而是如何让它用起来真的「感觉很好」。我一时也找不到更准确的词。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>不，没有更好的词了。「手感」就是最准确的那个词。伟大的产品里有一部分根本不能用指标衡量，它给使用者的就是一种感觉。</p>
+<p>在消费硬件里，我认为把这件事做到极致的是史蒂夫·乔布斯（Steve Jobs）。你去读所有乔布斯传记，再去读乔尼·艾夫（Jony Ive）的传记，他们一遍又一遍地谈这个。</p>
+<p>我最近在读一本艾夫的传记，里面有个细节很有意思：在 1998 年给 iMac 顶部加一个提手，是他的主意。那时候你大概还没出生。他说，他并不指望有人会把电脑提起来到处走，但提手会邀请你去触摸它。他认为这一点很重要：一旦你触摸了某样东西，它就更有人的感觉。</p>
+<p>我非常喜欢这个想法。我们那次谈话让我震动的地方就在这儿，后面我还会补更多背景。你这么年轻，却碰到了最要紧的一点：归根结底，重要的就是产品让使用者产生什么感觉。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="shinn"><div class="label"><span class="badge" title="诺亚·辛（Noah Shinn）">Shinn</span></div><div class="content">
+<p>是的，我们在这上面花了很多时间。我很尊敬苹果，他们是真正把这种感觉放在前面的公司和团队。你拿着 iPhone，和拿着任何一部其他手机，感觉就是非常不一样。</p>
+<p>把这个类比放到人工智能产品、放到个人助理上，真正起作用的是所有那些小细节。它怎样跟你说话——我指的不是要显得很会聊天、很柔软，而是：按照 Instinct 预测的显示方式，把字排在屏幕上，不管用户是在 iMessage 还是 WhatsApp，还是别的界面里看。字的「形状」，怎样让它更可读。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>等一下，你说的「字的形状」是什么意思？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="shinn"><div class="label"><span class="badge" title="诺亚·辛（Noah Shinn）">Shinn</span></div><div class="content">
+<p>用户花在一句话前半段上的注意力，比后半段更多。所以 Instinct 在组织这些内容时，心里清楚：我必须这样交付。你想一想，我们大家都被信息淹没了——往人工智能里打一个问题，它丢回来一篇长文，内容多到让人喘不过气。</p>
+<p>如果走到另一端呢？我说，我需要把这三件事说清楚，写一篇作文帮不到用户。那我就用一种让用户能很快扫完、并且真正看懂的方式，把这三块内容交出去。这有点像得体的社交沟通，是很高的社交智能。</p>
+<p>既然用户的注意力会更多地落在句子前部，或是 iMessage 对话里一条消息的左侧，那就按这个信息层级来写句子、放链接、组织发给用户的东西。</p>
+<p>还有别的。比如说，Instinct 若知道用户可能需要复制某个证件号或链接，而对方又在用 iMessage，它就会把这段单独拆成一条消息。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>它经常这样，方便太多了。我最烦有人发短信，把邮箱地址嵌在整段文字里。拜托，我要复制的是那个邮箱。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="shinn"><div class="label"><span class="badge" title="诺亚·辛（Noah Shinn）">Shinn</span></div><div class="content">
+<p>对，单独发。再比如，如果在谈两年前的某封邮件，它可以直接进去给那封邮件标星，或者再回一封跟进——因为它知道这样会让那封邮件回到收件箱顶部——然后再给用户发一条：我找到了，在这里。我回了一封空的，好让它排到你收件箱最上面。</p>
+<p>这种体验是愉快的。你会觉得自己被听见了，也被理解了。</p>
+<p>在一个能力已经不是问题的世界里，真正重要的是可理解性和可及性。这是当初真正帮我们走出来的一点。我不知道你要不要接着谈：我们最初的界面为什么不是一个应用。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s2">
+<div class="body-sec-head"><h3>为什么活在 iMessage 里，而不是做一个应用</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>正好谈这个。我这些产品都用，当然也用 Instinct，也用独立应用 Muse，还用 ChatGPT 里的 Dot。只有你是待在 iMessage 里的。为什么这样选？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="shinn"><div class="label"><span class="badge" title="诺亚·辛（Noah Shinn）">Shinn</span></div><div class="content">
+<p>很明确，Instinct 不应该做成一个还得重新学习的超级应用。消费者已经厌倦了学习下一个人工智能产品，会觉得自己跟不上；如果搞不懂这个产品，就像被甩在后面。</p>
+<p>如果把 Instinct 做成一个几乎像「可信联系人」一样的存在呢？它有一部手机，因为是 iPhone，所以可以给你发短信；它有 WhatsApp 账号，你愿意的话也可以在 WhatsApp 上找它；想发邮件也可以，因为它有邮箱地址。这非常好懂。</p>
+<p>它不是一个你必须学会所有功能、才能把人工智能用到极致的超级应用，那不是重点。如果我对你说：大卫，我来当你的个人助理，以后我们一起工作，这是我的号码，这是我的邮箱。三个月后你跑来跟我说，这不行，我给咱们做了个新应用来沟通——那并不是问题的解法。解法是：我自己没沟通好。</p>
+<p>人与人早就能够用我们今天都在用的这些应用，以极高的带宽、非常高效地一起工作。Instinct 也应该有足够的社交智能，知道如何在用户已经习惯的环境里与他们相处。</p>
+</div></div>
+<div class="marker-line"><span class="tag">[已省略广告：Ramp]</span></div>
+<div class="marker-line"><span class="tag">[已省略广告：WorkOS]</span></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>那你开始做这件事，是多久以前？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="shinn"><div class="label"><span class="badge" title="诺亚·辛（Noah Shinn）">Shinn</span></div><div class="content">
+<p>大约一年前。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>好。而且你从一开始就清楚，本质上是在给自己做产品。对吧。你大概是：我不要再下一个应用了，我就要用 iMessage。这就是最初的想法吗？你当时在 Sierra，这个我们待会再谈。但 Instinct 对你自己来说，最初的直觉是什么？</p>
+<p>其实也很简单：就是一个个人助理，而这正是你想给自己做的，对吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="shinn"><div class="label"><span class="badge" title="诺亚·辛（Noah Shinn）">Shinn</span></div><div class="content">
+<p>对，是的。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>所以你的思路是：如果我要做一个个人助理，我自己就是一号用户，那界面就该是我喜欢的样子——直接通过消息来用。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="shinn"><div class="label"><span class="badge" title="诺亚·辛（Noah Shinn）">Shinn</span></div><div class="content">
+<p>把这做成消费产品，有一点很有意思。你看过去十年、二十年里出圈的消费产品，往往都有某种来自创始人的先见，一种新的体验；也许他们先做给自己，也就是你刚才说的那种，再扩到亲近的朋友，再扩到更大的市场。</p>
+<p>而这里有意思的是：个人助理这种体验，我觉得我们大家都已经在等了，老实说也很烦它迟迟不存在。它以很多其他形式存在着，但都不好懂，要你再学一套新软件，还几乎带着一种害怕错过的焦虑。我不认为体验应该是那样。</p>
+<p>它应该是一种让人兴奋的新体验，所有能力收在一处，而且真的就可用。北极星正是我们大家都认为人工智能应有的样子、应为我们做的事，让我们能去做想做的、去探索想探索的。我们对「它该是什么样」并没有分歧，这很有意思。所以整条产品路线都朝那个愿景走。内部其实很少争吵，因为不只是我们想得多，是所有人都清楚它用起来该是什么感觉。那就是我们的北极星，从第一天起就在朝那里做。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>可那种挫败感到底从哪里来？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="shinn"><div class="label"><span class="badge" title="诺亚·辛（Noah Shinn）">Shinn</span></div><div class="content">
+<p>挫败来自很多地方。你在网上看到它能解决存在了三十年的未解数学题，可当你想让它发一封邮件，或想让它帮你更新驾照，却需要三十个不同的连接器，要把这些工作流接上，还得给它写特定的提示词。老实说，缺的就是社交智能，以及助理这一侧把事情真正连起来的能力。我觉得这种体验非常不够。</p>
+<p>如果把这一切收成一体，用起来就像在跟另一个人说话呢？你说：我压力很大，要更新驾照，护照也过期了，诸如此类。它的回应不该又是一篇作文，而该是：好的，我知道了，你能不能把这两样信息给我？你给了，然后它就说：办好了。你看，这是完全不同的体验。</p>
+<p>回到你前面的问题，我们花了很多时间想怎样让用户更轻松——不只是更容易，而是真的感觉压力被拿走了，甚至有一种安全感。我第一次用谷歌或其他搜索引擎时，几乎有一种「信息上的安全感」：任何人问我一个问题，我都能很快查到，或读一篇文章把自己补上，于是我有能力回答那些我原本不会的问题。</p>
+<p>用 Instinct 时是同一种感觉，只是落在「采取行动」这一侧。网上任何我想做的事、任何我可能要承担的责任、任何需要在数字世界里解决的问题，都是那种感觉。它不是在信息查询这一侧，而是：把事情从头到尾做完，做完再告诉用户。不仅如此，还要往前看，想清楚用户接下来可能碰到的五到十个问题，先帮他们处理好。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s3">
+<div class="body-sec-head"><h3>信任飞轮</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>把「往前看」这一点再展开说说。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="shinn"><div class="label"><span class="badge" title="诺亚·辛（Noah Shinn）">Shinn</span></div><div class="content">
+<p>这取决于用户走到了旅程的哪一步。我们看到，用户几乎都沿着相近的轨迹推进，直到把生活里几乎所有东西的权限都交给 Instinct。不只是邮件和日历、日常在做的事，还有信用卡记录、银行账户——比如找出那些你已经不再使用的循环扣款，然后帮你取消。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>这类例子我见过非常多。他们还在接什么？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="shinn"><div class="label"><span class="badge" title="诺亚·辛（Noah Shinn）">Shinn</span></div><div class="content">
+<p>有些父母会把孩子的护照信息都交给它，因为他们要国际出行，让它从头到尾去办会省事很多。于是他们把孩子们的航班信息、证件、护照都存进去，还有不同的信用卡，公司的、个人的，几乎是一切。</p>
+<p>当你拥有这么多信息，Instinct 能为用户做的事就非常多。回想大约两年前的 ChatGPT 世界，那时人工智能能用上的信息，老实说大概就是聊天记录：你在查什么、在写什么文章，几乎没有别的。所以 ChatGPT 要预测用户下一步想做什么、会冒出什么新问题，能力其实很差。</p>
+<p>就算是谷歌，你每天都去搜，可它要预测「下一步是什么」「你下一个想解决的大问题是什么」，预测能力也非常低，因为它没有用户生活里其他那些领域的权限和信任。</p>
+<p>而在 Instinct 这边，预测「下一步可能是什么」的能力非常高。不仅如此，当它做到了——发现一件用户自己还不知道的到期事项，通知对方，并帮着解决——就会建立起信任，用户接着会给得更多。于是形成一种很有意思的飞轮：提供价值，获得更多信息；再提供更多价值，再获得更多信息。</p>
+<p>比如说你有一趟航班，明天必须出现在纽约。你也许会跟人工智能说，或去谷歌搜：我明天要到纽约，给我看看航班。然后它列出十趟，五趟是广告，另外五趟算相关结果。你再筛选，再自己把结账走完。</p>
+<p>而在 Instinct 这边，它有你的日历、收件箱、信用卡信息、护照，还有你的已知旅行者编号，然后直接给你发一条短信：这是你的登机牌，早上 7 点会有车等你。你看到体验上的差别了吗？没有摩擦。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>没有摩擦。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="shinn"><div class="label"><span class="badge" title="诺亚·辛（Noah Shinn）">Shinn</span></div><div class="content">
+<p>对，没有摩擦。而且这是一个很好的飞轮：用户会感到这件事变得多么轻松，于是对 Instinct 的信任增加。当它再要更多信息，或用户自己想到哪些信息可能对它更有价值，就会更愿意分享。飞轮就这样一直转。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>好，所以在英格兰那次谈话里，你才会反复说「手感」，又反复说「信任」。信任之所以这么重要，是因为用户给你的信任越多，产品才会变得越好。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="shinn"><div class="label"><span class="badge" title="诺亚·辛（Noah Shinn）">Shinn</span></div><div class="content">
+<p>信任是 Instinct 里一切的核心。我不是只从「用户若信任它，参与度就会更高」这个层面说。我是说一直深入到核心，甚至 Instinct 未来的核心商业模式，全部建立在信任上。</p>
+<p>从使用的顶层来说，用户把一些信息托付给 Instinct，它就必须配得上这份信任，并在使用这些数据时与用户保持一致，尤其是在购买商品的时候。</p>
+<p>你想一想，如果有一个个人助理，出去以后接受各品牌的竞价，让它优先推某些产品，回来却不做任何披露，直接对你说：我觉得该买这个，这是最好的。短期里，那个助理也许能从品牌那边赚到钱——是你付的——可一旦你发现，回到订机票的例子，你其实不能放心地把订票从头到尾交给它，因为说不定某家大航司多付了一笔钱，让它买了那一趟，结果贵了 200 美元，或舱位和你想要的不一样。于是你对这个助理的信任就没了。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s4">
+<div class="body-sec-head"><h3>个人助理为什么做不成广告</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>那对你们的商业模式，你要怎么避免这件事？因为现在它是免费的，对吧？Instinct 是免费的。眼下你们不会做广告，对吧？</p>
+<p>可现在有大量交易从 Instinct 上走过。大约两个月前你上过我朋友帕特里克·奥肖内西（Patrick O&#x27;Shaughnessy）的节目，我印象里你当时的交易额大概已经到了十亿美元量级。看起来赚钱的路径似乎是清楚的。可你要怎么避免这种激励错位？</p>
+<p>比如说，我们要给你订机票，或要在亚马逊买这样东西。对人来说这很自然——激励决定我们周围的一切——你会想：我可以赚 5 美元，也可以赚 30 美元。然后在心里把那个多付钱的第二种选择，圆成「其实也对用户更好」，哪怕未必如此。你要怎么避免？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="shinn"><div class="label"><span class="badge" title="诺亚·辛（Noah Shinn）">Shinn</span></div><div class="content">
+<p>顶层的回答是：我认为这不可能。你现在像是在问我，面对那些短期、甚至长期已经被证明有效的商业模式，你要怎样保持定力。广告是一种极其高效的赚钱方式，当今最大的公司已经证明了这一点。</p>
+<p>我认为不可能。还是拿订机票来说：如果 Instinct 以一种有偏、不符合你偏好、也不符合对你最好的方式，向某家航司买了票，你迟早会发现。然后你就不会再信任它，不再把这件事交给它，甚至不再把它用于所有场景。信任的缺失非常要紧。</p>
+<p>有一点是：我认为，今天这种广告模式，不可能在未来成为个人助理这类体验里可持续的东西。</p>
+<p>这听起来像是在自相矛盾：你说这种模式做不成，那机会不就变窄了吗？可我认为，这里有一个比今天所有已经存在的东西都更大的机会。</p>
+<p>你看现在世界上最大的那些平台，无论是市场还是搜索引擎，它们提供的价值是什么？消费者带着顶层意图来到平台，于是平台理解了用户的需求，再提供一个让供给方为这些需求竞价的平台。那些是当今最好、也最大的生意。</p>
+<p>再看 Instinct：你同样有一个握着顶层需求的平台。它可能在任何其他软件或平台之前，就知道你什么时候想买一样产品，或橱柜里哪一样东西快用完了。所以有顶层需求。</p>
+<p>如果你与用户百分之百对齐，你就拥有把这种需求履约的信任。这是今天任何地方都还不存在的东西。那样一个平台，不只拥有顶层需求信号、并能与供给市场匹配——单是这些，已经成就了当今一些最大的科技品牌——你还拥有与用户把需求从头到尾履行完毕的信任。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s5">
+<div class="body-sec-head"><h3>把购买决定交出去，以及超前行动</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>所以你是说，购买决定会从人手里拿走，因为他们太信任 Instinct 了。购买决定会从我转移到 Instinct。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="shinn"><div class="label"><span class="badge" title="诺亚·辛（Noah Shinn）">Shinn</span></div><div class="content">
+<p>是的。比如，我看到这样一个世界：用户数字钱包里的大部分支出，都会经 Instinct 发生。你想，用户的牙膏快用完了，一件普通日用品。Instinct 会知道，而作为一个有用的助理，它就应该把这个问题给用户解决掉，而且方式要跟用户自己能做到的一样好，甚至更好。</p>
+<p>你会上网找最好的选项、最便宜的选项、运费最低或送得最快的选项，看用户在乎什么，然后把结账走完，再告诉用户。如果 Instinct 作为一个平台或一个智能体，对供给方说：我在找这种牙膏，把你们最好的拿出来。于是很多供给方分别说：我们两日达，我们一日达，这一款八五折，那一款还有别的福利。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>可这里有多少是出自你，而不是出自用户？我理解你在描述的是：牙膏这个例子里，是 Instinct 在用户没有开口的情况下主动去做。对吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="shinn"><div class="label"><span class="badge" title="诺亚·辛（Noah Shinn）">Shinn</span></div><div class="content">
+<p>对。这里的前提是：我只是拿牙膏当例子。假设用户和 Instinct 已经有一种共享的对齐——「这些补给不够了，请帮我买」。不一定是牙膏，可以是任何东西。当这些东西不够了，请帮我买，我大体相信你能做出和我一样好、甚至更好的决定。这不是用户一开始就有的状态，而是经过很长一段时间才演化出来的。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>你正好说到一个点。我请过亚历山大·王（Alexander Wang）做节目，去之前当然先下载了 Muse，想先搞懂它。知道要请你来，我就开始用 Instinct。我当然也请过萨姆·奥特曼（Sam Altman），于是他们那些产品我也都用上了。这里有一种超前，真的非常惊人。</p>
+<p>我记得大概是 Muse，记不清当时用的是哪一个。我还有另一档节目叫《Founders》，读历史企业家的传记，会做大量笔记，划很多线。我喜欢实体书，对纸书有一种浪漫的感情，对 Kindle 和 Audible 没有同样的感觉。所以更费事，但我还是读纸书。</p>
+<p>要把纸书里的划线，放进我从 2018 年就开始积累的那个资料库，就得拍照或者手打。有一次我干脆换了办法，印象里是 Muse：我点进去，那是一本我在重读、大约五年前做过一期节目的书。我说，这是照片，帮我把这段转写成文字，好放进资料库。我其实只需要最上面一段，但页脚还能看到划线延伸下去，说明我划到了下一页。</p>
+<p>它先把镜头里能看到的那一页给了我。大约十分钟后，它又说：顺便，我刚回听了你大约六年前做的那期节目——我甚至不知道它是怎么知道我做过这期的——然后把你缺的后半段补上了，就是你在上一期里读过的那些。</p>
+<p>人类助理甚至不会想到去做这个。所以这就是超前。我甚至不太喜欢你们所有人都把这叫做「个人助理」，因为这里正在发生的事，比即便是很优秀的助理会想到的还要多，而且他们也不可能那么快——绝不可能在五分钟或不管实际是多久里做到。这种超前让我非常感兴趣。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="shinn"><div class="label"><span class="badge" title="诺亚·辛（Noah Shinn）">Shinn</span></div><div class="content">
+<p>我认为超前是一个重要杠杆，但我们仍然把重点放在：不要把「多会猜下一步」这种新鲜感当成主要卖点。消费者并不关心一个模型能把下一步头脑风暴得多新奇，他们关心的是：这件事有多可理解？用户心里那套「这种效率或这种帮忙该是什么感觉」是什么？</p>
+<p>我较少去想「超前」这个词，而更多去想 Instinct 如何让用户感到安全——比如一个截止日期就要到了，而他们自己还不知道。这就是超前在解决的一类问题：我知道这件事要来了，我先通知你。于是用户会有一种安心：如果有什么重要的事要发生，我大概会被提醒。</p>
+<p>我更愿意把关于效率的讨论，拉回到我们想在用户心里建立的这些信任感：截止日期不会漏掉；你正要买一样东西之前，如果有更好的选择，而 Instinct 又处在能迅速做完功课的位置上，就能让用户做出更好的决定，或找到同样的商品、但更便宜、送得更快。这些才是真正能交付给用户的机会。</p>
+</div></div>
+<div class="marker-line"><span class="tag">[已省略广告：AppLovin]</span></div>
+</section>
+<section class="body-sec" id="sec-s6">
+<div class="body-sec-head"><h3>旅行抽成只是短期，长期要做最大的数字平台</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>那再多讲讲你认为商业模式会是什么。仍然只是平台上发生的所有交易、所有商务的抽成吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="shinn"><div class="label"><span class="badge" title="诺亚·辛（Noah Shinn）">Shinn</span></div><div class="content">
+<p>短期里，我们有一些办法，为平台上正在发生的事变现，而且仍然与用户、与用户需要的东西保持百分之百对齐。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>为什么说那是短期的？因为你认为有一个大得多的机会？你能把那个说清楚吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="shinn"><div class="label"><span class="badge" title="诺亚·辛（Noah Shinn）">Shinn</span></div><div class="content">
+<p>可以。先把短期讲完：短期里，平台上全部交易额中，有 50% 是旅行。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>这是大家都知道的。旅行上有大量抽成和佣金，所以能赚很多钱。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="shinn"><div class="label"><span class="badge" title="诺亚·辛（Noah Shinn）">Shinn</span></div><div class="content">
+<p>是的。单是这一块，就已经有相当多的支付从平台上走过。无论是付给不同朋友的款项，还是余额——用户现在可以用我们的余额产品，把一笔余额存放在 Instinct 上，供它支用。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>你们还因此赚利息，还有沉淀资金和其他空间。那长期的那件事是什么？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="shinn"><div class="label"><span class="badge" title="诺亚·辛（Noah Shinn）">Shinn</span></div><div class="content">
+<p>回到我刚才说的信任。我看到一个平台，第一次不同于那些多少在向用户做广告的搜索引擎和市场：它与用户百分之百对齐，拿的是同样的顶层需求信号，再加上把需求从头到尾履约的信任。它会成为所有数字交易发生其上的新平台。</p>
+<p>那意味着：不再是用户往搜索引擎里打「我需要牙膏，请给我十个选项」，其中五个还是广告；而是 Instinct 知道用户需要牙膏，去找当前最好的选项，几乎是在发出信号：我们需要这个，我必须为用户找到最好的，然后交易发生在这个平台上。</p>
+<p>来自 Instinct 的顶层信号、顶层需求，加上履约的信任，再加上一个非常庞大的供给网络。传统供给方会说：我以前在别处服务，以前通过谷歌、TikTok、Instagram 或别的平台做营销，现在我在这里讲清楚产品的价值、你为什么该买。Instinct 与用户百分之百对齐，代用户决定什么才真正最好，然后把需求履行完毕。</p>
+<p>我认为，那样一个平台可能比今天任何已经存在的平台都更大。所以你问我们为什么现在免费提供产品：无论订阅能赚多少，无论接受那些想把产品排得更前的品牌所给的高偏好交易能赚多少，我都觉得有一个比这些都更大的未来平台。我们不想在能够交出那个平台之前，先走任何会侵蚀与用户之间信任的「单向门」。</p>
+<p>你大概能看到我现在在跑的策略：我们迄今已经融到相当多的资金，这样就能提供对所有用户都负担得起的体验，让他们看到这种体验可能是什么样，并尽量为用户创造价值。等到有一天，我们拥有足够强的平台和分发，就能推出这样一个平台——它完全不是对抗性的，与用户百分之百对齐，却比今天任何机会都更大。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>你听过「共享的规模经济」（scale economies shared）这个说法吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="shinn"><div class="label"><span class="badge" title="诺亚·辛（Noah Shinn）">Shinn</span></div><div class="content">
+<p>听过。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>好。精确地说，你正在做的就是这个。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="shinn"><div class="label"><span class="badge" title="诺亚·辛（Noah Shinn）">Shinn</span></div><div class="content">
+<p>是的。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>我脑子里立刻想到的就是这个。有个人你大概不认识，叫尼克·斯利普（Nick Sleep），做过一个叫 Nomad Partnership 的合伙基金。他的投资信一度并不公开，是私下流传的，我当时会拿到一些近乎「黑市」的 PDF 副本。</p>
+<p>后来我刚和他待过一段时间，因为他是我另一档节目《Founders》的听众。他写了很多这方面的内容，凭这个想法大约十年里为投资者赚回了数十亿美元，可以一直追溯到亨利·福特（Henry Ford）那类最有力量、最耐久的商业模式。</p>
+<p>我跟你提这个，是因为 Stripe Press 已经说动他把这些曾经只能在网上私下传阅的信件结集出版，我估计这本书还有几周就要出来。如果你真能做成，去读一读、把他对你正在做的这件事的想法下载下来，会非常有力量。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="shinn"><div class="label"><span class="badge" title="诺亚·辛（Noah Shinn）">Shinn</span></div><div class="content">
+<p>是的。我认为它会成为世界上最大的平台，当然是最大的数字平台。但这需要——我也可能说错——我认为它需要一个免费产品，也需要好到能够改变用户行为的体验。如果你同意这样的看法：用户行为的改变，会在下游决定底层市场长什么样，或新的互联网长什么样，那这正是我们现在正在朝向建设的东西。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>彼得·蒂尔（Peter Thiel）的《从0到1》里有一句非常好。我觉得有意思的是，硅谷人人都读过这本书，却常漏掉其中最重要的一部分。他说，硅谷科技人的问题是：他们为了增长过度优化，牺牲的是持久性。科技公司的利润往往在几十年之后才出现。他们会这样做，是因为增长可衡量，持久性不可衡量。但你绝不应该用短期增长去惩罚未来的持久性。</p>
+<p>我觉得这一点非常重要。因为这些东西陷得越深——我自己也在不断地用，它们是自 ChatGPT 以来对我来说最有意思的产品——我所有的输入现在都在进入它们，从 Claude 或 ChatGPT 转过来。ChatGPT 和 Dot 是绑在一起的，Dot 其实非常有用，它给我很多特别有帮助的建议，因为它掌握着我很长的一段历史。</p>
+<p>但它们仍是最让我兴奋的产品。你想一想，如果我这样天天用上五年，它们能怎样帮我、对我了解多少、能为我做多少。那会是另一种上下文：一种持续多年的工作关系。我大概已经算平台上用得比较久的用户之一了，可我也就用了几个月。</p>
+<p>那么，当它不只与你共事几个月，而是几年、几十年——如果有这个机会的话——会是什么样子？</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s7">
+<div class="body-sec-head"><h3>心智融合，以及英格兰房间里那个最年轻的人</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>几乎会出一种像超感官知觉一样的默契。</p>
+<p>Mr. Beast 是世界上最大的创作者，我们大概两周后会播出和他的一集。这里有一个有意思的对照，就是：如果你和 Instinct 一直长期共事。他有一个负责运营的人，我记得好像叫泰勒（Tyler），我们是几个月前拍的那次谈话。他说，我跟泰勒一起工作太久了，片场运营都是他在跑，我们之间有一种心智上的融合，他用的说法是「瓦肯精神融合」（Vulcan mind-meld）。</p>
+<p>他说：我一到片场，不用开口，他已经知道了。我会想，这盏灯为什么在这儿？他会说，我把灯放在这儿，是因为我们往这边拍，下午三点阳光会从那边过来。他们可以不说话就完成沟通。</p>
+<p>查理·芒格（Charlie Munger）去世前，我曾去他家吃饭。他告诉我的事情里，最让我意外的一件是：我问他，你和沃伦·巴菲特（Warren Buffett）多久谈一次？他说，从来不谈。我问为什么。他说，因为我们曾经每天一聊就是几个小时。沃伦现在就像拿起电话要打给我，却已经知道我要说什么。那是人与人之间的连接。</p>
+<p>如果你这件事做对了，你会和用户建立同样的连接，价值会非常大。那种信任，几乎是我们甚至不必再沟通。这又回到超前。我知道你说超前不是你们的主要重点，可对我这个使用者来说，它是最让我惊叹的那一点。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="shinn"><div class="label"><span class="badge" title="诺亚·辛（Noah Shinn）">Shinn</span></div><div class="content">
+<p>是的，我认为这个机会非常令人兴奋。你刚才是在把它比作两个已经共事很久的人。但我觉得，会是那种体验，甚至更强，因为你配对的是一个随时能扫遍整个互联网的东西，再加上多年、乃至可能数十年的共事数据。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>就用我刚才录入书中划线的例子：人不可能动得那么快，简直不可思议。我特别兴奋，这也是我想和你谈的原因之一。</p>
+<p>通常——我想你也了解这档节目——我一般不做创业公司这类访问。已经有很多别的播客在做创业公司，我没那么感兴趣。我更喜欢通常已经有几十年经验的人，时间是最好的过滤器。可英格兰那次谈话之后，我觉得我们应该谈一谈。</p>
+<p>我们有过一次很特别的经历。我和尼尔（Neil）一起办过那场活动，尼尔是你最早的投资人之一。我和你当时就在跟他们一起。其实我们现在就是在旧金山尼尔的办公室拍摄，是他跟我说：你一定要去和诺亚聊聊。</p>
+<p>第二天我们又在一个房间里待了大约三个小时：我、你、吉米·艾奥文（Jimmy Iovine）、Ramp 的卡里姆（Kareem）、帕特里克·奥肖内西，还有一位我们不能说出名字的人，以及一两位移位创始人。可以想见，你至少比在场的人年轻二十岁，却撑住了三个小时，面对一群人想弄清楚你在做什么、你怎么想产品。</p>
+<p>出来之后，我对你这个人印象非常深。我想说的是，这就是我为什么想和你谈、为什么请你上节目：一是我喜欢你们正在做的产品；二是，像你这个年纪，能扛住一群非常有经验的科技创业者连番追问，并且呈现得很好，是很不寻常的。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="shinn"><div class="label"><span class="badge" title="诺亚·辛（Noah Shinn）">Shinn</span></div><div class="content">
+<p>我们并不是在处理非常复杂的题目。我们是在做一款早该存在的产品，一种大家已经等了很久的用户体验。现在是做这件事的正确时机，我背后也有很好的支持，能够去探索它。我们对用户的承诺极其简单：将永远与你百分之百对齐。</p>
+<p>如果我们没有你的信任，我们就没有生意。所以我觉得，我们只是在处理非常简单的事情。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s8">
+<div class="body-sec-head"><h3>没有应用、也没有网站的新互联网</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-1 guest" data-spk="shinn"><div class="label"><span class="badge" title="诺亚·辛（Noah Shinn）">Shinn</span></div><div class="content">
+<p>那所谓的「新互联网」是什么？我的意思是，我认为数字交互的未来会急剧改变。你看那些真正投入进去、信任它去处理生活中大部分事务的用户，他们使用 Instinct 的体验。我看到这样一个世界：用户不再使用应用，也不再使用网站。</p>
+<p>跟互联网交互的那种方式——坐到电脑前，打开浏览器或打开一个应用，再一层层点击才能到达某处——你想我们真正在做什么？不过是把信息从一处移到另一处，或者在查找信息。你要么在查信息，要么在做一件事，把一些比特移到别处，也就是在采取行动。</p>
+<p>到目前为止，旧互联网就是：你有这些电脑、这些浏览器、这些应用、这些网站，这是你能够完成那些行动的方式。而我认为未来会是：你有问题，就已经能在 Instinct 里看到这一点，去问 Instinct。它的工作就是给你一个你信任的、建立在正确信息上的好结果。那只是信息查询。</p>
+<p>然后是在互联网上采取任何行动，Instinct 也应该替你去做。我们已经看到用户在通过 Instinct 完成这些请求。再回到我前面举过的航班例子：这是你的登机牌，明天早上 7 点会有车等你。我会扫描互联网，确认你的航班没有延误，天气变化也不会造成延误。这中间，用户有哪一步是在打开网站或应用去值机、去查信息？没有。</p>
+<p>所以，如果 Instinct 把自己的工作做对了，我认为会有一个世界：除了娱乐之类的事情，用户不再使用网站，也不再使用应用。社交娱乐是例外。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>对。你对 Instinct 说，去帮我刷 Instagram 上好友的动态吧。那不会发生。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="shinn"><div class="label"><span class="badge" title="诺亚·辛（Noah Shinn）">Shinn</span></div><div class="content">
+<p>没错。我认为社交娱乐，以及那些你其实想自己花时间的领域，不会是那样。好，先别让我开始谈娱乐。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>不，我们正好要谈。你说。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="shinn"><div class="label"><span class="badge" title="诺亚·辛（Noah Shinn）">Shinn</span></div><div class="content">
+<p>我认为 Instinct 有机会交付的，不只是超前、不只是把任务做完、不只是回答问题，还有一种近乎全新的创造性体验。我特别想强调的是：Instinct 怎样让你的生活更有创造性、更有野心，怎样让你去追那些从前做不到、甚至想都没想过要去追的新主意。</p>
+<p>我们在购物里已经看到这一点。你可以说，现有的购物体验已经相当好，很好玩，你可以浏览不同选项，去不同网站，发现只剩一件、并且能自己抢到，几乎会有一种喜悦。我们也在做一些新的体验，比如新的实时交互：你跟它说，我在这一类里找东西，它给你看一千个选项。你说，不太对。</p>
+<p>它再按你别的偏好，又给你一千个选项。你说，还是不太对。再看这幅画，这里有一些我很喜欢的配色，我想沿着这个方向找。好，又是一千个选项。规划旅行也是一样。</p>
+<p>那样的体验会很好玩：你说，我想找一个在海边的地方，希望在某段天气里是晴朗的，地形要是这样，因为我爱徒步，也喜欢这类活动。然后它扫遍全球，找出所有可能，给你看五百个很棒的选项，也许再给三个首选。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>等一下，我不要五百个选项。你在说什么？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="shinn"><div class="label"><span class="badge" title="诺亚·辛（Noah Shinn）">Shinn</span></div><div class="content">
+<p>我认为这里有一个娱乐的机会。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>娱乐是从这儿说起来的？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="shinn"><div class="label"><span class="badge" title="诺亚·辛（Noah Shinn）">Shinn</span></div><div class="content">
+<p>我觉得翻看不同选项其实会相当有趣。如果你不喜欢，就调整偏好，再看另一批。也不一定针对你。对你，它会学习。你第一次发消息说：别给我五百个，给我一个。它就会记住。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>它大概会想：这人是个微管理狂，太难搞了。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="shinn"><div class="label"><span class="badge" title="诺亚·辛（Noah Shinn）">Shinn</span></div><div class="content">
+<p>人各有所好，你喜欢怎样都行。它下次就会按你的方式调整。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>我还以为你接下来要说，我们要在里面做媒体什么的。我心里已经在想：你离播客远一点，给我安静点。</p>
+</div></div>
+<div class="marker-line"><span class="tag">[已省略广告：Deel]</span></div>
+</section>
+<section class="body-sec" id="sec-s9">
+<div class="body-sec-head"><h3>为什么仍是邀请制：终身 10 个名额，九成经邀请进来</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>我想谈一件我们重录之前就在聊、我觉得非常有意思的事。因为在这一类的主流个人助理里，你是唯一一个目前仍是邀请制的，而你对这件事现在为什么有价值，有一些很有意思的看法。你能不能把你的想法完整讲一遍：Instinct 现在为什么仍是邀请制？</p>
+<p>然后我想做的是，我会向你要一个链接，放在下面的展示备注里。任何在听、还没用过 Instinct、又喜欢你刚才所讲的人，我们都向他们开放，可以吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="shinn"><div class="label"><span class="badge" title="诺亚·辛（Noah Shinn）">Shinn</span></div><div class="content">
+<p>当然可以。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>好。那就讲讲，为什么邀请制有意思，或为什么重要。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="shinn"><div class="label"><span class="badge" title="诺亚·辛（Noah Shinn）">Shinn</span></div><div class="content">
+<p>你想一想，加入一个邀请制产品，背后的叙事是什么。具体到 Instinct，是每名用户有 10 个邀请名额，10 个可以送给别人的终身名额。Instinct 上超过 90% 的用户，都是经某个人的邀请进来的，来自一位密友或一位家人。</p>
+<p>我认为这其实是 Instinct 最容易被误解的动态之一：它并不是一种只在硅谷工程师之间分享的、科技圈专属产品。即便你是硅谷的工程师，拿到了 Instinct 的使用权，你有 10 个名额，你也不会把它们送给组里另外九个工程师。你会把它们留着。我们在行为里看到了这一点。你会把它们留给家人、留给密友，而且多数时候，那些人并不在这个行业里。尤其是家人，你可能会给配偶、给较大的孩子、给父母。</p>
+<p>你不会随手就送出去。你给的是十个宝贵名额之一，所以你会告诉对方：我在用这个，你该试试，我一直在用它做这些事。其次，如果两天内对方还没弄懂，他们可能会给邀请人发消息：你介绍的那个助理，我不太会用，你还在用它试哪些事？于是几乎形成一种高度个人化的、近乎白手套式的上手，每一个经邀请进来的用户都是这样。</p>
+<p>这里还有选择偏差：进来的人，是那些在要一个名额的人，或至少对自己进来要做什么有某种意图。所以我们看到的使用数据和参与数据，与市场上其他个人助理非常不同，因为用户带着很强的信号进来；而他们若没弄懂，会去找那个把自己宝贵名额送给他们的人，问对方是怎么用的。这是我们想优先保证的：高意图、愿意给它一个机会的用户。数据也说明了这一点，我们的使用数据相当好。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>你怎么比较那里正在发生的事？你刚才也说了：你面对的是一个你信任的人，他们的名额有限，所以我会觉得自己被选中了。诺亚把十个名额之一给了我，这件事显然很重要，我不想随便浪费。和那些满街都是广告、有人跳进来很快看一眼、没有立刻得到价值就离开的产品相比，你觉得这种互动的心理是什么？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="shinn"><div class="label"><span class="badge" title="诺亚·辛（Noah Shinn）">Shinn</span></div><div class="content">
+<p>是的，那里有一个非常细的差别。用户不是像面对大多数消费产品那样进来：我到处看到广告，名字打得很响，好吧，我试一下，我给你两分钟；如果不能很快提供价值，我就流失，因为这不是一个好产品，或者是他们的错——宣传得那么凶，却给不出好的上手体验。</p>
+<p>而 Instinct 的体验是：我的家人、我信任的朋友或我的配偶给了我一个名额，而且是十个之一，所以对那个人来说它是宝贵的。我很感激能有机会去试，我会试上几天。这是一种意图高得多的上手。用户不是因为到处听到这个名字、到处看到广告才进来，而是因为有人告诉他们：我在用它跟进自己的健身目标、记录每一餐；或者，我刚从一趟旅行回来，是在 Instinct 上规划的，它真的帮我探索了这些新体验，你下次出行一定要试试。</p>
+<p>你看到这两种上手体验的差别了。然后这会反映到数据上：他们给它一个更公平的机会，在接下来几周里找到价值，使用量继续增加，最后再把它送给下一个人，形成连锁反应。不要误会，我完全能想像，如果做成全面开放的产品，增长会是什么样。可即便在这种邀请制网络里，我们发现体验如此不同，人们就是在分享，而且不只是在美国，不只是在沿海城市，到处都是。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>怎样才会让你把它开放成任何人都能注册、不必再被邀请才能上这个平台？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="shinn"><div class="label"><span class="badge" title="诺亚·辛（Noah Shinn）">Shinn</span></div><div class="content">
+<p>如果出现了真正的需要。比如说增长在放缓；或者很多人来到网站，写信给我们说想要使用权，却没法从别人那里拿到；又或者，经邀请进来的人和不是经邀请进来的人，参与度已经变得基本上一样，那我们会那样做。可我喜欢高意图用户带着病毒式增长进来这个想法。我觉得我们没有必要。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>你为什么选 10 个名额？这个数字有什么特别吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="shinn"><div class="label"><span class="badge" title="诺亚·辛（Noah Shinn）">Shinn</span></div><div class="content">
+<p>其实我们一开始是五个。后来发现一种近乎负面的行为：他们把自己的名额保护得有点太紧了。你想，如果你向别人要五个里的一个，那是一个非常非常小的圈子。</p>
+<p>所以我觉得 10 这个数字，说实话有一点任意，但 10 感觉是对的数量：你仍然可以给几位密友，他们不一定是家人。多数家庭是四到五口人，这已经占掉你的邀请名单，但它也给了你把名额送给家人以外的人的机会。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>这是我们今天过来的路上也在谈的。我看到科技推特上很多人觉得增长真的在放缓，这类说法——尤其如果是不实的——传播得非常快。我就问你：你的增长是不是出问题了？你说不是，恰恰相反，我们做得非常好。你能不能谈谈它现在增长得有多快，到底在发生什么？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="shinn"><div class="label"><span class="badge" title="诺亚·辛（Noah Shinn）">Shinn</span></div><div class="content">
+<p>这其实非常及时。我们一个新的情况是：除了用户基数以非常猛的速度日复一日地复利、稳定增长之外，我们还发现了一些真正病毒式、甚至超出病毒式的增长口袋——在某些地区、某些社群，用户数几乎每天都在翻倍。</p>
+<p>我记得最近比如澳大利亚、法国、沙特阿拉伯、巴西，有许多这样的地区或社群；哪怕是美国的教师，或美国东北部的护士，都是我们看到的那种极度病毒式增长的口袋。这是我们最新发现的情况。</p>
+<p>所以我们接受这种非常自然的增长。到目前为止，我们在营销上没花过钱。这是我做过的第二个、也是目前仅有的一个播客。我们几乎没有把产品向外推。再强调一次前面的观点：我们希望进来的每一个用户都有极高的意图，愿意给 Instinct 一个机会。除非我们看到这在阻碍增长，或在不自然地放慢增长，否则就这样。说实在的，我们目前反而是在吃力地支撑这种病毒式增长，无论是更快地把更多算力上线，还是虚拟机、浏览器和其他基础设施。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s10">
+<div class="body-sec-head"><h3>服务成本每三个月降 10 倍</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>正好谈这个。大家都看到埃隆（Elon）的那些评论，说 Grok 烧了太多钱，他不得不加上这些限制。于是就有人想：如果 Grok 都这样，Instinct 岂不是一台烧钱机器。问题是什么呢？我是说，你在烧多少钱？你愿意分享到什么程度都可以，但你们是不是还得不断再融几百亿美元？你觉得这件事实际会怎样？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="shinn"><div class="label"><span class="badge" title="诺亚·辛（Noah Shinn）">Shinn</span></div><div class="content">
+<p>我分两点来回答。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>能说多少说多少。我知道你们是在下很大的棋，这是世界上竞争最激烈的环境，所以你不能把一切都透露出来。可很多人对你们得烧多少钱非常感兴趣。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="shinn"><div class="label"><span class="badge" title="诺亚·辛（Noah Shinn）">Shinn</span></div><div class="content">
+<p>这一点我可以相当坦白。一个角度是：我们的服务成本正在大幅下降。我说的是每三个月大约降 10 倍，而且质量没有回退，产品上的参与度没有回退，我们衡量信任的那些指标也没有回退，比如绑定信用卡、完成一笔购买、或每天的使用。</p>
+<p>成本曲线下降得非常快。我认为，从现在起 12 到 18 个月后，服务一个个人助理的成本会低到几乎可以忽略。我知道这是一款能在后台运行的主动式智能体产品，会消耗相当多的 token，会做电脑使用，会用到虚拟机、浏览器和所有这些工具；可因为服务成本在急剧下降，有非常多因素可以帮助优化。</p>
+<p>比如说，把这些需要在几分钟而不是几秒钟内完成的主动式工作极度批量处理；再想怎样把 GPU 用到最满，以便在某些区域优先吞吐而不是延迟，同时又不让用户体验回退。这里的优化空间非常大。所以我会说，服务成本下降得非常快。</p>
+<p>真正关键的是曲线下的那块面积。如果说我们现在还在这里，并且正在快速逼近几乎为零，那重要的就是那块面积。再诚实一点看市场所在的位置：我认为，等到一年后或两年后、服务成本已经可以忽略的时候再去做分发，可能稍晚了。我认为到那个时候，一些早期赢家就会定下来。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s11">
+<div class="body-sec-head"><h3>最终赢的是最好的产品和品牌</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>你能解释一下，为什么你这么看吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="shinn"><div class="label"><span class="badge" title="诺亚·辛（Noah Shinn）">Shinn</span></div><div class="content">
+<p>我对市场的理解是：一种简单的看法是，你有一款参与度很高、留存很高、流失很低的产品，看起来就像一个圈地机会。我觉得这是一种非常表层的市场解读。我认为，和世界上任何其他产品品类一样，赢的是最好的产品和最好的品牌。</p>
+<p>我们其实只有两份工作：做出一个用户信任、值得仰望、有向往感、有创造性的品牌；再做出一款又快、又值得信赖、性能好、质量极高的产品。我认为长期来看，最好的产品会赢。短期里，它看起来也许像圈地，所以你会看到我们的一些竞争对手在顶层广告上花很多钱，牺牲的是参与度或留存，只为了先占地盘。但我认为那只是短期动态。</p>
+<p>如果拿 Apple Music 和 Spotify 来说：你是 Spotify，产品非常好，可面对苹果的服务捆绑和巨大的分发，你好像做什么都没用。可你也看到，尤其在某些人群里，随着时间推移，Spotify 仍然有非常好的产品，加上很好的社交功能，几乎还有一种社交信誉，于是你看到用户从 Apple Music 迁到 Spotify。</p>
+<p>你想一想，音乐、这些流媒体账户，本身就是留存极高的产品，你对它们已经太了解了，按理说很难更换。没错。可即便在那种产品形态下，你仍然看到最好的产品会赢，仍然看到用户在迁移。所以我认为，这里的增长故事会分两个阶段：一是短期里最初的圈地机会，然后最好的产品会随时间胜出，最好的品牌会随时间胜出。</p>
+<p>正因为如此，我们不愿在品牌质量上妥协，把品牌做成对用户过于促销的样子。我们不想看起来像在做推销，像在求人来用。我们希望用户体验自己说话，希望自然增长真正自己说话。在合作机会上，在我们与各品牌的互动上，我们也经常为了保住与用户百分之百的对齐，而牺牲短期机会。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>这就是为什么我觉得我们第一次的谈话那么重要。因为有人会觉得这是一套玄乎的空话，什么「感觉」啊。我跟丹尼尔·埃克（Daniel Ek）很熟，他是我最亲近的朋友之一。我跟他、也跟吉米·艾奥文谈过这场「战争」。</p>
+<p>因为艾奥文当时发誓一般。那时苹果买下了他们，买下了 Beats 耳机，也买下了 Beats 的流媒体——那是吉米从别人手里买来的，后来被改造成了 Apple Music。他说，现在我背后有这么大的一家公司。当时据丹尼尔和吉米告诉我，Spotify 大概只有 700 万付费会员。他说，我们资源多这么多，那只是欧洲一个小国家里的小公司，我们会把他们打趴下。</p>
+<p>丹尼尔当时的观点是：听着，我不知道这件事最后会怎样。我只知道，我们会比他们更在乎音乐。他们在乎的是手机，是 AirPods，是他们正在做的所有其他东西和电脑。我们只有这一件事，我们更在乎。你告诉我，你用 Spotify 和用 Apple Music 的时候，能不能感到那种差别——你能感到，在与产品互动的另一端，创作者是不是真的在乎。</p>
+<p>这就是为什么我觉得你把这一点抓得很准，而且很不寻常。史蒂夫·乔布斯在你这个年纪就有那种想法：要做出极其出色的产品，我希望它用起来感觉极好，我希望使用时自己也感觉极好。你有这个。至于你能不能赢，我不知道，你做的是一件非常疯狂的事。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s12">
+<div class="body-sec-head"><h3>拒绝收购，自己做下去</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>不过有一个问题：这些其他的大公司，一定都在找你、想买下你们，对吧？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="shinn"><div class="label"><span class="badge" title="诺亚·辛（Noah Shinn）">Shinn</span></div><div class="content">
+<p>是的。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>好。到目前为止，你回绝了多少个收购报价？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="shinn"><div class="label"><span class="badge" title="诺亚·辛（Noah Shinn）">Shinn</span></div><div class="content">
+<p>我认为，几乎每家大型科技公司都想要一款真正好用、被用户喜爱的个人助理产品，以及一支主要精力都放在、并且在文化上非常专注于做出极致用户体验的团队。所以有人感兴趣，其实很说得通。</p>
+<p>我的看法是：我们面前的这个机会太大了。我不是在谈财务，我谈的是影响，以及有机会做出一款可能被地球上每个有互联网连接的人使用的产品，去打磨一种与用户百分之百对齐的体验，连核心商业模式也与用户百分之百对齐。你想一想贯穿整个平台的信任。我觉得这个机会大到别人并不拥有——他们还有需要保护的既有商业模式，还有必须在非常短的时间里拿出收入的要求。</p>
+<p>另外，作为一名程序员、一个自己做产品的人，我对这种新体验本身就觉得非常有意思。所以当我看这些收购机会时，我只会说：除非出现某个理由，让我们没办法自己把它做成——而我认为我们确实有真正的机会自己做成——否则，只要这一点还成立，我就只是在玩得很高兴。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>你有没有和其他创始人聊过，该怎么看待收购报价？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="shinn"><div class="label"><span class="badge" title="诺亚·辛（Noah Shinn）">Shinn</span></div><div class="content">
+<p>没有。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>斯科特·吴（Scott Wu）上过这档节目，我大概两天后又要再录一次。他的态度是——</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="shinn"><div class="label"><span class="badge" title="诺亚·辛（Noah Shinn）">Shinn</span></div><div class="content">
+<p>我认识斯科特。在 Cognition 上线之前我就见过他。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>就是，现在有人把非常疯狂的钱砸向他。我甚至在节目里问过：你会卖吗？他说，如果出售是那件最有野心的事，我才会卖。他的说法和你很像：我在追世界上最大的机会之一，而且我做得非常高兴，我为什么只为了更多钱就把它交出去？</p>
+<p>所以我很好奇：你就没有和其他人谈过，比如找斯科特或其他创始人问问，该怎么看待这些收购报价？还是你就是想，我能做多久就继续做下去。你是这样想的吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="shinn"><div class="label"><span class="badge" title="诺亚·辛（Noah Shinn）">Shinn</span></div><div class="content">
+<p>我就是从非常第一性的原理去想。如果那些报价并不存在，我还会不会去追求那些报价？如果我做这件事的动机是：个人助理这种体验还不存在，而我们有机会把它做出来；我们有一支非常好的团队，只专注于创造出色的用户体验；最后，我做这个产品本身就很高兴——那么我认为，没有必要再去看别的机会。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>这是唯一一件我跟你说过、让我替你担心的事。大约一小时前我和你、还有尼尔在谈，英格兰的时候我们也谈过。我觉得，你再多进入一点商业史，会对你非常有价值。因为历史不会简单重复，人性会。</p>
+<p>我可以给你举出非常多的例子：那些非常聪明、非常有才华的创始人会想，好，我要卖掉，不过别担心，我还能在那家公司里按自己的方式去管。我说，不，钱换来的就是这个。你一旦卖掉，就会失去控制权。他们会一次又一次向你承诺，每次都是这样；可如果你卖了，你就失去控制。你必须非常能接受：我就要从这件事上走开。很多创始人在这里搞砸了，觉得自己没想到会这样。可它一次次发生，当然会这样。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="shinn"><div class="label"><span class="badge" title="诺亚·辛（Noah Shinn）">Shinn</span></div><div class="content">
+<p>这说得通，对吧。你被收购进一家更大的公司，那家更大公司的目标和激励，就会反过来主导你做决定的能力。即便对我自己这样的独立创始人来说，其中一些好处就是：没有先前的历史，没有既成的商业模式，没有错位的激励。它真正只与公司对齐，而公司又真正只与「为用户提供百分之百对齐」对齐。</p>
+<p>这个机会太大了，我觉得现在就收手会非常可惜。你甚至看看眼下个人助理市场的格局：因为起步就要投入非常多的资本，因为默认仍是从第一天起就免费提供一个会消耗大量 token 的个人助理，所以我觉得创业圈子里的新公司很难起步，很难大规模分发，也很难像我们这样非常激进地增长。所以我们处在这样的位置，背后已经有非常好的支持，为什么不继续试着，把它做成我们当初出发时想做成的样子？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>很好。我喜欢你思考的方式，我是你的忠实听众。如果还能帮上什么忙，告诉我。谢谢你抽出时间。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="shinn"><div class="label"><span class="badge" title="诺亚·辛（Noah Shinn）">Shinn</span></div><div class="content">
+<p>当然。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="senra"><div class="label"><span class="badge" title="大卫·森拉（David Senra）">Senra</span></div><div class="content">
+<p>希望你喜欢这一集。请记得在你收听的平台上订阅，并留下评价。也一定要去听我的另一档节目《Founders》。将近十年里，我持续读了四百多本历史上最杰出企业家的传记，寻找你可以在自己工作里使用的想法。你在这档节目里听到的大多数嘉宾，最初都是通过《Founders》找到我的。</p>
+</div></div>
+</section>
+</main><footer class="note">字幕整理稿 · 仅供阅读参考</footer>
+</div>
+<button id="top" type="button" title="回到顶部">↑</button>
+<script id="data" type="application/json">{"channel": "David Senra", "title": "仅限邀请的百亿美元人工智能助理｜诺亚·辛（Noah Shinn），Instinct", "url": "https://www.youtube.com/watch?v=nhFOmdl9X60", "videoId": "nhFOmdl9X60", "published_at": "2026-12-02", "duration": 3589, "caption_source": "普通 yt-dlp 请求官方字幕与自动字幕均失败（先报 The page needs to be reloaded，后报 Sign in to confirm you’re not a bot），未写出 VTT。同批用 yt-dlp --cookies-from-browser chrome:/home/box/chrome-profile/Fork-3 抽出 273 个 cookie 后再拉，仍遇页面刷新失败。timedtext（含/不含 cookies）返回 HTTP 429 的 HTML 或 HTTP 200 空正文；备用播放器客户端也未能得到 info.json。最终来源是 browser-cdp：在观看页通过官方「内容转文字 / Show transcript」面板取得英文逐字稿，486 段、时间戳从 0:02 到 59:40（视频时长 59:48），74716 字节，完整覆盖。播放器字幕按钮显示「无法显示字幕」，但转写面板仍载入；后台 timedtext GET 曾返回 429，那不是本条来源。cookies 尝试过但不是成功来源（cookies_used: false）。中文为全文翻译并按话题分段；四段赞助口播已标灰（Ramp / Router、WorkOS、AppLovin、Deel）。说话人按主持/嘉宾问答轮次与口播相互称呼推断（CDP 转写无说话人标签）。", "guests": ["诺亚·辛（Noah Shinn）"], "speakers": [{"id": "senra", "name": "大卫·森拉（David Senra）", "role": "host", "short": "Senra"}, {"id": "shinn", "name": "诺亚·辛（Noah Shinn）", "role": "guest", "short": "Shinn"}], "intro": {"summary": "大卫·森拉采访 Instinct 创始人兼 CEO 诺亚·辛（Noah Shinn）。Instinct 是一款通过 iMessage、WhatsApp 和电子邮件使用的个人助理，不用下载应用。辛大约一年前离开 Sierra 后开始做这件事，把可理解性和「手感」放在原始能力之前，并按人们实际看屏幕的方式排版每条消息。他认为个人助理永远不能靠广告赚钱：一次有偏的购买就会毁掉信任。他设想一个与用户百分之百对齐、可能成为全球最大数字平台的助理；目前仍是邀请制，每名用户终身 10 个邀请名额，超过 90% 的用户经邀请加入。对话还覆盖平台交易额约一半来自旅行、服务成本每三个月下降 10 倍，以及他拒绝被收购、继续自己做下去的原因。", "points": ["辛把可理解性当作第一优先级，而不是比拼人工智能能力：用户被无数「什么都能做」的产品淹没，真正重要的是普通用户能否预测系统在做什么、感到自己仍在掌控。他举 ChatGPT、Claude 的 Gmail 和日历连接器为例——连他自己点「连接」或「新建对话」时，也不清楚后台会发生什么。森拉用乔布斯和乔尼·艾夫（Jony Ive）对照：1998 年艾夫坚持给 iMac 加提手，并不指望人真去搬电脑，而是「提手会邀请你去触摸」。Instinct 会按 iMessage 或 WhatsApp 的屏幕来排字，把关键信息放在句子前部和消息左侧；要复制的证件号或链接会单独发一条；谈及旧邮件时，甚至会再回一封空邮件让它浮到收件箱顶部。", "产品不做独立应用，而做成一个「可信联系人」：有电话号码，能用 iMessage 发短信，也有 WhatsApp 和电子邮件。辛大约一年前离开 Sierra 后开始做，自己是一号用户。他形容挫败感来自反差——模型能解三十年来的未解数学题，但要它发邮件或更新驾照，却要一堆连接器和提示词。目标体验是：你说护照过期了，它不要写一篇作文，只要两样信息，然后回复「办好了」。他把这比作第一次用谷歌时的「信息安全感」，只是这次落在把事情从头到尾做完这一侧，还会替用户往前看接下来的五到十个问题。", "信任是飞轮，也是他认为广告走不通的原因。用户会把邮件、日历、信用卡、银行流水，甚至孩子的护照和航班逐步交给它；权限越多，它越能在你自己都没意识到时发现到期事项并帮你处理，从而换来更多权限。明天要去纽约，传统路径是搜索十趟航班（一半是广告）再自己结账；有了这些信息，它可以把登机牌发来，并说早上 7 点有车。森拉问：现在免费、平台上已有大量交易，大约两个月前辛上过帕特里克·奥肖内西（Patrick O'Shaughnessy）的节目，森拉印象里当时交易额大概已到十亿美元量级（这是主持的回忆，辛未在当场确认或否认）。辛的回答是：一次有偏的购票——贵了 200 美元或舱位不对——用户迟早会发现，然后不再把这件事、甚至所有事交给它。广告模式对这种助理不可持续。", "他把购买决定的转移说成长期相处后的结果：若用户已约定「日用品不够了就帮我买」，牙膏用完时它可以主动向供给方询价。短期变现仍与用户对齐，平台交易额约 50% 来自旅行（佣金丰厚）；用户也可把余额放在 Instinct 的余额产品里供它支用。他真正想做的是比今天任何平台都大的长期平台：既有比搜索引擎更早的顶层需求，又有把交易从头到尾做完的信任，且百分之百站在用户一边。因此现在免费、已融到相当多资金，让体验对所有人负担得起；订阅费或接受品牌「优先排序」，他都不想在交出这个平台之前走会侵蚀信任的「单向门」。森拉把它对应到尼克·斯利普（Nick Sleep）所说的「共享的规模经济」，并引用彼得·蒂尔（Peter Thiel）《从0到1》：不要用可衡量的短期增长惩罚不可衡量的持久性。", "同类主流助理里，Instinct 仍是唯一邀请制：每名用户终身 10 个名额（最初是 5 个，用户护得太紧才改成 10），超过 90% 的人经邀请加入，而且多半会把名额留给家人和圈外好友，而不是组里的工程师，形成近乎白手套式的一对一上手。他们至今没花营销费用；用户基数在快速复利增长，还出现近乎每天翻倍的局部爆发，例如澳大利亚、法国、沙特阿拉伯、巴西，以及美国的教师和东北部的护士等社群。服务成本每三个月约降 10 倍，质量、参与度和信任指标（绑信用卡、完成购买、每日使用）没有回退；辛估计 12 到 18 个月后，即便是会用电脑和浏览器、消耗大量 token 的主动式助理，服务成本也会低到几乎可以忽略。等到那时再去做分发，他担心早期赢家已经定了。", "他认为长期赢的是最好的产品和最好的品牌，而不是靠砸广告圈地。他举 Apple Music 与 Spotify：苹果有捆绑和分发，流媒体账户极难迁移，但产品和社交功能仍能把用户拉过去。森拉讲了丹尼尔·埃克（Daniel Ek）和吉米·艾奥文（Jimmy Iovine）在苹果收购 Beats、Spotify 大约只有 700 万付费会员时的对话：艾奥文觉得大公司必胜，埃克说「我们会更在乎音乐」。面对大公司的收购兴趣，辛没有给出回绝了多少个报价，但说机会大到不该为保护别人的既有商业模式而停下；作为独立创始人，没有旧历史和错位激励，自己也做得高兴。他没用其他创始人当参谋，并用第一性原理问：假如这些报价不存在，自己还会不会去追求被收购？答案是不会。森拉提醒他：卖掉之后就会失去控制权，对方的承诺一次次落空。"], "verdict": "值得看：关心个人助理、信任与商业模式、邀请制增长的人，约 60 分钟，数字、例子和取舍都很具体。可跳过：完全不关心人工智能产品的人；中途 Ramp（含 Router）、WorkOS、AppLovin、Deel 口播可跳过。", "audience": "人工智能产品与创业者、关心助理商业模式与信任设计的人，以及想理解「没有应用的下一代互联网」设想的听众。"}, "sections": [{"id": "s1", "title": "产品的手感，比它能做什么更重要", "start_sec": 2, "summary": "几周前森拉与辛在英格兰聊了几个小时，印象最深的是辛反复谈产品的「手感」。辛说 Instinct 很早就把可理解性放在人工智能能力之前：用户被无数「什么都能做」的产品淹没，真正重要的是普通用户能否预测系统在做什么、感到自己仍在掌控，这样才能更敢去试。他举 2023 年以来 ChatGPT、Claude 的 Gmail 和日历连接器为例：即便他知道这些工具怎么运作，点「连接」、新建对话或让它去查邮件时，仍不清楚后台会发生什么，这对很多用户没有意义。他希望用户能说：我做这件事是因为我知道接下来会发生什么，也知道 Instinct 会怎样想、能用上哪些权限。森拉认为「手感」就是最准确的词，伟大产品里有一部分根本不能用指标衡量。他以史蒂夫·乔布斯（Steve Jobs）和乔尼·艾夫（Jony Ive）为参照：1998 年艾夫坚持给 iMac 加提手，并不指望人真去搬电脑，而是「提手会邀请你去触摸」，一旦触摸就更有人的感觉。森拉说辛很年轻，却碰到了最要紧的一点——产品让使用者产生什么感觉。辛补充：拿着 iPhone 和拿着别的手机感觉就不一样，助理也是细节决定手感。他们会按用户是在 iMessage 还是 WhatsApp 里看屏幕来排字，因为人更关注句子前部和消息左侧；与其丢回一篇让人喘不过气的长文，不如把三件要事排成可快速扫读的样子。若用户可能要复制证件号或链接，就单独发一条方便长按；森拉说自己最烦别人把邮箱嵌在整段文字里。谈及两年前的某封邮件时，它甚至会再回一封空邮件让它浮到收件箱顶部，再通知用户「找到了」。辛的结论是：在能力已经不是瓶颈的世界里，真正让他们走出来的是可理解性和可及性。"}, {"id": "s2", "title": "为什么活在 iMessage 里，而不是做一个应用", "start_sec": 338, "summary": "森拉说自己也用独立应用 Muse，以及 ChatGPT 里的 Dot，只有 Instinct 待在 iMessage。辛的理由是：不要做成还得重新学习的超级应用。用户已经厌倦下一个人工智能产品，生怕自己没学会就被甩在后面。更好的形态是一个「可信联系人」——它有电话号码，能用 iPhone 通过 iMessage 发短信；有 WhatsApp 账号，也有电子邮件地址，非常好懂。他打比方：如果对自己说「大卫，我来当你的助理，这是我的号码和邮箱」，三个月后你觉得不好用，解决方案不该是「我们再做一个新应用沟通」，而该是自己没沟通好。人与人早就在现有工具里以很高带宽协作，助理应有社交智能，在用户已经习惯的环境里相处。口播结束后森拉问他做了多久：大约一年，从 Sierra 离职后开始，第一用户就是自己，接口就是消息。辛认为过去十年出圈的消费产品，往往来自创始人对一种新体验的先见，先做给自己再扩到朋友和市场；而「真正好用的个人助理」是大家都在等、也都很烦它迟迟不来的东西。大家对人工智能本该怎样帮我们并无分歧，这就是内部很少争吵的北极星。挫败来自反差：你在网上看到模型能解三十年来的未解数学题，但要它发一封邮件或更新驾照，却要三十个连接器和特定提示词，缺的是社交智能和真正把事连起来的能力。目标体验是：你说压力很大、护照过期了，它不要写一篇作文，而是要两样信息，然后回复「办好了」。他们花很多时间想的不只是「更容易」，而是让人感到压力被拿走，甚至有安全感。辛把这比作第一次用谷歌时的「信息安全感」——有人问你不会的问题，你可以立刻去查——只是这次落在行动侧：网上任何想做的事、任何要处理的数字问题，都有那种「它会从头到尾做完，做完再告诉你」的感觉，并且会替用户往前看接下来可能碰到的五到十个问题。"}, {"id": "s3", "title": "信任飞轮", "start_sec": 784, "summary": "辛说用户会沿着相近路径，把生活里几乎所有权限逐步交给 Instinct：不只是邮件和日历，还有信用卡记录、银行账户，用来找出不再使用的循环扣款并取消。森拉问还在接什么，辛举了父母的例子：因为要国际出行，他们会把孩子的护照、航班、证件，以及公司卡和个人卡都交给它，好让行程从头到尾一次办完。有了这么多信息，助理能做的事会完全不一样。他对比大约两年前的 ChatGPT：当时模型能用的几乎只有聊天记录、你在查什么、在写什么文章，对「用户下一步可能要做什么」的预测非常差。谷歌虽然天天承接搜索，但对「你下一个要解决的大问题」预测能力也很低，因为它没有生活其他角落的权限和信任。Instinct 则相反：当它发现一件用户自己还不知道的到期事项、通知对方并帮着处理，信任就会增加，用户愿意给更多信息，形成「提供价值 → 获得更多信息 → 再提供价值」的飞轮。他举明天要去纽约的例子：传统路径是向搜索引擎或人工智能要航班，看到十个结果（五个是广告）再自己筛选、结账；而它已有日历、收件箱、信用卡、护照和已知旅行者编号，可以直接发来登机牌，并说早上 7 点有车等你——几乎没有摩擦。森拉这才明白，英格兰那次谈话里「手感」和「信任」反复出现，是因为用户越信任，产品才越好。辛说信任不只影响使用时长，而是一直贯穿到未来商业模式的核心，尤其是代为购买：若助理在外接受品牌竞价、不做披露就把某个选项说成「最好」，短期能从品牌那边赚钱，一旦用户发现机票贵了 200 美元或舱位和自己想要的不一样，就会不再把订票、甚至所有事情交给它。"}, {"id": "s4", "title": "个人助理为什么做不成广告", "start_sec": 1060, "summary": "森拉追问商业模式：Instinct 现在免费，眼下也不做广告，但已经有大量交易从平台上走过。大约两个月前辛上过帕特里克·奥肖内西（Patrick O'Shaughnessy）的节目，森拉印象里当时交易额大概已到十亿美元量级——这是主持的回忆，辛未在当场确认或否认这一数字。森拉担心的是激励错位：人很容易想「我可以赚 5 美元，也可以赚 30 美元」，再在心里把那个多付钱的选项圆成「其实也对用户更好」，订机票或在亚马逊买东西时都可能发生。辛的顶层回答是：他认为这件事根本不可能靠「在已被验证的广告模式面前保持定力」来解决。广告是极其高效的赚钱方式，当今最大的公司已经证明了这一点，但用在这种个人助理体验上并不可持续。还是订机票的例子：一旦 Instinct 以有偏、不符合你偏好的方式向某家航司买票，你迟早会发现，然后不再把这件事交给它，甚至不再用它做任何事。信任一旦缺失，就非常要命。这听起来像在说机会变窄了，但辛认为实际上有比今天所有平台更大的机会。最大的平台，不论是市场还是搜索引擎，价值都在于：消费者带着顶层意图过来，平台因此理解需求，再让供给方为这些需求竞价。Instinct 同样握有顶层需求，甚至可能在任何其他应用之前就知道你要买东西、橱柜里哪一样快用完了；若再与用户百分之百对齐，它还拥有把需求从头到尾履约的信任。光是「需求信号 + 供给市场」已经成就了当今一些最大的科技品牌，再加上履约信任，就是一个今天还不存在的平台。"}, {"id": "s5", "title": "把购买决定交出去，以及超前行动", "start_sec": 1237, "summary": "森拉把上一节的推论说成：因为足够信任，购买决定会从人转移到 Instinct。辛同意，并设想未来用户数字钱包里的大部分支出将经它发生。以牙膏这类日用品为例：助理发现快用完了，就应该用等于或好于用户自己能做到的方式把问题解决掉——比价、比运力、比用户在乎的条件，再向供给方询价（两日达、一日达、八五折或其他优惠），然后替用户结账。森拉确认：牙膏这个例子里，是助理在用户没有开口的情况下主动去做。辛加了一个前提：双方必须已经有共享约定，例如「这些补给不够了就请帮我买，我大体相信你的决定不比我差」。这不是用户一上来就会交出的权限，而是长期相处后才演化出来的。森拉讲了自己的使用体验：为准备采访亚历山大·王（Alexander Wang）下载了 Muse，因为要访辛而开始用 Instinct，访萨姆·奥特曼（Sam Altman）后又用上相关产品。他办另一档节目《Founders》，从 2018 年起用实体书划线做笔记库（他更爱纸书，对 Kindle 和 Audible 没有同样的感情）。有次把一页划线拍给助手（他印象是 Muse）只要上面一段，页脚的线还延伸到下一页；对方先返回了镜头里能看到的部分，大约十分钟后却说：我回听了你大约六年前做的那期节目，把缺的后半段也补上了——还知道他做过这期。他认为即便优秀的人类助理也很难这么快想到并做到，所以不太喜欢「个人助理」这个称呼，觉得正在发生的事比这更多。辛承认超前是重要杠杆，但不愿把「模型很会猜下一步」的新鲜感当作卖点，因为消费者并不关心这种新奇，而关心自己心里那套「它应该怎样帮我」能不能对得上。他更愿意把话题拉回安全感与信任：截止日期到来前先提醒，让用户觉得重要的事大概不会漏；买东西前迅速做功课，找到更便宜或更快送达的同样商品。这些才是超前真正该交付的东西。"}, {"id": "s6", "title": "旅行抽成只是短期，长期要做最大的数字平台", "start_sec": 1585, "summary": "森拉问商业模式是否就是平台上所有交易的抽成。辛说短期也有仍与用户百分之百对齐的变现方式；其中，平台交易额约 50% 来自旅行。森拉立刻接口：旅行佣金丰厚，这是行业常识。辛还提到用户可以把余额存放在 Instinct 的余额产品里供它支用；森拉追问是否还有利息和沉淀资金（float），并催他把长期的那件事说清楚。辛认为真正更大的机会，是第一次出现既有顶层需求、又能凭信任把交易从头到尾做完、且百分之百站在用户一边的平台：不再是用户搜索「牙膏」看到十个结果、五个是广告，而是助理代表用户发出「我需要最好的选项」，传统品牌从在谷歌、TikTok、Instagram 上投流，转为在这个平台上讲清楚产品价值，由 Instinct 代用户判断并履约。他觉得这个平台可能比今天任何平台都大，所以现在免费提供；订阅费，或接受品牌为了排得更前而给的高偏好交易，都比不上这条长期路径。他不想在交出这个平台之前走任何会侵蚀信任的「单向门」。策略是：已经融到相当多的资金，先让体验对所有用户都负担得起，做出足够强的分发，再推出这样一个完全非对抗、与用户百分之百对齐的平台。森拉把它对应到「共享的规模经济」（scale economies shared），并提到尼克·斯利普（Nick Sleep）的 Nomad Partnership：投资信一度只在私下传 PDF，大约十年为投资者赚回数十亿美元，从亨利·福特（Henry Ford）一路讲这类最耐久的商业模式；Stripe Press 即将把这些信件结集出版，森拉估计还有几周。辛认同：要做成世界最大的数字平台，需要免费产品，也需要好到能改变用户行为的体验；若你相信行为变化会决定下游市场、甚至新互联网长什么样，他们现在就是在朝那里建。森拉引用彼得·蒂尔（Peter Thiel）《从0到1》里他认为硅谷常读漏的一句：人们为可衡量的增长牺牲不可衡量的持久性，而科技公司的利润往往在几十年后，绝不应用短期增长惩罚未来的耐久。他说这些助理是自 ChatGPT 以来他最兴奋的产品，输入正在从 Claude 或 ChatGPT 转到它们；Dot 因为掌握很长的个人历史，给他很多有用建议。他用了几个月，已觉得自己算平台上较长的用户之一——若这样天天用上五年、十年会怎样。"}, {"id": "s7", "title": "心智融合，以及英格兰房间里那个最年轻的人", "start_sec": 1940, "summary": "森拉说长期共事会出现类似「超感官知觉」的默契。他即将发布与全球最大创作者 Mr. Beast 的一集（大约两周后），对方提到负责运营、森拉记得名叫泰勒（Tyler）的人：合作太久，用《星际迷航》里的「瓦肯精神融合」（Vulcan mind-meld，字幕作 Vulcan mindmeld / Mr. piece）来形容——到了片场不用解释，泰勒已经把灯摆好，因为知道下午三点阳光会从那边过来，两人可以不说话就配合。查理·芒格（Charlie Munger）去世前，森拉曾去他家吃饭，最意外的是芒格说自己和沃伦·巴菲特（Warren Buffett）「从来不通话」：因为当年每天一聊就是几小时，现在巴菲特像拿起电话，就已经知道他要说什么。森拉把这种人与人的默契类比成助理与用户：若做得够好，甚至不必再交代。对他这个使用者来说，最让他惊叹的仍是那种超前。辛说这会比两个共事很久的人更强，因为它随时能扫遍整个互联网，再加上数年乃至数十年的共事数据。森拉用自己录入划线的例子说：人不可能动得那么快。他也解释了为什么破例做这期创业公司采访：他通常只用「时间」当过滤器，更愿访有几十年经验的人，市场上已经有很多创业节目。触发点是英格兰的长谈，以及早期投资人尼尔（Neil，字幕未给姓）一起办的活动；本期就是在旧金山尼尔的办公室拍摄的，是尼尔让他一定要和诺亚聊聊。第二天房间里还有吉米·艾奥文（Jimmy Iovine，字幕作 Jimmy Iene）、Ramp 的卡里姆（Kareem，未给姓）、帕特里克·奥肖内西，以及一位不能具名的人和其他创始人。辛至少年轻二十岁，却撑住了三个小时的追问，给森拉留下很深的印象。辛的回应是：题目并不复杂。他们要做的是一个早该存在、人人已经等了很久的体验，时机也对，背后支持充分，对用户的承诺极其简单——永远与你百分之百对齐；没有信任，我们就没有生意。他认为自己只是在处理非常简单的事情。"}, {"id": "s8", "title": "没有应用、也没有网站的新互联网", "start_sec": 2156, "summary": "森拉问「新互联网」是什么意思。辛认为数字交互会剧变：对真正把大部分事务交给 Instinct 的用户，以后可能不再用应用或网站去办事。旧互联网是打开电脑、浏览器或应用，点来点去，本质只是查信息，或把比特从一处移到另一处去完成一个动作。未来是：有问题就问 Instinct，由它给出你信任、且有根据的结果；要在网上做任何事，也交它去做。他们已经看到用户在通过它完成这些请求。再回到机票的例子：把登机牌发来，说明早 7 点有车，并扫描航班是否延误、天气会不会添乱——全程用户不必打开任何一个网站或应用去值机或查询。若助理把工作做对，办事场景里将不再需要网站和应用；娱乐和社交除外。森拉接口：你不会让它替你刷 Instagram 上好友的动态，那不会发生。辛同意，在你本来就想花时间的社交娱乐上，它不该代劳。谈到娱乐，辛又延伸到创造性体验：怎样让生活更有野心、去追那些从前觉得不可能、甚至想都没想过的主意。购物已经相当好，逛不同网站、发现只剩一件时会有乐趣；他们也在做更实时的互动，例如你说在找某一类东西，它先给你一千个选项，你说不对，再按新偏好给一千个，还可以把一幅画里喜欢的配色带进去再找。规划旅行时可以说要海岸、要某段晴好天气、要适合徒步的地形，它扫遍全球后给出五百个选项和三个首选。森拉立刻打断：「我不要五百个。」辛说这种翻看本身也可以很好玩，而且会学习——你只要说过「别给我五百个，给我一个」，下次就会改。森拉自嘲自己会被当成「微管理狂」，还笑说还以为辛要在里面做媒体：「你离播客远一点。」"}, {"id": "s9", "title": "为什么仍是邀请制：终身 10 个名额，九成经邀请进来", "start_sec": 2485, "summary": "森拉说，在同类主流个人助理里，Instinct 仍是唯一邀请制，并表示会把辛提供的邀请链接放进展示备注，供还没用过、但听着感兴趣的听众加入——这是节目事务，不是广告。辛解释：每名用户有 10 个终身邀请名额，超过 90% 的用户经由亲友邀请进来。这常被误解成只在硅谷工程师小圈子里传；即便工程师拿到名额，也不会把剩下的送给组里同事，而会留给家人、圈外好友——配偶、较大的孩子、父母。行为数据也支持这一点。因为名额宝贵，邀请人会亲自说明自己怎么用；两天内若新用户「没弄懂」，往往会回头问那个人，形成近乎白手套式的一对一上手。进来的人本身就在要名额，或至少对拿来做什么有意图，使用和参与数据因此与市场上其他助理很不一样。对照是：看了满街广告、愿意给产品两分钟、没有立刻感到价值就流失，还会怪对方宣传过度、上手体验差；而「家人把十个名额之一给了我」会让人愿意试上几天——例如对方说自己用它跟健身目标和每餐记录，或刚从一趟用它规划的旅行回来。这条链会再传下去，而且不只是美国沿海城市，到处都有。若增长明显放缓、网站上很多人写信要名额却找不到邀请人，或邀请进来与非邀请进来的参与度变得一样，他们才会考虑全面开放；目前他还喜欢高意图用户加自然传播，觉得没必要放开。名额最初是五个，但用户护得太紧；改成十个有一定任意性，不过一个四到五口之家加上几位好友，数量大致合适。科技推特上有人说增长在放缓，辛的说法正好相反。除了用户基数在以很猛的速度日复一日复利增长，还出现近乎每天翻倍的局部爆发，例如澳大利亚、法国、沙特阿拉伯、巴西，以及美国的教师、美国东北部的护士等社群。他们至今没花营销费用，这是辛做过的第二个、也是他口中目前仅有的播客之一，几乎没有向外推产品。除非看到这种做法在不自然地拖慢增长，否则就保持现状；眼下的难题反而是算力、虚拟机和浏览器等基础设施能不能跟上这种病毒式增长。"}, {"id": "s10", "title": "服务成本每三个月降 10 倍", "start_sec": 2944, "summary": "森拉转到成本。有人看到埃隆（Elon）的公开评论——Grok（字幕作 Grockbot）烧钱太快，不得不加限制——就推测 Instinct 更是一台「烧钱机器」，是不是还得不断再融几百亿美元。辛说可以相当坦白，分两点来谈。第一，服务成本在大幅下降：每三个月约降 10 倍，且质量、参与度，以及他们用来衡量信任的指标（绑定信用卡、完成一笔购买、每日使用）都没有回退。他估计 12 到 18 个月后，做一个能在后台跑、会用电脑、虚拟机和浏览器、消耗大量 token 的主动式助理，服务成本也会低到几乎可以忽略。优化空间包括：把工作极度批量处理，接受「按分钟而不是按秒完成」的后台任务，在不损害体验的前提下把某些区域从低延迟改成高吞吐，让 GPU 吃满。他强调关键是曲线下的面积：现在成本还在相对高位，但正快速逼近接近零。第二，以他对市场的判断，等到一年、两年后服务成本已经可以忽略再去做分发，可能稍晚了——那时早期赢家或许已经定了。"}, {"id": "s11", "title": "最终赢的是最好的产品和品牌", "start_sec": 3076, "summary": "森拉请他解释为什么早期赢家会在成本降到可忽略之前就定下来。辛说，一种表层读法是：产品很能留住用户、流失很低，所以这是圈地机会。他觉得这把市场想浅了。和任何品类一样，长期赢的是最好的产品和最好的品牌。他们只有两件事：做出让人信任、值得仰望、有向往感和创造性的品牌；以及又快又可靠、性能和质量都极高的产品。短期看起来像圈地，所以会看到有竞争对手牺牲参与度和留存、大把花钱做顶层广告，只为先占地盘；他认为那只是短期动态。他举 Apple Music 与 Spotify：苹果有服务捆绑和巨大分发，按理 Spotify 再好也难打；流媒体账户本身也极难迁移，因为服务已经太了解你。但凭产品和社交功能、社交信誉，仍有用户（尤其某些人群）随着时间从 Apple Music 迁到 Spotify。所以增长会分两阶段：短期圈地，然后最好的产品和品牌胜出。因此他们不愿把品牌做成过分促销、像在求人使用，而让体验和自然增长自己说话；与潜在合作伙伴打交道时，也经常放弃短期机会，以保住对用户的百分之百对齐。森拉想起和好友丹尼尔·埃克（Daniel Ek，字幕只称 Daniel，结合后文苹果收购 Beats、对阵 Spotify 的情节推断）以及吉米·艾奥文的谈话：苹果买下 Beats 耳机和 Beats 流媒体、后者改造成 Apple Music 时，Spotify 据他们回忆大约只有 700 万付费会员。艾奥文觉得背后有大公司，对方只是欧洲小国的小公司，肯定能「踢爆」他们；埃克的回应是：还不知道结局，只知道我们会比他们更在乎音乐——他们要管手机、AirPods 和电脑，我们只做这一件事。森拉说你一用就能感到创作者在产品另一端是不是真的在乎。他认为辛这种对「用起来要感觉极好」的坚持，很像年轻时的乔布斯；至于能不能赢，这是一件非常疯狂的事，他也不敢打包票。"}, {"id": "s12", "title": "拒绝收购，自己做下去", "start_sec": 3291, "summary": "森拉问：这些大公司一定在找你买吧？辛承认「是」，但没有给出具体回绝了多少个报价。他说几乎每家大型科技公司都想要一款真正好用、被用户喜爱、团队又一心做体验的个人助理，所以有兴趣并不奇怪。他看重的不是财务数字，而是有机会做出可能服务地球上每个联网者、连核心商业模式都与用户百分之百对齐的产品。别人还要保护已有商业模式，还要在很短时间内交出收入；而作为程序员和产品构建者，他觉得这件事本身就很好玩。除非出现「我们自己做不成」的理由，否则他就继续做。森拉问有没有和其他创始人讨论过怎么看待收购，辛说没有。森拉提到认知公司 Cognition 的斯科特·吴（Scott Wu，字幕作 Scott Woo）——辛在 Cognition 上线前就见过他——吴也曾面对天价，说法是「只有当出售是最大胆的那件事时才会卖」：他在追世界上最大的机会之一，又做得高兴，为什么为了更多钱交出去？辛用第一性原理：假如这些报价根本不存在，自己还会不会去追求被收购？他的动机是个人助理体验还不存在、团队只专注体验、自己也做得高兴，因此没必要再看别的机会。森拉说他唯一担心的是（一小时前还在和尼尔谈，英格兰时也谈过）：多读一点商业史会对辛很有价值，因为历史不会简单重复，人性会。很多聪明、有才华的创始人以为卖掉之后仍能按自己的方式管，但钱换来的就是控制权，对方会反复承诺，结果一次次相反。辛同意：并入更大公司后，对方的目标和激励会反过来主导你的决策。作为独立创始人，好处是没有旧历史、没有既成商业模式、没有错位激励，公司可以单纯地与用户对齐。现在收手会非常可惜；这个市场启动就要烧很多钱，默认还是第一天就免费提供极耗 token 的助理，新公司很难像他们这样起步并激进扩张。背后支持已经很充分，为什么不继续做成当初想做的样子？森拉说喜欢他的想法，是他的粉丝，能再帮上忙就开口；并照例提醒听众订阅、写评价，以及收听他的另一档节目《Founders》——近十年他读了四百多本历史企业家传记，本节目多数嘉宾最初都是从那里找到他的。"}], "paragraphs": [{"start_sec": 2, "type": "text", "speaker_id": "senra", "section_id": "s1", "zh": "几周前我们在英格兰一起待着，聊了几个小时。我印象很深：你反复在谈产品的「手感」。为什么这件事被你提起这么多次？你是怎么看待产品手感的？"}, {"start_sec": 16, "type": "text", "speaker_id": "shinn", "section_id": "s1", "zh": "我们在产品的手感上下了很多功夫。这已经超出「能力」本身，人工智能能力并不是我们的第一卖点。"}, {"start_sec": 21, "type": "text", "speaker_id": "shinn", "section_id": "s1", "zh": "我觉得消费者已经被太多产品淹没了，它们都在许诺自己能做什么；说实话，现在很多人工智能产品也确实什么都能做。我们很早就优先考虑的，是产品有多可理解：对一个刚进来的普通用户来说，他能不能预测后台在发生什么？他尝试新功能时，会以为正在发生什么？"}, {"start_sec": 45, "type": "text", "speaker_id": "shinn", "section_id": "s1", "zh": "这一点很细，但我认为非常重要：用户要感觉自己仍在掌控。有了这种感觉，他们才更敢去试。"}, {"start_sec": 53, "type": "text", "speaker_id": "shinn", "section_id": "s1", "zh": "以 2023 年以来的人工智能产品为例，比如 ChatGPT、Claude，它们都有连接器，能接 Gmail、接日历。这只是一个例子。普通用户，连我自己在内——我明明知道这些东西怎么运作——可一旦说「我要连接这个」，仍然不清楚后台会怎样。"}, {"start_sec": 76, "type": "text", "speaker_id": "shinn", "section_id": "s1", "zh": "对我来说，新建一个对话意味着什么？让它通过 Gmail 工具去查找又意味着什么？这些对很多用户并没有意义。"}, {"start_sec": 84, "type": "text", "speaker_id": "shinn", "section_id": "s1", "zh": "如果能做出一个真正说得通的产品，用户就可以说：我做这件事，是因为我知道接下来会发生什么；我试这个，是因为我知道 Instinct 会这样想；我往这个方向推，是因为我知道它有这些权限。正因为此，我们很早就把许多不同人工智能产品都能做的用例，做得让用户真正能理解。"}, {"start_sec": 109, "type": "text", "speaker_id": "shinn", "section_id": "s1", "zh": "其次，不只是可理解性——这是我们的第一优先，而且这不是一件能靠指标衡量的事——而是如何让它用起来真的「感觉很好」。我一时也找不到更准确的词。"}, {"start_sec": 120, "type": "text", "speaker_id": "senra", "section_id": "s1", "zh": "不，没有更好的词了。「手感」就是最准确的那个词。伟大的产品里有一部分根本不能用指标衡量，它给使用者的就是一种感觉。"}, {"start_sec": 129, "type": "text", "speaker_id": "senra", "section_id": "s1", "zh": "在消费硬件里，我认为把这件事做到极致的是史蒂夫·乔布斯（Steve Jobs）。你去读所有乔布斯传记，再去读乔尼·艾夫（Jony Ive）的传记，他们一遍又一遍地谈这个。"}, {"start_sec": 136, "type": "text", "speaker_id": "senra", "section_id": "s1", "zh": "我最近在读一本艾夫的传记，里面有个细节很有意思：在 1998 年给 iMac 顶部加一个提手，是他的主意。那时候你大概还没出生。他说，他并不指望有人会把电脑提起来到处走，但提手会邀请你去触摸它。他认为这一点很重要：一旦你触摸了某样东西，它就更有人的感觉。"}, {"start_sec": 160, "type": "text", "speaker_id": "senra", "section_id": "s1", "zh": "我非常喜欢这个想法。我们那次谈话让我震动的地方就在这儿，后面我还会补更多背景。你这么年轻，却碰到了最要紧的一点：归根结底，重要的就是产品让使用者产生什么感觉。"}, {"start_sec": 177, "type": "text", "speaker_id": "shinn", "section_id": "s1", "zh": "是的，我们在这上面花了很多时间。我很尊敬苹果，他们是真正把这种感觉放在前面的公司和团队。你拿着 iPhone，和拿着任何一部其他手机，感觉就是非常不一样。"}, {"start_sec": 186, "type": "text", "speaker_id": "shinn", "section_id": "s1", "zh": "把这个类比放到人工智能产品、放到个人助理上，真正起作用的是所有那些小细节。它怎样跟你说话——我指的不是要显得很会聊天、很柔软，而是：按照 Instinct 预测的显示方式，把字排在屏幕上，不管用户是在 iMessage 还是 WhatsApp，还是别的界面里看。字的「形状」，怎样让它更可读。"}, {"start_sec": 212, "type": "text", "speaker_id": "senra", "section_id": "s1", "zh": "等一下，你说的「字的形状」是什么意思？"}, {"start_sec": 220, "type": "text", "speaker_id": "shinn", "section_id": "s1", "zh": "用户花在一句话前半段上的注意力，比后半段更多。所以 Instinct 在组织这些内容时，心里清楚：我必须这样交付。你想一想，我们大家都被信息淹没了——往人工智能里打一个问题，它丢回来一篇长文，内容多到让人喘不过气。"}, {"start_sec": 238, "type": "text", "speaker_id": "shinn", "section_id": "s1", "zh": "如果走到另一端呢？我说，我需要把这三件事说清楚，写一篇作文帮不到用户。那我就用一种让用户能很快扫完、并且真正看懂的方式，把这三块内容交出去。这有点像得体的社交沟通，是很高的社交智能。"}, {"start_sec": 255, "type": "text", "speaker_id": "shinn", "section_id": "s1", "zh": "既然用户的注意力会更多地落在句子前部，或是 iMessage 对话里一条消息的左侧，那就按这个信息层级来写句子、放链接、组织发给用户的东西。"}, {"start_sec": 275, "type": "text", "speaker_id": "shinn", "section_id": "s1", "zh": "还有别的。比如说，Instinct 若知道用户可能需要复制某个证件号或链接，而对方又在用 iMessage，它就会把这段单独拆成一条消息。"}, {"start_sec": 288, "type": "text", "speaker_id": "senra", "section_id": "s1", "zh": "它经常这样，方便太多了。我最烦有人发短信，把邮箱地址嵌在整段文字里。拜托，我要复制的是那个邮箱。"}, {"start_sec": 297, "type": "text", "speaker_id": "shinn", "section_id": "s1", "zh": "对，单独发。再比如，如果在谈两年前的某封邮件，它可以直接进去给那封邮件标星，或者再回一封跟进——因为它知道这样会让那封邮件回到收件箱顶部——然后再给用户发一条：我找到了，在这里。我回了一封空的，好让它排到你收件箱最上面。"}, {"start_sec": 313, "type": "text", "speaker_id": "shinn", "section_id": "s1", "zh": "这种体验是愉快的。你会觉得自己被听见了，也被理解了。"}, {"start_sec": 325, "type": "text", "speaker_id": "shinn", "section_id": "s1", "zh": "在一个能力已经不是问题的世界里，真正重要的是可理解性和可及性。这是当初真正帮我们走出来的一点。我不知道你要不要接着谈：我们最初的界面为什么不是一个应用。"}, {"start_sec": 338, "type": "text", "speaker_id": "senra", "section_id": "s2", "zh": "正好谈这个。我这些产品都用，当然也用 Instinct，也用独立应用 Muse，还用 ChatGPT 里的 Dot。只有你是待在 iMessage 里的。为什么这样选？"}, {"start_sec": 351, "type": "text", "speaker_id": "shinn", "section_id": "s2", "zh": "很明确，Instinct 不应该做成一个还得重新学习的超级应用。消费者已经厌倦了学习下一个人工智能产品，会觉得自己跟不上；如果搞不懂这个产品，就像被甩在后面。"}, {"start_sec": 368, "type": "text", "speaker_id": "shinn", "section_id": "s2", "zh": "如果把 Instinct 做成一个几乎像「可信联系人」一样的存在呢？它有一部手机，因为是 iPhone，所以可以给你发短信；它有 WhatsApp 账号，你愿意的话也可以在 WhatsApp 上找它；想发邮件也可以，因为它有邮箱地址。这非常好懂。"}, {"start_sec": 381, "type": "text", "speaker_id": "shinn", "section_id": "s2", "zh": "它不是一个你必须学会所有功能、才能把人工智能用到极致的超级应用，那不是重点。如果我对你说：大卫，我来当你的个人助理，以后我们一起工作，这是我的号码，这是我的邮箱。三个月后你跑来跟我说，这不行，我给咱们做了个新应用来沟通——那并不是问题的解法。解法是：我自己没沟通好。"}, {"start_sec": 414, "type": "text", "speaker_id": "shinn", "section_id": "s2", "zh": "人与人早就能够用我们今天都在用的这些应用，以极高的带宽、非常高效地一起工作。Instinct 也应该有足够的社交智能，知道如何在用户已经习惯的环境里与他们相处。"}, {"start_sec": 429, "type": "ad_omitted", "section_id": "s2", "ad_brand": "Ramp"}, {"start_sec": 485, "type": "ad_omitted", "section_id": "s2", "ad_brand": "WorkOS"}, {"start_sec": 546, "type": "text", "speaker_id": "senra", "section_id": "s2", "zh": "那你开始做这件事，是多久以前？"}, {"start_sec": 546, "type": "text", "speaker_id": "shinn", "section_id": "s2", "zh": "大约一年前。"}, {"start_sec": 551, "type": "text", "speaker_id": "senra", "section_id": "s2", "zh": "好。而且你从一开始就清楚，本质上是在给自己做产品。对吧。你大概是：我不要再下一个应用了，我就要用 iMessage。这就是最初的想法吗？你当时在 Sierra，这个我们待会再谈。但 Instinct 对你自己来说，最初的直觉是什么？"}, {"start_sec": 568, "type": "text", "speaker_id": "senra", "section_id": "s2", "zh": "其实也很简单：就是一个个人助理，而这正是你想给自己做的，对吗？"}, {"start_sec": 573, "type": "text", "speaker_id": "shinn", "section_id": "s2", "zh": "对，是的。"}, {"start_sec": 573, "type": "text", "speaker_id": "senra", "section_id": "s2", "zh": "所以你的思路是：如果我要做一个个人助理，我自己就是一号用户，那界面就该是我喜欢的样子——直接通过消息来用。"}, {"start_sec": 580, "type": "text", "speaker_id": "shinn", "section_id": "s2", "zh": "把这做成消费产品，有一点很有意思。你看过去十年、二十年里出圈的消费产品，往往都有某种来自创始人的先见，一种新的体验；也许他们先做给自己，也就是你刚才说的那种，再扩到亲近的朋友，再扩到更大的市场。"}, {"start_sec": 603, "type": "text", "speaker_id": "shinn", "section_id": "s2", "zh": "而这里有意思的是：个人助理这种体验，我觉得我们大家都已经在等了，老实说也很烦它迟迟不存在。它以很多其他形式存在着，但都不好懂，要你再学一套新软件，还几乎带着一种害怕错过的焦虑。我不认为体验应该是那样。"}, {"start_sec": 628, "type": "text", "speaker_id": "shinn", "section_id": "s2", "zh": "它应该是一种让人兴奋的新体验，所有能力收在一处，而且真的就可用。北极星正是我们大家都认为人工智能应有的样子、应为我们做的事，让我们能去做想做的、去探索想探索的。我们对「它该是什么样」并没有分歧，这很有意思。所以整条产品路线都朝那个愿景走。内部其实很少争吵，因为不只是我们想得多，是所有人都清楚它用起来该是什么感觉。那就是我们的北极星，从第一天起就在朝那里做。"}, {"start_sec": 666, "type": "text", "speaker_id": "senra", "section_id": "s2", "zh": "可那种挫败感到底从哪里来？"}, {"start_sec": 670, "type": "text", "speaker_id": "shinn", "section_id": "s2", "zh": "挫败来自很多地方。你在网上看到它能解决存在了三十年的未解数学题，可当你想让它发一封邮件，或想让它帮你更新驾照，却需要三十个不同的连接器，要把这些工作流接上，还得给它写特定的提示词。老实说，缺的就是社交智能，以及助理这一侧把事情真正连起来的能力。我觉得这种体验非常不够。"}, {"start_sec": 699, "type": "text", "speaker_id": "shinn", "section_id": "s2", "zh": "如果把这一切收成一体，用起来就像在跟另一个人说话呢？你说：我压力很大，要更新驾照，护照也过期了，诸如此类。它的回应不该又是一篇作文，而该是：好的，我知道了，你能不能把这两样信息给我？你给了，然后它就说：办好了。你看，这是完全不同的体验。"}, {"start_sec": 732, "type": "text", "speaker_id": "shinn", "section_id": "s2", "zh": "回到你前面的问题，我们花了很多时间想怎样让用户更轻松——不只是更容易，而是真的感觉压力被拿走了，甚至有一种安全感。我第一次用谷歌或其他搜索引擎时，几乎有一种「信息上的安全感」：任何人问我一个问题，我都能很快查到，或读一篇文章把自己补上，于是我有能力回答那些我原本不会的问题。"}, {"start_sec": 758, "type": "text", "speaker_id": "shinn", "section_id": "s2", "zh": "用 Instinct 时是同一种感觉，只是落在「采取行动」这一侧。网上任何我想做的事、任何我可能要承担的责任、任何需要在数字世界里解决的问题，都是那种感觉。它不是在信息查询这一侧，而是：把事情从头到尾做完，做完再告诉用户。不仅如此，还要往前看，想清楚用户接下来可能碰到的五到十个问题，先帮他们处理好。"}, {"start_sec": 780, "type": "text", "speaker_id": "senra", "section_id": "s3", "zh": "把「往前看」这一点再展开说说。"}, {"start_sec": 784, "type": "text", "speaker_id": "shinn", "section_id": "s3", "zh": "这取决于用户走到了旅程的哪一步。我们看到，用户几乎都沿着相近的轨迹推进，直到把生活里几乎所有东西的权限都交给 Instinct。不只是邮件和日历、日常在做的事，还有信用卡记录、银行账户——比如找出那些你已经不再使用的循环扣款，然后帮你取消。"}, {"start_sec": 808, "type": "text", "speaker_id": "senra", "section_id": "s3", "zh": "这类例子我见过非常多。他们还在接什么？"}, {"start_sec": 812, "type": "text", "speaker_id": "shinn", "section_id": "s3", "zh": "有些父母会把孩子的护照信息都交给它，因为他们要国际出行，让它从头到尾去办会省事很多。于是他们把孩子们的航班信息、证件、护照都存进去，还有不同的信用卡，公司的、个人的，几乎是一切。"}, {"start_sec": 835, "type": "text", "speaker_id": "shinn", "section_id": "s3", "zh": "当你拥有这么多信息，Instinct 能为用户做的事就非常多。回想大约两年前的 ChatGPT 世界，那时人工智能能用上的信息，老实说大概就是聊天记录：你在查什么、在写什么文章，几乎没有别的。所以 ChatGPT 要预测用户下一步想做什么、会冒出什么新问题，能力其实很差。"}, {"start_sec": 859, "type": "text", "speaker_id": "shinn", "section_id": "s3", "zh": "就算是谷歌，你每天都去搜，可它要预测「下一步是什么」「你下一个想解决的大问题是什么」，预测能力也非常低，因为它没有用户生活里其他那些领域的权限和信任。"}, {"start_sec": 876, "type": "text", "speaker_id": "shinn", "section_id": "s3", "zh": "而在 Instinct 这边，预测「下一步可能是什么」的能力非常高。不仅如此，当它做到了——发现一件用户自己还不知道的到期事项，通知对方，并帮着解决——就会建立起信任，用户接着会给得更多。于是形成一种很有意思的飞轮：提供价值，获得更多信息；再提供更多价值，再获得更多信息。"}, {"start_sec": 898, "type": "text", "speaker_id": "shinn", "section_id": "s3", "zh": "比如说你有一趟航班，明天必须出现在纽约。你也许会跟人工智能说，或去谷歌搜：我明天要到纽约，给我看看航班。然后它列出十趟，五趟是广告，另外五趟算相关结果。你再筛选，再自己把结账走完。"}, {"start_sec": 925, "type": "text", "speaker_id": "shinn", "section_id": "s3", "zh": "而在 Instinct 这边，它有你的日历、收件箱、信用卡信息、护照，还有你的已知旅行者编号，然后直接给你发一条短信：这是你的登机牌，早上 7 点会有车等你。你看到体验上的差别了吗？没有摩擦。"}, {"start_sec": 944, "type": "text", "speaker_id": "senra", "section_id": "s3", "zh": "没有摩擦。"}, {"start_sec": 944, "type": "text", "speaker_id": "shinn", "section_id": "s3", "zh": "对，没有摩擦。而且这是一个很好的飞轮：用户会感到这件事变得多么轻松，于是对 Instinct 的信任增加。当它再要更多信息，或用户自己想到哪些信息可能对它更有价值，就会更愿意分享。飞轮就这样一直转。"}, {"start_sec": 964, "type": "text", "speaker_id": "senra", "section_id": "s3", "zh": "好，所以在英格兰那次谈话里，你才会反复说「手感」，又反复说「信任」。信任之所以这么重要，是因为用户给你的信任越多，产品才会变得越好。"}, {"start_sec": 978, "type": "text", "speaker_id": "shinn", "section_id": "s3", "zh": "信任是 Instinct 里一切的核心。我不是只从「用户若信任它，参与度就会更高」这个层面说。我是说一直深入到核心，甚至 Instinct 未来的核心商业模式，全部建立在信任上。"}, {"start_sec": 994, "type": "text", "speaker_id": "shinn", "section_id": "s3", "zh": "从使用的顶层来说，用户把一些信息托付给 Instinct，它就必须配得上这份信任，并在使用这些数据时与用户保持一致，尤其是在购买商品的时候。"}, {"start_sec": 1011, "type": "text", "speaker_id": "shinn", "section_id": "s3", "zh": "你想一想，如果有一个个人助理，出去以后接受各品牌的竞价，让它优先推某些产品，回来却不做任何披露，直接对你说：我觉得该买这个，这是最好的。短期里，那个助理也许能从品牌那边赚到钱——是你付的——可一旦你发现，回到订机票的例子，你其实不能放心地把订票从头到尾交给它，因为说不定某家大航司多付了一笔钱，让它买了那一趟，结果贵了 200 美元，或舱位和你想要的不一样。于是你对这个助理的信任就没了。"}, {"start_sec": 1060, "type": "text", "speaker_id": "senra", "section_id": "s4", "zh": "那对你们的商业模式，你要怎么避免这件事？因为现在它是免费的，对吧？Instinct 是免费的。眼下你们不会做广告，对吧？"}, {"start_sec": 1066, "type": "text", "speaker_id": "senra", "section_id": "s4", "zh": "可现在有大量交易从 Instinct 上走过。大约两个月前你上过我朋友帕特里克·奥肖内西（Patrick O'Shaughnessy）的节目，我印象里你当时的交易额大概已经到了十亿美元量级。看起来赚钱的路径似乎是清楚的。可你要怎么避免这种激励错位？"}, {"start_sec": 1083, "type": "text", "speaker_id": "senra", "section_id": "s4", "zh": "比如说，我们要给你订机票，或要在亚马逊买这样东西。对人来说这很自然——激励决定我们周围的一切——你会想：我可以赚 5 美元，也可以赚 30 美元。然后在心里把那个多付钱的第二种选择，圆成「其实也对用户更好」，哪怕未必如此。你要怎么避免？"}, {"start_sec": 1108, "type": "text", "speaker_id": "shinn", "section_id": "s4", "zh": "顶层的回答是：我认为这不可能。你现在像是在问我，面对那些短期、甚至长期已经被证明有效的商业模式，你要怎样保持定力。广告是一种极其高效的赚钱方式，当今最大的公司已经证明了这一点。"}, {"start_sec": 1126, "type": "text", "speaker_id": "shinn", "section_id": "s4", "zh": "我认为不可能。还是拿订机票来说：如果 Instinct 以一种有偏、不符合你偏好、也不符合对你最好的方式，向某家航司买了票，你迟早会发现。然后你就不会再信任它，不再把这件事交给它，甚至不再把它用于所有场景。信任的缺失非常要紧。"}, {"start_sec": 1149, "type": "text", "speaker_id": "shinn", "section_id": "s4", "zh": "有一点是：我认为，今天这种广告模式，不可能在未来成为个人助理这类体验里可持续的东西。"}, {"start_sec": 1156, "type": "text", "speaker_id": "shinn", "section_id": "s4", "zh": "这听起来像是在自相矛盾：你说这种模式做不成，那机会不就变窄了吗？可我认为，这里有一个比今天所有已经存在的东西都更大的机会。"}, {"start_sec": 1173, "type": "text", "speaker_id": "shinn", "section_id": "s4", "zh": "你看现在世界上最大的那些平台，无论是市场还是搜索引擎，它们提供的价值是什么？消费者带着顶层意图来到平台，于是平台理解了用户的需求，再提供一个让供给方为这些需求竞价的平台。那些是当今最好、也最大的生意。"}, {"start_sec": 1192, "type": "text", "speaker_id": "shinn", "section_id": "s4", "zh": "再看 Instinct：你同样有一个握着顶层需求的平台。它可能在任何其他软件或平台之前，就知道你什么时候想买一样产品，或橱柜里哪一样东西快用完了。所以有顶层需求。"}, {"start_sec": 1212, "type": "text", "speaker_id": "shinn", "section_id": "s4", "zh": "如果你与用户百分之百对齐，你就拥有把这种需求履约的信任。这是今天任何地方都还不存在的东西。那样一个平台，不只拥有顶层需求信号、并能与供给市场匹配——单是这些，已经成就了当今一些最大的科技品牌——你还拥有与用户把需求从头到尾履行完毕的信任。"}, {"start_sec": 1237, "type": "text", "speaker_id": "senra", "section_id": "s5", "zh": "所以你是说，购买决定会从人手里拿走，因为他们太信任 Instinct 了。购买决定会从我转移到 Instinct。"}, {"start_sec": 1244, "type": "text", "speaker_id": "shinn", "section_id": "s5", "zh": "是的。比如，我看到这样一个世界：用户数字钱包里的大部分支出，都会经 Instinct 发生。你想，用户的牙膏快用完了，一件普通日用品。Instinct 会知道，而作为一个有用的助理，它就应该把这个问题给用户解决掉，而且方式要跟用户自己能做到的一样好，甚至更好。"}, {"start_sec": 1267, "type": "text", "speaker_id": "shinn", "section_id": "s5", "zh": "你会上网找最好的选项、最便宜的选项、运费最低或送得最快的选项，看用户在乎什么，然后把结账走完，再告诉用户。如果 Instinct 作为一个平台或一个智能体，对供给方说：我在找这种牙膏，把你们最好的拿出来。于是很多供给方分别说：我们两日达，我们一日达，这一款八五折，那一款还有别的福利。"}, {"start_sec": 1294, "type": "text", "speaker_id": "senra", "section_id": "s5", "zh": "可这里有多少是出自你，而不是出自用户？我理解你在描述的是：牙膏这个例子里，是 Instinct 在用户没有开口的情况下主动去做。对吗？"}, {"start_sec": 1306, "type": "text", "speaker_id": "shinn", "section_id": "s5", "zh": "对。这里的前提是：我只是拿牙膏当例子。假设用户和 Instinct 已经有一种共享的对齐——「这些补给不够了，请帮我买」。不一定是牙膏，可以是任何东西。当这些东西不够了，请帮我买，我大体相信你能做出和我一样好、甚至更好的决定。这不是用户一开始就有的状态，而是经过很长一段时间才演化出来的。"}, {"start_sec": 1331, "type": "text", "speaker_id": "senra", "section_id": "s5", "zh": "你正好说到一个点。我请过亚历山大·王（Alexander Wang）做节目，去之前当然先下载了 Muse，想先搞懂它。知道要请你来，我就开始用 Instinct。我当然也请过萨姆·奥特曼（Sam Altman），于是他们那些产品我也都用上了。这里有一种超前，真的非常惊人。"}, {"start_sec": 1348, "type": "text", "speaker_id": "senra", "section_id": "s5", "zh": "我记得大概是 Muse，记不清当时用的是哪一个。我还有另一档节目叫《Founders》，读历史企业家的传记，会做大量笔记，划很多线。我喜欢实体书，对纸书有一种浪漫的感情，对 Kindle 和 Audible 没有同样的感觉。所以更费事，但我还是读纸书。"}, {"start_sec": 1373, "type": "text", "speaker_id": "senra", "section_id": "s5", "zh": "要把纸书里的划线，放进我从 2018 年就开始积累的那个资料库，就得拍照或者手打。有一次我干脆换了办法，印象里是 Muse：我点进去，那是一本我在重读、大约五年前做过一期节目的书。我说，这是照片，帮我把这段转写成文字，好放进资料库。我其实只需要最上面一段，但页脚还能看到划线延伸下去，说明我划到了下一页。"}, {"start_sec": 1408, "type": "text", "speaker_id": "senra", "section_id": "s5", "zh": "它先把镜头里能看到的那一页给了我。大约十分钟后，它又说：顺便，我刚回听了你大约六年前做的那期节目——我甚至不知道它是怎么知道我做过这期的——然后把你缺的后半段补上了，就是你在上一期里读过的那些。"}, {"start_sec": 1426, "type": "text", "speaker_id": "senra", "section_id": "s5", "zh": "人类助理甚至不会想到去做这个。所以这就是超前。我甚至不太喜欢你们所有人都把这叫做「个人助理」，因为这里正在发生的事，比即便是很优秀的助理会想到的还要多，而且他们也不可能那么快——绝不可能在五分钟或不管实际是多久里做到。这种超前让我非常感兴趣。"}, {"start_sec": 1448, "type": "text", "speaker_id": "shinn", "section_id": "s5", "zh": "我认为超前是一个重要杠杆，但我们仍然把重点放在：不要把「多会猜下一步」这种新鲜感当成主要卖点。消费者并不关心一个模型能把下一步头脑风暴得多新奇，他们关心的是：这件事有多可理解？用户心里那套「这种效率或这种帮忙该是什么感觉」是什么？"}, {"start_sec": 1473, "type": "text", "speaker_id": "shinn", "section_id": "s5", "zh": "我较少去想「超前」这个词，而更多去想 Instinct 如何让用户感到安全——比如一个截止日期就要到了，而他们自己还不知道。这就是超前在解决的一类问题：我知道这件事要来了，我先通知你。于是用户会有一种安心：如果有什么重要的事要发生，我大概会被提醒。"}, {"start_sec": 1490, "type": "text", "speaker_id": "shinn", "section_id": "s5", "zh": "我更愿意把关于效率的讨论，拉回到我们想在用户心里建立的这些信任感：截止日期不会漏掉；你正要买一样东西之前，如果有更好的选择，而 Instinct 又处在能迅速做完功课的位置上，就能让用户做出更好的决定，或找到同样的商品、但更便宜、送得更快。这些才是真正能交付给用户的机会。"}, {"start_sec": 1522, "type": "ad_omitted", "section_id": "s5", "ad_brand": "AppLovin"}, {"start_sec": 1585, "type": "text", "speaker_id": "senra", "section_id": "s6", "zh": "那再多讲讲你认为商业模式会是什么。仍然只是平台上发生的所有交易、所有商务的抽成吗？"}, {"start_sec": 1594, "type": "text", "speaker_id": "shinn", "section_id": "s6", "zh": "短期里，我们有一些办法，为平台上正在发生的事变现，而且仍然与用户、与用户需要的东西保持百分之百对齐。"}, {"start_sec": 1604, "type": "text", "speaker_id": "senra", "section_id": "s6", "zh": "为什么说那是短期的？因为你认为有一个大得多的机会？你能把那个说清楚吗？"}, {"start_sec": 1608, "type": "text", "speaker_id": "shinn", "section_id": "s6", "zh": "可以。先把短期讲完：短期里，平台上全部交易额中，有 50% 是旅行。"}, {"start_sec": 1616, "type": "text", "speaker_id": "senra", "section_id": "s6", "zh": "这是大家都知道的。旅行上有大量抽成和佣金，所以能赚很多钱。"}, {"start_sec": 1621, "type": "text", "speaker_id": "shinn", "section_id": "s6", "zh": "是的。单是这一块，就已经有相当多的支付从平台上走过。无论是付给不同朋友的款项，还是余额——用户现在可以用我们的余额产品，把一笔余额存放在 Instinct 上，供它支用。"}, {"start_sec": 1636, "type": "text", "speaker_id": "senra", "section_id": "s6", "zh": "你们还因此赚利息，还有沉淀资金和其他空间。那长期的那件事是什么？"}, {"start_sec": 1645, "type": "text", "speaker_id": "shinn", "section_id": "s6", "zh": "回到我刚才说的信任。我看到一个平台，第一次不同于那些多少在向用户做广告的搜索引擎和市场：它与用户百分之百对齐，拿的是同样的顶层需求信号，再加上把需求从头到尾履约的信任。它会成为所有数字交易发生其上的新平台。"}, {"start_sec": 1670, "type": "text", "speaker_id": "shinn", "section_id": "s6", "zh": "那意味着：不再是用户往搜索引擎里打「我需要牙膏，请给我十个选项」，其中五个还是广告；而是 Instinct 知道用户需要牙膏，去找当前最好的选项，几乎是在发出信号：我们需要这个，我必须为用户找到最好的，然后交易发生在这个平台上。"}, {"start_sec": 1693, "type": "text", "speaker_id": "shinn", "section_id": "s6", "zh": "来自 Instinct 的顶层信号、顶层需求，加上履约的信任，再加上一个非常庞大的供给网络。传统供给方会说：我以前在别处服务，以前通过谷歌、TikTok、Instagram 或别的平台做营销，现在我在这里讲清楚产品的价值、你为什么该买。Instinct 与用户百分之百对齐，代用户决定什么才真正最好，然后把需求履行完毕。"}, {"start_sec": 1724, "type": "text", "speaker_id": "shinn", "section_id": "s6", "zh": "我认为，那样一个平台可能比今天任何已经存在的平台都更大。所以你问我们为什么现在免费提供产品：无论订阅能赚多少，无论接受那些想把产品排得更前的品牌所给的高偏好交易能赚多少，我都觉得有一个比这些都更大的未来平台。我们不想在能够交出那个平台之前，先走任何会侵蚀与用户之间信任的「单向门」。"}, {"start_sec": 1755, "type": "text", "speaker_id": "shinn", "section_id": "s6", "zh": "你大概能看到我现在在跑的策略：我们迄今已经融到相当多的资金，这样就能提供对所有用户都负担得起的体验，让他们看到这种体验可能是什么样，并尽量为用户创造价值。等到有一天，我们拥有足够强的平台和分发，就能推出这样一个平台——它完全不是对抗性的，与用户百分之百对齐，却比今天任何机会都更大。"}, {"start_sec": 1783, "type": "text", "speaker_id": "senra", "section_id": "s6", "zh": "你听过「共享的规模经济」（scale economies shared）这个说法吗？"}, {"start_sec": 1787, "type": "text", "speaker_id": "shinn", "section_id": "s6", "zh": "听过。"}, {"start_sec": 1787, "type": "text", "speaker_id": "senra", "section_id": "s6", "zh": "好。精确地说，你正在做的就是这个。"}, {"start_sec": 1788, "type": "text", "speaker_id": "shinn", "section_id": "s6", "zh": "是的。"}, {"start_sec": 1788, "type": "text", "speaker_id": "senra", "section_id": "s6", "zh": "我脑子里立刻想到的就是这个。有个人你大概不认识，叫尼克·斯利普（Nick Sleep），做过一个叫 Nomad Partnership 的合伙基金。他的投资信一度并不公开，是私下流传的，我当时会拿到一些近乎「黑市」的 PDF 副本。"}, {"start_sec": 1802, "type": "text", "speaker_id": "senra", "section_id": "s6", "zh": "后来我刚和他待过一段时间，因为他是我另一档节目《Founders》的听众。他写了很多这方面的内容，凭这个想法大约十年里为投资者赚回了数十亿美元，可以一直追溯到亨利·福特（Henry Ford）那类最有力量、最耐久的商业模式。"}, {"start_sec": 1818, "type": "text", "speaker_id": "senra", "section_id": "s6", "zh": "我跟你提这个，是因为 Stripe Press 已经说动他把这些曾经只能在网上私下传阅的信件结集出版，我估计这本书还有几周就要出来。如果你真能做成，去读一读、把他对你正在做的这件事的想法下载下来，会非常有力量。"}, {"start_sec": 1837, "type": "text", "speaker_id": "shinn", "section_id": "s6", "zh": "是的。我认为它会成为世界上最大的平台，当然是最大的数字平台。但这需要——我也可能说错——我认为它需要一个免费产品，也需要好到能够改变用户行为的体验。如果你同意这样的看法：用户行为的改变，会在下游决定底层市场长什么样，或新的互联网长什么样，那这正是我们现在正在朝向建设的东西。"}, {"start_sec": 1859, "type": "text", "speaker_id": "senra", "section_id": "s6", "zh": "彼得·蒂尔（Peter Thiel）的《从0到1》里有一句非常好。我觉得有意思的是，硅谷人人都读过这本书，却常漏掉其中最重要的一部分。他说，硅谷科技人的问题是：他们为了增长过度优化，牺牲的是持久性。科技公司的利润往往在几十年之后才出现。他们会这样做，是因为增长可衡量，持久性不可衡量。但你绝不应该用短期增长去惩罚未来的持久性。"}, {"start_sec": 1893, "type": "text", "speaker_id": "senra", "section_id": "s6", "zh": "我觉得这一点非常重要。因为这些东西陷得越深——我自己也在不断地用，它们是自 ChatGPT 以来对我来说最有意思的产品——我所有的输入现在都在进入它们，从 Claude 或 ChatGPT 转过来。ChatGPT 和 Dot 是绑在一起的，Dot 其实非常有用，它给我很多特别有帮助的建议，因为它掌握着我很长的一段历史。"}, {"start_sec": 1917, "type": "text", "speaker_id": "senra", "section_id": "s6", "zh": "但它们仍是最让我兴奋的产品。你想一想，如果我这样天天用上五年，它们能怎样帮我、对我了解多少、能为我做多少。那会是另一种上下文：一种持续多年的工作关系。我大概已经算平台上用得比较久的用户之一了，可我也就用了几个月。"}, {"start_sec": 1933, "type": "text", "speaker_id": "senra", "section_id": "s6", "zh": "那么，当它不只与你共事几个月，而是几年、几十年——如果有这个机会的话——会是什么样子？"}, {"start_sec": 1940, "type": "text", "speaker_id": "senra", "section_id": "s7", "zh": "几乎会出一种像超感官知觉一样的默契。"}, {"start_sec": 1942, "type": "text", "speaker_id": "senra", "section_id": "s7", "zh": "Mr. Beast 是世界上最大的创作者，我们大概两周后会播出和他的一集。这里有一个有意思的对照，就是：如果你和 Instinct 一直长期共事。他有一个负责运营的人，我记得好像叫泰勒（Tyler），我们是几个月前拍的那次谈话。他说，我跟泰勒一起工作太久了，片场运营都是他在跑，我们之间有一种心智上的融合，他用的说法是「瓦肯精神融合」（Vulcan mind-meld）。"}, {"start_sec": 1964, "type": "text", "speaker_id": "senra", "section_id": "s7", "zh": "他说：我一到片场，不用开口，他已经知道了。我会想，这盏灯为什么在这儿？他会说，我把灯放在这儿，是因为我们往这边拍，下午三点阳光会从那边过来。他们可以不说话就完成沟通。"}, {"start_sec": 1979, "type": "text", "speaker_id": "senra", "section_id": "s7", "zh": "查理·芒格（Charlie Munger）去世前，我曾去他家吃饭。他告诉我的事情里，最让我意外的一件是：我问他，你和沃伦·巴菲特（Warren Buffett）多久谈一次？他说，从来不谈。我问为什么。他说，因为我们曾经每天一聊就是几个小时。沃伦现在就像拿起电话要打给我，却已经知道我要说什么。那是人与人之间的连接。"}, {"start_sec": 2001, "type": "text", "speaker_id": "senra", "section_id": "s7", "zh": "如果你这件事做对了，你会和用户建立同样的连接，价值会非常大。那种信任，几乎是我们甚至不必再沟通。这又回到超前。我知道你说超前不是你们的主要重点，可对我这个使用者来说，它是最让我惊叹的那一点。"}, {"start_sec": 2019, "type": "text", "speaker_id": "shinn", "section_id": "s7", "zh": "是的，我认为这个机会非常令人兴奋。你刚才是在把它比作两个已经共事很久的人。但我觉得，会是那种体验，甚至更强，因为你配对的是一个随时能扫遍整个互联网的东西，再加上多年、乃至可能数十年的共事数据。"}, {"start_sec": 2040, "type": "text", "speaker_id": "senra", "section_id": "s7", "zh": "就用我刚才录入书中划线的例子：人不可能动得那么快，简直不可思议。我特别兴奋，这也是我想和你谈的原因之一。"}, {"start_sec": 2049, "type": "text", "speaker_id": "senra", "section_id": "s7", "zh": "通常——我想你也了解这档节目——我一般不做创业公司这类访问。已经有很多别的播客在做创业公司，我没那么感兴趣。我更喜欢通常已经有几十年经验的人，时间是最好的过滤器。可英格兰那次谈话之后，我觉得我们应该谈一谈。"}, {"start_sec": 2066, "type": "text", "speaker_id": "senra", "section_id": "s7", "zh": "我们有过一次很特别的经历。我和尼尔（Neil）一起办过那场活动，尼尔是你最早的投资人之一。我和你当时就在跟他们一起。其实我们现在就是在旧金山尼尔的办公室拍摄，是他跟我说：你一定要去和诺亚聊聊。"}, {"start_sec": 2079, "type": "text", "speaker_id": "senra", "section_id": "s7", "zh": "第二天我们又在一个房间里待了大约三个小时：我、你、吉米·艾奥文（Jimmy Iovine）、Ramp 的卡里姆（Kareem）、帕特里克·奥肖内西，还有一位我们不能说出名字的人，以及一两位移位创始人。可以想见，你至少比在场的人年轻二十岁，却撑住了三个小时，面对一群人想弄清楚你在做什么、你怎么想产品。"}, {"start_sec": 2103, "type": "text", "speaker_id": "senra", "section_id": "s7", "zh": "出来之后，我对你这个人印象非常深。我想说的是，这就是我为什么想和你谈、为什么请你上节目：一是我喜欢你们正在做的产品；二是，像你这个年纪，能扛住一群非常有经验的科技创业者连番追问，并且呈现得很好，是很不寻常的。"}, {"start_sec": 2126, "type": "text", "speaker_id": "shinn", "section_id": "s7", "zh": "我们并不是在处理非常复杂的题目。我们是在做一款早该存在的产品，一种大家已经等了很久的用户体验。现在是做这件事的正确时机，我背后也有很好的支持，能够去探索它。我们对用户的承诺极其简单：将永远与你百分之百对齐。"}, {"start_sec": 2148, "type": "text", "speaker_id": "shinn", "section_id": "s7", "zh": "如果我们没有你的信任，我们就没有生意。所以我觉得，我们只是在处理非常简单的事情。"}, {"start_sec": 2148, "type": "text", "speaker_id": "shinn", "section_id": "s8", "zh": "那所谓的「新互联网」是什么？我的意思是，我认为数字交互的未来会急剧改变。你看那些真正投入进去、信任它去处理生活中大部分事务的用户，他们使用 Instinct 的体验。我看到这样一个世界：用户不再使用应用，也不再使用网站。"}, {"start_sec": 2173, "type": "text", "speaker_id": "shinn", "section_id": "s8", "zh": "跟互联网交互的那种方式——坐到电脑前，打开浏览器或打开一个应用，再一层层点击才能到达某处——你想我们真正在做什么？不过是把信息从一处移到另一处，或者在查找信息。你要么在查信息，要么在做一件事，把一些比特移到别处，也就是在采取行动。"}, {"start_sec": 2196, "type": "text", "speaker_id": "shinn", "section_id": "s8", "zh": "到目前为止，旧互联网就是：你有这些电脑、这些浏览器、这些应用、这些网站，这是你能够完成那些行动的方式。而我认为未来会是：你有问题，就已经能在 Instinct 里看到这一点，去问 Instinct。它的工作就是给你一个你信任的、建立在正确信息上的好结果。那只是信息查询。"}, {"start_sec": 2222, "type": "text", "speaker_id": "shinn", "section_id": "s8", "zh": "然后是在互联网上采取任何行动，Instinct 也应该替你去做。我们已经看到用户在通过 Instinct 完成这些请求。再回到我前面举过的航班例子：这是你的登机牌，明天早上 7 点会有车等你。我会扫描互联网，确认你的航班没有延误，天气变化也不会造成延误。这中间，用户有哪一步是在打开网站或应用去值机、去查信息？没有。"}, {"start_sec": 2253, "type": "text", "speaker_id": "shinn", "section_id": "s8", "zh": "所以，如果 Instinct 把自己的工作做对了，我认为会有一个世界：除了娱乐之类的事情，用户不再使用网站，也不再使用应用。社交娱乐是例外。"}, {"start_sec": 2267, "type": "text", "speaker_id": "senra", "section_id": "s8", "zh": "对。你对 Instinct 说，去帮我刷 Instagram 上好友的动态吧。那不会发生。"}, {"start_sec": 2274, "type": "text", "speaker_id": "shinn", "section_id": "s8", "zh": "没错。我认为社交娱乐，以及那些你其实想自己花时间的领域，不会是那样。好，先别让我开始谈娱乐。"}, {"start_sec": 2283, "type": "text", "speaker_id": "senra", "section_id": "s8", "zh": "不，我们正好要谈。你说。"}, {"start_sec": 2287, "type": "text", "speaker_id": "shinn", "section_id": "s8", "zh": "我认为 Instinct 有机会交付的，不只是超前、不只是把任务做完、不只是回答问题，还有一种近乎全新的创造性体验。我特别想强调的是：Instinct 怎样让你的生活更有创造性、更有野心，怎样让你去追那些从前做不到、甚至想都没想过要去追的新主意。"}, {"start_sec": 2311, "type": "text", "speaker_id": "shinn", "section_id": "s8", "zh": "我们在购物里已经看到这一点。你可以说，现有的购物体验已经相当好，很好玩，你可以浏览不同选项，去不同网站，发现只剩一件、并且能自己抢到，几乎会有一种喜悦。我们也在做一些新的体验，比如新的实时交互：你跟它说，我在这一类里找东西，它给你看一千个选项。你说，不太对。"}, {"start_sec": 2338, "type": "text", "speaker_id": "shinn", "section_id": "s8", "zh": "它再按你别的偏好，又给你一千个选项。你说，还是不太对。再看这幅画，这里有一些我很喜欢的配色，我想沿着这个方向找。好，又是一千个选项。规划旅行也是一样。"}, {"start_sec": 2352, "type": "text", "speaker_id": "shinn", "section_id": "s8", "zh": "那样的体验会很好玩：你说，我想找一个在海边的地方，希望在某段天气里是晴朗的，地形要是这样，因为我爱徒步，也喜欢这类活动。然后它扫遍全球，找出所有可能，给你看五百个很棒的选项，也许再给三个首选。"}, {"start_sec": 2367, "type": "text", "speaker_id": "senra", "section_id": "s8", "zh": "等一下，我不要五百个选项。你在说什么？"}, {"start_sec": 2375, "type": "text", "speaker_id": "shinn", "section_id": "s8", "zh": "我认为这里有一个娱乐的机会。"}, {"start_sec": 2375, "type": "text", "speaker_id": "senra", "section_id": "s8", "zh": "娱乐是从这儿说起来的？"}, {"start_sec": 2379, "type": "text", "speaker_id": "shinn", "section_id": "s8", "zh": "我觉得翻看不同选项其实会相当有趣。如果你不喜欢，就调整偏好，再看另一批。也不一定针对你。对你，它会学习。你第一次发消息说：别给我五百个，给我一个。它就会记住。"}, {"start_sec": 2394, "type": "text", "speaker_id": "senra", "section_id": "s8", "zh": "它大概会想：这人是个微管理狂，太难搞了。"}, {"start_sec": 2398, "type": "text", "speaker_id": "shinn", "section_id": "s8", "zh": "人各有所好，你喜欢怎样都行。它下次就会按你的方式调整。"}, {"start_sec": 2403, "type": "text", "speaker_id": "senra", "section_id": "s8", "zh": "我还以为你接下来要说，我们要在里面做媒体什么的。我心里已经在想：你离播客远一点，给我安静点。"}, {"start_sec": 2412, "type": "ad_omitted", "section_id": "s8", "ad_brand": "Deel"}, {"start_sec": 2485, "type": "text", "speaker_id": "senra", "section_id": "s9", "zh": "我想谈一件我们重录之前就在聊、我觉得非常有意思的事。因为在这一类的主流个人助理里，你是唯一一个目前仍是邀请制的，而你对这件事现在为什么有价值，有一些很有意思的看法。你能不能把你的想法完整讲一遍：Instinct 现在为什么仍是邀请制？"}, {"start_sec": 2509, "type": "text", "speaker_id": "senra", "section_id": "s9", "zh": "然后我想做的是，我会向你要一个链接，放在下面的展示备注里。任何在听、还没用过 Instinct、又喜欢你刚才所讲的人，我们都向他们开放，可以吗？"}, {"start_sec": 2521, "type": "text", "speaker_id": "shinn", "section_id": "s9", "zh": "当然可以。"}, {"start_sec": 2521, "type": "text", "speaker_id": "senra", "section_id": "s9", "zh": "好。那就讲讲，为什么邀请制有意思，或为什么重要。"}, {"start_sec": 2525, "type": "text", "speaker_id": "shinn", "section_id": "s9", "zh": "你想一想，加入一个邀请制产品，背后的叙事是什么。具体到 Instinct，是每名用户有 10 个邀请名额，10 个可以送给别人的终身名额。Instinct 上超过 90% 的用户，都是经某个人的邀请进来的，来自一位密友或一位家人。"}, {"start_sec": 2541, "type": "text", "speaker_id": "shinn", "section_id": "s9", "zh": "我认为这其实是 Instinct 最容易被误解的动态之一：它并不是一种只在硅谷工程师之间分享的、科技圈专属产品。即便你是硅谷的工程师，拿到了 Instinct 的使用权，你有 10 个名额，你也不会把它们送给组里另外九个工程师。你会把它们留着。我们在行为里看到了这一点。你会把它们留给家人、留给密友，而且多数时候，那些人并不在这个行业里。尤其是家人，你可能会给配偶、给较大的孩子、给父母。"}, {"start_sec": 2580, "type": "text", "speaker_id": "shinn", "section_id": "s9", "zh": "你不会随手就送出去。你给的是十个宝贵名额之一，所以你会告诉对方：我在用这个，你该试试，我一直在用它做这些事。其次，如果两天内对方还没弄懂，他们可能会给邀请人发消息：你介绍的那个助理，我不太会用，你还在用它试哪些事？于是几乎形成一种高度个人化的、近乎白手套式的上手，每一个经邀请进来的用户都是这样。"}, {"start_sec": 2602, "type": "text", "speaker_id": "shinn", "section_id": "s9", "zh": "这里还有选择偏差：进来的人，是那些在要一个名额的人，或至少对自己进来要做什么有某种意图。所以我们看到的使用数据和参与数据，与市场上其他个人助理非常不同，因为用户带着很强的信号进来；而他们若没弄懂，会去找那个把自己宝贵名额送给他们的人，问对方是怎么用的。这是我们想优先保证的：高意图、愿意给它一个机会的用户。数据也说明了这一点，我们的使用数据相当好。"}, {"start_sec": 2643, "type": "text", "speaker_id": "senra", "section_id": "s9", "zh": "你怎么比较那里正在发生的事？你刚才也说了：你面对的是一个你信任的人，他们的名额有限，所以我会觉得自己被选中了。诺亚把十个名额之一给了我，这件事显然很重要，我不想随便浪费。和那些满街都是广告、有人跳进来很快看一眼、没有立刻得到价值就离开的产品相比，你觉得这种互动的心理是什么？"}, {"start_sec": 2668, "type": "text", "speaker_id": "shinn", "section_id": "s9", "zh": "是的，那里有一个非常细的差别。用户不是像面对大多数消费产品那样进来：我到处看到广告，名字打得很响，好吧，我试一下，我给你两分钟；如果不能很快提供价值，我就流失，因为这不是一个好产品，或者是他们的错——宣传得那么凶，却给不出好的上手体验。"}, {"start_sec": 2692, "type": "text", "speaker_id": "shinn", "section_id": "s9", "zh": "而 Instinct 的体验是：我的家人、我信任的朋友或我的配偶给了我一个名额，而且是十个之一，所以对那个人来说它是宝贵的。我很感激能有机会去试，我会试上几天。这是一种意图高得多的上手。用户不是因为到处听到这个名字、到处看到广告才进来，而是因为有人告诉他们：我在用它跟进自己的健身目标、记录每一餐；或者，我刚从一趟旅行回来，是在 Instinct 上规划的，它真的帮我探索了这些新体验，你下次出行一定要试试。"}, {"start_sec": 2733, "type": "text", "speaker_id": "shinn", "section_id": "s9", "zh": "你看到这两种上手体验的差别了。然后这会反映到数据上：他们给它一个更公平的机会，在接下来几周里找到价值，使用量继续增加，最后再把它送给下一个人，形成连锁反应。不要误会，我完全能想像，如果做成全面开放的产品，增长会是什么样。可即便在这种邀请制网络里，我们发现体验如此不同，人们就是在分享，而且不只是在美国，不只是在沿海城市，到处都是。"}, {"start_sec": 2766, "type": "text", "speaker_id": "senra", "section_id": "s9", "zh": "怎样才会让你把它开放成任何人都能注册、不必再被邀请才能上这个平台？"}, {"start_sec": 2774, "type": "text", "speaker_id": "shinn", "section_id": "s9", "zh": "如果出现了真正的需要。比如说增长在放缓；或者很多人来到网站，写信给我们说想要使用权，却没法从别人那里拿到；又或者，经邀请进来的人和不是经邀请进来的人，参与度已经变得基本上一样，那我们会那样做。可我喜欢高意图用户带着病毒式增长进来这个想法。我觉得我们没有必要。"}, {"start_sec": 2800, "type": "text", "speaker_id": "senra", "section_id": "s9", "zh": "你为什么选 10 个名额？这个数字有什么特别吗？"}, {"start_sec": 2800, "type": "text", "speaker_id": "shinn", "section_id": "s9", "zh": "其实我们一开始是五个。后来发现一种近乎负面的行为：他们把自己的名额保护得有点太紧了。你想，如果你向别人要五个里的一个，那是一个非常非常小的圈子。"}, {"start_sec": 2820, "type": "text", "speaker_id": "shinn", "section_id": "s9", "zh": "所以我觉得 10 这个数字，说实话有一点任意，但 10 感觉是对的数量：你仍然可以给几位密友，他们不一定是家人。多数家庭是四到五口人，这已经占掉你的邀请名单，但它也给了你把名额送给家人以外的人的机会。"}, {"start_sec": 2839, "type": "text", "speaker_id": "senra", "section_id": "s9", "zh": "这是我们今天过来的路上也在谈的。我看到科技推特上很多人觉得增长真的在放缓，这类说法——尤其如果是不实的——传播得非常快。我就问你：你的增长是不是出问题了？你说不是，恰恰相反，我们做得非常好。你能不能谈谈它现在增长得有多快，到底在发生什么？"}, {"start_sec": 2860, "type": "text", "speaker_id": "shinn", "section_id": "s9", "zh": "这其实非常及时。我们一个新的情况是：除了用户基数以非常猛的速度日复一日地复利、稳定增长之外，我们还发现了一些真正病毒式、甚至超出病毒式的增长口袋——在某些地区、某些社群，用户数几乎每天都在翻倍。"}, {"start_sec": 2881, "type": "text", "speaker_id": "shinn", "section_id": "s9", "zh": "我记得最近比如澳大利亚、法国、沙特阿拉伯、巴西，有许多这样的地区或社群；哪怕是美国的教师，或美国东北部的护士，都是我们看到的那种极度病毒式增长的口袋。这是我们最新发现的情况。"}, {"start_sec": 2904, "type": "text", "speaker_id": "shinn", "section_id": "s9", "zh": "所以我们接受这种非常自然的增长。到目前为止，我们在营销上没花过钱。这是我做过的第二个、也是目前仅有的一个播客。我们几乎没有把产品向外推。再强调一次前面的观点：我们希望进来的每一个用户都有极高的意图，愿意给 Instinct 一个机会。除非我们看到这在阻碍增长，或在不自然地放慢增长，否则就这样。说实在的，我们目前反而是在吃力地支撑这种病毒式增长，无论是更快地把更多算力上线，还是虚拟机、浏览器和其他基础设施。"}, {"start_sec": 2944, "type": "text", "speaker_id": "senra", "section_id": "s10", "zh": "正好谈这个。大家都看到埃隆（Elon）的那些评论，说 Grok 烧了太多钱，他不得不加上这些限制。于是就有人想：如果 Grok 都这样，Instinct 岂不是一台烧钱机器。问题是什么呢？我是说，你在烧多少钱？你愿意分享到什么程度都可以，但你们是不是还得不断再融几百亿美元？你觉得这件事实际会怎样？"}, {"start_sec": 2969, "type": "text", "speaker_id": "shinn", "section_id": "s10", "zh": "我分两点来回答。"}, {"start_sec": 2971, "type": "text", "speaker_id": "senra", "section_id": "s10", "zh": "能说多少说多少。我知道你们是在下很大的棋，这是世界上竞争最激烈的环境，所以你不能把一切都透露出来。可很多人对你们得烧多少钱非常感兴趣。"}, {"start_sec": 2982, "type": "text", "speaker_id": "shinn", "section_id": "s10", "zh": "这一点我可以相当坦白。一个角度是：我们的服务成本正在大幅下降。我说的是每三个月大约降 10 倍，而且质量没有回退，产品上的参与度没有回退，我们衡量信任的那些指标也没有回退，比如绑定信用卡、完成一笔购买、或每天的使用。"}, {"start_sec": 3005, "type": "text", "speaker_id": "shinn", "section_id": "s10", "zh": "成本曲线下降得非常快。我认为，从现在起 12 到 18 个月后，服务一个个人助理的成本会低到几乎可以忽略。我知道这是一款能在后台运行的主动式智能体产品，会消耗相当多的 token，会做电脑使用，会用到虚拟机、浏览器和所有这些工具；可因为服务成本在急剧下降，有非常多因素可以帮助优化。"}, {"start_sec": 3028, "type": "text", "speaker_id": "shinn", "section_id": "s10", "zh": "比如说，把这些需要在几分钟而不是几秒钟内完成的主动式工作极度批量处理；再想怎样把 GPU 用到最满，以便在某些区域优先吞吐而不是延迟，同时又不让用户体验回退。这里的优化空间非常大。所以我会说，服务成本下降得非常快。"}, {"start_sec": 3053, "type": "text", "speaker_id": "shinn", "section_id": "s10", "zh": "真正关键的是曲线下的那块面积。如果说我们现在还在这里，并且正在快速逼近几乎为零，那重要的就是那块面积。再诚实一点看市场所在的位置：我认为，等到一年后或两年后、服务成本已经可以忽略的时候再去做分发，可能稍晚了。我认为到那个时候，一些早期赢家就会定下来。"}, {"start_sec": 3076, "type": "text", "speaker_id": "senra", "section_id": "s11", "zh": "你能解释一下，为什么你这么看吗？"}, {"start_sec": 3078, "type": "text", "speaker_id": "shinn", "section_id": "s11", "zh": "我对市场的理解是：一种简单的看法是，你有一款参与度很高、留存很高、流失很低的产品，看起来就像一个圈地机会。我觉得这是一种非常表层的市场解读。我认为，和世界上任何其他产品品类一样，赢的是最好的产品和最好的品牌。"}, {"start_sec": 3094, "type": "text", "speaker_id": "shinn", "section_id": "s11", "zh": "我们其实只有两份工作：做出一个用户信任、值得仰望、有向往感、有创造性的品牌；再做出一款又快、又值得信赖、性能好、质量极高的产品。我认为长期来看，最好的产品会赢。短期里，它看起来也许像圈地，所以你会看到我们的一些竞争对手在顶层广告上花很多钱，牺牲的是参与度或留存，只为了先占地盘。但我认为那只是短期动态。"}, {"start_sec": 3128, "type": "text", "speaker_id": "shinn", "section_id": "s11", "zh": "如果拿 Apple Music 和 Spotify 来说：你是 Spotify，产品非常好，可面对苹果的服务捆绑和巨大的分发，你好像做什么都没用。可你也看到，尤其在某些人群里，随着时间推移，Spotify 仍然有非常好的产品，加上很好的社交功能，几乎还有一种社交信誉，于是你看到用户从 Apple Music 迁到 Spotify。"}, {"start_sec": 3154, "type": "text", "speaker_id": "shinn", "section_id": "s11", "zh": "你想一想，音乐、这些流媒体账户，本身就是留存极高的产品，你对它们已经太了解了，按理说很难更换。没错。可即便在那种产品形态下，你仍然看到最好的产品会赢，仍然看到用户在迁移。所以我认为，这里的增长故事会分两个阶段：一是短期里最初的圈地机会，然后最好的产品会随时间胜出，最好的品牌会随时间胜出。"}, {"start_sec": 3180, "type": "text", "speaker_id": "shinn", "section_id": "s11", "zh": "正因为如此，我们不愿在品牌质量上妥协，把品牌做成对用户过于促销的样子。我们不想看起来像在做推销，像在求人来用。我们希望用户体验自己说话，希望自然增长真正自己说话。在合作机会上，在我们与各品牌的互动上，我们也经常为了保住与用户百分之百的对齐，而牺牲短期机会。"}, {"start_sec": 3214, "type": "text", "speaker_id": "senra", "section_id": "s11", "zh": "这就是为什么我觉得我们第一次的谈话那么重要。因为有人会觉得这是一套玄乎的空话，什么「感觉」啊。我跟丹尼尔·埃克（Daniel Ek）很熟，他是我最亲近的朋友之一。我跟他、也跟吉米·艾奥文谈过这场「战争」。"}, {"start_sec": 3229, "type": "text", "speaker_id": "senra", "section_id": "s11", "zh": "因为艾奥文当时发誓一般。那时苹果买下了他们，买下了 Beats 耳机，也买下了 Beats 的流媒体——那是吉米从别人手里买来的，后来被改造成了 Apple Music。他说，现在我背后有这么大的一家公司。当时据丹尼尔和吉米告诉我，Spotify 大概只有 700 万付费会员。他说，我们资源多这么多，那只是欧洲一个小国家里的小公司，我们会把他们打趴下。"}, {"start_sec": 3253, "type": "text", "speaker_id": "senra", "section_id": "s11", "zh": "丹尼尔当时的观点是：听着，我不知道这件事最后会怎样。我只知道，我们会比他们更在乎音乐。他们在乎的是手机，是 AirPods，是他们正在做的所有其他东西和电脑。我们只有这一件事，我们更在乎。你告诉我，你用 Spotify 和用 Apple Music 的时候，能不能感到那种差别——你能感到，在与产品互动的另一端，创作者是不是真的在乎。"}, {"start_sec": 3279, "type": "text", "speaker_id": "senra", "section_id": "s11", "zh": "这就是为什么我觉得你把这一点抓得很准，而且很不寻常。史蒂夫·乔布斯在你这个年纪就有那种想法：要做出极其出色的产品，我希望它用起来感觉极好，我希望使用时自己也感觉极好。你有这个。至于你能不能赢，我不知道，你做的是一件非常疯狂的事。"}, {"start_sec": 3291, "type": "text", "speaker_id": "senra", "section_id": "s12", "zh": "不过有一个问题：这些其他的大公司，一定都在找你、想买下你们，对吧？"}, {"start_sec": 3299, "type": "text", "speaker_id": "shinn", "section_id": "s12", "zh": "是的。"}, {"start_sec": 3303, "type": "text", "speaker_id": "senra", "section_id": "s12", "zh": "好。到目前为止，你回绝了多少个收购报价？"}, {"start_sec": 3306, "type": "text", "speaker_id": "shinn", "section_id": "s12", "zh": "我认为，几乎每家大型科技公司都想要一款真正好用、被用户喜爱的个人助理产品，以及一支主要精力都放在、并且在文化上非常专注于做出极致用户体验的团队。所以有人感兴趣，其实很说得通。"}, {"start_sec": 3323, "type": "text", "speaker_id": "shinn", "section_id": "s12", "zh": "我的看法是：我们面前的这个机会太大了。我不是在谈财务，我谈的是影响，以及有机会做出一款可能被地球上每个有互联网连接的人使用的产品，去打磨一种与用户百分之百对齐的体验，连核心商业模式也与用户百分之百对齐。你想一想贯穿整个平台的信任。我觉得这个机会大到别人并不拥有——他们还有需要保护的既有商业模式，还有必须在非常短的时间里拿出收入的要求。"}, {"start_sec": 3363, "type": "text", "speaker_id": "shinn", "section_id": "s12", "zh": "另外，作为一名程序员、一个自己做产品的人，我对这种新体验本身就觉得非常有意思。所以当我看这些收购机会时，我只会说：除非出现某个理由，让我们没办法自己把它做成——而我认为我们确实有真正的机会自己做成——否则，只要这一点还成立，我就只是在玩得很高兴。"}, {"start_sec": 3382, "type": "text", "speaker_id": "senra", "section_id": "s12", "zh": "你有没有和其他创始人聊过，该怎么看待收购报价？"}, {"start_sec": 3386, "type": "text", "speaker_id": "shinn", "section_id": "s12", "zh": "没有。"}, {"start_sec": 3386, "type": "text", "speaker_id": "senra", "section_id": "s12", "zh": "斯科特·吴（Scott Wu）上过这档节目，我大概两天后又要再录一次。他的态度是——"}, {"start_sec": 3393, "type": "text", "speaker_id": "shinn", "section_id": "s12", "zh": "我认识斯科特。在 Cognition 上线之前我就见过他。"}, {"start_sec": 3395, "type": "text", "speaker_id": "senra", "section_id": "s12", "zh": "就是，现在有人把非常疯狂的钱砸向他。我甚至在节目里问过：你会卖吗？他说，如果出售是那件最有野心的事，我才会卖。他的说法和你很像：我在追世界上最大的机会之一，而且我做得非常高兴，我为什么只为了更多钱就把它交出去？"}, {"start_sec": 3412, "type": "text", "speaker_id": "senra", "section_id": "s12", "zh": "所以我很好奇：你就没有和其他人谈过，比如找斯科特或其他创始人问问，该怎么看待这些收购报价？还是你就是想，我能做多久就继续做下去。你是这样想的吗？"}, {"start_sec": 3423, "type": "text", "speaker_id": "shinn", "section_id": "s12", "zh": "我就是从非常第一性的原理去想。如果那些报价并不存在，我还会不会去追求那些报价？如果我做这件事的动机是：个人助理这种体验还不存在，而我们有机会把它做出来；我们有一支非常好的团队，只专注于创造出色的用户体验；最后，我做这个产品本身就很高兴——那么我认为，没有必要再去看别的机会。"}, {"start_sec": 3449, "type": "text", "speaker_id": "senra", "section_id": "s12", "zh": "这是唯一一件我跟你说过、让我替你担心的事。大约一小时前我和你、还有尼尔在谈，英格兰的时候我们也谈过。我觉得，你再多进入一点商业史，会对你非常有价值。因为历史不会简单重复，人性会。"}, {"start_sec": 3465, "type": "text", "speaker_id": "senra", "section_id": "s12", "zh": "我可以给你举出非常多的例子：那些非常聪明、非常有才华的创始人会想，好，我要卖掉，不过别担心，我还能在那家公司里按自己的方式去管。我说，不，钱换来的就是这个。你一旦卖掉，就会失去控制权。他们会一次又一次向你承诺，每次都是这样；可如果你卖了，你就失去控制。你必须非常能接受：我就要从这件事上走开。很多创始人在这里搞砸了，觉得自己没想到会这样。可它一次次发生，当然会这样。"}, {"start_sec": 3495, "type": "text", "speaker_id": "shinn", "section_id": "s12", "zh": "这说得通，对吧。你被收购进一家更大的公司，那家更大公司的目标和激励，就会反过来主导你做决定的能力。即便对我自己这样的独立创始人来说，其中一些好处就是：没有先前的历史，没有既成的商业模式，没有错位的激励。它真正只与公司对齐，而公司又真正只与「为用户提供百分之百对齐」对齐。"}, {"start_sec": 3522, "type": "text", "speaker_id": "shinn", "section_id": "s12", "zh": "这个机会太大了，我觉得现在就收手会非常可惜。你甚至看看眼下个人助理市场的格局：因为起步就要投入非常多的资本，因为默认仍是从第一天起就免费提供一个会消耗大量 token 的个人助理，所以我觉得创业圈子里的新公司很难起步，很难大规模分发，也很难像我们这样非常激进地增长。所以我们处在这样的位置，背后已经有非常好的支持，为什么不继续试着，把它做成我们当初出发时想做成的样子？"}, {"start_sec": 3560, "type": "text", "speaker_id": "senra", "section_id": "s12", "zh": "很好。我喜欢你思考的方式，我是你的忠实听众。如果还能帮上什么忙，告诉我。谢谢你抽出时间。"}, {"start_sec": 3564, "type": "text", "speaker_id": "shinn", "section_id": "s12", "zh": "当然。"}, {"start_sec": 3564, "type": "text", "speaker_id": "senra", "section_id": "s12", "zh": "希望你喜欢这一集。请记得在你收听的平台上订阅，并留下评价。也一定要去听我的另一档节目《Founders》。将近十年里，我持续读了四百多本历史上最杰出企业家的传记，寻找你可以在自己工作里使用的想法。你在这档节目里听到的大多数嘉宾，最初都是通过《Founders》找到我的。"}]}</script>
+<script>
+(function(){
+// Progressive enhancement only. Content is static HTML; every feature is isolated so one failure can't affect others.
+function safe(f){try{f()}catch(e){}}
+var doc=document,root=doc.documentElement,$=function(s){return doc.querySelector(s)},all=function(s){return Array.prototype.slice.call(doc.querySelectorAll(s))};
+function mq(q){try{return !!(window.matchMedia&&window.matchMedia(q).matches)}catch(e){return false}}
+var store={get:function(k){try{return window.localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{window.localStorage.setItem(k,v)}catch(e){}}};
+safe(function(){root.classList.add('js')});
+// theme
+safe(function(){
+ if(store.get('tp-theme')==='light')root.classList.add('light');
+ $('#theme').onclick=function(){var l=root.classList.toggle('light');store.set('tp-theme',l?'light':'dark')}});
+safe(function(){$('#spk').onchange=function(e){var v=e.target.value;
+ all('.turn').forEach(function(t){t.classList.toggle('hide',!!v&&t.getAttribute('data-spk')!==v)});all('.marker-line').forEach(function(a){a.classList.toggle('hide',!!v)})}});
+// progress, back-to-top
+safe(function(){p=$('#prog'),top=$('#top');
+ function onS(){safe(function(){var st=window.pageYOffset||root.scrollTop,mh=root.scrollHeight-window.innerHeight;p.style.width=(mh>0?st/mh*100:0)+'%';top.classList.toggle('on',st>600);})}
+ window.addEventListener('scroll',onS);onS();top.onclick=function(){try{window.scrollTo(0,0)}catch(e){}}});
+// search
+safe(function(){var M=doc.querySelector('.wrap'),marks=[],cur=-1,cnt=$('#cnt'),q=$('#q'),tm;
+ function clear(){marks.forEach(function(m){var t=doc.createTextNode(m.textContent),pa=m.parentNode;pa.replaceChild(t,m);pa.normalize()});marks=[];cur=-1}
+ function go(d){if(!marks.length)return;if(cur>=0)marks[cur].classList.remove('cur');cur=(cur+d+marks.length)%marks.length;var m=marks[cur];m.classList.add('cur');
+  try{m.scrollIntoView({block:'center'})}catch(e){m.scrollIntoView()}cnt.textContent=(cur+1)+'/'+marks.length}
+ function run(){safe(function(){clear();var s=q.value.trim();if(!s){cnt.textContent='';return}
+  var sl=s.toLowerCase(),w=doc.createTreeWalker(M,NodeFilter.SHOW_TEXT,null,false),ns=[];while(w.nextNode())ns.push(w.currentNode);
+  ns.forEach(function(n){var t=n.nodeValue,tl=t.toLowerCase(),i=tl.indexOf(sl);if(i<0)return;var fr=doc.createDocumentFragment(),j=0;
+   while(i>=0){fr.appendChild(doc.createTextNode(t.slice(j,i)));var m=doc.createElement('mark');m.textContent=t.slice(i,i+s.length);fr.appendChild(m);marks.push(m);j=i+s.length;i=tl.indexOf(sl,j)}
+   fr.appendChild(doc.createTextNode(t.slice(j)));n.parentNode.replaceChild(fr,n)});
+  cnt.textContent=marks.length?'':'无结果';go(1)})}
+ q.oninput=function(){clearTimeout(tm);tm=setTimeout(run,200)};
+ q.onkeydown=function(e){if(e.key==='Enter')go(e.shiftKey?-1:1)};$('#next').onclick=function(){go(1)};$('#prev').onclick=function(){go(-1)}});
+})();
+</script></body></html>

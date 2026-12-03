@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>量化、人工智能驱动的智能家居、用人工智能做书籍研究，以及本地模型与前沿模型</title>
+<style>
+:root{--bg:#0c0a09;--bg-card:#1c1917;--text:#f5f5f4;--text-muted:#a8a29e;--border:#292524;--link:#60a5fa;--tag-bg:#44403c;--tag-text:#d6d3d1;--hl:#854d0e;--shadow:0 1px 2px rgba(0,0,0,.35);--radius:12px;--max:760px}
+html.light{--bg:#f7f5f2;--bg-card:#fff;--text:#1c1917;--text-muted:#78716c;--border:#e7e5e4;--link:#2563eb;--tag-bg:#e7e5e4;--tag-text:#57534e;--hl:#fde68a;--shadow:0 1px 2px rgba(28,25,23,.04)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.8;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:var(--link)}
+.wrap{max-width:var(--max);margin:0 auto;padding:28px 20px 80px}
+header.hero,.card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:28px 24px 22px;box-shadow:var(--shadow);margin-bottom:22px}
+.card{padding:18px 24px}
+.eyebrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.pill{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--tag-bg);color:var(--tag-text);font-weight:500}
+.pill.accent{background:#172554;color:#93c5fd}html.light .pill.accent{background:#eff6ff;color:#2563eb}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 14px;font-weight:700}
+.sub{color:var(--text-muted);font-size:.95rem;margin:0 0 8px}
+.yt-link{word-break:break-all;text-decoration:none;border-bottom:1px solid var(--link)}
+details.meta{margin-top:16px;border-top:1px solid var(--border);padding-top:12px}
+details summary{cursor:pointer;color:var(--text-muted);font-size:.9rem;user-select:none;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▸ ";display:inline-block;transition:transform .15s}
+details[open]>summary::before{transform:rotate(90deg)}
+.meta-grid{display:grid;gap:8px;margin:12px 0 0}
+.meta-row{display:grid;grid-template-columns:88px 1fr;gap:8px;font-size:.88rem}.meta-row dt{color:var(--text-muted)}.meta-row dd{margin:0}
+.intro h3{font-size:.85rem;color:var(--text-muted);margin:14px 0 4px;font-weight:600}.intro h3:first-child{margin-top:0}.intro p{margin:0}.intro ul{margin:0;padding-left:1.2em}
+.verdict{border-left:3px solid var(--link);padding-left:12px}
+.t{color:var(--text-muted);font-variant-numeric:tabular-nums;font-weight:400;font-size:.85em;margin-right:8px}
+.legend{display:flex;flex-wrap:wrap;gap:10px 16px;margin:0 0 22px;padding:0 4px;font-size:13px;color:var(--text-muted)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.legend em{font-style:normal;font-size:11px;margin-left:4px;opacity:.7}
+main.transcript{display:flex;flex-direction:column;gap:14px}
+.turn{display:grid;grid-template-columns:116px 1fr;gap:12px;align-items:start}
+.transcript.plain .turn,.turn.plain{display:block;grid-template-columns:none}
+.transcript.plain .label,.turn.plain .label{display:none}
+.transcript.plain .content,.turn.plain .content{padding:14px 18px;border-radius:12px;background:var(--cbg,rgba(255,255,255,.04));border-left:3px solid var(--c,#3b6ea5)}
+.transcript.plain .content p{margin:0 0 .85em}.transcript.plain .content p:last-child{margin-bottom:0}
+.label{padding-top:10px}
+.badge{display:inline-block;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:8px;white-space:nowrap;max-width:112px;overflow:hidden;text-overflow:ellipsis;background:var(--cbg);color:var(--c)}
+html.light .badge{background:var(--cbgl)}
+.content{background:var(--bg-card);border:1px solid var(--border);border-left:4px solid var(--c);border-radius:var(--radius);padding:14px 18px;box-shadow:var(--shadow);min-width:0}
+.content p{margin:0 0 .85em}.content p:last-child{margin-bottom:0}
+.tag{display:inline-block;font-size:11.5px;line-height:1.4;padding:1px 7px;margin:0 2px;border-radius:6px;background:var(--tag-bg);color:var(--tag-text);font-weight:500;vertical-align:1px}
+.marker-line{text-align:center;padding:4px 0}.marker-line .tag{font-size:12px;opacity:.85}
+footer.note{margin-top:36px;padding-top:16px;border-top:1px solid var(--border);color:var(--text-muted);font-size:.85rem;text-align:center}
+#prog{position:fixed;top:0;left:0;height:3px;background:var(--link);width:0;z-index:50}
+#bar{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--border);display:none;gap:8px;align-items:center;padding:8px 16px;flex-wrap:wrap}html.js #bar{display:flex}
+#bar input,#bar select,button{font:inherit;font-size:13px;padding:4px 10px;border:1px solid var(--border);border-radius:6px;background:var(--bg-card);color:var(--text)}
+button{cursor:pointer}#bar .sp{flex:1}#cnt{font-size:12px;color:var(--text-muted)}
+mark{background:var(--hl);color:inherit;border-radius:2px}mark.cur{outline:2px solid var(--link)}
+.hide{display:none!important}
+#top{position:fixed;right:20px;bottom:24px;width:42px;height:42px;border-radius:50%;display:none}html.js #top.on{display:block}
+@media(max-width:560px){.turn{grid-template-columns:1fr;gap:6px}.label{padding-top:0}.wrap{padding:20px 12px 60px}header.hero{padding:20px 16px}}
+
+
+/* two-layer: summaries → body */
+.summaries{margin:0 0 28px}
+.sum-head{margin:0 0 14px}
+.sum-head h2{font-size:1.15rem;margin:0 0 4px;font-weight:700}
+.sum-hint{margin:0;color:var(--text-muted);font-size:.88rem}
+.sum-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:none}
+.sum-item{margin:0}
+.sum-card{display:block;text-decoration:none;color:inherit;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow);transition:border-color .15s,box-shadow .15s}
+.sum-card:hover{border-color:var(--link);box-shadow:0 0 0 1px var(--link)}
+.sum-top{display:flex;align-items:baseline;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.sum-num{flex:0 0 auto;width:1.6em;height:1.6em;border-radius:50%;background:var(--link);color:#fff;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.sum-title{font-weight:700;font-size:1.02rem;flex:1;min-width:0}
+.sum-go{font-size:12px;color:var(--link);white-space:nowrap;font-weight:500}
+.sum-body{margin:0 0 .7em;color:var(--text);font-size:.95rem;line-height:1.75}
+.sum-body:last-child{margin-bottom:0}
+.body-div{margin:28px 0 12px;padding-top:18px;border-top:1px solid var(--border)}
+.body-h{font-size:1.15rem;margin:0;font-weight:700}
+.body-sec{margin:0 0 22px;scroll-margin-top:56px}
+.body-sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 10px;flex-wrap:wrap}
+.body-sec-head h3{font-size:1.05rem;margin:0;font-weight:700}
+.back-sum{font-size:12px;color:var(--link);text-decoration:none;white-space:nowrap}
+.back-sum:hover{text-decoration:underline}
+
+/* per-speaker colors */
+.spk-0{--c:#3b6ea5;--cbg:#25313f;--cbgl:#e7eef4}
+.spk-x{--c:#78716c;--cbg:#36322f;--cbgl:#efeeed}
+</style></head><body>
+<div id="prog"></div>
+<div id="bar"><input id="q" type="search" placeholder="搜索全文…" size="14"><button id="prev" type="button">↑</button><button id="next" type="button">↓</button><span id="cnt"></span>
+<select id="spk"><option value="">全部发言人</option><option value="chris">克里斯·本森（Chris Benson）</option></select><span class="sp"></span><button id="theme" type="button" title="切换明暗">🌓</button></div>
+<div class="wrap">
+<header class="hero">
+<div class="eyebrow"><span class="pill accent">Practical AI</span><span class="pill">2026-12-03</span></div>
+<h1>量化、人工智能驱动的智能家居、用人工智能做书籍研究，以及本地模型与前沿模型</h1>
+<p class="sub">约 51 分钟（3051 秒）</p>
+<p class="sub">链接：<a class="yt-link" href="https://www.youtube.com/watch?v=SYGV1nAXKgc" target="_blank" rel="noopener">https://www.youtube.com/watch?v=SYGV1nAXKgc</a></p>
+<details class="meta"><summary>元信息 / 字幕说明</summary><dl class="meta-grid"><div class="meta-row"><dt>节目</dt><dd>Practical AI</dd></div><div class="meta-row"><dt>发布时间</dt><dd>2026-12-03</dd></div><div class="meta-row"><dt>时长</dt><dd>约 51 分钟（3051 秒）</dd></div><div class="meta-row"><dt>字幕来源</dt><dd>yt-dlp-auto（自动字幕 en-orig）</dd></div><div class="meta-row"><dt>视频 ID</dt><dd>SYGV1nAXKgc</dd></div></dl></details></header>
+<section class="card intro">
+<h3>一句话概述</h3><p>搭档丹尼尔（Daniel）仍在陪产假，克里斯·本森（Chris Benson）单独主持本期实用向节目。他从比特、字节讲起，解释未压缩模型通常每个权重占 2 字节，因此 80 亿参数大约需要 16 GB 显存，放不进他那台只有 12 GB 显存的 System76 Servo 笔记本；量化则是把 16 比特压到 8 比特甚至 4 比特，精度会变粗，但仍常能用。他在 128 GB 统一内存的英伟达（NVIDIA）DGX Spark 上，用官方 NV FP4 把 Nemotron 3.5 Super VL 从 BF16 的 249 GB 压到 75.1 GB 来跑智能家居：Home Assistant、Frigate 摄像头，再加语音、身份识别和安防情境。日常写书则在 12 GB 显存的笔记本上用较小本地模型做检索增强生成（RAG）和资料整理，书稿正文仍自己写；克劳德编程（Claude Code）等前沿工具也还在用。感恩节当天，新网站 practicalai.show 已上线。</p>
+<h3>核心要点</h3><ul><li>未压缩权重通常每个占 2 字节（16 比特）。80 亿参数大约需要 16 GB，而他的 System76 Servo 日常笔记本只有 12 GB 显存，未压缩版直接放不下；量化可以把同样的权重压到 8 比特或 4 比特（一个字节可放两个 4 比特权重），用尺子打比方：本来能量到 73 厘米，量化后可能只允许 70、80 这类刻度。</li><li>他在英伟达 DGX Spark（128 GB 统一内存池）上运行 Nemotron 3.5 Super VL：约 1200 亿权重的视觉-语言模型，混合专家架构，典型推理大约只用 120 亿活跃权重。官方 BF16 发行版是 249 GB，远超 Spark；NV FP4 混合精度版是 75.1 GB，能跑起来，并给操作系统和其他软件留出空间。传统笔记本上内存、显存和硬盘是分开的，Spark 则把内存和显存合成一个池。</li><li>智能家居是他的爱好：开源的 Home Assistant 管设备，Frigate 处理室内外监控视频，Nemotron 解读画面并控制灯、恒温器和接入的电器，也可在屋里或手机上语音/文字对话。他给模型设定了人格，并把「人格、房子和家里的资源」当成一回事。家人可通过蓝牙设备、声纹或视频被认出；若陌生人持枪走上车道，系统能用情境化语言提醒他。他坦承这不如 Anthropic、谷歌、OpenAI 的最新前沿模型，但在限定场景里调好后仍然很有用。</li><li>语音链路每一步都有成本：检测停顿、转成词元（token）、推理、再合成语音。安全优先，自然对话的优先级也很高；费时任务可以先说「请等一下」再慢慢做。较小的、甚至只靠 CPU 的模型也能做目标识别，但缺情境——例如要把带鹿角的一群鹿，和「持武器的人」分开，更大的模型才能理解场景。他还用 Rust 写了补充 Home Assistant 插件的自定义功能。他们住在好几英亩的院子里，摄像头要评估的范围很大。</li><li>写书在 12 GB 显存、32 GB 内存、2 TB 存储的 System76 Servo WS 上进行。两本书是《蜂群的艺术（The Art of Swarming）》和《后人类世界中的人类（Humans in a Post-Human World）》；书稿必须是人写的，模型只做研究助理。他会先看 Hugging Face 上的模型卡再下载，并用 llama.cpp 在 CPU 或 GPU 上跑小模型。两年多的业余笔记用检索增强生成（RAG）即时调出旧材料。新的一大块蜂群研究仍会去问前沿模型；他每天仍用克劳德编程（Claude Code）写代码，设计阶段也可能用费布尔（Fable），实现再降到奥巴斯（Opus）。</li><li>感恩节（2026 年 11 月 26 日）上线了新网站 practicalai.show，可看视频或听音频，也能连到各社交和播客平台。上周同名实验性节目，他自认为是多年来最重要的一次分享。本集没有赞助口播。</li></ul>
+<h3>值得看 / 可跳过</h3><p class="verdict">值得看：想搞清楚「模型体积怎么算、量化到底牺牲了什么」，以及想听一套可落地的本地智能家居和用本地模型辅助写书流程的人，约 50 分 51 秒，单人口播、节奏偏教学。可跳过：已经很熟量化与显存账、对家庭自动化或写作工作流不感兴趣的人；本集几乎没有对话，也没有赞助时段。</p>
+<h3>适合人群</h3><p>想在自有硬件上托管开放权重模型的实践者，以及关心智能家居、本地检索增强生成和写作工作流的听众；对比特、字节和显存算术需要从零讲起的人也能跟上。</p>
+</section>
+<nav class="summaries" id="summaries">
+<div class="sum-head"><h2>逐段总结</h2><p class="sum-hint">点某一段可跳到下方对应原文</p></div>
+<ol class="sum-list">
+<li class="sum-item">
+<a class="sum-card" href="#sec-s1">
+<div class="sum-top"><span class="sum-num">1</span><span class="sum-title">单独主持：丹尼尔仍在陪产假，以及上周那期「最重要」的实验节目</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">节目以一句「我要选用哪种格式」的预告开场，随后克里斯·本森（Chris Benson）自我介绍。搭档丹尼尔（Daniel）仍在陪产假，和妻子布兰妮（Britney）以及刚出生的女儿多特（Dot）在一起，本森祝他们一切顺利，因此今天是他单独主持。他先做了一段「家务事」：感谢听众对上期节目的反馈。上一期发布于 2026 年 11 月 26 日周四，那天是美国感恩节，标题是《后人类世界中的人类（Humans in a Post-Human World）》，形式和常规节目不太一样，他在里面谈了自己的一些担忧。他说，以自己多年做播客、做客其他节目、以及做过几十场包括主题演讲在内的分享来看，那大概是他做过的最重要的一次讲述。他希望没听过的人补看，听过的人能被带着去想「如果这样，然后会怎样」这类因果链。感谢反馈之后，他宣布本周把话题转回「真正实用的人工智能」。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s2">
+<div class="sum-top"><span class="sum-num">2</span><span class="sum-title">12 月聚会里的本地部署话题，以及 Spark 与 12 GB 显存笔记本</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">时值 12 月，节日聚会既有更传统的场子，也常出现他和人工智能同行在角落里聊技术的场面。他想分享最近常被问到的话题，好让听众既能在这类聊天里接得上，也能把实用技能提一档。他指出，绝大多数人——他估计大约 99%——是在用各家前沿聊天机器人和写软件的工具，不必自己托管系统，成本主要是订阅，而订阅费用可能相当高。另一条路是从业者常走的自托管，周围有一整套术语、原则和流程；能讲自己在笔记本或台式机上跑了什么，聚会里往往很好聊。问题很快落到：一台机器到底放得下什么模型。他有一台英伟达（NVIDIA）DGX Spark，统一内存池是 128 GB，他很喜欢，入手时间还不长。也有人追问：听说有大约 240 GB 量级（口中有时说成 gigabit，按上下文是指模型权重大小）的模型，怎么放进你这台 128 GB 的 Spark？他还新买了一台 System76 的 Servo 日常个人笔记本（不是工作本），配备英伟达 RTX 5070、12 GB 显存，限制和 Spark 完全不同。在展开用法之前，他打算先把术语讲清楚：常见的 80 亿参数到底意味着什么、和多少 GB 显存怎么换算，以及显存、内存和硬盘有何不同。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s3">
+<div class="sum-top"><span class="sum-num">3</span><span class="sum-title">权重是学到的数字：80 亿参数未压缩大约要 16 GB，12 GB 显存放不下</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">他把权重比作模型学到的数字。现在虽然口头上都叫「人工智能模型」，这些模型本质上仍是神经网络：有一组输入、一套数据流动的结构，训练结束后进入推理阶段。一个 80 亿参数的模型就有 80 亿个被训练出来的权重。训练是反复调整这些数字，最后得到一个检查点（checkpoint），也就是存下来的一组权重。单个权重说明不了什么，但相对某类输入数据的整组权重，会让模型学会处理这类数据并做出准确推理。要判断它能不能放进自己的机器，得先回到比特和字节：比特是二进制单位，只有开或关两种状态；1 比特 2 种状态，每多 1 比特翻一倍，3 比特是 8，4 比特是 16；8 比特才叫 1 字节。谈到吉字节时，他说的是十亿字节这个量级。未压缩（完全没有量化）的模型，通常每个权重占 2 字节。于是 80 亿权重 × 2 字节 = 16 GB。他那台 System76 只有 12 GB 显存，未压缩的 80 亿参数模型一开始就放不进去。后面他还会再分清内存、显存和所谓的统一内存池，但就显存这本账而言，16 GB 对 12 GB 是明确的不行。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s4">
+<div class="sum-top"><span class="sum-num">4</span><span class="sum-title">量化：从 16 比特压到 8 比特或 4 比特，以及「73 只能标成 70」的精度代价</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">放不下未压缩模型时，可以改用量化版，也就是压缩后再跑，好处大体还在，但必须接受取舍。量化要选格式，核心是每个权重占用多少比特：不再用满 2 字节（16 比特），可以减半到 1 字节（8 比特），或再降到 4 比特——那时一个字节可以放两个权重，精度也从 16 比特降到了 4 比特。格式很多，本集不逐一展开，但模型作者选格式时要看权重分布：有的格式更适合分布铺得很开的权重，有的更适合分布很紧的情况；还可以在模型不同部分混用格式，不是「一种格式打天下」，目的是尽量压体积又尽量保效果。精度损失他用尺子来比喻：假如原来能量到 73 厘米，量化后也许只允许 10、20……或 70、80 这类刻度，73 这个刻度不存在了，更靠近 70 而不是 80，于是 73 和 74 都得归到 70，76 则可能归到 80。参数仍然是 80 亿个，只是每个值更近似；实际上，压缩后往往仍能带来非常可观的效果。量化就是把数值圆整到新的允许值。发布方常常同时给出未压缩版和多种量化版，方便不同硬件。压得越狠，越要确认是否还符合自己的用途，但也会更灵活，甚至同一套硬件可以同时放下多个更小的量化模型。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s5">
+<div class="sum-top"><span class="sum-num">5</span><span class="sum-title">在 Spark 上跑 Nemotron 3.5 Super VL：BF16 的 249 GB 如何变成 NV FP4 的 75.1 GB</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">回到 Spark 上的实际选择：他目前使用英伟达的 Nemotron 3.5 Super VL，这是视觉-语言模型，约有 1200 亿个权重，体量很大，并且是混合专家（mixture of experts）架构，典型一次推理大约只用 1200 亿里的 120 亿个活跃权重。若按每个权重 2 字节粗算，1200 亿大约需要 240 GB，一开始就明显超过 128 GB 的 Spark。英伟达发布的 BF16 发行版实际体积是 249 GB，对他的 Spark 来说仍然太大。他们另外发布了量化到 75.1 GB 的 NV FP4 版，内部是混合精度、多种格式并用，这样就能在 Spark 上跑起来，而且 75.1 GB 用掉之后，还留得出空间给操作系统和其他软件。本段结尾他专门澄清名词：传统笔记本上，硬盘是存储，不是内存；内存（RAM）是正在干活、可随机访问的工作区，可以从存储里把东西调进来；人工智能或视频负载则走显存（VRAM）。内存、显存、硬盘是三件分开的事。但在 Spark 上，内存和显存是同一个统一池，没有两者之别；操作系统、应用程序和模型都在同一块空间里运行，只是存储仍来自另外的硬盘。下一段再谈他具体怎么用这台机器。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s6">
+<div class="sum-top"><span class="sum-num">6</span><span class="sum-title">给房子一个人格：Home Assistant、Frigate，以及可对话的本地管家</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">智能家居是他的爱好，也常在节目里提起。他想做的不只是一所「会自动运转」的房子，而是让房子本身拥有一个可以对话的人格：把你在前沿聊天应用里用过的语音对谈模式改成本地托管，并让模型直接管理构成这所房子的那些资源。除了 Spark 和 Nemotron，家里还用了很流行的开源智能家居软件 Home Assistant，以及处理室内外大量监控摄像头视频流的 Frigate（自动字幕写成 Frigot，按项目名与节目简介更正）。Nemotron 解读 Frigate 送来的画面，也能控制灯、恒温器和已接入的电器——口中提到一类听众可能熟悉的智能插座，听起来像凯萨（Kasa），未能完全确认。以前这些多用手机应用开关，他希望能在屋里大声说，或在手机上打字、说话，由「房子的模型」（目前是 Nemotron，他说以后也可能换）像前沿聊天应用那样回话。他事先说明：Nemotron 很能打，但还比不上 Anthropic、谷歌、OpenAI 等实验室最新的前沿模型；因为使用场景是限定的，他可以朝着这些场景去调。他给模型设了人格，并且在这套结构里，人格、房子和家里的资源在概念上是一回事，模型也是这么理解的。屋里布置了带麦克风的音箱；人在房间之间移动时，可通过随身蓝牙设备、声纹或视频识别被认出，常来的家人和客人能被点名，模型知道他们在哪个房间，也掌握一部分现场情境。若发现不认识的人靠近，它可以做情境化判断，例如通知他：「克里斯，有一个陌生男子正拿着枪走上你的车道，我觉得你应该知道。」然后可以采取安防措施。他喜欢折腾，也准备了能较快换上新模型的办法。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s7">
+<div class="sum-top"><span class="sum-num">7</span><span class="sum-title">语音链路的代价、优先级，以及大模型才能分清「一群鹿」和「持枪的人」</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">他强调：所有这些功能都在消耗当前这套 Nemotron（或你收听时他可能已经换上的模型）的资源，每件事都有成本和性能指标。语音唤醒要对着真实对话工作：你开口、你停下来，系统得判断你已经说完，再把听到的内容转成词元（token），完成计算，再把语音回话给你，而且整段听感还得像正常人说话。他做了大量精细配置（本集不展开），例如需要更长时间时，模型会先说「本森，请等一下，我先处理一件事」；同时到来的多个推理请求也要排优先级。安全相关的关切高于其他一切；让对话听起来自然的优先级相当高；即使是很重要的技术任务，如果本来就可能很耗时，也可以放成较低优先级，先给一句「我去处理」，再在后台慢慢做——就像你在前沿聊天机器人里问一道很难的题，有时也得等一样。词元在这里就是一小段文本：即使你在说话，声音也会先被转写再送去处理。这套系统要服务的不只是他，还有家人，也必须认出家里的狗，以及屋外的野生动物。摄像头得理解那是带着鹿角走过的一群鹿，而不是一个持武器的人，这种情境上的细微差别，在把模型放进真实环境并按用例去调时非常要紧。用小得多的模型、甚至不用 GPU、只靠 CPU 和一份对象库，也能做目标识别，可以说「看到一个人拿着一个东西」；但它给不了场景上下文。足够大的模型能理解事件发生的场景，质量会差出一大截。计时往往从你说完那一刻起算：模型接收请求、解码词句、再往外吐剩余词元。他们住在好几英亩的院子里，监控要评估的范围很大，这些都和 Frigate、Home Assistant 以及其他系统连在一起。他还用 Rust 写了一些自定义功能，补足 Home Assistant 已有的插件。讲完这套「智能家居」，他转到下一个用例。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s8">
+<div class="sum-top"><span class="sum-num">8</span><span class="sum-title">12 GB 显存的日常笔记本：写代码仍用前沿工具，写书则让模型当研究助理</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">日常那台 System76 Servo WS 有 32 GB 内存、2 TB 存储（口中是 smart drive）和 12 GB 显存，和 Spark 那种开放的统一内存池完全不同，能做的事情也窄得多。选择模型基本上要按这 12 GB 显存来衡量；必要时可以把一部分放到普通内存里跑，但会有性能代价，他比在 Spark 上受约束得多，因此会选和家用自动化很不一样的、能在这台日常笔记本上真正产出的模型。他仍然订阅并经常使用前沿模型：克劳德编程（Claude Code）几乎天天用来写代码，他认为非常出色。不过非极端的编码需求，他已越来越多转向非前沿模型。需要极出色的设计或非常新颖的架构时，他仍会用 Claude Code，也许再加上费布尔（Fable），实现阶段再降到奥巴斯（Opus）；同时开始把一部分工作放到笔记本上的本地模型，或转到 Spark 上的 Nemotron，这样也不会过早用尽前沿订阅，长期还能省一点钱。至于写作：他在写两本书，自己也笑称好像永远在说「正在写」而不是「已经出版」，其中一本已非常接近完成。一本是《蜂群的艺术（The Art of Swarming）》，另一本和上周节目标题相同，叫《后人类世界中的人类（Humans in a Post-Human World）》，书里会比那期节目展开得细得多。作为作者，进入书稿的文字必须是人写的，外面有大量人工智能文本检测器，这件事并不难做到，也必须做到。但在研究助理这个角色上，他会用人工智能加速自己对题目的理解、调材料、做汇总。写书软件里通常既有书稿，也有一堆研究文件夹和笔记；他同时写两本很不一样的书，它们之间仍有关联，这些周边工作很适合交给模型，真正写书稿则留给作者本人。这样能更快看到各条材料之间的联系，多做一些结构上的试验，再把精力放到把字写出来。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s9">
+<div class="sum-top"><span class="sum-num">9</span><span class="sum-title">下载前先看模型卡，用 llama.cpp 跑小模型，并让本地和前沿各司其职</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">上一节没来得及说的是：他在下载之前，就会看 Hugging Face 一类平台上的文件名和模型卡，先弄清有哪些量化选项、该下哪一个、体积多大、自己还剩多少空间、放得进平台的哪些其实未必合适，以及显存是否还要分给别的程序。还可以提前决定要不要把模型拆到 GPU 和 CPU 上跑。推理引擎和运行时在这里基本上是同一个意思。一个广为人知的是 llama.cpp，可以同时用 CPU 和 GPU，很小的模型有时只靠 CPU 就能跑。所以如果你觉得自己那台旧笔记本没有像样的 GPU、没法玩本地模型，也许并不是这样——他中间把名字说成 llama.cpu，随即更正为 llama.cpp。在写书工作流里，本地模型帮他组织预测；书里有大量「如果这样，就可能那样」的因果链，一部分仍会拿到订阅的前沿模型上去加强，但越往后他越希望在本地做细调，因为不用打断写作节奏，模型几乎可以一边和他并行、像合作者一样给建议，他再决定叙事走向，而这一切发生在真正动笔写书稿之前。两本书合计已业余写了两年多，都是晚上和周末的事，和白天的本职工作无关。笔记本上有大量文档，他用节目里讲过的检索增强生成（RAG）去翻以前写过的内容或未进入书稿、但跨度达两三年的笔记，模型会提醒「你前一阵处理过这个，也许现在用得上」，而且是在他正做着的过程里近乎实时完成，不必停下来把任务丢给前沿模型再等它回来。若出现一整块新的蜂群研究方向——蜂群是他的技术专长，节目里也常提——超出笔记本上较小模型的能力，他仍会跑去问前沿模型。他总结：要判断不同环境该用什么模型，并让多台设备上能力不同的模型，加上该用前沿的地方，组成一条连贯的工作流。尽管本集聚焦本地，他在很多事情上仍然使用前沿模型。话题最后绕回节日聚会：希望再听到有人谈「量化模型」时，你心里清楚那是在说压缩，能反过来问对方用什么格式、是否混合格式、以及这些选择如何服务他们的用例。无论专业还是业余，关键是能把模型用到自己关心的事情上。也许有人会带走这样一个想法：未来不一定只靠订阅前沿软件，也可以用上已经有的硬件，甚至会因此改变下一台笔记本怎么买。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s10">
+<div class="sum-top"><span class="sum-num">10</span><span class="sum-title">感恩节上线的新网站 practicalai.show</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">结尾处他宣布一件他认为以前还没在节目里说过的事：感恩节那天，新的 Practical AI 网站已经在 practicalai.show 上线。站点同时提供视频和音频，听众可以自己选收听或观看方式，也能连到各个社交渠道和不同的播客平台。还有一些功能他留给大家自己去发现。他希望听众去看看，也许再转去他们的社交渠道，分享自己如何使用本地托管的、开放权重的模型。他期待下周继续聊更多内容。直到那时，这是联合主持人克里斯·本森，再会，多保重。</p>
+</a></li>
+</ol></nav>
+<div class="body-div" id="body"><h2 class="body-h">原文</h2></div>
+<div class="legend"><span class="spk-0">克里斯·本森（Chris Benson）<em>主持</em></span></div>
+<main class="transcript" id="main">
+<section class="body-sec" id="sec-s1">
+<div class="body-sec-head"><h3>单独主持：丹尼尔仍在陪产假，以及上周那期「最重要」的实验节目</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="chris"><div class="label"><span class="badge" title="克里斯·本森（Chris Benson）">本森</span></div><div class="content">
+<p>我要选用哪种格式？实际会用到的格式有很多种，我们不必一上来就钻进每一种的细节。</p>
+<p>欢迎收听新一期实用人工智能（Practical AI）播客。我是联合主持人克里斯·本森（Chris Benson）。丹尼尔（Daniel）这阵子还在休陪产假，和妻子布兰妮（Britney）以及他们漂亮的小女儿多特（Dot）在一起，祝他们一切顺利。所以今天这一期，由我单独来主持。</p>
+<p>先做一点家务事：感谢大家对上周那一期的反馈。上一期是在 2026 年 11 月 26 日周四发布的，那天在美国是感恩节。节目名叫《后人类世界中的人类（Humans in a Post-Human World）》，算是一次实验，和你们平时听的常规节目不太一样。我在里面谈了一些自己一直在担心的事情。如果你们还没看，我把判断留给你们自己；但就我这边来说，这么多年做播客、做客其他节目、也做过几十场包括主题演讲在内的分享，我觉得那大概是我做过的最重要的一次讲述。</p>
+<p>所以如果还没听，希望你们去补看；如果已经听过，希望它真的带动了你们去想：我们正生活在怎样的世界里，以及「如果这样，然后会怎样」这类因果链。总之，非常感谢我收到的那些出色反馈。</p>
+<p>这一周，我们把方向转回来，做一点真正实用的人工智能。我们一直想让人工智能变得实用、能产出，并且让每个人都用得上。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s2">
+<div class="body-sec-head"><h3>12 月聚会里的本地部署话题，以及 Spark 与 12 GB 显存笔记本</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="chris"><div class="label"><span class="badge" title="克里斯·本森（Chris Benson）">本森</span></div><div class="content">
+<p>带着这个目标，又正好赶上节日季——现在已经是 12 月，各种节日聚会也开始了。我不知道你们怎样，我既会去比较传统的那种聚会，也有很多做人工智能的朋友和同事。我总会发现自己和一群人在角落里聊人工智能，而且聊得很开心。</p>
+<p>所以我想分享最近常在这些对话里出现的一些话题，也许你们可以拿到节日聚会的聊天里用，也可以借此把实用的人工智能技能再提一档。其中有些，其实就来自大家给我的反馈。</p>
+<p>最近我讲了不少在本地硬件上托管模型的事。我们大家当然都在用各种前沿的聊天机器人，以及用来写软件的那些工具，靠的是前沿模型。我觉得到目前为止，大概 99% 的人与人工智能的互动都是这样来的：不必自己托管任何系统，除了订阅之外也没有别的成本——不过也得承认，订阅费用可能相当高。</p>
+<p>但还有另一个人工智能世界，很多从业者都在其中，那就是自托管。围绕它有一整套流行词，也有一整套想法、原则和把环境搭起来的流程。以我的经验，这绝对是节日聚会上很好聊的话题：你可以说说自己在笔记本或台式机上做了什么，而这些事，对方也许还没做过。</p>
+<p>一进到这个话题，最先出现的问题往往是：你怎么判断某个模型能不能放进一台给定的机器？比方说，我有一台显存固定的笔记本，或者有一套专门为人工智能准备的更大系统，我怎么知道哪一个模型放得下、我能做些什么？如果你只用现成的前沿聊天机器人，你多半只是在选要哪个模型、哪个版本、愿意花多少力气，到此为止。</p>
+<p>自己托管的话，你就得走进那些其实并不复杂的数学，弄清楚什么能用、在哪里能用。今天我们会讲一部分，我也会分享自己的一些经验。</p>
+<p>我以前在节目里说过：我那些机器里，有一台是英伟达（NVIDIA）的 DGX Spark，统一内存池有 128 GB。我很喜欢这台机器。入手时间还不长，但我已经在一个具体场景里用起来了，稍后再展开。</p>
+<p>有人会问：你怎么知道什么放得下？你想用一个好模型，可我又老听到有人在用大约 240 GB 量级（按权重大小来算）的模型。你不是说你的 Spark 只有 128 GB 吗？这怎么对得上？今天要讲的一部分，就是这件事到底是怎么做成的，以及怎样把这些知识分享给朋友。</p>
+<p>对我来说，除了刚才说的 DGX，我还有一台新的 System76 Servo 笔记本，配备英伟达 RTX 5070，带 12 GB 显存。这是另一个平台，限制也完全不同。它是我的日常笔记本——不是工作本，是我自己用的那台。后面会谈到它们各自用在什么地方。</p>
+<p>不过在真正谈怎么分别使用它们之前，我想先把术语和思路讲清楚。我们常看到例如 80 亿参数这种很常见的量级，这到底意味着什么？要在多少 GB 的显存上跑起来，又是什么意思？显存和内存有什么不同？跟硬盘有没有关系？这些我们都会很快过一遍。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s3">
+<div class="body-sec-head"><h3>权重是学到的数字：80 亿参数未压缩大约要 16 GB，12 GB 显存放不下</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="chris"><div class="label"><span class="badge" title="克里斯·本森（Chris Benson）">本森</span></div><div class="content">
+<p>可以把权重理解成模型学到的那些数字。模型是神经网络。我们现在不太这么叫了，因为什么都叫人工智能模型；但这些人工智能模型就是神经网络。它们有一组输入，也有一套数据如何流动的结构：训练数据会从中流过，训练结束后则进入推理阶段。</p>
+<p>一个 80 亿参数的模型，就有 80 亿个被训练进去的权重，它们变成了学到的数字。训练阶段是通过大量迭代、用练习去调整这些数字，最后会得到所谓的检查点（checkpoint），也就是存下来的、由训练得到的一组权重。</p>
+<p>可以这样想：单独看其中任何一个权重，其实说明不了什么。但如果你有一整组权重，并且它们是相对某类输入数据来优化的，这些权重就会让模型学会处理这类数据，最终按模型类型做出相当准确的推理。</p>
+<p>接下来的问题是：怎样走到那一步？如果我有一个 80 亿参数的模型——我们眼下就以 80 亿为例——它放不放得进我正在用的机器？我怎么判断？</p>
+<p>先回到非常基础的计算机知识：比特和字节。如果你已经是技术出身，这些你多半知道；如果你没有很深的计算机科学背景、正走进人工智能实践，可以这样记：比特是二进制单位。你可以想象我举起手，每一根手指是一个比特，要么竖起来，要么放下，只有开或关，不能做别的。</p>
+<p>所以 1 个比特基本上只有两种状态。有 2 个比特，就有 4 种。每多 1 个比特，数量翻一倍：3 个比特是 8，4 个比特是 16，依此类推。到了 8 个比特，就叫一个字节。比特和字节的差别就在这里：一个字节不过就是 8 个比特。把一个字节放在那里，它就是计算里的基本单位。</p>
+<p>我们谈吉字节的时候，谈的就是十亿个字节这个量级——吉（giga）表示十亿。于是谈到一个 80 亿参数的模型，就必须问：它要占多少字节？因为我的机器只能提供一定数量的字节作为内存，这两者怎么对应？</p>
+<p>要知道这一点，你得知道权重是用什么格式存的。如果你是模型的创作者、要把一个模型发布出去，你就得决定：我打算怎样把这个模型编码下来？用哪种格式？格式有很多，我们不必逐一钻进细节。</p>
+<p>但我们需要知道的是：你可能听过「量化」这个词，比如说「这是一个按 4 比特量化的模型」等等。如果你是在别人聊天或网上文章里第一次碰到，很可能在想：这到底是什么意思？我们马上就要讲到。</p>
+<p>首先要知道的是：模型里的一个权重，会占用多少字节。更精确地说，是多少比特——请记住，1 字节等于 8 比特。如果模型是未压缩的，也就是完全没有经过量化，它通常会使用 2 个字节。未压缩的意思就是这样：每一个权重都占 2 个字节。</p>
+<p>所以，若模型有 80 亿个权重，每一个都要占 2 个字节。再看我将使用的显存——稍后我会回来澄清内存、显存和统一内存池，以免混淆，现在先只说显存。以我刚才提到的那台 System76 为例，它有 12 GB 显存。80 亿参数，每个参数 2 字节，8 乘 2 就是 16 GB，而我需要用来放下模型的显存只有 12 GB。</p>
+<p>所以一开始就能下结论：这个未压缩的 80 亿参数模型，放不进我这台机器的显存。我有 12 GB 显存，未压缩却要 16 GB，这就是不行。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s4">
+<div class="body-sec-head"><h3>量化：从 16 比特压到 8 比特或 4 比特，以及「73 只能标成 70」的精度代价</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="chris"><div class="label"><span class="badge" title="克里斯·本森（Chris Benson）">本森</span></div><div class="content">
+<p>不过到了这一步，我还有一个选择：去找量化过的模型。它通过我们稍后要讲的方法，把模型压缩下来，让你仍能得到这个模型大致上的好处。必须做出一些取舍，但即便有这些取舍，它往往依然非常强。我们接着往下说。</p>
+<p>如果要从一个未压缩模型出发，就会面对许多用来量化的格式，我必须开始选择：我要用哪种格式，才能减少一个权重所能占用的比特数。</p>
+<p>不再填满那 2 个字节、也就是 16 个比特，我也许想减半，改用 1 个字节、也就是 8 个比特；或者再往下压，到 4 个比特，那只有半个字节。到了 4 比特，就不是一个权重要占满 2 个字节，而是可以把两个权重放进同一个字节里。我把 16 比特减到了 4 比特，与此同时，可用的精度也减少了一些。几分钟后我会再说明这到底意味着什么——我好像一直在把话题往后推。重点是：通过压缩，你可以用特定格式把模型压到能放进自己那台机器的大小。</p>
+<p>这一点非常重要，不同格式也很重要。我们不会钻得太深，但我要提一句：如果你是模型创作者，在选不同格式，有些格式是为不同目的服务的。</p>
+<p>如果你想压到 4 比特，又面对一组分布铺得很开的权重，就会有些格式更善于处理这种展开，能把它们编码进更少的比特。也有些格式会说：这些东西之间的分布其实很紧，那我就选一个特别擅长处理紧分布的格式。我想说的是：作为模型创作者，你在格式上有不少选择。</p>
+<p>而且在一定程度上还可以混用，不是「一种格式统治一切」。你完全可以让模型的不同部分使用不同格式，针对不同区域做优化。压缩过程里有不少相当巧妙的技术，目的就是尽量提高效率、把占用的空间压下来。</p>
+<p>现在回到那些取舍。我放弃的是什么？我刚才说了，是精度。你可以把它想成一把尺，尺上有厘米刻度，一格一格排下去。量化之后，假如按这个例子，我只允许每 10 厘米做一个标记，于是你只能读到 10、20、30、40、50 厘米，没有 73 这个刻度，它不存在了。</p>
+<p>若在我们这个抽象比喻里，未压缩模型本来落在 73 厘米那个点上，现在就行不通了，因为一些比特被拿掉了，它更靠近 70 而不是 80。于是你得把 73 挪到 70。如果还有一个 74，也得挪到 70；一个 76，则可能被挪到 80。这样，这些权重能表示的精度就变低了。</p>
+<p>但就整体而言，你仍然拥有我们刚才说的那 80 亿个权重，仍然是 80 亿个参数，只是它们在做的事情上更近似一些。实际上，即便压缩过，你往往仍能从模型里得到非常可观的好处。量化要做的，就是把数值圆整到新的允许值：把 73 圆到被允许的 70，或向上到 80。模型创作者做的就是这件事。</p>
+<p>所以他们往往不但会发布未压缩模型，还会发布同一个模型、不同量化程度的若干版本，好让你在不同平台上使用。量化得越狠，压缩得越狠，你就越要确认它是否仍然适合你的用例。但这也给了你更多灵活性：量化得更多的模型，也许可以在同一套硬件里放下好几个，而不只是一个。一路下来，你实际上买到的是一整组不同的选项。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s5">
+<div class="body-sec-head"><h3>在 Spark 上跑 Nemotron 3.5 Super VL：BF16 的 249 GB 如何变成 NV FP4 的 75.1 GB</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="chris"><div class="label"><span class="badge" title="克里斯·本森（Chris Benson）">本森</span></div><div class="content">
+<p>具体到这可能意味着什么，我们刚才谈的是笔记本的情况，现在看我的 Spark。稍后我会细讲使用场景，先说我目前用的：英伟达（NVIDIA）的 Nemotron 3.5 Super VL。这是一个视觉-语言模型，大约有 1200 亿个权重，体量相当大。作为参照，它被称为混合专家（mixture of experts）模型，一次典型的推理通常大约只用 120 亿个活跃权重，从而把实际用到的数量减下来。其中一些细节我们也许稍后还会碰到。</p>
+<p>但当你看着这样一个模型，心里会算：我有 1200 亿，再按每一个 2 字节来乘，那就是大约 240 GB，我需要这么大的空间。这个 Nemotron 从一开始就比我的 Spark 能支撑的要大，而且大出一截。</p>
+<p>好在英伟达除了发布所谓的 BF16 发行版——这正是我前面说的那些格式之一，实际体积是 249 GB，对我的 Spark 来说远远太大——他们也发布了一个被量化压缩到 75.1 GB 的版本，叫做 NV FP4 发行版。它是混合精度的，模型内部用了多种格式，让不同部分采用不同精度，但把整个模型压到了我能在 Spark 上跑起来的程度。它不但能跑，而且实际占用的 75.1 GB 之外，还留得出空间给操作系统，也留得出空间给其他软件。其中一些，我几分钟后会谈到。</p>
+<p>在结束这一段之前，我想说明一下我说的「显存」是什么。我们在笔记本上谈这个问题，是因为传统笔记本带有硬盘，那是存储，不是内存。内存（RAM）是随机存取存储器，是你正在打交道、此刻就能用来干活的那一部分：你可以把东西从存储里调出来，放到内存里做完工作。</p>
+<p>如果跑的是人工智能或视频负载，我们就会在显存（VRAM）里做，也就是前面一直在谈的那块。所以这里有内存，有显存即视频内存，还有硬盘，三者是分开的。</p>
+<p>在把大家搞糊涂之前，我要特别指出：在 Spark 上，这是一个统一的池。显存和内存是同一回事，两者没有区别。它确实另有硬盘供调取，但从内存和显存的角度看，全是一个池。操作系统、任何应用程序，以及你正在跑的模型，都运行在同一块空间里。为免混淆，我先把这一点说清楚。至于我怎么用它，下一段再谈。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s6">
+<div class="body-sec-head"><h3>给房子一个人格：Home Assistant、Frigate，以及可对话的本地管家</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="chris"><div class="label"><span class="badge" title="克里斯·本森（Chris Benson）">本森</span></div><div class="content">
+<p>下一段我想花几分钟，专门讲讲我如何使用 Spark。经常收听多期节目的人，大概都听我在不同时候谈过智能家居——这算是我的一个爱好——以及如何把人工智能集成进去。</p>
+<p>所以我想谈谈我们家的布置，也许能给你一些启发：怎样把刚学到的人工智能知识用起来；如果你想做自托管，又或者你已经在做还没有人工智能的智能家居，可以把这个用例当作参考。就算不打算做，希望它至少是个有趣的话题。</p>
+<p>我特别想做的一件事，是用人工智能给家里一个「在场的人格」：不只是一所在很多方面会自动运转的房子，而是房子本身拥有一个人格，我在和它说话。</p>
+<p>你们可能用过前沿模型的聊天，比如 OpenAI 和其他对手、双子座（Gemini），不管你用的是哪一家，也可能打开过它的语音模式，就是你用嘴说、它用嘴回。若你设想把这种体验改成本地托管，而不是在远端托管，然后再让它接触到、并真正去管理构成你房子的那些资源——我感兴趣的，就是这类事情。</p>
+<p>所以，除了刚才说的 Spark 和 Nemotron 模型，我的家庭布置里还包括 Home Assistant，这是一套非常流行的开源智能家居控制软件。此外还有 Frigate，我们用它处理家里许多安防摄像头的视频流，室内室外都有。Nemotron 能够解读从 Frigate 拿到的视频，并进行分析。</p>
+<p>另外，Nemotron 还能做一些控制，比如灯、恒温器，以及家里接入智能家居的一批电器——包括一类你们可能熟悉的智能插座（口中听起来像凯萨（Kasa），未能完全确认）。过去我们一直可以用应用把这些东西打开或关掉，但我想能够对房子说话：在屋里用语音说出来，或在手机上通过文字聊天、也可以对手机说话，然后让「房子的模型」——目前是 Nemotron，这一点以后也可能改变——像你在前沿模型聊天应用里那样回话给我。</p>
+<p>我先说明：Nemotron 并不如前沿模型那样强。它已经非常能打，但还比不上前沿实验室——比如 Anthropic、谷歌、OpenAI 那些——正在发布的最新前沿模型。尽管如此，它能做的事情仍然相当惊人。它能对视频做情境分析；而因为我只让它处理一套限定的用例，我可以朝着这些场景去调。</p>
+<p>我其实已经给这个模型设定了一种人格，也可以像和对前沿模型说话那样，跟它交谈。在这套布置里，人格、房子，以及家里的那些资源，在概念上是同一件事，模型也把它理解成同一件事。</p>
+<p>我还在家里各处放了带麦克风的音箱。人在房子里走动时，会通过不同类型的识别被认出来：可以是识别他们携带的蓝牙设备，可以是声纹，也可以是视频识别。这样，家人或常来家里的人是被认识的，可以被点名面对；模型知道他们在哪个房间，也对正在发生的事情掌握一部分情境。</p>
+<p>回到安防摄像头这个想法：如果它检测到一个不认识的人靠近，它可以对正在发生的事做情境化判断。比如通知我：「克里斯，有一个陌生男子正拿着枪走上你的车道，我觉得你应该知道这件事。」然后我们就可以从安防角度采取措施。</p>
+<p>所以我们在智能家居周围，围绕这个模型做了一整套不同的能力。我喜欢折腾，也希望模型以后可以更换，并且已经准备好了一套能较快换上新模型、看看它们能做什么的办法。在我看来，这是一个相当酷的用例，而我正试着把这件事做成。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s7">
+<div class="body-sec-head"><h3>语音链路的代价、优先级，以及大模型才能分清「一群鹿」和「持枪的人」</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="chris"><div class="label"><span class="badge" title="克里斯·本森（Chris Benson）">本森</span></div><div class="content">
+<p>有一件事我觉得非常重要：做这些事情，都在消耗我目前使用的 Nemotron 模型里的资源——或者是你听到这期节目时，我可能已经换成的那个模型。所以我想指出：你做的每一件事都有成本，都对应着一套性能指标。</p>
+<p>做语音激活时，它必须对着真实生活里发生的事情工作：我说话，我停下来，系统得判断我已经说完；它得把听到的内容处理掉，转成词元（token），再经过计算过程去评估，把语音回话给我，把整条链路走完。而所有这些，听起来还得像一段对人来说顺畅的对话。</p>
+<p>所以有大量精细调整，今天我不会展开。它们允许把更重的处理往后放。比如在需要更多时间时，模型可以先说：「本森，请等一下，我先处理一件事。」同时到来的、来自不同来源的计算或推理，也有各种优先级：什么更重要、我们怎么处理、谁获得优先、为什么，这里有很多细微之处，也有大量相应的配置。</p>
+<p>我刚才提到了「词元」这个词。如果你不熟悉，它可以理解成一小段文本。请记住，即便我在用语音说话，我的声音也会被转写进词元，才能被处理，而词元就代表着沿途的一小段文本。这只是一个很短的定义，说明它是怎么工作的。</p>
+<p>所以这些活动每一样都有成本，也都有性能指标。你必须把系统打磨到能容纳所有这些事情，好让我要求房子去做的每一项必要功能都能被照顾到。它们都经过量化，而安全方面的关切高于其他一切。让人际对话保持自然，优先级相当高。可如果你问的是一道很难的题——就像在前沿聊天机器人里，有时你也得坐在那里等——我会把它设成：也许先迅速回一句「我去处理」，然后它再去做。即使那是一件很重要的技术工作，优先级也可以更低，因为预期它可能要花相当长的时间才能完成。</p>
+<p>当我们把这些集成进去，它在人际接口上可以相当有效：模型服务的不只是我，请记住，还有我的家人。它必须能认出狗，因为我家里有狗，屋外还有野生动物。摄像头得理解：那其实是一群鹿正在经过，带着鹿角之类的特征，而不一定是一个拿着武器的人。</p>
+<p>所以，当你把这些模型放进真实情境、并按自己盯着的那个用例去调整时，这种情境上的细微差别非常要紧。我觉得，使用像 Nemotron 这样足够大、能撑起上下文的模型，真正带来了一个相当惊人的维度。因为目标识别完全可以用小得多的模型来做。有些模型甚至不需要 GPU，在 CPU 上就能跑，它们有一份可以识别的对象库，你可以说「我看到一个人拿着一个东西」之类；但它给不了上下文。而当你有更大的模型、真正能够理解这些事情发生在怎样的场景里时，就人工智能如何融入你正在做的事情而言，质量上会差出很大一截。</p>
+<p>再加上它是在语音机制里完成这些，并且理解必须遵守的性能指标和优先级。其中不少是按时钟来的：当你说完，时钟就开始走。模型把请求接进来，试图解码这些词，剩余的词元再往外送。而这一切，都发生在车道上或院子里正在出事的情境中。</p>
+<p>我们住在好几英亩的院子里，安防摄像头要评估的范围相当大。这些也都和 Frigate、Home Assistant 以及其他一些系统连在一起。我还用 Rust 写了一些自定义系统，提供一些定制功能，作为对 Home Assistant 已有插件的补充。所有这些加在一起，体验相当完整。</p>
+<p>好了，我不再用自己这套智能家居布置来烦你们，接下来这一段，我们转到另一个用例。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s8">
+<div class="body-sec-head"><h3>12 GB 显存的日常笔记本：写代码仍用前沿工具，写书则让模型当研究助理</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="chris"><div class="label"><span class="badge" title="克里斯·本森（Chris Benson）">本森</span></div><div class="content">
+<p>回到我前面提到的日常笔记本：那是一台 System76 Servo WS，有 32 GB 内存、2 TB 存储，以及 12 GB 显存。它和 Spark 那种开放的统一内存池非常不同，这也真正限制了我能做的事情。</p>
+<p>所以我们是在按这 12 GB 的上限来评估模型，不过还要加上一些重要考虑。我可以把东西挪进内存来用，而不是显存，如果模型比工作区更大的话：大部分模型也许仍在显存里跑，另有一部分在外面，但这会带来性能上的特点。因为和 Spark 环境相比，我在这里受约束得多，所以我会聚焦于和智能家居用例很不一样的、能在这台日常笔记本上真正产出的那类模型。也就是说，我要找的，是能在 12 GB 显存约束下有效工作、并且就在我日常带着的这台笔记本上的东西。</p>
+<p>请记住，我仍然订阅并经常使用前沿模型。克劳德编程（Claude Code）我几乎每天都用来写代码，它在这件事上非常出色。不过作为一句旁白：我已经越来越多地转向一些非前沿模型，去做那些并没有「远在天边」的编码需求，因为这些模型也在变好。</p>
+<p>如果我要的是极出色的设计，或非常新颖的架构，我会用克劳德编程，也许再加上费布尔（Fable），实现阶段再降到奥巴斯（Opus）。但现在我也开始纳入一些可以在笔记本上跑的东西，或视情况转到 Nemotron 去做一部分。这样也不会过早用尽那些前沿模型的订阅，长期看也许还能省一点钱。</p>
+<p>我想谈的正是这类事情。我以前提过，我在写几本书。我知道自己好像永远在说「我正在写」，而不是「已经写完、已经出版」之类，其中一本已经非常接近完成。这两本书，一本是《蜂群的艺术（The Art of Swarming）》，另一本和上周那期节目的标题相同，叫《后人类世界中的人类（Humans in a Post-Human World）》。书里会比我在上期节目、也就是开场时提到的那些内容，展开得细得多。</p>
+<p>话虽如此，作为作者，我必须写自己的字。进入书稿的那些文字必须是人写出来的，外面有大量人工智能文本检测器，要做到这一点并不难，也必须做到。</p>
+<p>但我能在各种各样的事情上把人工智能当成研究助理来用：加速我对题目的理解，看清自己正在写进这两本书里的那些主题，帮我找材料，再把它们汇总起来。</p>
+<p>写过书的人都知道，你往往会用软件来写书，手里有一份书稿，周围还会有一堆研究文件夹，不同软件处理方式也不一样。但那些笔记、不同事物之间的联系——对我来说尤其如此，因为两本书很不一样，它们之间仍有关联，我也在把材料接通。这些周边活动，都非常适合用人工智能模型来做，而把书稿本身的写作留给你这个人。</p>
+<p>但这会给生产力带来巨大差别：你能借助模型获得大量这类联系。于是作为作者，你能更快拿到东西，更清楚该怎样组织，先试验几种组合方式，再把精力放到把字写出来。所以我想谈谈这里面涉及什么，以及我做过的一些事。在这个角色上，我用过各种模型，也试过不同格式。下面想稍微走一遍，这到底意味着什么。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s9">
+<div class="body-sec-head"><h3>下载前先看模型卡，用 llama.cpp 跑小模型，并让本地和前沿各司其职</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="chris"><div class="label"><span class="badge" title="克里斯·本森（Chris Benson）">本森</span></div><div class="content">
+<p>所以，当我在看一个模型时，有一件上一节该说却没说的事：在我下载之前，我会先看文件名和模型卡，比如它在 Hugging Face 或类似平台上的那一页，提前了解这个模型。</p>
+<p>在那里你可以了解有哪些可用的量化选项、该下载哪一个、体积是多少。你还剩多少空间？可以开始想：我能找到放得进自己平台的那些。有些放不进，有些放得进。而在放得进的那些里，它们是否说得通？我还能不能合理地在笔记本上同时跑其他也需要显存的东西？大多数情况下，我大概可以用掉大部分显存，但这里有很多决定，而且你可以提前做：你到底想做什么，以及要不要把模型拆到 GPU 和 CPU 上跑——这一点我前面提过。常见的推理引擎或运行时，这两个词在实际使用里基本上是同一个意思。</p>
+<p>其中一个广为人知的叫 llama.cpp。llama.cpp 是一个既可以走 CPU、也可以走 GPU 的运行时，所以有大量模型；在有些情况下，你甚至可以只用它、只靠 CPU 来跑非常小的模型。因此，如果你觉得「人工智能模型」这件事，自己那台旧笔记本没有 GPU，或没有什么像样的 GPU，大概做不了——也许并不是这样。你或许可以靠 llama.cpp 在笔记本上跑模型。我刚才也许说成了 llama.cpu，如果是的话，抱歉，我说太快了。更正过来：是 llama.cpp。</p>
+<p>这会给你一整套能力，但你仍可以查看权重被格式化成什么样子，再去做选择。接下来我想谈谈，这些东西如何真正进入我的工作流，我又是怎样用的。</p>
+<p>系统也在帮我组织预测。我可能会先做出一些预测，然后再去找前沿模型，帮我处理书里正在做的那些预测——因为里面有大量预测，也有大量带因果链的预测：如果那样发生，这个就可能发生，若再那样，然后又可能怎样。所以其中一些，我会放到正在使用的订阅服务上去做；但越往后，尤其当我把范围收得更紧时，我越是在本地做。</p>
+<p>于是我可能会先得到自己认为将会发生的事情，并给出依据和理由，然后再用本地模型去细调其中一些预测。这样方便得多，因为它就在那里，对工作流的打断要少得多。</p>
+<p>我觉得值得注意的是，我为什么不干脆全部交给前沿模型：关键在于能把事情做完，同时不把工作流打断。模型可以和我正在做的事并行，几乎像合作者一样同时给建议，我再决定叙事要往哪走——而这一切发生在我真正动笔写书稿之前。这会非常有帮助。</p>
+<p>再加上，我有一套相当庞大的笔记，因为这两本书合在一起，我已经在自己的时间里写了两年多。这两本书本身都和我的日常工作无关，是晚上和周末的事。笔记本上有一堆文档，我会用检索增强生成（RAG）——我们在以前的节目里谈过——去查看我过去写过的内容，或那些未必进入书稿、却在两三年里有更广含义的笔记。</p>
+<p>它会说：你前一阵处理过这个，也许该把它带进来，现在可能有一个合适的位置。于是我可以用本地模型，在自己正做着的过程里近乎实时地做这件事，而不必停下来，把任务丢给前沿模型，等它做完再回来。</p>
+<p>所以我使用它们的方式，前沿模型和笔记本上的本地模型，其实差别很大。尽管如此，在我做之前，如果遇到本地模型够不到的事情，比如蜂群研究里一整块新领域——蜂群是我的技术专长，很多人也知道，我在节目里经常提起——如果我真的在想「整件事情是怎么回事，我想去探索，想问问题，想谈这些技术」，那就超出了笔记本上那个较小模型能做的范围，我会跑出去做这件事。这也是那条工作流的一部分。</p>
+<p>总的来说，我只是想描述一下这种用处：一个人怎样判断该用哪些模型、它们如何放进不同的环境；一个人的工作流又怎样把这件事考虑进去——你在不同平台上拥有能力不同的模型，却仍能有一条连贯的工作流，让你在这些东西之间移动，并在合适的地方接入前沿模型。因为尽管这一期我聚焦在本地模型上，我仍然在很多事情上使用前沿模型。</p>
+<p>说回开头，绕回一圈：我希望如果你真的进到那种节日聚会的场景里，和朋友讨论你在笔记本上、或在自己现有的任何硬件上用模型做了什么——又或者有人提起量化模型——你心里能够清楚：我完全知道那是什么。他们在谈压缩。你也可以反过来问他们：正在用哪些格式、哪类模型，是否在用混合格式，以及他们怎样做出这些关于选用什么模型的决定；如果面前有不同选项，这些选择又如何跟他们的用例相关。作为一名能产出的人工智能实践者，无论你是专业还是业余，只要能把模型用到自己的工作上、用到自己热爱的事情上，这一切就会通顺得多。</p>
+<p>我讲了写书，也讲了我花很多时间的智能家居场景，希望这些能让你对可以做什么有一些想法。不过，就算你只带走这样一个念头，我也会很高兴：也许你的未来不再只是带订阅的前沿模型软件，也许你会用上已经拥有的硬件；甚至，它会改变你下一台笔记本怎么买，因为这里也许已经催生出一些新的可能。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s10">
+<div class="body-sec-head"><h3>感恩节上线的新网站 practicalai.show</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="chris"><div class="label"><span class="badge" title="克里斯·本森（Chris Benson）">本森</span></div><div class="content">
+<p>我希望告诉大家：我们在感恩节有一件新事。我觉得以前好像还没有宣布过——感恩节那天，我们上线了新的实用人工智能网站，地址是 practicalai.show。再重复一次，是 practicalai.show。</p>
+<p>那里既有视频，也有音频，你可以选择想怎样收听我们。它也能连到我们各个社交渠道，以及各个播客渠道，因为大家是在不同平台上听或看这档节目的。另外还有一些功能，我留给你们自己去发现。</p>
+<p>但我希望你们去那里看看，也许再转到我们的一些社交渠道，分享你们关于如何使用不同的、在本地托管的开放权重模型的想法。我非常期待听到这些。</p>
+<p>我们也期待下周再请你回来，继续谈更多事情。直到那时，我是联合主持人克里斯·本森，我先到这里，多保重。</p>
+</div></div>
+</section>
+</main><footer class="note">字幕整理稿 · 仅供阅读参考</footer>
+</div>
+<button id="top" type="button" title="回到顶部">↑</button>
+<script id="data" type="application/json">{"channel": "Practical AI", "title": "量化、人工智能驱动的智能家居、用人工智能做书籍研究，以及本地模型与前沿模型", "url": "https://www.youtube.com/watch?v=SYGV1nAXKgc", "videoId": "SYGV1nAXKgc", "published_at": "2026-12-03", "duration": 3051, "caption_source": "yt-dlp-auto（自动字幕 en-orig）", "speakers": [{"id": "chris", "name": "克里斯·本森（Chris Benson）", "role": "host", "short": "本森"}], "intro": {"summary": "搭档丹尼尔（Daniel）仍在陪产假，克里斯·本森（Chris Benson）单独主持本期实用向节目。他从比特、字节讲起，解释未压缩模型通常每个权重占 2 字节，因此 80 亿参数大约需要 16 GB 显存，放不进他那台只有 12 GB 显存的 System76 Servo 笔记本；量化则是把 16 比特压到 8 比特甚至 4 比特，精度会变粗，但仍常能用。他在 128 GB 统一内存的英伟达（NVIDIA）DGX Spark 上，用官方 NV FP4 把 Nemotron 3.5 Super VL 从 BF16 的 249 GB 压到 75.1 GB 来跑智能家居：Home Assistant、Frigate 摄像头，再加语音、身份识别和安防情境。日常写书则在 12 GB 显存的笔记本上用较小本地模型做检索增强生成（RAG）和资料整理，书稿正文仍自己写；克劳德编程（Claude Code）等前沿工具也还在用。感恩节当天，新网站 practicalai.show 已上线。", "points": ["未压缩权重通常每个占 2 字节（16 比特）。80 亿参数大约需要 16 GB，而他的 System76 Servo 日常笔记本只有 12 GB 显存，未压缩版直接放不下；量化可以把同样的权重压到 8 比特或 4 比特（一个字节可放两个 4 比特权重），用尺子打比方：本来能量到 73 厘米，量化后可能只允许 70、80 这类刻度。", "他在英伟达 DGX Spark（128 GB 统一内存池）上运行 Nemotron 3.5 Super VL：约 1200 亿权重的视觉-语言模型，混合专家架构，典型推理大约只用 120 亿活跃权重。官方 BF16 发行版是 249 GB，远超 Spark；NV FP4 混合精度版是 75.1 GB，能跑起来，并给操作系统和其他软件留出空间。传统笔记本上内存、显存和硬盘是分开的，Spark 则把内存和显存合成一个池。", "智能家居是他的爱好：开源的 Home Assistant 管设备，Frigate 处理室内外监控视频，Nemotron 解读画面并控制灯、恒温器和接入的电器，也可在屋里或手机上语音/文字对话。他给模型设定了人格，并把「人格、房子和家里的资源」当成一回事。家人可通过蓝牙设备、声纹或视频被认出；若陌生人持枪走上车道，系统能用情境化语言提醒他。他坦承这不如 Anthropic、谷歌、OpenAI 的最新前沿模型，但在限定场景里调好后仍然很有用。", "语音链路每一步都有成本：检测停顿、转成词元（token）、推理、再合成语音。安全优先，自然对话的优先级也很高；费时任务可以先说「请等一下」再慢慢做。较小的、甚至只靠 CPU 的模型也能做目标识别，但缺情境——例如要把带鹿角的一群鹿，和「持武器的人」分开，更大的模型才能理解场景。他还用 Rust 写了补充 Home Assistant 插件的自定义功能。他们住在好几英亩的院子里，摄像头要评估的范围很大。", "写书在 12 GB 显存、32 GB 内存、2 TB 存储的 System76 Servo WS 上进行。两本书是《蜂群的艺术（The Art of Swarming）》和《后人类世界中的人类（Humans in a Post-Human World）》；书稿必须是人写的，模型只做研究助理。他会先看 Hugging Face 上的模型卡再下载，并用 llama.cpp 在 CPU 或 GPU 上跑小模型。两年多的业余笔记用检索增强生成（RAG）即时调出旧材料。新的一大块蜂群研究仍会去问前沿模型；他每天仍用克劳德编程（Claude Code）写代码，设计阶段也可能用费布尔（Fable），实现再降到奥巴斯（Opus）。", "感恩节（2026 年 11 月 26 日）上线了新网站 practicalai.show，可看视频或听音频，也能连到各社交和播客平台。上周同名实验性节目，他自认为是多年来最重要的一次分享。本集没有赞助口播。"], "verdict": "值得看：想搞清楚「模型体积怎么算、量化到底牺牲了什么」，以及想听一套可落地的本地智能家居和用本地模型辅助写书流程的人，约 50 分 51 秒，单人口播、节奏偏教学。可跳过：已经很熟量化与显存账、对家庭自动化或写作工作流不感兴趣的人；本集几乎没有对话，也没有赞助时段。", "audience": "想在自有硬件上托管开放权重模型的实践者，以及关心智能家居、本地检索增强生成和写作工作流的听众；对比特、字节和显存算术需要从零讲起的人也能跟上。"}, "sections": [{"id": "s1", "title": "单独主持：丹尼尔仍在陪产假，以及上周那期「最重要」的实验节目", "start_sec": 3, "summary": "节目以一句「我要选用哪种格式」的预告开场，随后克里斯·本森（Chris Benson）自我介绍。搭档丹尼尔（Daniel）仍在陪产假，和妻子布兰妮（Britney）以及刚出生的女儿多特（Dot）在一起，本森祝他们一切顺利，因此今天是他单独主持。他先做了一段「家务事」：感谢听众对上期节目的反馈。上一期发布于 2026 年 11 月 26 日周四，那天是美国感恩节，标题是《后人类世界中的人类（Humans in a Post-Human World）》，形式和常规节目不太一样，他在里面谈了自己的一些担忧。他说，以自己多年做播客、做客其他节目、以及做过几十场包括主题演讲在内的分享来看，那大概是他做过的最重要的一次讲述。他希望没听过的人补看，听过的人能被带着去想「如果这样，然后会怎样」这类因果链。感谢反馈之后，他宣布本周把话题转回「真正实用的人工智能」。"}, {"id": "s2", "title": "12 月聚会里的本地部署话题，以及 Spark 与 12 GB 显存笔记本", "start_sec": 122, "summary": "时值 12 月，节日聚会既有更传统的场子，也常出现他和人工智能同行在角落里聊技术的场面。他想分享最近常被问到的话题，好让听众既能在这类聊天里接得上，也能把实用技能提一档。他指出，绝大多数人——他估计大约 99%——是在用各家前沿聊天机器人和写软件的工具，不必自己托管系统，成本主要是订阅，而订阅费用可能相当高。另一条路是从业者常走的自托管，周围有一整套术语、原则和流程；能讲自己在笔记本或台式机上跑了什么，聚会里往往很好聊。问题很快落到：一台机器到底放得下什么模型。他有一台英伟达（NVIDIA）DGX Spark，统一内存池是 128 GB，他很喜欢，入手时间还不长。也有人追问：听说有大约 240 GB 量级（口中有时说成 gigabit，按上下文是指模型权重大小）的模型，怎么放进你这台 128 GB 的 Spark？他还新买了一台 System76 的 Servo 日常个人笔记本（不是工作本），配备英伟达 RTX 5070、12 GB 显存，限制和 Spark 完全不同。在展开用法之前，他打算先把术语讲清楚：常见的 80 亿参数到底意味着什么、和多少 GB 显存怎么换算，以及显存、内存和硬盘有何不同。"}, {"id": "s3", "title": "权重是学到的数字：80 亿参数未压缩大约要 16 GB，12 GB 显存放不下", "start_sec": 453, "summary": "他把权重比作模型学到的数字。现在虽然口头上都叫「人工智能模型」，这些模型本质上仍是神经网络：有一组输入、一套数据流动的结构，训练结束后进入推理阶段。一个 80 亿参数的模型就有 80 亿个被训练出来的权重。训练是反复调整这些数字，最后得到一个检查点（checkpoint），也就是存下来的一组权重。单个权重说明不了什么，但相对某类输入数据的整组权重，会让模型学会处理这类数据并做出准确推理。要判断它能不能放进自己的机器，得先回到比特和字节：比特是二进制单位，只有开或关两种状态；1 比特 2 种状态，每多 1 比特翻一倍，3 比特是 8，4 比特是 16；8 比特才叫 1 字节。谈到吉字节时，他说的是十亿字节这个量级。未压缩（完全没有量化）的模型，通常每个权重占 2 字节。于是 80 亿权重 × 2 字节 = 16 GB。他那台 System76 只有 12 GB 显存，未压缩的 80 亿参数模型一开始就放不进去。后面他还会再分清内存、显存和所谓的统一内存池，但就显存这本账而言，16 GB 对 12 GB 是明确的不行。"}, {"id": "s4", "title": "量化：从 16 比特压到 8 比特或 4 比特，以及「73 只能标成 70」的精度代价", "start_sec": 822, "summary": "放不下未压缩模型时，可以改用量化版，也就是压缩后再跑，好处大体还在，但必须接受取舍。量化要选格式，核心是每个权重占用多少比特：不再用满 2 字节（16 比特），可以减半到 1 字节（8 比特），或再降到 4 比特——那时一个字节可以放两个权重，精度也从 16 比特降到了 4 比特。格式很多，本集不逐一展开，但模型作者选格式时要看权重分布：有的格式更适合分布铺得很开的权重，有的更适合分布很紧的情况；还可以在模型不同部分混用格式，不是「一种格式打天下」，目的是尽量压体积又尽量保效果。精度损失他用尺子来比喻：假如原来能量到 73 厘米，量化后也许只允许 10、20……或 70、80 这类刻度，73 这个刻度不存在了，更靠近 70 而不是 80，于是 73 和 74 都得归到 70，76 则可能归到 80。参数仍然是 80 亿个，只是每个值更近似；实际上，压缩后往往仍能带来非常可观的效果。量化就是把数值圆整到新的允许值。发布方常常同时给出未压缩版和多种量化版，方便不同硬件。压得越狠，越要确认是否还符合自己的用途，但也会更灵活，甚至同一套硬件可以同时放下多个更小的量化模型。"}, {"id": "s5", "title": "在 Spark 上跑 Nemotron 3.5 Super VL：BF16 的 249 GB 如何变成 NV FP4 的 75.1 GB", "start_sec": 1177, "summary": "回到 Spark 上的实际选择：他目前使用英伟达的 Nemotron 3.5 Super VL，这是视觉-语言模型，约有 1200 亿个权重，体量很大，并且是混合专家（mixture of experts）架构，典型一次推理大约只用 1200 亿里的 120 亿个活跃权重。若按每个权重 2 字节粗算，1200 亿大约需要 240 GB，一开始就明显超过 128 GB 的 Spark。英伟达发布的 BF16 发行版实际体积是 249 GB，对他的 Spark 来说仍然太大。他们另外发布了量化到 75.1 GB 的 NV FP4 版，内部是混合精度、多种格式并用，这样就能在 Spark 上跑起来，而且 75.1 GB 用掉之后，还留得出空间给操作系统和其他软件。本段结尾他专门澄清名词：传统笔记本上，硬盘是存储，不是内存；内存（RAM）是正在干活、可随机访问的工作区，可以从存储里把东西调进来；人工智能或视频负载则走显存（VRAM）。内存、显存、硬盘是三件分开的事。但在 Spark 上，内存和显存是同一个统一池，没有两者之别；操作系统、应用程序和模型都在同一块空间里运行，只是存储仍来自另外的硬盘。下一段再谈他具体怎么用这台机器。"}, {"id": "s6", "title": "给房子一个人格：Home Assistant、Frigate，以及可对话的本地管家", "start_sec": 1423, "summary": "智能家居是他的爱好，也常在节目里提起。他想做的不只是一所「会自动运转」的房子，而是让房子本身拥有一个可以对话的人格：把你在前沿聊天应用里用过的语音对谈模式改成本地托管，并让模型直接管理构成这所房子的那些资源。除了 Spark 和 Nemotron，家里还用了很流行的开源智能家居软件 Home Assistant，以及处理室内外大量监控摄像头视频流的 Frigate（自动字幕写成 Frigot，按项目名与节目简介更正）。Nemotron 解读 Frigate 送来的画面，也能控制灯、恒温器和已接入的电器——口中提到一类听众可能熟悉的智能插座，听起来像凯萨（Kasa），未能完全确认。以前这些多用手机应用开关，他希望能在屋里大声说，或在手机上打字、说话，由「房子的模型」（目前是 Nemotron，他说以后也可能换）像前沿聊天应用那样回话。他事先说明：Nemotron 很能打，但还比不上 Anthropic、谷歌、OpenAI 等实验室最新的前沿模型；因为使用场景是限定的，他可以朝着这些场景去调。他给模型设了人格，并且在这套结构里，人格、房子和家里的资源在概念上是一回事，模型也是这么理解的。屋里布置了带麦克风的音箱；人在房间之间移动时，可通过随身蓝牙设备、声纹或视频识别被认出，常来的家人和客人能被点名，模型知道他们在哪个房间，也掌握一部分现场情境。若发现不认识的人靠近，它可以做情境化判断，例如通知他：「克里斯，有一个陌生男子正拿着枪走上你的车道，我觉得你应该知道。」然后可以采取安防措施。他喜欢折腾，也准备了能较快换上新模型的办法。"}, {"id": "s7", "title": "语音链路的代价、优先级，以及大模型才能分清「一群鹿」和「持枪的人」", "start_sec": 1771, "summary": "他强调：所有这些功能都在消耗当前这套 Nemotron（或你收听时他可能已经换上的模型）的资源，每件事都有成本和性能指标。语音唤醒要对着真实对话工作：你开口、你停下来，系统得判断你已经说完，再把听到的内容转成词元（token），完成计算，再把语音回话给你，而且整段听感还得像正常人说话。他做了大量精细配置（本集不展开），例如需要更长时间时，模型会先说「本森，请等一下，我先处理一件事」；同时到来的多个推理请求也要排优先级。安全相关的关切高于其他一切；让对话听起来自然的优先级相当高；即使是很重要的技术任务，如果本来就可能很耗时，也可以放成较低优先级，先给一句「我去处理」，再在后台慢慢做——就像你在前沿聊天机器人里问一道很难的题，有时也得等一样。词元在这里就是一小段文本：即使你在说话，声音也会先被转写再送去处理。这套系统要服务的不只是他，还有家人，也必须认出家里的狗，以及屋外的野生动物。摄像头得理解那是带着鹿角走过的一群鹿，而不是一个持武器的人，这种情境上的细微差别，在把模型放进真实环境并按用例去调时非常要紧。用小得多的模型、甚至不用 GPU、只靠 CPU 和一份对象库，也能做目标识别，可以说「看到一个人拿着一个东西」；但它给不了场景上下文。足够大的模型能理解事件发生的场景，质量会差出一大截。计时往往从你说完那一刻起算：模型接收请求、解码词句、再往外吐剩余词元。他们住在好几英亩的院子里，监控要评估的范围很大，这些都和 Frigate、Home Assistant 以及其他系统连在一起。他还用 Rust 写了一些自定义功能，补足 Home Assistant 已有的插件。讲完这套「智能家居」，他转到下一个用例。"}, {"id": "s8", "title": "12 GB 显存的日常笔记本：写代码仍用前沿工具，写书则让模型当研究助理", "start_sec": 2145, "summary": "日常那台 System76 Servo WS 有 32 GB 内存、2 TB 存储（口中是 smart drive）和 12 GB 显存，和 Spark 那种开放的统一内存池完全不同，能做的事情也窄得多。选择模型基本上要按这 12 GB 显存来衡量；必要时可以把一部分放到普通内存里跑，但会有性能代价，他比在 Spark 上受约束得多，因此会选和家用自动化很不一样的、能在这台日常笔记本上真正产出的模型。他仍然订阅并经常使用前沿模型：克劳德编程（Claude Code）几乎天天用来写代码，他认为非常出色。不过非极端的编码需求，他已越来越多转向非前沿模型。需要极出色的设计或非常新颖的架构时，他仍会用 Claude Code，也许再加上费布尔（Fable），实现阶段再降到奥巴斯（Opus）；同时开始把一部分工作放到笔记本上的本地模型，或转到 Spark 上的 Nemotron，这样也不会过早用尽前沿订阅，长期还能省一点钱。至于写作：他在写两本书，自己也笑称好像永远在说「正在写」而不是「已经出版」，其中一本已非常接近完成。一本是《蜂群的艺术（The Art of Swarming）》，另一本和上周节目标题相同，叫《后人类世界中的人类（Humans in a Post-Human World）》，书里会比那期节目展开得细得多。作为作者，进入书稿的文字必须是人写的，外面有大量人工智能文本检测器，这件事并不难做到，也必须做到。但在研究助理这个角色上，他会用人工智能加速自己对题目的理解、调材料、做汇总。写书软件里通常既有书稿，也有一堆研究文件夹和笔记；他同时写两本很不一样的书，它们之间仍有关联，这些周边工作很适合交给模型，真正写书稿则留给作者本人。这样能更快看到各条材料之间的联系，多做一些结构上的试验，再把精力放到把字写出来。"}, {"id": "s9", "title": "下载前先看模型卡，用 llama.cpp 跑小模型，并让本地和前沿各司其职", "start_sec": 2445, "summary": "上一节没来得及说的是：他在下载之前，就会看 Hugging Face 一类平台上的文件名和模型卡，先弄清有哪些量化选项、该下哪一个、体积多大、自己还剩多少空间、放得进平台的哪些其实未必合适，以及显存是否还要分给别的程序。还可以提前决定要不要把模型拆到 GPU 和 CPU 上跑。推理引擎和运行时在这里基本上是同一个意思。一个广为人知的是 llama.cpp，可以同时用 CPU 和 GPU，很小的模型有时只靠 CPU 就能跑。所以如果你觉得自己那台旧笔记本没有像样的 GPU、没法玩本地模型，也许并不是这样——他中间把名字说成 llama.cpu，随即更正为 llama.cpp。在写书工作流里，本地模型帮他组织预测；书里有大量「如果这样，就可能那样」的因果链，一部分仍会拿到订阅的前沿模型上去加强，但越往后他越希望在本地做细调，因为不用打断写作节奏，模型几乎可以一边和他并行、像合作者一样给建议，他再决定叙事走向，而这一切发生在真正动笔写书稿之前。两本书合计已业余写了两年多，都是晚上和周末的事，和白天的本职工作无关。笔记本上有大量文档，他用节目里讲过的检索增强生成（RAG）去翻以前写过的内容或未进入书稿、但跨度达两三年的笔记，模型会提醒「你前一阵处理过这个，也许现在用得上」，而且是在他正做着的过程里近乎实时完成，不必停下来把任务丢给前沿模型再等它回来。若出现一整块新的蜂群研究方向——蜂群是他的技术专长，节目里也常提——超出笔记本上较小模型的能力，他仍会跑去问前沿模型。他总结：要判断不同环境该用什么模型，并让多台设备上能力不同的模型，加上该用前沿的地方，组成一条连贯的工作流。尽管本集聚焦本地，他在很多事情上仍然使用前沿模型。话题最后绕回节日聚会：希望再听到有人谈「量化模型」时，你心里清楚那是在说压缩，能反过来问对方用什么格式、是否混合格式、以及这些选择如何服务他们的用例。无论专业还是业余，关键是能把模型用到自己关心的事情上。也许有人会带走这样一个想法：未来不一定只靠订阅前沿软件，也可以用上已经有的硬件，甚至会因此改变下一台笔记本怎么买。"}, {"id": "s10", "title": "感恩节上线的新网站 practicalai.show", "start_sec": 2975, "summary": "结尾处他宣布一件他认为以前还没在节目里说过的事：感恩节那天，新的 Practical AI 网站已经在 practicalai.show 上线。站点同时提供视频和音频，听众可以自己选收听或观看方式，也能连到各个社交渠道和不同的播客平台。还有一些功能他留给大家自己去发现。他希望听众去看看，也许再转去他们的社交渠道，分享自己如何使用本地托管的、开放权重的模型。他期待下周继续聊更多内容。直到那时，这是联合主持人克里斯·本森，再会，多保重。"}], "paragraphs": [{"start_sec": 3, "section_id": "s1", "speaker_id": "chris", "type": "text", "zh": "我要选用哪种格式？实际会用到的格式有很多种，我们不必一上来就钻进每一种的细节。"}, {"start_sec": 10, "section_id": "s1", "speaker_id": "chris", "type": "text", "zh": "欢迎收听新一期实用人工智能（Practical AI）播客。我是联合主持人克里斯·本森（Chris Benson）。丹尼尔（Daniel）这阵子还在休陪产假，和妻子布兰妮（Britney）以及他们漂亮的小女儿多特（Dot）在一起，祝他们一切顺利。所以今天这一期，由我单独来主持。"}, {"start_sec": 26, "section_id": "s1", "speaker_id": "chris", "type": "text", "zh": "先做一点家务事：感谢大家对上周那一期的反馈。上一期是在 2026 年 11 月 26 日周四发布的，那天在美国是感恩节。节目名叫《后人类世界中的人类（Humans in a Post-Human World）》，算是一次实验，和你们平时听的常规节目不太一样。我在里面谈了一些自己一直在担心的事情。如果你们还没看，我把判断留给你们自己；但就我这边来说，这么多年做播客、做客其他节目、也做过几十场包括主题演讲在内的分享，我觉得那大概是我做过的最重要的一次讲述。"}, {"start_sec": 82, "section_id": "s1", "speaker_id": "chris", "type": "text", "zh": "所以如果还没听，希望你们去补看；如果已经听过，希望它真的带动了你们去想：我们正生活在怎样的世界里，以及「如果这样，然后会怎样」这类因果链。总之，非常感谢我收到的那些出色反馈。"}, {"start_sec": 112, "section_id": "s1", "speaker_id": "chris", "type": "text", "zh": "这一周，我们把方向转回来，做一点真正实用的人工智能。我们一直想让人工智能变得实用、能产出，并且让每个人都用得上。"}, {"start_sec": 127, "section_id": "s2", "speaker_id": "chris", "type": "text", "zh": "带着这个目标，又正好赶上节日季——现在已经是 12 月，各种节日聚会也开始了。我不知道你们怎样，我既会去比较传统的那种聚会，也有很多做人工智能的朋友和同事。我总会发现自己和一群人在角落里聊人工智能，而且聊得很开心。"}, {"start_sec": 156, "section_id": "s2", "speaker_id": "chris", "type": "text", "zh": "所以我想分享最近常在这些对话里出现的一些话题，也许你们可以拿到节日聚会的聊天里用，也可以借此把实用的人工智能技能再提一档。其中有些，其实就来自大家给我的反馈。"}, {"start_sec": 176, "section_id": "s2", "speaker_id": "chris", "type": "text", "zh": "最近我讲了不少在本地硬件上托管模型的事。我们大家当然都在用各种前沿的聊天机器人，以及用来写软件的那些工具，靠的是前沿模型。我觉得到目前为止，大概 99% 的人与人工智能的互动都是这样来的：不必自己托管任何系统，除了订阅之外也没有别的成本——不过也得承认，订阅费用可能相当高。"}, {"start_sec": 211, "section_id": "s2", "speaker_id": "chris", "type": "text", "zh": "但还有另一个人工智能世界，很多从业者都在其中，那就是自托管。围绕它有一整套流行词，也有一整套想法、原则和把环境搭起来的流程。以我的经验，这绝对是节日聚会上很好聊的话题：你可以说说自己在笔记本或台式机上做了什么，而这些事，对方也许还没做过。"}, {"start_sec": 252, "section_id": "s2", "speaker_id": "chris", "type": "text", "zh": "一进到这个话题，最先出现的问题往往是：你怎么判断某个模型能不能放进一台给定的机器？比方说，我有一台显存固定的笔记本，或者有一套专门为人工智能准备的更大系统，我怎么知道哪一个模型放得下、我能做些什么？如果你只用现成的前沿聊天机器人，你多半只是在选要哪个模型、哪个版本、愿意花多少力气，到此为止。"}, {"start_sec": 298, "section_id": "s2", "speaker_id": "chris", "type": "text", "zh": "自己托管的话，你就得走进那些其实并不复杂的数学，弄清楚什么能用、在哪里能用。今天我们会讲一部分，我也会分享自己的一些经验。"}, {"start_sec": 314, "section_id": "s2", "speaker_id": "chris", "type": "text", "zh": "我以前在节目里说过：我那些机器里，有一台是英伟达（NVIDIA）的 DGX Spark，统一内存池有 128 GB。我很喜欢这台机器。入手时间还不长，但我已经在一个具体场景里用起来了，稍后再展开。"}, {"start_sec": 330, "section_id": "s2", "speaker_id": "chris", "type": "text", "zh": "有人会问：你怎么知道什么放得下？你想用一个好模型，可我又老听到有人在用大约 240 GB 量级（按权重大小来算）的模型。你不是说你的 Spark 只有 128 GB 吗？这怎么对得上？今天要讲的一部分，就是这件事到底是怎么做成的，以及怎样把这些知识分享给朋友。"}, {"start_sec": 374, "section_id": "s2", "speaker_id": "chris", "type": "text", "zh": "对我来说，除了刚才说的 DGX，我还有一台新的 System76 Servo 笔记本，配备英伟达 RTX 5070，带 12 GB 显存。这是另一个平台，限制也完全不同。它是我的日常笔记本——不是工作本，是我自己用的那台。后面会谈到它们各自用在什么地方。"}, {"start_sec": 414, "section_id": "s2", "speaker_id": "chris", "type": "text", "zh": "不过在真正谈怎么分别使用它们之前，我想先把术语和思路讲清楚。我们常看到例如 80 亿参数这种很常见的量级，这到底意味着什么？要在多少 GB 的显存上跑起来，又是什么意思？显存和内存有什么不同？跟硬盘有没有关系？这些我们都会很快过一遍。"}, {"start_sec": 453, "section_id": "s3", "speaker_id": "chris", "type": "text", "zh": "可以把权重理解成模型学到的那些数字。模型是神经网络。我们现在不太这么叫了，因为什么都叫人工智能模型；但这些人工智能模型就是神经网络。它们有一组输入，也有一套数据如何流动的结构：训练数据会从中流过，训练结束后则进入推理阶段。"}, {"start_sec": 485, "section_id": "s3", "speaker_id": "chris", "type": "text", "zh": "一个 80 亿参数的模型，就有 80 亿个被训练进去的权重，它们变成了学到的数字。训练阶段是通过大量迭代、用练习去调整这些数字，最后会得到所谓的检查点（checkpoint），也就是存下来的、由训练得到的一组权重。"}, {"start_sec": 510, "section_id": "s3", "speaker_id": "chris", "type": "text", "zh": "可以这样想：单独看其中任何一个权重，其实说明不了什么。但如果你有一整组权重，并且它们是相对某类输入数据来优化的，这些权重就会让模型学会处理这类数据，最终按模型类型做出相当准确的推理。"}, {"start_sec": 545, "section_id": "s3", "speaker_id": "chris", "type": "text", "zh": "接下来的问题是：怎样走到那一步？如果我有一个 80 亿参数的模型——我们眼下就以 80 亿为例——它放不放得进我正在用的机器？我怎么判断？"}, {"start_sec": 569, "section_id": "s3", "speaker_id": "chris", "type": "text", "zh": "先回到非常基础的计算机知识：比特和字节。如果你已经是技术出身，这些你多半知道；如果你没有很深的计算机科学背景、正走进人工智能实践，可以这样记：比特是二进制单位。你可以想象我举起手，每一根手指是一个比特，要么竖起来，要么放下，只有开或关，不能做别的。"}, {"start_sec": 604, "section_id": "s3", "speaker_id": "chris", "type": "text", "zh": "所以 1 个比特基本上只有两种状态。有 2 个比特，就有 4 种。每多 1 个比特，数量翻一倍：3 个比特是 8，4 个比特是 16，依此类推。到了 8 个比特，就叫一个字节。比特和字节的差别就在这里：一个字节不过就是 8 个比特。把一个字节放在那里，它就是计算里的基本单位。"}, {"start_sec": 634, "section_id": "s3", "speaker_id": "chris", "type": "text", "zh": "我们谈吉字节的时候，谈的就是十亿个字节这个量级——吉（giga）表示十亿。于是谈到一个 80 亿参数的模型，就必须问：它要占多少字节？因为我的机器只能提供一定数量的字节作为内存，这两者怎么对应？"}, {"start_sec": 661, "section_id": "s3", "speaker_id": "chris", "type": "text", "zh": "要知道这一点，你得知道权重是用什么格式存的。如果你是模型的创作者、要把一个模型发布出去，你就得决定：我打算怎样把这个模型编码下来？用哪种格式？格式有很多，我们不必逐一钻进细节。"}, {"start_sec": 685, "section_id": "s3", "speaker_id": "chris", "type": "text", "zh": "但我们需要知道的是：你可能听过「量化」这个词，比如说「这是一个按 4 比特量化的模型」等等。如果你是在别人聊天或网上文章里第一次碰到，很可能在想：这到底是什么意思？我们马上就要讲到。"}, {"start_sec": 706, "section_id": "s3", "speaker_id": "chris", "type": "text", "zh": "首先要知道的是：模型里的一个权重，会占用多少字节。更精确地说，是多少比特——请记住，1 字节等于 8 比特。如果模型是未压缩的，也就是完全没有经过量化，它通常会使用 2 个字节。未压缩的意思就是这样：每一个权重都占 2 个字节。"}, {"start_sec": 743, "section_id": "s3", "speaker_id": "chris", "type": "text", "zh": "所以，若模型有 80 亿个权重，每一个都要占 2 个字节。再看我将使用的显存——稍后我会回来澄清内存、显存和统一内存池，以免混淆，现在先只说显存。以我刚才提到的那台 System76 为例，它有 12 GB 显存。80 亿参数，每个参数 2 字节，8 乘 2 就是 16 GB，而我需要用来放下模型的显存只有 12 GB。"}, {"start_sec": 805, "section_id": "s3", "speaker_id": "chris", "type": "text", "zh": "所以一开始就能下结论：这个未压缩的 80 亿参数模型，放不进我这台机器的显存。我有 12 GB 显存，未压缩却要 16 GB，这就是不行。"}, {"start_sec": 822, "section_id": "s4", "speaker_id": "chris", "type": "text", "zh": "不过到了这一步，我还有一个选择：去找量化过的模型。它通过我们稍后要讲的方法，把模型压缩下来，让你仍能得到这个模型大致上的好处。必须做出一些取舍，但即便有这些取舍，它往往依然非常强。我们接着往下说。"}, {"start_sec": 861, "section_id": "s4", "speaker_id": "chris", "type": "text", "zh": "如果要从一个未压缩模型出发，就会面对许多用来量化的格式，我必须开始选择：我要用哪种格式，才能减少一个权重所能占用的比特数。"}, {"start_sec": 883, "section_id": "s4", "speaker_id": "chris", "type": "text", "zh": "不再填满那 2 个字节、也就是 16 个比特，我也许想减半，改用 1 个字节、也就是 8 个比特；或者再往下压，到 4 个比特，那只有半个字节。到了 4 比特，就不是一个权重要占满 2 个字节，而是可以把两个权重放进同一个字节里。我把 16 比特减到了 4 比特，与此同时，可用的精度也减少了一些。几分钟后我会再说明这到底意味着什么——我好像一直在把话题往后推。重点是：通过压缩，你可以用特定格式把模型压到能放进自己那台机器的大小。"}, {"start_sec": 949, "section_id": "s4", "speaker_id": "chris", "type": "text", "zh": "这一点非常重要，不同格式也很重要。我们不会钻得太深，但我要提一句：如果你是模型创作者，在选不同格式，有些格式是为不同目的服务的。"}, {"start_sec": 962, "section_id": "s4", "speaker_id": "chris", "type": "text", "zh": "如果你想压到 4 比特，又面对一组分布铺得很开的权重，就会有些格式更善于处理这种展开，能把它们编码进更少的比特。也有些格式会说：这些东西之间的分布其实很紧，那我就选一个特别擅长处理紧分布的格式。我想说的是：作为模型创作者，你在格式上有不少选择。"}, {"start_sec": 1000, "section_id": "s4", "speaker_id": "chris", "type": "text", "zh": "而且在一定程度上还可以混用，不是「一种格式统治一切」。你完全可以让模型的不同部分使用不同格式，针对不同区域做优化。压缩过程里有不少相当巧妙的技术，目的就是尽量提高效率、把占用的空间压下来。"}, {"start_sec": 1026, "section_id": "s4", "speaker_id": "chris", "type": "text", "zh": "现在回到那些取舍。我放弃的是什么？我刚才说了，是精度。你可以把它想成一把尺，尺上有厘米刻度，一格一格排下去。量化之后，假如按这个例子，我只允许每 10 厘米做一个标记，于是你只能读到 10、20、30、40、50 厘米，没有 73 这个刻度，它不存在了。"}, {"start_sec": 1069, "section_id": "s4", "speaker_id": "chris", "type": "text", "zh": "若在我们这个抽象比喻里，未压缩模型本来落在 73 厘米那个点上，现在就行不通了，因为一些比特被拿掉了，它更靠近 70 而不是 80。于是你得把 73 挪到 70。如果还有一个 74，也得挪到 70；一个 76，则可能被挪到 80。这样，这些权重能表示的精度就变低了。"}, {"start_sec": 1105, "section_id": "s4", "speaker_id": "chris", "type": "text", "zh": "但就整体而言，你仍然拥有我们刚才说的那 80 亿个权重，仍然是 80 亿个参数，只是它们在做的事情上更近似一些。实际上，即便压缩过，你往往仍能从模型里得到非常可观的好处。量化要做的，就是把数值圆整到新的允许值：把 73 圆到被允许的 70，或向上到 80。模型创作者做的就是这件事。"}, {"start_sec": 1138, "section_id": "s4", "speaker_id": "chris", "type": "text", "zh": "所以他们往往不但会发布未压缩模型，还会发布同一个模型、不同量化程度的若干版本，好让你在不同平台上使用。量化得越狠，压缩得越狠，你就越要确认它是否仍然适合你的用例。但这也给了你更多灵活性：量化得更多的模型，也许可以在同一套硬件里放下好几个，而不只是一个。一路下来，你实际上买到的是一整组不同的选项。"}, {"start_sec": 1177, "section_id": "s5", "speaker_id": "chris", "type": "text", "zh": "具体到这可能意味着什么，我们刚才谈的是笔记本的情况，现在看我的 Spark。稍后我会细讲使用场景，先说我目前用的：英伟达（NVIDIA）的 Nemotron 3.5 Super VL。这是一个视觉-语言模型，大约有 1200 亿个权重，体量相当大。作为参照，它被称为混合专家（mixture of experts）模型，一次典型的推理通常大约只用 120 亿个活跃权重，从而把实际用到的数量减下来。其中一些细节我们也许稍后还会碰到。"}, {"start_sec": 1240, "section_id": "s5", "speaker_id": "chris", "type": "text", "zh": "但当你看着这样一个模型，心里会算：我有 1200 亿，再按每一个 2 字节来乘，那就是大约 240 GB，我需要这么大的空间。这个 Nemotron 从一开始就比我的 Spark 能支撑的要大，而且大出一截。"}, {"start_sec": 1269, "section_id": "s5", "speaker_id": "chris", "type": "text", "zh": "好在英伟达除了发布所谓的 BF16 发行版——这正是我前面说的那些格式之一，实际体积是 249 GB，对我的 Spark 来说远远太大——他们也发布了一个被量化压缩到 75.1 GB 的版本，叫做 NV FP4 发行版。它是混合精度的，模型内部用了多种格式，让不同部分采用不同精度，但把整个模型压到了我能在 Spark 上跑起来的程度。它不但能跑，而且实际占用的 75.1 GB 之外，还留得出空间给操作系统，也留得出空间给其他软件。其中一些，我几分钟后会谈到。"}, {"start_sec": 1344, "section_id": "s5", "speaker_id": "chris", "type": "text", "zh": "在结束这一段之前，我想说明一下我说的「显存」是什么。我们在笔记本上谈这个问题，是因为传统笔记本带有硬盘，那是存储，不是内存。内存（RAM）是随机存取存储器，是你正在打交道、此刻就能用来干活的那一部分：你可以把东西从存储里调出来，放到内存里做完工作。"}, {"start_sec": 1374, "section_id": "s5", "speaker_id": "chris", "type": "text", "zh": "如果跑的是人工智能或视频负载，我们就会在显存（VRAM）里做，也就是前面一直在谈的那块。所以这里有内存，有显存即视频内存，还有硬盘，三者是分开的。"}, {"start_sec": 1389, "section_id": "s5", "speaker_id": "chris", "type": "text", "zh": "在把大家搞糊涂之前，我要特别指出：在 Spark 上，这是一个统一的池。显存和内存是同一回事，两者没有区别。它确实另有硬盘供调取，但从内存和显存的角度看，全是一个池。操作系统、任何应用程序，以及你正在跑的模型，都运行在同一块空间里。为免混淆，我先把这一点说清楚。至于我怎么用它，下一段再谈。"}, {"start_sec": 1423, "section_id": "s6", "speaker_id": "chris", "type": "text", "zh": "下一段我想花几分钟，专门讲讲我如何使用 Spark。经常收听多期节目的人，大概都听我在不同时候谈过智能家居——这算是我的一个爱好——以及如何把人工智能集成进去。"}, {"start_sec": 1444, "section_id": "s6", "speaker_id": "chris", "type": "text", "zh": "所以我想谈谈我们家的布置，也许能给你一些启发：怎样把刚学到的人工智能知识用起来；如果你想做自托管，又或者你已经在做还没有人工智能的智能家居，可以把这个用例当作参考。就算不打算做，希望它至少是个有趣的话题。"}, {"start_sec": 1465, "section_id": "s6", "speaker_id": "chris", "type": "text", "zh": "我特别想做的一件事，是用人工智能给家里一个「在场的人格」：不只是一所在很多方面会自动运转的房子，而是房子本身拥有一个人格，我在和它说话。"}, {"start_sec": 1484, "section_id": "s6", "speaker_id": "chris", "type": "text", "zh": "你们可能用过前沿模型的聊天，比如 OpenAI 和其他对手、双子座（Gemini），不管你用的是哪一家，也可能打开过它的语音模式，就是你用嘴说、它用嘴回。若你设想把这种体验改成本地托管，而不是在远端托管，然后再让它接触到、并真正去管理构成你房子的那些资源——我感兴趣的，就是这类事情。"}, {"start_sec": 1520, "section_id": "s6", "speaker_id": "chris", "type": "text", "zh": "所以，除了刚才说的 Spark 和 Nemotron 模型，我的家庭布置里还包括 Home Assistant，这是一套非常流行的开源智能家居控制软件。此外还有 Frigate，我们用它处理家里许多安防摄像头的视频流，室内室外都有。Nemotron 能够解读从 Frigate 拿到的视频，并进行分析。"}, {"start_sec": 1557, "section_id": "s6", "speaker_id": "chris", "type": "text", "zh": "另外，Nemotron 还能做一些控制，比如灯、恒温器，以及家里接入智能家居的一批电器——包括一类你们可能熟悉的智能插座（口中听起来像凯萨（Kasa），未能完全确认）。过去我们一直可以用应用把这些东西打开或关掉，但我想能够对房子说话：在屋里用语音说出来，或在手机上通过文字聊天、也可以对手机说话，然后让「房子的模型」——目前是 Nemotron，这一点以后也可能改变——像你在前沿模型聊天应用里那样回话给我。"}, {"start_sec": 1610, "section_id": "s6", "speaker_id": "chris", "type": "text", "zh": "我先说明：Nemotron 并不如前沿模型那样强。它已经非常能打，但还比不上前沿实验室——比如 Anthropic、谷歌、OpenAI 那些——正在发布的最新前沿模型。尽管如此，它能做的事情仍然相当惊人。它能对视频做情境分析；而因为我只让它处理一套限定的用例，我可以朝着这些场景去调。"}, {"start_sec": 1647, "section_id": "s6", "speaker_id": "chris", "type": "text", "zh": "我其实已经给这个模型设定了一种人格，也可以像和对前沿模型说话那样，跟它交谈。在这套布置里，人格、房子，以及家里的那些资源，在概念上是同一件事，模型也把它理解成同一件事。"}, {"start_sec": 1678, "section_id": "s6", "speaker_id": "chris", "type": "text", "zh": "我还在家里各处放了带麦克风的音箱。人在房子里走动时，会通过不同类型的识别被认出来：可以是识别他们携带的蓝牙设备，可以是声纹，也可以是视频识别。这样，家人或常来家里的人是被认识的，可以被点名面对；模型知道他们在哪个房间，也对正在发生的事情掌握一部分情境。"}, {"start_sec": 1715, "section_id": "s6", "speaker_id": "chris", "type": "text", "zh": "回到安防摄像头这个想法：如果它检测到一个不认识的人靠近，它可以对正在发生的事做情境化判断。比如通知我：「克里斯，有一个陌生男子正拿着枪走上你的车道，我觉得你应该知道这件事。」然后我们就可以从安防角度采取措施。"}, {"start_sec": 1744, "section_id": "s6", "speaker_id": "chris", "type": "text", "zh": "所以我们在智能家居周围，围绕这个模型做了一整套不同的能力。我喜欢折腾，也希望模型以后可以更换，并且已经准备好了一套能较快换上新模型、看看它们能做什么的办法。在我看来，这是一个相当酷的用例，而我正试着把这件事做成。"}, {"start_sec": 1771, "section_id": "s7", "speaker_id": "chris", "type": "text", "zh": "有一件事我觉得非常重要：做这些事情，都在消耗我目前使用的 Nemotron 模型里的资源——或者是你听到这期节目时，我可能已经换成的那个模型。所以我想指出：你做的每一件事都有成本，都对应着一套性能指标。"}, {"start_sec": 1794, "section_id": "s7", "speaker_id": "chris", "type": "text", "zh": "做语音激活时，它必须对着真实生活里发生的事情工作：我说话，我停下来，系统得判断我已经说完；它得把听到的内容处理掉，转成词元（token），再经过计算过程去评估，把语音回话给我，把整条链路走完。而所有这些，听起来还得像一段对人来说顺畅的对话。"}, {"start_sec": 1826, "section_id": "s7", "speaker_id": "chris", "type": "text", "zh": "所以有大量精细调整，今天我不会展开。它们允许把更重的处理往后放。比如在需要更多时间时，模型可以先说：「本森，请等一下，我先处理一件事。」同时到来的、来自不同来源的计算或推理，也有各种优先级：什么更重要、我们怎么处理、谁获得优先、为什么，这里有很多细微之处，也有大量相应的配置。"}, {"start_sec": 1869, "section_id": "s7", "speaker_id": "chris", "type": "text", "zh": "我刚才提到了「词元」这个词。如果你不熟悉，它可以理解成一小段文本。请记住，即便我在用语音说话，我的声音也会被转写进词元，才能被处理，而词元就代表着沿途的一小段文本。这只是一个很短的定义，说明它是怎么工作的。"}, {"start_sec": 1896, "section_id": "s7", "speaker_id": "chris", "type": "text", "zh": "所以这些活动每一样都有成本，也都有性能指标。你必须把系统打磨到能容纳所有这些事情，好让我要求房子去做的每一项必要功能都能被照顾到。它们都经过量化，而安全方面的关切高于其他一切。让人际对话保持自然，优先级相当高。可如果你问的是一道很难的题——就像在前沿聊天机器人里，有时你也得坐在那里等——我会把它设成：也许先迅速回一句「我去处理」，然后它再去做。即使那是一件很重要的技术工作，优先级也可以更低，因为预期它可能要花相当长的时间才能完成。"}, {"start_sec": 1958, "section_id": "s7", "speaker_id": "chris", "type": "text", "zh": "当我们把这些集成进去，它在人际接口上可以相当有效：模型服务的不只是我，请记住，还有我的家人。它必须能认出狗，因为我家里有狗，屋外还有野生动物。摄像头得理解：那其实是一群鹿正在经过，带着鹿角之类的特征，而不一定是一个拿着武器的人。"}, {"start_sec": 1996, "section_id": "s7", "speaker_id": "chris", "type": "text", "zh": "所以，当你把这些模型放进真实情境、并按自己盯着的那个用例去调整时，这种情境上的细微差别非常要紧。我觉得，使用像 Nemotron 这样足够大、能撑起上下文的模型，真正带来了一个相当惊人的维度。因为目标识别完全可以用小得多的模型来做。有些模型甚至不需要 GPU，在 CPU 上就能跑，它们有一份可以识别的对象库，你可以说「我看到一个人拿着一个东西」之类；但它给不了上下文。而当你有更大的模型、真正能够理解这些事情发生在怎样的场景里时，就人工智能如何融入你正在做的事情而言，质量上会差出很大一截。"}, {"start_sec": 2060, "section_id": "s7", "speaker_id": "chris", "type": "text", "zh": "再加上它是在语音机制里完成这些，并且理解必须遵守的性能指标和优先级。其中不少是按时钟来的：当你说完，时钟就开始走。模型把请求接进来，试图解码这些词，剩余的词元再往外送。而这一切，都发生在车道上或院子里正在出事的情境中。"}, {"start_sec": 2101, "section_id": "s7", "speaker_id": "chris", "type": "text", "zh": "我们住在好几英亩的院子里，安防摄像头要评估的范围相当大。这些也都和 Frigate、Home Assistant 以及其他一些系统连在一起。我还用 Rust 写了一些自定义系统，提供一些定制功能，作为对 Home Assistant 已有插件的补充。所有这些加在一起，体验相当完整。"}, {"start_sec": 2127, "section_id": "s7", "speaker_id": "chris", "type": "text", "zh": "好了，我不再用自己这套智能家居布置来烦你们，接下来这一段，我们转到另一个用例。"}, {"start_sec": 2145, "section_id": "s8", "speaker_id": "chris", "type": "text", "zh": "回到我前面提到的日常笔记本：那是一台 System76 Servo WS，有 32 GB 内存、2 TB 存储，以及 12 GB 显存。它和 Spark 那种开放的统一内存池非常不同，这也真正限制了我能做的事情。"}, {"start_sec": 2169, "section_id": "s8", "speaker_id": "chris", "type": "text", "zh": "所以我们是在按这 12 GB 的上限来评估模型，不过还要加上一些重要考虑。我可以把东西挪进内存来用，而不是显存，如果模型比工作区更大的话：大部分模型也许仍在显存里跑，另有一部分在外面，但这会带来性能上的特点。因为和 Spark 环境相比，我在这里受约束得多，所以我会聚焦于和智能家居用例很不一样的、能在这台日常笔记本上真正产出的那类模型。也就是说，我要找的，是能在 12 GB 显存约束下有效工作、并且就在我日常带着的这台笔记本上的东西。"}, {"start_sec": 2234, "section_id": "s8", "speaker_id": "chris", "type": "text", "zh": "请记住，我仍然订阅并经常使用前沿模型。克劳德编程（Claude Code）我几乎每天都用来写代码，它在这件事上非常出色。不过作为一句旁白：我已经越来越多地转向一些非前沿模型，去做那些并没有「远在天边」的编码需求，因为这些模型也在变好。"}, {"start_sec": 2262, "section_id": "s8", "speaker_id": "chris", "type": "text", "zh": "如果我要的是极出色的设计，或非常新颖的架构，我会用克劳德编程，也许再加上费布尔（Fable），实现阶段再降到奥巴斯（Opus）。但现在我也开始纳入一些可以在笔记本上跑的东西，或视情况转到 Nemotron 去做一部分。这样也不会过早用尽那些前沿模型的订阅，长期看也许还能省一点钱。"}, {"start_sec": 2296, "section_id": "s8", "speaker_id": "chris", "type": "text", "zh": "我想谈的正是这类事情。我以前提过，我在写几本书。我知道自己好像永远在说「我正在写」，而不是「已经写完、已经出版」之类，其中一本已经非常接近完成。这两本书，一本是《蜂群的艺术（The Art of Swarming）》，另一本和上周那期节目的标题相同，叫《后人类世界中的人类（Humans in a Post-Human World）》。书里会比我在上期节目、也就是开场时提到的那些内容，展开得细得多。"}, {"start_sec": 2328, "section_id": "s8", "speaker_id": "chris", "type": "text", "zh": "话虽如此，作为作者，我必须写自己的字。进入书稿的那些文字必须是人写出来的，外面有大量人工智能文本检测器，要做到这一点并不难，也必须做到。"}, {"start_sec": 2344, "section_id": "s8", "speaker_id": "chris", "type": "text", "zh": "但我能在各种各样的事情上把人工智能当成研究助理来用：加速我对题目的理解，看清自己正在写进这两本书里的那些主题，帮我找材料，再把它们汇总起来。"}, {"start_sec": 2361, "section_id": "s8", "speaker_id": "chris", "type": "text", "zh": "写过书的人都知道，你往往会用软件来写书，手里有一份书稿，周围还会有一堆研究文件夹，不同软件处理方式也不一样。但那些笔记、不同事物之间的联系——对我来说尤其如此，因为两本书很不一样，它们之间仍有关联，我也在把材料接通。这些周边活动，都非常适合用人工智能模型来做，而把书稿本身的写作留给你这个人。"}, {"start_sec": 2404, "section_id": "s8", "speaker_id": "chris", "type": "text", "zh": "但这会给生产力带来巨大差别：你能借助模型获得大量这类联系。于是作为作者，你能更快拿到东西，更清楚该怎样组织，先试验几种组合方式，再把精力放到把字写出来。所以我想谈谈这里面涉及什么，以及我做过的一些事。在这个角色上，我用过各种模型，也试过不同格式。下面想稍微走一遍，这到底意味着什么。"}, {"start_sec": 2445, "section_id": "s9", "speaker_id": "chris", "type": "text", "zh": "所以，当我在看一个模型时，有一件上一节该说却没说的事：在我下载之前，我会先看文件名和模型卡，比如它在 Hugging Face 或类似平台上的那一页，提前了解这个模型。"}, {"start_sec": 2463, "section_id": "s9", "speaker_id": "chris", "type": "text", "zh": "在那里你可以了解有哪些可用的量化选项、该下载哪一个、体积是多少。你还剩多少空间？可以开始想：我能找到放得进自己平台的那些。有些放不进，有些放得进。而在放得进的那些里，它们是否说得通？我还能不能合理地在笔记本上同时跑其他也需要显存的东西？大多数情况下，我大概可以用掉大部分显存，但这里有很多决定，而且你可以提前做：你到底想做什么，以及要不要把模型拆到 GPU 和 CPU 上跑——这一点我前面提过。常见的推理引擎或运行时，这两个词在实际使用里基本上是同一个意思。"}, {"start_sec": 2523, "section_id": "s9", "speaker_id": "chris", "type": "text", "zh": "其中一个广为人知的叫 llama.cpp。llama.cpp 是一个既可以走 CPU、也可以走 GPU 的运行时，所以有大量模型；在有些情况下，你甚至可以只用它、只靠 CPU 来跑非常小的模型。因此，如果你觉得「人工智能模型」这件事，自己那台旧笔记本没有 GPU，或没有什么像样的 GPU，大概做不了——也许并不是这样。你或许可以靠 llama.cpp 在笔记本上跑模型。我刚才也许说成了 llama.cpu，如果是的话，抱歉，我说太快了。更正过来：是 llama.cpp。"}, {"start_sec": 2559, "section_id": "s9", "speaker_id": "chris", "type": "text", "zh": "这会给你一整套能力，但你仍可以查看权重被格式化成什么样子，再去做选择。接下来我想谈谈，这些东西如何真正进入我的工作流，我又是怎样用的。"}, {"start_sec": 2580, "section_id": "s9", "speaker_id": "chris", "type": "text", "zh": "系统也在帮我组织预测。我可能会先做出一些预测，然后再去找前沿模型，帮我处理书里正在做的那些预测——因为里面有大量预测，也有大量带因果链的预测：如果那样发生，这个就可能发生，若再那样，然后又可能怎样。所以其中一些，我会放到正在使用的订阅服务上去做；但越往后，尤其当我把范围收得更紧时，我越是在本地做。"}, {"start_sec": 2615, "section_id": "s9", "speaker_id": "chris", "type": "text", "zh": "于是我可能会先得到自己认为将会发生的事情，并给出依据和理由，然后再用本地模型去细调其中一些预测。这样方便得多，因为它就在那里，对工作流的打断要少得多。"}, {"start_sec": 2634, "section_id": "s9", "speaker_id": "chris", "type": "text", "zh": "我觉得值得注意的是，我为什么不干脆全部交给前沿模型：关键在于能把事情做完，同时不把工作流打断。模型可以和我正在做的事并行，几乎像合作者一样同时给建议，我再决定叙事要往哪走——而这一切发生在我真正动笔写书稿之前。这会非常有帮助。"}, {"start_sec": 2663, "section_id": "s9", "speaker_id": "chris", "type": "text", "zh": "再加上，我有一套相当庞大的笔记，因为这两本书合在一起，我已经在自己的时间里写了两年多。这两本书本身都和我的日常工作无关，是晚上和周末的事。笔记本上有一堆文档，我会用检索增强生成（RAG）——我们在以前的节目里谈过——去查看我过去写过的内容，或那些未必进入书稿、却在两三年里有更广含义的笔记。"}, {"start_sec": 2710, "section_id": "s9", "speaker_id": "chris", "type": "text", "zh": "它会说：你前一阵处理过这个，也许该把它带进来，现在可能有一个合适的位置。于是我可以用本地模型，在自己正做着的过程里近乎实时地做这件事，而不必停下来，把任务丢给前沿模型，等它做完再回来。"}, {"start_sec": 2729, "section_id": "s9", "speaker_id": "chris", "type": "text", "zh": "所以我使用它们的方式，前沿模型和笔记本上的本地模型，其实差别很大。尽管如此，在我做之前，如果遇到本地模型够不到的事情，比如蜂群研究里一整块新领域——蜂群是我的技术专长，很多人也知道，我在节目里经常提起——如果我真的在想「整件事情是怎么回事，我想去探索，想问问题，想谈这些技术」，那就超出了笔记本上那个较小模型能做的范围，我会跑出去做这件事。这也是那条工作流的一部分。"}, {"start_sec": 2821, "section_id": "s9", "speaker_id": "chris", "type": "text", "zh": "总的来说，我只是想描述一下这种用处：一个人怎样判断该用哪些模型、它们如何放进不同的环境；一个人的工作流又怎样把这件事考虑进去——你在不同平台上拥有能力不同的模型，却仍能有一条连贯的工作流，让你在这些东西之间移动，并在合适的地方接入前沿模型。因为尽管这一期我聚焦在本地模型上，我仍然在很多事情上使用前沿模型。"}, {"start_sec": 2867, "section_id": "s9", "speaker_id": "chris", "type": "text", "zh": "说回开头，绕回一圈：我希望如果你真的进到那种节日聚会的场景里，和朋友讨论你在笔记本上、或在自己现有的任何硬件上用模型做了什么——又或者有人提起量化模型——你心里能够清楚：我完全知道那是什么。他们在谈压缩。你也可以反过来问他们：正在用哪些格式、哪类模型，是否在用混合格式，以及他们怎样做出这些关于选用什么模型的决定；如果面前有不同选项，这些选择又如何跟他们的用例相关。作为一名能产出的人工智能实践者，无论你是专业还是业余，只要能把模型用到自己的工作上、用到自己热爱的事情上，这一切就会通顺得多。"}, {"start_sec": 2928, "section_id": "s9", "speaker_id": "chris", "type": "text", "zh": "我讲了写书，也讲了我花很多时间的智能家居场景，希望这些能让你对可以做什么有一些想法。不过，就算你只带走这样一个念头，我也会很高兴：也许你的未来不再只是带订阅的前沿模型软件，也许你会用上已经拥有的硬件；甚至，它会改变你下一台笔记本怎么买，因为这里也许已经催生出一些新的可能。"}, {"start_sec": 2975, "section_id": "s10", "speaker_id": "chris", "type": "text", "zh": "我希望告诉大家：我们在感恩节有一件新事。我觉得以前好像还没有宣布过——感恩节那天，我们上线了新的实用人工智能网站，地址是 practicalai.show。再重复一次，是 practicalai.show。"}, {"start_sec": 2993, "section_id": "s10", "speaker_id": "chris", "type": "text", "zh": "那里既有视频，也有音频，你可以选择想怎样收听我们。它也能连到我们各个社交渠道，以及各个播客渠道，因为大家是在不同平台上听或看这档节目的。另外还有一些功能，我留给你们自己去发现。"}, {"start_sec": 3016, "section_id": "s10", "speaker_id": "chris", "type": "text", "zh": "但我希望你们去那里看看，也许再转到我们的一些社交渠道，分享你们关于如何使用不同的、在本地托管的开放权重模型的想法。我非常期待听到这些。"}, {"start_sec": 3032, "section_id": "s10", "speaker_id": "chris", "type": "text", "zh": "我们也期待下周再请你回来，继续谈更多事情。直到那时，我是联合主持人克里斯·本森，我先到这里，多保重。"}]}</script>
+<script>
+(function(){
+// Progressive enhancement only. Content is static HTML; every feature is isolated so one failure can't affect others.
+function safe(f){try{f()}catch(e){}}
+var doc=document,root=doc.documentElement,$=function(s){return doc.querySelector(s)},all=function(s){return Array.prototype.slice.call(doc.querySelectorAll(s))};
+function mq(q){try{return !!(window.matchMedia&&window.matchMedia(q).matches)}catch(e){return false}}
+var store={get:function(k){try{return window.localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{window.localStorage.setItem(k,v)}catch(e){}}};
+safe(function(){root.classList.add('js')});
+// theme
+safe(function(){
+ if(store.get('tp-theme')==='light')root.classList.add('light');
+ $('#theme').onclick=function(){var l=root.classList.toggle('light');store.set('tp-theme',l?'light':'dark')}});
+safe(function(){$('#spk').onchange=function(e){var v=e.target.value;
+ all('.turn').forEach(function(t){t.classList.toggle('hide',!!v&&t.getAttribute('data-spk')!==v)});all('.marker-line').forEach(function(a){a.classList.toggle('hide',!!v)})}});
+// progress, back-to-top
+safe(function(){p=$('#prog'),top=$('#top');
+ function onS(){safe(function(){var st=window.pageYOffset||root.scrollTop,mh=root.scrollHeight-window.innerHeight;p.style.width=(mh>0?st/mh*100:0)+'%';top.classList.toggle('on',st>600);})}
+ window.addEventListener('scroll',onS);onS();top.onclick=function(){try{window.scrollTo(0,0)}catch(e){}}});
+// search
+safe(function(){var M=doc.querySelector('.wrap'),marks=[],cur=-1,cnt=$('#cnt'),q=$('#q'),tm;
+ function clear(){marks.forEach(function(m){var t=doc.createTextNode(m.textContent),pa=m.parentNode;pa.replaceChild(t,m);pa.normalize()});marks=[];cur=-1}
+ function go(d){if(!marks.length)return;if(cur>=0)marks[cur].classList.remove('cur');cur=(cur+d+marks.length)%marks.length;var m=marks[cur];m.classList.add('cur');
+  try{m.scrollIntoView({block:'center'})}catch(e){m.scrollIntoView()}cnt.textContent=(cur+1)+'/'+marks.length}
+ function run(){safe(function(){clear();var s=q.value.trim();if(!s){cnt.textContent='';return}
+  var sl=s.toLowerCase(),w=doc.createTreeWalker(M,NodeFilter.SHOW_TEXT,null,false),ns=[];while(w.nextNode())ns.push(w.currentNode);
+  ns.forEach(function(n){var t=n.nodeValue,tl=t.toLowerCase(),i=tl.indexOf(sl);if(i<0)return;var fr=doc.createDocumentFragment(),j=0;
+   while(i>=0){fr.appendChild(doc.createTextNode(t.slice(j,i)));var m=doc.createElement('mark');m.textContent=t.slice(i,i+s.length);fr.appendChild(m);marks.push(m);j=i+s.length;i=tl.indexOf(sl,j)}
+   fr.appendChild(doc.createTextNode(t.slice(j)));n.parentNode.replaceChild(fr,n)});
+  cnt.textContent=marks.length?'':'无结果';go(1)})}
+ q.oninput=function(){clearTimeout(tm);tm=setTimeout(run,200)};
+ q.onkeydown=function(e){if(e.key==='Enter')go(e.shiftKey?-1:1)};$('#next').onclick=function(){go(1)};$('#prev').onclick=function(){go(-1)}});
+})();
+</script></body></html>

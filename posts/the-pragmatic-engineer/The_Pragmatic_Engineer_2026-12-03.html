@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Ramp 如何用人工智能做工程｜拉胡尔·森戈图韦卢（Rahul Sengottuvelu）与维拉尔·帕特尔（Veeral Patel）</title>
+<style>
+:root{--bg:#0c0a09;--bg-card:#1c1917;--text:#f5f5f4;--text-muted:#a8a29e;--border:#292524;--link:#60a5fa;--tag-bg:#44403c;--tag-text:#d6d3d1;--hl:#854d0e;--shadow:0 1px 2px rgba(0,0,0,.35);--radius:12px;--max:760px}
+html.light{--bg:#f7f5f2;--bg-card:#fff;--text:#1c1917;--text-muted:#78716c;--border:#e7e5e4;--link:#2563eb;--tag-bg:#e7e5e4;--tag-text:#57534e;--hl:#fde68a;--shadow:0 1px 2px rgba(28,25,23,.04)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.8;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:var(--link)}
+.wrap{max-width:var(--max);margin:0 auto;padding:28px 20px 80px}
+header.hero,.card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:28px 24px 22px;box-shadow:var(--shadow);margin-bottom:22px}
+.card{padding:18px 24px}
+.eyebrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.pill{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--tag-bg);color:var(--tag-text);font-weight:500}
+.pill.accent{background:#172554;color:#93c5fd}html.light .pill.accent{background:#eff6ff;color:#2563eb}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 14px;font-weight:700}
+.sub{color:var(--text-muted);font-size:.95rem;margin:0 0 8px}
+.yt-link{word-break:break-all;text-decoration:none;border-bottom:1px solid var(--link)}
+details.meta{margin-top:16px;border-top:1px solid var(--border);padding-top:12px}
+details summary{cursor:pointer;color:var(--text-muted);font-size:.9rem;user-select:none;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▸ ";display:inline-block;transition:transform .15s}
+details[open]>summary::before{transform:rotate(90deg)}
+.meta-grid{display:grid;gap:8px;margin:12px 0 0}
+.meta-row{display:grid;grid-template-columns:88px 1fr;gap:8px;font-size:.88rem}.meta-row dt{color:var(--text-muted)}.meta-row dd{margin:0}
+.intro h3{font-size:.85rem;color:var(--text-muted);margin:14px 0 4px;font-weight:600}.intro h3:first-child{margin-top:0}.intro p{margin:0}.intro ul{margin:0;padding-left:1.2em}
+.verdict{border-left:3px solid var(--link);padding-left:12px}
+.t{color:var(--text-muted);font-variant-numeric:tabular-nums;font-weight:400;font-size:.85em;margin-right:8px}
+.legend{display:flex;flex-wrap:wrap;gap:10px 16px;margin:0 0 22px;padding:0 4px;font-size:13px;color:var(--text-muted)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.legend em{font-style:normal;font-size:11px;margin-left:4px;opacity:.7}
+main.transcript{display:flex;flex-direction:column;gap:14px}
+.turn{display:grid;grid-template-columns:116px 1fr;gap:12px;align-items:start}
+.transcript.plain .turn,.turn.plain{display:block;grid-template-columns:none}
+.transcript.plain .label,.turn.plain .label{display:none}
+.transcript.plain .content,.turn.plain .content{padding:14px 18px;border-radius:12px;background:var(--cbg,rgba(255,255,255,.04));border-left:3px solid var(--c,#3b6ea5)}
+.transcript.plain .content p{margin:0 0 .85em}.transcript.plain .content p:last-child{margin-bottom:0}
+.label{padding-top:10px}
+.badge{display:inline-block;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:8px;white-space:nowrap;max-width:112px;overflow:hidden;text-overflow:ellipsis;background:var(--cbg);color:var(--c)}
+html.light .badge{background:var(--cbgl)}
+.content{background:var(--bg-card);border:1px solid var(--border);border-left:4px solid var(--c);border-radius:var(--radius);padding:14px 18px;box-shadow:var(--shadow);min-width:0}
+.content p{margin:0 0 .85em}.content p:last-child{margin-bottom:0}
+.tag{display:inline-block;font-size:11.5px;line-height:1.4;padding:1px 7px;margin:0 2px;border-radius:6px;background:var(--tag-bg);color:var(--tag-text);font-weight:500;vertical-align:1px}
+.marker-line{text-align:center;padding:4px 0}.marker-line .tag{font-size:12px;opacity:.85}
+footer.note{margin-top:36px;padding-top:16px;border-top:1px solid var(--border);color:var(--text-muted);font-size:.85rem;text-align:center}
+#prog{position:fixed;top:0;left:0;height:3px;background:var(--link);width:0;z-index:50}
+#bar{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--border);display:none;gap:8px;align-items:center;padding:8px 16px;flex-wrap:wrap}html.js #bar{display:flex}
+#bar input,#bar select,button{font:inherit;font-size:13px;padding:4px 10px;border:1px solid var(--border);border-radius:6px;background:var(--bg-card);color:var(--text)}
+button{cursor:pointer}#bar .sp{flex:1}#cnt{font-size:12px;color:var(--text-muted)}
+mark{background:var(--hl);color:inherit;border-radius:2px}mark.cur{outline:2px solid var(--link)}
+.hide{display:none!important}
+#top{position:fixed;right:20px;bottom:24px;width:42px;height:42px;border-radius:50%;display:none}html.js #top.on{display:block}
+@media(max-width:560px){.turn{grid-template-columns:1fr;gap:6px}.label{padding-top:0}.wrap{padding:20px 12px 60px}header.hero{padding:20px 16px}}
+
+
+/* two-layer: summaries → body */
+.summaries{margin:0 0 28px}
+.sum-head{margin:0 0 14px}
+.sum-head h2{font-size:1.15rem;margin:0 0 4px;font-weight:700}
+.sum-hint{margin:0;color:var(--text-muted);font-size:.88rem}
+.sum-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:none}
+.sum-item{margin:0}
+.sum-card{display:block;text-decoration:none;color:inherit;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow);transition:border-color .15s,box-shadow .15s}
+.sum-card:hover{border-color:var(--link);box-shadow:0 0 0 1px var(--link)}
+.sum-top{display:flex;align-items:baseline;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.sum-num{flex:0 0 auto;width:1.6em;height:1.6em;border-radius:50%;background:var(--link);color:#fff;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.sum-title{font-weight:700;font-size:1.02rem;flex:1;min-width:0}
+.sum-go{font-size:12px;color:var(--link);white-space:nowrap;font-weight:500}
+.sum-body{margin:0 0 .7em;color:var(--text);font-size:.95rem;line-height:1.75}
+.sum-body:last-child{margin-bottom:0}
+.body-div{margin:28px 0 12px;padding-top:18px;border-top:1px solid var(--border)}
+.body-h{font-size:1.15rem;margin:0;font-weight:700}
+.body-sec{margin:0 0 22px;scroll-margin-top:56px}
+.body-sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 10px;flex-wrap:wrap}
+.body-sec-head h3{font-size:1.05rem;margin:0;font-weight:700}
+.back-sum{font-size:12px;color:var(--link);text-decoration:none;white-space:nowrap}
+.back-sum:hover{text-decoration:underline}
+
+/* per-speaker colors */
+.spk-0{--c:#3b6ea5;--cbg:#25313f;--cbgl:#e7eef4}
+.spk-1{--c:#c0663a;--cbg:#4a2f21;--cbgl:#f7ede7}
+.spk-2{--c:#4c8c5a;--cbg:#29392a;--cbgl:#eaf1eb}
+.spk-x{--c:#78716c;--cbg:#36322f;--cbgl:#efeeed}
+</style></head><body>
+<div id="prog"></div>
+<div id="bar"><input id="q" type="search" placeholder="搜索全文…" size="14"><button id="prev" type="button">↑</button><button id="next" type="button">↓</button><span id="cnt"></span>
+<select id="spk"><option value="">全部发言人</option><option value="gergely">格尔盖伊·奥罗斯（Gergely Orosz）</option><option value="rahul">拉胡尔·森戈图韦卢（Rahul Sengottuvelu）</option><option value="veeral">维拉尔·帕特尔（Veeral Patel）</option></select><span class="sp"></span><button id="theme" type="button" title="切换明暗">🌓</button></div>
+<div class="wrap">
+<header class="hero">
+<div class="eyebrow"><span class="pill accent">The Pragmatic Engineer</span><span class="pill">2026-12-02T16:54:43+00:00</span></div>
+<h1>Ramp 如何用人工智能做工程｜拉胡尔·森戈图韦卢（Rahul Sengottuvelu）与维拉尔·帕特尔（Veeral Patel）</h1>
+<p class="sub">嘉宾：拉胡尔·森戈图韦卢（Rahul Sengottuvelu）、维拉尔·帕特尔（Veeral Patel） · 约 95 分钟（5716 秒）</p>
+<p class="sub">链接：<a class="yt-link" href="https://www.youtube.com/watch?v=wFj0jbgSJmU" target="_blank" rel="noopener">https://www.youtube.com/watch?v=wFj0jbgSJmU</a></p>
+<details class="meta"><summary>元信息 / 字幕说明</summary><dl class="meta-grid"><div class="meta-row"><dt>节目</dt><dd>The Pragmatic Engineer</dd></div><div class="meta-row"><dt>发布时间</dt><dd>2026-12-02T16:54:43+00:00</dd></div><div class="meta-row"><dt>时长</dt><dd>约 95 分钟（5716 秒）</dd></div><div class="meta-row"><dt>字幕来源</dt><dd>YouTube 自动生成字幕（en-orig；普通 yt-dlp）；caption_source=yt-dlp-auto；subtitle_type=auto-en-orig；中文为全文改写并按话题分段。info.json 里 official subtitles 为空（不是技术失败）。未使用 cookies，也未使用 browser-cdp。</dd></div><div class="meta-row"><dt>视频 ID</dt><dd>wFj0jbgSJmU</dd></div></dl></details></header>
+<section class="card intro">
+<h3>一句话概述</h3><p>Ramp 首席技术官拉胡尔·森戈图韦卢（Rahul Sengottuvelu）与应用人工智能负责人、创始工程师维拉尔·帕特尔（Veeral Patel），对格尔盖伊·奥罗斯（Gergely Orosz）讲述：这家金融科技公司如何自建编码智能体 Inspect、托管智能体平台 Laminar、模型路由器 Ramp Router，以及全公司工作区 Glass，并开始把其中一些工具对外销售。拉胡尔作为高管，有的月份能合并接近 300 个拉取请求；维拉尔从 2016 年在他们前一家公司 Paribus 实习，一直待到 Ramp。两人详细谈了商户名与表单预填、Ramp Labs、微调与空闲 GPU、智能体互相审查与盖章、值班后的自动回滚，以及前端修复附带人工智能旁白的前后对比视频。</p>
+<h3>核心要点</h3><ul><li>拉胡尔作为首席技术官，每月合并的拉取请求稳定超过 100 个，有的月份 200，有的接近 300；他大约把一半时间当一线贡献者，很多改动是对着 Inspect 口述后自己合并，而不是去麻烦别人。</li><li>Ramp 在 ChatGPT 之前就把传统机器学习用进收据匹配和短信；早期用过 BERT 做商户名归一化，现在则是缓存和小模型再到会上网研究的大模型与智能体，并裁出方形标识放进界面气泡。大语言模型还被用来预填表单、预选下拉项，甚至给项目自动选表情符号。</li><li>Ramp Labs 约六七人，做微调、强化学习、机制可解释性和套件实验，Laminar 这套主要套件就出自这里。公司有几百处用到大语言模型；关键功能有评测，长尾功能即使信息不全也倾向升级，因为停在旧模型上往往更贵。微调留给高流量、优势能维持一段时间的场景，因为这相当于在和规模化对赌。</li><li>Laminar 是内部托管智能体接口，几乎驱动所有智能体，包括 Ask Ramp、会计套件、Glass 和 Inspect。Inspect 最初是让 OpenCode 在 Modal 沙箱里跑循环，后因持久性和升级问题把套件移到沙箱外。Ramp Router 起初是可靠性项目，现已实现英伟达 Switchyard（他们称约省 30%–40%）以及弹性档与标准档路由（非高峰约半价）；支出呈长尾，Luna 比 Astra 大约便宜 50 倍，少量干预往往比优化 50 个小消费者更有效。</li><li>代码审查由 Inspect 接口拉起审查搭档与原会话辩论，再由盖章搭档决定能否在无人再盖章的情况下合并；有些代码区域不允许盖章搭档批准。部署后还有监控会话，出问题会通知并自动回滚。前端工具 Testo 会在演示实例里点击并附上前后截图，对自动触发、无人拥有上下文的修复，还会生成带人工智能旁白的前后对比视频；靠这套自动化已合并几百个前端拉取请求。</li><li>Glass 已在节目录制前几周对外发布，接上 Slack、Notion、Gmail、Salesforce、Zendesk 和 Gong，既做私人助理，也支持多人协作和内部应用。非工程师可以带着 Inspect 给出的拉取请求过来，但由对该体验负责的工程师团队合并。招聘允许使用 ChatGPT 等工具，不偏爱 LeetCode；拉胡尔说他们要招的是能和模型争辩、具备判断力与能动性的人。维拉尔推荐阿里·伊曼纽尔（Ari Emanuel）的回忆录《Roll the Calls》。</li></ul>
+<h3>值得看 / 可跳过</h3><p class="verdict">值得看：这是少有的、把 Ramp 从商户名归一化一路讲到 Inspect、Laminar、Router、Glass、智能体互审、值班回滚和对外销售的长访谈，约 1 小时 35 分，对做平台、智能体工程、成本管控或招聘的人信息密度很高。可跳过：只想听模型发布、不关心工程组织和内部工具的人；开场约 1 分 40 秒有 WorkOS 口播，约 32 分有 turbopuffer 与 Linear 口播，可跳过。若已读过《实用工程师》那两篇 Ramp 人工智能转型和 Inspect 深潜，本集仍补上了许多数字、路由策略和审查流程细节。</p>
+<h3>适合人群</h3><p>关心金融科技或中型公司如何自建编码智能体、模型路由和全公司人工智能工作区的工程师与工程管理者，以及想了解智能体代码审查、支出可见性和对外销售内部工具的人。</p>
+</section>
+<nav class="summaries" id="summaries">
+<div class="sum-head"><h2>逐段总结</h2><p class="sum-hint">点某一段可跳到下方对应原文</p></div>
+<ol class="sum-list">
+<li class="sum-item">
+<a class="sum-card" href="#sec-s1">
+<div class="sum-top"><span class="sum-num">1</span><span class="sum-title">冷开场、节目导语，以及 WorkOS 赞助</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">节目用一组后期会展开的片段开场：主持人问 Ramp 首席技术官为何有的月份能合并接近 300 个拉取请求；拉胡尔说很大一部分来自 Inspect 自动化，现在可以把活分派给智能体，不必总去麻烦别人。Ramp 没有正式的工程经理头衔，默认预期是每个人都会写代码，经理也可以用 Inspect 把工作先推到大约 90% 或 95%。代码审查在人把拉取请求标成可推进之后启动，原会话与审查器会辩论，子智能体甚至会「抗议」，直到达到两边都满意的均衡。正式导语说明：Ramp 是金融科技公司，却自建了编码智能体 Inspect、平台 Laminar、路由器 Ramp Router，以及值班助手、盖章搭档等，并开始对外销售；缺陷修复还会带上人工智能旁白的前后对比视频，人工智能支出则呈长尾，适合做少量有针对性的优化。开场末是 WorkOS 关于 Atlas 的赞助时段。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s2">
+<div class="sum-top"><span class="sum-num">2</span><span class="sum-title">维拉尔与拉胡尔如何加入 Ramp</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">维拉尔高中开始写代码、做 iOS 应用，并因此进入斯坦福大学，之后一直在创业公司和自己的项目里「把东西做出来」。2016 年他找暑期实习，给三家总部在纽约的 Y Combinator 公司写冷邮件，想从新泽西回东海岸；埃里克·格利曼回了信，那年夏天他到埃里克与卡里姆·阿蒂耶当时的公司 Paribus 实习。大学毕业考虑全职时，两人已在筹办还没改名的 Ramp，他选择把注押在这两个人身上，并一直待到今天，现任应用人工智能负责人。拉胡尔笑说维拉尔现在仍很会写冷邮件。拉胡尔同样高中开始写代码，着迷从零到一；大学毕业后和联合创始人开公司，而对方以前在 Ramp 待过，后来卡里姆打电话邀请他们加入，他觉得这是个很好的决定。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s3">
+<div class="sum-top"><span class="sum-num">3</span><span class="sum-title">首席技术官每月合并上百个拉取请求，以及人工智能到来之前的工程文化</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">拉胡尔作为高管，每月合并的拉取请求稳定超过 100 个，有的月份 200，有的接近 300。他说这在人工智能出现之前几乎不可能有带宽；现在会对着 Inspect 口述，并尽量把大约一半时间当一线贡献者，以跟上代码和模型的变化。维拉尔从公司创立就在，强调早期文化是极度贴近客户：在企业服务里可以直接问客户愿意为功能付多少钱，团队会熬夜处理 Zendesk 工单和 Sentry 问题，抢在客户抱怨之前修好。这种文化平移到智能体时代，就是看到客户问题先打开 Inspect 自己修，经理、一线工程师、销售和市场都会这样用。2024 年他们还在用 Cursor，克劳德编程是 2025 年出现的，工作方式从制表符补全迁到更多后台智能体，对智能体的信任是过去两年到两年半逐渐建立的，而且工具几乎每个季度都在变。没变的是锚定痛点和价值：客户口头上要的五个功能，背后可能是同一个痛点。维拉尔认为自己和早期工程师本就是产品工程师，会直接和客户谈、把事情做完整条链路。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s4">
+<div class="sum-top"><span class="sum-num">4</span><span class="sum-title">把人工智能放进表单、下拉菜单和商户名</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">Ramp 在 ChatGPT 之前就把传统机器学习用进收据匹配和短信流程。维拉尔记得最早的大语言模型功能之一是商户名归一化：以前靠规则和正则清理信用卡账单上难看的收单名称，后来可以直接让模型规范这些奇怪字符串，早期用过的模型里包括 BERT。拉胡尔说他们几乎在每条产品线和客户生命周期里都撒了一点大语言模型，但并不做满屏特效，客户甚至不一定知道：打开表单会按上下文预填，下拉菜单会排序或预选，没有加载动画，「就是能用」。商户名是一条按量分层的流水线，前面大量靠缓存和更小的模型，再一路用到大模型和会上网研究的智能体；系统不只给出名字，还会从搜索结果里裁出一对一的方形标识，放进 Ramp 界面的圆形气泡。维拉尔还举了 Glass 团队的例子：用较新的决策模型杰夫（Jev）给项目自动选表情符号，而不去问用户。主持人的感受是，这种「无聊应用」里的预填和预选，反而能让日常软件好用得多。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s5">
+<div class="sum-top"><span class="sum-num">5</span><span class="sum-title">Ramp Labs，以及团队如何选择和升级模型</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">Ramp Labs 是大约六七人的内部研究团队，由软件工程师和研究者组成，做微调、强化学习、机制可解释性、引导向量、安全攻防，以及套件和记忆实验，有的成果会进入核心产品。拉胡尔说，驱动大量智能体的主要套件 Laminar 就出自 Ramp Labs，他们还对代码库做大规模安全扫描，并在生产环境来回试验过微调模型和推理策略。公司有几百处用到大语言模型，各功能消耗的词元量差很大，很难为整条长尾都做出有方向性的评测；关键功能有评测，可以更快决定是否换模型，长尾则往往在信息不完整时也选择升级，因为新模型历史上几乎总是更聪明，而停在旧模型上等于用更高的价钱买同样的智能，很容易没理由地烧钱。升级责任是分散的，而不是五个人的中央团队：维拉尔认为这能让学习复利，比如账单支付的光学字符识别经验可以搬到报销、交易、发票和合同识别上。他们差不多每周都会讨论，哪些六个月、一年甚至两年前的旧功能该拿新方法再测。主持人把它比作微服务：每个团队自己选模型、自己负责，公司也会逐渐到处都是人工智能工程师。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s6">
+<div class="sum-top"><span class="sum-num">6</span><span class="sum-title">微调、自建推理，以及用空闲 GPU 跑维护任务</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">拉胡尔说，他们先带着「到底该不该微调」的心态做了实验，也在生产环境跑过一段时间。自建推理的理想是集群负载全天接近一条直线，但软件产品通常呈正弦波，白天高、周末低，很难把集群吃满，按需买词元往往更便宜。微调模型还比较脆：功能、提示和工具在快速变化时，可能每隔几周就要重训；基座模型改一句「别再犯这个错」就行，微调则容易跑出分布。若几百个功能各自微调，数据和训练过程也会变成负担。因此微调被留给高流量、且相当确定性能优势能维持一段时间的场景——这多少也是在和规模化对赌，而模型现在可能比几年前改进得更快。他们会对更小的模型、嵌入模型和重排序器做推理，少量自回归大语言模型跑在 SGLang 或 vLLM 上，并曾微调嵌入模型以改变检索行为；词元则向各大实验室和开源提供商购买，全部接入 Ramp Router，以便按服务档、推理力度、模型和提供商看用量。基础设施用托管 GPU，既买大型云，也买新兴云。早在 ChatGPT 之前的 2021、2022 年，他们用过 OpenAI GPT-3 的补全接口，当时还要把提示写成问答格式，而且会宕掉数小时；Ramp Router 正是作为可靠性项目起步的，功能也因此钉在一组模型而不是一个模型上。工作时间之外和周末的空闲产能，会用来跑不太在乎延迟的 Inspect 自动化，比如删除废弃功能开关、清理死代码、处理错误和加速慢任务。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s7">
+<div class="sum-top"><span class="sum-num">7</span><span class="sum-title">Laminar 托管智能体平台，以及中场赞助</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">Laminar 是 Ramp 内部的托管智能体接口，目标是跨平台，并具备持久性、工具钩子、异步智能体、流式输出和跨提供商支持。他们先出去找过现成套件，因为接口变化太快，并不想自建，但找不到完全符合需求的，于是自己做；现在它几乎驱动所有智能体。使用者只需定义作为工具的 Python 函数、提示和要用的模型，Laminar 负责重试、按顺序执行工具钩子，并提供带火焰图的可见性界面，用大语言模型内省追踪后再交给 Inspect 去改智能体定义。跑在上面的包括支持聊天机器人 Ask Ramp、会计套件、Glass 和 Inspect；给 Ramp 发短信问费用政策是否允许报销，也走这套，甚至可以让它写 Python 程序。Inspect 最初并不是建在 Laminar 上：当时是让 OpenCode 在 Modal 沙箱里跑循环，还用了 Cloudflare 的持久化 Worker。把循环放在沙箱内的缺点包括必须保持在线、挂掉后的持久性，以及升级套件时要遍历所有沙箱。Laminar 仍集成包括 Modal 在内的沙箱提供商，但把套件移到了沙箱外。主持人提到，安思罗皮克的凯特琳最近刚讲过类似旅程：第一版是克劳德跑在虚拟机上，随后因 CPU、持久性、安全和凭证问题做了第二版。拉胡尔说他们是克劳德托管智能体接口的爱好者，但那套接口只支持安思罗皮克的模型。随后是呈现赞助商 turbopuffer 和季节赞助商 Linear 的口播。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s8">
+<div class="sum-top"><span class="sum-num">8</span><span class="sum-title">Ramp Router、支出可见性，以及从长尾里削减成本</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">维拉尔说，Ramp Router 最初是为自己做的跨提供商网关；现在有些公司在人工智能推理上的支出，长远看可能超过人力成本和差旅招待，而 Ramp 过去很擅长差旅招待的可见性，路由器则想成为人工智能支出的可见性层：打标签、看回报、看谁在用哪些模型。已上线的策略包括英伟达 Switchyard，在更高效和更有能力的模型之间选择，他们称大约能省 30% 到 40%；以及自动在弹性档和标准档之间路由——OpenAI 和安思罗皮克都提供弹性档，不保证首词元时间，但在夜晚和周末非高峰期，表现可接近标准档、价格约一半。也有跨提供商和基于基准的路由，不过他认为更大的价值已转向可观测性，并接到更广的 Ramp 平台：用户能同时看到优步、来福车、餐馆花费，以及自己或团队在哪些模型、哪些 GitHub 仓库和拉取请求上花了钱。按业务结果追踪（例如关掉一张支持工单的成本）尚未完全解决，但已能把「一次会话花了 100 美元、生成了这个拉取请求」对上。拉胡尔补充，单次 Inspect 会话成本会看 P50、P75、P95、P99，并按模型、仓库、人员切开；花费几乎总是长尾，像 Luna 比 Astra 大约便宜 50 倍，一小撮 Astra 使用者就能花掉很多钱，因此少量干预往往比优化 50 个小消费者更有效。主持人分享自己的调研：愿意分享的公司拉取请求频率大致升到约 2 倍（从 50% 到 10 倍、甚至 50 倍都有），而且无论每月只给 20 美元订阅，还是花几千美元，都大约是 2 倍；CodeRabbit 的数据也显示均值约 2 倍。维拉尔提到，他们已通过人工智能指数发布此类数据，由首席经济学家阿拉·哈拉齐安把词元支出管理数据接进去，默认值的影响往往也很大。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s9">
+<div class="sum-top"><span class="sum-num">9</span><span class="sum-title">用 Inspect 做入职，以及智能体互相审查代码</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">新人入职会拿到 Slack 和 Okta，用 Okta 登录 Inspect；它接上了 Sentry、Datadog、LogRocket、Zendesk、Salesforce 等日常工具，也连着技能文件、Notion 文档和历史拉取请求，甚至能告诉你该去问谁。维拉尔说，过去要靠工程搭档、经理和入门工单带着走，现在 Inspect 更像工程幕僚；主要限制其实是好奇心和能动性。拉胡尔补充，公司尽量只保留 Inspect 和 Glass 两个主工具，工程师甚至不必再搭本地开发环境：每个仓库有一份文件定义沙箱和容器命令，需要时可以快速拉起几百个会话。他常常从很宽的提示开始提问，走在街上也可以口述一段，几小时后再看；有时一个会话会分支出几十乃至上百个子智能体，他曾在一条 Slack 消息里贴过大约 20 到 30 个拉取请求。大多数 Inspect 会话其实是自动化而不是人在提示。内部代码审查器建在同一套 Inspect 接口上，会拉起新会话，不只读代码还可以跑测试。沙箱启动在「更快但稍稍落后」和「精确落在最新主分支但更慢」之间，他们选择了更快启动。审查挑剔程度像一根滑杆：若追求每个进入生产的拉取请求都几乎肯定正确，单次推理可能要花好几万美元，所以他们会选一个更切实的点。原会话与审查搭档会自动辩论，子智能体可能「抗议」数小时，直到均衡；有时再由第三个会话，也就是盖章搭档，决定能否在没有额外人工盖章的情况下合并。这些搭档都是同一套基础设施的克隆。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s10">
+<div class="sum-top"><span class="sum-num">10</span><span class="sum-title">值班辅助、自动回滚，以及修缺陷附带人工智能旁白的前后对比视频</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">值班助手比 Inspect 更早，是更垂直的智能体，并不走 Inspect 接口，维拉尔认为它现在仍在沙箱里跑克劳德编程，权限也更细：Inspect 的读权限不少，写权限则非常小心。即使盖章搭档批准，仍是工程师点击合并进主分支，问责还在人身上。事后复盘仍接近无责的传统做法，重点是护栏和爆炸半径：新功能应先做功能开关，先内部试用再推向例如 8 万名客户；用大语言模型生成提示去发短信，风险不同于和银行合作伙伴相关的承销与法律流程。有些代码区域不允许盖章搭档批准，且因团队而异，拉胡尔说他们有一条硬线。第四类会话是部署后监控：出问题会通知工程师并自动回滚，把负担卸下来。他们还在试验让模型把某一类拉取请求自己送进生产。前端方面，内部浏览器智能体 Testo 会把代码部署到 Ramp 演示实例，在 React 应用里点击，并把带箭头或红框标注的前后截图附到拉取请求上。若触发来自观测系统、净推荐值调查或支持工单，而公司里没有人拥有「为何会拉起这个拉取请求」的上下文，Inspect 还会录下沙箱里的 Chrome，叠上文本转语音旁白，生成改前改后的完整视频，先让人相信问题存在，再相信已经被修好。靠这套自动化已合并几百个前端拉取请求。主持人说，以前人工录前后视频极其罕见，现在等于把审查反馈的门槛抬高了一截。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s11">
+<div class="sum-top"><span class="sum-num">11</span><span class="sum-title">Glass 全公司工作区，非工程师也能提拉取请求，主管仍然写代码</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">Glass 是面向全公司的套件，节目录制前几周刚对外发布。它接上 Slack、Notion、Gmail、Salesforce、Zendesk，以及用来录制和衡量通话的 Gong，既像私人助理——例如销售电话结束后结合日历和邮件做跟进、在指定日期提醒——也强调多人协作，会话和项目可以共享，知识在会话之间复用。它还能拉起内部托管的 HTML 应用，通过同样的工具调用和权限展示数据；主持人在纽约看到市场或会计同事做过一个对外人几乎看不懂、却对小团队非常有用的客户关系系统，开发者通常不会去做这么细的东西。维拉尔强调它是多人、云优先、建在 Laminar 上、与模型无关，并提到建在雷（Ray）框架上。非工程师被鼓励带着 Inspect 给出的拉取请求过来，而不是只说「有东西坏了」；最终仍由对该体验和可用性负责的工程师团队合并，但他们可以接管会话。Inspect 链接默认可发到公开 Slack 频道，维拉尔认为看别人怎么提示，是全公司把提示写得更好的最佳方式；涉及客户或敏感财务时可以开私有会话。支出、应用人工智能、会计、产品市场等团队还有各自的频道。Ramp 没有正式工程经理头衔，但有领导者：默认每个人都会写代码，经理也可以用 Inspect 先把工作推到大约 90% 或 95%，接近「边打边教」的球员兼教练模式。这种「主管该不该写代码」的争论，在 Ramp 几乎从未存在。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s12">
+<div class="sum-top"><span class="sum-num">12</span><span class="sum-title">招聘时要能跟模型争辩，内部工具对外销售，以及信任与推荐书</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">招聘仍看重所有权、能动性、好奇心和第一性原理，方式则在编程面试、带回家的项目、GitHub 和个人写作之间来回试，没有自认的完美方案；他们不偏爱 LeetCode，面试允许使用 ChatGPT 等工具。主持人转述安思罗皮克已因信号变弱而逐步取消编程面试。拉胡尔说他们也在校准：没做成那道题不等于没有 offer，要找的是能在要紧处和模型争辩、具备品味与判断力的人；招聘并未加速，而是保持挑剔。对初级人员，他不认为年龄能预测经验，能动性高的人可以用模型当老师，几周乃至几年走完从前可能要十年的路；主持人举了彼得·马蒂斯大学期间做 GTK+ 的例子。衡量效率时，拉取请求和代码行数只是信号，维拉尔更锚定客户与业务影响，并结合一对一和跨职能反馈。Inspect、Router 和 Glass 对外前，他们先在内部独占使用了好几个月，并按更高的可用性、安全和可靠性标准重新架构；决定自建是因为走在曲线前面，市场上往往没有能跑大型代码库、跨平台、并满足企业访问要求的现成工具，等待几个月的机会成本太高。维拉尔说现在加一个选项，常常就是有能动性的人去问 Inspect。先给自己用，反馈可以在几秒内从几十上百名同事到来。拉胡尔不愿意把公司装进「开发者工具公司」的框里，但很高兴把这些为快速行动、复杂代码库和企业权限而做的工具带出去——当初用第三方编码智能体，无法在沙箱里跑起整个 Ramp。展望上，每个人更像在编排智能体、对结果负责；财务等职能在能力上已可被模型触及，缺的是对输出的信任，而前端对比视频只是一层开始。拉胡尔梳理了从对话补全、JSON 模式、结构化输出、模型上下文协议到技能，再到杰夫这种可在一次前向传播里回答多个决策、并复用输入缓存的决策接口，并在问集群智能体的正确抽象是什么。维拉尔推荐阿里·伊曼纽尔的回忆录《Roll the Calls》，理由是好莱坞经纪人提供服务，与智能体从产品走向服务有对照，在构建变容易之后，销售和理解客户会更重要。主持人以「无聊但有用的大语言模型用法」、分散的模型所有权，以及「招来和模型争辩的人」作结。</p>
+</a></li>
+</ol></nav>
+<div class="body-div" id="body"><h2 class="body-h">原文</h2></div>
+<div class="legend"><span class="spk-0">格尔盖伊·奥罗斯（Gergely Orosz）<em>主持</em></span><span class="spk-1">拉胡尔·森戈图韦卢（Rahul Sengottuvelu）<em>嘉宾</em></span><span class="spk-2">维拉尔·帕特尔（Veeral Patel）<em>嘉宾</em></span></div>
+<main class="transcript" id="main">
+<section class="body-sec" id="sec-s1">
+<div class="body-sec-head"><h3>冷开场、节目导语，以及 WorkOS 赞助</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>你是 Ramp 的首席技术官（CTO）。你每个月合并的拉取请求（PR）稳定超过 100 个，有的月份能到 200，有的接近 300。你是怎么做到的？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="rahul"><div class="label"><span class="badge" title="拉胡尔·森戈图韦卢（Rahul Sengottuvelu）">拉胡尔</span></div><div class="content">
+<p>很大一部分来自我们做的 Inspect 自动化。以前我要做成一件事，得去分派，或者说得有人可以分派；现在可以分派给智能体。那些我觉得不该去麻烦别人的改动，我可以直接自己合并。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>Ramp 有个有意思的地方：你们没有正式的工程经理头衔。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="veeral"><div class="label"><span class="badge" title="维拉尔·帕特尔（Veeral Patel）">维拉尔</span></div><div class="content">
+<p>我们一直认为，工程师和工程经理都应该会写代码。默认预期是每个人都能写代码。作为工程经理，你也可以用 Inspect，把团队的工作先推进到大概 90% 或 95%。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>代码审查是怎么做的？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="rahul"><div class="label"><span class="badge" title="拉胡尔·森戈图韦卢（Rahul Sengottuvelu）">拉胡尔</span></div><div class="content">
+<p>审查是在人把拉取请求标成可以推进之后启动的，然后两边会展开辩论；改动越大、有多少子智能体决定「抗议」，这个过程可能持续好几小时。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>子智能体还会抗议？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="rahul"><div class="label"><span class="badge" title="拉胡尔·森戈图韦卢（Rahul Sengottuvelu）">拉胡尔</span></div><div class="content">
+<p>没错。时间久了，它们最终会达到某种两边都满意的均衡。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>Ramp 是一家金融科技公司。那为什么还要自建编码智能体、智能体平台和模型路由器，然后开始对外销售？来回答这个问题的，是首席技术官拉胡尔·森戈图韦卢（Rahul Sengottuvelu），以及应用人工智能负责人维拉尔·帕特尔（Veeral Patel）。</p>
+<p>今天这一集，我们会谈到 Ramp 为自己做的工具：Inspect、Laminar、Ramp Router、值班助手（on-call assistant）、盖章搭档（Stamp Buddy）等等；为什么 Ramp 的缺陷修复还会带上一段由人工智能旁白的前后对比视频；以及人工智能支出——Ramp 观察到这笔花费呈长尾分布，因而认为应该做少量有针对性的优化。如果你关心一家在人工智能浪潮之前就存在的金融科技公司，如何变成人工智能原生、中间又不得不自建哪些系统，这一集就是为你准备的。</p>
+</div></div>
+<div class="marker-line"><span class="tag">[已省略广告：WorkOS]</span></div>
+<div class="marker-line"><span class="tag">[已省略广告：WorkOS]</span></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>拉胡尔，维拉尔，欢迎来到节目。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="rahul"><div class="label"><span class="badge" title="拉胡尔·森戈图韦卢（Rahul Sengottuvelu）">拉胡尔</span></div><div class="content">
+<p>谢谢，谢谢邀请我们。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s2">
+<div class="body-sec-head"><h3>维拉尔与拉胡尔如何加入 Ramp</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-2 guest" data-spk="veeral"><div class="label"><span class="badge" title="维拉尔·帕特尔（Veeral Patel）">维拉尔</span></div><div class="content">
+<p>也谢谢邀请。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>很高兴你们来。在进入 Ramp 正在做的事情之前，我想先问：你们是怎么进技术行业、又怎么到 Ramp 的？先从你开始，维拉尔。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="veeral"><div class="label"><span class="badge" title="维拉尔·帕特尔（Veeral Patel）">维拉尔</span></div><div class="content">
+<p>我高中就开始写代码，做过 iOS 应用，也因此进了斯坦福大学（Stanford）。之后我一直在创业公司做事、做自己的项目，就是特别想做东西，也总在边上捣鼓。会到 Ramp，其实是因为埃里克·格利曼（Eric Glyman）和卡里姆·阿蒂耶（Karim Atiyeh）的第一家公司 Paribus。</p>
+<p>2016 年我在找暑期实习，给三家总部在纽约的 Y Combinator 公司写了邮件。我是新泽西人，想回东海岸。幸好埃里克回了，后来又跟他和卡里姆通了几次话，那年夏天就去他们那儿实习了。大学期间我继续做自己的事、做实习。等到考虑全职去向时，幸好他们又在做下一件事——那时还不叫 Ramp——他们把想法讲给我听，我很兴奋，就跟着人走了。我喜欢和他们共事，也喜欢那段实习，等于是把注押在他们这两个人身上。后来证明这件事很值，我也一直很享受。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>你现在是应用人工智能负责人，对吧？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="veeral"><div class="label"><span class="badge" title="维拉尔·帕特尔（Veeral Patel）">维拉尔</span></div><div class="content">
+<p>对。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>其中一些我们后面会细聊，挺有意思的。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="rahul"><div class="label"><span class="badge" title="拉胡尔·森戈图韦卢（Rahul Sengottuvelu）">拉胡尔</span></div><div class="content">
+<p>维拉尔一直很会写冷邮件，现在也还常常这么做。很久以前他就是给埃里克和卡里姆写冷邮件，我们才认识他们的。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>那你呢，拉胡尔？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="rahul"><div class="label"><span class="badge" title="拉胡尔·森戈图韦卢（Rahul Sengottuvelu）">拉胡尔</span></div><div class="content">
+<p>我也是高中开始写代码的。就是想做东西，觉得很好玩。能做出别人会用的东西，感觉很酷。我一直特别着迷从零到一地去做产品。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>你是先做创业公司的，对吧？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="rahul"><div class="label"><span class="badge" title="拉胡尔·森戈图韦卢（Rahul Sengottuvelu）">拉胡尔</span></div><div class="content">
+<p>对。大学毕业后，我和联合创始人开了一家公司，而他以前在 Ramp 待过，所以我们认识 Ramp 团队。后来卡里姆给我们打电话，问愿不愿意加入 Ramp，我们说愿意。这是个很好的决定，我很高兴在这里。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s3">
+<div class="body-sec-head"><h3>首席技术官每月合并上百个拉取请求，以及人工智能到来之前的工程文化</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>你是 Ramp 的首席技术官。有件事让我很吃惊，我也把屏幕上的数据给你看过：过去一年作为高管，你们两位其实都是高管，你每月合并的拉取请求稳定超过 100 个，有的月份 200，有的接近 300。你是怎么做到的？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="rahul"><div class="label"><span class="badge" title="拉胡尔·森戈图韦卢（Rahul Sengottuvelu）">拉胡尔</span></div><div class="content">
+<p>很大一部分来自我们做的 Inspect 自动化，再加上现在手里这些工具。以前我要做成一件事，得去分派，或者说得有人可以分派；现在可以分派给智能体。通常要权衡改动有多大、需要多少所有权。那些我觉得不该去麻烦别人的，我就可以自己合并。我对着 Inspect 口述；有时我自己也理解这段代码，直接合进去，比去麻烦别人要容易得多。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>不过这大概也是人工智能出现之前不会发生的事。你根本不会有那样的时间和带宽，对吧？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="rahul"><div class="label"><span class="badge" title="拉胡尔·森戈图韦卢（Rahul Sengottuvelu）">拉胡尔</span></div><div class="content">
+<p>完全是。我尽量贴近代码，这确实有助于理解事情在哪、模型在哪、变化又有多快。我很想继续至少把一半时间当一线贡献者来做事。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>说到人工智能出现之前：维拉尔，能否回到 Ramp 更早的时候？你从一开始就在。据我了解，Ramp 一直迭代很快、也一直走在前沿。人工智能出现之前你们怎么做东西，人工智能又是何时进来的？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="veeral"><div class="label"><span class="badge" title="维拉尔·帕特尔（Veeral Patel）">维拉尔</span></div><div class="content">
+<p>老实说，从一开始我们就把客户放在很靠前的位置。很多原则其实就是：听客户要什么，然后去做。在企业服务里，幸好你可以直接和客户谈，他们甚至会告诉你，某些功能愿意付多少钱。所以我们非常以客户为中心。</p>
+<p>Ramp 更早的阶段，我记得我们会花很多时间盯 Zendesk 工单，以及 Sentry 里冒出来的问题。有无数个晚上就熬着，想在客户写信来、或有人抱怨之前，把这些问题压下去。那种极度贴近客户的能力，以及由此形成的文化，在智能体出现之后变成了一件非常正面的事。和拉胡尔说的类似：看到客户问题，我们的默认反应不再是互相推诿，或讨论这事什么时候才能排进路线图，而是打开 Inspect，自己试着修。不管你是经理、一线工程师，还是销售、市场，大家现在都这么用 Inspect。这是一个很大的变化。</p>
+<p>2024 年我们在用 Cursor，克劳德编程（Claude Code）是 2025 年出来的。时间久了，我们显然是从「制表符补全」那个阶段，迁到了现在很多人会跑更多后台智能体。这就像带一个新人进团队，信任是慢慢建立的。过去两年到两年半，内部对智能体的信任明显增加，所以现在整个公司都在用人工智能。变化是渐进的，但我觉得是往更好的方向。而且工具差不多每个季度都在变：我们现在谈的工作方式，三个月、六个月后可能又不一样了。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>那什么没变？你提到对客户的关注，听起来从 2022 年以前到今天都没变。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="veeral"><div class="label"><span class="badge" title="维拉尔·帕特尔（Veeral Patel）">维拉尔</span></div><div class="content">
+<p>对，仍然是紧盯客户，也锚定你真正提供的价值。产品开发的思路其实很相似，当然现在交付周期更短，因为东西更容易做出来。举个例子：做客户访谈时，你可能听到他们想要五六个不同功能，但若锚定痛点，真实困扰他们的可能是同一件事。所以你得回到产品开发过程，以及投入：我们能给客户解决的、最痛的那件事是什么。这几年我们的想法一直是：找到正在折磨他们的那一点，然后去修。无论是后来对外放出的内部方案，比如 Inspect 或 Glass，还是费用管理等外部产品，这一点都没变：找到痛点，找到拖慢他们、或让他们浪费钱的地方，再做工具去帮他们解决。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>即使在人工智能出现之前，你们也是先理解客户、和他们谈。很多公司里这件事以前是产品经理做的，工程师则是在有规格、有理解之后再跟上。现在越来越流行所谓产品工程师，工程师会直接和客户谈。听起来 Ramp 在人工智能出现之前就已经有这种文化了，对吗？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="veeral"><div class="label"><span class="badge" title="维拉尔·帕特尔（Veeral Patel）">维拉尔</span></div><div class="content">
+<p>对。我很把自己，以及早期加入的其他工程师，看成产品工程师，把事情从头做到尾。不要把自己窄窄地限定在某一个代码库或领域里，而是做全栈，既理解代码的基本构件，也理解你到底在给客户提供什么价值。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s4">
+<div class="body-sec-head"><h3>把人工智能放进表单、下拉菜单和商户名</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>人工智能是什么时候在 Ramp 开始的？之前和你们以及公司聊过，我的理解是，这比 ChatGPT 还早，对吗？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="veeral"><div class="label"><span class="badge" title="维拉尔·帕特尔（Veeral Patel）">维拉尔</span></div><div class="content">
+<p>我们早就把人工智能用进产品的不同部分，比如收据匹配，还有短信流程。其实都是比较基础的、更传统的机器学习。后来随着大语言模型流行起来，能做的事更多了，我们才更深入地接到代码库和产品里。</p>
+<p>我记得最早做的功能之一是商户名归一化：用大语言模型把你在个人信用卡账单上常见的、那些很怪的收单名称清理、规范掉。在大语言模型之前，我们写的是基本规则和正则。后来可以直接问模型：把这串奇怪字符规范成可读的名字。早期的大语言模型在这件事上就已经很能打。我们最开始用的模型里，可能包括 BERT。那是一个起点。后来随着你们加入、用得更深，几乎就接到了所有地方。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="rahul"><div class="label"><span class="badge" title="拉胡尔·森戈图韦卢（Rahul Sengottuvelu）">拉胡尔</span></div><div class="content">
+<p>我们几乎在每一条产品线、在客户生命周期的各个环节，都撒了一点大语言模型。我甚至觉得我们有点「好过头了」：客户不一定知道，我们也没有设计成满屏星星特效、把「这是大语言模型」怼到脸上。它出现在很小的细节里：你点开一个下拉菜单，选项怎么排序，要不要预选中某一项；很多时候你打开一张表单，我们会根据已有的上下文，尽力帮你预填好。</p>
+<p>这些小事没有动画，也没有加载过程，就是直接能用。就像维拉尔说的，商户字符串，也就是你消费地点的名字，看个人卡账单时通常并不好认。我们为此做了一整条智能程度递增的流水线，因为量非常大：最前面大量靠缓存和更小的模型，再一路用到很大的模型，以及会上网做研究的智能体。</p>
+<p>它不只给你一个名字，还给你一个标识。我们有流水线会裁切图片，从搜索结果里找出标识；因为在 Ramp 里，理想情况是一对一的方形图，好放进圆形气泡里。为了把 Ramp 界面做成这个质量，我们想过很多。打开产品时，看起来就是该干干净净的那样。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>你这让我想到：如果是表单，或者说你在做那种「无聊」的应用——没有动画，不是游戏，也不是什么闪亮的东西——其实可以用大语言模型让流程顺畅得多，比如预选、预填。我以前没这么想过，但作为软件用户，我很买账。我用的很多软件都要自己点、自己读，一滚动标题还不见了，这类体验我希望都能更好。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="veeral"><div class="label"><span class="badge" title="维拉尔·帕特尔（Veeral Patel）">维拉尔</span></div><div class="content">
+<p>对，很多都是很细的事。有了更新的模型，比如决策模型杰夫（Jev），这件事变得更简单，也更便宜。我看过 Glass 团队的一个拉取请求：他们会给正在做的项目自动选一个表情符号。如果你在谈写笔记，也许就配一支铅笔；如果在谈日历，就给日历图标。你不会去问用户「请为这个项目挑一个表情」，你应该直接猜。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s5">
+<div class="body-sec-head"><h3>Ramp Labs，以及团队如何选择和升级模型</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>Ramp 内部还有一个叫 Ramp Labs 的地方。Ramp Labs 是什么？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="veeral"><div class="label"><span class="badge" title="维拉尔·帕特尔（Veeral Patel）">维拉尔</span></div><div class="content">
+<p>它是我们的内部研究团队。我们一直把应用人工智能当成一个还没有专家的新领域，外面也没有多少人在探索和我们同样的问题，所以只能边做边学。我们希望公司里有一块空间，不只盯着自己的产品和客户，也能拿新出来的东西做实验。团队会做一些微调、强化学习，也有一些机制可解释性、引导向量（steering vector）方面的研究，还有一些安全攻防相关的尝试，并在智能体套件（harness）和记忆方面做实验。Ramp Labs 会冒出很多有意思的东西，有的会进到核心产品，有的不会。对持续学习和加深理解来说，这是很好的方式。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>这个团队大概有多大？里面都是什么背景的人？只是研究者，还是也有软件工程师，甚至非软件工程师？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="veeral"><div class="label"><span class="badge" title="维拉尔·帕特尔（Veeral Patel）">维拉尔</span></div><div class="content">
+<p>是软件工程师和研究者的混合。目前大概六七个人。手上有一批很有意思的项目。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>有哪些有意思的项目，已经进到 Ramp，或进到对外的产品里了？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="rahul"><div class="label"><span class="badge" title="拉胡尔·森戈图韦卢（Rahul Sengottuvelu）">拉胡尔</span></div><div class="content">
+<p>驱动 Ramp 里大量智能体的那套主要套件，就是 Ramp Labs 做的，也就是 Laminar。我们在安全攻防上也做了不少实验，会对代码库做大规模扫描，其中很多是 Ramp Labs 在跑。我们还试验过各种推理策略，也在生产环境跑过微调模型、以及更早的模型，来来回回试过。所以它是这些事情的混合。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>你刚才提到模型。每个在用人工智能的人——现在几乎人人都在用——都会碰到一个大问题：尤其当模型在驱动工作流时，新模型出来了，要不要切过去，影响会是什么。Ramp 怎么处理这件事？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="rahul"><div class="label"><span class="badge" title="拉胡尔·森戈图韦卢（Rahul Sengottuvelu）">拉胡尔</span></div><div class="content">
+<p>我们持续面临的问题是：用到大语言模型的地方太多了，有几百处。我们已经做了好几年，产品线也很多。这条长尾功能里，各功能消耗的词元（token）数量差得相当大，要做一套能给出方向性信息的、扎实的评测集，其实很难。对那些关键功能，我们建了评测，信息更多，新模型出来时可以更快做决定。但很多时候新模型一出来，我们也就是相信规模化还在继续；历史上这在很长一段时间都成立：新模型几乎总是在几乎所有智能维度上更好，它们就是会变得更聪明。</p>
+<p>所以对大量长尾功能，即使信息并不完整，我们也宁可升级，因为通常只会让功能更好。而且停在旧模型上，其实很容易烧很多钱：你多半能用更便宜的模型达到同样的智能水平，或者用同样的钱换到更强的智能。历史上，你很可能是在为旧模型的智能付更高的价钱。</p>
+<p>对，等于没理由地烧钱。要么用同样的钱换到更多智能；要么按功能需求，在省成本和提升智能之间选，取决于任务有多难。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>这让我有点想到：你们有几百处内部产品各自用大语言模型，又由不同开发团队来做。有点像微服务，有的用 Go，有的用 Java，有的用 Rust；新框架出来了，你通常应该升级，因为它往往更好，偶尔会出问题，但通常不会。按这个思路，是中央团队来升级，还是各团队自己升级？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="veeral"><div class="label"><span class="badge" title="维拉尔·帕特尔（Veeral Patel）">维拉尔</span></div><div class="content">
+<p>老实说更分散，就像拉胡尔说的，我们也觉得这对工程团队更好。不是公司里五个人负责这件事，而是每个人的责任。就像多数公司里，可能只有几个人特别懂数据库优化，或特别会写 Postgres 查询，他们当然是应用人工智能方面的专家；但我们现在非常明确地期待，工程团队里每个人都要具备应用人工智能的技能，包括该怎么评测模型、该怎么做人工智能产品。</p>
+<p>分散开来，其实让学习可以复利。比如说账单支付的光学字符识别（OCR）里有做法特别有效，就可以搬到报销、交易、发票、合同这些光学字符识别上。我们觉得这种分布式很好，同时保持透明、分享经验。大家都在同一支队伍里，所以不是一个卡点。我们一直在找，怎样能更好地一起学。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>某种程度上这也让人想到微服务。微服务被批评过很多，比如复杂、延迟等等，但它也让每个团队必须自己运营、自己值班，同时被赋能：你自己决定用什么，并学到如何可靠地运转。初级团队也会更快变成熟。我听到的是：你们给了同样的自由度，模型用哪个、方法怎么选，都由团队决定；新模型来了，你们也要负责。也许你会去做评测，也许暂时不需要，但你可能想要。这样整个公司最终不都会变成到处都是人工智能工程师吗？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="veeral"><div class="label"><span class="badge" title="维拉尔·帕特尔（Veeral Patel）">维拉尔</span></div><div class="content">
+<p>正是如此。自主权很重要，你也必须信任工程师，我们显然信任。有意思的是，我们还会回头看大概六个月、一年、两年前做过的功能，再用新的人工智能方法去评估。差不多每周都会有这样的对话：哪些旧功能该拿新模型再测一遍。这是持续不断的。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s6">
+<div class="body-sec-head"><h3>微调、自建推理，以及用空闲 GPU 跑维护任务</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>用现成模型是一回事。微调呢？几年前很多希望被寄托在微调模型上，公司可以用自己的业务上下文去微调。据我了解，除了人工智能实验室，多数中型公司现在做的并不那么多，但我听说你们有在做一些微调。你们怎么看？如果微调，微调什么，价值在哪？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="rahul"><div class="label"><span class="badge" title="拉胡尔·森戈图韦卢（Rahul Sengottuvelu）">拉胡尔</span></div><div class="content">
+<p>我们一开始也是这个心态：该不该做？后来试过几个微调，也在生产环境跑过一段时间，从中学到的东西，决定了以后要不要再微调。有一件事必须注意：做推理时，集群要到一定负载才会吃满；如果你只有少量集群，理想情况是负载全天近似一条直线。可多数软件产品不是这样，通常像正弦波，白天中段最高，周末还会掉下去。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>对，周末会降下来。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="rahul"><div class="label"><span class="badge" title="拉胡尔·森戈图韦卢（Rahul Sengottuvelu）">拉胡尔</span></div><div class="content">
+<p>没错。所以在这种负载形态下，很难把集群一直吃满；而且按需买词元，往往更便宜。微调的另一个主要问题是模型可能相当脆：你如果在快速改功能、改提示、改工具，还在不断修缺陷，可能每隔几周就要重新训练，这会很烦。如果是基座模型，改一下提示就行；我们看到某一类错误时，通常的修法就是告诉它「别再犯这个错」。微调模型却做不到，一说它就可能跑出分布，表现得很怪。</p>
+<p>还有，如果你有几百个功能、又有很多微调，就会变成负担：你不太清楚训练里进了什么数据，训练过程也可能很乱。所以我们把它留给高流量、而且相当确定这点性能优势能维持一段时间的生产场景。从技术上讲，这多少也是在和规模化对赌：你等于在说，我不相信前沿基座模型会在接下来几个月沿这个方向改进得足够多，所以才花这么大力气去微调，因为我不觉得这个问题一个月内会被解决。很多时候模型一直在变好，而且现在也许比几年前还更快。所以这个权衡更难做了。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>你刚才提到，如果自己做推理，最好让负载平稳，好把 GPU 用满。能谈谈 Ramp 怎么做推理吗？我猜你们肯定在用安思罗皮克（Anthropic）、OpenAI 这些知名商业提供商。这部分用量，和你们自己做的推理，是怎么拆的？你们确实有一部分自建推理，对吧？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="rahul"><div class="label"><span class="badge" title="拉胡尔·森戈图韦卢（Rahul Sengottuvelu）">拉胡尔</span></div><div class="content">
+<p>我们对一批更小的模型做推理，包括嵌入模型和重排序器，也有几个小的自回归大语言模型跑在 SGLang 或 vLLM 上，给一些功能供电。这样我们可以微调它们，并把整条功能垂直整合起来，控制力会多一点。历史上我们微调过嵌入模型，因为在我们希望发生怎样的检索、以及希望检索量更小的时候，确实能看到明显差别。这通常是奏效的。</p>
+<p>我们也会用各大实验室，从所有提供商买词元，也包括一批开源提供商。这些都接到 Ramp Router 上，所以很容易看清谁在用多少、在哪个服务档、用了多高的推理力度、哪个模型、哪家提供商。我们有很多数据，随时在做词元往哪改道的权衡。几乎每周都有新模型出来，这类决定我们做得很勤、也很快。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>推理用的是什么基础设施？可以找托管的供应商，也可以自己买硬件、自己运。你们落在哪里？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="rahul"><div class="label"><span class="badge" title="拉胡尔·森戈图韦卢（Rahul Sengottuvelu）">拉胡尔</span></div><div class="content">
+<p>我们用托管的 GPU 提供商，既从大型云采购，也从一些新兴云（neo cloud）买。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>在你们这个规模上，跑推理会碰到哪些工程挑战？我猜不像调一个应用程序接口那么简单：它要么可用要么不可用，而且通常应该是可用的。你们的推理更靠近硬件一层，对吧？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="rahul"><div class="label"><span class="badge" title="拉胡尔·森戈图韦卢（Rahul Sengottuvelu）">拉胡尔</span></div><div class="content">
+<p>我们逐渐学到的一件事是：没有哪个大语言模型接口是完全稳健的。很早就学到了。刚开始用大语言模型时，OpenAI 还是 GPT-3 的补全接口，甚至还不是对话补全接口，它会宕掉好几个小时。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>那是在 ChatGPT 发布之前，对吧？所以是 2021、2022 年。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="rahul"><div class="label"><span class="badge" title="拉胡尔·森戈图韦卢（Rahul Sengottuvelu）">拉胡尔</span></div><div class="content">
+<p>对。那时你还得把提示写成问答格式，否则模型只会续写你输入的内容：你说「天空是」，它就说「蓝色」，只是在补词元。那时它还是研究用的接口，OpenAI 自己也在摸索人们能拿它做什么。我们很早便认定：要假设这些接口随时会挂，并且要能稳定地改道。Ramp Router 这个项目一开始主要是基础设施可靠性项目，后来才演进出大量可见性、控制权和改道能力。也因为这些教训，我们做功能时，智能或词元从来不是钉死在一个模型上，而是钉在一组模型上。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>你们提到，租用推理层时，经济上最好让它一直在转，因为你付的主要是很边际的成本，差不多是电费。工程师不跑智能体的时候，通常是工作时间之外和周末，你们找到了哪些负载可以往上放？你说过微调可以是一种选择，因为反正有空闲产能，但只是微调，还是也找到了别的用途？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="rahul"><div class="label"><span class="badge" title="拉胡尔·森戈图韦卢（Rahul Sengottuvelu）">拉胡尔</span></div><div class="content">
+<p>有了 Inspect 自动化，我们总会有一队列想跑的事情。对跑得很长的后台智能体来说，延迟其实不太重要。所以我们通常会堆一大叠任务：删掉不用的功能开关、清理死代码、过一遍错误看看有没有该修的，或者给慢任务加速。重构和维护类任务总会排队。我们有内部抽象，让团队可以定义一类自动化，按每隔几小时或按触发条件来跑，用的还是同一套 Inspect 基础设施。Inspect 也可以搭配任意模型。对那些不太在乎延迟的定时自动化，我们就会在那些时段把空闲产能用上。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s7">
+<div class="body-sec-head"><h3>Laminar 托管智能体平台，以及中场赞助</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>到目前我们谈的是模型和推理，但真正要做工作流、做更有生产力的事，关键还是智能体。你们做了一个很有意思的东西，叫 Laminar。Laminar 是什么？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="rahul"><div class="label"><span class="badge" title="拉胡尔·森戈图韦卢（Rahul Sengottuvelu）">拉胡尔</span></div><div class="content">
+<p>Laminar 是我们内部的托管智能体接口。我们想要一套能跨平台工作、并具备现代套件能力的东西，比如持久性、工具钩子、异步智能体、流式输出，以及跨提供商支持。我们先出去找过，因为接口变得太快，我们其实更希望不必自建套件。但找不到完全符合需求的，于是决定自己做。幸好现在它几乎驱动了我们所有智能体。能有一个团队专心做这件事，其他人在上面构建智能体，体验很好。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>所谓托管智能体平台，意思是你们的云端智能体：由它负责拉起实例，以及持久性——节点挂了怎么保存状态。作为使用者，不必操心那些细枝末节。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="rahul"><div class="label"><span class="badge" title="拉胡尔·森戈图韦卢（Rahul Sengottuvelu）">拉胡尔</span></div><div class="content">
+<p>对。内部抽象是：你定义想要的工具，实际上就是作为工具的 Python 函数，再加上提示，也可以指定要跑在哪些模型上，其余交给 Laminar。部署之后，它会确保工具调用在跑，模型调用会重试，工具钩子也会按特定顺序保证执行，比如在某个工具之前或之后跑一段钩子。</p>
+<p>我们还做了内部可见性界面，能看延迟，以及一次执行追踪的火焰图，从而调试哪些工具慢、哪些智能体在报错、哪些模型在报错。回退也做在里面。我们还会用大语言模型去内省这些追踪，看能改什么，然后再一次提示 Inspect，去改智能体定义，把那些错误修掉。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>那 Laminar 上面跑的是哪些智能体？是不是所有智能体都在上面跑？听起来凡是托管的、在云端跑的，都是走这个平台？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="rahul"><div class="label"><span class="badge" title="拉胡尔·森戈图韦卢（Rahul Sengottuvelu）">拉胡尔</span></div><div class="content">
+<p>几乎什么都在上面跑。你给支持聊天机器人 Ask Ramp 发短信，它跑在 Laminar 上；我们的会计套件跑在上面；同事式助手 Glass 也在上面；Inspect 同样如此。能看到这么多种智能体跑在同一套上，感觉很好。你今天给 Ramp 发短信，也许问某笔支出是否符合费用政策、能不能报销，也是跑在 Laminar 上。它是一个带工具的完整大语言模型聊天机器人，你大概也可以让它给你写一段 Python 程序，它多半会写。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>有意思的是，你们最初做云端编码智能体 Inspect 时，还没有建在 Laminar 上，而是用 Modal 的沙箱，我记得还用了 Cloudflare 的持久化 Worker（Durable Workers）。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="rahul"><div class="label"><span class="badge" title="拉胡尔·森戈图韦卢（Rahul Sengottuvelu）">拉胡尔</span></div><div class="content">
+<p>没错。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>当时为什么那样做 Inspect？后来又是什么时候想到，要做自己的托管云平台，也就是后来的 Laminar？为什么不一开始就做托管平台？当时一定有些事还不够明显，或者条件还不成熟。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="rahul"><div class="label"><span class="badge" title="拉胡尔·森戈图韦卢（Rahul Sengottuvelu）">拉胡尔</span></div><div class="content">
+<p>当时做 Inspect，我们是让 OpenCode 在 Modal 沙箱里跑。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>对。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="rahul"><div class="label"><span class="badge" title="拉胡尔·森戈图韦卢（Rahul Sengottuvelu）">拉胡尔</span></div><div class="content">
+<p>我们拉起沙箱，OpenCode 服务就在里面启动，智能体循环的实际执行是在沙箱内部完成的。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>是的。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="rahul"><div class="label"><span class="badge" title="拉胡尔·森戈图韦卢（Rahul Sengottuvelu）">拉胡尔</span></div><div class="content">
+<p>这是一场持续的争论，很多后台智能体提供商可能也在两边摇摆。把智能体循环放在沙箱里跑，会有一类缺点：你得让沙箱一直在线，要用的时候还得重启。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>如果它挂了，还会有持久性的问题。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="rahul"><div class="label"><span class="badge" title="拉胡尔·森戈图韦卢（Rahul Sengottuvelu）">拉胡尔</span></div><div class="content">
+<p>升级也很烦。假如你要升级套件，就得遍历所有沙箱去升级代码。我们想要的是套件在沙箱外运行、又没有那些缺点的方案。我们出去找过能不能直接用现成的。Laminar 仍然会集成包括 Modal 在内的很多沙箱提供商，沙箱还在；我们只是想绕开那一类问题。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>这很有意思。安思罗皮克的凯特琳（Katelyn）最近刚上过这档节目，她讲过几乎同一段路。他们托管智能体的第一版，是让克劳德（Claude）跑在虚拟机上，并随「网上的克劳德」（Claude for Web）一起发布；后来他们看到了 CPU 占用、持久性、安全、凭证使用等方面的缺点。几个月前他们上线了第二版，实现方式和你们后来独立走到的方案很像。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="rahul"><div class="label"><span class="badge" title="拉胡尔·森戈图韦卢（Rahul Sengottuvelu）">拉胡尔</span></div><div class="content">
+<p>我们是克劳德托管智能体接口的忠实爱好者，它确实启发过我们。他们的接口很好，但只适用于安思罗皮克；我们还希望能支持其他模型。</p>
+</div></div>
+<div class="marker-line"><span class="tag">[已省略广告：turbopuffer]</span></div>
+<div class="marker-line"><span class="tag">[已省略广告：Linear]</span></div>
+<div class="marker-line"><span class="tag">[已省略广告：Linear]</span></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>我们谈过模型，也谈过智能体。路由呢？</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s8">
+<div class="body-sec-head"><h3>Ramp Router、支出可见性，以及从长尾里削减成本</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-2 guest" data-spk="veeral"><div class="label"><span class="badge" title="维拉尔·帕特尔（Veeral Patel）">维拉尔</span></div><div class="content">
+<p>拉胡尔刚才也提到了。我们最初做 Ramp Router，主要是给自己用：自己的功能可能依赖某一个网关，而又需要跨提供商。过去几年我们在这上面做了很多。后来和更多客户聊，尤其是一些人工智能原生的公司，对我们来说，围绕路由器做更多基础设施就变得很合理。人们在人工智能上的花费显然会越来越多；在极限情况下，有些公司在人工智能推理上的支出，可能超过人力成本和差旅招待（T&amp;E）。Ramp 过去很大部分都聚焦在差旅招待上；如果公司开始在推理上花更多钱，我们希望 Ramp 成为做这件事最好的平台。</p>
+<p>对 Ramp Router 的期待，既是给出更强的可靠性，也是有一个地方能观察人工智能到底在做什么：打标签、语义打标、理解回报、谁在为谁付费、公司里哪些模型在被使用。我们把它看成一层可见性，就像 Ramp 最早的版本是差旅招待的可见性层，Ramp Router 则是一家公司人工智能支出的可见性层。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>Ramp Router 已经上线了哪些基本的路由策略？当然你们内部自己也在用。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="veeral"><div class="label"><span class="badge" title="维拉尔·帕特尔（Veeral Patel）">维拉尔</span></div><div class="content">
+<p>我们实现了英伟达（NVIDIA）的 Switchyard，它会在更高效的模型和更有能力的模型之间做选择。这是英伟达做的库，我们在 Ramp Router 里做成了一键安装。我记得它能帮我们省大约 30% 到 40%。我们也自动为用户做弹性档（flex）和标准档之间的路由。就像你说的，GPU 使用有一条正弦曲线：在夜晚和周末，弹性档其实能达到和标准档差不多的表现，价格大约只有一半。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>为什么？是因为利用率的关系吗？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="veeral"><div class="label"><span class="badge" title="维拉尔·帕特尔（Veeral Patel）">维拉尔</span></div><div class="content">
+<p>对。OpenAI 和安思罗皮克都提供这种档位。弹性档不保证首个词元的时间，但在高峰之外，它基本上能赶上标准档的首词元时间。这是我们实现的路由之一。也可以做跨提供商路由，尤其是一些开源模型，有几十家新兴云在提供，我们也会做，还有基于基准测试的路由。不过，虽然名字叫 Ramp Router，我其实觉得我们现在提供的更大一部分价值，是在可见性和可观测性上：告诉你公司的人工智能花费是多少、从哪来。我们也把这一点很好地接到了更广的 Ramp 平台里。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>这又回到 Ramp 的本业，也就是成本管理。现在人工智能正在变成一项很大的成本，你们的意思是：我们本来就擅长给你们做成本管控工具，现在再把人工智能的细节讲清楚。人工智能这么快就成为「我想知道里面在发生什么、人们怎么用、我得到了什么业务价值」的对象，这一点很有意思。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="veeral"><div class="label"><span class="badge" title="维拉尔·帕特尔（Veeral Patel）">维拉尔</span></div><div class="content">
+<p>我们在这方面已经做了不少，还会继续证明。现在如果你用我们的人工智能支出追踪产品，我自己就能看到：过去一周我在优步（Uber）、来福车（Lyft）和餐馆花了多少，也能看到我或我的团队在哪些人工智能模型上花了多少。我们甚至在把它关联回他们贡献的是哪个 GitHub 仓库、生成了哪些拉取请求。这样去追踪和试验，非常有意思。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>我知道你们在 Ramp Router 的发布博文里写过一个目标：做到按业务结果来追踪，比如平均关掉一张支持工单要花多少，当然不只是支持工单，其他事也一样。发布时还没有这类例子。在 Ramp 内部，你们是否已经能说：这是一个业务结果，我们可以把人工智能支出对上去？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="veeral"><div class="label"><span class="badge" title="维拉尔·帕特尔（Veeral Patel）">维拉尔</span></div><div class="content">
+<p>我不会说已经完全解决，但我们在逐步推进，也加了更多层追踪。比如 GitHub 仓库、人们在 Inspect 里往哪贡献代码；显然也知道「这次会话花了 100 美元，生成了这个拉取请求」。我们有这类追踪和大看板，再接到更广的 Ramp 里。有了 Glass 和 Inspect，现在也能理解某个人用哪些模型产出了什么。我们肯定还没完全走到那一步，但进展不小。要做到这一点，你得理解网关、路由器、上面的套件，以及最终应用：客户实际在生成什么，再把输出对回去。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>我在想，这是不是本来就很难，有点像衡量开发者生产力。一位首席执行官常常会问：我可以雇一名工程师，底薪 15 万美元，逻辑上是，如果他能带来超过薪水的新业务或收入，就该雇。这件事一直很难做。我怀疑问题的一部分是，我们在试图完成一件本来就很难对齐的事：尤其业务结果可能更长期，你做了一个功能，六个月后才带来一大笔收入，又该如何回溯。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="rahul"><div class="label"><span class="badge" title="拉胡尔·森戈图韦卢（Rahul Sengottuvelu）">拉胡尔</span></div><div class="content">
+<p>这件事一直很难。纯粹从成本上看，我们追踪的方式之一，是看单次 Inspect 会话成本的 P50、P75、P95、P99，并按模型、仓库、人员切开。我发现大语言模型的花费几乎总是同一套模式：哪怕按使用者、模型或功能来切，也几乎总是非常长尾，一小部分人、功能或模型贡献了绝大部分支出。</p>
+<p>从定价本身也能看出来：像 Luna 这样的模型比 Astra 便宜得多，大概能便宜大约 50 倍。所以一小撮 Astra 的使用者，就已经能花掉很多钱。我们一直试着按这个镜头去切片。这样做的好处是：少量干预往往就能大幅砍成本。你只要让一些人用模型时稍加小心，或在快速模式上收敛一点；或者找到最贵的那个功能，稍微优化一下，效果往往比去优化 50 个小的大语言模型消费者要大。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>这点很有意思。我最近做过一项调研：公司在人工智能上花多少，以及它们的拉取请求频率发生了什么变化。拉取请求频率当然不能单独作为完整指标，也不能完全做相关，但因为以前没人量过、开发者也没想过要去刷它，它其实是个不错的观察对象。有意思的发现是：每一个愿意分享的公司，拉取请求频率大致都升到了约 2 倍。从 50% 到 10 倍、甚至 50 倍都有，但大约是 2 倍；CodeRabbit 的数据也显示这是平均值。</p>
+<p>更奇怪的是，这似乎不太取决于他们在人工智能上花了多少。有的团队被限制在每月 20 美元的订阅，更老派的公司就只给这么多，也到了 2 倍；有的公司每月花几千美元，同样是 2 倍。当然，他们是从已经每周大约 10 个拉取请求那样的基数再翻倍。我本来以为花得越多，频率会再往上走，但看起来不是这样。也像你说的，也许到了某个时候，更多企业该问：我们是否需要用最贵的模型？如果需要，用多少？哪些人真正需要，哪些人只是碰巧开着？像路由器这样的东西如果铺到全行业，应该也能帮你们理解这个问题，甚至在我问起「你们看到了什么数据」时，能给出回答。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="veeral"><div class="label"><span class="badge" title="维拉尔·帕特尔（Veeral Patel）">维拉尔</span></div><div class="content">
+<p>我们已经在通过人工智能指数（AI Index）发布很多这类数据。我们的首席经济学家阿拉·哈拉齐安（Ara Kharazian）一直在做这件事，并把一些词元支出管理数据接进去。很有意思的是，哪怕只是默认值，影响都很大：无论是我们能控制的那些套件，还是我们控制不了的。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s9">
+<div class="body-sec-head"><h3>用 Inspect 做入职，以及智能体互相审查代码</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>如果我是一名工程师，加入了 Ramp，我的工作流是什么样的？尤其如果我来自一家人工智能工具不多的公司，比如一家「前人工智能」创业公司，我很兴奋地加入了。第一周会是怎样，会碰到哪些系统？我知道 Ramp 内部系统很多，很多东西是自建而不是外买的。我会和什么一起工作？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="veeral"><div class="label"><span class="badge" title="维拉尔·帕特尔（Veeral Patel）">维拉尔</span></div><div class="content">
+<p>老实说，每个工程师第一周都会大量使用 Inspect。我以前常开玩笑：过去我们会有一个工程搭档，再加一位工程经理，帮新人完成入职；现在你的工程搭档就是 Inspect。它了解代码库里的一切，你甚至可以问它：如果想找一个人对谈，该去问谁。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>而且它接上了公司内部的全部上下文，对吧？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="veeral"><div class="label"><span class="badge" title="维拉尔·帕特尔（Veeral Patel）">维拉尔</span></div><div class="content">
+<p>对。你入职 Ramp，会有 Slack 账号、Okta 账号，用 Okta 登录 Inspect。然后 Inspect 接到了 Sentry、Datadog、LogRocket、Zendesk、Salesforce，基本上就是工程师日常需要的一切。比起两三年前的入职，这是很大的一步：那时我还得给新人想入门任务，帮他们先迈出去，也许再做几张小工单；现在 Inspect 完全可以带着人走下去，所以我们很依赖它。</p>
+<p>另一部分是，我们花了很多时间给代码库的各个区域做文档，知识库在过去一年里复利得很厉害，不管是技能文件还是大家写的 Notion 文档。你当然也可以让 Inspect 去看过去的拉取请求和 GitHub 合并记录，理解人们在做什么。常常有新人加入、在做一个已有功能时会问：这个缺陷为什么存在、为什么还没补上，我该问谁？Inspect 知道，而且记性比公司里任何人都好。对很多 Ramp 工程师来说，Inspect 已经很像一位工程幕僚，或者说一位同事。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="rahul"><div class="label"><span class="badge" title="拉胡尔·森戈图韦卢（Rahul Sengottuvelu）">拉胡尔</span></div><div class="content">
+<p>差不多就是 Inspect 和 Glass 这两个工具，我们尽量把事情保持简单。Inspect 更偏工程。补充一点：很多工程师刚到 Ramp 时，甚至不必再搭开发环境，因为都在 Inspect 里跑。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>这点也很重要。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="rahul"><div class="label"><span class="badge" title="拉胡尔·森戈图韦卢（Rahul Sengottuvelu）">拉胡尔</span></div><div class="content">
+<p>对，全都在 Inspect 里跑。到现在，每个仓库都有一个文件，写明沙箱和容器里需要跑的那组命令。Ramp 的工程师会拿到一台笔记本，但只要他们想，也可以随时拥有几百个 Inspect 会话，而且拉起速度很快。很多人的用法是先大量提问。我用 Inspect 时，几乎总是从非常宽的提示开始；只有当我清楚自己要改什么时，才会从那一类会话起步。更多时候是在问：某件事我们现在做得怎么样，再多讲讲，为什么不是另一种样子。这是了解代码库不同部分的好方法，对新人应该也很有用。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="veeral"><div class="label"><span class="badge" title="维拉尔·帕特尔（Veeral Patel）">维拉尔</span></div><div class="content">
+<p>我觉得主要限制其实就是你有多好奇、能动性有多高。拉胡尔这样做过，我也做过：代码库里有些区域我们并不熟，但只要让 Inspect 解释这段代码、解释某块数据、或解释为什么会有这个缺陷就行。你的好奇心，以及你愿不愿意去问 Inspect，才是主要限制。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>然后开发者显然会同时跑多个 Inspect 会话，五个、十个，甚至更多，因人而异。但现在这已经是常事了，你不会再只单线程工作，对吧？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="rahul"><div class="label"><span class="badge" title="拉胡尔·森戈图韦卢（Rahul Sengottuvelu）">拉胡尔</span></div><div class="content">
+<p>对。我们也希望启动一个智能体的门槛非常低。在本地拉起智能体，有一定的启动能量：你要占用屏幕或内存，还得盯着它，笔记本也不能合上；想回家的话，你没法直接合上盖子，其中有一层管理成本。很多时候我走在街上突然想到要跟进某件事，就会很快对着 Inspect 口述一段提示，通常过几小时再看，它已经跑了很久。有时它会自己分支出几十个甚至上百个子智能体，做掉大量工作。我曾在一条 Slack 消息里贴过大概 20 个、30 个拉取请求，因为 Inspect 把活分了出去。当某项改动需要映射到整个代码库，比如升级一类事情时，审查会容易得多。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>我在 Inspect 里把东西做出来、准备合并之后，代码审查怎么做？这件事又怎么变了？我相信 Ramp 在人工智能出现之前，也会有导师或团队里的审查人，但那种方式现在大概已经无法扩展了。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="rahul"><div class="label"><span class="badge" title="拉胡尔·森戈图韦卢（Rahul Sengottuvelu）">拉胡尔</span></div><div class="content">
+<p>我们做了一系列自动化。Inspect 在内部的一个很大优点是：大多数会话其实是自动化，并不是人在提示。我们有一个 Inspect 接口，和人用的界面非常像：你送进一段提示，可以指定要跑的仓库，也可以设定模型。内部的代码审查器也是建在这个 Inspect 接口上的。</p>
+<p>它会拉起一个全新会话，沙箱里是同一份代码。很多时候审查器不满足于只读代码，可能还想跑一些测试，我们也给了它这个能力。这还让我们可以把仓库的环境准备收拢到一处：我们花了很多时间，让运行和测试尽快完成，代码也尽量新，如果不是最新提交，也是非常近的 git 检出。主分支上会落下很多提交，所以沙箱启动时我们尽量贴近主分支。这里的权衡还是延迟：要么启动很快但稍稍落后，要么精确落在最新的主分支提交上但启动稍慢。我们选择了更快的启动。内部审查器用的也是前沿模型。</p>
+<p>你还可以想象一个滑杆：希望审查器有多挑剔、有多彻底。举个极端例子，如果想让进入生产的每一个拉取请求都测试得极其充分、几乎可以肯定完全正确，我们大概得在单次拉取请求的推理上花好几万美元，因为每多花一美元、多采样一些词元，也许能抓住某个极端情况。那当然太极端了，我们会优化到一个更切实的点。</p>
+<p>我们有子智能体，也试验过不同提供商的各种模型、并行的子智能体，也许再加上辩论。原来的 Inspect 会话和审查器通常会有某种辩论：审查器在上面留评论，原来的智能体可以选择解决这些评论并说明原因，或者处理它们并说明已经处理了。所以两个 Inspect 会话之间常常有一场「共舞」，而且这也是自动化的。审查在人把拉取请求标成可以推进之后启动，然后辩论开始；改动越大、有多少子智能体决定「抗议」，这个过程也可能持续好几小时。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>子智能体在抗议。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="rahul"><div class="label"><span class="badge" title="拉胡尔·森戈图韦卢（Rahul Sengottuvelu）">拉胡尔</span></div><div class="content">
+<p>没错。时间久了，它们最终会达到某种两边都满意的均衡。到了这个时候，有时还会有第三个 Inspect 会话来决定：这些代码是否可以在没有额外人工盖章的情况下合进去。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>这个叫做盖章搭档（Stamp Buddy），对吧？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="rahul"><div class="label"><span class="badge" title="拉胡尔·森戈图韦卢（Rahul Sengottuvelu）">拉胡尔</span></div><div class="content">
+<p>对。我们把它们叫做审查搭档（Review Buddy）和盖章搭档，因为它们都是主 Inspect 会话的搭档。但它们其实都是同一套基础设施的克隆。这种结构很棒，因为这些自动化很多时候只是原先那个 Inspect 智能体换了一身衣服。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s10">
+<div class="body-sec-head"><h3>值班辅助、自动回滚，以及修缺陷附带人工智能旁白的前后对比视频</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>能谈谈值班辅助吗？代码被批准之后——无论是人批准，因为智能体认为需要人来看，还是盖章搭档认为风险高；或者盖章搭档说风险低、可以过——它就会发出去。希望一切顺利，但偶尔还是会有事故。我了解到你们有一个叫值班助手的机器人，想必也跑在 Laminar 上，并在某种程度上用到 Inspect。值班助手做什么？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="veeral"><div class="label"><span class="badge" title="维拉尔·帕特尔（Veeral Patel）">维拉尔</span></div><div class="content">
+<p>值班助手要更早一些，大概是在我们做 Inspect 的同时做的，更像一个垂直智能体，并没有用 Inspect 接口。我其实觉得它现在仍是在沙箱里跑克劳德编程。主要差别是，它在权限上会更细一点，因为值班通常需要更详细的访问。我们对 Inspect 究竟有哪些权限一直比较谨慎：读权限给得不少，写权限则非常小心。所以值班助手在这个意义上更垂直一些。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>接下来一定会发生、而且我相信已经发生过的是：越来越多推出去的代码是人工智能生成或辅助的，最后是人工智能写的，工程师签字，但他们未必通读全部代码，只看一部分。有些故障回溯起来，根因会是一次人工智能生成的改动。以前遇到这种情况，事后复盘怎么做？人工智能出现之前比较清楚：我们会看是哪位工程师写的，而且一向是无责复盘，不会说是你的错，但会问当时的上下文，看缺了哪些检查。现在如果是人工智能生成的，你其实没有人可问，也知道这个模型没法对那件事做推理。这类新的故障，尤其是根因调查，你们怎么处理？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="veeral"><div class="label"><span class="badge" title="维拉尔·帕特尔（Veeral Patel）">维拉尔</span></div><div class="content">
+<p>说到底，还是工程师在合并这些改动。即使盖章搭档批准了，也仍有一位工程师在点击合并进主分支，所以我们仍然会让人对这件事负责。但有一点很重要：我们也会想，怎样让系统更稳健。即使出了故障，怎样加上正确的护栏？也许这个缺陷的爆炸半径本来不该那么大。</p>
+<p>我们想得很多的，是怎样让代码库更有韧性。一个简单的例子：你引入一个由人工智能帮你实现的新功能，大概应该先做功能开关，先给自己开启、先内部试用，再推向比如说 8 万名客户。事情不是「有缺陷」和「没有缺陷」那么黑白，你可以限制爆炸半径，也按功能风险来处理。比如我发一条用大语言模型生成的提示去做的短信，风险也许更低；而和银行合作伙伴相关的风险或承销流程，还有法律合同在，就不能同样看待。我们会按敏感程度区别对待。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="rahul"><div class="label"><span class="badge" title="拉胡尔·森戈图韦卢（Rahul Sengottuvelu）">拉胡尔</span></div><div class="content">
+<p>代码库里也有些部分，我们不允许盖章搭档去批准。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="veeral"><div class="label"><span class="badge" title="维拉尔·帕特尔（Veeral Patel）">维拉尔</span></div><div class="content">
+<p>这在很大程度上取决于团队。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="rahul"><div class="label"><span class="badge" title="拉胡尔·森戈图韦卢（Rahul Sengottuvelu）">拉胡尔</span></div><div class="content">
+<p>我们有一条硬线。还是那套：Inspect 写最初的代码，再拉起审查和盖章会话。我们还有第四种：代码进入生产、已经在跑之后，通常会有一个部署后监控的 Inspect 会话。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>嗯。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="rahul"><div class="label"><span class="badge" title="拉胡尔·森戈图韦卢（Rahul Sengottuvelu）">拉胡尔</span></div><div class="content">
+<p>确保自己合并的代码在工作，本来通常是工程师的责任，他们也许得去看日志，确认没出问题、代码路径在正确运行。我们用一个 Inspect 会话把这部分也自动化了。它把负担从你身上卸下来：出问题会找你，也会自动回滚。这样压力更小，你也可以稍稍走快一点。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>我听到的是，回头看事后复盘，其实和人工智能出现之前没有本质不同。即使当时是工程师写的，在做无责复盘的地方，你也不会责怪工程师，而会问：哪些系统本可以拦住它？缓解时间为什么这么长？能加哪些自动化和护栏？听起来这部分出人意料地相似。好的工程实践仍然重要。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="rahul"><div class="label"><span class="badge" title="拉胡尔·森戈图韦卢（Rahul Sengottuvelu）">拉胡尔</span></div><div class="content">
+<p>对。我们已经非常接近把整个环路闭上。现在有一些项目，是希望对某一类拉取请求，模型能够自己把它们送进生产，我们也在用各种方式试验护栏。接下来几个月会看到结果如何。我们很期待在某些类别的问题上把环路闭上。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>你们内部开发者还在用、但我们还没提到的，还有哪些工具？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="rahul"><div class="label"><span class="badge" title="拉胡尔·森戈图韦卢（Rahul Sengottuvelu）">拉胡尔</span></div><div class="content">
+<p>我们内部有一个叫 Testo 的工具，是用来测前端改动的浏览器智能体。它很有用，因为后端改动通常靠集成测试或单元测试，就能告诉你代码是不是按正确方式在跑。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>对。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="rahul"><div class="label"><span class="badge" title="拉胡尔·森戈图韦卢（Rahul Sengottuvelu）">拉胡尔</span></div><div class="content">
+<p>但前端通常得看见它长什么样，这往往决定你要不要合并这个拉取请求。我们很想把这一环也闭上。所有这些的目标都是：当 Inspect 给出一个拉取请求时，模型和套件已经做完了一切能做的，好让批准变得尽可能容易。它已经跑过每一项检查、每一个单元测试，也截过每一张该截的图，人再要补充的，通常只是风格一类的事情，而我们也会尽量把这些吸收进去。</p>
+<p>前端这边，我们准备了 Ramp 的演示实例。前端智能体在代码写完后会部署上去，真的在 React 应用里点来点去，截下改前改后的屏幕，并附到拉取请求上。这就是 Testo 做的事。所以几乎每一个合进主分支的前端拉取请求，你都能看到前后对比。很多时候还有标注，会用箭头或红框标出改动到底在哪、看起来如何。</p>
+<p>我们还往前走了一步，像后端那样，从各种触发条件做自动化。比如说，观测系统冒出问题或错误时，会自动拉起 Inspect 会话并给出修复的拉取请求。与之类似，当净推荐值（NPS）调查或客户支持工单进来说某个界面或流程坏了，或者有样式问题，也会自动拉起 Inspect 会话去做改动，再把代码发给人。但问题在于：你也许是一名前端工程师，正在过自己的一天，突然收到 Inspect 发来的拉取请求和一张截图，信息往往不够你真正理解发生了什么。所以我们会让 Inspect 再生成一整段视频。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>哦。也是人工智能做的？哇。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="rahul"><div class="label"><span class="badge" title="拉胡尔·森戈图韦卢（Rahul Sengottuvelu）">拉胡尔</span></div><div class="content">
+<p>对。它会先说「改前是这个问题」：用户点这个按钮然后出错，或者双击会怎样，或者这张表单有故障，比如滚动抖动或卡顿。它会把这件事演示出来，因为在做计算机使用时，我们也会录下沙箱里的 Chrome 浏览器。然后用很好的文本转语音接口，让模型把旁白叠上去，既解释正在发生什么，也解释改后如何。还是为了给工程师尽量多的信息，让他们负担很低：觉得说得通，就可以发出去。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>我觉得这已经比我们以前有的更好。我还记得，前端拉取请求在人工智能出现之前，好的做法是附上前后对比图，但不是每个人都会做；一旦做了，你会觉得太好了，我现在能看见了。作为审查人，你本来也不会把整套代码跑起来再自己点一遍。而我能数得过来自己看过视频的次数，大概就那么一两次、三次，还是工程师特地去录的，而且往往只有改后，从来没有改前，更不要说标注。那种东西几乎不存在，因为太费工夫，开发者也不是做标注和做视频的专家。现在却可以让智能体来做，当然会多一点成本，但给人反馈的门槛一下子被抬到了完全不同的高度。真是哇。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="rahul"><div class="label"><span class="badge" title="拉胡尔·森戈图韦卢（Rahul Sengottuvelu）">拉胡尔</span></div><div class="content">
+<p>是的，而且很高兴看到，靠这套自动化我们已经合并了几百个拉取请求。前端团队用起来非常顺。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>我并不意外，现在你们可以有把握得多。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="rahul"><div class="label"><span class="badge" title="拉胡尔·森戈图韦卢（Rahul Sengottuvelu）">拉胡尔</span></div><div class="content">
+<p>对。这里一个具体的问题是：当会话不是人提示的，触发来自某个自动化服务时，公司里没有人拥有「为什么会拉起这个拉取请求」的上下文。视频很能补上这个缺口，先让你相信问题存在，再让你相信问题已经被修掉。视频在这两头都很有帮助。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s11">
+<div class="body-sec-head"><h3>Glass 全公司工作区，非工程师也能提拉取请求，主管仍然写代码</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>开发者工具我们谈过了。那你们还做了哪些不只工程师在用、在全公司广泛使用的工具？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="rahul"><div class="label"><span class="badge" title="拉胡尔·森戈图韦卢（Rahul Sengottuvelu）">拉胡尔</span></div><div class="content">
+<p>Glass 是很大的一块。它是我们内部的公司级套件。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>它是内部的，但现在也在对外开放。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="rahul"><div class="label"><span class="badge" title="拉胡尔·森戈图韦卢（Rahul Sengottuvelu）">拉胡尔</span></div><div class="content">
+<p>对。它一开始是内部的，就像你说的，我们几周前已经向外界发布了，非常希望把它带出去。做的时候，我们想要一个能接到公司全部数据的东西。我们是一家中型公司，有访问权限要求，希望认真对待每个人有哪些权限，也想要定制界面，接到所有内部组件。我们找不到完全符合需求的工具，就自己做了。时间久了，团队里很多人非常喜欢它。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>再多讲讲 Glass 是什么。我去纽约拜访 Ramp 时，做这个的团队给我看过。我的一句话概括是——你可以纠正或补充细微之处——它有点像内部版的 Lovable：你可以提示出跑在内部基础设施上的应用。我看到的不是演示，而是真实应用：好像是市场或会计的同事做了一个很特别的客户关系系统，里面那些字段对我毫无意义，但对那个人和他们的团队非常有用，工作轻松了很多，而且可以分享。这些应用活在内部网站上，并不面向外部，至少我看到的都是内部的，并且能访问 Ramp 的数据库。非技术人员可以说「我要这个、我要那个，请拼起来」。那套界面对我来说信息多到几乎压过来：我完全想象不到谁会需要这个，但他们显然需要。而且它仍然是自助的，开发者大概不会去做，因为它太细、太小，可能只服务一个人或一个小组。这是我对 Glass 的印象。有多准确，后来又演变成什么样了？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="rahul"><div class="label"><span class="badge" title="拉胡尔·森戈图韦卢（Rahul Sengottuvelu）">拉胡尔</span></div><div class="content">
+<p>确实有这部分。Glass 像一位同事，它接到公司拥有的一切，比如 Slack、Notion 和 Gmail。也许你正在跟一张支持工单，刚结束一通销售电话，或想写一段文案。能够在 Slack、Notion、Gmail、Salesforce 和 Zendesk 里把上下文走一遍，帮助很大。所以我们把它优化成几乎每位员工都有的私人助理，同时又非常强调多人协作：你可以把这些会话发给别人，也可以在项目里一起做，工作发生在同一个地方，很多知识会在会话之间共享。我们希望它成为公司的「大脑同事」，先给自己用，现在再带给外界。</p>
+<p>这种体验的一部分，是能够做内部应用并在内部托管。它可以拉起 HTML 页面，这些页面也能访问 Glass 自身能访问的一些数据。我们在架构上让数据通过工具调用拉取，应用要访问这些数据、比如在看板上展示更新后的数字时，用的也是同一套访问权限。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>所以这种用来做内部应用的内部平台，只是子集。它也能做这个，但主要部分是它接上了所有工具，拥有你的上下文，把事情做得更容易。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="veeral"><div class="label"><span class="badge" title="维拉尔·帕特尔（Veeral Patel）">维拉尔</span></div><div class="content">
+<p>对。好处在于它是多人的、云优先的，建在 Laminar 上，接到你所有的工具，这些会叠加在一起。它与模型无关，也建在雷（Ray）框架上。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="rahul"><div class="label"><span class="badge" title="拉胡尔·森戈图韦卢（Rahul Sengottuvelu）">拉胡尔</span></div><div class="content">
+<p>它也很主动。你刚结束一通销售电话，它通常会结合你的日历、邮件和 Salesforce，弄清刚才发生了什么。它还接到了 Gong，所以知道电话里谈了什么。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>Gong 是什么？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="rahul"><div class="label"><span class="badge" title="拉胡尔·森戈图韦卢（Rahul Sengottuvelu）">拉胡尔</span></div><div class="content">
+<p>Gong 是我们用来衡量并录制 Zoom 通话的服务。我们大多数通话都会被录下来，用于培训等。所以它通常知道会上发生了什么，会帮你管理：也许提醒你发跟进，也许你还有一条 Slack 消息没回。Glass 承担了我在工作中很多个人事务：当我需要审查一个拉取请求、或提醒团队时，凡是需要定期做的事，我都会告诉 Glass，它会在某个日期提醒我。非常像一位主动的私人助理。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>你们有 Inspect，有 Laminar，现在还有 Glass。产品经理、设计师和非技术人员显然已经在做东西了。他们会把代码送到生产环境吗，还是这仍然由工程师来做？比如说你在旗舰产品里发现一个缺陷，大概会和 Inspect 谈，Inspect 会提出一个拉取请求，但最终问责是在开发者或软件工程师身上，由他们真正发出去吗？还是已经有产品经理、设计师或其他并非科班工程师的人，借助这些工具就可以直接合并？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="veeral"><div class="label"><span class="badge" title="维拉尔·帕特尔（Veeral Patel）">维拉尔</span></div><div class="content">
+<p>我们觉得模型已经很聪明，而且还在变强。所以很多时候，当有人带着一件该修的事进来，通常更好的方式是带着一个拉取请求来，而不是只说「有东西坏了」。反正对方也多半会把问题交给 Inspect，再拿到一个拉取请求。我们鼓励全公司而不只是工程师、每个职能的人进来时都说：我遇到了这个问题，客户是这样说的，Inspect 也给我做了这个拉取请求。</p>
+<p>至于会不会合进去，取决于团队。团队是负责人，因为他们要对体验、代码和可用性负责，会帮忙把那些代码合进去。有时那不是正确做法，他们也可以接管这个 Inspect 会话。Inspect 是支持多人的，这一点很好，能省一点时间。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>接管也很容易。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="veeral"><div class="label"><span class="badge" title="维拉尔·帕特尔（Veeral Patel）">维拉尔</span></div><div class="content">
+<p>对，而且完全透明。人们会把 Inspect 链接发到公开的 Slack 频道里，我能准确看到拉胡尔或其他团队的人在提示什么，并替他们接管。也许那不是正确路径，也许有更简单的办法。我发现，整个公司把提示写得更好的最佳方式，就是看别人怎么提示他们的 Inspect 智能体。就像拉胡尔说的，最终还是团队会合并这些代码改动，它们也许来自销售、市场、产品经理或设计师，但合进去的是该团队的工程师。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>我想谈工程文化，其实你们已经碰到了，就是透明的重要性。我听托马斯·多姆克（Thomas Dohmke）说过，他认为一个代码库里的所有聊天会话都应该公开；如果不是这样，开发者往往会有抵触，觉得历史还是想留作私有。听起来你们非常相信透明会有帮助。它到底怎么帮到你们？刚开始做的时候，大家第一反应是什么？提交说明一向是公开的，但「我是怎么走到这一步的」以前更像是自己的事，我相信一开始多少会有这种感觉。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="veeral"><div class="label"><span class="badge" title="维拉尔·帕特尔（Veeral Patel）">维拉尔</span></div><div class="content">
+<p>默认确实是公开的。你当然也可以开私有会话，比如在查一个客户问题，或涉及比较敏感的财务信息；但默认状态是公开的。大多数团队还有自己的 Slack 频道，比如支出团队在用人工智能、应用人工智能团队在用、会计在用、产品市场或产品经理在用。我们发现这是一个很好的地方，可以主动让人看到你还在做什么。当人们能做的事变多时，沟通和协调反而更重要，而 Slack 很适合这件事，对机器人和 Slack 应用也很友好。所以我默认的很多提示，就是在 Slack 里完成的。别人也许不一样，但我们觉得这很重要。</p>
+<p>当然仍需要护栏，有些东西你想藏起来，也可以创建私有的 Inspect 会话和项目。我觉得很多事情其实和 Ramp 很早的时候没有本质不同：我们的 Notion 文档在内部相当公开，谷歌文档、董事会纪要等也是如此。我们总体上是一家比较透明的公司，这自然就延伸到 Inspect 和编码会话也公开。人们彼此学习、让人工智能在公司里扩散，由此带来的改进和好处，比我们预想的还要好。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>Ramp 有个有意思的地方：你们没有正式的工程经理头衔。这是怎么形成的？你们肯定还是有工程领导者或技术负责人之类的角色，对吧？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="veeral"><div class="label"><span class="badge" title="维拉尔·帕特尔（Veeral Patel）">维拉尔</span></div><div class="content">
+<p>当然有。听起来也许有点疯，但我们一直认为，工程师和工程经理都应该会写代码。有一段时间这还有争议，那时确实存在不会写代码的工程经理。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>有过那么一段时间，但现在不再是了。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="veeral"><div class="label"><span class="badge" title="维拉尔·帕特尔（Veeral Patel）">维拉尔</span></div><div class="content">
+<p>问题是：你怎么信任那样的人来做你的经理？所以我们非常明确地期待，Ramp 的每个人都会写代码；更资深的人当然还要带领、管理和辅导团队里更初级的人。但默认预期是每个人都能写代码。现在有了 Inspect，这件事更容易了。如果你在带一支工程师团队，发现了坏掉的东西，当然可以分派给团队里的某个人；但作为工程经理，你也可以用 Inspect，先把团队的工作推进到大概 90% 或 95%。我们觉得这非常重要。我们很偏向这种「边打边教」的球员兼教练模式：工程经理或团队领导者也许会承担某件事的策略，同时其他工程师也在贡献，彼此协作。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>我感觉现在是不是每个人都会推到生产环境？无论你是不是负责人，那种「你到底该不该写代码」的争论，在 Ramp 似乎从来就不曾存在：工程师一直都在贡献，人工智能出现之前也是，现在只是更容易了。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="veeral"><div class="label"><span class="badge" title="维拉尔·帕特尔（Veeral Patel）">维拉尔</span></div><div class="content">
+<p>完全是这样。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s12">
+<div class="body-sec-head"><h3>招聘时要能跟模型争辩，内部工具对外销售，以及信任与推荐书</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>招聘又发生了怎样的变化？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="veeral"><div class="label"><span class="badge" title="维拉尔·帕特尔（Veeral Patel）">维拉尔</span></div><div class="content">
+<p>变化其实很多。我们试过不同类型的编程面试，做过人工智能编程面试，也做过更像带回家的项目，来来回回调整过。我仍然觉得，我们以前看重的那些特质——高所有权、能动性、好奇心、能从第一性原理去想——现在更加重要。测试这些特质的方式可以不同。我不会说我们已经找到了完美方案，我觉得业界也还没有谁找到。</p>
+<p>我们会保持开放，去找最能看清一个人能力的办法。有时是给他一道编程题，看他现场做；有时是看他们的 GitHub 仓库、个人项目，或他们写过的技术论文、博客。我觉得没有放之四海而皆准的做法。我们也从来不太喜欢 LeetCode 那种面试，而且越来越把编程面试做成更接近日常工作的样子。面试里显然可以使用 ChatGPT 和你的编码工具。我们要找的工程师，那些偏定性的特质并没有变。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>这很有意思，因为我和安思罗皮克的人在节目里也聊过。他们确认，安思罗皮克已经在全公司逐步取消编程面试。不是某一天突然停掉，而是他们发现信号越来越弱，弱到即使有人编程面试考砸了，他们仍可能发录用，因为那人显然已经有一阵子没手写代码了，而他们能从别处拿到信号。他们现在设计的面试，是让你和人工智能一起工作，比如对着人工智能生成的计划做事，或审查人工智能生成的代码。这些都在引进。对他们来说，信号已经弱到接近零，所以干脆拿掉了。听起来你们还没完全走到那一步，但也在弄清「信号」到底意味着什么。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="rahul"><div class="label"><span class="badge" title="拉胡尔·森戈图韦卢（Rahul Sengottuvelu）">拉胡尔</span></div><div class="content">
+<p>对我们来说也很像。很多时候编程面试只是获取信号的一种方式，并不意味着你没把那道题做对，就不会拿到 offer。我们也在做类似的校准。很大一部分是权衡和推理。我们几乎是在这里和模型争辩，这差不多就是我们现在的工作。模型越来越聪明，你必须知道得足够多，才能在真正要紧的地方推回去，指出它们错在哪里。我们要找的也包括这种品味和判断力。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>你们的招聘节奏放慢了吗？百分比上看，人工智能出现之后，增长速度是否比以前慢，还是没有太大变化，仍按以前的速度在增长？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="rahul"><div class="label"><span class="badge" title="拉胡尔·森戈图韦卢（Rahul Sengottuvelu）">拉胡尔</span></div><div class="content">
+<p>我不认为我们在以任何方式加速招聘。我们一直在找出色的人，找到真正优秀的人，当然希望一起工作。我们一向比较挑剔，最近也是。归根结底，模型在内部创造了很多能力，你希望来的人通常比模型更强，或者能够推动模型、以正确的方式去使用它们。我们一直非常挑剔，现在仍是如此。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>这对早期职业、经验还不多的人意味着什么？听起来你们更在找更有经验的人。人工智能实验室也是这样，安思罗皮克也和我说过、也写过：他们明确在放慢，甚至可能停止招聘初级人员。你们怎么看这部分？我觉得这很棘手：你几乎已经答了一半，说需要有经验、能挑战模型的人，而这种经验通常不会来自一个刚起步、或还没有职业经验的人。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="rahul"><div class="label"><span class="badge" title="拉胡尔·森戈图韦卢（Rahul Sengottuvelu）">拉胡尔</span></div><div class="content">
+<p>我觉得我们仍然能找到具备良好判断力的初级同事，这种判断力来自他们自己的经历。年龄通常并不能预测一个人有多有经验，有些人起步非常早，我们都是很早开始的，Ramp 早期团队里很多人也是。另一件事是，模型本身也非常擅长教你。一个能动性足够高的人，只要愿意自己去搞懂，就可以反过来质疑模型。当模型对你说必须做甲乙丙，如果你愿意吃那种苦，去理解它在讲什么，好讲给别人听，这通常就会转化成一种能力：对模型说，这部分我不太明白，你再讲讲。模型往往就会说：等一下，你是对的，这样确实说不通。我很主张人们用模型去学习、去理解自己以前没碰过的代码，这会帮助他们真正弄懂。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>听起来你们真正要找的是能动性和判断力。即使你还在上大学，如果这几年一直在边上做事、一直在做、把项目做出来，你也有时间去练。我节目里邀请过彼得·马蒂斯（Peter Mattis），他大学期间就做出了东西，后来还做了 GTK+，那是远远早于人工智能的年代。当然不是每个人都会这样，很多人只完成课业，但这类人一直存在，他们有能动性、好奇心，以及把东西做出来的驱动力。时间也是因素，但在大学里也许就能发现。所以这件事也许并没有变那么多：和以前一样，大多数人并没有这样做。也许这也是给早期职业和在校学生的建议：开始去做，因为学校肯定不会教这个。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="rahul"><div class="label"><span class="badge" title="拉胡尔·森戈图韦卢（Rahul Sengottuvelu）">拉胡尔</span></div><div class="content">
+<p>没错。现在如果你在上大学，学习其实容易得多，因为手头就有非常好的老师。坐下来和模型争辩，在理解还不完整的地方去推它，这件事很难，但你真的可以更快地成长为很好的工程师。以前也许要十年经验才能走到那一步，现在可能几年就能做到，因为你有这些老师。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>你们如何衡量工程和团队效率？这件事在人工智能出现之前就很难。以前你还有一些信号：比如一位工程师一两周都没有开拉取请求，你大概会去问问发生了什么；代码行数这类指标并不好，但如果你看到有人做了大量代码审查、留了很多评论、花了很多时间，通常说明他们是团队型玩家，或者是那种编码机器——Meta 甚至还有过类似的分类。代码和代码审查多少能给你一些关于迭代速度的数据和感觉。现在在我看来，这些似乎有点失灵了。你们怎样看待这位工程师、这支团队有多高效？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="veeral"><div class="label"><span class="badge" title="维拉尔·帕特尔（Veeral Patel）">维拉尔</span></div><div class="content">
+<p>我们当然可以追踪拉取请求数量和代码行数，但关于工程表现的很多讨论，其实是在问：这次改动对客户的影响是什么，对业务的影响是什么。这并不是说清理技术债、做性能或其他事不重要，而是要紧紧锚定：这个团队的目标是什么，他们如何为这些目标做了贡献。就像拉胡尔说的，Ramp 的大多数管理者都非常深入自己直接下属正在做的事、正在贡献什么。所以如果一位工程师一周没有在往外写代码，也许是因为在处理一次很严重的事故，也许是在规划下一个项目，或在参加客户通话、把下一个项目想清楚。代码审查和拉取请求只是一种信号，最好的管理者会把它就看成信号，再结合一对一、跨职能反馈形成自己的判断。这些并不会消失。我们尽量用更完整的视角来看。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>你们把很多产品对外化了：先是 Inspect，然后是 Router，再是 Glass。把它们做成外部可用，涉及哪些工作？现在已经有外部客户了吗？我还在优步（Uber）的时候，也总有人谈要不要把内部的一些东西开放出去，最后从未发生，理由往往是会分散焦点：你要做很多别的事，要做客户支持，也许还要重新定位这些产品。从只有一个内部客户，变成面向整个世界，中间大概有一堆事情。业务上和工程上，都有哪些挑战？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="rahul"><div class="label"><span class="badge" title="拉胡尔·森戈图韦卢（Rahul Sengottuvelu）">拉胡尔</span></div><div class="content">
+<p>这些年我们还做了不少别的东西，后来决定不对外。但我们觉得这些工具非常出色，是把它们带给世界的好机会。我们确实先把这些工具在内部独占使用了好几个月，才做出这个决定。我们清楚其中的权衡，但觉得值得，也很期待人们去用。我们不得不把很多模式重新架构，因为就像你说的，可用性、安全和可靠性的标准都不一样。为了把这些能力带进产品，我们做了大量工作。我觉得它会是现有能力的延伸，这些工具本身就很好，值得去做。我们正处在一个不寻常的时期，大语言模型已经在这里，把这「最后一公里」的工具做出来，能给公司带来很多生产力。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>先不说对外，你们一开始为什么要自建？这又回到经典的「自建还是外买」：当这不是我的核心业务时，我是向供应商买，还是自己做、然后还得维护？我问的不只是你们现在对外的 Inspect、Glass 和 Router，也包括所有其他工具。看起来你们总是会走到「那就自己做」。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="rahul"><div class="label"><span class="badge" title="拉胡尔·森戈图韦卢（Rahul Sengottuvelu）">拉胡尔</span></div><div class="content">
+<p>我觉得我们在很多方面可能只是走在曲线前面。到市场上去看，往往找不到完全满足我们需求的工具：因为我们稍稍超前，也许在找一个能跑整个代码库的编码智能体——我们的代码库很大，服务也很多——或一个符合我们场景的路由器，或一个能跨平台运行的托管智能体服务，或一个能协作、并能在有不同访问要求的企业里工作的同事式产品。几乎总是因为我们稍早一点，没有恰好想要的那种产品，于是就自己做。我们正处在大语言模型带来巨大生产力提升的时期，为这样的工具再等几个月，成本非常高。与其坐等有东西冒出来，我们宁可自己做。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="veeral"><div class="label"><span class="badge" title="维拉尔·帕特尔（Veeral Patel）">维拉尔</span></div><div class="content">
+<p>这也让你能做得更定制。我们给这些工具加过一些很具体的功能，换作另一种世界，可能得等供应商去实现；现在的摩擦几乎就是：一个足够有能动性的人去问 Inspect，能不能把这个做成一个选项。以前你可能被供应商、合同或追加销售挡住，现在内部软件要定制、要更灵活，变得有力得多。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>而且我们还没细说，工程师用人工智能做东西，本身也越来越强，这既意味着——</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="rahul"><div class="label"><span class="badge" title="拉胡尔·森戈图韦卢（Rahul Sengottuvelu）">拉胡尔</span></div><div class="content">
+<p>维护这些工具也更容易。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>而且自私地讲，作为工程师，这是一项很有价值的技能，你会更被需要。我现在说的其实有点「对 Ramp 不利」：你以后也会更好找工作，因为人人都想要这种能力。反过来，你也不必那么依赖把工程师从零训练起来——顺便说，这种培训其实也并不存在——或去买供应商的方案，因为如果你的专长已经超过供应商，你已经自己做成了。于是你甚至可能把人招得更好，因为你更能评估「这对他们意味着什么」；你也许不必再饥不择食地高薪去抢一名出色的人工智能工程师，因为你这儿已经有不少了。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="rahul"><div class="label"><span class="badge" title="拉胡尔·森戈图韦卢（Rahul Sengottuvelu）">拉胡尔</span></div><div class="content">
+<p>对，就像你说的，这给人们创造了很好的训练场。我们是边做边学，有越多机会去建这些东西，就学得越多。前面谈到的那些关于套件的权衡，我们是因为几乎犯过构建套件时所有可能的错、把各种排列都试过，才终于落到比较对的那一个。过程里有大量试错。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>而且作为工程师，把东西做出来本身就有乐趣。我还在想，做内部开发工具的风险，也许比直接交给客户要低一些。即使几年后可能被替换，你也得到了怎么做这件事的肌肉记忆。再到真正面向客户的功能时，你反而会更克制，不会在不需要的地方堆元件，因为你已经有过训练场。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="rahul"><div class="label"><span class="badge" title="拉胡尔·森戈图韦卢（Rahul Sengottuvelu）">拉胡尔</span></div><div class="content">
+<p>先为自己做，反馈环会更快。我们在 Inspect 或 Glass 上实现一样东西，如果不好，几十上百名工程师或员工会在几秒钟内告诉我们它不好。我们宁可先在自己身上试验，而不是先给外部客户。如果说有什么不同，我们对自己会更苛刻。如果把自己的标准定得很高，也能为其余客户做出很好的产品。</p>
+<p>而且赌注也很高。作为一家公司，你愿意为生产力从 3 倍走到 4 倍付多少钱？那对业务来说是非常大的价值。如果能靠为业务做更定制的东西拿到这一点，也许完全值得。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>我必须问一句：Ramp 是不是正在变成一家开发者工具公司？你们起步是金融科技，但现在从 Inspect，到某种程度上的 Glass，再到 Router，这些主要是外部开发者或他们的智能体会用的工具。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="rahul"><div class="label"><span class="badge" title="拉胡尔·森戈图韦卢（Rahul Sengottuvelu）">拉胡尔</span></div><div class="content">
+<p>我们不会把自己装进一个框里，也很高兴把这些产品带到市场上。我们不想用任何一种公司类型来限定自己。这些东西先是为自己做的，内部非常受欢迎，我们也想把它们带出去。它们是为像我们这样希望快速行动的公司而做的，也满足一家企业在访问权限、大量数据、复杂代码库和很多服务上的要求。比如说 Inspect，能在沙箱里跑起整个 Ramp；我们当初用第三方编码智能体做不到这一点，现在恐怕也仍然很难。所以我们很期待把它带出去。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>回想一下，你们两位都做了相当长时间的工程师。过去一年、两年，自从有了人工智能智能体，软件工程师这份工作发生了什么变化？哪些很不一样，哪些没有变？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="veeral"><div class="label"><span class="badge" title="维拉尔·帕特尔（Veeral Patel）">维拉尔</span></div><div class="content">
+<p>我觉得每个人都在变成管理者，就像你之前说的。你总要决定，要不要把一件事分派出去。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>我要推一下：更像编排者，或者说是去掉管人那部分的管理者。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="veeral"><div class="label"><span class="badge" title="维拉尔·帕特尔（Veeral Patel）">维拉尔</span></div><div class="content">
+<p>对，管理智能体某种程度上也像管理人，因为你同样在给他们任务。但没错，我们是在编排，或者说在管理。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="rahul"><div class="label"><span class="badge" title="拉胡尔·森戈图韦卢（Rahul Sengottuvelu）">拉胡尔</span></div><div class="content">
+<p>每个人在任何时候都能用上一组集群智能体，我们希望他们确实拥有这一点，而不想让他们被一台电脑或自己的笔记本限制住。要说每个人都是管理者，前面还需要某种准备：你得先有能在公司上下文和代码库上运转的智能体。一旦走到那一步，我觉得每个人都要对最终结果负更多责，而对输入本身负得更少。智能体非常擅长产出代码，所以我们现在评估工程师，看的是结果，也许还有更广的影响，而不只是「你有没有把这个功能做出来」。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="veeral"><div class="label"><span class="badge" title="维拉尔·帕特尔（Veeral Patel）">维拉尔</span></div><div class="content">
+<p>对，工程师会有更多时间和客户谈，也许和设计同事谈，也许会把更多时间花在市场、产品支持或产品运营上。作为工程师，这一点确实变了。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>往前看，有什么有意思或让你们兴奋、想去解决的挑战？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="veeral"><div class="label"><span class="badge" title="维拉尔·帕特尔（Veeral Patel）">维拉尔</span></div><div class="content">
+<p>坦率说，我们已经和客户建立起很多信任。我们帮很多公司管钱，而这是一家公司最敏感的事情之一。有了这份信任，我们还能提供很多东西，刚才谈的这些生产力工具是很大一块。我觉得还能给客户省下更多时间和金钱，所以我们在积极想，怎样扩展现有产品，成为更深度整合的同事。编码领域已经发生了这种变化，所以我们才用大部分时间谈编码怎么变了；但公司里还有很多职能，包括财务领域，还没有完全跟上。我觉得模型在能力上已经到了，但信任还没有建立起来。我很兴奋的，就是这个信任问题：怎样让我们的产品更加可信，也更加人工智能化。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>你说的信任问题，是指开发者信任智能体或工具，还是任何用到带人工智能的东西的人，要信任那东西真的能用？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="veeral"><div class="label"><span class="badge" title="维拉尔·帕特尔（Veeral Patel）">维拉尔</span></div><div class="content">
+<p>是信任输出。比如对工程师，我们谈过那个有视频展示输出的例子，那就是下一层信任。怎样为其他角色做到这一点，无论是市场、销售还是客户体验？我觉得我们才刚碰到表面，后面会有很多令人兴奋的工作。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="rahul"><div class="label"><span class="badge" title="拉胡尔·森戈图韦卢（Rahul Sengottuvelu）">拉胡尔</span></div><div class="content">
+<p>我最近在想的一件事是：过去几年，智能和模型规模在持续扩展，通用大语言模型变得更好；与此几乎并行的，是一系列应用层的改进和抽象，把这些模型的好处带到了更多场景和更多人那里。举个例子，对话补全接口相对原来的补全接口是一次相当大的转变，因为它迫使人们用问答和助手的格式去想。在那之前，它更像是能帮你写完一段话、或写一首诗。</p>
+<p>后来又有了其他抽象，比如 JSON 模式，以及结构化输出，让人可以在上面做功能：也许你需要多个输出，也许需要一组对象和某种模式。大语言模型以前不一定总能把 JSON 写对，而这种约束会强制模式正确，也帮助人们用对的方式去想：我的功能有这样的非结构化输入，希望得到这种格式的输出。结构化输出让大语言模型走进了更多场景。模型上下文协议（MCP）也是一次很大的变化，它把「谁来做工具」拆开了：是第三方供应商、做智能体的人，还是使用者？角色被拆清楚之后，大语言模型迎来了一大批函数调用能力。</p>
+<p>技能（Skills）也很棒，这两样里技能是安思罗皮克做的，JSON 模式则是 OpenAI 先做的。技能之所以好，是因为提示应该可复用、可以分块，并能以各种方式组合，而且可以由不同的人来写。更近一些，杰夫（Jev）这种决策接口也很酷：它再次扩大了你可以把大语言模型塞进去的场景，还降低了延迟，并能复用输入缓存，因为一次前向传播就可以回答多个问题。杰夫能在同一段上下文上，同时给出多个决策的答案，这非常有意思。于是不禁要问：下一步是什么？还有没有能塑造大语言模型在产品里用法的抽象是我们缺少的，而且它们是不是其实很基本？</p>
+<p>比如说，我们内部的 Inspect 接口本身就是一种抽象，已经被大量自动化和人使用。我们在想，集群智能体还能做什么。一组智能体正确的抽象是什么？也许有某个清晰而简单的想法，一旦钉准，就能打开我们还没想到的新一类场景。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>我感觉你们既为已经创造的抽象兴奋，也在看新抽象的进展。你说的抽象，我心里想的其实是原语，这样理解对吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="rahul"><div class="label"><span class="badge" title="拉胡尔·森戈图韦卢（Rahul Sengottuvelu）">拉胡尔</span></div><div class="content">
+<p>对，我几乎想说就是接口表面。接口设计非常重要，好的抽象或好的接口设计会塑造产品，几乎会鼓励你按某种方式去构建，或把你推向某个方向。它也许会在一个角度限制可能性，但在另一些方面，会帮你朝着潜力更大的地方去做。再拿集群智能体来说：你可以想成每个智能体有一个输入、一个输出，但也许有更具体的思考方式，让它们能按某种方式组合。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>作为收尾，你想推荐一本书吗，为什么？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="veeral"><div class="label"><span class="badge" title="维拉尔·帕特尔（Veeral Patel）">维拉尔</span></div><div class="content">
+<p>拉胡尔和我都常上 X（Twitter）。我最近在读的一本，其实是写一位好莱坞经纪人的，他叫阿里·伊曼纽尔（Ari Emanuel），书名是《Roll the Calls》。这是他的一本回忆录。我对好莱坞了解不多，但觉得有意思的一点是：在好莱坞做经纪人，很大程度是在为客户提供服务。这和套用人工智能里的智能体有些平行：智能体会做更多事，它不再只是一个产品，而更像你向客户提供的一种服务。这个对照挺有趣。不过老实说这本书非常好笑，很直白、很好笑，关于销售也能学到很多。既然用我们的工具把东西做出来正在变容易，销售、理解客户和你的委托人，也许就变得更重要。我觉得这本书很好。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>太好了。拉胡尔，维拉尔，非常感谢。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="rahul"><div class="label"><span class="badge" title="拉胡尔·森戈图韦卢（Rahul Sengottuvelu）">拉胡尔</span></div><div class="content">
+<p>谢谢邀请我们。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="veeral"><div class="label"><span class="badge" title="维拉尔·帕特尔（Veeral Patel）">维拉尔</span></div><div class="content">
+<p>谢谢邀请，谈得很愉快。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">Gergely</span></div><div class="content">
+<p>我很感谢 Ramp 愿意公开他们自建的内部工具，也感谢拉胡尔和维拉尔解释为什么要这样做。我喜欢听的一点是，Ramp 如何把大语言模型用进主产品：他们并不宣传自己在交付大语言模型功能，只是把那些无聊的部分洒进产品里，比如预选下拉项、预填表单、清理乱七八糟的商户名，或为正确的商户配上标识。我觉得更多产品可以借鉴这种无聊但有用的大语言模型用法。</p>
+<p>同样让我有些惊讶的是，并没有一个中央平台团队来负责用哪些人工智能模型、何时升级到新模型，而是 Ramp 内部每个团队自己承担这份责任。细想一下，这其实说得通。有点像微服务：你把「这个团队想依赖什么」的责任交给各个团队。落到模型上，就是每个团队自己决定哪些模型适合自己的场景，用什么评测来衡量新模型，以及要怎样才迁到一个新的或不同的模型。</p>
+<p>最后，谈到招聘，拉胡尔说了一句很有意思的话：他们要招的，是来和模型争辩的人。也就是说，他们希望招到既有良好判断力、又有能动性的工程师，这些工程师把模型当作工具，去完成他们想完成的事。我有一种感觉，在 Ramp 这样的地方，有创业精神的工程师会更被需要。如果你有机会在日常里锻炼主动出击、在无论做什么时做更多决定，这是值得去练的。</p>
+<p>作为收尾，我仍然有些惊讶：不仅是 Ramp 以他们这样的体量，内部开发工具已经如此超前，而且他们还把这些工具开放出去、对外销售。我的感觉是，在把脚趾伸进开发者工具生意这件事上，Ramp 比许多其他金融科技公司更有野心。相关的《实用工程师》（The Pragmatic Engineer）深度文章，可以看下面的节目说明，里面会更深入地谈软件工厂和人工智能工程。如果你喜欢这期节目，请在常用的播客平台和 YouTube 上订阅。如果你愿意把节目分享给朋友或同事，更要特别感谢。谢谢，我们下期见。</p>
+</div></div>
+</section>
+</main><footer class="note">字幕整理稿 · 仅供阅读参考</footer>
+</div>
+<button id="top" type="button" title="回到顶部">↑</button>
+<script id="data" type="application/json">{"channel": "The Pragmatic Engineer", "title": "Ramp 如何用人工智能做工程｜拉胡尔·森戈图韦卢（Rahul Sengottuvelu）与维拉尔·帕特尔（Veeral Patel）", "url": "https://www.youtube.com/watch?v=wFj0jbgSJmU", "videoId": "wFj0jbgSJmU", "published_at": "2026-12-02T16:54:43+00:00", "duration": 5716, "caption_source": "YouTube 自动生成字幕（en-orig；普通 yt-dlp）；caption_source=yt-dlp-auto；subtitle_type=auto-en-orig；中文为全文改写并按话题分段。info.json 里 official subtitles 为空（不是技术失败）。未使用 cookies，也未使用 browser-cdp。", "guests": ["拉胡尔·森戈图韦卢（Rahul Sengottuvelu）", "维拉尔·帕特尔（Veeral Patel）"], "speakers": [{"id": "gergely", "name": "格尔盖伊·奥罗斯（Gergely Orosz）", "role": "host", "short": "Gergely"}, {"id": "rahul", "name": "拉胡尔·森戈图韦卢（Rahul Sengottuvelu）", "role": "guest", "short": "拉胡尔"}, {"id": "veeral", "name": "维拉尔·帕特尔（Veeral Patel）", "role": "guest", "short": "维拉尔"}], "intro": {"summary": "Ramp 首席技术官拉胡尔·森戈图韦卢（Rahul Sengottuvelu）与应用人工智能负责人、创始工程师维拉尔·帕特尔（Veeral Patel），对格尔盖伊·奥罗斯（Gergely Orosz）讲述：这家金融科技公司如何自建编码智能体 Inspect、托管智能体平台 Laminar、模型路由器 Ramp Router，以及全公司工作区 Glass，并开始把其中一些工具对外销售。拉胡尔作为高管，有的月份能合并接近 300 个拉取请求；维拉尔从 2016 年在他们前一家公司 Paribus 实习，一直待到 Ramp。两人详细谈了商户名与表单预填、Ramp Labs、微调与空闲 GPU、智能体互相审查与盖章、值班后的自动回滚，以及前端修复附带人工智能旁白的前后对比视频。", "points": ["拉胡尔作为首席技术官，每月合并的拉取请求稳定超过 100 个，有的月份 200，有的接近 300；他大约把一半时间当一线贡献者，很多改动是对着 Inspect 口述后自己合并，而不是去麻烦别人。", "Ramp 在 ChatGPT 之前就把传统机器学习用进收据匹配和短信；早期用过 BERT 做商户名归一化，现在则是缓存和小模型再到会上网研究的大模型与智能体，并裁出方形标识放进界面气泡。大语言模型还被用来预填表单、预选下拉项，甚至给项目自动选表情符号。", "Ramp Labs 约六七人，做微调、强化学习、机制可解释性和套件实验，Laminar 这套主要套件就出自这里。公司有几百处用到大语言模型；关键功能有评测，长尾功能即使信息不全也倾向升级，因为停在旧模型上往往更贵。微调留给高流量、优势能维持一段时间的场景，因为这相当于在和规模化对赌。", "Laminar 是内部托管智能体接口，几乎驱动所有智能体，包括 Ask Ramp、会计套件、Glass 和 Inspect。Inspect 最初是让 OpenCode 在 Modal 沙箱里跑循环，后因持久性和升级问题把套件移到沙箱外。Ramp Router 起初是可靠性项目，现已实现英伟达 Switchyard（他们称约省 30%–40%）以及弹性档与标准档路由（非高峰约半价）；支出呈长尾，Luna 比 Astra 大约便宜 50 倍，少量干预往往比优化 50 个小消费者更有效。", "代码审查由 Inspect 接口拉起审查搭档与原会话辩论，再由盖章搭档决定能否在无人再盖章的情况下合并；有些代码区域不允许盖章搭档批准。部署后还有监控会话，出问题会通知并自动回滚。前端工具 Testo 会在演示实例里点击并附上前后截图，对自动触发、无人拥有上下文的修复，还会生成带人工智能旁白的前后对比视频；靠这套自动化已合并几百个前端拉取请求。", "Glass 已在节目录制前几周对外发布，接上 Slack、Notion、Gmail、Salesforce、Zendesk 和 Gong，既做私人助理，也支持多人协作和内部应用。非工程师可以带着 Inspect 给出的拉取请求过来，但由对该体验负责的工程师团队合并。招聘允许使用 ChatGPT 等工具，不偏爱 LeetCode；拉胡尔说他们要招的是能和模型争辩、具备判断力与能动性的人。维拉尔推荐阿里·伊曼纽尔（Ari Emanuel）的回忆录《Roll the Calls》。"], "verdict": "值得看：这是少有的、把 Ramp 从商户名归一化一路讲到 Inspect、Laminar、Router、Glass、智能体互审、值班回滚和对外销售的长访谈，约 1 小时 35 分，对做平台、智能体工程、成本管控或招聘的人信息密度很高。可跳过：只想听模型发布、不关心工程组织和内部工具的人；开场约 1 分 40 秒有 WorkOS 口播，约 32 分有 turbopuffer 与 Linear 口播，可跳过。若已读过《实用工程师》那两篇 Ramp 人工智能转型和 Inspect 深潜，本集仍补上了许多数字、路由策略和审查流程细节。", "audience": "关心金融科技或中型公司如何自建编码智能体、模型路由和全公司人工智能工作区的工程师与工程管理者，以及想了解智能体代码审查、支出可见性和对外销售内部工具的人。"}, "sections": [{"id": "s1", "title": "冷开场、节目导语，以及 WorkOS 赞助", "start_sec": 0, "summary": "节目用一组后期会展开的片段开场：主持人问 Ramp 首席技术官为何有的月份能合并接近 300 个拉取请求；拉胡尔说很大一部分来自 Inspect 自动化，现在可以把活分派给智能体，不必总去麻烦别人。Ramp 没有正式的工程经理头衔，默认预期是每个人都会写代码，经理也可以用 Inspect 把工作先推到大约 90% 或 95%。代码审查在人把拉取请求标成可推进之后启动，原会话与审查器会辩论，子智能体甚至会「抗议」，直到达到两边都满意的均衡。正式导语说明：Ramp 是金融科技公司，却自建了编码智能体 Inspect、平台 Laminar、路由器 Ramp Router，以及值班助手、盖章搭档等，并开始对外销售；缺陷修复还会带上人工智能旁白的前后对比视频，人工智能支出则呈长尾，适合做少量有针对性的优化。开场末是 WorkOS 关于 Atlas 的赞助时段。"}, {"id": "s2", "title": "维拉尔与拉胡尔如何加入 Ramp", "start_sec": 170, "summary": "维拉尔高中开始写代码、做 iOS 应用，并因此进入斯坦福大学，之后一直在创业公司和自己的项目里「把东西做出来」。2016 年他找暑期实习，给三家总部在纽约的 Y Combinator 公司写冷邮件，想从新泽西回东海岸；埃里克·格利曼回了信，那年夏天他到埃里克与卡里姆·阿蒂耶当时的公司 Paribus 实习。大学毕业考虑全职时，两人已在筹办还没改名的 Ramp，他选择把注押在这两个人身上，并一直待到今天，现任应用人工智能负责人。拉胡尔笑说维拉尔现在仍很会写冷邮件。拉胡尔同样高中开始写代码，着迷从零到一；大学毕业后和联合创始人开公司，而对方以前在 Ramp 待过，后来卡里姆打电话邀请他们加入，他觉得这是个很好的决定。"}, {"id": "s3", "title": "首席技术官每月合并上百个拉取请求，以及人工智能到来之前的工程文化", "start_sec": 291, "summary": "拉胡尔作为高管，每月合并的拉取请求稳定超过 100 个，有的月份 200，有的接近 300。他说这在人工智能出现之前几乎不可能有带宽；现在会对着 Inspect 口述，并尽量把大约一半时间当一线贡献者，以跟上代码和模型的变化。维拉尔从公司创立就在，强调早期文化是极度贴近客户：在企业服务里可以直接问客户愿意为功能付多少钱，团队会熬夜处理 Zendesk 工单和 Sentry 问题，抢在客户抱怨之前修好。这种文化平移到智能体时代，就是看到客户问题先打开 Inspect 自己修，经理、一线工程师、销售和市场都会这样用。2024 年他们还在用 Cursor，克劳德编程是 2025 年出现的，工作方式从制表符补全迁到更多后台智能体，对智能体的信任是过去两年到两年半逐渐建立的，而且工具几乎每个季度都在变。没变的是锚定痛点和价值：客户口头上要的五个功能，背后可能是同一个痛点。维拉尔认为自己和早期工程师本就是产品工程师，会直接和客户谈、把事情做完整条链路。"}, {"id": "s4", "title": "把人工智能放进表单、下拉菜单和商户名", "start_sec": 613, "summary": "Ramp 在 ChatGPT 之前就把传统机器学习用进收据匹配和短信流程。维拉尔记得最早的大语言模型功能之一是商户名归一化：以前靠规则和正则清理信用卡账单上难看的收单名称，后来可以直接让模型规范这些奇怪字符串，早期用过的模型里包括 BERT。拉胡尔说他们几乎在每条产品线和客户生命周期里都撒了一点大语言模型，但并不做满屏特效，客户甚至不一定知道：打开表单会按上下文预填，下拉菜单会排序或预选，没有加载动画，「就是能用」。商户名是一条按量分层的流水线，前面大量靠缓存和更小的模型，再一路用到大模型和会上网研究的智能体；系统不只给出名字，还会从搜索结果里裁出一对一的方形标识，放进 Ramp 界面的圆形气泡。维拉尔还举了 Glass 团队的例子：用较新的决策模型杰夫（Jev）给项目自动选表情符号，而不去问用户。主持人的感受是，这种「无聊应用」里的预填和预选，反而能让日常软件好用得多。"}, {"id": "s5", "title": "Ramp Labs，以及团队如何选择和升级模型", "start_sec": 822, "summary": "Ramp Labs 是大约六七人的内部研究团队，由软件工程师和研究者组成，做微调、强化学习、机制可解释性、引导向量、安全攻防，以及套件和记忆实验，有的成果会进入核心产品。拉胡尔说，驱动大量智能体的主要套件 Laminar 就出自 Ramp Labs，他们还对代码库做大规模安全扫描，并在生产环境来回试验过微调模型和推理策略。公司有几百处用到大语言模型，各功能消耗的词元量差很大，很难为整条长尾都做出有方向性的评测；关键功能有评测，可以更快决定是否换模型，长尾则往往在信息不完整时也选择升级，因为新模型历史上几乎总是更聪明，而停在旧模型上等于用更高的价钱买同样的智能，很容易没理由地烧钱。升级责任是分散的，而不是五个人的中央团队：维拉尔认为这能让学习复利，比如账单支付的光学字符识别经验可以搬到报销、交易、发票和合同识别上。他们差不多每周都会讨论，哪些六个月、一年甚至两年前的旧功能该拿新方法再测。主持人把它比作微服务：每个团队自己选模型、自己负责，公司也会逐渐到处都是人工智能工程师。"}, {"id": "s6", "title": "微调、自建推理，以及用空闲 GPU 跑维护任务", "start_sec": 1215, "summary": "拉胡尔说，他们先带着「到底该不该微调」的心态做了实验，也在生产环境跑过一段时间。自建推理的理想是集群负载全天接近一条直线，但软件产品通常呈正弦波，白天高、周末低，很难把集群吃满，按需买词元往往更便宜。微调模型还比较脆：功能、提示和工具在快速变化时，可能每隔几周就要重训；基座模型改一句「别再犯这个错」就行，微调则容易跑出分布。若几百个功能各自微调，数据和训练过程也会变成负担。因此微调被留给高流量、且相当确定性能优势能维持一段时间的场景——这多少也是在和规模化对赌，而模型现在可能比几年前改进得更快。他们会对更小的模型、嵌入模型和重排序器做推理，少量自回归大语言模型跑在 SGLang 或 vLLM 上，并曾微调嵌入模型以改变检索行为；词元则向各大实验室和开源提供商购买，全部接入 Ramp Router，以便按服务档、推理力度、模型和提供商看用量。基础设施用托管 GPU，既买大型云，也买新兴云。早在 ChatGPT 之前的 2021、2022 年，他们用过 OpenAI GPT-3 的补全接口，当时还要把提示写成问答格式，而且会宕掉数小时；Ramp Router 正是作为可靠性项目起步的，功能也因此钉在一组模型而不是一个模型上。工作时间之外和周末的空闲产能，会用来跑不太在乎延迟的 Inspect 自动化，比如删除废弃功能开关、清理死代码、处理错误和加速慢任务。"}, {"id": "s7", "title": "Laminar 托管智能体平台，以及中场赞助", "start_sec": 1642, "summary": "Laminar 是 Ramp 内部的托管智能体接口，目标是跨平台，并具备持久性、工具钩子、异步智能体、流式输出和跨提供商支持。他们先出去找过现成套件，因为接口变化太快，并不想自建，但找不到完全符合需求的，于是自己做；现在它几乎驱动所有智能体。使用者只需定义作为工具的 Python 函数、提示和要用的模型，Laminar 负责重试、按顺序执行工具钩子，并提供带火焰图的可见性界面，用大语言模型内省追踪后再交给 Inspect 去改智能体定义。跑在上面的包括支持聊天机器人 Ask Ramp、会计套件、Glass 和 Inspect；给 Ramp 发短信问费用政策是否允许报销，也走这套，甚至可以让它写 Python 程序。Inspect 最初并不是建在 Laminar 上：当时是让 OpenCode 在 Modal 沙箱里跑循环，还用了 Cloudflare 的持久化 Worker。把循环放在沙箱内的缺点包括必须保持在线、挂掉后的持久性，以及升级套件时要遍历所有沙箱。Laminar 仍集成包括 Modal 在内的沙箱提供商，但把套件移到了沙箱外。主持人提到，安思罗皮克的凯特琳最近刚讲过类似旅程：第一版是克劳德跑在虚拟机上，随后因 CPU、持久性、安全和凭证问题做了第二版。拉胡尔说他们是克劳德托管智能体接口的爱好者，但那套接口只支持安思罗皮克的模型。随后是呈现赞助商 turbopuffer 和季节赞助商 Linear 的口播。"}, {"id": "s8", "title": "Ramp Router、支出可见性，以及从长尾里削减成本", "start_sec": 2078, "summary": "维拉尔说，Ramp Router 最初是为自己做的跨提供商网关；现在有些公司在人工智能推理上的支出，长远看可能超过人力成本和差旅招待，而 Ramp 过去很擅长差旅招待的可见性，路由器则想成为人工智能支出的可见性层：打标签、看回报、看谁在用哪些模型。已上线的策略包括英伟达 Switchyard，在更高效和更有能力的模型之间选择，他们称大约能省 30% 到 40%；以及自动在弹性档和标准档之间路由——OpenAI 和安思罗皮克都提供弹性档，不保证首词元时间，但在夜晚和周末非高峰期，表现可接近标准档、价格约一半。也有跨提供商和基于基准的路由，不过他认为更大的价值已转向可观测性，并接到更广的 Ramp 平台：用户能同时看到优步、来福车、餐馆花费，以及自己或团队在哪些模型、哪些 GitHub 仓库和拉取请求上花了钱。按业务结果追踪（例如关掉一张支持工单的成本）尚未完全解决，但已能把「一次会话花了 100 美元、生成了这个拉取请求」对上。拉胡尔补充，单次 Inspect 会话成本会看 P50、P75、P95、P99，并按模型、仓库、人员切开；花费几乎总是长尾，像 Luna 比 Astra 大约便宜 50 倍，一小撮 Astra 使用者就能花掉很多钱，因此少量干预往往比优化 50 个小消费者更有效。主持人分享自己的调研：愿意分享的公司拉取请求频率大致升到约 2 倍（从 50% 到 10 倍、甚至 50 倍都有），而且无论每月只给 20 美元订阅，还是花几千美元，都大约是 2 倍；CodeRabbit 的数据也显示均值约 2 倍。维拉尔提到，他们已通过人工智能指数发布此类数据，由首席经济学家阿拉·哈拉齐安把词元支出管理数据接进去，默认值的影响往往也很大。"}, {"id": "s9", "title": "用 Inspect 做入职，以及智能体互相审查代码", "start_sec": 2612, "summary": "新人入职会拿到 Slack 和 Okta，用 Okta 登录 Inspect；它接上了 Sentry、Datadog、LogRocket、Zendesk、Salesforce 等日常工具，也连着技能文件、Notion 文档和历史拉取请求，甚至能告诉你该去问谁。维拉尔说，过去要靠工程搭档、经理和入门工单带着走，现在 Inspect 更像工程幕僚；主要限制其实是好奇心和能动性。拉胡尔补充，公司尽量只保留 Inspect 和 Glass 两个主工具，工程师甚至不必再搭本地开发环境：每个仓库有一份文件定义沙箱和容器命令，需要时可以快速拉起几百个会话。他常常从很宽的提示开始提问，走在街上也可以口述一段，几小时后再看；有时一个会话会分支出几十乃至上百个子智能体，他曾在一条 Slack 消息里贴过大约 20 到 30 个拉取请求。大多数 Inspect 会话其实是自动化而不是人在提示。内部代码审查器建在同一套 Inspect 接口上，会拉起新会话，不只读代码还可以跑测试。沙箱启动在「更快但稍稍落后」和「精确落在最新主分支但更慢」之间，他们选择了更快启动。审查挑剔程度像一根滑杆：若追求每个进入生产的拉取请求都几乎肯定正确，单次推理可能要花好几万美元，所以他们会选一个更切实的点。原会话与审查搭档会自动辩论，子智能体可能「抗议」数小时，直到均衡；有时再由第三个会话，也就是盖章搭档，决定能否在没有额外人工盖章的情况下合并。这些搭档都是同一套基础设施的克隆。"}, {"id": "s10", "title": "值班辅助、自动回滚，以及修缺陷附带人工智能旁白的前后对比视频", "start_sec": 3081, "summary": "值班助手比 Inspect 更早，是更垂直的智能体，并不走 Inspect 接口，维拉尔认为它现在仍在沙箱里跑克劳德编程，权限也更细：Inspect 的读权限不少，写权限则非常小心。即使盖章搭档批准，仍是工程师点击合并进主分支，问责还在人身上。事后复盘仍接近无责的传统做法，重点是护栏和爆炸半径：新功能应先做功能开关，先内部试用再推向例如 8 万名客户；用大语言模型生成提示去发短信，风险不同于和银行合作伙伴相关的承销与法律流程。有些代码区域不允许盖章搭档批准，且因团队而异，拉胡尔说他们有一条硬线。第四类会话是部署后监控：出问题会通知工程师并自动回滚，把负担卸下来。他们还在试验让模型把某一类拉取请求自己送进生产。前端方面，内部浏览器智能体 Testo 会把代码部署到 Ramp 演示实例，在 React 应用里点击，并把带箭头或红框标注的前后截图附到拉取请求上。若触发来自观测系统、净推荐值调查或支持工单，而公司里没有人拥有「为何会拉起这个拉取请求」的上下文，Inspect 还会录下沙箱里的 Chrome，叠上文本转语音旁白，生成改前改后的完整视频，先让人相信问题存在，再相信已经被修好。靠这套自动化已合并几百个前端拉取请求。主持人说，以前人工录前后视频极其罕见，现在等于把审查反馈的门槛抬高了一截。"}, {"id": "s11", "title": "Glass 全公司工作区，非工程师也能提拉取请求，主管仍然写代码", "start_sec": 3620, "summary": "Glass 是面向全公司的套件，节目录制前几周刚对外发布。它接上 Slack、Notion、Gmail、Salesforce、Zendesk，以及用来录制和衡量通话的 Gong，既像私人助理——例如销售电话结束后结合日历和邮件做跟进、在指定日期提醒——也强调多人协作，会话和项目可以共享，知识在会话之间复用。它还能拉起内部托管的 HTML 应用，通过同样的工具调用和权限展示数据；主持人在纽约看到市场或会计同事做过一个对外人几乎看不懂、却对小团队非常有用的客户关系系统，开发者通常不会去做这么细的东西。维拉尔强调它是多人、云优先、建在 Laminar 上、与模型无关，并提到建在雷（Ray）框架上。非工程师被鼓励带着 Inspect 给出的拉取请求过来，而不是只说「有东西坏了」；最终仍由对该体验和可用性负责的工程师团队合并，但他们可以接管会话。Inspect 链接默认可发到公开 Slack 频道，维拉尔认为看别人怎么提示，是全公司把提示写得更好的最佳方式；涉及客户或敏感财务时可以开私有会话。支出、应用人工智能、会计、产品市场等团队还有各自的频道。Ramp 没有正式工程经理头衔，但有领导者：默认每个人都会写代码，经理也可以用 Inspect 先把工作推到大约 90% 或 95%，接近「边打边教」的球员兼教练模式。这种「主管该不该写代码」的争论，在 Ramp 几乎从未存在。"}, {"id": "s12", "title": "招聘时要能跟模型争辩，内部工具对外销售，以及信任与推荐书", "start_sec": 4227, "summary": "招聘仍看重所有权、能动性、好奇心和第一性原理，方式则在编程面试、带回家的项目、GitHub 和个人写作之间来回试，没有自认的完美方案；他们不偏爱 LeetCode，面试允许使用 ChatGPT 等工具。主持人转述安思罗皮克已因信号变弱而逐步取消编程面试。拉胡尔说他们也在校准：没做成那道题不等于没有 offer，要找的是能在要紧处和模型争辩、具备品味与判断力的人；招聘并未加速，而是保持挑剔。对初级人员，他不认为年龄能预测经验，能动性高的人可以用模型当老师，几周乃至几年走完从前可能要十年的路；主持人举了彼得·马蒂斯大学期间做 GTK+ 的例子。衡量效率时，拉取请求和代码行数只是信号，维拉尔更锚定客户与业务影响，并结合一对一和跨职能反馈。Inspect、Router 和 Glass 对外前，他们先在内部独占使用了好几个月，并按更高的可用性、安全和可靠性标准重新架构；决定自建是因为走在曲线前面，市场上往往没有能跑大型代码库、跨平台、并满足企业访问要求的现成工具，等待几个月的机会成本太高。维拉尔说现在加一个选项，常常就是有能动性的人去问 Inspect。先给自己用，反馈可以在几秒内从几十上百名同事到来。拉胡尔不愿意把公司装进「开发者工具公司」的框里，但很高兴把这些为快速行动、复杂代码库和企业权限而做的工具带出去——当初用第三方编码智能体，无法在沙箱里跑起整个 Ramp。展望上，每个人更像在编排智能体、对结果负责；财务等职能在能力上已可被模型触及，缺的是对输出的信任，而前端对比视频只是一层开始。拉胡尔梳理了从对话补全、JSON 模式、结构化输出、模型上下文协议到技能，再到杰夫这种可在一次前向传播里回答多个决策、并复用输入缓存的决策接口，并在问集群智能体的正确抽象是什么。维拉尔推荐阿里·伊曼纽尔的回忆录《Roll the Calls》，理由是好莱坞经纪人提供服务，与智能体从产品走向服务有对照，在构建变容易之后，销售和理解客户会更重要。主持人以「无聊但有用的大语言模型用法」、分散的模型所有权，以及「招来和模型争辩的人」作结。"}], "paragraphs": [{"start_sec": 0, "section_id": "s1", "speaker_id": "gergely", "type": "text", "zh": "你是 Ramp 的首席技术官（CTO）。你每个月合并的拉取请求（PR）稳定超过 100 个，有的月份能到 200，有的接近 300。你是怎么做到的？"}, {"start_sec": 7, "section_id": "s1", "speaker_id": "rahul", "type": "text", "zh": "很大一部分来自我们做的 Inspect 自动化。以前我要做成一件事，得去分派，或者说得有人可以分派；现在可以分派给智能体。那些我觉得不该去麻烦别人的改动，我可以直接自己合并。"}, {"start_sec": 18, "section_id": "s1", "speaker_id": "gergely", "type": "text", "zh": "Ramp 有个有意思的地方：你们没有正式的工程经理头衔。"}, {"start_sec": 22, "section_id": "s1", "speaker_id": "veeral", "type": "text", "zh": "我们一直认为，工程师和工程经理都应该会写代码。默认预期是每个人都能写代码。作为工程经理，你也可以用 Inspect，把团队的工作先推进到大概 90% 或 95%。"}, {"start_sec": 33, "section_id": "s1", "speaker_id": "gergely", "type": "text", "zh": "代码审查是怎么做的？"}, {"start_sec": 35, "section_id": "s1", "speaker_id": "rahul", "type": "text", "zh": "审查是在人把拉取请求标成可以推进之后启动的，然后两边会展开辩论；改动越大、有多少子智能体决定「抗议」，这个过程可能持续好几小时。"}, {"start_sec": 46, "section_id": "s1", "speaker_id": "gergely", "type": "text", "zh": "子智能体还会抗议？"}, {"start_sec": 47, "section_id": "s1", "speaker_id": "rahul", "type": "text", "zh": "没错。时间久了，它们最终会达到某种两边都满意的均衡。"}, {"start_sec": 55, "section_id": "s1", "speaker_id": "gergely", "type": "text", "zh": "Ramp 是一家金融科技公司。那为什么还要自建编码智能体、智能体平台和模型路由器，然后开始对外销售？来回答这个问题的，是首席技术官拉胡尔·森戈图韦卢（Rahul Sengottuvelu），以及应用人工智能负责人维拉尔·帕特尔（Veeral Patel）。"}, {"start_sec": 70, "section_id": "s1", "speaker_id": "gergely", "type": "text", "zh": "今天这一集，我们会谈到 Ramp 为自己做的工具：Inspect、Laminar、Ramp Router、值班助手（on-call assistant）、盖章搭档（Stamp Buddy）等等；为什么 Ramp 的缺陷修复还会带上一段由人工智能旁白的前后对比视频；以及人工智能支出——Ramp 观察到这笔花费呈长尾分布，因而认为应该做少量有针对性的优化。如果你关心一家在人工智能浪潮之前就存在的金融科技公司，如何变成人工智能原生、中间又不得不自建哪些系统，这一集就是为你准备的。"}, {"start_sec": 102, "section_id": "s1", "type": "ad_omitted", "ad_brand": "WorkOS"}, {"start_sec": 138, "section_id": "s1", "type": "ad_omitted", "ad_brand": "WorkOS"}, {"start_sec": 168, "section_id": "s1", "speaker_id": "gergely", "type": "text", "zh": "拉胡尔，维拉尔，欢迎来到节目。"}, {"start_sec": 169, "section_id": "s1", "speaker_id": "rahul", "type": "text", "zh": "谢谢，谢谢邀请我们。"}, {"start_sec": 171, "section_id": "s2", "speaker_id": "veeral", "type": "text", "zh": "也谢谢邀请。"}, {"start_sec": 172, "section_id": "s2", "speaker_id": "gergely", "type": "text", "zh": "很高兴你们来。在进入 Ramp 正在做的事情之前，我想先问：你们是怎么进技术行业、又怎么到 Ramp 的？先从你开始，维拉尔。"}, {"start_sec": 180, "section_id": "s2", "speaker_id": "veeral", "type": "text", "zh": "我高中就开始写代码，做过 iOS 应用，也因此进了斯坦福大学（Stanford）。之后我一直在创业公司做事、做自己的项目，就是特别想做东西，也总在边上捣鼓。会到 Ramp，其实是因为埃里克·格利曼（Eric Glyman）和卡里姆·阿蒂耶（Karim Atiyeh）的第一家公司 Paribus。"}, {"start_sec": 210, "section_id": "s2", "speaker_id": "veeral", "type": "text", "zh": "2016 年我在找暑期实习，给三家总部在纽约的 Y Combinator 公司写了邮件。我是新泽西人，想回东海岸。幸好埃里克回了，后来又跟他和卡里姆通了几次话，那年夏天就去他们那儿实习了。大学期间我继续做自己的事、做实习。等到考虑全职去向时，幸好他们又在做下一件事——那时还不叫 Ramp——他们把想法讲给我听，我很兴奋，就跟着人走了。我喜欢和他们共事，也喜欢那段实习，等于是把注押在他们这两个人身上。后来证明这件事很值，我也一直很享受。"}, {"start_sec": 250, "section_id": "s2", "speaker_id": "gergely", "type": "text", "zh": "你现在是应用人工智能负责人，对吧？"}, {"start_sec": 252, "section_id": "s2", "speaker_id": "veeral", "type": "text", "zh": "对。"}, {"start_sec": 253, "section_id": "s2", "speaker_id": "gergely", "type": "text", "zh": "其中一些我们后面会细聊，挺有意思的。"}, {"start_sec": 255, "section_id": "s2", "speaker_id": "rahul", "type": "text", "zh": "维拉尔一直很会写冷邮件，现在也还常常这么做。很久以前他就是给埃里克和卡里姆写冷邮件，我们才认识他们的。"}, {"start_sec": 264, "section_id": "s2", "speaker_id": "gergely", "type": "text", "zh": "那你呢，拉胡尔？"}, {"start_sec": 266, "section_id": "s2", "speaker_id": "rahul", "type": "text", "zh": "我也是高中开始写代码的。就是想做东西，觉得很好玩。能做出别人会用的东西，感觉很酷。我一直特别着迷从零到一地去做产品。"}, {"start_sec": 276, "section_id": "s2", "speaker_id": "gergely", "type": "text", "zh": "你是先做创业公司的，对吧？"}, {"start_sec": 278, "section_id": "s2", "speaker_id": "rahul", "type": "text", "zh": "对。大学毕业后，我和联合创始人开了一家公司，而他以前在 Ramp 待过，所以我们认识 Ramp 团队。后来卡里姆给我们打电话，问愿不愿意加入 Ramp，我们说愿意。这是个很好的决定，我很高兴在这里。"}, {"start_sec": 291, "section_id": "s3", "speaker_id": "gergely", "type": "text", "zh": "你是 Ramp 的首席技术官。有件事让我很吃惊，我也把屏幕上的数据给你看过：过去一年作为高管，你们两位其实都是高管，你每月合并的拉取请求稳定超过 100 个，有的月份 200，有的接近 300。你是怎么做到的？"}, {"start_sec": 314, "section_id": "s3", "speaker_id": "rahul", "type": "text", "zh": "很大一部分来自我们做的 Inspect 自动化，再加上现在手里这些工具。以前我要做成一件事，得去分派，或者说得有人可以分派；现在可以分派给智能体。通常要权衡改动有多大、需要多少所有权。那些我觉得不该去麻烦别人的，我就可以自己合并。我对着 Inspect 口述；有时我自己也理解这段代码，直接合进去，比去麻烦别人要容易得多。"}, {"start_sec": 346, "section_id": "s3", "speaker_id": "gergely", "type": "text", "zh": "不过这大概也是人工智能出现之前不会发生的事。你根本不会有那样的时间和带宽，对吧？"}, {"start_sec": 351, "section_id": "s3", "speaker_id": "rahul", "type": "text", "zh": "完全是。我尽量贴近代码，这确实有助于理解事情在哪、模型在哪、变化又有多快。我很想继续至少把一半时间当一线贡献者来做事。"}, {"start_sec": 365, "section_id": "s3", "speaker_id": "gergely", "type": "text", "zh": "说到人工智能出现之前：维拉尔，能否回到 Ramp 更早的时候？你从一开始就在。据我了解，Ramp 一直迭代很快、也一直走在前沿。人工智能出现之前你们怎么做东西，人工智能又是何时进来的？"}, {"start_sec": 383, "section_id": "s3", "speaker_id": "veeral", "type": "text", "zh": "老实说，从一开始我们就把客户放在很靠前的位置。很多原则其实就是：听客户要什么，然后去做。在企业服务里，幸好你可以直接和客户谈，他们甚至会告诉你，某些功能愿意付多少钱。所以我们非常以客户为中心。"}, {"start_sec": 410, "section_id": "s3", "speaker_id": "veeral", "type": "text", "zh": "Ramp 更早的阶段，我记得我们会花很多时间盯 Zendesk 工单，以及 Sentry 里冒出来的问题。有无数个晚上就熬着，想在客户写信来、或有人抱怨之前，把这些问题压下去。那种极度贴近客户的能力，以及由此形成的文化，在智能体出现之后变成了一件非常正面的事。和拉胡尔说的类似：看到客户问题，我们的默认反应不再是互相推诿，或讨论这事什么时候才能排进路线图，而是打开 Inspect，自己试着修。不管你是经理、一线工程师，还是销售、市场，大家现在都这么用 Inspect。这是一个很大的变化。"}, {"start_sec": 450, "section_id": "s3", "speaker_id": "veeral", "type": "text", "zh": "2024 年我们在用 Cursor，克劳德编程（Claude Code）是 2025 年出来的。时间久了，我们显然是从「制表符补全」那个阶段，迁到了现在很多人会跑更多后台智能体。这就像带一个新人进团队，信任是慢慢建立的。过去两年到两年半，内部对智能体的信任明显增加，所以现在整个公司都在用人工智能。变化是渐进的，但我觉得是往更好的方向。而且工具差不多每个季度都在变：我们现在谈的工作方式，三个月、六个月后可能又不一样了。"}, {"start_sec": 499, "section_id": "s3", "speaker_id": "gergely", "type": "text", "zh": "那什么没变？你提到对客户的关注，听起来从 2022 年以前到今天都没变。"}, {"start_sec": 508, "section_id": "s3", "speaker_id": "veeral", "type": "text", "zh": "对，仍然是紧盯客户，也锚定你真正提供的价值。产品开发的思路其实很相似，当然现在交付周期更短，因为东西更容易做出来。举个例子：做客户访谈时，你可能听到他们想要五六个不同功能，但若锚定痛点，真实困扰他们的可能是同一件事。所以你得回到产品开发过程，以及投入：我们能给客户解决的、最痛的那件事是什么。这几年我们的想法一直是：找到正在折磨他们的那一点，然后去修。无论是后来对外放出的内部方案，比如 Inspect 或 Glass，还是费用管理等外部产品，这一点都没变：找到痛点，找到拖慢他们、或让他们浪费钱的地方，再做工具去帮他们解决。"}, {"start_sec": 568, "section_id": "s3", "speaker_id": "gergely", "type": "text", "zh": "即使在人工智能出现之前，你们也是先理解客户、和他们谈。很多公司里这件事以前是产品经理做的，工程师则是在有规格、有理解之后再跟上。现在越来越流行所谓产品工程师，工程师会直接和客户谈。听起来 Ramp 在人工智能出现之前就已经有这种文化了，对吗？"}, {"start_sec": 592, "section_id": "s3", "speaker_id": "veeral", "type": "text", "zh": "对。我很把自己，以及早期加入的其他工程师，看成产品工程师，把事情从头做到尾。不要把自己窄窄地限定在某一个代码库或领域里，而是做全栈，既理解代码的基本构件，也理解你到底在给客户提供什么价值。"}, {"start_sec": 613, "section_id": "s4", "speaker_id": "gergely", "type": "text", "zh": "人工智能是什么时候在 Ramp 开始的？之前和你们以及公司聊过，我的理解是，这比 ChatGPT 还早，对吗？"}, {"start_sec": 621, "section_id": "s4", "speaker_id": "veeral", "type": "text", "zh": "我们早就把人工智能用进产品的不同部分，比如收据匹配，还有短信流程。其实都是比较基础的、更传统的机器学习。后来随着大语言模型流行起来，能做的事更多了，我们才更深入地接到代码库和产品里。"}, {"start_sec": 640, "section_id": "s4", "speaker_id": "veeral", "type": "text", "zh": "我记得最早做的功能之一是商户名归一化：用大语言模型把你在个人信用卡账单上常见的、那些很怪的收单名称清理、规范掉。在大语言模型之前，我们写的是基本规则和正则。后来可以直接问模型：把这串奇怪字符规范成可读的名字。早期的大语言模型在这件事上就已经很能打。我们最开始用的模型里，可能包括 BERT。那是一个起点。后来随着你们加入、用得更深，几乎就接到了所有地方。"}, {"start_sec": 676, "section_id": "s4", "speaker_id": "rahul", "type": "text", "zh": "我们几乎在每一条产品线、在客户生命周期的各个环节，都撒了一点大语言模型。我甚至觉得我们有点「好过头了」：客户不一定知道，我们也没有设计成满屏星星特效、把「这是大语言模型」怼到脸上。它出现在很小的细节里：你点开一个下拉菜单，选项怎么排序，要不要预选中某一项；很多时候你打开一张表单，我们会根据已有的上下文，尽力帮你预填好。"}, {"start_sec": 708, "section_id": "s4", "speaker_id": "rahul", "type": "text", "zh": "这些小事没有动画，也没有加载过程，就是直接能用。就像维拉尔说的，商户字符串，也就是你消费地点的名字，看个人卡账单时通常并不好认。我们为此做了一整条智能程度递增的流水线，因为量非常大：最前面大量靠缓存和更小的模型，再一路用到很大的模型，以及会上网做研究的智能体。"}, {"start_sec": 737, "section_id": "s4", "speaker_id": "rahul", "type": "text", "zh": "它不只给你一个名字，还给你一个标识。我们有流水线会裁切图片，从搜索结果里找出标识；因为在 Ramp 里，理想情况是一对一的方形图，好放进圆形气泡里。为了把 Ramp 界面做成这个质量，我们想过很多。打开产品时，看起来就是该干干净净的那样。"}, {"start_sec": 764, "section_id": "s4", "speaker_id": "gergely", "type": "text", "zh": "你这让我想到：如果是表单，或者说你在做那种「无聊」的应用——没有动画，不是游戏，也不是什么闪亮的东西——其实可以用大语言模型让流程顺畅得多，比如预选、预填。我以前没这么想过，但作为软件用户，我很买账。我用的很多软件都要自己点、自己读，一滚动标题还不见了，这类体验我希望都能更好。"}, {"start_sec": 795, "section_id": "s4", "speaker_id": "veeral", "type": "text", "zh": "对，很多都是很细的事。有了更新的模型，比如决策模型杰夫（Jev），这件事变得更简单，也更便宜。我看过 Glass 团队的一个拉取请求：他们会给正在做的项目自动选一个表情符号。如果你在谈写笔记，也许就配一支铅笔；如果在谈日历，就给日历图标。你不会去问用户「请为这个项目挑一个表情」，你应该直接猜。"}, {"start_sec": 822, "section_id": "s5", "speaker_id": "gergely", "type": "text", "zh": "Ramp 内部还有一个叫 Ramp Labs 的地方。Ramp Labs 是什么？"}, {"start_sec": 826, "section_id": "s5", "speaker_id": "veeral", "type": "text", "zh": "它是我们的内部研究团队。我们一直把应用人工智能当成一个还没有专家的新领域，外面也没有多少人在探索和我们同样的问题，所以只能边做边学。我们希望公司里有一块空间，不只盯着自己的产品和客户，也能拿新出来的东西做实验。团队会做一些微调、强化学习，也有一些机制可解释性、引导向量（steering vector）方面的研究，还有一些安全攻防相关的尝试，并在智能体套件（harness）和记忆方面做实验。Ramp Labs 会冒出很多有意思的东西，有的会进到核心产品，有的不会。对持续学习和加深理解来说，这是很好的方式。"}, {"start_sec": 876, "section_id": "s5", "speaker_id": "gergely", "type": "text", "zh": "这个团队大概有多大？里面都是什么背景的人？只是研究者，还是也有软件工程师，甚至非软件工程师？"}, {"start_sec": 886, "section_id": "s5", "speaker_id": "veeral", "type": "text", "zh": "是软件工程师和研究者的混合。目前大概六七个人。手上有一批很有意思的项目。"}, {"start_sec": 895, "section_id": "s5", "speaker_id": "gergely", "type": "text", "zh": "有哪些有意思的项目，已经进到 Ramp，或进到对外的产品里了？"}, {"start_sec": 901, "section_id": "s5", "speaker_id": "rahul", "type": "text", "zh": "驱动 Ramp 里大量智能体的那套主要套件，就是 Ramp Labs 做的，也就是 Laminar。我们在安全攻防上也做了不少实验，会对代码库做大规模扫描，其中很多是 Ramp Labs 在跑。我们还试验过各种推理策略，也在生产环境跑过微调模型、以及更早的模型，来来回回试过。所以它是这些事情的混合。"}, {"start_sec": 934, "section_id": "s5", "speaker_id": "gergely", "type": "text", "zh": "你刚才提到模型。每个在用人工智能的人——现在几乎人人都在用——都会碰到一个大问题：尤其当模型在驱动工作流时，新模型出来了，要不要切过去，影响会是什么。Ramp 怎么处理这件事？"}, {"start_sec": 956, "section_id": "s5", "speaker_id": "rahul", "type": "text", "zh": "我们持续面临的问题是：用到大语言模型的地方太多了，有几百处。我们已经做了好几年，产品线也很多。这条长尾功能里，各功能消耗的词元（token）数量差得相当大，要做一套能给出方向性信息的、扎实的评测集，其实很难。对那些关键功能，我们建了评测，信息更多，新模型出来时可以更快做决定。但很多时候新模型一出来，我们也就是相信规模化还在继续；历史上这在很长一段时间都成立：新模型几乎总是在几乎所有智能维度上更好，它们就是会变得更聪明。"}, {"start_sec": 1001, "section_id": "s5", "speaker_id": "rahul", "type": "text", "zh": "所以对大量长尾功能，即使信息并不完整，我们也宁可升级，因为通常只会让功能更好。而且停在旧模型上，其实很容易烧很多钱：你多半能用更便宜的模型达到同样的智能水平，或者用同样的钱换到更强的智能。历史上，你很可能是在为旧模型的智能付更高的价钱。"}, {"start_sec": 1028, "section_id": "s5", "speaker_id": "rahul", "type": "text", "zh": "对，等于没理由地烧钱。要么用同样的钱换到更多智能；要么按功能需求，在省成本和提升智能之间选，取决于任务有多难。"}, {"start_sec": 1041, "section_id": "s5", "speaker_id": "gergely", "type": "text", "zh": "这让我有点想到：你们有几百处内部产品各自用大语言模型，又由不同开发团队来做。有点像微服务，有的用 Go，有的用 Java，有的用 Rust；新框架出来了，你通常应该升级，因为它往往更好，偶尔会出问题，但通常不会。按这个思路，是中央团队来升级，还是各团队自己升级？"}, {"start_sec": 1074, "section_id": "s5", "speaker_id": "veeral", "type": "text", "zh": "老实说更分散，就像拉胡尔说的，我们也觉得这对工程团队更好。不是公司里五个人负责这件事，而是每个人的责任。就像多数公司里，可能只有几个人特别懂数据库优化，或特别会写 Postgres 查询，他们当然是应用人工智能方面的专家；但我们现在非常明确地期待，工程团队里每个人都要具备应用人工智能的技能，包括该怎么评测模型、该怎么做人工智能产品。"}, {"start_sec": 1100, "section_id": "s5", "speaker_id": "veeral", "type": "text", "zh": "分散开来，其实让学习可以复利。比如说账单支付的光学字符识别（OCR）里有做法特别有效，就可以搬到报销、交易、发票、合同这些光学字符识别上。我们觉得这种分布式很好，同时保持透明、分享经验。大家都在同一支队伍里，所以不是一个卡点。我们一直在找，怎样能更好地一起学。"}, {"start_sec": 1146, "section_id": "s5", "speaker_id": "gergely", "type": "text", "zh": "某种程度上这也让人想到微服务。微服务被批评过很多，比如复杂、延迟等等，但它也让每个团队必须自己运营、自己值班，同时被赋能：你自己决定用什么，并学到如何可靠地运转。初级团队也会更快变成熟。我听到的是：你们给了同样的自由度，模型用哪个、方法怎么选，都由团队决定；新模型来了，你们也要负责。也许你会去做评测，也许暂时不需要，但你可能想要。这样整个公司最终不都会变成到处都是人工智能工程师吗？"}, {"start_sec": 1192, "section_id": "s5", "speaker_id": "veeral", "type": "text", "zh": "正是如此。自主权很重要，你也必须信任工程师，我们显然信任。有意思的是，我们还会回头看大概六个月、一年、两年前做过的功能，再用新的人工智能方法去评估。差不多每周都会有这样的对话：哪些旧功能该拿新模型再测一遍。这是持续不断的。"}, {"start_sec": 1214, "section_id": "s6", "speaker_id": "gergely", "type": "text", "zh": "用现成模型是一回事。微调呢？几年前很多希望被寄托在微调模型上，公司可以用自己的业务上下文去微调。据我了解，除了人工智能实验室，多数中型公司现在做的并不那么多，但我听说你们有在做一些微调。你们怎么看？如果微调，微调什么，价值在哪？"}, {"start_sec": 1243, "section_id": "s6", "speaker_id": "rahul", "type": "text", "zh": "我们一开始也是这个心态：该不该做？后来试过几个微调，也在生产环境跑过一段时间，从中学到的东西，决定了以后要不要再微调。有一件事必须注意：做推理时，集群要到一定负载才会吃满；如果你只有少量集群，理想情况是负载全天近似一条直线。可多数软件产品不是这样，通常像正弦波，白天中段最高，周末还会掉下去。"}, {"start_sec": 1276, "section_id": "s6", "speaker_id": "gergely", "type": "text", "zh": "对，周末会降下来。"}, {"start_sec": 1279, "section_id": "s6", "speaker_id": "rahul", "type": "text", "zh": "没错。所以在这种负载形态下，很难把集群一直吃满；而且按需买词元，往往更便宜。微调的另一个主要问题是模型可能相当脆：你如果在快速改功能、改提示、改工具，还在不断修缺陷，可能每隔几周就要重新训练，这会很烦。如果是基座模型，改一下提示就行；我们看到某一类错误时，通常的修法就是告诉它「别再犯这个错」。微调模型却做不到，一说它就可能跑出分布，表现得很怪。"}, {"start_sec": 1320, "section_id": "s6", "speaker_id": "rahul", "type": "text", "zh": "还有，如果你有几百个功能、又有很多微调，就会变成负担：你不太清楚训练里进了什么数据，训练过程也可能很乱。所以我们把它留给高流量、而且相当确定这点性能优势能维持一段时间的生产场景。从技术上讲，这多少也是在和规模化对赌：你等于在说，我不相信前沿基座模型会在接下来几个月沿这个方向改进得足够多，所以才花这么大力气去微调，因为我不觉得这个问题一个月内会被解决。很多时候模型一直在变好，而且现在也许比几年前还更快。所以这个权衡更难做了。"}, {"start_sec": 1370, "section_id": "s6", "speaker_id": "gergely", "type": "text", "zh": "你刚才提到，如果自己做推理，最好让负载平稳，好把 GPU 用满。能谈谈 Ramp 怎么做推理吗？我猜你们肯定在用安思罗皮克（Anthropic）、OpenAI 这些知名商业提供商。这部分用量，和你们自己做的推理，是怎么拆的？你们确实有一部分自建推理，对吧？"}, {"start_sec": 1393, "section_id": "s6", "speaker_id": "rahul", "type": "text", "zh": "我们对一批更小的模型做推理，包括嵌入模型和重排序器，也有几个小的自回归大语言模型跑在 SGLang 或 vLLM 上，给一些功能供电。这样我们可以微调它们，并把整条功能垂直整合起来，控制力会多一点。历史上我们微调过嵌入模型，因为在我们希望发生怎样的检索、以及希望检索量更小的时候，确实能看到明显差别。这通常是奏效的。"}, {"start_sec": 1422, "section_id": "s6", "speaker_id": "rahul", "type": "text", "zh": "我们也会用各大实验室，从所有提供商买词元，也包括一批开源提供商。这些都接到 Ramp Router 上，所以很容易看清谁在用多少、在哪个服务档、用了多高的推理力度、哪个模型、哪家提供商。我们有很多数据，随时在做词元往哪改道的权衡。几乎每周都有新模型出来，这类决定我们做得很勤、也很快。"}, {"start_sec": 1453, "section_id": "s6", "speaker_id": "gergely", "type": "text", "zh": "推理用的是什么基础设施？可以找托管的供应商，也可以自己买硬件、自己运。你们落在哪里？"}, {"start_sec": 1465, "section_id": "s6", "speaker_id": "rahul", "type": "text", "zh": "我们用托管的 GPU 提供商，既从大型云采购，也从一些新兴云（neo cloud）买。"}, {"start_sec": 1472, "section_id": "s6", "speaker_id": "gergely", "type": "text", "zh": "在你们这个规模上，跑推理会碰到哪些工程挑战？我猜不像调一个应用程序接口那么简单：它要么可用要么不可用，而且通常应该是可用的。你们的推理更靠近硬件一层，对吧？"}, {"start_sec": 1490, "section_id": "s6", "speaker_id": "rahul", "type": "text", "zh": "我们逐渐学到的一件事是：没有哪个大语言模型接口是完全稳健的。很早就学到了。刚开始用大语言模型时，OpenAI 还是 GPT-3 的补全接口，甚至还不是对话补全接口，它会宕掉好几个小时。"}, {"start_sec": 1508, "section_id": "s6", "speaker_id": "gergely", "type": "text", "zh": "那是在 ChatGPT 发布之前，对吧？所以是 2021、2022 年。"}, {"start_sec": 1513, "section_id": "s6", "speaker_id": "rahul", "type": "text", "zh": "对。那时你还得把提示写成问答格式，否则模型只会续写你输入的内容：你说「天空是」，它就说「蓝色」，只是在补词元。那时它还是研究用的接口，OpenAI 自己也在摸索人们能拿它做什么。我们很早便认定：要假设这些接口随时会挂，并且要能稳定地改道。Ramp Router 这个项目一开始主要是基础设施可靠性项目，后来才演进出大量可见性、控制权和改道能力。也因为这些教训，我们做功能时，智能或词元从来不是钉死在一个模型上，而是钉在一组模型上。"}, {"start_sec": 1558, "section_id": "s6", "speaker_id": "gergely", "type": "text", "zh": "你们提到，租用推理层时，经济上最好让它一直在转，因为你付的主要是很边际的成本，差不多是电费。工程师不跑智能体的时候，通常是工作时间之外和周末，你们找到了哪些负载可以往上放？你说过微调可以是一种选择，因为反正有空闲产能，但只是微调，还是也找到了别的用途？"}, {"start_sec": 1594, "section_id": "s6", "speaker_id": "rahul", "type": "text", "zh": "有了 Inspect 自动化，我们总会有一队列想跑的事情。对跑得很长的后台智能体来说，延迟其实不太重要。所以我们通常会堆一大叠任务：删掉不用的功能开关、清理死代码、过一遍错误看看有没有该修的，或者给慢任务加速。重构和维护类任务总会排队。我们有内部抽象，让团队可以定义一类自动化，按每隔几小时或按触发条件来跑，用的还是同一套 Inspect 基础设施。Inspect 也可以搭配任意模型。对那些不太在乎延迟的定时自动化，我们就会在那些时段把空闲产能用上。"}, {"start_sec": 1642, "section_id": "s7", "speaker_id": "gergely", "type": "text", "zh": "到目前我们谈的是模型和推理，但真正要做工作流、做更有生产力的事，关键还是智能体。你们做了一个很有意思的东西，叫 Laminar。Laminar 是什么？"}, {"start_sec": 1654, "section_id": "s7", "speaker_id": "rahul", "type": "text", "zh": "Laminar 是我们内部的托管智能体接口。我们想要一套能跨平台工作、并具备现代套件能力的东西，比如持久性、工具钩子、异步智能体、流式输出，以及跨提供商支持。我们先出去找过，因为接口变得太快，我们其实更希望不必自建套件。但找不到完全符合需求的，于是决定自己做。幸好现在它几乎驱动了我们所有智能体。能有一个团队专心做这件事，其他人在上面构建智能体，体验很好。"}, {"start_sec": 1693, "section_id": "s7", "speaker_id": "gergely", "type": "text", "zh": "所谓托管智能体平台，意思是你们的云端智能体：由它负责拉起实例，以及持久性——节点挂了怎么保存状态。作为使用者，不必操心那些细枝末节。"}, {"start_sec": 1709, "section_id": "s7", "speaker_id": "rahul", "type": "text", "zh": "对。内部抽象是：你定义想要的工具，实际上就是作为工具的 Python 函数，再加上提示，也可以指定要跑在哪些模型上，其余交给 Laminar。部署之后，它会确保工具调用在跑，模型调用会重试，工具钩子也会按特定顺序保证执行，比如在某个工具之前或之后跑一段钩子。"}, {"start_sec": 1736, "section_id": "s7", "speaker_id": "rahul", "type": "text", "zh": "我们还做了内部可见性界面，能看延迟，以及一次执行追踪的火焰图，从而调试哪些工具慢、哪些智能体在报错、哪些模型在报错。回退也做在里面。我们还会用大语言模型去内省这些追踪，看能改什么，然后再一次提示 Inspect，去改智能体定义，把那些错误修掉。"}, {"start_sec": 1760, "section_id": "s7", "speaker_id": "gergely", "type": "text", "zh": "那 Laminar 上面跑的是哪些智能体？是不是所有智能体都在上面跑？听起来凡是托管的、在云端跑的，都是走这个平台？"}, {"start_sec": 1771, "section_id": "s7", "speaker_id": "rahul", "type": "text", "zh": "几乎什么都在上面跑。你给支持聊天机器人 Ask Ramp 发短信，它跑在 Laminar 上；我们的会计套件跑在上面；同事式助手 Glass 也在上面；Inspect 同样如此。能看到这么多种智能体跑在同一套上，感觉很好。你今天给 Ramp 发短信，也许问某笔支出是否符合费用政策、能不能报销，也是跑在 Laminar 上。它是一个带工具的完整大语言模型聊天机器人，你大概也可以让它给你写一段 Python 程序，它多半会写。"}, {"start_sec": 1802, "section_id": "s7", "speaker_id": "gergely", "type": "text", "zh": "有意思的是，你们最初做云端编码智能体 Inspect 时，还没有建在 Laminar 上，而是用 Modal 的沙箱，我记得还用了 Cloudflare 的持久化 Worker（Durable Workers）。"}, {"start_sec": 1814, "section_id": "s7", "speaker_id": "rahul", "type": "text", "zh": "没错。"}, {"start_sec": 1815, "section_id": "s7", "speaker_id": "gergely", "type": "text", "zh": "当时为什么那样做 Inspect？后来又是什么时候想到，要做自己的托管云平台，也就是后来的 Laminar？为什么不一开始就做托管平台？当时一定有些事还不够明显，或者条件还不成熟。"}, {"start_sec": 1832, "section_id": "s7", "speaker_id": "rahul", "type": "text", "zh": "当时做 Inspect，我们是让 OpenCode 在 Modal 沙箱里跑。"}, {"start_sec": 1840, "section_id": "s7", "speaker_id": "gergely", "type": "text", "zh": "对。"}, {"start_sec": 1841, "section_id": "s7", "speaker_id": "rahul", "type": "text", "zh": "我们拉起沙箱，OpenCode 服务就在里面启动，智能体循环的实际执行是在沙箱内部完成的。"}, {"start_sec": 1849, "section_id": "s7", "speaker_id": "gergely", "type": "text", "zh": "是的。"}, {"start_sec": 1850, "section_id": "s7", "speaker_id": "rahul", "type": "text", "zh": "这是一场持续的争论，很多后台智能体提供商可能也在两边摇摆。把智能体循环放在沙箱里跑，会有一类缺点：你得让沙箱一直在线，要用的时候还得重启。"}, {"start_sec": 1864, "section_id": "s7", "speaker_id": "gergely", "type": "text", "zh": "如果它挂了，还会有持久性的问题。"}, {"start_sec": 1866, "section_id": "s7", "speaker_id": "rahul", "type": "text", "zh": "升级也很烦。假如你要升级套件，就得遍历所有沙箱去升级代码。我们想要的是套件在沙箱外运行、又没有那些缺点的方案。我们出去找过能不能直接用现成的。Laminar 仍然会集成包括 Modal 在内的很多沙箱提供商，沙箱还在；我们只是想绕开那一类问题。"}, {"start_sec": 1892, "section_id": "s7", "speaker_id": "gergely", "type": "text", "zh": "这很有意思。安思罗皮克的凯特琳（Katelyn）最近刚上过这档节目，她讲过几乎同一段路。他们托管智能体的第一版，是让克劳德（Claude）跑在虚拟机上，并随「网上的克劳德」（Claude for Web）一起发布；后来他们看到了 CPU 占用、持久性、安全、凭证使用等方面的缺点。几个月前他们上线了第二版，实现方式和你们后来独立走到的方案很像。"}, {"start_sec": 1921, "section_id": "s7", "speaker_id": "rahul", "type": "text", "zh": "我们是克劳德托管智能体接口的忠实爱好者，它确实启发过我们。他们的接口很好，但只适用于安思罗皮克；我们还希望能支持其他模型。"}, {"start_sec": 1931, "section_id": "s7", "type": "ad_omitted", "ad_brand": "turbopuffer"}, {"start_sec": 1997, "section_id": "s7", "type": "ad_omitted", "ad_brand": "Linear"}, {"start_sec": 2022, "section_id": "s7", "type": "ad_omitted", "ad_brand": "Linear"}, {"start_sec": 2074, "section_id": "s7", "speaker_id": "gergely", "type": "text", "zh": "我们谈过模型，也谈过智能体。路由呢？"}, {"start_sec": 2078, "section_id": "s8", "speaker_id": "veeral", "type": "text", "zh": "拉胡尔刚才也提到了。我们最初做 Ramp Router，主要是给自己用：自己的功能可能依赖某一个网关，而又需要跨提供商。过去几年我们在这上面做了很多。后来和更多客户聊，尤其是一些人工智能原生的公司，对我们来说，围绕路由器做更多基础设施就变得很合理。人们在人工智能上的花费显然会越来越多；在极限情况下，有些公司在人工智能推理上的支出，可能超过人力成本和差旅招待（T\u0026E）。Ramp 过去很大部分都聚焦在差旅招待上；如果公司开始在推理上花更多钱，我们希望 Ramp 成为做这件事最好的平台。"}, {"start_sec": 2122, "section_id": "s8", "speaker_id": "veeral", "type": "text", "zh": "对 Ramp Router 的期待，既是给出更强的可靠性，也是有一个地方能观察人工智能到底在做什么：打标签、语义打标、理解回报、谁在为谁付费、公司里哪些模型在被使用。我们把它看成一层可见性，就像 Ramp 最早的版本是差旅招待的可见性层，Ramp Router 则是一家公司人工智能支出的可见性层。"}, {"start_sec": 2152, "section_id": "s8", "speaker_id": "gergely", "type": "text", "zh": "Ramp Router 已经上线了哪些基本的路由策略？当然你们内部自己也在用。"}, {"start_sec": 2159, "section_id": "s8", "speaker_id": "veeral", "type": "text", "zh": "我们实现了英伟达（NVIDIA）的 Switchyard，它会在更高效的模型和更有能力的模型之间做选择。这是英伟达做的库，我们在 Ramp Router 里做成了一键安装。我记得它能帮我们省大约 30% 到 40%。我们也自动为用户做弹性档（flex）和标准档之间的路由。就像你说的，GPU 使用有一条正弦曲线：在夜晚和周末，弹性档其实能达到和标准档差不多的表现，价格大约只有一半。"}, {"start_sec": 2193, "section_id": "s8", "speaker_id": "gergely", "type": "text", "zh": "为什么？是因为利用率的关系吗？"}, {"start_sec": 2196, "section_id": "s8", "speaker_id": "veeral", "type": "text", "zh": "对。OpenAI 和安思罗皮克都提供这种档位。弹性档不保证首个词元的时间，但在高峰之外，它基本上能赶上标准档的首词元时间。这是我们实现的路由之一。也可以做跨提供商路由，尤其是一些开源模型，有几十家新兴云在提供，我们也会做，还有基于基准测试的路由。不过，虽然名字叫 Ramp Router，我其实觉得我们现在提供的更大一部分价值，是在可见性和可观测性上：告诉你公司的人工智能花费是多少、从哪来。我们也把这一点很好地接到了更广的 Ramp 平台里。"}, {"start_sec": 2245, "section_id": "s8", "speaker_id": "gergely", "type": "text", "zh": "这又回到 Ramp 的本业，也就是成本管理。现在人工智能正在变成一项很大的成本，你们的意思是：我们本来就擅长给你们做成本管控工具，现在再把人工智能的细节讲清楚。人工智能这么快就成为「我想知道里面在发生什么、人们怎么用、我得到了什么业务价值」的对象，这一点很有意思。"}, {"start_sec": 2270, "section_id": "s8", "speaker_id": "veeral", "type": "text", "zh": "我们在这方面已经做了不少，还会继续证明。现在如果你用我们的人工智能支出追踪产品，我自己就能看到：过去一周我在优步（Uber）、来福车（Lyft）和餐馆花了多少，也能看到我或我的团队在哪些人工智能模型上花了多少。我们甚至在把它关联回他们贡献的是哪个 GitHub 仓库、生成了哪些拉取请求。这样去追踪和试验，非常有意思。"}, {"start_sec": 2299, "section_id": "s8", "speaker_id": "gergely", "type": "text", "zh": "我知道你们在 Ramp Router 的发布博文里写过一个目标：做到按业务结果来追踪，比如平均关掉一张支持工单要花多少，当然不只是支持工单，其他事也一样。发布时还没有这类例子。在 Ramp 内部，你们是否已经能说：这是一个业务结果，我们可以把人工智能支出对上去？"}, {"start_sec": 2330, "section_id": "s8", "speaker_id": "veeral", "type": "text", "zh": "我不会说已经完全解决，但我们在逐步推进，也加了更多层追踪。比如 GitHub 仓库、人们在 Inspect 里往哪贡献代码；显然也知道「这次会话花了 100 美元，生成了这个拉取请求」。我们有这类追踪和大看板，再接到更广的 Ramp 里。有了 Glass 和 Inspect，现在也能理解某个人用哪些模型产出了什么。我们肯定还没完全走到那一步，但进展不小。要做到这一点，你得理解网关、路由器、上面的套件，以及最终应用：客户实际在生成什么，再把输出对回去。"}, {"start_sec": 2377, "section_id": "s8", "speaker_id": "gergely", "type": "text", "zh": "我在想，这是不是本来就很难，有点像衡量开发者生产力。一位首席执行官常常会问：我可以雇一名工程师，底薪 15 万美元，逻辑上是，如果他能带来超过薪水的新业务或收入，就该雇。这件事一直很难做。我怀疑问题的一部分是，我们在试图完成一件本来就很难对齐的事：尤其业务结果可能更长期，你做了一个功能，六个月后才带来一大笔收入，又该如何回溯。"}, {"start_sec": 2420, "section_id": "s8", "speaker_id": "rahul", "type": "text", "zh": "这件事一直很难。纯粹从成本上看，我们追踪的方式之一，是看单次 Inspect 会话成本的 P50、P75、P95、P99，并按模型、仓库、人员切开。我发现大语言模型的花费几乎总是同一套模式：哪怕按使用者、模型或功能来切，也几乎总是非常长尾，一小部分人、功能或模型贡献了绝大部分支出。"}, {"start_sec": 2457, "section_id": "s8", "speaker_id": "rahul", "type": "text", "zh": "从定价本身也能看出来：像 Luna 这样的模型比 Astra 便宜得多，大概能便宜大约 50 倍。所以一小撮 Astra 的使用者，就已经能花掉很多钱。我们一直试着按这个镜头去切片。这样做的好处是：少量干预往往就能大幅砍成本。你只要让一些人用模型时稍加小心，或在快速模式上收敛一点；或者找到最贵的那个功能，稍微优化一下，效果往往比去优化 50 个小的大语言模型消费者要大。"}, {"start_sec": 2497, "section_id": "s8", "speaker_id": "gergely", "type": "text", "zh": "这点很有意思。我最近做过一项调研：公司在人工智能上花多少，以及它们的拉取请求频率发生了什么变化。拉取请求频率当然不能单独作为完整指标，也不能完全做相关，但因为以前没人量过、开发者也没想过要去刷它，它其实是个不错的观察对象。有意思的发现是：每一个愿意分享的公司，拉取请求频率大致都升到了约 2 倍。从 50% 到 10 倍、甚至 50 倍都有，但大约是 2 倍；CodeRabbit 的数据也显示这是平均值。"}, {"start_sec": 2552, "section_id": "s8", "speaker_id": "gergely", "type": "text", "zh": "更奇怪的是，这似乎不太取决于他们在人工智能上花了多少。有的团队被限制在每月 20 美元的订阅，更老派的公司就只给这么多，也到了 2 倍；有的公司每月花几千美元，同样是 2 倍。当然，他们是从已经每周大约 10 个拉取请求那样的基数再翻倍。我本来以为花得越多，频率会再往上走，但看起来不是这样。也像你说的，也许到了某个时候，更多企业该问：我们是否需要用最贵的模型？如果需要，用多少？哪些人真正需要，哪些人只是碰巧开着？像路由器这样的东西如果铺到全行业，应该也能帮你们理解这个问题，甚至在我问起「你们看到了什么数据」时，能给出回答。"}, {"start_sec": 2592, "section_id": "s8", "speaker_id": "veeral", "type": "text", "zh": "我们已经在通过人工智能指数（AI Index）发布很多这类数据。我们的首席经济学家阿拉·哈拉齐安（Ara Kharazian）一直在做这件事，并把一些词元支出管理数据接进去。很有意思的是，哪怕只是默认值，影响都很大：无论是我们能控制的那些套件，还是我们控制不了的。"}, {"start_sec": 2612, "section_id": "s9", "speaker_id": "gergely", "type": "text", "zh": "如果我是一名工程师，加入了 Ramp，我的工作流是什么样的？尤其如果我来自一家人工智能工具不多的公司，比如一家「前人工智能」创业公司，我很兴奋地加入了。第一周会是怎样，会碰到哪些系统？我知道 Ramp 内部系统很多，很多东西是自建而不是外买的。我会和什么一起工作？"}, {"start_sec": 2633, "section_id": "s9", "speaker_id": "veeral", "type": "text", "zh": "老实说，每个工程师第一周都会大量使用 Inspect。我以前常开玩笑：过去我们会有一个工程搭档，再加一位工程经理，帮新人完成入职；现在你的工程搭档就是 Inspect。它了解代码库里的一切，你甚至可以问它：如果想找一个人对谈，该去问谁。"}, {"start_sec": 2654, "section_id": "s9", "speaker_id": "gergely", "type": "text", "zh": "而且它接上了公司内部的全部上下文，对吧？"}, {"start_sec": 2656, "section_id": "s9", "speaker_id": "veeral", "type": "text", "zh": "对。你入职 Ramp，会有 Slack 账号、Okta 账号，用 Okta 登录 Inspect。然后 Inspect 接到了 Sentry、Datadog、LogRocket、Zendesk、Salesforce，基本上就是工程师日常需要的一切。比起两三年前的入职，这是很大的一步：那时我还得给新人想入门任务，帮他们先迈出去，也许再做几张小工单；现在 Inspect 完全可以带着人走下去，所以我们很依赖它。"}, {"start_sec": 2700, "section_id": "s9", "speaker_id": "veeral", "type": "text", "zh": "另一部分是，我们花了很多时间给代码库的各个区域做文档，知识库在过去一年里复利得很厉害，不管是技能文件还是大家写的 Notion 文档。你当然也可以让 Inspect 去看过去的拉取请求和 GitHub 合并记录，理解人们在做什么。常常有新人加入、在做一个已有功能时会问：这个缺陷为什么存在、为什么还没补上，我该问谁？Inspect 知道，而且记性比公司里任何人都好。对很多 Ramp 工程师来说，Inspect 已经很像一位工程幕僚，或者说一位同事。"}, {"start_sec": 2731, "section_id": "s9", "speaker_id": "rahul", "type": "text", "zh": "差不多就是 Inspect 和 Glass 这两个工具，我们尽量把事情保持简单。Inspect 更偏工程。补充一点：很多工程师刚到 Ramp 时，甚至不必再搭开发环境，因为都在 Inspect 里跑。"}, {"start_sec": 2746, "section_id": "s9", "speaker_id": "gergely", "type": "text", "zh": "这点也很重要。"}, {"start_sec": 2748, "section_id": "s9", "speaker_id": "rahul", "type": "text", "zh": "对，全都在 Inspect 里跑。到现在，每个仓库都有一个文件，写明沙箱和容器里需要跑的那组命令。Ramp 的工程师会拿到一台笔记本，但只要他们想，也可以随时拥有几百个 Inspect 会话，而且拉起速度很快。很多人的用法是先大量提问。我用 Inspect 时，几乎总是从非常宽的提示开始；只有当我清楚自己要改什么时，才会从那一类会话起步。更多时候是在问：某件事我们现在做得怎么样，再多讲讲，为什么不是另一种样子。这是了解代码库不同部分的好方法，对新人应该也很有用。"}, {"start_sec": 2791, "section_id": "s9", "speaker_id": "veeral", "type": "text", "zh": "我觉得主要限制其实就是你有多好奇、能动性有多高。拉胡尔这样做过，我也做过：代码库里有些区域我们并不熟，但只要让 Inspect 解释这段代码、解释某块数据、或解释为什么会有这个缺陷就行。你的好奇心，以及你愿不愿意去问 Inspect，才是主要限制。"}, {"start_sec": 2814, "section_id": "s9", "speaker_id": "gergely", "type": "text", "zh": "然后开发者显然会同时跑多个 Inspect 会话，五个、十个，甚至更多，因人而异。但现在这已经是常事了，你不会再只单线程工作，对吧？"}, {"start_sec": 2826, "section_id": "s9", "speaker_id": "rahul", "type": "text", "zh": "对。我们也希望启动一个智能体的门槛非常低。在本地拉起智能体，有一定的启动能量：你要占用屏幕或内存，还得盯着它，笔记本也不能合上；想回家的话，你没法直接合上盖子，其中有一层管理成本。很多时候我走在街上突然想到要跟进某件事，就会很快对着 Inspect 口述一段提示，通常过几小时再看，它已经跑了很久。有时它会自己分支出几十个甚至上百个子智能体，做掉大量工作。我曾在一条 Slack 消息里贴过大概 20 个、30 个拉取请求，因为 Inspect 把活分了出去。当某项改动需要映射到整个代码库，比如升级一类事情时，审查会容易得多。"}, {"start_sec": 2879, "section_id": "s9", "speaker_id": "gergely", "type": "text", "zh": "我在 Inspect 里把东西做出来、准备合并之后，代码审查怎么做？这件事又怎么变了？我相信 Ramp 在人工智能出现之前，也会有导师或团队里的审查人，但那种方式现在大概已经无法扩展了。"}, {"start_sec": 2896, "section_id": "s9", "speaker_id": "rahul", "type": "text", "zh": "我们做了一系列自动化。Inspect 在内部的一个很大优点是：大多数会话其实是自动化，并不是人在提示。我们有一个 Inspect 接口，和人用的界面非常像：你送进一段提示，可以指定要跑的仓库，也可以设定模型。内部的代码审查器也是建在这个 Inspect 接口上的。"}, {"start_sec": 2920, "section_id": "s9", "speaker_id": "rahul", "type": "text", "zh": "它会拉起一个全新会话，沙箱里是同一份代码。很多时候审查器不满足于只读代码，可能还想跑一些测试，我们也给了它这个能力。这还让我们可以把仓库的环境准备收拢到一处：我们花了很多时间，让运行和测试尽快完成，代码也尽量新，如果不是最新提交，也是非常近的 git 检出。主分支上会落下很多提交，所以沙箱启动时我们尽量贴近主分支。这里的权衡还是延迟：要么启动很快但稍稍落后，要么精确落在最新的主分支提交上但启动稍慢。我们选择了更快的启动。内部审查器用的也是前沿模型。"}, {"start_sec": 2970, "section_id": "s9", "speaker_id": "rahul", "type": "text", "zh": "你还可以想象一个滑杆：希望审查器有多挑剔、有多彻底。举个极端例子，如果想让进入生产的每一个拉取请求都测试得极其充分、几乎可以肯定完全正确，我们大概得在单次拉取请求的推理上花好几万美元，因为每多花一美元、多采样一些词元，也许能抓住某个极端情况。那当然太极端了，我们会优化到一个更切实的点。"}, {"start_sec": 2997, "section_id": "s9", "speaker_id": "rahul", "type": "text", "zh": "我们有子智能体，也试验过不同提供商的各种模型、并行的子智能体，也许再加上辩论。原来的 Inspect 会话和审查器通常会有某种辩论：审查器在上面留评论，原来的智能体可以选择解决这些评论并说明原因，或者处理它们并说明已经处理了。所以两个 Inspect 会话之间常常有一场「共舞」，而且这也是自动化的。审查在人把拉取请求标成可以推进之后启动，然后辩论开始；改动越大、有多少子智能体决定「抗议」，这个过程也可能持续好几小时。"}, {"start_sec": 3045, "section_id": "s9", "speaker_id": "gergely", "type": "text", "zh": "子智能体在抗议。"}, {"start_sec": 3046, "section_id": "s9", "speaker_id": "rahul", "type": "text", "zh": "没错。时间久了，它们最终会达到某种两边都满意的均衡。到了这个时候，有时还会有第三个 Inspect 会话来决定：这些代码是否可以在没有额外人工盖章的情况下合进去。"}, {"start_sec": 3062, "section_id": "s9", "speaker_id": "gergely", "type": "text", "zh": "这个叫做盖章搭档（Stamp Buddy），对吧？"}, {"start_sec": 3064, "section_id": "s9", "speaker_id": "rahul", "type": "text", "zh": "对。我们把它们叫做审查搭档（Review Buddy）和盖章搭档，因为它们都是主 Inspect 会话的搭档。但它们其实都是同一套基础设施的克隆。这种结构很棒，因为这些自动化很多时候只是原先那个 Inspect 智能体换了一身衣服。"}, {"start_sec": 3081, "section_id": "s10", "speaker_id": "gergely", "type": "text", "zh": "能谈谈值班辅助吗？代码被批准之后——无论是人批准，因为智能体认为需要人来看，还是盖章搭档认为风险高；或者盖章搭档说风险低、可以过——它就会发出去。希望一切顺利，但偶尔还是会有事故。我了解到你们有一个叫值班助手的机器人，想必也跑在 Laminar 上，并在某种程度上用到 Inspect。值班助手做什么？"}, {"start_sec": 3106, "section_id": "s10", "speaker_id": "veeral", "type": "text", "zh": "值班助手要更早一些，大概是在我们做 Inspect 的同时做的，更像一个垂直智能体，并没有用 Inspect 接口。我其实觉得它现在仍是在沙箱里跑克劳德编程。主要差别是，它在权限上会更细一点，因为值班通常需要更详细的访问。我们对 Inspect 究竟有哪些权限一直比较谨慎：读权限给得不少，写权限则非常小心。所以值班助手在这个意义上更垂直一些。"}, {"start_sec": 3141, "section_id": "s10", "speaker_id": "gergely", "type": "text", "zh": "接下来一定会发生、而且我相信已经发生过的是：越来越多推出去的代码是人工智能生成或辅助的，最后是人工智能写的，工程师签字，但他们未必通读全部代码，只看一部分。有些故障回溯起来，根因会是一次人工智能生成的改动。以前遇到这种情况，事后复盘怎么做？人工智能出现之前比较清楚：我们会看是哪位工程师写的，而且一向是无责复盘，不会说是你的错，但会问当时的上下文，看缺了哪些检查。现在如果是人工智能生成的，你其实没有人可问，也知道这个模型没法对那件事做推理。这类新的故障，尤其是根因调查，你们怎么处理？"}, {"start_sec": 3192, "section_id": "s10", "speaker_id": "veeral", "type": "text", "zh": "说到底，还是工程师在合并这些改动。即使盖章搭档批准了，也仍有一位工程师在点击合并进主分支，所以我们仍然会让人对这件事负责。但有一点很重要：我们也会想，怎样让系统更稳健。即使出了故障，怎样加上正确的护栏？也许这个缺陷的爆炸半径本来不该那么大。"}, {"start_sec": 3221, "section_id": "s10", "speaker_id": "veeral", "type": "text", "zh": "我们想得很多的，是怎样让代码库更有韧性。一个简单的例子：你引入一个由人工智能帮你实现的新功能，大概应该先做功能开关，先给自己开启、先内部试用，再推向比如说 8 万名客户。事情不是「有缺陷」和「没有缺陷」那么黑白，你可以限制爆炸半径，也按功能风险来处理。比如我发一条用大语言模型生成的提示去做的短信，风险也许更低；而和银行合作伙伴相关的风险或承销流程，还有法律合同在，就不能同样看待。我们会按敏感程度区别对待。"}, {"start_sec": 3267, "section_id": "s10", "speaker_id": "rahul", "type": "text", "zh": "代码库里也有些部分，我们不允许盖章搭档去批准。"}, {"start_sec": 3272, "section_id": "s10", "speaker_id": "veeral", "type": "text", "zh": "这在很大程度上取决于团队。"}, {"start_sec": 3273, "section_id": "s10", "speaker_id": "rahul", "type": "text", "zh": "我们有一条硬线。还是那套：Inspect 写最初的代码，再拉起审查和盖章会话。我们还有第四种：代码进入生产、已经在跑之后，通常会有一个部署后监控的 Inspect 会话。"}, {"start_sec": 3290, "section_id": "s10", "speaker_id": "gergely", "type": "text", "zh": "嗯。"}, {"start_sec": 3291, "section_id": "s10", "speaker_id": "rahul", "type": "text", "zh": "确保自己合并的代码在工作，本来通常是工程师的责任，他们也许得去看日志，确认没出问题、代码路径在正确运行。我们用一个 Inspect 会话把这部分也自动化了。它把负担从你身上卸下来：出问题会找你，也会自动回滚。这样压力更小，你也可以稍稍走快一点。"}, {"start_sec": 3311, "section_id": "s10", "speaker_id": "gergely", "type": "text", "zh": "我听到的是，回头看事后复盘，其实和人工智能出现之前没有本质不同。即使当时是工程师写的，在做无责复盘的地方，你也不会责怪工程师，而会问：哪些系统本可以拦住它？缓解时间为什么这么长？能加哪些自动化和护栏？听起来这部分出人意料地相似。好的工程实践仍然重要。"}, {"start_sec": 3339, "section_id": "s10", "speaker_id": "rahul", "type": "text", "zh": "对。我们已经非常接近把整个环路闭上。现在有一些项目，是希望对某一类拉取请求，模型能够自己把它们送进生产，我们也在用各种方式试验护栏。接下来几个月会看到结果如何。我们很期待在某些类别的问题上把环路闭上。"}, {"start_sec": 3363, "section_id": "s10", "speaker_id": "gergely", "type": "text", "zh": "你们内部开发者还在用、但我们还没提到的，还有哪些工具？"}, {"start_sec": 3368, "section_id": "s10", "speaker_id": "rahul", "type": "text", "zh": "我们内部有一个叫 Testo 的工具，是用来测前端改动的浏览器智能体。它很有用，因为后端改动通常靠集成测试或单元测试，就能告诉你代码是不是按正确方式在跑。"}, {"start_sec": 3384, "section_id": "s10", "speaker_id": "gergely", "type": "text", "zh": "对。"}, {"start_sec": 3385, "section_id": "s10", "speaker_id": "rahul", "type": "text", "zh": "但前端通常得看见它长什么样，这往往决定你要不要合并这个拉取请求。我们很想把这一环也闭上。所有这些的目标都是：当 Inspect 给出一个拉取请求时，模型和套件已经做完了一切能做的，好让批准变得尽可能容易。它已经跑过每一项检查、每一个单元测试，也截过每一张该截的图，人再要补充的，通常只是风格一类的事情，而我们也会尽量把这些吸收进去。"}, {"start_sec": 3420, "section_id": "s10", "speaker_id": "rahul", "type": "text", "zh": "前端这边，我们准备了 Ramp 的演示实例。前端智能体在代码写完后会部署上去，真的在 React 应用里点来点去，截下改前改后的屏幕，并附到拉取请求上。这就是 Testo 做的事。所以几乎每一个合进主分支的前端拉取请求，你都能看到前后对比。很多时候还有标注，会用箭头或红框标出改动到底在哪、看起来如何。"}, {"start_sec": 3455, "section_id": "s10", "speaker_id": "rahul", "type": "text", "zh": "我们还往前走了一步，像后端那样，从各种触发条件做自动化。比如说，观测系统冒出问题或错误时，会自动拉起 Inspect 会话并给出修复的拉取请求。与之类似，当净推荐值（NPS）调查或客户支持工单进来说某个界面或流程坏了，或者有样式问题，也会自动拉起 Inspect 会话去做改动，再把代码发给人。但问题在于：你也许是一名前端工程师，正在过自己的一天，突然收到 Inspect 发来的拉取请求和一张截图，信息往往不够你真正理解发生了什么。所以我们会让 Inspect 再生成一整段视频。"}, {"start_sec": 3493, "section_id": "s10", "speaker_id": "gergely", "type": "text", "zh": "哦。也是人工智能做的？哇。"}, {"start_sec": 3496, "section_id": "s10", "speaker_id": "rahul", "type": "text", "zh": "对。它会先说「改前是这个问题」：用户点这个按钮然后出错，或者双击会怎样，或者这张表单有故障，比如滚动抖动或卡顿。它会把这件事演示出来，因为在做计算机使用时，我们也会录下沙箱里的 Chrome 浏览器。然后用很好的文本转语音接口，让模型把旁白叠上去，既解释正在发生什么，也解释改后如何。还是为了给工程师尽量多的信息，让他们负担很低：觉得说得通，就可以发出去。"}, {"start_sec": 3532, "section_id": "s10", "speaker_id": "gergely", "type": "text", "zh": "我觉得这已经比我们以前有的更好。我还记得，前端拉取请求在人工智能出现之前，好的做法是附上前后对比图，但不是每个人都会做；一旦做了，你会觉得太好了，我现在能看见了。作为审查人，你本来也不会把整套代码跑起来再自己点一遍。而我能数得过来自己看过视频的次数，大概就那么一两次、三次，还是工程师特地去录的，而且往往只有改后，从来没有改前，更不要说标注。那种东西几乎不存在，因为太费工夫，开发者也不是做标注和做视频的专家。现在却可以让智能体来做，当然会多一点成本，但给人反馈的门槛一下子被抬到了完全不同的高度。真是哇。"}, {"start_sec": 3588, "section_id": "s10", "speaker_id": "rahul", "type": "text", "zh": "是的，而且很高兴看到，靠这套自动化我们已经合并了几百个拉取请求。前端团队用起来非常顺。"}, {"start_sec": 3594, "section_id": "s10", "speaker_id": "gergely", "type": "text", "zh": "我并不意外，现在你们可以有把握得多。"}, {"start_sec": 3597, "section_id": "s10", "speaker_id": "rahul", "type": "text", "zh": "对。这里一个具体的问题是：当会话不是人提示的，触发来自某个自动化服务时，公司里没有人拥有「为什么会拉起这个拉取请求」的上下文。视频很能补上这个缺口，先让你相信问题存在，再让你相信问题已经被修掉。视频在这两头都很有帮助。"}, {"start_sec": 3620, "section_id": "s11", "speaker_id": "gergely", "type": "text", "zh": "开发者工具我们谈过了。那你们还做了哪些不只工程师在用、在全公司广泛使用的工具？"}, {"start_sec": 3629, "section_id": "s11", "speaker_id": "rahul", "type": "text", "zh": "Glass 是很大的一块。它是我们内部的公司级套件。"}, {"start_sec": 3633, "section_id": "s11", "speaker_id": "gergely", "type": "text", "zh": "它是内部的，但现在也在对外开放。"}, {"start_sec": 3635, "section_id": "s11", "speaker_id": "rahul", "type": "text", "zh": "对。它一开始是内部的，就像你说的，我们几周前已经向外界发布了，非常希望把它带出去。做的时候，我们想要一个能接到公司全部数据的东西。我们是一家中型公司，有访问权限要求，希望认真对待每个人有哪些权限，也想要定制界面，接到所有内部组件。我们找不到完全符合需求的工具，就自己做了。时间久了，团队里很多人非常喜欢它。"}, {"start_sec": 3666, "section_id": "s11", "speaker_id": "gergely", "type": "text", "zh": "再多讲讲 Glass 是什么。我去纽约拜访 Ramp 时，做这个的团队给我看过。我的一句话概括是——你可以纠正或补充细微之处——它有点像内部版的 Lovable：你可以提示出跑在内部基础设施上的应用。我看到的不是演示，而是真实应用：好像是市场或会计的同事做了一个很特别的客户关系系统，里面那些字段对我毫无意义，但对那个人和他们的团队非常有用，工作轻松了很多，而且可以分享。这些应用活在内部网站上，并不面向外部，至少我看到的都是内部的，并且能访问 Ramp 的数据库。非技术人员可以说「我要这个、我要那个，请拼起来」。那套界面对我来说信息多到几乎压过来：我完全想象不到谁会需要这个，但他们显然需要。而且它仍然是自助的，开发者大概不会去做，因为它太细、太小，可能只服务一个人或一个小组。这是我对 Glass 的印象。有多准确，后来又演变成什么样了？"}, {"start_sec": 3740, "section_id": "s11", "speaker_id": "rahul", "type": "text", "zh": "确实有这部分。Glass 像一位同事，它接到公司拥有的一切，比如 Slack、Notion 和 Gmail。也许你正在跟一张支持工单，刚结束一通销售电话，或想写一段文案。能够在 Slack、Notion、Gmail、Salesforce 和 Zendesk 里把上下文走一遍，帮助很大。所以我们把它优化成几乎每位员工都有的私人助理，同时又非常强调多人协作：你可以把这些会话发给别人，也可以在项目里一起做，工作发生在同一个地方，很多知识会在会话之间共享。我们希望它成为公司的「大脑同事」，先给自己用，现在再带给外界。"}, {"start_sec": 3785, "section_id": "s11", "speaker_id": "rahul", "type": "text", "zh": "这种体验的一部分，是能够做内部应用并在内部托管。它可以拉起 HTML 页面，这些页面也能访问 Glass 自身能访问的一些数据。我们在架构上让数据通过工具调用拉取，应用要访问这些数据、比如在看板上展示更新后的数字时，用的也是同一套访问权限。"}, {"start_sec": 3810, "section_id": "s11", "speaker_id": "gergely", "type": "text", "zh": "所以这种用来做内部应用的内部平台，只是子集。它也能做这个，但主要部分是它接上了所有工具，拥有你的上下文，把事情做得更容易。"}, {"start_sec": 3823, "section_id": "s11", "speaker_id": "veeral", "type": "text", "zh": "对。好处在于它是多人的、云优先的，建在 Laminar 上，接到你所有的工具，这些会叠加在一起。它与模型无关，也建在雷（Ray）框架上。"}, {"start_sec": 3834, "section_id": "s11", "speaker_id": "rahul", "type": "text", "zh": "它也很主动。你刚结束一通销售电话，它通常会结合你的日历、邮件和 Salesforce，弄清刚才发生了什么。它还接到了 Gong，所以知道电话里谈了什么。"}, {"start_sec": 3845, "section_id": "s11", "speaker_id": "gergely", "type": "text", "zh": "Gong 是什么？"}, {"start_sec": 3846, "section_id": "s11", "speaker_id": "rahul", "type": "text", "zh": "Gong 是我们用来衡量并录制 Zoom 通话的服务。我们大多数通话都会被录下来，用于培训等。所以它通常知道会上发生了什么，会帮你管理：也许提醒你发跟进，也许你还有一条 Slack 消息没回。Glass 承担了我在工作中很多个人事务：当我需要审查一个拉取请求、或提醒团队时，凡是需要定期做的事，我都会告诉 Glass，它会在某个日期提醒我。非常像一位主动的私人助理。"}, {"start_sec": 3882, "section_id": "s11", "speaker_id": "gergely", "type": "text", "zh": "你们有 Inspect，有 Laminar，现在还有 Glass。产品经理、设计师和非技术人员显然已经在做东西了。他们会把代码送到生产环境吗，还是这仍然由工程师来做？比如说你在旗舰产品里发现一个缺陷，大概会和 Inspect 谈，Inspect 会提出一个拉取请求，但最终问责是在开发者或软件工程师身上，由他们真正发出去吗？还是已经有产品经理、设计师或其他并非科班工程师的人，借助这些工具就可以直接合并？"}, {"start_sec": 3920, "section_id": "s11", "speaker_id": "veeral", "type": "text", "zh": "我们觉得模型已经很聪明，而且还在变强。所以很多时候，当有人带着一件该修的事进来，通常更好的方式是带着一个拉取请求来，而不是只说「有东西坏了」。反正对方也多半会把问题交给 Inspect，再拿到一个拉取请求。我们鼓励全公司而不只是工程师、每个职能的人进来时都说：我遇到了这个问题，客户是这样说的，Inspect 也给我做了这个拉取请求。"}, {"start_sec": 3949, "section_id": "s11", "speaker_id": "veeral", "type": "text", "zh": "至于会不会合进去，取决于团队。团队是负责人，因为他们要对体验、代码和可用性负责，会帮忙把那些代码合进去。有时那不是正确做法，他们也可以接管这个 Inspect 会话。Inspect 是支持多人的，这一点很好，能省一点时间。"}, {"start_sec": 3965, "section_id": "s11", "speaker_id": "gergely", "type": "text", "zh": "接管也很容易。"}, {"start_sec": 3967, "section_id": "s11", "speaker_id": "veeral", "type": "text", "zh": "对，而且完全透明。人们会把 Inspect 链接发到公开的 Slack 频道里，我能准确看到拉胡尔或其他团队的人在提示什么，并替他们接管。也许那不是正确路径，也许有更简单的办法。我发现，整个公司把提示写得更好的最佳方式，就是看别人怎么提示他们的 Inspect 智能体。就像拉胡尔说的，最终还是团队会合并这些代码改动，它们也许来自销售、市场、产品经理或设计师，但合进去的是该团队的工程师。"}, {"start_sec": 3999, "section_id": "s11", "speaker_id": "gergely", "type": "text", "zh": "我想谈工程文化，其实你们已经碰到了，就是透明的重要性。我听托马斯·多姆克（Thomas Dohmke）说过，他认为一个代码库里的所有聊天会话都应该公开；如果不是这样，开发者往往会有抵触，觉得历史还是想留作私有。听起来你们非常相信透明会有帮助。它到底怎么帮到你们？刚开始做的时候，大家第一反应是什么？提交说明一向是公开的，但「我是怎么走到这一步的」以前更像是自己的事，我相信一开始多少会有这种感觉。"}, {"start_sec": 4041, "section_id": "s11", "speaker_id": "veeral", "type": "text", "zh": "默认确实是公开的。你当然也可以开私有会话，比如在查一个客户问题，或涉及比较敏感的财务信息；但默认状态是公开的。大多数团队还有自己的 Slack 频道，比如支出团队在用人工智能、应用人工智能团队在用、会计在用、产品市场或产品经理在用。我们发现这是一个很好的地方，可以主动让人看到你还在做什么。当人们能做的事变多时，沟通和协调反而更重要，而 Slack 很适合这件事，对机器人和 Slack 应用也很友好。所以我默认的很多提示，就是在 Slack 里完成的。别人也许不一样，但我们觉得这很重要。"}, {"start_sec": 4086, "section_id": "s11", "speaker_id": "veeral", "type": "text", "zh": "当然仍需要护栏，有些东西你想藏起来，也可以创建私有的 Inspect 会话和项目。我觉得很多事情其实和 Ramp 很早的时候没有本质不同：我们的 Notion 文档在内部相当公开，谷歌文档、董事会纪要等也是如此。我们总体上是一家比较透明的公司，这自然就延伸到 Inspect 和编码会话也公开。人们彼此学习、让人工智能在公司里扩散，由此带来的改进和好处，比我们预想的还要好。"}, {"start_sec": 4130, "section_id": "s11", "speaker_id": "gergely", "type": "text", "zh": "Ramp 有个有意思的地方：你们没有正式的工程经理头衔。这是怎么形成的？你们肯定还是有工程领导者或技术负责人之类的角色，对吧？"}, {"start_sec": 4141, "section_id": "s11", "speaker_id": "veeral", "type": "text", "zh": "当然有。听起来也许有点疯，但我们一直认为，工程师和工程经理都应该会写代码。有一段时间这还有争议，那时确实存在不会写代码的工程经理。"}, {"start_sec": 4152, "section_id": "s11", "speaker_id": "gergely", "type": "text", "zh": "有过那么一段时间，但现在不再是了。"}, {"start_sec": 4154, "section_id": "s11", "speaker_id": "veeral", "type": "text", "zh": "问题是：你怎么信任那样的人来做你的经理？所以我们非常明确地期待，Ramp 的每个人都会写代码；更资深的人当然还要带领、管理和辅导团队里更初级的人。但默认预期是每个人都能写代码。现在有了 Inspect，这件事更容易了。如果你在带一支工程师团队，发现了坏掉的东西，当然可以分派给团队里的某个人；但作为工程经理，你也可以用 Inspect，先把团队的工作推进到大概 90% 或 95%。我们觉得这非常重要。我们很偏向这种「边打边教」的球员兼教练模式：工程经理或团队领导者也许会承担某件事的策略，同时其他工程师也在贡献，彼此协作。"}, {"start_sec": 4207, "section_id": "s11", "speaker_id": "gergely", "type": "text", "zh": "我感觉现在是不是每个人都会推到生产环境？无论你是不是负责人，那种「你到底该不该写代码」的争论，在 Ramp 似乎从来就不曾存在：工程师一直都在贡献，人工智能出现之前也是，现在只是更容易了。"}, {"start_sec": 4226, "section_id": "s11", "speaker_id": "veeral", "type": "text", "zh": "完全是这样。"}, {"start_sec": 4227, "section_id": "s12", "speaker_id": "gergely", "type": "text", "zh": "招聘又发生了怎样的变化？"}, {"start_sec": 4228, "section_id": "s12", "speaker_id": "veeral", "type": "text", "zh": "变化其实很多。我们试过不同类型的编程面试，做过人工智能编程面试，也做过更像带回家的项目，来来回回调整过。我仍然觉得，我们以前看重的那些特质——高所有权、能动性、好奇心、能从第一性原理去想——现在更加重要。测试这些特质的方式可以不同。我不会说我们已经找到了完美方案，我觉得业界也还没有谁找到。"}, {"start_sec": 4258, "section_id": "s12", "speaker_id": "veeral", "type": "text", "zh": "我们会保持开放，去找最能看清一个人能力的办法。有时是给他一道编程题，看他现场做；有时是看他们的 GitHub 仓库、个人项目，或他们写过的技术论文、博客。我觉得没有放之四海而皆准的做法。我们也从来不太喜欢 LeetCode 那种面试，而且越来越把编程面试做成更接近日常工作的样子。面试里显然可以使用 ChatGPT 和你的编码工具。我们要找的工程师，那些偏定性的特质并没有变。"}, {"start_sec": 4306, "section_id": "s12", "speaker_id": "gergely", "type": "text", "zh": "这很有意思，因为我和安思罗皮克的人在节目里也聊过。他们确认，安思罗皮克已经在全公司逐步取消编程面试。不是某一天突然停掉，而是他们发现信号越来越弱，弱到即使有人编程面试考砸了，他们仍可能发录用，因为那人显然已经有一阵子没手写代码了，而他们能从别处拿到信号。他们现在设计的面试，是让你和人工智能一起工作，比如对着人工智能生成的计划做事，或审查人工智能生成的代码。这些都在引进。对他们来说，信号已经弱到接近零，所以干脆拿掉了。听起来你们还没完全走到那一步，但也在弄清「信号」到底意味着什么。"}, {"start_sec": 4355, "section_id": "s12", "speaker_id": "rahul", "type": "text", "zh": "对我们来说也很像。很多时候编程面试只是获取信号的一种方式，并不意味着你没把那道题做对，就不会拿到 offer。我们也在做类似的校准。很大一部分是权衡和推理。我们几乎是在这里和模型争辩，这差不多就是我们现在的工作。模型越来越聪明，你必须知道得足够多，才能在真正要紧的地方推回去，指出它们错在哪里。我们要找的也包括这种品味和判断力。"}, {"start_sec": 4391, "section_id": "s12", "speaker_id": "gergely", "type": "text", "zh": "你们的招聘节奏放慢了吗？百分比上看，人工智能出现之后，增长速度是否比以前慢，还是没有太大变化，仍按以前的速度在增长？"}, {"start_sec": 4404, "section_id": "s12", "speaker_id": "rahul", "type": "text", "zh": "我不认为我们在以任何方式加速招聘。我们一直在找出色的人，找到真正优秀的人，当然希望一起工作。我们一向比较挑剔，最近也是。归根结底，模型在内部创造了很多能力，你希望来的人通常比模型更强，或者能够推动模型、以正确的方式去使用它们。我们一直非常挑剔，现在仍是如此。"}, {"start_sec": 4435, "section_id": "s12", "speaker_id": "gergely", "type": "text", "zh": "这对早期职业、经验还不多的人意味着什么？听起来你们更在找更有经验的人。人工智能实验室也是这样，安思罗皮克也和我说过、也写过：他们明确在放慢，甚至可能停止招聘初级人员。你们怎么看这部分？我觉得这很棘手：你几乎已经答了一半，说需要有经验、能挑战模型的人，而这种经验通常不会来自一个刚起步、或还没有职业经验的人。"}, {"start_sec": 4471, "section_id": "s12", "speaker_id": "rahul", "type": "text", "zh": "我觉得我们仍然能找到具备良好判断力的初级同事，这种判断力来自他们自己的经历。年龄通常并不能预测一个人有多有经验，有些人起步非常早，我们都是很早开始的，Ramp 早期团队里很多人也是。另一件事是，模型本身也非常擅长教你。一个能动性足够高的人，只要愿意自己去搞懂，就可以反过来质疑模型。当模型对你说必须做甲乙丙，如果你愿意吃那种苦，去理解它在讲什么，好讲给别人听，这通常就会转化成一种能力：对模型说，这部分我不太明白，你再讲讲。模型往往就会说：等一下，你是对的，这样确实说不通。我很主张人们用模型去学习、去理解自己以前没碰过的代码，这会帮助他们真正弄懂。"}, {"start_sec": 4527, "section_id": "s12", "speaker_id": "gergely", "type": "text", "zh": "听起来你们真正要找的是能动性和判断力。即使你还在上大学，如果这几年一直在边上做事、一直在做、把项目做出来，你也有时间去练。我节目里邀请过彼得·马蒂斯（Peter Mattis），他大学期间就做出了东西，后来还做了 GTK+，那是远远早于人工智能的年代。当然不是每个人都会这样，很多人只完成课业，但这类人一直存在，他们有能动性、好奇心，以及把东西做出来的驱动力。时间也是因素，但在大学里也许就能发现。所以这件事也许并没有变那么多：和以前一样，大多数人并没有这样做。也许这也是给早期职业和在校学生的建议：开始去做，因为学校肯定不会教这个。"}, {"start_sec": 4580, "section_id": "s12", "speaker_id": "rahul", "type": "text", "zh": "没错。现在如果你在上大学，学习其实容易得多，因为手头就有非常好的老师。坐下来和模型争辩，在理解还不完整的地方去推它，这件事很难，但你真的可以更快地成长为很好的工程师。以前也许要十年经验才能走到那一步，现在可能几年就能做到，因为你有这些老师。"}, {"start_sec": 4605, "section_id": "s12", "speaker_id": "gergely", "type": "text", "zh": "你们如何衡量工程和团队效率？这件事在人工智能出现之前就很难。以前你还有一些信号：比如一位工程师一两周都没有开拉取请求，你大概会去问问发生了什么；代码行数这类指标并不好，但如果你看到有人做了大量代码审查、留了很多评论、花了很多时间，通常说明他们是团队型玩家，或者是那种编码机器——Meta 甚至还有过类似的分类。代码和代码审查多少能给你一些关于迭代速度的数据和感觉。现在在我看来，这些似乎有点失灵了。你们怎样看待这位工程师、这支团队有多高效？"}, {"start_sec": 4652, "section_id": "s12", "speaker_id": "veeral", "type": "text", "zh": "我们当然可以追踪拉取请求数量和代码行数，但关于工程表现的很多讨论，其实是在问：这次改动对客户的影响是什么，对业务的影响是什么。这并不是说清理技术债、做性能或其他事不重要，而是要紧紧锚定：这个团队的目标是什么，他们如何为这些目标做了贡献。就像拉胡尔说的，Ramp 的大多数管理者都非常深入自己直接下属正在做的事、正在贡献什么。所以如果一位工程师一周没有在往外写代码，也许是因为在处理一次很严重的事故，也许是在规划下一个项目，或在参加客户通话、把下一个项目想清楚。代码审查和拉取请求只是一种信号，最好的管理者会把它就看成信号，再结合一对一、跨职能反馈形成自己的判断。这些并不会消失。我们尽量用更完整的视角来看。"}, {"start_sec": 4723, "section_id": "s12", "speaker_id": "gergely", "type": "text", "zh": "你们把很多产品对外化了：先是 Inspect，然后是 Router，再是 Glass。把它们做成外部可用，涉及哪些工作？现在已经有外部客户了吗？我还在优步（Uber）的时候，也总有人谈要不要把内部的一些东西开放出去，最后从未发生，理由往往是会分散焦点：你要做很多别的事，要做客户支持，也许还要重新定位这些产品。从只有一个内部客户，变成面向整个世界，中间大概有一堆事情。业务上和工程上，都有哪些挑战？"}, {"start_sec": 4765, "section_id": "s12", "speaker_id": "rahul", "type": "text", "zh": "这些年我们还做了不少别的东西，后来决定不对外。但我们觉得这些工具非常出色，是把它们带给世界的好机会。我们确实先把这些工具在内部独占使用了好几个月，才做出这个决定。我们清楚其中的权衡，但觉得值得，也很期待人们去用。我们不得不把很多模式重新架构，因为就像你说的，可用性、安全和可靠性的标准都不一样。为了把这些能力带进产品，我们做了大量工作。我觉得它会是现有能力的延伸，这些工具本身就很好，值得去做。我们正处在一个不寻常的时期，大语言模型已经在这里，把这「最后一公里」的工具做出来，能给公司带来很多生产力。"}, {"start_sec": 4820, "section_id": "s12", "speaker_id": "gergely", "type": "text", "zh": "先不说对外，你们一开始为什么要自建？这又回到经典的「自建还是外买」：当这不是我的核心业务时，我是向供应商买，还是自己做、然后还得维护？我问的不只是你们现在对外的 Inspect、Glass 和 Router，也包括所有其他工具。看起来你们总是会走到「那就自己做」。"}, {"start_sec": 4848, "section_id": "s12", "speaker_id": "rahul", "type": "text", "zh": "我觉得我们在很多方面可能只是走在曲线前面。到市场上去看，往往找不到完全满足我们需求的工具：因为我们稍稍超前，也许在找一个能跑整个代码库的编码智能体——我们的代码库很大，服务也很多——或一个符合我们场景的路由器，或一个能跨平台运行的托管智能体服务，或一个能协作、并能在有不同访问要求的企业里工作的同事式产品。几乎总是因为我们稍早一点，没有恰好想要的那种产品，于是就自己做。我们正处在大语言模型带来巨大生产力提升的时期，为这样的工具再等几个月，成本非常高。与其坐等有东西冒出来，我们宁可自己做。"}, {"start_sec": 4902, "section_id": "s12", "speaker_id": "veeral", "type": "text", "zh": "这也让你能做得更定制。我们给这些工具加过一些很具体的功能，换作另一种世界，可能得等供应商去实现；现在的摩擦几乎就是：一个足够有能动性的人去问 Inspect，能不能把这个做成一个选项。以前你可能被供应商、合同或追加销售挡住，现在内部软件要定制、要更灵活，变得有力得多。"}, {"start_sec": 4939, "section_id": "s12", "speaker_id": "gergely", "type": "text", "zh": "而且我们还没细说，工程师用人工智能做东西，本身也越来越强，这既意味着——"}, {"start_sec": 4945, "section_id": "s12", "speaker_id": "rahul", "type": "text", "zh": "维护这些工具也更容易。"}, {"start_sec": 4947, "section_id": "s12", "speaker_id": "gergely", "type": "text", "zh": "而且自私地讲，作为工程师，这是一项很有价值的技能，你会更被需要。我现在说的其实有点「对 Ramp 不利」：你以后也会更好找工作，因为人人都想要这种能力。反过来，你也不必那么依赖把工程师从零训练起来——顺便说，这种培训其实也并不存在——或去买供应商的方案，因为如果你的专长已经超过供应商，你已经自己做成了。于是你甚至可能把人招得更好，因为你更能评估「这对他们意味着什么」；你也许不必再饥不择食地高薪去抢一名出色的人工智能工程师，因为你这儿已经有不少了。"}, {"start_sec": 4991, "section_id": "s12", "speaker_id": "rahul", "type": "text", "zh": "对，就像你说的，这给人们创造了很好的训练场。我们是边做边学，有越多机会去建这些东西，就学得越多。前面谈到的那些关于套件的权衡，我们是因为几乎犯过构建套件时所有可能的错、把各种排列都试过，才终于落到比较对的那一个。过程里有大量试错。"}, {"start_sec": 5015, "section_id": "s12", "speaker_id": "gergely", "type": "text", "zh": "而且作为工程师，把东西做出来本身就有乐趣。我还在想，做内部开发工具的风险，也许比直接交给客户要低一些。即使几年后可能被替换，你也得到了怎么做这件事的肌肉记忆。再到真正面向客户的功能时，你反而会更克制，不会在不需要的地方堆元件，因为你已经有过训练场。"}, {"start_sec": 5040, "section_id": "s12", "speaker_id": "rahul", "type": "text", "zh": "先为自己做，反馈环会更快。我们在 Inspect 或 Glass 上实现一样东西，如果不好，几十上百名工程师或员工会在几秒钟内告诉我们它不好。我们宁可先在自己身上试验，而不是先给外部客户。如果说有什么不同，我们对自己会更苛刻。如果把自己的标准定得很高，也能为其余客户做出很好的产品。"}, {"start_sec": 5070, "section_id": "s12", "speaker_id": "rahul", "type": "text", "zh": "而且赌注也很高。作为一家公司，你愿意为生产力从 3 倍走到 4 倍付多少钱？那对业务来说是非常大的价值。如果能靠为业务做更定制的东西拿到这一点，也许完全值得。"}, {"start_sec": 5088, "section_id": "s12", "speaker_id": "gergely", "type": "text", "zh": "我必须问一句：Ramp 是不是正在变成一家开发者工具公司？你们起步是金融科技，但现在从 Inspect，到某种程度上的 Glass，再到 Router，这些主要是外部开发者或他们的智能体会用的工具。"}, {"start_sec": 5103, "section_id": "s12", "speaker_id": "rahul", "type": "text", "zh": "我们不会把自己装进一个框里，也很高兴把这些产品带到市场上。我们不想用任何一种公司类型来限定自己。这些东西先是为自己做的，内部非常受欢迎，我们也想把它们带出去。它们是为像我们这样希望快速行动的公司而做的，也满足一家企业在访问权限、大量数据、复杂代码库和很多服务上的要求。比如说 Inspect，能在沙箱里跑起整个 Ramp；我们当初用第三方编码智能体做不到这一点，现在恐怕也仍然很难。所以我们很期待把它带出去。"}, {"start_sec": 5146, "section_id": "s12", "speaker_id": "gergely", "type": "text", "zh": "回想一下，你们两位都做了相当长时间的工程师。过去一年、两年，自从有了人工智能智能体，软件工程师这份工作发生了什么变化？哪些很不一样，哪些没有变？"}, {"start_sec": 5159, "section_id": "s12", "speaker_id": "veeral", "type": "text", "zh": "我觉得每个人都在变成管理者，就像你之前说的。你总要决定，要不要把一件事分派出去。"}, {"start_sec": 5165, "section_id": "s12", "speaker_id": "gergely", "type": "text", "zh": "我要推一下：更像编排者，或者说是去掉管人那部分的管理者。"}, {"start_sec": 5169, "section_id": "s12", "speaker_id": "veeral", "type": "text", "zh": "对，管理智能体某种程度上也像管理人，因为你同样在给他们任务。但没错，我们是在编排，或者说在管理。"}, {"start_sec": 5177, "section_id": "s12", "speaker_id": "rahul", "type": "text", "zh": "每个人在任何时候都能用上一组集群智能体，我们希望他们确实拥有这一点，而不想让他们被一台电脑或自己的笔记本限制住。要说每个人都是管理者，前面还需要某种准备：你得先有能在公司上下文和代码库上运转的智能体。一旦走到那一步，我觉得每个人都要对最终结果负更多责，而对输入本身负得更少。智能体非常擅长产出代码，所以我们现在评估工程师，看的是结果，也许还有更广的影响，而不只是「你有没有把这个功能做出来」。"}, {"start_sec": 5215, "section_id": "s12", "speaker_id": "veeral", "type": "text", "zh": "对，工程师会有更多时间和客户谈，也许和设计同事谈，也许会把更多时间花在市场、产品支持或产品运营上。作为工程师，这一点确实变了。"}, {"start_sec": 5227, "section_id": "s12", "speaker_id": "gergely", "type": "text", "zh": "往前看，有什么有意思或让你们兴奋、想去解决的挑战？"}, {"start_sec": 5232, "section_id": "s12", "speaker_id": "veeral", "type": "text", "zh": "坦率说，我们已经和客户建立起很多信任。我们帮很多公司管钱，而这是一家公司最敏感的事情之一。有了这份信任，我们还能提供很多东西，刚才谈的这些生产力工具是很大一块。我觉得还能给客户省下更多时间和金钱，所以我们在积极想，怎样扩展现有产品，成为更深度整合的同事。编码领域已经发生了这种变化，所以我们才用大部分时间谈编码怎么变了；但公司里还有很多职能，包括财务领域，还没有完全跟上。我觉得模型在能力上已经到了，但信任还没有建立起来。我很兴奋的，就是这个信任问题：怎样让我们的产品更加可信，也更加人工智能化。"}, {"start_sec": 5291, "section_id": "s12", "speaker_id": "gergely", "type": "text", "zh": "你说的信任问题，是指开发者信任智能体或工具，还是任何用到带人工智能的东西的人，要信任那东西真的能用？"}, {"start_sec": 5301, "section_id": "s12", "speaker_id": "veeral", "type": "text", "zh": "是信任输出。比如对工程师，我们谈过那个有视频展示输出的例子，那就是下一层信任。怎样为其他角色做到这一点，无论是市场、销售还是客户体验？我觉得我们才刚碰到表面，后面会有很多令人兴奋的工作。"}, {"start_sec": 5322, "section_id": "s12", "speaker_id": "rahul", "type": "text", "zh": "我最近在想的一件事是：过去几年，智能和模型规模在持续扩展，通用大语言模型变得更好；与此几乎并行的，是一系列应用层的改进和抽象，把这些模型的好处带到了更多场景和更多人那里。举个例子，对话补全接口相对原来的补全接口是一次相当大的转变，因为它迫使人们用问答和助手的格式去想。在那之前，它更像是能帮你写完一段话、或写一首诗。"}, {"start_sec": 5356, "section_id": "s12", "speaker_id": "rahul", "type": "text", "zh": "后来又有了其他抽象，比如 JSON 模式，以及结构化输出，让人可以在上面做功能：也许你需要多个输出，也许需要一组对象和某种模式。大语言模型以前不一定总能把 JSON 写对，而这种约束会强制模式正确，也帮助人们用对的方式去想：我的功能有这样的非结构化输入，希望得到这种格式的输出。结构化输出让大语言模型走进了更多场景。模型上下文协议（MCP）也是一次很大的变化，它把「谁来做工具」拆开了：是第三方供应商、做智能体的人，还是使用者？角色被拆清楚之后，大语言模型迎来了一大批函数调用能力。"}, {"start_sec": 5407, "section_id": "s12", "speaker_id": "rahul", "type": "text", "zh": "技能（Skills）也很棒，这两样里技能是安思罗皮克做的，JSON 模式则是 OpenAI 先做的。技能之所以好，是因为提示应该可复用、可以分块，并能以各种方式组合，而且可以由不同的人来写。更近一些，杰夫（Jev）这种决策接口也很酷：它再次扩大了你可以把大语言模型塞进去的场景，还降低了延迟，并能复用输入缓存，因为一次前向传播就可以回答多个问题。杰夫能在同一段上下文上，同时给出多个决策的答案，这非常有意思。于是不禁要问：下一步是什么？还有没有能塑造大语言模型在产品里用法的抽象是我们缺少的，而且它们是不是其实很基本？"}, {"start_sec": 5451, "section_id": "s12", "speaker_id": "rahul", "type": "text", "zh": "比如说，我们内部的 Inspect 接口本身就是一种抽象，已经被大量自动化和人使用。我们在想，集群智能体还能做什么。一组智能体正确的抽象是什么？也许有某个清晰而简单的想法，一旦钉准，就能打开我们还没想到的新一类场景。"}, {"start_sec": 5477, "section_id": "s12", "speaker_id": "gergely", "type": "text", "zh": "我感觉你们既为已经创造的抽象兴奋，也在看新抽象的进展。你说的抽象，我心里想的其实是原语，这样理解对吗？"}, {"start_sec": 5490, "section_id": "s12", "speaker_id": "rahul", "type": "text", "zh": "对，我几乎想说就是接口表面。接口设计非常重要，好的抽象或好的接口设计会塑造产品，几乎会鼓励你按某种方式去构建，或把你推向某个方向。它也许会在一个角度限制可能性，但在另一些方面，会帮你朝着潜力更大的地方去做。再拿集群智能体来说：你可以想成每个智能体有一个输入、一个输出，但也许有更具体的思考方式，让它们能按某种方式组合。"}, {"start_sec": 5525, "section_id": "s12", "speaker_id": "gergely", "type": "text", "zh": "作为收尾，你想推荐一本书吗，为什么？"}, {"start_sec": 5530, "section_id": "s12", "speaker_id": "veeral", "type": "text", "zh": "拉胡尔和我都常上 X（Twitter）。我最近在读的一本，其实是写一位好莱坞经纪人的，他叫阿里·伊曼纽尔（Ari Emanuel），书名是《Roll the Calls》。这是他的一本回忆录。我对好莱坞了解不多，但觉得有意思的一点是：在好莱坞做经纪人，很大程度是在为客户提供服务。这和套用人工智能里的智能体有些平行：智能体会做更多事，它不再只是一个产品，而更像你向客户提供的一种服务。这个对照挺有趣。不过老实说这本书非常好笑，很直白、很好笑，关于销售也能学到很多。既然用我们的工具把东西做出来正在变容易，销售、理解客户和你的委托人，也许就变得更重要。我觉得这本书很好。"}, {"start_sec": 5591, "section_id": "s12", "speaker_id": "gergely", "type": "text", "zh": "太好了。拉胡尔，维拉尔，非常感谢。"}, {"start_sec": 5593, "section_id": "s12", "speaker_id": "rahul", "type": "text", "zh": "谢谢邀请我们。"}, {"start_sec": 5594, "section_id": "s12", "speaker_id": "veeral", "type": "text", "zh": "谢谢邀请，谈得很愉快。"}, {"start_sec": 5596, "section_id": "s12", "speaker_id": "gergely", "type": "text", "zh": "我很感谢 Ramp 愿意公开他们自建的内部工具，也感谢拉胡尔和维拉尔解释为什么要这样做。我喜欢听的一点是，Ramp 如何把大语言模型用进主产品：他们并不宣传自己在交付大语言模型功能，只是把那些无聊的部分洒进产品里，比如预选下拉项、预填表单、清理乱七八糟的商户名，或为正确的商户配上标识。我觉得更多产品可以借鉴这种无聊但有用的大语言模型用法。"}, {"start_sec": 5630, "section_id": "s12", "speaker_id": "gergely", "type": "text", "zh": "同样让我有些惊讶的是，并没有一个中央平台团队来负责用哪些人工智能模型、何时升级到新模型，而是 Ramp 内部每个团队自己承担这份责任。细想一下，这其实说得通。有点像微服务：你把「这个团队想依赖什么」的责任交给各个团队。落到模型上，就是每个团队自己决定哪些模型适合自己的场景，用什么评测来衡量新模型，以及要怎样才迁到一个新的或不同的模型。"}, {"start_sec": 5655, "section_id": "s12", "speaker_id": "gergely", "type": "text", "zh": "最后，谈到招聘，拉胡尔说了一句很有意思的话：他们要招的，是来和模型争辩的人。也就是说，他们希望招到既有良好判断力、又有能动性的工程师，这些工程师把模型当作工具，去完成他们想完成的事。我有一种感觉，在 Ramp 这样的地方，有创业精神的工程师会更被需要。如果你有机会在日常里锻炼主动出击、在无论做什么时做更多决定，这是值得去练的。"}, {"start_sec": 5685, "section_id": "s12", "speaker_id": "gergely", "type": "text", "zh": "作为收尾，我仍然有些惊讶：不仅是 Ramp 以他们这样的体量，内部开发工具已经如此超前，而且他们还把这些工具开放出去、对外销售。我的感觉是，在把脚趾伸进开发者工具生意这件事上，Ramp 比许多其他金融科技公司更有野心。相关的《实用工程师》（The Pragmatic Engineer）深度文章，可以看下面的节目说明，里面会更深入地谈软件工厂和人工智能工程。如果你喜欢这期节目，请在常用的播客平台和 YouTube 上订阅。如果你愿意把节目分享给朋友或同事，更要特别感谢。谢谢，我们下期见。"}]}</script>
+<script>
+(function(){
+// Progressive enhancement only. Content is static HTML; every feature is isolated so one failure can't affect others.
+function safe(f){try{f()}catch(e){}}
+var doc=document,root=doc.documentElement,$=function(s){return doc.querySelector(s)},all=function(s){return Array.prototype.slice.call(doc.querySelectorAll(s))};
+function mq(q){try{return !!(window.matchMedia&&window.matchMedia(q).matches)}catch(e){return false}}
+var store={get:function(k){try{return window.localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{window.localStorage.setItem(k,v)}catch(e){}}};
+safe(function(){root.classList.add('js')});
+// theme
+safe(function(){
+ if(store.get('tp-theme')==='light')root.classList.add('light');
+ $('#theme').onclick=function(){var l=root.classList.toggle('light');store.set('tp-theme',l?'light':'dark')}});
+safe(function(){$('#spk').onchange=function(e){var v=e.target.value;
+ all('.turn').forEach(function(t){t.classList.toggle('hide',!!v&&t.getAttribute('data-spk')!==v)});all('.marker-line').forEach(function(a){a.classList.toggle('hide',!!v)})}});
+// progress, back-to-top
+safe(function(){p=$('#prog'),top=$('#top');
+ function onS(){safe(function(){var st=window.pageYOffset||root.scrollTop,mh=root.scrollHeight-window.innerHeight;p.style.width=(mh>0?st/mh*100:0)+'%';top.classList.toggle('on',st>600);})}
+ window.addEventListener('scroll',onS);onS();top.onclick=function(){try{window.scrollTo(0,0)}catch(e){}}});
+// search
+safe(function(){var M=doc.querySelector('.wrap'),marks=[],cur=-1,cnt=$('#cnt'),q=$('#q'),tm;
+ function clear(){marks.forEach(function(m){var t=doc.createTextNode(m.textContent),pa=m.parentNode;pa.replaceChild(t,m);pa.normalize()});marks=[];cur=-1}
+ function go(d){if(!marks.length)return;if(cur>=0)marks[cur].classList.remove('cur');cur=(cur+d+marks.length)%marks.length;var m=marks[cur];m.classList.add('cur');
+  try{m.scrollIntoView({block:'center'})}catch(e){m.scrollIntoView()}cnt.textContent=(cur+1)+'/'+marks.length}
+ function run(){safe(function(){clear();var s=q.value.trim();if(!s){cnt.textContent='';return}
+  var sl=s.toLowerCase(),w=doc.createTreeWalker(M,NodeFilter.SHOW_TEXT,null,false),ns=[];while(w.nextNode())ns.push(w.currentNode);
+  ns.forEach(function(n){var t=n.nodeValue,tl=t.toLowerCase(),i=tl.indexOf(sl);if(i<0)return;var fr=doc.createDocumentFragment(),j=0;
+   while(i>=0){fr.appendChild(doc.createTextNode(t.slice(j,i)));var m=doc.createElement('mark');m.textContent=t.slice(i,i+s.length);fr.appendChild(m);marks.push(m);j=i+s.length;i=tl.indexOf(sl,j)}
+   fr.appendChild(doc.createTextNode(t.slice(j)));n.parentNode.replaceChild(fr,n)});
+  cnt.textContent=marks.length?'':'无结果';go(1)})}
+ q.oninput=function(){clearTimeout(tm);tm=setTimeout(run,200)};
+ q.onkeydown=function(e){if(e.key==='Enter')go(e.shiftKey?-1:1)};$('#next').onclick=function(){go(1)};$('#prev').onclick=function(){go(-1)}});
+})();
+</script></body></html>
