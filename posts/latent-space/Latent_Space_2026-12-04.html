@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>大语言模型或许会先掌握科学方法，再真正搞懂生物学——奥克坦特（Octant）斯里·科苏里（Sri Kosuri）</title>
+<style>
+:root{--bg:#0c0a09;--bg-card:#1c1917;--text:#f5f5f4;--text-muted:#a8a29e;--border:#292524;--link:#60a5fa;--tag-bg:#44403c;--tag-text:#d6d3d1;--hl:#854d0e;--shadow:0 1px 2px rgba(0,0,0,.35);--radius:12px;--max:760px}
+html.light{--bg:#f7f5f2;--bg-card:#fff;--text:#1c1917;--text-muted:#78716c;--border:#e7e5e4;--link:#2563eb;--tag-bg:#e7e5e4;--tag-text:#57534e;--hl:#fde68a;--shadow:0 1px 2px rgba(28,25,23,.04)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.8;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:var(--link)}
+.wrap{max-width:var(--max);margin:0 auto;padding:28px 20px 80px}
+header.hero,.card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:28px 24px 22px;box-shadow:var(--shadow);margin-bottom:22px}
+.card{padding:18px 24px}
+.eyebrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.pill{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--tag-bg);color:var(--tag-text);font-weight:500}
+.pill.accent{background:#172554;color:#93c5fd}html.light .pill.accent{background:#eff6ff;color:#2563eb}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 14px;font-weight:700}
+.sub{color:var(--text-muted);font-size:.95rem;margin:0 0 8px}
+.yt-link{word-break:break-all;text-decoration:none;border-bottom:1px solid var(--link)}
+details.meta{margin-top:16px;border-top:1px solid var(--border);padding-top:12px}
+details summary{cursor:pointer;color:var(--text-muted);font-size:.9rem;user-select:none;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▸ ";display:inline-block;transition:transform .15s}
+details[open]>summary::before{transform:rotate(90deg)}
+.meta-grid{display:grid;gap:8px;margin:12px 0 0}
+.meta-row{display:grid;grid-template-columns:88px 1fr;gap:8px;font-size:.88rem}.meta-row dt{color:var(--text-muted)}.meta-row dd{margin:0}
+.intro h3{font-size:.85rem;color:var(--text-muted);margin:14px 0 4px;font-weight:600}.intro h3:first-child{margin-top:0}.intro p{margin:0}.intro ul{margin:0;padding-left:1.2em}
+.verdict{border-left:3px solid var(--link);padding-left:12px}
+.t{color:var(--text-muted);font-variant-numeric:tabular-nums;font-weight:400;font-size:.85em;margin-right:8px}
+.legend{display:flex;flex-wrap:wrap;gap:10px 16px;margin:0 0 22px;padding:0 4px;font-size:13px;color:var(--text-muted)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.legend em{font-style:normal;font-size:11px;margin-left:4px;opacity:.7}
+main.transcript{display:flex;flex-direction:column;gap:14px}
+.turn{display:grid;grid-template-columns:116px 1fr;gap:12px;align-items:start}
+.transcript.plain .turn,.turn.plain{display:block;grid-template-columns:none}
+.transcript.plain .label,.turn.plain .label{display:none}
+.transcript.plain .content,.turn.plain .content{padding:14px 18px;border-radius:12px;background:var(--cbg,rgba(255,255,255,.04));border-left:3px solid var(--c,#3b6ea5)}
+.transcript.plain .content p{margin:0 0 .85em}.transcript.plain .content p:last-child{margin-bottom:0}
+.label{padding-top:10px}
+.badge{display:inline-block;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:8px;white-space:nowrap;max-width:112px;overflow:hidden;text-overflow:ellipsis;background:var(--cbg);color:var(--c)}
+html.light .badge{background:var(--cbgl)}
+.content{background:var(--bg-card);border:1px solid var(--border);border-left:4px solid var(--c);border-radius:var(--radius);padding:14px 18px;box-shadow:var(--shadow);min-width:0}
+.content p{margin:0 0 .85em}.content p:last-child{margin-bottom:0}
+.tag{display:inline-block;font-size:11.5px;line-height:1.4;padding:1px 7px;margin:0 2px;border-radius:6px;background:var(--tag-bg);color:var(--tag-text);font-weight:500;vertical-align:1px}
+.marker-line{text-align:center;padding:4px 0}.marker-line .tag{font-size:12px;opacity:.85}
+footer.note{margin-top:36px;padding-top:16px;border-top:1px solid var(--border);color:var(--text-muted);font-size:.85rem;text-align:center}
+#prog{position:fixed;top:0;left:0;height:3px;background:var(--link);width:0;z-index:50}
+#bar{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--border);display:none;gap:8px;align-items:center;padding:8px 16px;flex-wrap:wrap}html.js #bar{display:flex}
+#bar input,#bar select,button{font:inherit;font-size:13px;padding:4px 10px;border:1px solid var(--border);border-radius:6px;background:var(--bg-card);color:var(--text)}
+button{cursor:pointer}#bar .sp{flex:1}#cnt{font-size:12px;color:var(--text-muted)}
+mark{background:var(--hl);color:inherit;border-radius:2px}mark.cur{outline:2px solid var(--link)}
+.hide{display:none!important}
+#top{position:fixed;right:20px;bottom:24px;width:42px;height:42px;border-radius:50%;display:none}html.js #top.on{display:block}
+@media(max-width:560px){.turn{grid-template-columns:1fr;gap:6px}.label{padding-top:0}.wrap{padding:20px 12px 60px}header.hero{padding:20px 16px}}
+
+
+/* two-layer: summaries → body */
+.summaries{margin:0 0 28px}
+.sum-head{margin:0 0 14px}
+.sum-head h2{font-size:1.15rem;margin:0 0 4px;font-weight:700}
+.sum-hint{margin:0;color:var(--text-muted);font-size:.88rem}
+.sum-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:none}
+.sum-item{margin:0}
+.sum-card{display:block;text-decoration:none;color:inherit;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow);transition:border-color .15s,box-shadow .15s}
+.sum-card:hover{border-color:var(--link);box-shadow:0 0 0 1px var(--link)}
+.sum-top{display:flex;align-items:baseline;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.sum-num{flex:0 0 auto;width:1.6em;height:1.6em;border-radius:50%;background:var(--link);color:#fff;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.sum-title{font-weight:700;font-size:1.02rem;flex:1;min-width:0}
+.sum-go{font-size:12px;color:var(--link);white-space:nowrap;font-weight:500}
+.sum-body{margin:0 0 .7em;color:var(--text);font-size:.95rem;line-height:1.75}
+.sum-body:last-child{margin-bottom:0}
+.body-div{margin:28px 0 12px;padding-top:18px;border-top:1px solid var(--border)}
+.body-h{font-size:1.15rem;margin:0;font-weight:700}
+.body-sec{margin:0 0 22px;scroll-margin-top:56px}
+.body-sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 10px;flex-wrap:wrap}
+.body-sec-head h3{font-size:1.05rem;margin:0;font-weight:700}
+.back-sum{font-size:12px;color:var(--link);text-decoration:none;white-space:nowrap}
+.back-sum:hover{text-decoration:underline}
+
+/* per-speaker colors */
+.spk-0{--c:#3b6ea5;--cbg:#25313f;--cbgl:#e7eef4}
+.spk-1{--c:#c0663a;--cbg:#4a2f21;--cbgl:#f7ede7}
+.spk-2{--c:#4c8c5a;--cbg:#29392a;--cbgl:#eaf1eb}
+.spk-x{--c:#78716c;--cbg:#36322f;--cbgl:#efeeed}
+</style></head><body>
+<div id="prog"></div>
+<div id="bar"><input id="q" type="search" placeholder="搜索全文…" size="14"><button id="prev" type="button">↑</button><button id="next" type="button">↓</button><span id="cnt"></span>
+<select id="spk"><option value="">全部发言人</option><option value="host1">主持人1</option><option value="host2">主持人2</option><option value="sri">斯里·科苏里（Sri Kosuri）</option></select><span class="sp"></span><button id="theme" type="button" title="切换明暗">🌓</button></div>
+<div class="wrap">
+<header class="hero">
+<div class="eyebrow"><span class="pill accent">Latent Space</span><span class="pill">2026-12-04</span></div>
+<h1>大语言模型或许会先掌握科学方法，再真正搞懂生物学——奥克坦特（Octant）斯里·科苏里（Sri Kosuri）</h1>
+<p class="sub">嘉宾：斯里·科苏里（Sri Kosuri） · 约 89 分钟（5337 秒）</p>
+<p class="sub">链接：<a class="yt-link" href="https://www.youtube.com/watch?v=lOqm7UGEbwo" target="_blank" rel="noopener">https://www.youtube.com/watch?v=lOqm7UGEbwo</a></p>
+<details class="meta"><summary>元信息 / 字幕说明</summary><dl class="meta-grid"><div class="meta-row"><dt>节目</dt><dd>Latent Space</dd></div><div class="meta-row"><dt>发布时间</dt><dd>2026-12-04</dd></div><div class="meta-row"><dt>时长</dt><dd>约 89 分钟（5337 秒）</dd></div><div class="meta-row"><dt>字幕来源</dt><dd>yt-dlp-auto（自动字幕 en-orig）</dd></div><div class="meta-row"><dt>视频 ID</dt><dd>lOqm7UGEbwo</dd></div></dl></details></header>
+<section class="card intro">
+<h3>一句话概述</h3><p>奥克坦特（Octant）联合创始人兼首席执行官斯里·科苏里认为，生物学比人类思维更复杂，药物发现之所以难，不是因为人笨，而是模型不好。他提出「神谕测试」：就算有一台能完美预测任意细胞类型、任意扰动下基因表达的神谕，你到底能拿它做什么，很多人说不清。由此他走向一条更硬的路：自己既做实验也做模型，用测序把一次反应做成上百万次并行读出，再把高通量化学、自动化和生物学拧成可每周迭代的纠正剂发现引擎。节目后半还讲到内部仪器「应用商店」、与金科生物（Ginkgo Bioworks）四个循环相对的约500次平台循环，以及用盲测竞赛推动开放吸收分布代谢排泄毒性（OpenADMET）去寻找小分子领域的阿尔法折叠（AlphaFold）时刻。</p>
+<h3>核心要点</h3><ul><li>所谓「神谕测试」：若有模型能完美预测任意细胞类型、任意扰动下的基因表达，这会具体改变药物发现的哪一步？科苏里常问这个问题，却很难得到有深度的回答。</li><li>他的判断是：大语言模型或许会先学会写下来的科学方法（人类思维的外化），再真正理解细胞里正在发生什么；因为活细胞膜两侧约50到100毫伏、折合每米千万伏量级的电场，已经远超日常直觉。</li><li>SwabSeq把测序变成廉价定量读出：向样本里掺入新冠序列的反向RNA作为过程对照，单孔成本可降到大约一美元，奥克坦特与加州大学洛杉矶分校（UCLA）用约五个人做了数百万次检测，并拿到多份紧急使用授权。</li><li>奥克坦特做小分子纠正剂，先导项目针对视紫红质相关视网膜色素变性，目前几乎没有标准疗法、市场规模约十亿美元。视杆细胞每秒约合成一千个视紫红质分子，疾病负担主要来自错误折叠与错误转运。</li><li>先导优化阶段，视紫红质项目曾连续一年每周合成约五千个类似物，累计约二十五万个，并在亚微升级液滴里做纳米尺度反应；今天像P53这类项目可以由两三个人每周跑一两万次实验。</li><li>开放吸收分布代谢排泄毒性（OpenADMET）用训练集约、实时排行榜半套测试集约、完全盲测半套来评药物发现模型，已获阿帕（ARPA）、盖茨基金会和阿斯特拉研究所（Astera Institute）支持；第一次竞赛约四百组参加，正在进行的第二场已超过三百组，当前一场针对孕烷X受体（PXR）。</li></ul>
+<h3>值得看 / 可跳过</h3><p class="verdict">值得看：关心药物发现、实验室软件、虚拟细胞叙事，以及「下一步该测什么」比再堆一个前沿算法更难的人。可跳过：只想听大模型评测、对湿实验和制药经济学没有耐心的人。全程约一小时二十九分，信息密度高，后半关于纠正剂循环和盲测竞赛尤其具体。</p>
+<h3>适合人群</h3><p>关注科学智能、药物发现平台、实验室自动化、高通量化学，以及开源评测与盲测竞赛的技术与生物从业者。</p>
+</section>
+<nav class="summaries" id="summaries">
+<div class="sum-head"><h2>逐段总结</h2><p class="sum-hint">点某一段可跳到下方对应原文</p></div>
+<ol class="sum-list">
+<li class="sum-item">
+<a class="sum-card" href="#sec-s1">
+<div class="sum-top"><span class="sum-num">1</span><span class="sum-title">冷开场：生物学比思维更复杂，大模型或许会先学会科学方法</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">科苏里在冷开场里抛出本集主线：如果培养皿里就有抑郁症或阿尔茨海默病，做一轮基因编辑文库就能解决，这并不成立。疾病的复杂性可能出现在细胞、器官、整具身体甚至环境里，事先并不知道哪一层才对。药物发现做得差，不是因为人是傻瓜，而是因为模型很差——生物学比人类思维更复杂。从中他引出一个略显反直觉的判断：大语言模型和人工智能或许会先在科学方法上表现更好，因为科学方法大体是把人类思维写下来；要真正理解生物学，反而更难。主持随后介绍客人：斯里·科苏里是奥克坦特（Octant）联合创始人兼首席执行官，也以在社交网络上发表尖锐观点出名。他早年重构过T7噬菌体基因组，后在乔治·丘奇（George Church）实验室获得一套长期受用的工具，在加州大学洛杉矶分校（UCLA）拿到终身教职后离开创办奥克坦特。公司已有首个药物进入临床试验，并在推进开放吸收分布代谢排泄毒性（OpenADMET）竞赛，相关数据将很快公开。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s2">
+<div class="sum-top"><span class="sum-num">2</span><span class="sum-title">神谕测试：模型要改变什么，以及谁该既产数据又建模型</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">科苏里说自己并不是要在社交网络上点名骂人，但「数据」这个词经常被说得太随意。他常问：假设真有一台神谕，能按你所说去预测任意细胞类型、任意扰动甚至基因删除后的基因表达，那又会改变什么？如果只是因为有人像研究秀丽隐杆线虫（C. elegans）那样纯粹着迷，他很尊重；可很多人把这种预测直接等同于「药物发现将被解决」，中间的因果链往往缺乏深度。他引用刘易斯·卡罗尔（Lewis Carroll）把地图越做越大、最后大到和国家一样、挡住阳光只好改用地盘本身当地图的故事，以及豪尔赫·路易斯·博尔赫斯（Jorge Luis Borges）关于科学精确性的文本，说明模型不是越细越好。对比二战期间用德国战俘在美国中部（他提到俄亥俄一带）按约二百分之一比例搭建密西西比河三角洲物理模型、用来模拟洪水和选坝址：那个模型有明确要解决的问题。作为职业数据生产者，他坚持「数据不该被扔过墙」——产数据的人最好自己建模型，因为实验的限制和计算的微妙处，只有一个人同时懂两边时才显得出「超能力」。奥克坦特很早就决定不自研新算法：开源模型往往只落后前沿半年到两年，公司早期甚至用权重与偏差（Weights &amp; Biases）把开源模型拿到自己的数据上比一遍，把资源放在做出真正需要的、有细节和规模的数据上，并押注不会出现一个统治一切的前沿模型。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s3">
+<div class="sum-top"><span class="sum-num">3</span><span class="sum-title">模型是什么、怎么挑选，以及细胞远比城市更不讲人话</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">主持提到在生物技术圈里，「模型」既可能是一种生物或蛋白质，也可能是图神经网络或变换器，两边其实在做同一件事。科苏里讨厌「计算生物学家」和「湿实验生物学家」这种划分，自称就是生物学家：也做实验，也用电脑，问的是生物学问题。模型是对更复杂现实的表征，为了更好操作、观察或简化。大肠杆菌可以是理解可溶性蛋白形成或破解遗传密码的好模型，因为这些过程与人类大体相同；但「培养皿里的抑郁症或阿尔茨海默病」并不能靠一轮基因编辑文库解决。挑选模型的品味是价值十亿美元的问题。老话是「所有模型都是错的，有些有用」，而在比图像和语言复杂得多的生物学里，有用的模型很难找。他举例：每个活细胞的膜两侧大约有50到100毫伏电位，约70毫伏跨过约5纳米，相当于每米一千万到两千万伏，大约是电离空气形成闪电所需场强（约每米三百万伏）的五到十倍。鞭毛的旋转能力已经惊人，更不必说神经元和器官。所以「虚拟细胞」若只能预测一次基因敲除后的表达变化，并不等于理解细胞在做什么。有人把细胞比作城市，他认为这是为人脑准备的工程直觉。经典的现场可编程门阵列（FPGA）演化实验里，演化出来的高性能电路靠的是相邻门之间难以解析的寄生效应；把这种不可解读再乘上三十亿年进化，就是细胞。马克·基施纳（Marc Kirschner）关于可进化性的讨论指出：今天看到的一些秩序，例如遗传密码在大多数生命中大体一致，更可能是因为这样更容易演化出复杂性，而不是因为人类工程师式的事先规划。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s4">
+<div class="sum-top"><span class="sum-num">4</span><span class="sum-title">重构T7：当虚拟细胞不够用，就去改一个更可建模的病毒</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">科苏里说，奥克坦特选择某些问题，是因为他们有能力在这些问题上做大规模建模，而不是先看技术能做什么再找题目。他早年花大量时间用随机模拟等算法做今天所谓的虚拟细胞，结果对「它们到底有什么用」深感失望。于是在德鲁·恩迪（Drew Endy）实验室与利昂·陈（Leon Chan）等人合作，转而重构T7噬菌体：T7本身就是分子生物学的模型系统，若连它都建不好，更复杂的系统更没希望。T7是从一批抗大肠杆菌噬菌体混合物里分出的第7号分离株，德尔布吕克（Delbrück）等先驱和物理学家比尔·斯图迪尔（Bill Studier）把它变成模型。基因按遗传作图被标成1到19号，基因产物1就是至今仍广泛用于疫苗等用途的T7 RNA聚合酶；更早的基因还有0.3、0.5、0.6、0.7这类带小数的编号。T7会接管大肠杆菌基因组和核糖体，基因按发育顺序进入，最先做出的0.3号基因产物是一种B型DNA模拟蛋白，用来卡住宿主降解外源DNA的限制酶，像一个老练的强盗。重构的想法是：只保留动力学清楚的启动子，用替代物标准化尚未完全搞懂的部分，让这个有数十亿年历史的病毒变得更可操作，就像把代码重构得更可扩展。当时DNA合成大约每碱基四美元，订一条四千碱基的链要一万六千美元，还经常做不出来，方法学部分写起来极为痛苦。他们和后来金科生物（Ginkgo Bioworks）的创始人杰森·凯利（Jason Kelly）、雷什玛·谢蒂（Reshma Shetty）、巴里·坎顿（Barry Canton）同在一个实验室，办了开放湿件（OpenWetWare）维基，想把实验里的隐性知识写下来。利昂·陈如今仍在奥克坦特。科苏里和利昂曾为三个月的克隆实验做海报，拿到生物系retreat上却发现克隆在别人看来是最简单的事，事后想来很狼狈，但正因为自己做过，后来才对「这件事到底难不难」有身体直觉。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s5">
+<div class="sum-top"><span class="sum-num">5</span><span class="sum-title">SwabSeq：用测序做廉价定量的新冠检测</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">这种「实验和计算都懂」的好处，在新冠期间变成了SwabSeq。奥克坦特把平台后端开源，用测序作为廉价、定量的新冠读出。常规的反转录聚合酶链式反应（RT-PCR）在有模板时指数扩增、没有时没有信号，但仪器被占满，定量也慢而贵。测序成本已经极低，可若每个孔都要单独纯化、定量，流程一出问题就会把「没读到」误判成「没有病毒」。他们的关键修复很简单：掺入一段与新冠序列相反的RNA作为内标，纯化是否成功、扩增是否进行，都能从反向序列和真实序列的计数里看出来，每个孔不必再单独归一化，做到终点再靠大量读段做统计，单孔成本可降到大约几美分到一美元。普通PCR便宜，定量PCR贵在仪器，用非特异荧光看是否扩增；他们用测序做同样的测量，并绕过了当时 illumina 等官方建库方案动辄几百美元一次的制备成本。他们在加州大学洛杉矶分校部署，大约五个人做了数百万次检测，与商业伙伴合作，开源方案，并拿到多份紧急使用授权，校园检测几乎变得「免费」。科苏里强调：创新往往来自实验直觉和计算工具的叠加，而不是把活扔过墙。对方面前，包括因美纳（Illumina）在内的团队曾说这做不到，而他们已经做成了。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s6">
+<div class="sum-top"><span class="sum-num">6</span><span class="sum-title">用条形码做百万次并行实验，并在工具齐备时创办奥克坦特</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">测序已成为一种测量技术。生物学里常见的模型叫检测：例如要看基因A是否开始工作，就在细胞里接上绿色荧光蛋白或萤火虫的萤光素酶，用光来读。他们大量研究G蛋白偶联受体，这是细胞感知外部化学世界并向内传导信号的主要方式，嗅觉、部分视觉以及胰高血糖素样肽-1（GLP-1）受体都属此类；人类基因组里大约有八百个，是一半以上处方药的靶点，因为它们处在细胞决策的咽喉位置。人们会做钙离子或环磷酸腺苷响应的转录因子，在96、384或1536孔微孔板里高通量跑萤光素酶检测。有了测序，就可以不产酶而改产条形码：ATCG是一种，GCTA是另一种，序列告诉你这是哪一种报告基因，计数相当于光子数。一块巴掌大的384孔板，每孔有一万到十万个细胞；若每个细胞都是一次不同实验，就能在同一次测序里做出一百、一千甚至一百万次实验，原理类似无线通信里的扩频。过去二十年他做的三件事是：用DNA合成控制输入（每个序列是一个假设，例如某个蛋白的每一种氨基酸替换）；把它们送进细胞（早年很难，如今有基因编辑和整合技术；他在丘奇实验室还曾把一本书编码进DNA）；以及用分子多重化读出输出。生物学因此有一种其他工程领域没有的能力：你没法每几天造一百万架模型飞机推进风洞，但在细胞里可以。这些能力在细菌和分子生物学里先拼齐，到加州大学洛杉矶分校任教后被带到人类生物学和医学；工具合拢之时，他创办了奥克坦特。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s7">
+<div class="sum-top"><span class="sum-num">7</span><span class="sum-title">2017年零利率年代的赌注：小分子是魔法，平台公司却很难活</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">公司在2017年萌芽，仍是生物技术的零利率政策（ZIRP）年代，一个想法就能开公司。联合创始人拉姆齐·霍姆萨尼（Ramsey Homsany）来自科技行业，两人一块离职的名声就够融资，早期路演稿如今看来很尴尬。科苏里来自丘奇实验室，但在化学系和医学院里越看越觉得，基因编辑至少在他有生之年解决不了他们研究的多数疾病。小分子却像魔法：能到身体里每一个细胞，能按千吨级生产，专利到期后约九到十二年药品几乎变得非常便宜。当时出现了一些非经典小分子机制，例如革命医药（Revolution Medicines）的诱导邻近药物，以及福泰制药（Vertex Pharmaceuticals）针对囊性纤维化的「纠正剂」——用小分子纠正错误折叠的蛋白，还有能改变特定基因剪接的分子。这些分子往往靠几代科学家十五到二十年的死磕，并没有真正的工程化平台。他们的天真想法是：一个小分子可以和人类基因组约两万种蛋白相互作用，而人们通常一次只盯一个；能不能做成最全面理解小分子与人体生理靶点相互作用的公司，并从G蛋白偶联受体起步。现实随即到来。他研究生毕业后曾协助旗舰创投（Flagship Ventures）创办藻类生物燃料公司，并在基因合成公司顾问委员会任职，深感生命科学工具和软件极难卖：生物学家很抠，连给学生买一百美元软件都觉得离谱，横向工具的总可寻址市场也远小于通用软件。他举例：曾在奥克坦特工作过的迈克尔·特鲁尔（Michael Truell）二十一二岁去创办光标（Cursor），按他的说法大约四年就把公司做到约六百亿美元的交易规模；而一个胰高血糖素样肽-1产品要做到大约七百亿美元自由现金流，要长得多。发现到批准约百分之九十五的淘汰率里若能解决一小部分，价值巨大，但你往往要二十年才知道自己是不是真的做到了。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s8">
+<div class="sum-top"><span class="sum-num">8</span><span class="sum-title">循环时间、分销权，以及如果奥克坦特消失这件事就不会存在</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">关键瓶颈是循环时间。能长期活下来的公司，要么像丹纳赫（Danaher）那样横向做成仪器和软件的集团，要么做药——药像软件，做一次、复制很便宜、靠知识产权，但上市后大约九到十年专利到期就归零，前面还要十年开发，失败率比「倒着着陆火箭」更糟。美国因为付药费最多，才成了药物创新的中心，中美竞争也仍依赖美国市场。没人会相信你已经解决了生物学风险，除非有人先把正确靶点做出来；而一旦做出来，中、印、美、欧整个制药业都会扑上来，他们更擅长临床、商业化、医生网络和大众广告，你却必须在不到九年里想明白这一切。想明天就上市一款肥胖药，要面对大约两万五千名销售；药企是分销，初创是创新，历史往往是药企拿走成果。例外通常需要：常常先出现在罕见病里的「疾病首创」、巨大效应量，以及可反复防御的经济模式。再生元（Regeneron）靠人源化小鼠快速生产高质量人源抗体；福泰为一个病做成三款纠正剂，把约一百亿到一百二十亿美元的囊性纤维化市场几乎独占，再用约一百亿美元自由现金流去做别的事。这三件事还要加上创始人驱动——他认为市场上还在卖药的创始人型生物技术公司，差不多只剩再生元。奥克坦特第一个靶点其实在胰高血糖素样肽-1浪潮之前就做过肥胖，但即使做成，也很难防住默沙东（Merck）式的临床扩张：当年PD-1最高销药物是可瑞达（Keytruda），先做出来的却是百时美施贵宝（BMS），默沙东靠充沛现金流把临床铺得很猛。旗舰、第三岩石（Third Rock）这类机构很擅长把资产卖给两年后的药企再把团队转出去，对个人有流动性，却难再长出再生元。科苏里想做一家能待一辈子、删掉奥克坦特这件事就不会存在的公司，而不是第35家基因编辑公司或又一家腺相关病毒衣壳工程公司。他在实验室的同桌曾是基因编辑共同发明人张锋，对方更聪明也更拼命，他自认不擅长这种赛跑，更愿意做少有人理解的化学生物学和纠正剂。主持追问：既然有价值，为何别人不做？他反问：早期的开放人工智能（OpenAI）还在他所说的「巧克力工厂」里写电子游戏自动玩家时，也完全不像会有人砸进一百亿、一千亿甚至万亿美元的共识。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s9">
+<div class="sum-top"><span class="sum-num">9</span><span class="sum-title">过程力量与纠正剂：视紫红质项目为什么必须在细胞里做</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">若奥克坦特成功，会有追随者，因此必须建成别人不容易复制的东西。他借用播客《Acquired》常讲的汉密尔顿·赫尔默（Hamilton Helmer）「七种力量」：制药里最常见的是专利这种「被独占的资源」，可一旦只剩专利，你又会回到把资产或公司卖掉的逻辑。他更想做其中较少见的「过程力量」，以及彼得·德鲁克（Peter Drucker）所说的链式优势：把许多单独看来并不神奇、合在一起却必须把整家公司重建一遍的事情连起来。宜家就是例子：设计师为扁平包装设计，仓库和直销也为扁平包装而建，只在包装上做得更好并不足以取代它。高通量化学、细胞里的分子多重化、针对纠正剂的问题选择，必须合在一起才有优势；而且不能变成自动化工程师要建立自己的帝国、机器学习工程师只想发明新算法、彼此不说话的烟囱。他看好智能体式人工智能让一个人在许多事情上达到「中等可用」。奥克坦特的业务自我定位是做纠正突变蛋白的小分子：生物学风险较低，针对病因，做成疾病修饰药物。先导项目是视紫红质相关视网膜色素变性，几乎没有标准疗法，也几乎没有商业竞争对手，却是大约十亿美元级的大罕见病。他们用深度突变扫描，在人细胞里做出该基因每一种可能突变，并读取蛋白丰度、是否到达正确位置以及功能。对视紫红质的图谱显示，疾病负担主要来自错误折叠和错误转运；视杆细胞是低光视觉的细胞，每秒大约生产一千个视紫红质分子，突变会带来巨大压力并杀死视杆，若能挽救折叠和转运，就可能恢复功能。突变蛋白在细胞里会被降解，无法纯化后做生化，也几乎没有结构，阿尔法折叠帮不上这种未折叠状态。要过的是蛋白质量控制、内质网转运和翻译后修饰等成百上千种蛋白协同的系统。他们用患者数据库判断靶点是否值得做，再在细胞检测里筛：一个大皿里可做数百万次检测，384孔板的单孔里大约能做一百次；同时嵌入囊性纤维化跨膜转导调节因子（CFTR）等对照，因为组蛋白去乙酰化酶抑制剂这类化合物会普遍抬高转录，让转运检测出现假阳性。苗头化合物往往很「油」，因为要穿过多层油性膜去接触油性的未折叠蛋白，这使它们成为很差的药。福泰当年从苗头到先导筛了超过七万五千个化合物，花了十年到十五年，并得到囊性纤维化基金会资助、成百上千名化学家投入，所以成了难以复制的孤例。主持补充：普通药物化学项目往往只需大约一千到两千个化合物，人工智能还想把它压到十个、二十个。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s10">
+<div class="sum-top"><span class="sum-num">10</span><span class="sum-title">每周五千个类似物、内部应用商店，以及五百次设计循环</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">纠正剂这类问题更难。他们用从发现化合物库到DNA编码化合物库（DEL）等各种标准方法拿苗头，再在亚微升级液滴里把分子拆开、在纳米尺度做反应，一次多样化约五千到一万个化合物。视紫红质项目在苗头到先导阶段，曾连续一年每周做出约五千个类似物，累计约二十五万个，关键是每周迭代、从每一轮里学习，把化学、自动化和生物学拧成可以摇把的系统。今天像P53等项目，基本上由一名生物学家和一名化学家等两三个人坐在平台上，每周做一万到两万次实验，并大量使用机器学习。他很兴奋的是：系统一旦建成，别人很难复制的智能体循环就成了可能。这台引擎他建了八年。公司前些年先用机器学习从数据里学、把模型做更好；最近一年几乎人人都成了软件工程师，每台仪器都有内部应用商店和定制工具，非常能赋能一线。软件要给这两三个人摊开的不只是「下周该跑哪些最好的化合物」，还有那些在多参数优化里还没排到最前面、但只要再改一两处就可能很好的分子；一个药物全程大约有五十到一百项检测，预算有限，系统还会建议下一步该测什么，例如溶解度一旦过关，这颗分子在多参数优化里就会很好看。下一步是把这些决策以智能体方式跑起来，有点像安德烈·卡帕西（Andrej Karpathy）那种自动研究实验室，但服务的是药物猎人：不是零样本吐出一个基础模型答案，而是处理「我有三个系列、四条线索，这项检测和那项对不上，预算是多少」这类过程问题。他想先建好巨大的项目档案（内部系列、预算、成本，加上外部竞争）和执行层（公司里已经由少数人压在项目上运转），再试决策层，拿自己最好的药物猎人对打，并为这些长延迟、高不确定性、有预算约束的决策建立强化学习框架。项目档案和执行层因问题而异，抗体公司的执行层会和奥克坦特不同；决策层更接近科学过程本身——不断下赌注。他认为大语言模型会擅长这个，但必须有经验层和大量循环。金科生物与开放人工智能做过类似探索，大约只有四个循环；他作为金科董事提到，奥克坦特在同一时段可以做大约五百次平台循环。若克劳德（Claude）真能用，他们会直接用，现在也已经在用克劳德、开放人工智能和光标，但就他们目前观察，这些工具还做不好这类决策。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s11">
+<div class="sum-top"><span class="sum-num">11</span><span class="sum-title">OpenADMET：用盲测竞赛寻找小分子的阿尔法折叠时刻</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">纠正剂的难题里，吸收、分布、代谢、排泄和毒性（ADMET）占很大一块。科苏里说自己既是理想主义者、教授，也是创业者：平台像工厂，当公司要在临床试验上花大约一亿美元时，早期平台团队不能闲着，做一些能帮到领域、也让产线保持运转的事，并不完全是利他。蛋白质领域之所以知道何时迎来阿尔法折叠时刻，是因为有蛋白数据库（PDB）的结构沉积，以及关键评估蛋白质结构预测（CASP）这种把论文发表前的结构先扣下来做盲测的竞赛；此前十年人们只是彼此略好一点，直到新方法把水面掀开。小分子至今仍是绝大多数药物，能到达体内每个细胞里的每个蛋白，专利到期后约十年几乎免费，可按公斤级大规模生产，也能打到不到达细胞表面的靶点。可同样的优点也是缺点：脱靶和个体化安全性很难预测；更糟的是公地悲剧——没人愿意公开安全性或「不安全」的数据，于是训练数据有逆向选择，缺少失败案例和活性悬崖，而高维流形的边缘对预测至关重要；何况每项检测都像一件艺术品，跨检测很难比。开放吸收分布代谢排泄毒性（OpenADMET）因此用现代技术栈生产小分子安全性数据，用高通量合成去探活性悬崖，并用盲测竞赛让领域知道谁更好。项目去年起步，先有阿帕（ARPA）资助，盖茨基金会和阿斯特拉研究所（Astera Institute）很快加入，阿斯特拉尤其推动把盲测竞赛当成新的科学组织方式。他们做过大约两场竞赛：一场在十二月，一场仍在进行、大约一周后结束；先发训练集，一半测试集用于实时排行榜，另一半完全盲测决定最终排名，并认真做训练-测试划分以防在决定系数上作弊。颁奖需要提交模型报告说明方法，但不强制开源代码；他们刚开过会，考虑加开源赛道，更多靠激励而不是规则，因为最强的机构往往永远不会开源，而他们想知道开源模型和这些机构的差距。目前结果并不分化，有点像阿尔法折叠之前的蛋白质折叠，也还没看到谷歌明显领先；允许匿名参赛，公司往往只在成绩好看时才现身。像Kaggle和部分CASP不允许盲交，初创会陷入「输了难看、赢了还可能被要求开源」的两难。科苏里本人长期做开源，想知道自己是落后五年、十年，还是永远追不上；哪怕东南亚某个不知名的人做出了真正的神谕，他也想知道——一旦问题被证明可解，开源通常最多只落后几年。这不只是药的问题，所有食物在体内也走类似过程；毒性也不是无限的，大概一百到两百种蛋白若被错误相互作用就会造成大问题，这场正在进行的竞赛针对的就是其中之一：孕烷X受体（PXR）。第一次竞赛在申请书里只期望十支队伍，结果约四百个独立组参加，第二场已超过三百组，实时排行榜和Discord让人们互相追问「你做了什么」。参与方不只是奥克坦特，还有加州大学旧金山分校（UCSF）和开放分子软件基金会（Open Molecular Software Foundation）；他们请来化学信息学与机器学习领域的传奇人物帕特·沃尔特斯（Pat Walters）主持。第一场在自有数据还没建起来时，扩张治疗（Expansion Therapeutics）的创始人愿意按项目时间线分三阶段、大约十项测量，把从早期化合物到优化后化合物的数据拿出来。失败率约百分之九十五，针对性和新方法也在增加，比如更大规模地理解分子如何被分解。这是一个做对了人人受益的公地问题。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s12">
+<div class="sum-top"><span class="sum-num">12</span><span class="sum-title">若能一纸命令打破瓶颈，以及给听者的行动号召</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">若能用一纸命令解决一个瓶颈，科苏里选的是财务与社会评价这一侧。他说过：胰高血糖素样肽-1极大改善了人类健康，理应便宜到几乎人人可及，但做出它们的公司也该被奖励。按他的对比，AirPods上市二十多年后，销量仍可与过去五十年里最重要、却花了约二十五年才做成、并将在两年内变得非常便宜的药物处于同一量级。制药在他看来是对人类最重要的产业之一，家人也曾被药物拯救；行业口碑却很差，而他遇见的人往往把一生花在极难的事上。去年他的女儿患癌，一场试验用药救了她的命，那款药的研发极为艰难；后来在摩根大通（JPM）医疗大会上，他遇见论文末位作者、艾伯维（AbbVie）的安迪·苏尔斯（Andy Souers），几乎没人知道这个名字，而这背后是数千人和多家公司。自动字幕把药名听成「Dan Clarks」，把握不足，正文未擅自改成具体商品名。他反感把讨论收成「该买来自中国的便宜肽、这款能改变人生的药只该花一百美元」，认为经济学和资本主义下的激励还没被想明白，但人类聪明才智应该更多地进入这件事，并被庆祝。行动号召上，他为奥克坦特接下来能解决、而别人未必能做的问题感到兴奋：如果只想做算法和人工智能基础设施，外面正是热潮，他甚至愿意帮人找工作或支持创业——迈克尔做了光标，前软件工程师尼古拉斯·拉鲁斯-斯通（Nicholas Larus-Stone）创办的斯芬克斯（Sphinx）后来被Benchling收购。未来一两年，不少追逐那个梦的人可能会在新一轮上市后变得「后经济」。而公司已经把工厂建成，正在做长延迟、需大量迭代和下注的科学循环；若有人被这类问题吸引，欢迎在社交网络上私信他。录制是周四早晨，科苏里说以后只想做早晨的播客，因为有咖啡因在起作用；他也专程「过桥」来到主持这边的工作室。</p>
+</a></li>
+</ol></nav>
+<div class="body-div" id="body"><h2 class="body-h">原文</h2></div>
+<div class="legend"><span class="spk-0">主持人1<em>主持</em></span><span class="spk-1">主持人2<em>主持</em></span><span class="spk-2">斯里·科苏里（Sri Kosuri）<em>嘉宾</em></span></div>
+<main class="transcript" id="main">
+<section class="body-sec" id="sec-s1">
+<div class="body-sec-head"><h3>冷开场：生物学比思维更复杂，大模型或许会先学会科学方法</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>生物学比人类思维更复杂。你怎么能有品味地挑对模型？我觉得这是价值十亿美元的问题。假如培养皿里就有抑郁症，抑郁症不就解决了吗？做一轮基因编辑（CRISPR）文库就行。事实并非如此。那种疾病的复杂性更像是涌现出来的：它更多发生在一个细胞里，还是在身体里、在一个器官里，还是整具身体，甚至环境本身？</p>
+<p>到底哪一层才对，我们事先并不知道，对了就是对，错了就是错。<span class="tag">【音乐】</span>药物发现做得差，不是因为人是傻瓜，而是因为我们的模型很差。生物学比人类思维更复杂。所以事情可能会有点奇怪：大语言模型和人工智能，也许会先在科学方法上表现得更好——因为科学方法差不多就是把人类思维写下来——而不是先真正理解生物学。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host1"><div class="label"><span class="badge" title="主持人1">主持1</span></div><div class="content">
+<p>今天很高兴请到斯里·科苏里（Sri Kosuri）来到演播室。他是奥克坦特生物（Octant Bio）的联合创始人兼首席执行官，在社交网络上也很以尖锐观点出名。他在生物学里做过许多有意思的事：最早的工作之一是重构病毒基因组，也就是噬菌体T7（T7）的基因组；后来在乔治·丘奇（George Church）实验室待过，那套工具箱对他后来的职业生涯很有帮助；再后来在加州大学洛杉矶分校（UCLA）当教授、拿到终身教职，随即离开创办了奥克坦特。今天有不少好玩的话题，也有公司的新消息：你们已经有第一个药物进入临床试验，我们也很想谈开放吸收分布代谢排泄毒性（OpenADMET）——你们正在为一场即将公开的竞赛收集大量数据。我有没有漏掉什么重要的事？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>要说的事情还有很多，不过你已经覆盖了相当大的一片，谢谢。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host1"><div class="label"><span class="badge" title="主持人1">主持1</span></div><div class="content">
+<p>先从职业生涯里我注意到的一点说起：你很喜欢合成生物学，也喜欢把生物系统做大规模。同时你对「如何大规模做生物学」很有主见，说过很容易采集到大量数据，却给不出有意义的洞见。既然数据对人工智能如此重要，能不能展开讲讲：大规模的生物学到底该怎么做？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>我并不想让人觉得，我自认知道正确做法、别人都是傻瓜。希望我在社交网络上给人的印象不是那样。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s2">
+<div class="body-sec-head"><h3>神谕测试：模型要改变什么，以及谁该既产数据又建模型</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>与其说是为了放狠话，不如说有时人们只是随口说「数据」。关于这类讨论，大概有两三件事让我不太舒服。第一件很简单：模型有输入，也有预测。计算模型当然可以靠数据训练，再去预测那些数据，可我们为什么要预测它？我通常不会在社交网络上点名追问，但常常会问：想象你有一台神谕，它真的能做到你所说的事，比如预测任意细胞类型、在任意扰动甚至基因删除之后的基因表达——</p>
+<p>——那又会改变什么？我通常得不到很好的回答。所以问题首先是：这些模型到底在做什么？如果有人说，我就是想知道那个答案，因为我着迷，就像有人着迷于秀丽隐杆线虫（C. elegans）那样，我很喜欢这样的科学家。可通常不是这样。他们往往会说，这将会解决全部药物发现。我看不出其中的连接，也希望别人能把这条连接讲清楚。可深入想下去时，常常缺少「假如真有那台神谕，它会改变什么」的具体思考。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host1"><div class="label"><span class="badge" title="主持人1">主持1</span></div><div class="content">
+<p>也就是说，如果你在做一个药物项目，你真正想要的，可能只是一个基因、一小撮基因，或一小撮蛋白质。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>也许是。就算他们说「我想做药，这会有帮助」，我也希望有人能讲清楚究竟怎么帮，因为我并不总是能看出来。没人把这层问透，我也就搞不懂。他们或许有好答案，只是我们很少谈，只剩「数据、决定系数、预测」。这其实不是新问题。我在一篇博文里写过刘易斯·卡罗尔（Lewis Carroll）那个很有名的故事：有人把地图越做越精细，先做成一个州那么大的国家地图，后来又做成和国土一样大的地图。有人问：有用吗？答案是没有——它把阳光都挡住了，农民抱怨，最后只好不用，直接把地盘本身当地图。</p>
+<p>豪尔赫·路易斯·博尔赫斯（Jorge Luis Borges）也有一篇关于科学精确性的文字，主题相似。这些都是很久以前的事了，但模型建构里一直有这些问题：模型是什么，该怎么想，不管是不是计算模型，以及它为什么有用。也有物理模型。我在那篇博文里还提过密西西比河三角洲的例子：二战期间，他们用德国战俘，在美国中部——他提到是俄亥俄一带——按大约二百分之一的比例搭了一个模型，因为那里会发洪水，他们想知道坝该修在哪里。他们把水灌进去，看哪里会淹、把坝加在哪里才有效。那是一个很好的模型，关键是你能说清楚：我要防止洪水，这个模型就是为这件事服务的。我们常常漏掉这一截。这是第一点。</p>
+<p>第二点是，作为职业的数据生产者，我觉得我们丢失了「数据是什么、它有哪些限制」的许多微妙之处。我职业生涯里有一个很大的信念：东西不该被扔过墙，产数据的人应当自己建模型。不是说人人都必须这样做，但原因是：计算建模的人若理解实验的限制，会收获很多；实验的人若肯做一些很小的改动，也可能极大改变计算。很多人谈跨学科，说要最好的计算的人和最好的科学家坐在一起交流。我其实更希望那是同一个人。数据有计算的人常常不懂的微妙，分析方式也有实验的人常常不懂的微妙。如果你在两边都能做到中等偏上，那其实是一种超能力。第三点我给忘了，也许就先说到这里。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host1"><div class="label"><span class="badge" title="主持人1">主持1</span></div><div class="content">
+<p>可那样深度从哪来？你刚刚还说「中等」就够了。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>深度该怎么来？也许我只能告诉你我们实际怎么做，因为我不认为一个人能在两边都做到最前沿。举个例子，奥克坦特很早做了一个决定：模型往往因为各种原因会开源，开源版本大概只落后前沿半年、一年，顶多两年，那我们就用这些，不去开发新算法。也许我们会挑选用哪一个。公司早期甚至就用权重与偏差（Weights &amp; Biases）这类工具，把开源模型拿到我们自己的数据上训练，看哪些能用，因为数据在我们手里。我们真正聚焦的是：把我们需要的数据，以足够的细节和规模做出来。我们要守住的是这一头。</p>
+<p>同时也押注：不会出现一个统治一切的前沿模型。那种东西最终会对所有人开放，我们直接拿来用就行。我不必成为那种「再把团队挤出一点算法红利」的世界级专家，我宁愿把实验设计得更好。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host1"><div class="label"><span class="badge" title="主持人1">主持1</span></div><div class="content">
+<p>可以这么说，就连变换器本身，也是对大规模需求的一种回应。也许你们已经有了那种规模。按我在领域特定问题上的经验，很多相当复杂的问题并不需要那些花哨技巧。不过我也不确定自己是否真的那么相信这一点。也就是说，那也许是对的。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>我只是说，六个月后它就会开源。我可以直接去用，不必雇一群非常昂贵的前沿机器学习人才，坐在奥克坦特里对着我们的数据发明新算法。若我们的目标是把药做成，我不认为那是公司资源最好的用法。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s3">
+<div class="body-sec-head"><h3>模型是什么、怎么挑选，以及细胞远比城市更不讲人话</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="host1"><div class="label"><span class="badge" title="主持人1">主持1</span></div><div class="content">
+<p>回到你刚才说的，「模型」是一个非常宽泛的词。你可以把它理解成：接收输入、做出预测。我在生物技术行业里最觉得有趣的文化体验之一，就是去跟生物学家或化学家聊天，他们说「我们有一个模型」，那个模型常常就是某种生物或某种蛋白质；再去跟人工智能的人聊，他们的模型是图神经网络或变换器。大家都明白两边其实在趋近同一件事，只是路径不同。我觉得特别有意思的是，你们用高通量采集数据的方式来设计模型。</p>
+<p>你们用这些模型去做真正的预测，解决真实问题。你怎样设计好的物理模型，好让生物学本身成为计算？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>先把镜头拉远一点：我讨厌「计算生物学家」这个词，也讨厌「湿实验生物学家」这种说法。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host1"><div class="label"><span class="badge" title="主持人1">主持1</span></div><div class="content">
+<p>那你怎么称呼自己？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>我是生物学家。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host1"><div class="label"><span class="badge" title="主持人1">主持1</span></div><div class="content">
+<p>你是生物学家。好。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>我也做实验。我仍然在问生物学问题，以及如何去操作它。你就是生物学家。现在人人都用电脑。那么，模型是什么？模型是对某种更复杂事物的表征，它或者更好操作、更好观察，或者是你想改变、工程化或理解的某种现实的简化版。这就是模型。</p>
+<p>有些模型是计算的。有些则是：小鼠是人的模型，线虫是人的模型，大肠杆菌也是人的模型。可这些模型是否有用，只取决于你在回答或提出什么问题，你想解决什么，或想工程化什么。举些例子：大肠杆菌大概是理解可溶性蛋白形成的很好的模型系统，因为在人体里发生的过程几乎一样；破解遗传密码也是，密码大体相同。所以你必须非常清楚自己在问什么问题，以及理解这个问题最好的模型是什么。你刚才问的其实是：我该怎么挑？怎样才能有品味地选对模型？我觉得这就是那个价值十亿美元的问题。</p>
+<p>假如培养皿里就有抑郁症，抑郁症就解决了；假如培养皿里就有阿尔茨海默病，它也解决了——做一轮基因编辑文库就行。这并不成立。那种疾病的复杂性更像是涌现的：它更多在细胞里，还是在身体、器官、整具身体，甚至环境里？哪一层才对，我们事先并不知道，对了或错了都要承担后果。药物发现做得差，不是因为人是傻瓜，而是因为模型不好。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host1"><div class="label"><span class="badge" title="主持人1">主持1</span></div><div class="content">
+<p>有句老话：所有模型都是错的，有些是有用的。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>是的。难的是找到有用的那些。面对远比图像或语言更复杂的生物学复杂性，也很难预先知道哪一个有用。</p>
+<p>这非常有意思。我大概是在说：生物学比人类思维更复杂。所以事情可能会有点奇怪——大语言模型和人工智能，也许会先在科学方法上表现得更好，因为科学方法差不多就是把人类思维写下来。</p>
+<p>相比之下，要真正理解生物学更难。我们口口声声在模拟，在构建生物学的基础模型。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host1"><div class="label"><span class="badge" title="主持人1">主持1</span></div><div class="content">
+<p>这是不是因为生物学在某种意义上是涌现的，而思维也许不是？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>思维也很复杂，而且我们对很多事情既没有可观测性，也没有真正的理解。我今天早上还在想这件事，它和我们习惯的思考方式太不一样了。每一个活细胞的膜两侧都有电压，我印象里大多在50到100毫伏。可对应的模型是什么？打个比方，一次闪电大概需要每米三百万伏量级的电场，才能把空气电离、形成闪电。这已经很疯狂了。</p>
+<p>大约70毫伏跨过细胞膜大约5纳米的厚度，相当于每米一千万到两千万伏。也就是说，每个活细胞里的电场强度，大约是形成一道闪电所需场强的五到十倍。</p>
+<p>每个膜蛋白的上下两侧都跨着这样的电位，而这只是细胞最基本的事实。还有无数别的事情，比如电子传递链，想一想就令人震惊。</p>
+<p>鞭毛的旋转能力已经非常夸张，而这还只是细胞，我甚至还没谈到神经元或器官的复杂性。我们离那一步还很远。所以当人们说「虚拟细胞」时，我的反应是：好吧，也许你能预测一次基因敲除后的表达变化，可那并不等于你知道细胞在做什么。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host1"><div class="label"><span class="badge" title="主持人1">主持1</span></div><div class="content">
+<p>我的直觉是，细胞有点像一座城市。不过这大概是错的直觉。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>正是如此。它不像一系列有事先考虑的安排。进化不是那样。有一个很老、也很精彩的电气工程实验，你也许知道：人们曾拿现场可编程门阵列（FPGA）——谢谢你帮我想到这个词——</p>
+<p>——用演化的方式去演化电路，让它计算某些函数。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="host2"><div class="label"><span class="badge" title="主持人2">主持2</span></div><div class="content">
+<p>我超喜欢这个实验，太妙了。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>因为门电路可以现场编程，你就能跑演化过程，得到性能非常高、计算得非常好的电路。可当你回头分析它时——计算的好处之一就是你还能回去看——他们看不懂。电路完全说不通。后来发现，是相邻的门之间产生了奇怪的相互影响，几乎没法解析。把这种事情乘上大约三十亿年或六十亿年的进化，那就是细胞。</p>
+<p>所以我们关于工程的观念，和这件事是拧着的。作为合成生物学家，我当然想拥有生物学已经拥有的那种力量，这里面难免有点「想当上帝」的念头。可是——</p>
+<p>——作为科学家或工程师，我们习惯用城市那样的方式去理解工程：有街道，有管道，可以预期会有电进来。这些是为我们的头脑准备的，好让我们能抓住它。生物学不是这样。它不是被计划出来的，甚至不是「事情按时间慢慢发生」那么简单，它可能更复杂。也许有——</p>
+<p>——也许存在一些说得通的原则，而其中最站得住的，大概是：我们今天在生物学里看到的东西，本身很可能是「为了能够继续演化」才演化出来的。例如遗传密码在大多数生命里大体一致，这很可能是因为它最容易演化出复杂性，你才能在生命之树上共享。马克·基施纳（Marc Kirschner）有一本关于可进化性（evolvability）的重要著作，属于系统生物学早期。里面讲到：生物学组织自身的方式，以及我们今天看到的许多机制，它们之所以存在，是因为它们是可演化的。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host1"><div class="label"><span class="badge" title="主持人1">主持1</span></div><div class="content">
+<p>当然。但也可以说，那只是被优化到的一个局部极小，并不必然意味着那就是——</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>我并不是说它是最优的。我只是说，我们有望看到的那些统一主题，可能是这样来的。</p>
+<p>我们有望看到的秩序，可能来自可进化性这类东西。当然还有别的，比如物理极限。我只是想说：如果我们真的看到了像城市里那样说得通的秩序——</p>
+<p>——那它很可能出于和人类工程完全不同的原因。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host1"><div class="label"><span class="badge" title="主持人1">主持1</span></div><div class="content">
+<p>明白。我把细胞比作城市，更多只是在说复杂度的量级。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>我觉得它比城市复杂得多。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="host2"><div class="label"><span class="badge" title="主持人2">主持2</span></div><div class="content">
+<p>不过城市里可是有人的，而人是有细胞的。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>好，从那种递归的意义上说，也行，它因为被包含在内而没那么复杂。我想我们在这一点上是互相理解的。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host1"><div class="label"><span class="badge" title="主持人1">主持1</span></div><div class="content">
+<p>也许换个话题。我们刚刚谈到把生物学按规模用到计算上。能不能讲讲你的工具箱：你喜欢做的实验技术是怎样工作的，怎样大规模拿到数据，无论是在奥克坦特，还是在创办公司之前。这里有很多很妙的技巧。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s4">
+<div class="body-sec-head"><h3>重构T7：当虚拟细胞不够用，就去改一个更可建模的病毒</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>我先说两句。我们选择去做某些事情，是因为我们有能力对它们做大规模建模。如果这样说你能明白：我们并不是先看一系列技术能做什么，再去挑问题。</p>
+<p>我把这一点说清楚。那并不只是写算法，比如随机模拟算法。我曾花很多时间去构建今天所谓的虚拟细胞，但对它们到底有什么用深感失望。所以我很早就换了一种解法。你刚才提到重构的工作，那不是我一个人的，是在德鲁·恩迪（Drew Endy）的实验室里，我和利昂·陈（Leon Chan）等人一起做的。当时的想法是：我们在把这些虚拟模型做的更好这件事上进展不大，也许该去构建一个「模型版的噬菌体T7」，因为T7本身就是分子生物学的一个模型。我并不是对T7这份「热爱」本身有多深的执念。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host1"><div class="label"><span class="badge" title="主持人1">主持1</span></div><div class="content">
+<p>说到噬菌体T7，就我观察，生物学家就是很爱它。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>这其实是历史原因，而且这段历史特别有意思。它是由德尔布吕克（Delbrück）等早期先驱发现的，后来物理学家比尔·斯图迪尔（Bill Studier）把它当成模型系统来用。T7是从一批抗大肠杆菌噬菌体混合物里分离出的第7号分离株，后来成了模型。最早描述它的人里有不少是物理学家，他们先做出遗传图谱，把基因标成1到19号，所以T7的基因都按编号来叫。基因产物1就是T7 RNA聚合酶，今天仍被广泛用来做疫苗等用途。后来又用新的遗传检测发现了新基因，于是最早的基因叫0.3，后面还有0.5、0.6、0.7，这种编号本身就很工程师、很极客。另一点是它足够简单：它会接管大肠杆菌的基因组，把它嚼掉，再接管核糖体，这样你就不会把宿主细胞那么多复杂性一并继承下来。若你想建模一个简单系统，逻辑就是：连这个都建不好，还能有什么希望？还有一个特点：它的基因会随着聚合酶的活动按时间慢慢带进来，并按发育周期排序。它最先生产的，其实是一种B型DNA模拟蛋白，用来卡住那些想把它降解掉的限制酶。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="host2"><div class="label"><span class="badge" title="主持人2">主持2</span></div><div class="content">
+<p>这一点能再展开一点吗？还是说我们其实不必知道这么细？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>意思是：这是它生产的第一种蛋白。</p>
+<p>因为它排在最前面。0.3号基因就是那个——</p>
+<p>——看起来像DNA的东西。它看起来像DNA，是因为大肠杆菌有降解外源DNA的酶，它先把这些东西卡住。它做的第一件事，就像一个强盗，而且是非常老练的强盗，刚进门就先下手。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host1"><div class="label"><span class="badge" title="主持人1">主持1</span></div><div class="content">
+<p>哪天我真想做一集，专门讲病毒在细胞里干的那些疯狂事。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>病毒太酷了。还是回到正题。我们当时在建这些模型，想法是：我们只清楚某些启动子的动力学，那就做一个新的、也许更好建模的病毒——把还不知道的东西拿掉，把已经知道的放进去，对那些尚未完全搞懂、但已有替代物的部分做标准化，让它更好操作。那时正好有一本关于「重构」的新书，今天这已经更常见了：你拿一段代码重写一遍，功能不变，但往后更好扩展。那还是编程语言（Java）兴起的早期，人们就在做这类事。我们想：对这个有数十亿年历史的病毒，也许也能这样做。</p>
+<p>我们就去做了，过程极为痛苦，非常糟。你真该看看那篇论文的方法部分，花了好几年才建成，不过我们最终做成了。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host1"><div class="label"><span class="badge" title="主持人1">主持1</span></div><div class="content">
+<p>所以这是在说，进化是一台高度调校过的机器？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>哦，不是。其实是当时的技术还不在。合成跟不上。我想订一段脱氧核糖核酸（DNA），大约每碱基四美元，我们想做四千碱基，要一万六千美元，结果他们还做不出来。一万六千美元也没拿到手里。抱歉，跑题了。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="host2"><div class="label"><span class="badge" title="主持人2">主持2</span></div><div class="content">
+<p>我不是生物学背景很强的人，这里有一段空白。所以你们就这样「做出」一个病毒，或者说做出一串DNA？这里面有大量隐性知识，这件事到底是怎么做成的？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>难极了。我们当时是在一个计算实验室里起步做这件事。我和实验室里另外几个人一起开始，杰森·凯利（Jason Kelly）和雷什玛·谢蒂（Reshma Shetty）后来是金科生物（Ginkgo Bioworks）的创始人，还有巴里·坎顿（Barry Canton），当时大家都在同一个实验室。我们办了一个叫开放湿件（OpenWetWare）的东西。那时维基开始流行，我们就做了一个维基，想把这些隐性知识、把学习实验生物学的过程放到一个地方，而不是——</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="host2"><div class="label"><span class="badge" title="主持人2">主持2</span></div><div class="content">
+<p>——像绝地武士那样口传心授。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>从头学起真的很难。</p>
+<p>非常难，而且这些东西没有写下来，简直荒唐。有人说你「手感好」，有人说你「手感不好」，就这么玄。我们试着去做，过程很折磨。很好笑的是，我们当时设在一个生物系里。我还记得我和朋友利昂——利昂现在还在奥克坦特工作——我们为自己克隆了一堆东西非常自豪，于是去参加生物系的学术退修会，整张海报都是我们三个月的克隆努力。</p>
+<p>可克隆几乎是最简单的事，别人看完就走了。事后想来很狼狈。但对我们来说，那是从头学起。物理世界就是难。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="host2"><div class="label"><span class="badge" title="主持人2">主持2</span></div><div class="content">
+<p>那为什么不直接和一个精通这些的实验室合作，你们做计算，他们做实验？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>那时我还年轻。而且我喜欢自己动手。再说，也没人想做我们想做的事。</p>
+<p>没人会说：我想重做一个你感兴趣的随机噬菌体。任何还算个生物学家的人，自己都有一百万个想做的想法。</p>
+<p>所以如果你想做一件没人在乎的怪事，就只能自己做。不过你会因此变得更好，而且也没有那么久。走进一个老领域、自己动手，是有价值的。我后来的职业路径会变成这样，原因之一就是我做过这些事。当有人说「这很难」或「这不难」时，我会对这件事有一种身体上的直觉，能够判断他说得对不对。对了，这个节目可以讲脏话吗？</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s5">
+<div class="body-sec-head"><h3>SwabSeq：用测序做廉价定量的新冠检测</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>这种两边都懂的好处，贯穿了我的职业生涯。公司早期，我们把平台后端的一部分开源，做成一种新冠检测，叫做拭子测序（SwabSeq）。细节我不全展开，但核心是把测序当成非常廉价的读出，用来检测新冠，而且是定量的。我知道这能做成，其实是靠一批并不复杂的实验修复和计算修复。我们去跟其他团队说，包括因美纳（Illumina），他们说你做不到，而我们说：我们已经做成了。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="host2"><div class="label"><span class="badge" title="主持人2">主持2</span></div><div class="content">
+<p>等等，做成了什么？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>好，那我就讲进去。也许正好可以说明：我们平台后端的一部分，是一种能非常定量地计数核糖核酸（RNA）分子的方法，而且一次可以对着大约一万个孔来做。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="host2"><div class="label"><span class="badge" title="主持人2">主持2</span></div><div class="content">
+<p>好。这和聚合酶链式反应（PCR）有什么不同？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>主要差别在于，做新冠检测时人们用的是反转录聚合酶链式反应（RT-PCR）。</p>
+<p>你去做，要么因为病毒不在而完全没有信号，要么得到一个非常大的信号。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="host2"><div class="label"><span class="badge" title="主持人2">主持2</span></div><div class="content">
+<p>插一句，聚合酶链式反应和反转录到底是什么？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>好，这其实很有意思。</p>
+<p>新冠是一种RNA病毒。聚合酶链式反应是扩增DNA的方法，已经用了很久；反转录聚合酶链式反应只是先把RNA转成DNA，然后再做扩增。所以它是把RNA扩增出来，在新冠期间被广泛用来判断你有没有感染。</p>
+<p>扩增的方式是：如果它在，你每次相当于把分子对分成两份，就会指数增长。哪怕一开始只有一个分子，扩增一次变成两个、四个，然后信号就「轰」地出来。如果什么都没有，你就什么也看不到。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="host2"><div class="label"><span class="badge" title="主持人2">主持2</span></div><div class="content">
+<p>对，明白了，谢谢。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>当时人们用的就是这个。可后来你很难做成新冠检测，因为这些反转录聚合酶链式反应仪器全被占满了。与此同时，DNA测序经历了成本暴跌。这些仪器用基于光的方式看RNA分子有没有被扩增，又慢又贵，更大的限制是通量。而测序在很大程度上已经可以当成「几乎免费」。你基本上可以去数：某个新冠序列出现了多少次。问题是，若要这样做，你得把每一份样本纯化，定量其中的DNA和RNA，再做一堆操作，好确保「没有读到」不是因为纯化没做好之类的过程问题。若你不了解这个过程，就想不出很简单的办法：只要再掺入一段与新冠序列正好相反的RNA，我就能知道纯化是否成功、一切是否都在扩增，因为我要么读到反向序列，要么读到真实序列。</p>
+<p>这样一来，我就不必再对每个孔单独做归一化，因为大家都会做到终点。测序可以上非常多的读段，统计会很好，于是单孔成本可以低到几美分。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host1"><div class="label"><span class="badge" title="主持人1">主持1</span></div><div class="content">
+<p>通常在测序里，你们也常常会用到聚合酶链式反应吧。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="host2"><div class="label"><span class="badge" title="主持人2">主持2</span></div><div class="content">
+<p>对。那我问个笨问题：是不是定量的聚合酶链式反应又贵又卡住瓶颈，而普通扩增很便宜？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>对，普通的聚合酶链式反应便宜。定量聚合酶链式反应贵在仪器，它非特异地测量DNA是否在扩增。我们用测序做同样的测量，会便宜得多。真正的障碍是测序前的样品制备。因美纳发布过一套方案，一次要几百美元。我们做成之后，单孔大概一美元。我们在加州大学洛杉矶分校部署，大约五个人做了数百万次检测，也和商业伙伴合作，并把方案开源。</p>
+<p>那段时间我们还拿到了多份紧急使用授权。一支五个人的团队就能做成这件事，很酷。故事原本要说的是：我知道可以掺入一个东西，因为后端能定量；也知道可以把流程减下来；再加上好的计算工具，三件事合在一起，创新就出现了。我不是说这是创新的唯一路径，只是说当一个人横跨两边时，可以做出很神奇的事。就那件事而言，它非常有用：整个加州大学洛杉矶分校的校园，几乎等于有了免费测序，或者说免费的新冠检测。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s6">
+<div class="body-sec-head"><h3>用条形码做百万次并行实验，并在工具齐备时创办奥克坦特</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="host1"><div class="label"><span class="badge" title="主持人1">主持1</span></div><div class="content">
+<p>你刚才说测序基本上已经免费，这打开了很多机会。我想乔治·丘奇在这场推动里起了很大作用。有了测序，还能玩哪些巧妙的把戏？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>测序变成了一种测量技术。我刚刚说我们可以测新冠，但更有意思的是：生物学家理解生物学、构建模型的方式，他们称之为检测。在细胞里，一种常见的检测是：我对某个基因的功能感兴趣，于是在细胞里工程化一套回路——一旦那个基因开始工作，我就让它生产绿色荧光蛋白（GFP）。</p>
+<p>绿色荧光蛋白是一种可以测量荧光的蛋白质；还有一种叫萤光素酶，来自萤火虫一类生物，能把化学能变成光，非常灵敏。这类检测叫萤光素酶检测，几乎在生物学和药物发现的每个角落都在用，绿色荧光蛋白检测也一样。这是人们「黑进」细胞、试图理解它的常用办法。举个我们自己的例子：我们做很多G蛋白偶联受体。它们大体上是细胞从化学层面感知外部世界、再把信号传到细胞内的方式。嗅觉、部分视觉，以及胰高血糖素样肽-1（GLP-1）受体，都是在感知体内的胰高血糖素样肽-1。人类基因组里大约有八百个这样的受体，它们是一半以上处方药的靶点。</p>
+<p>因为它们处在细胞决策的咽喉位置：我在外面感知到这件事，然后我们有能力去干预它。理解这一点非常重要。它们会通过改变细胞内钙水平或环磷酸腺苷水平等信号来转导。于是你可以做一个对钙特异的转录因子，钙一变就打开萤光素酶；对环磷酸腺苷也可以同样做。人们就是这样做出这些萤光素酶检测的，而且很有用。你可以在微孔板的单个孔里做，常见规格有96孔、384孔、1536孔，通量可以非常高。</p>
+<p>可如果你有测序，与其生产萤光素酶，为什么不直接生产一个条形码，去数RNA分子的数目？就像我刚才说的，我们可以数新冠分子的数目。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="host2"><div class="label"><span class="badge" title="主持人2">主持2</span></div><div class="content">
+<p>条形码是什么？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>条形码就是你想象的那种东西：一串字母序列，比如「A-T-C-G」可以是一种条形码，「G-C-T-A」可以是另一种。条形码的序列告诉你这是哪一种报告基因，我在测序里数到它多少次，就相当于萤光素酶发出多少光子。这为什么有意思？表面上看，我只是用一种廉价检测替换了另一种廉价检测。可请想想：一块巴掌大的384孔板里有384个不同实验，每个孔里大约有一万到十万个细胞。如果每个细胞都是一次不同的实验呢？你就建立起所谓的多重化能力。这其实来自电气工程，和手机、扩频一类技术是同一类思想：在同一条通道、同一次测序里，你可以拿出一百、一千、一百万次实验。过去二十年我做的很大一部分工作，第一是控制输入，也就是DNA合成——我必须能生产想放进细胞的东西，每一个都是一个不同的假设，比如某个蛋白上每一种可能的氨基酸替换。现在我做得到，因为这些年我在学术和产业里都花了很多时间推动相关技术。第二是如何把它们送进细胞。裸DNA扔在外面是不行的。我们确实拿裸DNA做过事情，比如我在第一个实验室里曾把一本书编码进DNA，非常有趣，DNA能做很多怪事；可DNA本身需要细胞。尤其在当年，送进去很难。现在容易多了，因为有了基因编辑和整合技术，我们也参与过其中一些。于是我可以做很多东西并送进细胞。但还有第三块：分子多重化，也就是如何把实验读出来，因为实验本身最耗时。如果这一块也有了，整件事就齐了：我控制输入，控制自己在测量什么，也控制放进去的东西和各类报告基因，并能把输出多重化。于是我可以做一百万次实验，相当于在这个物理模型里做一百万次模拟。这非常酷，在其他工程形式里没有类比。我没法每几天造一百万架模型飞机、再把它们推进风洞，那做不到；在生物学里我可以。这种力量非常有意思。我职业生涯很大一部分，就是把这些拼图一块块放好，先应用到细菌和分子生物学，到加州大学洛杉矶分校任教后，再把它们带到人类生物学和医学测量上。这些花了很多时间。从职业弧线看，我所建设的东西在这些拼图合拢时，就是我创办奥克坦特的时候。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host1"><div class="label"><span class="badge" title="主持人1">主持1</span></div><div class="content">
+<p>在进入你们最近的一些宣布和结果之前：你刚才发展出的这套平台，是怎样通向奥克坦特的？公司现在做什么？我想中间也经历了一些演变。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s7">
+<div class="body-sec-head"><h3>2017年零利率年代的赌注：小分子是魔法，平台公司却很难活</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>我们创办公司时，我还是教授。公司大约在2017年萌芽，那还是生物技术的零利率政策（ZIRP）年代，一个想法就能开公司。我的联合创始人拉姆齐·霍姆萨尼（Ramsey Homsany）来自科技行业。我们两人都有一定知名度，两个人一起说要离职创业，就足够融到钱。早期的路演稿现在看起来挺尴尬。我们当时仅有的那点天真，大概有三件让我感兴趣的事。我来自丘奇实验室，人们在做基因编辑；可当我在加州大学洛杉矶分校、嵌在化学系和医学院里工作时，我看不出这会在很宽的范围内通向大量疗法。我能看到少数疾病，但就我们当时研究的很多东西而言，至少在我有生之年，基因编辑解决不了。我希望——而且待在化学系里也让我看到——</p>
+<p>——小分子是神奇的。它们能到达身体里每一个细胞，能按千吨级规模生产，上市后大约九到十二年专利到期，药几乎变得非常便宜。这是一套神奇的技术。当时小分子领域正在出现一些奇怪的新药，最近报道更多的一个例子，是革命医药（Revolution Medicines）那种诱导邻近的药物。</p>
+<p>人们开始以新的方式理解小分子如何影响细胞和蛋白质。其中一家是福泰制药（Vertex Pharmaceuticals），他们为一类囊性纤维化药物建立了称为「纠正剂」的分子：用小分子去纠正错误折叠的蛋白质，这是非常大胆的想法。我们稍后会谈到。还有别的，比如剪接：小分子进入细胞，改变某个特定基因的转录方式。这不是我们过去理解小分子的经典路径。事情显然是可能的，却几乎没有一个平台去理解或工程化这类分子，它们往往靠几代科学家十五到二十年的死磕才做出来。</p>
+<p>我们想把这件事想得更宽，也想面对我刚才说的细胞复杂性。归根结底，一个小分子可以和人类基因组里大约两万种蛋白质相互作用，而我们常常一次只盯着一个、近乎盲目地飞。可在一个孔里，那些蛋白质都在，那些细胞也都在。我们能不能做成最全面理解小分子与人体生理靶点相互作用的那家公司？这会不会有帮助？现在想来，那是一个非常天真的想法：哦，总有一天这会变得可能。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host1"><div class="label"><span class="badge" title="主持人1">主持1</span></div><div class="content">
+<p>也就是把小分子对大量蛋白质做多重化。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>而且我可以为基因组里的每一个基因做一个报告基因。如果我或我的公司最理解这件事，就会通向构建小分子的新方法。小分子是魔法，也是非常重要的药；而我刚才说的G蛋白偶联受体这一类，是起步的地方。我们就是这样开始的。可现实会找上门，生物技术的商业模式也需要大量学习。</p>
+<p>你怎样建成一家像福泰或再生元（Regeneron）那样的公司，而不是在第一个产品上就被买走、然后一切重来？你能不能建成一种公司、一种文化和一种商业模式，让它随时间自我维持？关于这些，我们学到很多，也演化成了今天的样子。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host1"><div class="label"><span class="badge" title="主持人1">主持1</span></div><div class="content">
+<p>所以你们一开始是一家平台公司？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>百分之百是。我当时对做药几乎一无所知。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host1"><div class="label"><span class="badge" title="主持人1">主持1</span></div><div class="content">
+<p>能讲讲这种演变吗？我有一个自己其实不太够资格提出的小论题：很多生物技术公司一开始是平台公司，后来才意识到必须把药做成，商业模式才能成立。但我不确定这是不是你们的经历。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>研究生毕业后，生物领域里缺的东西之一，就是我离开后去帮着创办了一家藻类生物燃料公司，背后是旗舰创投（Flagship Ventures）。我也帮忙创办过一家基因合成公司，做的是偏工具、偏平台的事，我更多是以学术身份进入顾问委员会。我必须说，生命科学的工具和软件真的很难做。部分原因是生物学家很抠——我自己就很抠。我知道卖给那些人有多难。给人的研究生买一百美元的软件，都会觉得疯狂。如果你不从那个心态去想，就会觉得不可思议。所以这是一门很难的生意。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="host2"><div class="label"><span class="badge" title="主持人2">主持2</span></div><div class="content">
+<p>你说的是学术界，还是工业界？这点很有意思。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>两边都是。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host1"><div class="label"><span class="badge" title="主持人1">主持1</span></div><div class="content">
+<p>我想这是因为发现处在药物发现或药物开发最靠前的位置，那里的淘汰率非常高，你不能把所有钱都砸在那里。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>我还想说，越往栈的上游走，软件往往越差。当然很多事情正在变化，人们在现代化，但要为这个行业做成一家横向的工具或软件公司，商业模式就是难。另一个原因是生意本身规模有限。我们想软件时，会觉得它面对世界上每一家企业，总可寻址市场要大得多，所以即使是很小的软件包也可能产生巨大影响。最近常被提起的一个例子是：迈克尔·特鲁尔（Michael Truell）曾在奥克坦特工作，后来大约二十一二岁去创办了光标（Cursor），按他的说法，大约四年就把这家公司做到约六百亿美元的交易规模。这种事在别的行业不太会发生。而一个胰高血糖素样肽-1产品要走到大约七百亿美元的自由现金流，需要非常长的时间。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host1"><div class="label"><span class="badge" title="主持人1">主持1</span></div><div class="content">
+<p>可从发现到批准，淘汰率大约是百分之九十五，具体数字姑且不论。如果你能解决其中一小部分，价值就极大，现金流会非常可观。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>是的，可你往往要花二十年，才知道自己是不是真的做到了这一点。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s8">
+<div class="body-sec-head"><h3>循环时间、分销权，以及如果奥克坦特消失这件事就不会存在</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>循环时间。这极大程度上是循环时间的问题。不过公司当然还是建成过的。它们是什么时候建成的？我们做的很多工作，就是去分析这件事。</p>
+<p>公司怎样才能长期活下来？它们几乎总是要么做药，要么在工具空间里走横向。比如丹纳赫（Danaher），以及少数几家基本上把这个领域的仪器公司或软件公司都收入囊中的大公司。你沿着那条线横向走，做成一个集团。</p>
+<p>要么就做药，因为药在某些方面像软件。</p>
+<p>你做一次，复制非常便宜，知识产权也借用了这种逻辑。差别在于：大约九到十年后，它会消失、变成零。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host1"><div class="label"><span class="badge" title="主持人1">主持1</span></div><div class="content">
+<p>而且还要花十年才能做成。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>失败率还非常高，比——</p>
+<p>——倒着把火箭着陆还糟。失败率比那更差。埃隆（Elon）也就失败过三次。</p>
+<p>我这么讲的时候，自己都觉得有点像在做咨询汇报：我们一直在失败。这是第一点。第二点非常有意思，也是资本主义里精彩的一部分：有一整群深刻理解这个领域的投资者，也就是生物技术专项投资人，他们会以分散风险的方式为这些公司提供资金，既对冲大量失败，也享受药物作为自由现金流引擎的好处。</p>
+<p>围绕药物发现的过程，已经形成一整套可以被资本化的经济结构，这也是美国最擅长做药的原因。当然有中美竞争，但整件事仍然依赖美国市场来驱动创新，因为我们为药付的钱最多。药物之所以被发明出来，就是因为美国人付得最多。整套资本主义系统，建立在药物带来的自由现金流上。要把一家做这件事的公司做成长期存活，挑战非常多。最大的一个是：如果你说自己已经解决了生物学风险，没人会相信你。人们最担心的是：你有没有为正确的疾病挑对靶点。在有人做出来之前，没人会信；而一旦有人做出来，中国、印度、美国和欧洲的整个制药部门都会全力扑上来。而且你猜怎么样——</p>
+<p>他们很可能比你更擅长临床开发，更擅长商业化和医生网络，更擅长向广大人群做广告。而你必须在不到九年里把这一切都想明白。所以当然大家都选择卖掉。如果你明天就想推出一款肥胖药，开什么玩笑？你要去和坐在每间诊所里的大约两万五千名销售竞争。事情也许会因为直接面向消费者等方式而改变，或许那一套会被打破，但眼下就是这样：药企是分销，初创是创新，可分销在他们手里，最后拿走成果的往往还是药企。偶尔会有突破。那些突破通常发生在哪里？一是常常先出现在罕见病里的「疾病首创」；二是你有一个效应量极大的药，是患者来找你，而不是你去推销；再就是你能以别人做不到的方式，反复守住经济回报。比如再生元，他们有人源化小鼠抗体：独特之处是在相当程度上把小鼠的免疫系统人源化。</p>
+<p>这样他们把抗原注射进小鼠后，就能非常快地生产高质量的人源抗体，而且可以一遍遍这样做。福泰其实是针对一个疾病做成了三款药，核心是纠正剂。纠正剂打破了小分子药物发现的很多规则。</p>
+<p>所以极难重复。可今天福泰在囊性纤维化上拥有大约一百亿到一百二十亿美元的市场，完全是自己的，几乎没有竞争。这种事你在别处很少看到，正是因为它极难建成。他们为做成这些药走过很长的故事，现在则有大约一百亿美元的自由现金流去做许多别的事。就是这三件事，而且非常难找齐。</p>
+<p>你需要这三件都有。还需要创始人。因为大多数生物技术公司其实是风险投资机构创办的，他们寻找的退出时间尺度不同。这是一个非常有用也很好的模式，我绝不是在贬低它。可你能数出多少家已经把药做到市场上的、由创始人驱动的生物技术和制药公司？我觉得差不多只剩再生元了。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host1"><div class="label"><span class="badge" title="主持人1">主持1</span></div><div class="content">
+<p>你之前说你们做过分析，一开始走的是平台路径。能再多讲讲吗？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>我们对化学生物学这个化学与生物学交界的机会很感兴趣。我们看过不少方向，比如G蛋白偶联受体是很多药的靶点，可我们反复撞上的问题是：就算成功了——</p>
+<p>——我们的第一个靶点其实是在肥胖，而且是在后来那波胰高血糖素样肽-1出现之前。可就算成功了，有什么能阻止默沙东（Merck）直接复制我、再从我身边冲过去？他们以前在程序性死亡受体1（PD-1）上就这样做过。它曾是有史以来销售最高的药，直到今年才被肥胖类药物超过。我说的是可瑞达（Keytruda），可他们并不是第一个做成程序性死亡受体1药物的，先做出来的是百时美施贵宝（BMS）。默沙东只是在临床开发上非常猛，他们做得到，因为现金流极其充沛，可以同时铺开大量试验。</p>
+<p>我找不到能保护自己、把一件事做成长期事业的办法。在那些情形里，我几乎只剩下把东西卖给更大的厂家，让对方拿出资源去赢商业竞赛。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host1"><div class="label"><span class="badge" title="主持人1">主持1</span></div><div class="content">
+<p>那为什么不直接把资产卖掉？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>可以卖，可公司的全部价值就是那项资产。现在有些人会把资产卖掉，再从后端把公司和平台分拆出去。这种情况是有的，整个初创社区在某种意义上就是这样：公司被买走，同一批团队再循环进下一家公司。本质差不多，只是人获得了流动性，而不是公司本身。对个人来说，这在某些方面其实更好。</p>
+<p>优秀的生物技术投资机构，做的就是这件事。他们本质上就是那些「公司」，手里握着许多这样的赌注。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host1"><div class="label"><span class="badge" title="主持人1">主持1</span></div><div class="content">
+<p>哦，这很像旗舰的商业模式。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>对，或者第三岩石（Third Rock），以及许多生物技术投资机构。他们非常擅长：清楚知道每家药企两年后想买什么，也知道那些方向上的领军人物是谁，凭信誉把人挖过来，和学术社区的关系也很好。他们在把生物技术创新以这种方式带进来这件事上，比世界上任何地方都做得更好。可这也导致那种意义上的再生元不再出现：公司被卖掉，前端是这些人，后端是药企，游戏就是这样，而且很赚钱。</p>
+<p>这为什么重要？我感兴趣的是建成一家我可以长期待下去、并为它建立文化的公司，而且如果把奥克坦特删掉，这件事就不会存在。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="host2"><div class="label"><span class="badge" title="主持人2">主持2</span></div><div class="content">
+<p>抱歉，你是说——</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>——如果删掉奥克坦特，不会有人做成这件事。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="host2"><div class="label"><span class="badge" title="主持人2">主持2</span></div><div class="content">
+<p>明白了。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>我不想做我来自丘奇实验室就顺手能做的事。我本来也许可以去创办第35家基因编辑公司，或一家腺相关病毒衣壳工程公司。</p>
+<p>我们蛋白工程也做得不错，本来也可以再做一家抗体公司。我觉得有些想法没被探索，是因为它们不是共识。现在去做一家人工智能加生物学的公司，显然是好主意，也会有巨大影响，也会出现赢家。可我不认为自己比运营那些公司的大多数人更聪明。我也许会走一条略有不同的路，可那件事本来就会发生。我喜欢做的，是那些若没有我们就不会发生的事。</p>
+<p>我整个职业生涯都在找别人不想做的古怪问题，这也是我最享受的，因为我不是那种人。我有一位实验同桌是张锋，基因编辑的共同发明人之一，他工作时间长得惊人，也比我聪明得多。如果要和他正面竞争，我永远赢不了。我喜欢用不同的方式工作，做更冷门的事。这一直是我的倾向。我只是觉得这件事没人在做，化学生物学里这块古怪的部分很大程度上被忽略了。人们没有真正去想这些过程，以及它会变成什么样。我们做小分子纠正剂，大多数人不知道纠正剂是什么，连福泰的名字都几乎没听过。</p>
+<p>那是一家市值约一千亿美元、已经治好囊性纤维化的公司。所以当别人都在赛跑时，我宁愿做这个，并使用所有人正在建设的工具。我完全不排斥用这些工具，我只是不擅长赛跑。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host1"><div class="label"><span class="badge" title="主持人1">主持1</span></div><div class="content">
+<p>我很喜欢为这期节目做背景阅读，你们的平台让我非常着迷。那我们来谈谈平台，以及纠正剂。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="host2"><div class="label"><span class="badge" title="主持人2">主持2</span></div><div class="content">
+<p>抱歉，我还有一个追问。我们对经济学谈了很多，我很好奇这一点。</p>
+<p>你说某件事有价值，我以为别人就会去做。所以我对你刚刚带出的张力很好奇：你既想做一件别人不会做、没有奥克坦特就不会存在的事，又谈到囊性纤维化，谈到大约一千亿美元的自由现金流。这在我听来几乎逻辑不一致。如果有价值，就会有人做。所以——</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>那绝对不是真的。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="host2"><div class="label"><span class="badge" title="主持人2">主持2</span></div><div class="content">
+<p>为什么不是？听起来好像——</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>百分之百不是。你对早期的开放人工智能（OpenAI）也可以说同样的话。我记得去拜访他们时，他们还坐在这边的「巧克力工厂」里。</p>
+<p>那并不是一个酷的地方。一群人在写电子游戏的自动玩家。当时完全不像「这显然值得砸进一百亿、一千亿甚至万亿美元」的共识，可它显然是对的。</p>
+<p>非共识的想法非常难，哪怕结果很大。再举纠正剂的例子：小分子去修复突变蛋白。如果我能修好肿瘤抑制蛋白p53（p53），价值显然极大，它是癌症里突变最多的基因。如果我能修好载脂蛋白E4（ApoE4）这种与阿尔茨海默病负担大体相关的突变，价值同样清楚。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="host2"><div class="label"><span class="badge" title="主持人2">主持2</span></div><div class="content">
+<p>我同意。也许问题不是「如果奥克坦特今天消失，会不会马上有人做」，而是最终似乎总会有人做。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>我认为这些事情起步的方式，你在阿尔茨海默病上已经见过：我想解决阿尔茨海默病，这显然是一个非常令人兴奋的市场，谁都可以这么说。然后你会去问世界上最聪明的人，问所有教授，问这些年试过的所有公司：最好的路径是什么？于是大家就去做那个。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host1"><div class="label"><span class="badge" title="主持人1">主持1</span></div><div class="content">
+<p>也就是共识路径。你的意思是，这里有太多一窝蜂扑上去的现象，太多共识。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>所以你会看到三十五家公司一遍又一遍地扑向同一个靶点。因为「对这种模态来说最好的靶点显然是这个」，好，那我们就去做这个。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="host2"><div class="label"><span class="badge" title="主持人2">主持2</span></div><div class="content">
+<p>也许把我的问题换个说法：如果奥克坦特成功了，你相信会有许多跟随者。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>会有。所以这就是我刚才说的第三点：你必须建成一件别人做不到的东西。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="host2"><div class="label"><span class="badge" title="主持人2">主持2</span></div><div class="content">
+<p>对，而且不是随随便便就能做成。纠正剂是那样吗？</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s9">
+<div class="body-sec-head"><h3>过程力量与纠正剂：视紫红质项目为什么必须在细胞里做</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>这就回到我们之前聊过的播客「习得」（Acquired）。他们会讲到——</p>
+<p>——汉密尔顿·赫尔默（Hamilton Helmer）的「七种力量」框架：哪些力量能带来长期超额回报。其中有市场力量。在制药里，最常见的几乎总是「被独占的资源」，也就是别人没法做的专利，事情通常就是这样运转。也有少数不像那样的东西。我在奥克坦特一直想做的，就是如何建成不只依赖被独占资源的那种力量。因为如果只剩专利，你又会回到应当把资产或公司卖掉的区间。我们做的很多事，我把它看成其中比较少见的一种，叫做过程力量。战略里还有别的形式，彼得·德鲁克（Peter Drucker）有一个著名的说法，叫做链式优势：做一系列单独看来都很难的事情，再把它们组合起来，以至于要做成奥克坦特所做的事，你必须把整个奥克坦特重建一遍。我可以告诉你，那真的很难，也需要很长时间，因为它是许多不同的事情。而且我要说清楚，这不必只是技术上的事情。</p>
+<p>它其实也包括战略和商业。一个好例子是宜家（IKEA）。</p>
+<p>宜家有很强的过程力量，因为设计师就是为扁平包装而设计的，仓库为扁平包装而建，直接面向消费者的方式也是为扁平包装而建。他们的一切，都围绕用这种方式把出色的产品交给顾客，而要重建这一切是很痛苦的。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="host2"><div class="label"><span class="badge" title="主持人2">主持2</span></div><div class="content">
+<p>我觉得挺有趣的，像大人的乐高。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>对，直到你的手开始因为螺丝而酸痛。不过你明白我的意思。要建成宜家，你不能只说「我在扁平包装上做得更好」，那行不通，你取代不了它，必须把整个宜家重建一遍，而这是一套很难的过程。我们在奥克坦特建的很多东西，就是在朝这个方向走。是的，也许还有别的公司在做我们这种高通量化学平台，用不同的方式在做；可如果你不把它用到真正需要大量高通量化学的问题上，优势就没那么大，或者同样的能力可以在中国用别的方式建成，优势也不大。也有别的公司在细胞里做分子多重化，并把它用到蛋白疗法上，可蛋白疗法还有别的做法；如果你不像我们这样把它用到纠正剂上，你也不需要小分子这一头。诸如此类。要建成一家能把小分子纠正剂送到罕见病、乃至更复杂疾病上的一体化公司，你必须把整个奥克坦特重建一遍。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host1"><div class="label"><span class="badge" title="主持人1">主持1</span></div><div class="content">
+<p>你是说，所有这些决定本身都很难？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>基本上是。其实甚至不是「决定很难」。只是现在奥克坦特已经存在，也许有人会试图重建它，可你得把这么多东西一起重建，而且实际上会——</p>
+<p>——掉进烟囱里。那些公司会做的是：我去雇一个自动化工程师，重建奥克坦特的自动化系统；再去雇一个世界级的化学家；然后这些人彼此不说话，这件事也不活在同一个人身上。我们常碰到这种情况：招来的人说，我想建立自己的自动化帝国。不对，我不在乎那个，我只想做成这一件事。或者我想雇一个机器学习工程师——</p>
+<p>——对方说，我想发明新算法。我也不在乎，我只想把这款药做成。很多生物技术公司就是按这种烟囱建起来的：我有一个很厉害的机器学习的人，可在文化上要把这些合在一起非常难。这是我们实际经验里的情况。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host1"><div class="label"><span class="badge" title="主持人1">主持1</span></div><div class="content">
+<p>这和智能体式人工智能里经常出现的主题很像：在我看来，你突然拥有了一个人的能力，这个人也许在很多不同事情上都只是中等，可那是同一个人，而这会改变单个人能做的事。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>对这一点我非常看好。</p>
+<p>奥克坦特做什么？奥克坦特做小分子纠正剂。我们觉得还能做别的，也在合作里做许多别的事，但作为一家生意，我们这样看自己：做纠正突变蛋白的分子。为什么做这个？因为生物学风险低。我们在治疗疾病的底层原因，应当能做成影响极大的疾病修饰药物。就我刚才提到的那些而言，我们的先导项目针对视紫红质相关的视网膜色素变性，目前几乎没有标准疗法，也就几乎没有商业竞争对手。这是大约十亿美元的市场，是一个「很大的罕见病」，而且我们相信别人没法用我们这种方式做纠正剂。所以平台要回答的是：我们如何用别人做不到的方式做成纠正剂，以及为什么我们能做成。首先是大量做实验的能力，我们做的这类实验叫做深度突变扫描。细节不充分展开，只需知道：在人细胞里，我们可以用这些分子多重化技术，做出该基因每一种可能的突变，并在多种检测上读出——比如蛋白的丰度、它在哪里、有没有到达正确位置、以及蛋白的功能。杀死一个蛋白功能的机制有很多，你如何治疗这种病，取决于这些突变的机制，以及走到你面前的那位患者。事先你并不知道。所以我们可以做出全面的图谱。我们对视紫红质基因就做了这件事。</p>
+<p>我们看到，疾病负担其实大多由错误折叠和错误转运的变异引起。因为视杆细胞会大量生产视紫红质，大约每秒一千个分子。这些是眼睛里负责低光视觉的细胞。一旦突变，就会造成巨大压力，把视杆杀死。如果能挽救折叠，并让它转运到该去的地方，就可能恢复功能。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="host2"><div class="label"><span class="badge" title="主持人2">主持2</span></div><div class="content">
+<p>先停一下。你说「在细胞里」，这一点似乎非常关键。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>是的，这和模型有关。蛋白的错误折叠很难用别的方式建模。突变蛋白在细胞里会被降解，所以你没法把它们纯化出来，再去做生化模型。</p>
+<p>它们是未折叠的，没有结构。因此对这件事来说——</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host1"><div class="label"><span class="badge" title="主持人1">主持1</span></div><div class="content">
+<p>——也没有阿尔法折叠（AlphaFold）可用，对吗？你们的做法是：用深度突变扫描插入大批突变，放进细胞，再拿一批候选分子去应对这些错误折叠，然后读出什么有效。是这样吗？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>对，没有阿尔法折叠能处理这种状态。与未折叠蛋白相互作用的过程，包括蛋白质量控制机器、内质网转运机器、翻译后修饰机器，涉及成百上千种相互协调的蛋白，一起应对这种未折叠蛋白带来的压力。你要做的，是造一个小分子，引导它走完这条路，让它正确折叠并到达正确位置。</p>
+<p>过程的第一部分是：这是不是一个值得做的好靶点。我们用患者数据库去理解突变负担，以及错误折叠、错误转运的情况。然后跑基于细胞的检测，你会得到苗头。我们可以在一个大皿里做数百万次检测；在384孔板的单个孔里，大约能做一百次。我们会取其中一些突变，再加上一批对照。我们也会把囊性纤维化基因及其突变放进去，以确保自己不是在随机地打到所有东西。这些检测是可以被愚弄的，比如把所有东西的转录都抬高：组蛋白去乙酰化酶抑制剂会让转运检测亮起来，因为只要广泛增加转录，转运看起来就会上升，可它同时也会打开囊性纤维化跨膜转导调节因子（CFTR）。所以我们在这些单孔里内置了许多反检测，并能按这个规模去跑。然后做化合物筛选，就会得到苗头。纠正剂的苗头往往看起来是非常「油」的分子，因为它必须穿过多层油性膜，再去和油性的未折叠蛋白相互作用。这通常会让它成为一款很糟糕的药，而要把这个变成真正的药，过程非常痛苦。</p>
+<p>这也是为什么福泰花了大约十五年，从苗头到先导筛了超过七万五千个化合物，才走到他们要的那种指标。这件事做了十年到十五年，很大程度上由囊性纤维化基金会资助，还有成百上千名化学家投入。为一个罕见病花了这么多钱，所以它是孤例，也是别人难以重复的原因。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host1"><div class="label"><span class="badge" title="主持人1">主持1</span></div><div class="content">
+<p>补充一个背景：据我理解，一个完整的药物化学项目，往往大概只需一千——</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s10">
+<div class="body-sec-head"><h3>每周五千个类似物、内部应用商店，以及五百次设计循环</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>——两千个，没错。而人工智能想做的，是把它变成十个、二十个。可在这类问题上，事情就是难。我们建成的，是拿到那些最初苗头的方法。办法有很多，我们都会用，行业里也相当标准，从发现化合物库一直到DNA编码化合物库（DEL）这类更高通量的找苗头方式。这些苗头往往不怎么好。于是我们把它们拆开，在亚微升级液滴里、在纳米尺度做化学反应，把它们多样化，一次大约五千到一万个化合物。就视紫红质这个项目而言，在苗头到先导阶段，我们连续一年、每周大约做出五千个，总共约二十五万个类似物。关键是它是迭代的：你每周都在从每一轮里学习。我们建成的系统，把化学、自动化和生物学合在一起，让我可以持续摇把。</p>
+<p>到了今天，像我们的肿瘤抑制蛋白p53项目或其他项目，基本上是两三个人——一名生物学家和一名化学家——在跑这个项目，但他们坐在一个平台上，每周可以做一万到两万次实验，并且每一周都在学习，显然也大量使用机器学习。这就回到你刚才那一点，也是我非常兴奋的：这些都不是火箭科学，可一旦有了这套系统，我认为这里有一些智能体循环，能以别人做不到的方式跑起来。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host1"><div class="label"><span class="badge" title="主持人1">主持1</span></div><div class="content">
+<p>你已经有了基础工具。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>我有引擎。这台引擎我建了八年。谁想在这上面和我竞争，祝你好运，因为那真的很痛苦。你当然也可以去做，可你还必须选一个与之匹配的商业模式。我们选择以这种方式去做纠正剂，正是因为别人不容易知道该怎么把它们做成。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host1"><div class="label"><span class="badge" title="主持人1">主持1</span></div><div class="content">
+<p>所以我猜，你们已经开始用智能体循环来做这件事了。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>阶段是不一样的。公司前些年，是用机器学习工具从数据里学习、把模型做更好，那件事进展不错，科技生物这个圈子里大多数人也在这样做。第二阶段是过去一年：公司里几乎人人都成了软件工程师，这非常棒。他们自己在构建，我们内部甚至为每一台仪器做了应用商店，还有各种定制工具，非常酷，赋能非常强。我们很大一部分精力，是放在那两三个正在跑项目的人身上。</p>
+<p>我们试图让他们、并摊到他们面前的，是他们能做的最好决策。不只是「下周该跑哪些最好的化合物」，还包括那些还没排到多参数优化名单最前面、但只要再改一两处就会是一颗好分子的化合物，我们想把这些也摊出来。再比如，我刚才只解释了一种测量，而一款药全程大约有五十到一百项检测，你有预算，要决定该把哪一些往上推。我们内部软件套件里还有第三块：这些可能是你下一步该测量的东西，因为如果这一个真有很好的溶解度分数，它在多参数优化里就会是一颗好分子。我们一直在做这些，对当前的项目也运作良好。我认为下一步，是把这些决策真正以智能体的方式跑起来，有点像安德烈·卡帕西（Andrej Karpathy）那种自动研究实验室，只不过对象是药物猎人。这和做一个会零样本吐出答案的基础模型不同，它针对的是药物猎捕的过程：我这里有三个系列、四条线索，这项检测说不通，和那项对不上，我该怎么想？要把这件事做成，需要大量工作。我们有一个比较大的想法：一个项目里正在发生的事情，要有一份项目档案、一份项目卷宗，它会非常庞大，既包括外部信息和外部竞争对手，也包括大量内部内容——我们有这三个系列，这里正在发生什么，项目预算是多少，每件事成本是多少。还有一个执行层，我认为公司里已经建了不少，因为压在项目上做这一切的只有几个人。中间那一层才是决策，会非常难。但我认为必须先把前两件建成。所以我们在做的，就是：项目档案是什么，执行层是什么；然后再有更宽的决策层。我也不确定大语言模型在那里是否真的有意思，可如果前两件能建成，我们就可以直接跑实验，拿它们和我们最好的药物猎人对打，并基本上为「这些东西会在哪里出错」建立起强化学习框架。因为这里延迟很长，不确定性很高，还有预算，里面的东西很多。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host1"><div class="label"><span class="badge" title="主持人1">主持1</span></div><div class="content">
+<p>所以你认为必须做强化学习——</p>
+<p>——训练，才能让它工作？因为这太专门了？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>我不确定是不是「太专门」，因为我觉得它本质上就是全部工作。</p>
+<p>只是每件专门的事情都不一样。我认为项目档案对每个问题都是专门的；执行层对每一家不同的初创也不一样，奥克坦特的执行层会不同于一家抗体设计公司。这些可以插拔替换。可决策层更像是科学方法，甚至不只是科学方法，而是人们在科学里实际做的科学过程：我在不断地下注。奥克坦特里的每一个人，都在不断地下注。</p>
+<p>我相信大语言模型会擅长这个，但你确实需要把经验那一层建成，并且真正拥有大量循环。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host1"><div class="label"><span class="badge" title="主持人1">主持1</span></div><div class="content">
+<p>你的直觉是为什么必须专门训练一个模型来做这件事，而不是直接利用克劳德（Claude）和其他人已经做的强化学习？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>因为他们没有那么多循环。你在别的地方能做多少轮设计循环？我们一直在关注这件事。我在金科生物（Ginkgo Bioworks）的董事会里，那家公司曾和开放人工智能一起做过一个项目，试图在改进某些事情上做这一类工作。</p>
+<p>大概是四个循环。那很酷，也很有意思，但我们会做大约五百次循环——也不会比这更多，因为还有别的约束。我这里说的只是平台循环。</p>
+<p>是在同一时段里。我们为这样一组古怪的、真正需要大量迭代的问题建成了这台引擎，我觉得它就是一个很好的环境。也许别人也会做。而且你看，如果克劳德直接就能用，我们就用它。我们用克劳德，用开放人工智能，用光标（Cursor），什么都会用，也愿意付钱。我并不在乎用谁的。只是就我们目前观察，这些东西还做不好那一类决策。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s11">
+<div class="body-sec-head"><h3>OpenADMET：用盲测竞赛寻找小分子的阿尔法折叠时刻</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="host1"><div class="label"><span class="badge" title="主持人1">主持1</span></div><div class="content">
+<p>我想听听开放吸收分布代谢排泄毒性（OpenADMET）。</p>
+<p>我的一个高层理解是：你似乎在说，吸收分布代谢排泄毒性是你们做纠正剂时面临的问题里很大一块。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>可以分几层说。我是理想主义者，也是教授，也是创业者。我们觉得奥克坦特的平台是最好的数据生产平台之一，能做的事情很多，也可以去做诱导邻近等其他类型的靶点。先说我们会做一些非营利的事，但也有更自私的理由。当你把分子带进临床，平台公司之所以难，还有一个原因：它几乎像引擎，或像工厂，有不同的工位，事情是一条线性的链。如果没有别的东西从这条工厂里过，就会有一堆人坐着没事干。我的早期发现团队、或者说早期平台团队，在我们要为一项试验花大约一亿美元的时候，他们干什么？你也不能用同样的方式把这件事一遍遍做下去，没人会给你那么多钱。所以我们试图做的，是在某些环节还有产能的时候，做一些能帮助整个领域的事。这对我的生意继续运转也有帮助，所以并不完全是利他，但里面确实有利他的一面。我们对这些机器学习、人工智能模型一直很感兴趣。你们节目里肯定请过很多客人，都会说我的模型最好，因为我们算法最好，或数据最好，能训练这些基础模型。我们作为这个领域相当大的软件采购方，也经常接到这类推介。那么该怎么判断？对蛋白质，我们知道原因：一是有一个叫做蛋白数据库（PDB）的库，大家为了发表论文会把结构存进去；二是后来有一场叫做关键评估蛋白质结构预测（CASP）的竞赛，大概是：你们这些要把结构放进蛋白数据库才能发论文的人，能不能在论文审稿期间先扣住一会儿，好让我们跑一场竞赛？我认为，正是这些盲测竞赛，或者说蛋白数据库加上盲测竞赛，才让我们知道何时迎来了阿尔法折叠时刻。它把所有人都震住了。</p>
+<p>可在那之前大约十年，人们只是彼此略好一点，整个领域像一潭浅水。然后阿尔法折叠来了，那是一种新方法，把水面掀开了。我们之所以知道这一点——</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host1"><div class="label"><span class="badge" title="主持人1">主持1</span></div><div class="content">
+<p>——是因为你在测量。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>——是因为我们有盲测竞赛，它设定了场地，也设定了——</p>
+<p>——哪些问题是真正重要的、领域应该去攻的。它是一种非常强的方式，把一个社区动员起来：既弄清哪些问题重要，也用一种公平的方式评估谁真正在进步。非常有意思的是，这种东西在别处几乎不存在，几乎只存在于蛋白数据库这一侧。再说小分子安全性。很多人把小分子看成正在消失的旧模态，可直到今天，它仍是绝大多数药物。原因有几条，而且它们正变得更加重要。其中一条是：它们能到达你身体里每一个细胞里的每一种蛋白质，既有体内分布，也有全球范围的可及性。大约十年后，这些药基本上会变得非常便宜，地球上几乎每个人都可能获得小分子药物。蛋白质做不到，细胞疗法更做不到。也许在某个神奇的未来会改变，但小分子很容易按公斤级大规模生产。第三，它们能触及绝大多数永远不会到达细胞表面的靶点。所以它有用的理由很多。可困难在于：这些优点同时也是缺点。它能到达身体里每一个细胞、每一种蛋白质，于是就有你不知道的脱靶效应，并造成各种非常个体化、很难预测的安全性问题。第二，这是一个公地问题：没人愿意公开自己的安全性数据，或「不够安全」的数据。于是你得到的，大多是相当安全的药物数据，看不到所有失败，这对数据来说是一种逆向选择。而且若没有关于「正空间」和活性悬崖的数据，要去预测空白区域会非常难。要在非常高维的空间里预测一个流形，你需要边缘；而你几乎从来没有那种数据。第三，就算你有，每一项检测都像一件艺术品，跨检测去比较简直祝你好运。所以我们在开放吸收分布代谢排泄毒性里做的，是既然已经有了这台生产数据的引擎，能不能把现代技术栈带到小分子安全性数据集的生产上，用也能做高通量合成的平台去探索那些活性悬崖，并用盲测竞赛让领域知道谁比谁更好。这件事我们从去年开始做，有一些非常棒的支持者。它起步于阿帕（ARPA）的一笔资助，很快又有两个机构加入：盖茨基金会和阿斯特拉研究所（Astera Institute）。阿斯特拉很有意思，因为他们一直在推动把盲测竞赛作为一种新的科学组织方式。我们刚刚办了第一场开放吸收分布代谢排泄毒性活动，到目前为止大约做过两场竞赛：一场在十二月，一场仍在进行、大约一周后结束。我们会构建非常大的数据集，先给出训练集；再有一半测试集用于实时排行榜；另有一半完全盲测，用来决定最终排行。竞赛该怎么跑，以及训练和测试该怎么划分，我们都做得很认真，因为这是这个领域里很容易作弊的地方：口口声声说我的决定系数最好，其实是训练测试没划对。这些由一批非营利机构支持。我们想问的只是：小分子的阿尔法折叠时刻何时到来？因为一旦发生，会非常大。如果你能预测小分子安全性，小分子就会变得有点像抗体——抗体之所以出色，是因为它们往往是安全的，除非打到了靶上本身，而且药代动力学也可预测，你知道体内会有多少抗体。若我们能做到这一点，会非常了不起。我并不在乎这件事最后发生在谁手里。</p>
+<p>我不需要拥有它。如果有人能做到，我很乐意付很多钱。只是大多数人做不到，我们离那一步也不近。那怎样才能靠近？不是靠新闻稿。所以当有人要我买他们的工具时，我会说：好，那就把它放下来，参加公开竞赛。</p>
+<p>让我看见。可他们会说：我们不想。然后列出一千个不想的理由。那我就说：好，那我没有办法评估你的主张。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="host2"><div class="label"><span class="badge" title="主持人2">主持2</span></div><div class="content">
+<p>如果赢了，人们必须开源任何东西吗？赢了是不是只有炫耀的权利？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>我们确实有一些赛道上的要求，比如要参加颁奖仪式之类，你需要提交一份模型报告。</p>
+<p>报告要描述你的方法等等，但不必发布代码。我们还在考虑增加一个开源赛道，刚刚也为此开过会，想看看开源模型会走到哪里。我们希望更多靠激励而不是靠规则去做，部分是因为：很多主张是由世界上一些最强的机构提出的——</p>
+<p>——而这些地方永远不会把他们的东西开源。我们只是想知道，我们和那些东西相比在哪里，开源和那些东西相比又在哪里。我得说，就目前竞赛结果来看，一切并没有那么分化。</p>
+<p>不是说完全没有小改进，但有点像蛋白质折叠在阿尔法折叠出现之前的状态。</p>
+<p>我们还没有看到「谷歌就是远超所有人」这种情况。当然他们也可能没参赛。其实可以匿名参赛。有意思的是，很多公司匿名进来，我们往往要等他们自己现身才知道是谁，而愿意现身的，通常是成绩看起来不错的时候。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host1"><div class="label"><span class="badge" title="主持人1">主持1</span></div><div class="content">
+<p>允许这样做很有意思。按我的理解，像机器学习竞赛平台（Kaggle）和部分关键评估蛋白质结构预测竞赛并不允许盲交。有些初创之所以不参加，是因为几乎是个双输局面：你公开参赛，赢了还好，没赢就很难看；可一旦赢了，又可能被要求把模型开源，等于把竞争优势交出去。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>我自己一生里一直是相当投入的开源开发者，这些年发起过不少开源项目，也把我们平台和许多技术开源过。作为开源开发者，我想知道：我做的这一切，是只落后竞争对手五年、十年，还是永远追不上？正在做开源的人不也想知道，自己到底是不是在建造了不起的东西？所以我的感觉是：我想知道我们和那些人相比处在哪里。我们鼓励大家来。如果东南亚某个不知名的人做出了能做成这一切的神奇神谕，我也想知道——那就意味着这样的东西存在，问题是可解的。而且你猜怎么样？</p>
+<p>通常当问题被证明可解、人们也知道这一点之后，开源最多也就落后几年。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host1"><div class="label"><span class="badge" title="主持人1">主持1</span></div><div class="content">
+<p>对。一旦知道问题可解，解决它就会容易得多。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>第二，这是一个值得解决的问题。它是一个共同问题，不只是为了药：你吃的每一种食物，在体内也走同样的过程。我们正在解决的就是这类问题。第三，它不是无限的。大概有一百种、也许两百种蛋白质，若以错误的方式与它们相互作用，就会造成很大的毒性问题。这是一个可解的问题。这场竞赛其实只针对其中之一，叫做孕烷X受体（PXR）。</p>
+<p>人们正在做，社区里也很酷。我们刚刚第一次把社区聚在一起。正在进行的这场竞赛有数百个参与者，已经有大约三百个组提交了模型。我们在资助申请书里写第一场竞赛时，期望大概是十支队伍。</p>
+<p>第一场来了大约四百个独立组；第二场仍在进行，目前已经超过三百。社区为此感到兴奋，人们在这些事情上一起做科学的分量也很可观。实时排行榜有意思的地方在于：人们会在那一半实时排行榜上停留一两周，然后所有人都在问「你做了什么」，还有围绕它的即时通讯社群（Discord），非常令人兴奋。公司里的人也很高兴能支持这件事。需要说清楚：这不只是奥克坦特，加州大学旧金山分校（UCSF）也参与了，还有一个叫做开放分子软件基金会（Open Molecular Software Foundation）的组织。我们请来主持这件事的是帕特·沃尔特斯（Pat Walters），他是化学信息学和机器学习领域的传奇人物。对他来说，这差不多是做了一辈子的事，现在终于能赋能整个社区去做。团队合作得非常好，也非常兴奋，资助方也相信这个使命。能参与其中，是一件很酷的事。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="host2"><div class="label"><span class="badge" title="主持人2">主持2</span></div><div class="content">
+<p>再确认一下：是其他公司也在生产数据，还是只是在使用数据？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>也有其他公司在贡献。其实第一场竞赛时，我们自己的数据还没建成，有一家叫扩张治疗（Expansion Therapeutics）的公司——我记不清确切时间点了——他们的项目和创始人非常兴奋，说我想支持这件事，我在这上面有非常多的数据。于是我们按「一个项目是怎样做成的」这种时间线把它发布出来：这里是大批早期化合物，这里是优化后的化合物，分三个阶段，大约涵盖十项不同的测量，他把整套都拿出来了。还有人主动来找我们做类似的事，因为正如你所知，失败率大约是百分之九十五。我们也做了更有针对性的竞赛，并建成了新的方法，例如能比过去更大规模地理解分子如何被分解。这一切都很令人兴奋，对社区也非常好。而这就是一个公地问题：如果我们做对了，每个人都会受益。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s12">
+<div class="body-sec-head"><h3>若能一纸命令打破瓶颈，以及给听者的行动号召</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="host1"><div class="label"><span class="badge" title="主持人1">主持1</span></div><div class="content">
+<p>这听起来非常令人兴奋。我们有两个喜欢问的问题。第一个是：如果你能用一纸命令，为你自己或为整个行业解决一个瓶颈，那会是什么？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>会是财务这一侧。我发过一条相关的帖子。我们谈药物成本，胰高血糖素样肽-1极大改善了人类健康，按理说它应当便宜到几乎可以免费、人人可及，我同意这一点。但我们也应当奖励那些做成它们的公司。打个比方：苹果的无线耳机（AirPods）大约二十多年前就上市了，直到今天，其销售量级仍可与过去五十年里最重要的药物处于同一水平；而那种药花了大约二十五年才做成，并将在大约两年内变得非常便宜。我们这个行业，我认为是对人类最重要的行业。我自己家里有过这样的经历，药物拯救过我的家人，也拯救过我女儿的生命。这件事极难，我只是希望我们能换一种看法。行业的口碑很差，可我遇见的人往往非常好，他们把一生花在这些事上。我曾在一次商务拓展会上提起：去年我女儿患了癌症，一场试验用药救了她的命，那款药的研发过程极为艰难。自动字幕里的药名听写含糊，把握不足，这里不敢擅自改成某个商品名。我后来读完了相关论文，在摩根大通（JPM）医疗大会上，恰好遇见了那篇论文的末位作者、艾伯维（AbbVie）的安迪·苏尔斯（Andy Souers）。我当时的反应是：天哪，几乎没人知道他的名字。这背后是数千人、多家公司。这样的故事，其实对每一种新药都成立。如果金钱意味着人类全部努力的应用及其结果，我们该如何更多地把它投向这件事？还有什么更值得花？第一，这是非常酷的科学，理解生物学本身就令人兴奋；第二，成功的后果如此惊人。可我们却把大量时间花在讨论「该去买来自中国的肽，因为我们不该为这些药付钱，这款能改变人生的药只该花一百美元」。我们还没有想明白经济学，也没有想明白它如何活在资本主义里。但我确实知道：更多的人类聪明才智应当被用在这项工作上，我们也应当庆祝它。我不知道这算不算一个瓶颈，但我希望能用一纸命令宣布：这种贬低到此结束，我们都——</p>
+<p>——嘿，这件事一旦做成就是魔法，是极其酷的科学，也是世界上最神秘的事情之一。我们应该在人工智能接手之前把这个关于我们自己的谜解开，因为它们将来会有自己的谜。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host1"><div class="label"><span class="badge" title="主持人1">主持1</span></div><div class="content">
+<p>我喜欢这个回答。另一个问题更实际，是行动号召：对听众而言，也许是我们在招聘，也许是希望你参与开发，或参加开放吸收分布代谢排泄毒性。你最想强调的行动号召是什么？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>我现在对奥克坦特所处的位置非常兴奋，对我们将能解决、而我认为别人未必能做的那些问题也非常兴奋。公司里走过许多非常优秀的软件工程师和数据科学家。外面正在发生人工智能热潮，我们也鼓励人们去追逐它。我想做的是药。如果你想去做算法、去建人工智能基础设施，我会说：外面正是热潮，我可以帮你找一份工作，或者你自己去做一家公司。我们有过很多人去创业，比如光标的迈克尔，还有曾在我们这里的软件工程师尼古拉斯·拉鲁斯-斯通（Nicholas Larus-Stone），他创办了斯芬克斯（Sphinx），后来被实验室软件公司（Benchling）收购。我们支持这些，去追随你的梦想就好。我认为接下来一年里，不少在过去十年里追随那个梦、而且做得非常出色的人，会在接下来的一批上市之后，进入一种「后经济」的状态。</p>
+<p>我们正在做一些非常酷的问题，尤其是如何驱动这些循环——工厂已经为这件事建成了。未来几年会有一套很酷的机会，去真正解决一个很难的问题，而我认为它是一个更普遍的问题：你如何解决那些延迟很长、需要大量迭代和下注的科学问题。如果有人对这个问题感兴趣，我很愿意聊聊。来社交网络上私信我吧。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host1"><div class="label"><span class="badge" title="主持人1">主持1</span></div><div class="content">
+<p>非常感谢你抽出时间。周四早上好。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>谢谢。我爱死早晨的播客了，以后大概只会做早晨的，因为会有咖啡因带来的那种兴奋。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="host2"><div class="label"><span class="badge" title="主持人2">主持2</span></div><div class="content">
+<p>是的，这次效果非常好。非常感谢你专程过桥来见我们。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="sri"><div class="label"><span class="badge" title="斯里·科苏里（Sri Kosuri）">科苏里</span></div><div class="content">
+<p>谢谢你们。也谢谢。</p>
+</div></div>
+</section>
+</main><footer class="note">字幕整理稿 · 仅供阅读参考</footer>
+</div>
+<button id="top" type="button" title="回到顶部">↑</button>
+<script id="data" type="application/json">{"channel": "Latent Space", "title": "大语言模型或许会先掌握科学方法，再真正搞懂生物学——奥克坦特（Octant）斯里·科苏里（Sri Kosuri）", "url": "https://www.youtube.com/watch?v=lOqm7UGEbwo", "videoId": "lOqm7UGEbwo", "published_at": "2026-12-04", "duration": 5337, "caption_source": "yt-dlp-auto（自动字幕 en-orig）", "guests": ["斯里·科苏里（Sri Kosuri）"], "speakers": [{"id": "host1", "name": "主持人1", "role": "host", "short": "主持1"}, {"id": "host2", "name": "主持人2", "role": "host", "short": "主持2"}, {"id": "sri", "name": "斯里·科苏里（Sri Kosuri）", "role": "guest", "short": "科苏里"}], "intro": {"summary": "奥克坦特（Octant）联合创始人兼首席执行官斯里·科苏里认为，生物学比人类思维更复杂，药物发现之所以难，不是因为人笨，而是模型不好。他提出「神谕测试」：就算有一台能完美预测任意细胞类型、任意扰动下基因表达的神谕，你到底能拿它做什么，很多人说不清。由此他走向一条更硬的路：自己既做实验也做模型，用测序把一次反应做成上百万次并行读出，再把高通量化学、自动化和生物学拧成可每周迭代的纠正剂发现引擎。节目后半还讲到内部仪器「应用商店」、与金科生物（Ginkgo Bioworks）四个循环相对的约500次平台循环，以及用盲测竞赛推动开放吸收分布代谢排泄毒性（OpenADMET）去寻找小分子领域的阿尔法折叠（AlphaFold）时刻。", "points": ["所谓「神谕测试」：若有模型能完美预测任意细胞类型、任意扰动下的基因表达，这会具体改变药物发现的哪一步？科苏里常问这个问题，却很难得到有深度的回答。", "他的判断是：大语言模型或许会先学会写下来的科学方法（人类思维的外化），再真正理解细胞里正在发生什么；因为活细胞膜两侧约50到100毫伏、折合每米千万伏量级的电场，已经远超日常直觉。", "SwabSeq把测序变成廉价定量读出：向样本里掺入新冠序列的反向RNA作为过程对照，单孔成本可降到大约一美元，奥克坦特与加州大学洛杉矶分校（UCLA）用约五个人做了数百万次检测，并拿到多份紧急使用授权。", "奥克坦特做小分子纠正剂，先导项目针对视紫红质相关视网膜色素变性，目前几乎没有标准疗法、市场规模约十亿美元。视杆细胞每秒约合成一千个视紫红质分子，疾病负担主要来自错误折叠与错误转运。", "先导优化阶段，视紫红质项目曾连续一年每周合成约五千个类似物，累计约二十五万个，并在亚微升级液滴里做纳米尺度反应；今天像P53这类项目可以由两三个人每周跑一两万次实验。", "开放吸收分布代谢排泄毒性（OpenADMET）用训练集约、实时排行榜半套测试集约、完全盲测半套来评药物发现模型，已获阿帕（ARPA）、盖茨基金会和阿斯特拉研究所（Astera Institute）支持；第一次竞赛约四百组参加，正在进行的第二场已超过三百组，当前一场针对孕烷X受体（PXR）。"], "verdict": "值得看：关心药物发现、实验室软件、虚拟细胞叙事，以及「下一步该测什么」比再堆一个前沿算法更难的人。可跳过：只想听大模型评测、对湿实验和制药经济学没有耐心的人。全程约一小时二十九分，信息密度高，后半关于纠正剂循环和盲测竞赛尤其具体。", "audience": "关注科学智能、药物发现平台、实验室自动化、高通量化学，以及开源评测与盲测竞赛的技术与生物从业者。"}, "sections": [{"id": "s1", "title": "冷开场：生物学比思维更复杂，大模型或许会先学会科学方法", "start_sec": 0, "summary": "科苏里在冷开场里抛出本集主线：如果培养皿里就有抑郁症或阿尔茨海默病，做一轮基因编辑文库就能解决，这并不成立。疾病的复杂性可能出现在细胞、器官、整具身体甚至环境里，事先并不知道哪一层才对。药物发现做得差，不是因为人是傻瓜，而是因为模型很差——生物学比人类思维更复杂。从中他引出一个略显反直觉的判断：大语言模型和人工智能或许会先在科学方法上表现更好，因为科学方法大体是把人类思维写下来；要真正理解生物学，反而更难。主持随后介绍客人：斯里·科苏里是奥克坦特（Octant）联合创始人兼首席执行官，也以在社交网络上发表尖锐观点出名。他早年重构过T7噬菌体基因组，后在乔治·丘奇（George Church）实验室获得一套长期受用的工具，在加州大学洛杉矶分校（UCLA）拿到终身教职后离开创办奥克坦特。公司已有首个药物进入临床试验，并在推进开放吸收分布代谢排泄毒性（OpenADMET）竞赛，相关数据将很快公开。"}, {"id": "s2", "title": "神谕测试：模型要改变什么，以及谁该既产数据又建模型", "start_sec": 145, "summary": "科苏里说自己并不是要在社交网络上点名骂人，但「数据」这个词经常被说得太随意。他常问：假设真有一台神谕，能按你所说去预测任意细胞类型、任意扰动甚至基因删除后的基因表达，那又会改变什么？如果只是因为有人像研究秀丽隐杆线虫（C. elegans）那样纯粹着迷，他很尊重；可很多人把这种预测直接等同于「药物发现将被解决」，中间的因果链往往缺乏深度。他引用刘易斯·卡罗尔（Lewis Carroll）把地图越做越大、最后大到和国家一样、挡住阳光只好改用地盘本身当地图的故事，以及豪尔赫·路易斯·博尔赫斯（Jorge Luis Borges）关于科学精确性的文本，说明模型不是越细越好。对比二战期间用德国战俘在美国中部（他提到俄亥俄一带）按约二百分之一比例搭建密西西比河三角洲物理模型、用来模拟洪水和选坝址：那个模型有明确要解决的问题。作为职业数据生产者，他坚持「数据不该被扔过墙」——产数据的人最好自己建模型，因为实验的限制和计算的微妙处，只有一个人同时懂两边时才显得出「超能力」。奥克坦特很早就决定不自研新算法：开源模型往往只落后前沿半年到两年，公司早期甚至用权重与偏差（Weights \u0026 Biases）把开源模型拿到自己的数据上比一遍，把资源放在做出真正需要的、有细节和规模的数据上，并押注不会出现一个统治一切的前沿模型。"}, {"id": "s3", "title": "模型是什么、怎么挑选，以及细胞远比城市更不讲人话", "start_sec": 545, "summary": "主持提到在生物技术圈里，「模型」既可能是一种生物或蛋白质，也可能是图神经网络或变换器，两边其实在做同一件事。科苏里讨厌「计算生物学家」和「湿实验生物学家」这种划分，自称就是生物学家：也做实验，也用电脑，问的是生物学问题。模型是对更复杂现实的表征，为了更好操作、观察或简化。大肠杆菌可以是理解可溶性蛋白形成或破解遗传密码的好模型，因为这些过程与人类大体相同；但「培养皿里的抑郁症或阿尔茨海默病」并不能靠一轮基因编辑文库解决。挑选模型的品味是价值十亿美元的问题。老话是「所有模型都是错的，有些有用」，而在比图像和语言复杂得多的生物学里，有用的模型很难找。他举例：每个活细胞的膜两侧大约有50到100毫伏电位，约70毫伏跨过约5纳米，相当于每米一千万到两千万伏，大约是电离空气形成闪电所需场强（约每米三百万伏）的五到十倍。鞭毛的旋转能力已经惊人，更不必说神经元和器官。所以「虚拟细胞」若只能预测一次基因敲除后的表达变化，并不等于理解细胞在做什么。有人把细胞比作城市，他认为这是为人脑准备的工程直觉。经典的现场可编程门阵列（FPGA）演化实验里，演化出来的高性能电路靠的是相邻门之间难以解析的寄生效应；把这种不可解读再乘上三十亿年进化，就是细胞。马克·基施纳（Marc Kirschner）关于可进化性的讨论指出：今天看到的一些秩序，例如遗传密码在大多数生命中大体一致，更可能是因为这样更容易演化出复杂性，而不是因为人类工程师式的事先规划。"}, {"id": "s4", "title": "重构T7：当虚拟细胞不够用，就去改一个更可建模的病毒", "start_sec": 1077, "summary": "科苏里说，奥克坦特选择某些问题，是因为他们有能力在这些问题上做大规模建模，而不是先看技术能做什么再找题目。他早年花大量时间用随机模拟等算法做今天所谓的虚拟细胞，结果对「它们到底有什么用」深感失望。于是在德鲁·恩迪（Drew Endy）实验室与利昂·陈（Leon Chan）等人合作，转而重构T7噬菌体：T7本身就是分子生物学的模型系统，若连它都建不好，更复杂的系统更没希望。T7是从一批抗大肠杆菌噬菌体混合物里分出的第7号分离株，德尔布吕克（Delbrück）等先驱和物理学家比尔·斯图迪尔（Bill Studier）把它变成模型。基因按遗传作图被标成1到19号，基因产物1就是至今仍广泛用于疫苗等用途的T7 RNA聚合酶；更早的基因还有0.3、0.5、0.6、0.7这类带小数的编号。T7会接管大肠杆菌基因组和核糖体，基因按发育顺序进入，最先做出的0.3号基因产物是一种B型DNA模拟蛋白，用来卡住宿主降解外源DNA的限制酶，像一个老练的强盗。重构的想法是：只保留动力学清楚的启动子，用替代物标准化尚未完全搞懂的部分，让这个有数十亿年历史的病毒变得更可操作，就像把代码重构得更可扩展。当时DNA合成大约每碱基四美元，订一条四千碱基的链要一万六千美元，还经常做不出来，方法学部分写起来极为痛苦。他们和后来金科生物（Ginkgo Bioworks）的创始人杰森·凯利（Jason Kelly）、雷什玛·谢蒂（Reshma Shetty）、巴里·坎顿（Barry Canton）同在一个实验室，办了开放湿件（OpenWetWare）维基，想把实验里的隐性知识写下来。利昂·陈如今仍在奥克坦特。科苏里和利昂曾为三个月的克隆实验做海报，拿到生物系retreat上却发现克隆在别人看来是最简单的事，事后想来很狼狈，但正因为自己做过，后来才对「这件事到底难不难」有身体直觉。"}, {"id": "s5", "title": "SwabSeq：用测序做廉价定量的新冠检测", "start_sec": 1517, "summary": "这种「实验和计算都懂」的好处，在新冠期间变成了SwabSeq。奥克坦特把平台后端开源，用测序作为廉价、定量的新冠读出。常规的反转录聚合酶链式反应（RT-PCR）在有模板时指数扩增、没有时没有信号，但仪器被占满，定量也慢而贵。测序成本已经极低，可若每个孔都要单独纯化、定量，流程一出问题就会把「没读到」误判成「没有病毒」。他们的关键修复很简单：掺入一段与新冠序列相反的RNA作为内标，纯化是否成功、扩增是否进行，都能从反向序列和真实序列的计数里看出来，每个孔不必再单独归一化，做到终点再靠大量读段做统计，单孔成本可降到大约几美分到一美元。普通PCR便宜，定量PCR贵在仪器，用非特异荧光看是否扩增；他们用测序做同样的测量，并绕过了当时 illumina 等官方建库方案动辄几百美元一次的制备成本。他们在加州大学洛杉矶分校部署，大约五个人做了数百万次检测，与商业伙伴合作，开源方案，并拿到多份紧急使用授权，校园检测几乎变得「免费」。科苏里强调：创新往往来自实验直觉和计算工具的叠加，而不是把活扔过墙。对方面前，包括因美纳（Illumina）在内的团队曾说这做不到，而他们已经做成了。"}, {"id": "s6", "title": "用条形码做百万次并行实验，并在工具齐备时创办奥克坦特", "start_sec": 1832, "summary": "测序已成为一种测量技术。生物学里常见的模型叫检测：例如要看基因A是否开始工作，就在细胞里接上绿色荧光蛋白或萤火虫的萤光素酶，用光来读。他们大量研究G蛋白偶联受体，这是细胞感知外部化学世界并向内传导信号的主要方式，嗅觉、部分视觉以及胰高血糖素样肽-1（GLP-1）受体都属此类；人类基因组里大约有八百个，是一半以上处方药的靶点，因为它们处在细胞决策的咽喉位置。人们会做钙离子或环磷酸腺苷响应的转录因子，在96、384或1536孔微孔板里高通量跑萤光素酶检测。有了测序，就可以不产酶而改产条形码：ATCG是一种，GCTA是另一种，序列告诉你这是哪一种报告基因，计数相当于光子数。一块巴掌大的384孔板，每孔有一万到十万个细胞；若每个细胞都是一次不同实验，就能在同一次测序里做出一百、一千甚至一百万次实验，原理类似无线通信里的扩频。过去二十年他做的三件事是：用DNA合成控制输入（每个序列是一个假设，例如某个蛋白的每一种氨基酸替换）；把它们送进细胞（早年很难，如今有基因编辑和整合技术；他在丘奇实验室还曾把一本书编码进DNA）；以及用分子多重化读出输出。生物学因此有一种其他工程领域没有的能力：你没法每几天造一百万架模型飞机推进风洞，但在细胞里可以。这些能力在细菌和分子生物学里先拼齐，到加州大学洛杉矶分校任教后被带到人类生物学和医学；工具合拢之时，他创办了奥克坦特。"}, {"id": "s7", "title": "2017年零利率年代的赌注：小分子是魔法，平台公司却很难活", "start_sec": 2183, "summary": "公司在2017年萌芽，仍是生物技术的零利率政策（ZIRP）年代，一个想法就能开公司。联合创始人拉姆齐·霍姆萨尼（Ramsey Homsany）来自科技行业，两人一块离职的名声就够融资，早期路演稿如今看来很尴尬。科苏里来自丘奇实验室，但在化学系和医学院里越看越觉得，基因编辑至少在他有生之年解决不了他们研究的多数疾病。小分子却像魔法：能到身体里每一个细胞，能按千吨级生产，专利到期后约九到十二年药品几乎变得非常便宜。当时出现了一些非经典小分子机制，例如革命医药（Revolution Medicines）的诱导邻近药物，以及福泰制药（Vertex Pharmaceuticals）针对囊性纤维化的「纠正剂」——用小分子纠正错误折叠的蛋白，还有能改变特定基因剪接的分子。这些分子往往靠几代科学家十五到二十年的死磕，并没有真正的工程化平台。他们的天真想法是：一个小分子可以和人类基因组约两万种蛋白相互作用，而人们通常一次只盯一个；能不能做成最全面理解小分子与人体生理靶点相互作用的公司，并从G蛋白偶联受体起步。现实随即到来。他研究生毕业后曾协助旗舰创投（Flagship Ventures）创办藻类生物燃料公司，并在基因合成公司顾问委员会任职，深感生命科学工具和软件极难卖：生物学家很抠，连给学生买一百美元软件都觉得离谱，横向工具的总可寻址市场也远小于通用软件。他举例：曾在奥克坦特工作过的迈克尔·特鲁尔（Michael Truell）二十一二岁去创办光标（Cursor），按他的说法大约四年就把公司做到约六百亿美元的交易规模；而一个胰高血糖素样肽-1产品要做到大约七百亿美元自由现金流，要长得多。发现到批准约百分之九十五的淘汰率里若能解决一小部分，价值巨大，但你往往要二十年才知道自己是不是真的做到了。"}, {"id": "s8", "title": "循环时间、分销权，以及如果奥克坦特消失这件事就不会存在", "start_sec": 2581, "summary": "关键瓶颈是循环时间。能长期活下来的公司，要么像丹纳赫（Danaher）那样横向做成仪器和软件的集团，要么做药——药像软件，做一次、复制很便宜、靠知识产权，但上市后大约九到十年专利到期就归零，前面还要十年开发，失败率比「倒着着陆火箭」更糟。美国因为付药费最多，才成了药物创新的中心，中美竞争也仍依赖美国市场。没人会相信你已经解决了生物学风险，除非有人先把正确靶点做出来；而一旦做出来，中、印、美、欧整个制药业都会扑上来，他们更擅长临床、商业化、医生网络和大众广告，你却必须在不到九年里想明白这一切。想明天就上市一款肥胖药，要面对大约两万五千名销售；药企是分销，初创是创新，历史往往是药企拿走成果。例外通常需要：常常先出现在罕见病里的「疾病首创」、巨大效应量，以及可反复防御的经济模式。再生元（Regeneron）靠人源化小鼠快速生产高质量人源抗体；福泰为一个病做成三款纠正剂，把约一百亿到一百二十亿美元的囊性纤维化市场几乎独占，再用约一百亿美元自由现金流去做别的事。这三件事还要加上创始人驱动——他认为市场上还在卖药的创始人型生物技术公司，差不多只剩再生元。奥克坦特第一个靶点其实在胰高血糖素样肽-1浪潮之前就做过肥胖，但即使做成，也很难防住默沙东（Merck）式的临床扩张：当年PD-1最高销药物是可瑞达（Keytruda），先做出来的却是百时美施贵宝（BMS），默沙东靠充沛现金流把临床铺得很猛。旗舰、第三岩石（Third Rock）这类机构很擅长把资产卖给两年后的药企再把团队转出去，对个人有流动性，却难再长出再生元。科苏里想做一家能待一辈子、删掉奥克坦特这件事就不会存在的公司，而不是第35家基因编辑公司或又一家腺相关病毒衣壳工程公司。他在实验室的同桌曾是基因编辑共同发明人张锋，对方更聪明也更拼命，他自认不擅长这种赛跑，更愿意做少有人理解的化学生物学和纠正剂。主持追问：既然有价值，为何别人不做？他反问：早期的开放人工智能（OpenAI）还在他所说的「巧克力工厂」里写电子游戏自动玩家时，也完全不像会有人砸进一百亿、一千亿甚至万亿美元的共识。"}, {"id": "s9", "title": "过程力量与纠正剂：视紫红质项目为什么必须在细胞里做", "start_sec": 3320, "summary": "若奥克坦特成功，会有追随者，因此必须建成别人不容易复制的东西。他借用播客《Acquired》常讲的汉密尔顿·赫尔默（Hamilton Helmer）「七种力量」：制药里最常见的是专利这种「被独占的资源」，可一旦只剩专利，你又会回到把资产或公司卖掉的逻辑。他更想做其中较少见的「过程力量」，以及彼得·德鲁克（Peter Drucker）所说的链式优势：把许多单独看来并不神奇、合在一起却必须把整家公司重建一遍的事情连起来。宜家就是例子：设计师为扁平包装设计，仓库和直销也为扁平包装而建，只在包装上做得更好并不足以取代它。高通量化学、细胞里的分子多重化、针对纠正剂的问题选择，必须合在一起才有优势；而且不能变成自动化工程师要建立自己的帝国、机器学习工程师只想发明新算法、彼此不说话的烟囱。他看好智能体式人工智能让一个人在许多事情上达到「中等可用」。奥克坦特的业务自我定位是做纠正突变蛋白的小分子：生物学风险较低，针对病因，做成疾病修饰药物。先导项目是视紫红质相关视网膜色素变性，几乎没有标准疗法，也几乎没有商业竞争对手，却是大约十亿美元级的大罕见病。他们用深度突变扫描，在人细胞里做出该基因每一种可能突变，并读取蛋白丰度、是否到达正确位置以及功能。对视紫红质的图谱显示，疾病负担主要来自错误折叠和错误转运；视杆细胞是低光视觉的细胞，每秒大约生产一千个视紫红质分子，突变会带来巨大压力并杀死视杆，若能挽救折叠和转运，就可能恢复功能。突变蛋白在细胞里会被降解，无法纯化后做生化，也几乎没有结构，阿尔法折叠帮不上这种未折叠状态。要过的是蛋白质量控制、内质网转运和翻译后修饰等成百上千种蛋白协同的系统。他们用患者数据库判断靶点是否值得做，再在细胞检测里筛：一个大皿里可做数百万次检测，384孔板的单孔里大约能做一百次；同时嵌入囊性纤维化跨膜转导调节因子（CFTR）等对照，因为组蛋白去乙酰化酶抑制剂这类化合物会普遍抬高转录，让转运检测出现假阳性。苗头化合物往往很「油」，因为要穿过多层油性膜去接触油性的未折叠蛋白，这使它们成为很差的药。福泰当年从苗头到先导筛了超过七万五千个化合物，花了十年到十五年，并得到囊性纤维化基金会资助、成百上千名化学家投入，所以成了难以复制的孤例。主持补充：普通药物化学项目往往只需大约一千到两千个化合物，人工智能还想把它压到十个、二十个。"}, {"id": "s10", "title": "每周五千个类似物、内部应用商店，以及五百次设计循环", "start_sec": 3843, "summary": "纠正剂这类问题更难。他们用从发现化合物库到DNA编码化合物库（DEL）等各种标准方法拿苗头，再在亚微升级液滴里把分子拆开、在纳米尺度做反应，一次多样化约五千到一万个化合物。视紫红质项目在苗头到先导阶段，曾连续一年每周做出约五千个类似物，累计约二十五万个，关键是每周迭代、从每一轮里学习，把化学、自动化和生物学拧成可以摇把的系统。今天像P53等项目，基本上由一名生物学家和一名化学家等两三个人坐在平台上，每周做一万到两万次实验，并大量使用机器学习。他很兴奋的是：系统一旦建成，别人很难复制的智能体循环就成了可能。这台引擎他建了八年。公司前些年先用机器学习从数据里学、把模型做更好；最近一年几乎人人都成了软件工程师，每台仪器都有内部应用商店和定制工具，非常能赋能一线。软件要给这两三个人摊开的不只是「下周该跑哪些最好的化合物」，还有那些在多参数优化里还没排到最前面、但只要再改一两处就可能很好的分子；一个药物全程大约有五十到一百项检测，预算有限，系统还会建议下一步该测什么，例如溶解度一旦过关，这颗分子在多参数优化里就会很好看。下一步是把这些决策以智能体方式跑起来，有点像安德烈·卡帕西（Andrej Karpathy）那种自动研究实验室，但服务的是药物猎人：不是零样本吐出一个基础模型答案，而是处理「我有三个系列、四条线索，这项检测和那项对不上，预算是多少」这类过程问题。他想先建好巨大的项目档案（内部系列、预算、成本，加上外部竞争）和执行层（公司里已经由少数人压在项目上运转），再试决策层，拿自己最好的药物猎人对打，并为这些长延迟、高不确定性、有预算约束的决策建立强化学习框架。项目档案和执行层因问题而异，抗体公司的执行层会和奥克坦特不同；决策层更接近科学过程本身——不断下赌注。他认为大语言模型会擅长这个，但必须有经验层和大量循环。金科生物与开放人工智能做过类似探索，大约只有四个循环；他作为金科董事提到，奥克坦特在同一时段可以做大约五百次平台循环。若克劳德（Claude）真能用，他们会直接用，现在也已经在用克劳德、开放人工智能和光标，但就他们目前观察，这些工具还做不好这类决策。"}, {"id": "s11", "title": "OpenADMET：用盲测竞赛寻找小分子的阿尔法折叠时刻", "start_sec": 4240, "summary": "纠正剂的难题里，吸收、分布、代谢、排泄和毒性（ADMET）占很大一块。科苏里说自己既是理想主义者、教授，也是创业者：平台像工厂，当公司要在临床试验上花大约一亿美元时，早期平台团队不能闲着，做一些能帮到领域、也让产线保持运转的事，并不完全是利他。蛋白质领域之所以知道何时迎来阿尔法折叠时刻，是因为有蛋白数据库（PDB）的结构沉积，以及关键评估蛋白质结构预测（CASP）这种把论文发表前的结构先扣下来做盲测的竞赛；此前十年人们只是彼此略好一点，直到新方法把水面掀开。小分子至今仍是绝大多数药物，能到达体内每个细胞里的每个蛋白，专利到期后约十年几乎免费，可按公斤级大规模生产，也能打到不到达细胞表面的靶点。可同样的优点也是缺点：脱靶和个体化安全性很难预测；更糟的是公地悲剧——没人愿意公开安全性或「不安全」的数据，于是训练数据有逆向选择，缺少失败案例和活性悬崖，而高维流形的边缘对预测至关重要；何况每项检测都像一件艺术品，跨检测很难比。开放吸收分布代谢排泄毒性（OpenADMET）因此用现代技术栈生产小分子安全性数据，用高通量合成去探活性悬崖，并用盲测竞赛让领域知道谁更好。项目去年起步，先有阿帕（ARPA）资助，盖茨基金会和阿斯特拉研究所（Astera Institute）很快加入，阿斯特拉尤其推动把盲测竞赛当成新的科学组织方式。他们做过大约两场竞赛：一场在十二月，一场仍在进行、大约一周后结束；先发训练集，一半测试集用于实时排行榜，另一半完全盲测决定最终排名，并认真做训练-测试划分以防在决定系数上作弊。颁奖需要提交模型报告说明方法，但不强制开源代码；他们刚开过会，考虑加开源赛道，更多靠激励而不是规则，因为最强的机构往往永远不会开源，而他们想知道开源模型和这些机构的差距。目前结果并不分化，有点像阿尔法折叠之前的蛋白质折叠，也还没看到谷歌明显领先；允许匿名参赛，公司往往只在成绩好看时才现身。像Kaggle和部分CASP不允许盲交，初创会陷入「输了难看、赢了还可能被要求开源」的两难。科苏里本人长期做开源，想知道自己是落后五年、十年，还是永远追不上；哪怕东南亚某个不知名的人做出了真正的神谕，他也想知道——一旦问题被证明可解，开源通常最多只落后几年。这不只是药的问题，所有食物在体内也走类似过程；毒性也不是无限的，大概一百到两百种蛋白若被错误相互作用就会造成大问题，这场正在进行的竞赛针对的就是其中之一：孕烷X受体（PXR）。第一次竞赛在申请书里只期望十支队伍，结果约四百个独立组参加，第二场已超过三百组，实时排行榜和Discord让人们互相追问「你做了什么」。参与方不只是奥克坦特，还有加州大学旧金山分校（UCSF）和开放分子软件基金会（Open Molecular Software Foundation）；他们请来化学信息学与机器学习领域的传奇人物帕特·沃尔特斯（Pat Walters）主持。第一场在自有数据还没建起来时，扩张治疗（Expansion Therapeutics）的创始人愿意按项目时间线分三阶段、大约十项测量，把从早期化合物到优化后化合物的数据拿出来。失败率约百分之九十五，针对性和新方法也在增加，比如更大规模地理解分子如何被分解。这是一个做对了人人受益的公地问题。"}, {"id": "s12", "title": "若能一纸命令打破瓶颈，以及给听者的行动号召", "start_sec": 5018, "summary": "若能用一纸命令解决一个瓶颈，科苏里选的是财务与社会评价这一侧。他说过：胰高血糖素样肽-1极大改善了人类健康，理应便宜到几乎人人可及，但做出它们的公司也该被奖励。按他的对比，AirPods上市二十多年后，销量仍可与过去五十年里最重要、却花了约二十五年才做成、并将在两年内变得非常便宜的药物处于同一量级。制药在他看来是对人类最重要的产业之一，家人也曾被药物拯救；行业口碑却很差，而他遇见的人往往把一生花在极难的事上。去年他的女儿患癌，一场试验用药救了她的命，那款药的研发极为艰难；后来在摩根大通（JPM）医疗大会上，他遇见论文末位作者、艾伯维（AbbVie）的安迪·苏尔斯（Andy Souers），几乎没人知道这个名字，而这背后是数千人和多家公司。自动字幕把药名听成「Dan Clarks」，把握不足，正文未擅自改成具体商品名。他反感把讨论收成「该买来自中国的便宜肽、这款能改变人生的药只该花一百美元」，认为经济学和资本主义下的激励还没被想明白，但人类聪明才智应该更多地进入这件事，并被庆祝。行动号召上，他为奥克坦特接下来能解决、而别人未必能做的问题感到兴奋：如果只想做算法和人工智能基础设施，外面正是热潮，他甚至愿意帮人找工作或支持创业——迈克尔做了光标，前软件工程师尼古拉斯·拉鲁斯-斯通（Nicholas Larus-Stone）创办的斯芬克斯（Sphinx）后来被Benchling收购。未来一两年，不少追逐那个梦的人可能会在新一轮上市后变得「后经济」。而公司已经把工厂建成，正在做长延迟、需大量迭代和下注的科学循环；若有人被这类问题吸引，欢迎在社交网络上私信他。录制是周四早晨，科苏里说以后只想做早晨的播客，因为有咖啡因在起作用；他也专程「过桥」来到主持这边的工作室。"}], "paragraphs": [{"start_sec": 0, "type": "text", "speaker_id": "sri", "section_id": "s1", "zh": "生物学比人类思维更复杂。你怎么能有品味地挑对模型？我觉得这是价值十亿美元的问题。假如培养皿里就有抑郁症，抑郁症不就解决了吗？做一轮基因编辑（CRISPR）文库就行。事实并非如此。那种疾病的复杂性更像是涌现出来的：它更多发生在一个细胞里，还是在身体里、在一个器官里，还是整具身体，甚至环境本身？"}, {"start_sec": 23, "type": "text", "speaker_id": "sri", "section_id": "s1", "zh": "到底哪一层才对，我们事先并不知道，对了就是对，错了就是错。【音乐】药物发现做得差，不是因为人是傻瓜，而是因为我们的模型很差。生物学比人类思维更复杂。所以事情可能会有点奇怪：大语言模型和人工智能，也许会先在科学方法上表现得更好——因为科学方法差不多就是把人类思维写下来——而不是先真正理解生物学。"}, {"start_sec": 49, "type": "text", "speaker_id": "host1", "section_id": "s1", "zh": "今天很高兴请到斯里·科苏里（Sri Kosuri）来到演播室。他是奥克坦特生物（Octant Bio）的联合创始人兼首席执行官，在社交网络上也很以尖锐观点出名。他在生物学里做过许多有意思的事：最早的工作之一是重构病毒基因组，也就是噬菌体T7（T7）的基因组；后来在乔治·丘奇（George Church）实验室待过，那套工具箱对他后来的职业生涯很有帮助；再后来在加州大学洛杉矶分校（UCLA）当教授、拿到终身教职，随即离开创办了奥克坦特。今天有不少好玩的话题，也有公司的新消息：你们已经有第一个药物进入临床试验，我们也很想谈开放吸收分布代谢排泄毒性（OpenADMET）——你们正在为一场即将公开的竞赛收集大量数据。我有没有漏掉什么重要的事？"}, {"start_sec": 101, "type": "text", "speaker_id": "sri", "section_id": "s1", "zh": "要说的事情还有很多，不过你已经覆盖了相当大的一片，谢谢。"}, {"start_sec": 106, "type": "text", "speaker_id": "host1", "section_id": "s1", "zh": "先从职业生涯里我注意到的一点说起：你很喜欢合成生物学，也喜欢把生物系统做大规模。同时你对「如何大规模做生物学」很有主见，说过很容易采集到大量数据，却给不出有意义的洞见。既然数据对人工智能如此重要，能不能展开讲讲：大规模的生物学到底该怎么做？"}, {"start_sec": 142, "type": "text", "speaker_id": "sri", "section_id": "s1", "zh": "我并不想让人觉得，我自认知道正确做法、别人都是傻瓜。希望我在社交网络上给人的印象不是那样。"}, {"start_sec": 145, "type": "text", "speaker_id": "sri", "section_id": "s2", "zh": "与其说是为了放狠话，不如说有时人们只是随口说「数据」。关于这类讨论，大概有两三件事让我不太舒服。第一件很简单：模型有输入，也有预测。计算模型当然可以靠数据训练，再去预测那些数据，可我们为什么要预测它？我通常不会在社交网络上点名追问，但常常会问：想象你有一台神谕，它真的能做到你所说的事，比如预测任意细胞类型、在任意扰动甚至基因删除之后的基因表达——"}, {"start_sec": 198, "type": "text", "speaker_id": "sri", "section_id": "s2", "zh": "——那又会改变什么？我通常得不到很好的回答。所以问题首先是：这些模型到底在做什么？如果有人说，我就是想知道那个答案，因为我着迷，就像有人着迷于秀丽隐杆线虫（C. elegans）那样，我很喜欢这样的科学家。可通常不是这样。他们往往会说，这将会解决全部药物发现。我看不出其中的连接，也希望别人能把这条连接讲清楚。可深入想下去时，常常缺少「假如真有那台神谕，它会改变什么」的具体思考。"}, {"start_sec": 229, "type": "text", "speaker_id": "host1", "section_id": "s2", "zh": "也就是说，如果你在做一个药物项目，你真正想要的，可能只是一个基因、一小撮基因，或一小撮蛋白质。"}, {"start_sec": 237, "type": "text", "speaker_id": "sri", "section_id": "s2", "zh": "也许是。就算他们说「我想做药，这会有帮助」，我也希望有人能讲清楚究竟怎么帮，因为我并不总是能看出来。没人把这层问透，我也就搞不懂。他们或许有好答案，只是我们很少谈，只剩「数据、决定系数、预测」。这其实不是新问题。我在一篇博文里写过刘易斯·卡罗尔（Lewis Carroll）那个很有名的故事：有人把地图越做越精细，先做成一个州那么大的国家地图，后来又做成和国土一样大的地图。有人问：有用吗？答案是没有——它把阳光都挡住了，农民抱怨，最后只好不用，直接把地盘本身当地图。"}, {"start_sec": 297, "type": "text", "speaker_id": "sri", "section_id": "s2", "zh": "豪尔赫·路易斯·博尔赫斯（Jorge Luis Borges）也有一篇关于科学精确性的文字，主题相似。这些都是很久以前的事了，但模型建构里一直有这些问题：模型是什么，该怎么想，不管是不是计算模型，以及它为什么有用。也有物理模型。我在那篇博文里还提过密西西比河三角洲的例子：二战期间，他们用德国战俘，在美国中部——他提到是俄亥俄一带——按大约二百分之一的比例搭了一个模型，因为那里会发洪水，他们想知道坝该修在哪里。他们把水灌进去，看哪里会淹、把坝加在哪里才有效。那是一个很好的模型，关键是你能说清楚：我要防止洪水，这个模型就是为这件事服务的。我们常常漏掉这一截。这是第一点。"}, {"start_sec": 356, "type": "text", "speaker_id": "sri", "section_id": "s2", "zh": "第二点是，作为职业的数据生产者，我觉得我们丢失了「数据是什么、它有哪些限制」的许多微妙之处。我职业生涯里有一个很大的信念：东西不该被扔过墙，产数据的人应当自己建模型。不是说人人都必须这样做，但原因是：计算建模的人若理解实验的限制，会收获很多；实验的人若肯做一些很小的改动，也可能极大改变计算。很多人谈跨学科，说要最好的计算的人和最好的科学家坐在一起交流。我其实更希望那是同一个人。数据有计算的人常常不懂的微妙，分析方式也有实验的人常常不懂的微妙。如果你在两边都能做到中等偏上，那其实是一种超能力。第三点我给忘了，也许就先说到这里。"}, {"start_sec": 422, "type": "text", "speaker_id": "host1", "section_id": "s2", "zh": "可那样深度从哪来？你刚刚还说「中等」就够了。"}, {"start_sec": 426, "type": "text", "speaker_id": "sri", "section_id": "s2", "zh": "深度该怎么来？也许我只能告诉你我们实际怎么做，因为我不认为一个人能在两边都做到最前沿。举个例子，奥克坦特很早做了一个决定：模型往往因为各种原因会开源，开源版本大概只落后前沿半年、一年，顶多两年，那我们就用这些，不去开发新算法。也许我们会挑选用哪一个。公司早期甚至就用权重与偏差（Weights \u0026 Biases）这类工具，把开源模型拿到我们自己的数据上训练，看哪些能用，因为数据在我们手里。我们真正聚焦的是：把我们需要的数据，以足够的细节和规模做出来。我们要守住的是这一头。"}, {"start_sec": 482, "type": "text", "speaker_id": "sri", "section_id": "s2", "zh": "同时也押注：不会出现一个统治一切的前沿模型。那种东西最终会对所有人开放，我们直接拿来用就行。我不必成为那种「再把团队挤出一点算法红利」的世界级专家，我宁愿把实验设计得更好。"}, {"start_sec": 500, "type": "text", "speaker_id": "host1", "section_id": "s2", "zh": "可以这么说，就连变换器本身，也是对大规模需求的一种回应。也许你们已经有了那种规模。按我在领域特定问题上的经验，很多相当复杂的问题并不需要那些花哨技巧。不过我也不确定自己是否真的那么相信这一点。也就是说，那也许是对的。"}, {"start_sec": 525, "type": "text", "speaker_id": "sri", "section_id": "s2", "zh": "我只是说，六个月后它就会开源。我可以直接去用，不必雇一群非常昂贵的前沿机器学习人才，坐在奥克坦特里对着我们的数据发明新算法。若我们的目标是把药做成，我不认为那是公司资源最好的用法。"}, {"start_sec": 545, "type": "text", "speaker_id": "host1", "section_id": "s3", "zh": "回到你刚才说的，「模型」是一个非常宽泛的词。你可以把它理解成：接收输入、做出预测。我在生物技术行业里最觉得有趣的文化体验之一，就是去跟生物学家或化学家聊天，他们说「我们有一个模型」，那个模型常常就是某种生物或某种蛋白质；再去跟人工智能的人聊，他们的模型是图神经网络或变换器。大家都明白两边其实在趋近同一件事，只是路径不同。我觉得特别有意思的是，你们用高通量采集数据的方式来设计模型。"}, {"start_sec": 586, "type": "text", "speaker_id": "host1", "section_id": "s3", "zh": "你们用这些模型去做真正的预测，解决真实问题。你怎样设计好的物理模型，好让生物学本身成为计算？"}, {"start_sec": 599, "type": "text", "speaker_id": "sri", "section_id": "s3", "zh": "先把镜头拉远一点：我讨厌「计算生物学家」这个词，也讨厌「湿实验生物学家」这种说法。"}, {"start_sec": 606, "type": "text", "speaker_id": "host1", "section_id": "s3", "zh": "那你怎么称呼自己？"}, {"start_sec": 608, "type": "text", "speaker_id": "sri", "section_id": "s3", "zh": "我是生物学家。"}, {"start_sec": 610, "type": "text", "speaker_id": "host1", "section_id": "s3", "zh": "你是生物学家。好。"}, {"start_sec": 611, "type": "text", "speaker_id": "sri", "section_id": "s3", "zh": "我也做实验。我仍然在问生物学问题，以及如何去操作它。你就是生物学家。现在人人都用电脑。那么，模型是什么？模型是对某种更复杂事物的表征，它或者更好操作、更好观察，或者是你想改变、工程化或理解的某种现实的简化版。这就是模型。"}, {"start_sec": 638, "type": "text", "speaker_id": "sri", "section_id": "s3", "zh": "有些模型是计算的。有些则是：小鼠是人的模型，线虫是人的模型，大肠杆菌也是人的模型。可这些模型是否有用，只取决于你在回答或提出什么问题，你想解决什么，或想工程化什么。举些例子：大肠杆菌大概是理解可溶性蛋白形成的很好的模型系统，因为在人体里发生的过程几乎一样；破解遗传密码也是，密码大体相同。所以你必须非常清楚自己在问什么问题，以及理解这个问题最好的模型是什么。你刚才问的其实是：我该怎么挑？怎样才能有品味地选对模型？我觉得这就是那个价值十亿美元的问题。"}, {"start_sec": 696, "type": "text", "speaker_id": "sri", "section_id": "s3", "zh": "假如培养皿里就有抑郁症，抑郁症就解决了；假如培养皿里就有阿尔茨海默病，它也解决了——做一轮基因编辑文库就行。这并不成立。那种疾病的复杂性更像是涌现的：它更多在细胞里，还是在身体、器官、整具身体，甚至环境里？哪一层才对，我们事先并不知道，对了或错了都要承担后果。药物发现做得差，不是因为人是傻瓜，而是因为模型不好。"}, {"start_sec": 730, "type": "text", "speaker_id": "host1", "section_id": "s3", "zh": "有句老话：所有模型都是错的，有些是有用的。"}, {"start_sec": 733, "type": "text", "speaker_id": "sri", "section_id": "s3", "zh": "是的。难的是找到有用的那些。面对远比图像或语言更复杂的生物学复杂性，也很难预先知道哪一个有用。"}, {"start_sec": 742, "type": "text", "speaker_id": "sri", "section_id": "s3", "zh": "这非常有意思。我大概是在说：生物学比人类思维更复杂。所以事情可能会有点奇怪——大语言模型和人工智能，也许会先在科学方法上表现得更好，因为科学方法差不多就是把人类思维写下来。"}, {"start_sec": 758, "type": "text", "speaker_id": "sri", "section_id": "s3", "zh": "相比之下，要真正理解生物学更难。我们口口声声在模拟，在构建生物学的基础模型。"}, {"start_sec": 767, "type": "text", "speaker_id": "host1", "section_id": "s3", "zh": "这是不是因为生物学在某种意义上是涌现的，而思维也许不是？"}, {"start_sec": 772, "type": "text", "speaker_id": "sri", "section_id": "s3", "zh": "思维也很复杂，而且我们对很多事情既没有可观测性，也没有真正的理解。我今天早上还在想这件事，它和我们习惯的思考方式太不一样了。每一个活细胞的膜两侧都有电压，我印象里大多在50到100毫伏。可对应的模型是什么？打个比方，一次闪电大概需要每米三百万伏量级的电场，才能把空气电离、形成闪电。这已经很疯狂了。"}, {"start_sec": 809, "type": "text", "speaker_id": "sri", "section_id": "s3", "zh": "大约70毫伏跨过细胞膜大约5纳米的厚度，相当于每米一千万到两千万伏。也就是说，每个活细胞里的电场强度，大约是形成一道闪电所需场强的五到十倍。"}, {"start_sec": 825, "type": "text", "speaker_id": "sri", "section_id": "s3", "zh": "每个膜蛋白的上下两侧都跨着这样的电位，而这只是细胞最基本的事实。还有无数别的事情，比如电子传递链，想一想就令人震惊。"}, {"start_sec": 840, "type": "text", "speaker_id": "sri", "section_id": "s3", "zh": "鞭毛的旋转能力已经非常夸张，而这还只是细胞，我甚至还没谈到神经元或器官的复杂性。我们离那一步还很远。所以当人们说「虚拟细胞」时，我的反应是：好吧，也许你能预测一次基因敲除后的表达变化，可那并不等于你知道细胞在做什么。"}, {"start_sec": 862, "type": "text", "speaker_id": "host1", "section_id": "s3", "zh": "我的直觉是，细胞有点像一座城市。不过这大概是错的直觉。"}, {"start_sec": 868, "type": "text", "speaker_id": "sri", "section_id": "s3", "zh": "正是如此。它不像一系列有事先考虑的安排。进化不是那样。有一个很老、也很精彩的电气工程实验，你也许知道：人们曾拿现场可编程门阵列（FPGA）——谢谢你帮我想到这个词——"}, {"start_sec": 885, "type": "text", "speaker_id": "sri", "section_id": "s3", "zh": "——用演化的方式去演化电路，让它计算某些函数。"}, {"start_sec": 891, "type": "text", "speaker_id": "host2", "section_id": "s3", "zh": "我超喜欢这个实验，太妙了。"}, {"start_sec": 892, "type": "text", "speaker_id": "sri", "section_id": "s3", "zh": "因为门电路可以现场编程，你就能跑演化过程，得到性能非常高、计算得非常好的电路。可当你回头分析它时——计算的好处之一就是你还能回去看——他们看不懂。电路完全说不通。后来发现，是相邻的门之间产生了奇怪的相互影响，几乎没法解析。把这种事情乘上大约三十亿年或六十亿年的进化，那就是细胞。"}, {"start_sec": 925, "type": "text", "speaker_id": "sri", "section_id": "s3", "zh": "所以我们关于工程的观念，和这件事是拧着的。作为合成生物学家，我当然想拥有生物学已经拥有的那种力量，这里面难免有点「想当上帝」的念头。可是——"}, {"start_sec": 939, "type": "text", "speaker_id": "sri", "section_id": "s3", "zh": "——作为科学家或工程师，我们习惯用城市那样的方式去理解工程：有街道，有管道，可以预期会有电进来。这些是为我们的头脑准备的，好让我们能抓住它。生物学不是这样。它不是被计划出来的，甚至不是「事情按时间慢慢发生」那么简单，它可能更复杂。也许有——"}, {"start_sec": 967, "type": "text", "speaker_id": "sri", "section_id": "s3", "zh": "——也许存在一些说得通的原则，而其中最站得住的，大概是：我们今天在生物学里看到的东西，本身很可能是「为了能够继续演化」才演化出来的。例如遗传密码在大多数生命里大体一致，这很可能是因为它最容易演化出复杂性，你才能在生命之树上共享。马克·基施纳（Marc Kirschner）有一本关于可进化性（evolvability）的重要著作，属于系统生物学早期。里面讲到：生物学组织自身的方式，以及我们今天看到的许多机制，它们之所以存在，是因为它们是可演化的。"}, {"start_sec": 1004, "type": "text", "speaker_id": "host1", "section_id": "s3", "zh": "当然。但也可以说，那只是被优化到的一个局部极小，并不必然意味着那就是——"}, {"start_sec": 1011, "type": "text", "speaker_id": "sri", "section_id": "s3", "zh": "我并不是说它是最优的。我只是说，我们有望看到的那些统一主题，可能是这样来的。"}, {"start_sec": 1018, "type": "text", "speaker_id": "sri", "section_id": "s3", "zh": "我们有望看到的秩序，可能来自可进化性这类东西。当然还有别的，比如物理极限。我只是想说：如果我们真的看到了像城市里那样说得通的秩序——"}, {"start_sec": 1029, "type": "text", "speaker_id": "sri", "section_id": "s3", "zh": "——那它很可能出于和人类工程完全不同的原因。"}, {"start_sec": 1037, "type": "text", "speaker_id": "host1", "section_id": "s3", "zh": "明白。我把细胞比作城市，更多只是在说复杂度的量级。"}, {"start_sec": 1042, "type": "text", "speaker_id": "sri", "section_id": "s3", "zh": "我觉得它比城市复杂得多。"}, {"start_sec": 1045, "type": "text", "speaker_id": "host2", "section_id": "s3", "zh": "不过城市里可是有人的，而人是有细胞的。"}, {"start_sec": 1048, "type": "text", "speaker_id": "sri", "section_id": "s3", "zh": "好，从那种递归的意义上说，也行，它因为被包含在内而没那么复杂。我想我们在这一点上是互相理解的。"}, {"start_sec": 1070, "type": "text", "speaker_id": "host1", "section_id": "s3", "zh": "也许换个话题。我们刚刚谈到把生物学按规模用到计算上。能不能讲讲你的工具箱：你喜欢做的实验技术是怎样工作的，怎样大规模拿到数据，无论是在奥克坦特，还是在创办公司之前。这里有很多很妙的技巧。"}, {"start_sec": 1077, "type": "text", "speaker_id": "sri", "section_id": "s4", "zh": "我先说两句。我们选择去做某些事情，是因为我们有能力对它们做大规模建模。如果这样说你能明白：我们并不是先看一系列技术能做什么，再去挑问题。"}, {"start_sec": 1092, "type": "text", "speaker_id": "sri", "section_id": "s4", "zh": "我把这一点说清楚。那并不只是写算法，比如随机模拟算法。我曾花很多时间去构建今天所谓的虚拟细胞，但对它们到底有什么用深感失望。所以我很早就换了一种解法。你刚才提到重构的工作，那不是我一个人的，是在德鲁·恩迪（Drew Endy）的实验室里，我和利昂·陈（Leon Chan）等人一起做的。当时的想法是：我们在把这些虚拟模型做的更好这件事上进展不大，也许该去构建一个「模型版的噬菌体T7」，因为T7本身就是分子生物学的一个模型。我并不是对T7这份「热爱」本身有多深的执念。"}, {"start_sec": 1148, "type": "text", "speaker_id": "host1", "section_id": "s4", "zh": "说到噬菌体T7，就我观察，生物学家就是很爱它。"}, {"start_sec": 1153, "type": "text", "speaker_id": "sri", "section_id": "s4", "zh": "这其实是历史原因，而且这段历史特别有意思。它是由德尔布吕克（Delbrück）等早期先驱发现的，后来物理学家比尔·斯图迪尔（Bill Studier）把它当成模型系统来用。T7是从一批抗大肠杆菌噬菌体混合物里分离出的第7号分离株，后来成了模型。最早描述它的人里有不少是物理学家，他们先做出遗传图谱，把基因标成1到19号，所以T7的基因都按编号来叫。基因产物1就是T7 RNA聚合酶，今天仍被广泛用来做疫苗等用途。后来又用新的遗传检测发现了新基因，于是最早的基因叫0.3，后面还有0.5、0.6、0.7，这种编号本身就很工程师、很极客。另一点是它足够简单：它会接管大肠杆菌的基因组，把它嚼掉，再接管核糖体，这样你就不会把宿主细胞那么多复杂性一并继承下来。若你想建模一个简单系统，逻辑就是：连这个都建不好，还能有什么希望？还有一个特点：它的基因会随着聚合酶的活动按时间慢慢带进来，并按发育周期排序。它最先生产的，其实是一种B型DNA模拟蛋白，用来卡住那些想把它降解掉的限制酶。"}, {"start_sec": 1240, "type": "text", "speaker_id": "host2", "section_id": "s4", "zh": "这一点能再展开一点吗？还是说我们其实不必知道这么细？"}, {"start_sec": 1243, "type": "text", "speaker_id": "sri", "section_id": "s4", "zh": "意思是：这是它生产的第一种蛋白。"}, {"start_sec": 1247, "type": "text", "speaker_id": "sri", "section_id": "s4", "zh": "因为它排在最前面。0.3号基因就是那个——"}, {"start_sec": 1251, "type": "text", "speaker_id": "sri", "section_id": "s4", "zh": "——看起来像DNA的东西。它看起来像DNA，是因为大肠杆菌有降解外源DNA的酶，它先把这些东西卡住。它做的第一件事，就像一个强盗，而且是非常老练的强盗，刚进门就先下手。"}, {"start_sec": 1266, "type": "text", "speaker_id": "host1", "section_id": "s4", "zh": "哪天我真想做一集，专门讲病毒在细胞里干的那些疯狂事。"}, {"start_sec": 1270, "type": "text", "speaker_id": "sri", "section_id": "s4", "zh": "病毒太酷了。还是回到正题。我们当时在建这些模型，想法是：我们只清楚某些启动子的动力学，那就做一个新的、也许更好建模的病毒——把还不知道的东西拿掉，把已经知道的放进去，对那些尚未完全搞懂、但已有替代物的部分做标准化，让它更好操作。那时正好有一本关于「重构」的新书，今天这已经更常见了：你拿一段代码重写一遍，功能不变，但往后更好扩展。那还是编程语言（Java）兴起的早期，人们就在做这类事。我们想：对这个有数十亿年历史的病毒，也许也能这样做。"}, {"start_sec": 1320, "type": "text", "speaker_id": "sri", "section_id": "s4", "zh": "我们就去做了，过程极为痛苦，非常糟。你真该看看那篇论文的方法部分，花了好几年才建成，不过我们最终做成了。"}, {"start_sec": 1330, "type": "text", "speaker_id": "host1", "section_id": "s4", "zh": "所以这是在说，进化是一台高度调校过的机器？"}, {"start_sec": 1333, "type": "text", "speaker_id": "sri", "section_id": "s4", "zh": "哦，不是。其实是当时的技术还不在。合成跟不上。我想订一段脱氧核糖核酸（DNA），大约每碱基四美元，我们想做四千碱基，要一万六千美元，结果他们还做不出来。一万六千美元也没拿到手里。抱歉，跑题了。"}, {"start_sec": 1350, "type": "text", "speaker_id": "host2", "section_id": "s4", "zh": "我不是生物学背景很强的人，这里有一段空白。所以你们就这样「做出」一个病毒，或者说做出一串DNA？这里面有大量隐性知识，这件事到底是怎么做成的？"}, {"start_sec": 1368, "type": "text", "speaker_id": "sri", "section_id": "s4", "zh": "难极了。我们当时是在一个计算实验室里起步做这件事。我和实验室里另外几个人一起开始，杰森·凯利（Jason Kelly）和雷什玛·谢蒂（Reshma Shetty）后来是金科生物（Ginkgo Bioworks）的创始人，还有巴里·坎顿（Barry Canton），当时大家都在同一个实验室。我们办了一个叫开放湿件（OpenWetWare）的东西。那时维基开始流行，我们就做了一个维基，想把这些隐性知识、把学习实验生物学的过程放到一个地方，而不是——"}, {"start_sec": 1395, "type": "text", "speaker_id": "host2", "section_id": "s4", "zh": "——像绝地武士那样口传心授。"}, {"start_sec": 1400, "type": "text", "speaker_id": "sri", "section_id": "s4", "zh": "从头学起真的很难。"}, {"start_sec": 1403, "type": "text", "speaker_id": "sri", "section_id": "s4", "zh": "非常难，而且这些东西没有写下来，简直荒唐。有人说你「手感好」，有人说你「手感不好」，就这么玄。我们试着去做，过程很折磨。很好笑的是，我们当时设在一个生物系里。我还记得我和朋友利昂——利昂现在还在奥克坦特工作——我们为自己克隆了一堆东西非常自豪，于是去参加生物系的学术退修会，整张海报都是我们三个月的克隆努力。"}, {"start_sec": 1435, "type": "text", "speaker_id": "sri", "section_id": "s4", "zh": "可克隆几乎是最简单的事，别人看完就走了。事后想来很狼狈。但对我们来说，那是从头学起。物理世界就是难。"}, {"start_sec": 1456, "type": "text", "speaker_id": "host2", "section_id": "s4", "zh": "那为什么不直接和一个精通这些的实验室合作，你们做计算，他们做实验？"}, {"start_sec": 1461, "type": "text", "speaker_id": "sri", "section_id": "s4", "zh": "那时我还年轻。而且我喜欢自己动手。再说，也没人想做我们想做的事。"}, {"start_sec": 1470, "type": "text", "speaker_id": "sri", "section_id": "s4", "zh": "没人会说：我想重做一个你感兴趣的随机噬菌体。任何还算个生物学家的人，自己都有一百万个想做的想法。"}, {"start_sec": 1480, "type": "text", "speaker_id": "sri", "section_id": "s4", "zh": "所以如果你想做一件没人在乎的怪事，就只能自己做。不过你会因此变得更好，而且也没有那么久。走进一个老领域、自己动手，是有价值的。我后来的职业路径会变成这样，原因之一就是我做过这些事。当有人说「这很难」或「这不难」时，我会对这件事有一种身体上的直觉，能够判断他说得对不对。对了，这个节目可以讲脏话吗？"}, {"start_sec": 1517, "type": "text", "speaker_id": "sri", "section_id": "s5", "zh": "这种两边都懂的好处，贯穿了我的职业生涯。公司早期，我们把平台后端的一部分开源，做成一种新冠检测，叫做拭子测序（SwabSeq）。细节我不全展开，但核心是把测序当成非常廉价的读出，用来检测新冠，而且是定量的。我知道这能做成，其实是靠一批并不复杂的实验修复和计算修复。我们去跟其他团队说，包括因美纳（Illumina），他们说你做不到，而我们说：我们已经做成了。"}, {"start_sec": 1557, "type": "text", "speaker_id": "host2", "section_id": "s5", "zh": "等等，做成了什么？"}, {"start_sec": 1560, "type": "text", "speaker_id": "sri", "section_id": "s5", "zh": "好，那我就讲进去。也许正好可以说明：我们平台后端的一部分，是一种能非常定量地计数核糖核酸（RNA）分子的方法，而且一次可以对着大约一万个孔来做。"}, {"start_sec": 1571, "type": "text", "speaker_id": "host2", "section_id": "s5", "zh": "好。这和聚合酶链式反应（PCR）有什么不同？"}, {"start_sec": 1574, "type": "text", "speaker_id": "sri", "section_id": "s5", "zh": "主要差别在于，做新冠检测时人们用的是反转录聚合酶链式反应（RT-PCR）。"}, {"start_sec": 1581, "type": "text", "speaker_id": "sri", "section_id": "s5", "zh": "你去做，要么因为病毒不在而完全没有信号，要么得到一个非常大的信号。"}, {"start_sec": 1589, "type": "text", "speaker_id": "host2", "section_id": "s5", "zh": "插一句，聚合酶链式反应和反转录到底是什么？"}, {"start_sec": 1594, "type": "text", "speaker_id": "sri", "section_id": "s5", "zh": "好，这其实很有意思。"}, {"start_sec": 1598, "type": "text", "speaker_id": "sri", "section_id": "s5", "zh": "新冠是一种RNA病毒。聚合酶链式反应是扩增DNA的方法，已经用了很久；反转录聚合酶链式反应只是先把RNA转成DNA，然后再做扩增。所以它是把RNA扩增出来，在新冠期间被广泛用来判断你有没有感染。"}, {"start_sec": 1625, "type": "text", "speaker_id": "sri", "section_id": "s5", "zh": "扩增的方式是：如果它在，你每次相当于把分子对分成两份，就会指数增长。哪怕一开始只有一个分子，扩增一次变成两个、四个，然后信号就「轰」地出来。如果什么都没有，你就什么也看不到。"}, {"start_sec": 1643, "type": "text", "speaker_id": "host2", "section_id": "s5", "zh": "对，明白了，谢谢。"}, {"start_sec": 1646, "type": "text", "speaker_id": "sri", "section_id": "s5", "zh": "当时人们用的就是这个。可后来你很难做成新冠检测，因为这些反转录聚合酶链式反应仪器全被占满了。与此同时，DNA测序经历了成本暴跌。这些仪器用基于光的方式看RNA分子有没有被扩增，又慢又贵，更大的限制是通量。而测序在很大程度上已经可以当成「几乎免费」。你基本上可以去数：某个新冠序列出现了多少次。问题是，若要这样做，你得把每一份样本纯化，定量其中的DNA和RNA，再做一堆操作，好确保「没有读到」不是因为纯化没做好之类的过程问题。若你不了解这个过程，就想不出很简单的办法：只要再掺入一段与新冠序列正好相反的RNA，我就能知道纯化是否成功、一切是否都在扩增，因为我要么读到反向序列，要么读到真实序列。"}, {"start_sec": 1725, "type": "text", "speaker_id": "sri", "section_id": "s5", "zh": "这样一来，我就不必再对每个孔单独做归一化，因为大家都会做到终点。测序可以上非常多的读段，统计会很好，于是单孔成本可以低到几美分。"}, {"start_sec": 1739, "type": "text", "speaker_id": "host1", "section_id": "s5", "zh": "通常在测序里，你们也常常会用到聚合酶链式反应吧。"}, {"start_sec": 1742, "type": "text", "speaker_id": "host2", "section_id": "s5", "zh": "对。那我问个笨问题：是不是定量的聚合酶链式反应又贵又卡住瓶颈，而普通扩增很便宜？"}, {"start_sec": 1752, "type": "text", "speaker_id": "sri", "section_id": "s5", "zh": "对，普通的聚合酶链式反应便宜。定量聚合酶链式反应贵在仪器，它非特异地测量DNA是否在扩增。我们用测序做同样的测量，会便宜得多。真正的障碍是测序前的样品制备。因美纳发布过一套方案，一次要几百美元。我们做成之后，单孔大概一美元。我们在加州大学洛杉矶分校部署，大约五个人做了数百万次检测，也和商业伙伴合作，并把方案开源。"}, {"start_sec": 1781, "type": "text", "speaker_id": "sri", "section_id": "s5", "zh": "那段时间我们还拿到了多份紧急使用授权。一支五个人的团队就能做成这件事，很酷。故事原本要说的是：我知道可以掺入一个东西，因为后端能定量；也知道可以把流程减下来；再加上好的计算工具，三件事合在一起，创新就出现了。我不是说这是创新的唯一路径，只是说当一个人横跨两边时，可以做出很神奇的事。就那件事而言，它非常有用：整个加州大学洛杉矶分校的校园，几乎等于有了免费测序，或者说免费的新冠检测。"}, {"start_sec": 1819, "type": "text", "speaker_id": "host1", "section_id": "s6", "zh": "你刚才说测序基本上已经免费，这打开了很多机会。我想乔治·丘奇在这场推动里起了很大作用。有了测序，还能玩哪些巧妙的把戏？"}, {"start_sec": 1832, "type": "text", "speaker_id": "sri", "section_id": "s6", "zh": "测序变成了一种测量技术。我刚刚说我们可以测新冠，但更有意思的是：生物学家理解生物学、构建模型的方式，他们称之为检测。在细胞里，一种常见的检测是：我对某个基因的功能感兴趣，于是在细胞里工程化一套回路——一旦那个基因开始工作，我就让它生产绿色荧光蛋白（GFP）。"}, {"start_sec": 1864, "type": "text", "speaker_id": "sri", "section_id": "s6", "zh": "绿色荧光蛋白是一种可以测量荧光的蛋白质；还有一种叫萤光素酶，来自萤火虫一类生物，能把化学能变成光，非常灵敏。这类检测叫萤光素酶检测，几乎在生物学和药物发现的每个角落都在用，绿色荧光蛋白检测也一样。这是人们「黑进」细胞、试图理解它的常用办法。举个我们自己的例子：我们做很多G蛋白偶联受体。它们大体上是细胞从化学层面感知外部世界、再把信号传到细胞内的方式。嗅觉、部分视觉，以及胰高血糖素样肽-1（GLP-1）受体，都是在感知体内的胰高血糖素样肽-1。人类基因组里大约有八百个这样的受体，它们是一半以上处方药的靶点。"}, {"start_sec": 1924, "type": "text", "speaker_id": "sri", "section_id": "s6", "zh": "因为它们处在细胞决策的咽喉位置：我在外面感知到这件事，然后我们有能力去干预它。理解这一点非常重要。它们会通过改变细胞内钙水平或环磷酸腺苷水平等信号来转导。于是你可以做一个对钙特异的转录因子，钙一变就打开萤光素酶；对环磷酸腺苷也可以同样做。人们就是这样做出这些萤光素酶检测的，而且很有用。你可以在微孔板的单个孔里做，常见规格有96孔、384孔、1536孔，通量可以非常高。"}, {"start_sec": 1966, "type": "text", "speaker_id": "sri", "section_id": "s6", "zh": "可如果你有测序，与其生产萤光素酶，为什么不直接生产一个条形码，去数RNA分子的数目？就像我刚才说的，我们可以数新冠分子的数目。"}, {"start_sec": 1977, "type": "text", "speaker_id": "host2", "section_id": "s6", "zh": "条形码是什么？"}, {"start_sec": 1982, "type": "text", "speaker_id": "sri", "section_id": "s6", "zh": "条形码就是你想象的那种东西：一串字母序列，比如「A-T-C-G」可以是一种条形码，「G-C-T-A」可以是另一种。条形码的序列告诉你这是哪一种报告基因，我在测序里数到它多少次，就相当于萤光素酶发出多少光子。这为什么有意思？表面上看，我只是用一种廉价检测替换了另一种廉价检测。可请想想：一块巴掌大的384孔板里有384个不同实验，每个孔里大约有一万到十万个细胞。如果每个细胞都是一次不同的实验呢？你就建立起所谓的多重化能力。这其实来自电气工程，和手机、扩频一类技术是同一类思想：在同一条通道、同一次测序里，你可以拿出一百、一千、一百万次实验。过去二十年我做的很大一部分工作，第一是控制输入，也就是DNA合成——我必须能生产想放进细胞的东西，每一个都是一个不同的假设，比如某个蛋白上每一种可能的氨基酸替换。现在我做得到，因为这些年我在学术和产业里都花了很多时间推动相关技术。第二是如何把它们送进细胞。裸DNA扔在外面是不行的。我们确实拿裸DNA做过事情，比如我在第一个实验室里曾把一本书编码进DNA，非常有趣，DNA能做很多怪事；可DNA本身需要细胞。尤其在当年，送进去很难。现在容易多了，因为有了基因编辑和整合技术，我们也参与过其中一些。于是我可以做很多东西并送进细胞。但还有第三块：分子多重化，也就是如何把实验读出来，因为实验本身最耗时。如果这一块也有了，整件事就齐了：我控制输入，控制自己在测量什么，也控制放进去的东西和各类报告基因，并能把输出多重化。于是我可以做一百万次实验，相当于在这个物理模型里做一百万次模拟。这非常酷，在其他工程形式里没有类比。我没法每几天造一百万架模型飞机、再把它们推进风洞，那做不到；在生物学里我可以。这种力量非常有意思。我职业生涯很大一部分，就是把这些拼图一块块放好，先应用到细菌和分子生物学，到加州大学洛杉矶分校任教后，再把它们带到人类生物学和医学测量上。这些花了很多时间。从职业弧线看，我所建设的东西在这些拼图合拢时，就是我创办奥克坦特的时候。"}, {"start_sec": 2170, "type": "text", "speaker_id": "host1", "section_id": "s6", "zh": "在进入你们最近的一些宣布和结果之前：你刚才发展出的这套平台，是怎样通向奥克坦特的？公司现在做什么？我想中间也经历了一些演变。"}, {"start_sec": 2183, "type": "text", "speaker_id": "sri", "section_id": "s7", "zh": "我们创办公司时，我还是教授。公司大约在2017年萌芽，那还是生物技术的零利率政策（ZIRP）年代，一个想法就能开公司。我的联合创始人拉姆齐·霍姆萨尼（Ramsey Homsany）来自科技行业。我们两人都有一定知名度，两个人一起说要离职创业，就足够融到钱。早期的路演稿现在看起来挺尴尬。我们当时仅有的那点天真，大概有三件让我感兴趣的事。我来自丘奇实验室，人们在做基因编辑；可当我在加州大学洛杉矶分校、嵌在化学系和医学院里工作时，我看不出这会在很宽的范围内通向大量疗法。我能看到少数疾病，但就我们当时研究的很多东西而言，至少在我有生之年，基因编辑解决不了。我希望——而且待在化学系里也让我看到——"}, {"start_sec": 2245, "type": "text", "speaker_id": "sri", "section_id": "s7", "zh": "——小分子是神奇的。它们能到达身体里每一个细胞，能按千吨级规模生产，上市后大约九到十二年专利到期，药几乎变得非常便宜。这是一套神奇的技术。当时小分子领域正在出现一些奇怪的新药，最近报道更多的一个例子，是革命医药（Revolution Medicines）那种诱导邻近的药物。"}, {"start_sec": 2274, "type": "text", "speaker_id": "sri", "section_id": "s7", "zh": "人们开始以新的方式理解小分子如何影响细胞和蛋白质。其中一家是福泰制药（Vertex Pharmaceuticals），他们为一类囊性纤维化药物建立了称为「纠正剂」的分子：用小分子去纠正错误折叠的蛋白质，这是非常大胆的想法。我们稍后会谈到。还有别的，比如剪接：小分子进入细胞，改变某个特定基因的转录方式。这不是我们过去理解小分子的经典路径。事情显然是可能的，却几乎没有一个平台去理解或工程化这类分子，它们往往靠几代科学家十五到二十年的死磕才做出来。"}, {"start_sec": 2325, "type": "text", "speaker_id": "sri", "section_id": "s7", "zh": "我们想把这件事想得更宽，也想面对我刚才说的细胞复杂性。归根结底，一个小分子可以和人类基因组里大约两万种蛋白质相互作用，而我们常常一次只盯着一个、近乎盲目地飞。可在一个孔里，那些蛋白质都在，那些细胞也都在。我们能不能做成最全面理解小分子与人体生理靶点相互作用的那家公司？这会不会有帮助？现在想来，那是一个非常天真的想法：哦，总有一天这会变得可能。"}, {"start_sec": 2364, "type": "text", "speaker_id": "host1", "section_id": "s7", "zh": "也就是把小分子对大量蛋白质做多重化。"}, {"start_sec": 2367, "type": "text", "speaker_id": "sri", "section_id": "s7", "zh": "而且我可以为基因组里的每一个基因做一个报告基因。如果我或我的公司最理解这件事，就会通向构建小分子的新方法。小分子是魔法，也是非常重要的药；而我刚才说的G蛋白偶联受体这一类，是起步的地方。我们就是这样开始的。可现实会找上门，生物技术的商业模式也需要大量学习。"}, {"start_sec": 2397, "type": "text", "speaker_id": "sri", "section_id": "s7", "zh": "你怎样建成一家像福泰或再生元（Regeneron）那样的公司，而不是在第一个产品上就被买走、然后一切重来？你能不能建成一种公司、一种文化和一种商业模式，让它随时间自我维持？关于这些，我们学到很多，也演化成了今天的样子。"}, {"start_sec": 2418, "type": "text", "speaker_id": "host1", "section_id": "s7", "zh": "所以你们一开始是一家平台公司？"}, {"start_sec": 2421, "type": "text", "speaker_id": "sri", "section_id": "s7", "zh": "百分之百是。我当时对做药几乎一无所知。"}, {"start_sec": 2424, "type": "text", "speaker_id": "host1", "section_id": "s7", "zh": "能讲讲这种演变吗？我有一个自己其实不太够资格提出的小论题：很多生物技术公司一开始是平台公司，后来才意识到必须把药做成，商业模式才能成立。但我不确定这是不是你们的经历。"}, {"start_sec": 2448, "type": "text", "speaker_id": "sri", "section_id": "s7", "zh": "研究生毕业后，生物领域里缺的东西之一，就是我离开后去帮着创办了一家藻类生物燃料公司，背后是旗舰创投（Flagship Ventures）。我也帮忙创办过一家基因合成公司，做的是偏工具、偏平台的事，我更多是以学术身份进入顾问委员会。我必须说，生命科学的工具和软件真的很难做。部分原因是生物学家很抠——我自己就很抠。我知道卖给那些人有多难。给人的研究生买一百美元的软件，都会觉得疯狂。如果你不从那个心态去想，就会觉得不可思议。所以这是一门很难的生意。"}, {"start_sec": 2488, "type": "text", "speaker_id": "host2", "section_id": "s7", "zh": "你说的是学术界，还是工业界？这点很有意思。"}, {"start_sec": 2492, "type": "text", "speaker_id": "sri", "section_id": "s7", "zh": "两边都是。"}, {"start_sec": 2495, "type": "text", "speaker_id": "host1", "section_id": "s7", "zh": "我想这是因为发现处在药物发现或药物开发最靠前的位置，那里的淘汰率非常高，你不能把所有钱都砸在那里。"}, {"start_sec": 2507, "type": "text", "speaker_id": "sri", "section_id": "s7", "zh": "我还想说，越往栈的上游走，软件往往越差。当然很多事情正在变化，人们在现代化，但要为这个行业做成一家横向的工具或软件公司，商业模式就是难。另一个原因是生意本身规模有限。我们想软件时，会觉得它面对世界上每一家企业，总可寻址市场要大得多，所以即使是很小的软件包也可能产生巨大影响。最近常被提起的一个例子是：迈克尔·特鲁尔（Michael Truell）曾在奥克坦特工作，后来大约二十一二岁去创办了光标（Cursor），按他的说法，大约四年就把这家公司做到约六百亿美元的交易规模。这种事在别的行业不太会发生。而一个胰高血糖素样肽-1产品要走到大约七百亿美元的自由现金流，需要非常长的时间。"}, {"start_sec": 2559, "type": "text", "speaker_id": "host1", "section_id": "s7", "zh": "可从发现到批准，淘汰率大约是百分之九十五，具体数字姑且不论。如果你能解决其中一小部分，价值就极大，现金流会非常可观。"}, {"start_sec": 2578, "type": "text", "speaker_id": "sri", "section_id": "s7", "zh": "是的，可你往往要花二十年，才知道自己是不是真的做到了这一点。"}, {"start_sec": 2581, "type": "text", "speaker_id": "sri", "section_id": "s8", "zh": "循环时间。这极大程度上是循环时间的问题。不过公司当然还是建成过的。它们是什么时候建成的？我们做的很多工作，就是去分析这件事。"}, {"start_sec": 2589, "type": "text", "speaker_id": "sri", "section_id": "s8", "zh": "公司怎样才能长期活下来？它们几乎总是要么做药，要么在工具空间里走横向。比如丹纳赫（Danaher），以及少数几家基本上把这个领域的仪器公司或软件公司都收入囊中的大公司。你沿着那条线横向走，做成一个集团。"}, {"start_sec": 2608, "type": "text", "speaker_id": "sri", "section_id": "s8", "zh": "要么就做药，因为药在某些方面像软件。"}, {"start_sec": 2613, "type": "text", "speaker_id": "sri", "section_id": "s8", "zh": "你做一次，复制非常便宜，知识产权也借用了这种逻辑。差别在于：大约九到十年后，它会消失、变成零。"}, {"start_sec": 2623, "type": "text", "speaker_id": "host1", "section_id": "s8", "zh": "而且还要花十年才能做成。"}, {"start_sec": 2626, "type": "text", "speaker_id": "sri", "section_id": "s8", "zh": "失败率还非常高，比——"}, {"start_sec": 2629, "type": "text", "speaker_id": "sri", "section_id": "s8", "zh": "——倒着把火箭着陆还糟。失败率比那更差。埃隆（Elon）也就失败过三次。"}, {"start_sec": 2639, "type": "text", "speaker_id": "sri", "section_id": "s8", "zh": "我这么讲的时候，自己都觉得有点像在做咨询汇报：我们一直在失败。这是第一点。第二点非常有意思，也是资本主义里精彩的一部分：有一整群深刻理解这个领域的投资者，也就是生物技术专项投资人，他们会以分散风险的方式为这些公司提供资金，既对冲大量失败，也享受药物作为自由现金流引擎的好处。"}, {"start_sec": 2674, "type": "text", "speaker_id": "sri", "section_id": "s8", "zh": "围绕药物发现的过程，已经形成一整套可以被资本化的经济结构，这也是美国最擅长做药的原因。当然有中美竞争，但整件事仍然依赖美国市场来驱动创新，因为我们为药付的钱最多。药物之所以被发明出来，就是因为美国人付得最多。整套资本主义系统，建立在药物带来的自由现金流上。要把一家做这件事的公司做成长期存活，挑战非常多。最大的一个是：如果你说自己已经解决了生物学风险，没人会相信你。人们最担心的是：你有没有为正确的疾病挑对靶点。在有人做出来之前，没人会信；而一旦有人做出来，中国、印度、美国和欧洲的整个制药部门都会全力扑上来。而且你猜怎么样——"}, {"start_sec": 2731, "type": "text", "speaker_id": "sri", "section_id": "s8", "zh": "他们很可能比你更擅长临床开发，更擅长商业化和医生网络，更擅长向广大人群做广告。而你必须在不到九年里把这一切都想明白。所以当然大家都选择卖掉。如果你明天就想推出一款肥胖药，开什么玩笑？你要去和坐在每间诊所里的大约两万五千名销售竞争。事情也许会因为直接面向消费者等方式而改变，或许那一套会被打破，但眼下就是这样：药企是分销，初创是创新，可分销在他们手里，最后拿走成果的往往还是药企。偶尔会有突破。那些突破通常发生在哪里？一是常常先出现在罕见病里的「疾病首创」；二是你有一个效应量极大的药，是患者来找你，而不是你去推销；再就是你能以别人做不到的方式，反复守住经济回报。比如再生元，他们有人源化小鼠抗体：独特之处是在相当程度上把小鼠的免疫系统人源化。"}, {"start_sec": 2818, "type": "text", "speaker_id": "sri", "section_id": "s8", "zh": "这样他们把抗原注射进小鼠后，就能非常快地生产高质量的人源抗体，而且可以一遍遍这样做。福泰其实是针对一个疾病做成了三款药，核心是纠正剂。纠正剂打破了小分子药物发现的很多规则。"}, {"start_sec": 2840, "type": "text", "speaker_id": "sri", "section_id": "s8", "zh": "所以极难重复。可今天福泰在囊性纤维化上拥有大约一百亿到一百二十亿美元的市场，完全是自己的，几乎没有竞争。这种事你在别处很少看到，正是因为它极难建成。他们为做成这些药走过很长的故事，现在则有大约一百亿美元的自由现金流去做许多别的事。就是这三件事，而且非常难找齐。"}, {"start_sec": 2863, "type": "text", "speaker_id": "sri", "section_id": "s8", "zh": "你需要这三件都有。还需要创始人。因为大多数生物技术公司其实是风险投资机构创办的，他们寻找的退出时间尺度不同。这是一个非常有用也很好的模式，我绝不是在贬低它。可你能数出多少家已经把药做到市场上的、由创始人驱动的生物技术和制药公司？我觉得差不多只剩再生元了。"}, {"start_sec": 2889, "type": "text", "speaker_id": "host1", "section_id": "s8", "zh": "你之前说你们做过分析，一开始走的是平台路径。能再多讲讲吗？"}, {"start_sec": 2899, "type": "text", "speaker_id": "sri", "section_id": "s8", "zh": "我们对化学生物学这个化学与生物学交界的机会很感兴趣。我们看过不少方向，比如G蛋白偶联受体是很多药的靶点，可我们反复撞上的问题是：就算成功了——"}, {"start_sec": 2913, "type": "text", "speaker_id": "sri", "section_id": "s8", "zh": "——我们的第一个靶点其实是在肥胖，而且是在后来那波胰高血糖素样肽-1出现之前。可就算成功了，有什么能阻止默沙东（Merck）直接复制我、再从我身边冲过去？他们以前在程序性死亡受体1（PD-1）上就这样做过。它曾是有史以来销售最高的药，直到今年才被肥胖类药物超过。我说的是可瑞达（Keytruda），可他们并不是第一个做成程序性死亡受体1药物的，先做出来的是百时美施贵宝（BMS）。默沙东只是在临床开发上非常猛，他们做得到，因为现金流极其充沛，可以同时铺开大量试验。"}, {"start_sec": 2948, "type": "text", "speaker_id": "sri", "section_id": "s8", "zh": "我找不到能保护自己、把一件事做成长期事业的办法。在那些情形里，我几乎只剩下把东西卖给更大的厂家，让对方拿出资源去赢商业竞赛。"}, {"start_sec": 2964, "type": "text", "speaker_id": "host1", "section_id": "s8", "zh": "那为什么不直接把资产卖掉？"}, {"start_sec": 2968, "type": "text", "speaker_id": "sri", "section_id": "s8", "zh": "可以卖，可公司的全部价值就是那项资产。现在有些人会把资产卖掉，再从后端把公司和平台分拆出去。这种情况是有的，整个初创社区在某种意义上就是这样：公司被买走，同一批团队再循环进下一家公司。本质差不多，只是人获得了流动性，而不是公司本身。对个人来说，这在某些方面其实更好。"}, {"start_sec": 2995, "type": "text", "speaker_id": "sri", "section_id": "s8", "zh": "优秀的生物技术投资机构，做的就是这件事。他们本质上就是那些「公司」，手里握着许多这样的赌注。"}, {"start_sec": 3004, "type": "text", "speaker_id": "host1", "section_id": "s8", "zh": "哦，这很像旗舰的商业模式。"}, {"start_sec": 3007, "type": "text", "speaker_id": "sri", "section_id": "s8", "zh": "对，或者第三岩石（Third Rock），以及许多生物技术投资机构。他们非常擅长：清楚知道每家药企两年后想买什么，也知道那些方向上的领军人物是谁，凭信誉把人挖过来，和学术社区的关系也很好。他们在把生物技术创新以这种方式带进来这件事上，比世界上任何地方都做得更好。可这也导致那种意义上的再生元不再出现：公司被卖掉，前端是这些人，后端是药企，游戏就是这样，而且很赚钱。"}, {"start_sec": 3055, "type": "text", "speaker_id": "sri", "section_id": "s8", "zh": "这为什么重要？我感兴趣的是建成一家我可以长期待下去、并为它建立文化的公司，而且如果把奥克坦特删掉，这件事就不会存在。"}, {"start_sec": 3066, "type": "text", "speaker_id": "host2", "section_id": "s8", "zh": "抱歉，你是说——"}, {"start_sec": 3069, "type": "text", "speaker_id": "sri", "section_id": "s8", "zh": "——如果删掉奥克坦特，不会有人做成这件事。"}, {"start_sec": 3072, "type": "text", "speaker_id": "host2", "section_id": "s8", "zh": "明白了。"}, {"start_sec": 3074, "type": "text", "speaker_id": "sri", "section_id": "s8", "zh": "我不想做我来自丘奇实验室就顺手能做的事。我本来也许可以去创办第35家基因编辑公司，或一家腺相关病毒衣壳工程公司。"}, {"start_sec": 3080, "type": "text", "speaker_id": "sri", "section_id": "s8", "zh": "我们蛋白工程也做得不错，本来也可以再做一家抗体公司。我觉得有些想法没被探索，是因为它们不是共识。现在去做一家人工智能加生物学的公司，显然是好主意，也会有巨大影响，也会出现赢家。可我不认为自己比运营那些公司的大多数人更聪明。我也许会走一条略有不同的路，可那件事本来就会发生。我喜欢做的，是那些若没有我们就不会发生的事。"}, {"start_sec": 3109, "type": "text", "speaker_id": "sri", "section_id": "s8", "zh": "我整个职业生涯都在找别人不想做的古怪问题，这也是我最享受的，因为我不是那种人。我有一位实验同桌是张锋，基因编辑的共同发明人之一，他工作时间长得惊人，也比我聪明得多。如果要和他正面竞争，我永远赢不了。我喜欢用不同的方式工作，做更冷门的事。这一直是我的倾向。我只是觉得这件事没人在做，化学生物学里这块古怪的部分很大程度上被忽略了。人们没有真正去想这些过程，以及它会变成什么样。我们做小分子纠正剂，大多数人不知道纠正剂是什么，连福泰的名字都几乎没听过。"}, {"start_sec": 3155, "type": "text", "speaker_id": "sri", "section_id": "s8", "zh": "那是一家市值约一千亿美元、已经治好囊性纤维化的公司。所以当别人都在赛跑时，我宁愿做这个，并使用所有人正在建设的工具。我完全不排斥用这些工具，我只是不擅长赛跑。"}, {"start_sec": 3170, "type": "text", "speaker_id": "host1", "section_id": "s8", "zh": "我很喜欢为这期节目做背景阅读，你们的平台让我非常着迷。那我们来谈谈平台，以及纠正剂。"}, {"start_sec": 3179, "type": "text", "speaker_id": "host2", "section_id": "s8", "zh": "抱歉，我还有一个追问。我们对经济学谈了很多，我很好奇这一点。"}, {"start_sec": 3186, "type": "text", "speaker_id": "host2", "section_id": "s8", "zh": "你说某件事有价值，我以为别人就会去做。所以我对你刚刚带出的张力很好奇：你既想做一件别人不会做、没有奥克坦特就不会存在的事，又谈到囊性纤维化，谈到大约一千亿美元的自由现金流。这在我听来几乎逻辑不一致。如果有价值，就会有人做。所以——"}, {"start_sec": 3209, "type": "text", "speaker_id": "sri", "section_id": "s8", "zh": "那绝对不是真的。"}, {"start_sec": 3212, "type": "text", "speaker_id": "host2", "section_id": "s8", "zh": "为什么不是？听起来好像——"}, {"start_sec": 3214, "type": "text", "speaker_id": "sri", "section_id": "s8", "zh": "百分之百不是。你对早期的开放人工智能（OpenAI）也可以说同样的话。我记得去拜访他们时，他们还坐在这边的「巧克力工厂」里。"}, {"start_sec": 3219, "type": "text", "speaker_id": "sri", "section_id": "s8", "zh": "那并不是一个酷的地方。一群人在写电子游戏的自动玩家。当时完全不像「这显然值得砸进一百亿、一千亿甚至万亿美元」的共识，可它显然是对的。"}, {"start_sec": 3232, "type": "text", "speaker_id": "sri", "section_id": "s8", "zh": "非共识的想法非常难，哪怕结果很大。再举纠正剂的例子：小分子去修复突变蛋白。如果我能修好肿瘤抑制蛋白p53（p53），价值显然极大，它是癌症里突变最多的基因。如果我能修好载脂蛋白E4（ApoE4）这种与阿尔茨海默病负担大体相关的突变，价值同样清楚。"}, {"start_sec": 3258, "type": "text", "speaker_id": "host2", "section_id": "s8", "zh": "我同意。也许问题不是「如果奥克坦特今天消失，会不会马上有人做」，而是最终似乎总会有人做。"}, {"start_sec": 3263, "type": "text", "speaker_id": "sri", "section_id": "s8", "zh": "我认为这些事情起步的方式，你在阿尔茨海默病上已经见过：我想解决阿尔茨海默病，这显然是一个非常令人兴奋的市场，谁都可以这么说。然后你会去问世界上最聪明的人，问所有教授，问这些年试过的所有公司：最好的路径是什么？于是大家就去做那个。"}, {"start_sec": 3286, "type": "text", "speaker_id": "host1", "section_id": "s8", "zh": "也就是共识路径。你的意思是，这里有太多一窝蜂扑上去的现象，太多共识。"}, {"start_sec": 3298, "type": "text", "speaker_id": "sri", "section_id": "s8", "zh": "所以你会看到三十五家公司一遍又一遍地扑向同一个靶点。因为「对这种模态来说最好的靶点显然是这个」，好，那我们就去做这个。"}, {"start_sec": 3306, "type": "text", "speaker_id": "host2", "section_id": "s8", "zh": "也许把我的问题换个说法：如果奥克坦特成功了，你相信会有许多跟随者。"}, {"start_sec": 3312, "type": "text", "speaker_id": "sri", "section_id": "s8", "zh": "会有。所以这就是我刚才说的第三点：你必须建成一件别人做不到的东西。"}, {"start_sec": 3317, "type": "text", "speaker_id": "host2", "section_id": "s8", "zh": "对，而且不是随随便便就能做成。纠正剂是那样吗？"}, {"start_sec": 3320, "type": "text", "speaker_id": "sri", "section_id": "s9", "zh": "这就回到我们之前聊过的播客「习得」（Acquired）。他们会讲到——"}, {"start_sec": 3325, "type": "text", "speaker_id": "sri", "section_id": "s9", "zh": "——汉密尔顿·赫尔默（Hamilton Helmer）的「七种力量」框架：哪些力量能带来长期超额回报。其中有市场力量。在制药里，最常见的几乎总是「被独占的资源」，也就是别人没法做的专利，事情通常就是这样运转。也有少数不像那样的东西。我在奥克坦特一直想做的，就是如何建成不只依赖被独占资源的那种力量。因为如果只剩专利，你又会回到应当把资产或公司卖掉的区间。我们做的很多事，我把它看成其中比较少见的一种，叫做过程力量。战略里还有别的形式，彼得·德鲁克（Peter Drucker）有一个著名的说法，叫做链式优势：做一系列单独看来都很难的事情，再把它们组合起来，以至于要做成奥克坦特所做的事，你必须把整个奥克坦特重建一遍。我可以告诉你，那真的很难，也需要很长时间，因为它是许多不同的事情。而且我要说清楚，这不必只是技术上的事情。"}, {"start_sec": 3394, "type": "text", "speaker_id": "sri", "section_id": "s9", "zh": "它其实也包括战略和商业。一个好例子是宜家（IKEA）。"}, {"start_sec": 3399, "type": "text", "speaker_id": "sri", "section_id": "s9", "zh": "宜家有很强的过程力量，因为设计师就是为扁平包装而设计的，仓库为扁平包装而建，直接面向消费者的方式也是为扁平包装而建。他们的一切，都围绕用这种方式把出色的产品交给顾客，而要重建这一切是很痛苦的。"}, {"start_sec": 3422, "type": "text", "speaker_id": "host2", "section_id": "s9", "zh": "我觉得挺有趣的，像大人的乐高。"}, {"start_sec": 3424, "type": "text", "speaker_id": "sri", "section_id": "s9", "zh": "对，直到你的手开始因为螺丝而酸痛。不过你明白我的意思。要建成宜家，你不能只说「我在扁平包装上做得更好」，那行不通，你取代不了它，必须把整个宜家重建一遍，而这是一套很难的过程。我们在奥克坦特建的很多东西，就是在朝这个方向走。是的，也许还有别的公司在做我们这种高通量化学平台，用不同的方式在做；可如果你不把它用到真正需要大量高通量化学的问题上，优势就没那么大，或者同样的能力可以在中国用别的方式建成，优势也不大。也有别的公司在细胞里做分子多重化，并把它用到蛋白疗法上，可蛋白疗法还有别的做法；如果你不像我们这样把它用到纠正剂上，你也不需要小分子这一头。诸如此类。要建成一家能把小分子纠正剂送到罕见病、乃至更复杂疾病上的一体化公司，你必须把整个奥克坦特重建一遍。"}, {"start_sec": 3480, "type": "text", "speaker_id": "host1", "section_id": "s9", "zh": "你是说，所有这些决定本身都很难？"}, {"start_sec": 3484, "type": "text", "speaker_id": "sri", "section_id": "s9", "zh": "基本上是。其实甚至不是「决定很难」。只是现在奥克坦特已经存在，也许有人会试图重建它，可你得把这么多东西一起重建，而且实际上会——"}, {"start_sec": 3494, "type": "text", "speaker_id": "sri", "section_id": "s9", "zh": "——掉进烟囱里。那些公司会做的是：我去雇一个自动化工程师，重建奥克坦特的自动化系统；再去雇一个世界级的化学家；然后这些人彼此不说话，这件事也不活在同一个人身上。我们常碰到这种情况：招来的人说，我想建立自己的自动化帝国。不对，我不在乎那个，我只想做成这一件事。或者我想雇一个机器学习工程师——"}, {"start_sec": 3516, "type": "text", "speaker_id": "sri", "section_id": "s9", "zh": "——对方说，我想发明新算法。我也不在乎，我只想把这款药做成。很多生物技术公司就是按这种烟囱建起来的：我有一个很厉害的机器学习的人，可在文化上要把这些合在一起非常难。这是我们实际经验里的情况。"}, {"start_sec": 3534, "type": "text", "speaker_id": "host1", "section_id": "s9", "zh": "这和智能体式人工智能里经常出现的主题很像：在我看来，你突然拥有了一个人的能力，这个人也许在很多不同事情上都只是中等，可那是同一个人，而这会改变单个人能做的事。"}, {"start_sec": 3557, "type": "text", "speaker_id": "sri", "section_id": "s9", "zh": "对这一点我非常看好。"}, {"start_sec": 3561, "type": "text", "speaker_id": "sri", "section_id": "s9", "zh": "奥克坦特做什么？奥克坦特做小分子纠正剂。我们觉得还能做别的，也在合作里做许多别的事，但作为一家生意，我们这样看自己：做纠正突变蛋白的分子。为什么做这个？因为生物学风险低。我们在治疗疾病的底层原因，应当能做成影响极大的疾病修饰药物。就我刚才提到的那些而言，我们的先导项目针对视紫红质相关的视网膜色素变性，目前几乎没有标准疗法，也就几乎没有商业竞争对手。这是大约十亿美元的市场，是一个「很大的罕见病」，而且我们相信别人没法用我们这种方式做纠正剂。所以平台要回答的是：我们如何用别人做不到的方式做成纠正剂，以及为什么我们能做成。首先是大量做实验的能力，我们做的这类实验叫做深度突变扫描。细节不充分展开，只需知道：在人细胞里，我们可以用这些分子多重化技术，做出该基因每一种可能的突变，并在多种检测上读出——比如蛋白的丰度、它在哪里、有没有到达正确位置、以及蛋白的功能。杀死一个蛋白功能的机制有很多，你如何治疗这种病，取决于这些突变的机制，以及走到你面前的那位患者。事先你并不知道。所以我们可以做出全面的图谱。我们对视紫红质基因就做了这件事。"}, {"start_sec": 3651, "type": "text", "speaker_id": "sri", "section_id": "s9", "zh": "我们看到，疾病负担其实大多由错误折叠和错误转运的变异引起。因为视杆细胞会大量生产视紫红质，大约每秒一千个分子。这些是眼睛里负责低光视觉的细胞。一旦突变，就会造成巨大压力，把视杆杀死。如果能挽救折叠，并让它转运到该去的地方，就可能恢复功能。"}, {"start_sec": 3676, "type": "text", "speaker_id": "host2", "section_id": "s9", "zh": "先停一下。你说「在细胞里」，这一点似乎非常关键。"}, {"start_sec": 3682, "type": "text", "speaker_id": "sri", "section_id": "s9", "zh": "是的，这和模型有关。蛋白的错误折叠很难用别的方式建模。突变蛋白在细胞里会被降解，所以你没法把它们纯化出来，再去做生化模型。"}, {"start_sec": 3695, "type": "text", "speaker_id": "sri", "section_id": "s9", "zh": "它们是未折叠的，没有结构。因此对这件事来说——"}, {"start_sec": 3699, "type": "text", "speaker_id": "host1", "section_id": "s9", "zh": "——也没有阿尔法折叠（AlphaFold）可用，对吗？你们的做法是：用深度突变扫描插入大批突变，放进细胞，再拿一批候选分子去应对这些错误折叠，然后读出什么有效。是这样吗？"}, {"start_sec": 3715, "type": "text", "speaker_id": "sri", "section_id": "s9", "zh": "对，没有阿尔法折叠能处理这种状态。与未折叠蛋白相互作用的过程，包括蛋白质量控制机器、内质网转运机器、翻译后修饰机器，涉及成百上千种相互协调的蛋白，一起应对这种未折叠蛋白带来的压力。你要做的，是造一个小分子，引导它走完这条路，让它正确折叠并到达正确位置。"}, {"start_sec": 3747, "type": "text", "speaker_id": "sri", "section_id": "s9", "zh": "过程的第一部分是：这是不是一个值得做的好靶点。我们用患者数据库去理解突变负担，以及错误折叠、错误转运的情况。然后跑基于细胞的检测，你会得到苗头。我们可以在一个大皿里做数百万次检测；在384孔板的单个孔里，大约能做一百次。我们会取其中一些突变，再加上一批对照。我们也会把囊性纤维化基因及其突变放进去，以确保自己不是在随机地打到所有东西。这些检测是可以被愚弄的，比如把所有东西的转录都抬高：组蛋白去乙酰化酶抑制剂会让转运检测亮起来，因为只要广泛增加转录，转运看起来就会上升，可它同时也会打开囊性纤维化跨膜转导调节因子（CFTR）。所以我们在这些单孔里内置了许多反检测，并能按这个规模去跑。然后做化合物筛选，就会得到苗头。纠正剂的苗头往往看起来是非常「油」的分子，因为它必须穿过多层油性膜，再去和油性的未折叠蛋白相互作用。这通常会让它成为一款很糟糕的药，而要把这个变成真正的药，过程非常痛苦。"}, {"start_sec": 3814, "type": "text", "speaker_id": "sri", "section_id": "s9", "zh": "这也是为什么福泰花了大约十五年，从苗头到先导筛了超过七万五千个化合物，才走到他们要的那种指标。这件事做了十年到十五年，很大程度上由囊性纤维化基金会资助，还有成百上千名化学家投入。为一个罕见病花了这么多钱，所以它是孤例，也是别人难以重复的原因。"}, {"start_sec": 3837, "type": "text", "speaker_id": "host1", "section_id": "s9", "zh": "补充一个背景：据我理解，一个完整的药物化学项目，往往大概只需一千——"}, {"start_sec": 3843, "type": "text", "speaker_id": "sri", "section_id": "s10", "zh": "——两千个，没错。而人工智能想做的，是把它变成十个、二十个。可在这类问题上，事情就是难。我们建成的，是拿到那些最初苗头的方法。办法有很多，我们都会用，行业里也相当标准，从发现化合物库一直到DNA编码化合物库（DEL）这类更高通量的找苗头方式。这些苗头往往不怎么好。于是我们把它们拆开，在亚微升级液滴里、在纳米尺度做化学反应，把它们多样化，一次大约五千到一万个化合物。就视紫红质这个项目而言，在苗头到先导阶段，我们连续一年、每周大约做出五千个，总共约二十五万个类似物。关键是它是迭代的：你每周都在从每一轮里学习。我们建成的系统，把化学、自动化和生物学合在一起，让我可以持续摇把。"}, {"start_sec": 3899, "type": "text", "speaker_id": "sri", "section_id": "s10", "zh": "到了今天，像我们的肿瘤抑制蛋白p53项目或其他项目，基本上是两三个人——一名生物学家和一名化学家——在跑这个项目，但他们坐在一个平台上，每周可以做一万到两万次实验，并且每一周都在学习，显然也大量使用机器学习。这就回到你刚才那一点，也是我非常兴奋的：这些都不是火箭科学，可一旦有了这套系统，我认为这里有一些智能体循环，能以别人做不到的方式跑起来。"}, {"start_sec": 3927, "type": "text", "speaker_id": "host1", "section_id": "s10", "zh": "你已经有了基础工具。"}, {"start_sec": 3928, "type": "text", "speaker_id": "sri", "section_id": "s10", "zh": "我有引擎。这台引擎我建了八年。谁想在这上面和我竞争，祝你好运，因为那真的很痛苦。你当然也可以去做，可你还必须选一个与之匹配的商业模式。我们选择以这种方式去做纠正剂，正是因为别人不容易知道该怎么把它们做成。"}, {"start_sec": 3949, "type": "text", "speaker_id": "host1", "section_id": "s10", "zh": "所以我猜，你们已经开始用智能体循环来做这件事了。"}, {"start_sec": 3954, "type": "text", "speaker_id": "sri", "section_id": "s10", "zh": "阶段是不一样的。公司前些年，是用机器学习工具从数据里学习、把模型做更好，那件事进展不错，科技生物这个圈子里大多数人也在这样做。第二阶段是过去一年：公司里几乎人人都成了软件工程师，这非常棒。他们自己在构建，我们内部甚至为每一台仪器做了应用商店，还有各种定制工具，非常酷，赋能非常强。我们很大一部分精力，是放在那两三个正在跑项目的人身上。"}, {"start_sec": 3986, "type": "text", "speaker_id": "sri", "section_id": "s10", "zh": "我们试图让他们、并摊到他们面前的，是他们能做的最好决策。不只是「下周该跑哪些最好的化合物」，还包括那些还没排到多参数优化名单最前面、但只要再改一两处就会是一颗好分子的化合物，我们想把这些也摊出来。再比如，我刚才只解释了一种测量，而一款药全程大约有五十到一百项检测，你有预算，要决定该把哪一些往上推。我们内部软件套件里还有第三块：这些可能是你下一步该测量的东西，因为如果这一个真有很好的溶解度分数，它在多参数优化里就会是一颗好分子。我们一直在做这些，对当前的项目也运作良好。我认为下一步，是把这些决策真正以智能体的方式跑起来，有点像安德烈·卡帕西（Andrej Karpathy）那种自动研究实验室，只不过对象是药物猎人。这和做一个会零样本吐出答案的基础模型不同，它针对的是药物猎捕的过程：我这里有三个系列、四条线索，这项检测说不通，和那项对不上，我该怎么想？要把这件事做成，需要大量工作。我们有一个比较大的想法：一个项目里正在发生的事情，要有一份项目档案、一份项目卷宗，它会非常庞大，既包括外部信息和外部竞争对手，也包括大量内部内容——我们有这三个系列，这里正在发生什么，项目预算是多少，每件事成本是多少。还有一个执行层，我认为公司里已经建了不少，因为压在项目上做这一切的只有几个人。中间那一层才是决策，会非常难。但我认为必须先把前两件建成。所以我们在做的，就是：项目档案是什么，执行层是什么；然后再有更宽的决策层。我也不确定大语言模型在那里是否真的有意思，可如果前两件能建成，我们就可以直接跑实验，拿它们和我们最好的药物猎人对打，并基本上为「这些东西会在哪里出错」建立起强化学习框架。因为这里延迟很长，不确定性很高，还有预算，里面的东西很多。"}, {"start_sec": 4128, "type": "text", "speaker_id": "host1", "section_id": "s10", "zh": "所以你认为必须做强化学习——"}, {"start_sec": 4132, "type": "text", "speaker_id": "host1", "section_id": "s10", "zh": "——训练，才能让它工作？因为这太专门了？"}, {"start_sec": 4136, "type": "text", "speaker_id": "sri", "section_id": "s10", "zh": "我不确定是不是「太专门」，因为我觉得它本质上就是全部工作。"}, {"start_sec": 4140, "type": "text", "speaker_id": "sri", "section_id": "s10", "zh": "只是每件专门的事情都不一样。我认为项目档案对每个问题都是专门的；执行层对每一家不同的初创也不一样，奥克坦特的执行层会不同于一家抗体设计公司。这些可以插拔替换。可决策层更像是科学方法，甚至不只是科学方法，而是人们在科学里实际做的科学过程：我在不断地下注。奥克坦特里的每一个人，都在不断地下注。"}, {"start_sec": 4171, "type": "text", "speaker_id": "sri", "section_id": "s10", "zh": "我相信大语言模型会擅长这个，但你确实需要把经验那一层建成，并且真正拥有大量循环。"}, {"start_sec": 4180, "type": "text", "speaker_id": "host1", "section_id": "s10", "zh": "你的直觉是为什么必须专门训练一个模型来做这件事，而不是直接利用克劳德（Claude）和其他人已经做的强化学习？"}, {"start_sec": 4189, "type": "text", "speaker_id": "sri", "section_id": "s10", "zh": "因为他们没有那么多循环。你在别的地方能做多少轮设计循环？我们一直在关注这件事。我在金科生物（Ginkgo Bioworks）的董事会里，那家公司曾和开放人工智能一起做过一个项目，试图在改进某些事情上做这一类工作。"}, {"start_sec": 4205, "type": "text", "speaker_id": "sri", "section_id": "s10", "zh": "大概是四个循环。那很酷，也很有意思，但我们会做大约五百次循环——也不会比这更多，因为还有别的约束。我这里说的只是平台循环。"}, {"start_sec": 4217, "type": "text", "speaker_id": "sri", "section_id": "s10", "zh": "是在同一时段里。我们为这样一组古怪的、真正需要大量迭代的问题建成了这台引擎，我觉得它就是一个很好的环境。也许别人也会做。而且你看，如果克劳德直接就能用，我们就用它。我们用克劳德，用开放人工智能，用光标（Cursor），什么都会用，也愿意付钱。我并不在乎用谁的。只是就我们目前观察，这些东西还做不好那一类决策。"}, {"start_sec": 4240, "type": "text", "speaker_id": "host1", "section_id": "s11", "zh": "我想听听开放吸收分布代谢排泄毒性（OpenADMET）。"}, {"start_sec": 4243, "type": "text", "speaker_id": "host1", "section_id": "s11", "zh": "我的一个高层理解是：你似乎在说，吸收分布代谢排泄毒性是你们做纠正剂时面临的问题里很大一块。"}, {"start_sec": 4252, "type": "text", "speaker_id": "sri", "section_id": "s11", "zh": "可以分几层说。我是理想主义者，也是教授，也是创业者。我们觉得奥克坦特的平台是最好的数据生产平台之一，能做的事情很多，也可以去做诱导邻近等其他类型的靶点。先说我们会做一些非营利的事，但也有更自私的理由。当你把分子带进临床，平台公司之所以难，还有一个原因：它几乎像引擎，或像工厂，有不同的工位，事情是一条线性的链。如果没有别的东西从这条工厂里过，就会有一堆人坐着没事干。我的早期发现团队、或者说早期平台团队，在我们要为一项试验花大约一亿美元的时候，他们干什么？你也不能用同样的方式把这件事一遍遍做下去，没人会给你那么多钱。所以我们试图做的，是在某些环节还有产能的时候，做一些能帮助整个领域的事。这对我的生意继续运转也有帮助，所以并不完全是利他，但里面确实有利他的一面。我们对这些机器学习、人工智能模型一直很感兴趣。你们节目里肯定请过很多客人，都会说我的模型最好，因为我们算法最好，或数据最好，能训练这些基础模型。我们作为这个领域相当大的软件采购方，也经常接到这类推介。那么该怎么判断？对蛋白质，我们知道原因：一是有一个叫做蛋白数据库（PDB）的库，大家为了发表论文会把结构存进去；二是后来有一场叫做关键评估蛋白质结构预测（CASP）的竞赛，大概是：你们这些要把结构放进蛋白数据库才能发论文的人，能不能在论文审稿期间先扣住一会儿，好让我们跑一场竞赛？我认为，正是这些盲测竞赛，或者说蛋白数据库加上盲测竞赛，才让我们知道何时迎来了阿尔法折叠时刻。它把所有人都震住了。"}, {"start_sec": 4384, "type": "text", "speaker_id": "sri", "section_id": "s11", "zh": "可在那之前大约十年，人们只是彼此略好一点，整个领域像一潭浅水。然后阿尔法折叠来了，那是一种新方法，把水面掀开了。我们之所以知道这一点——"}, {"start_sec": 4396, "type": "text", "speaker_id": "host1", "section_id": "s11", "zh": "——是因为你在测量。"}, {"start_sec": 4398, "type": "text", "speaker_id": "sri", "section_id": "s11", "zh": "——是因为我们有盲测竞赛，它设定了场地，也设定了——"}, {"start_sec": 4402, "type": "text", "speaker_id": "sri", "section_id": "s11", "zh": "——哪些问题是真正重要的、领域应该去攻的。它是一种非常强的方式，把一个社区动员起来：既弄清哪些问题重要，也用一种公平的方式评估谁真正在进步。非常有意思的是，这种东西在别处几乎不存在，几乎只存在于蛋白数据库这一侧。再说小分子安全性。很多人把小分子看成正在消失的旧模态，可直到今天，它仍是绝大多数药物。原因有几条，而且它们正变得更加重要。其中一条是：它们能到达你身体里每一个细胞里的每一种蛋白质，既有体内分布，也有全球范围的可及性。大约十年后，这些药基本上会变得非常便宜，地球上几乎每个人都可能获得小分子药物。蛋白质做不到，细胞疗法更做不到。也许在某个神奇的未来会改变，但小分子很容易按公斤级大规模生产。第三，它们能触及绝大多数永远不会到达细胞表面的靶点。所以它有用的理由很多。可困难在于：这些优点同时也是缺点。它能到达身体里每一个细胞、每一种蛋白质，于是就有你不知道的脱靶效应，并造成各种非常个体化、很难预测的安全性问题。第二，这是一个公地问题：没人愿意公开自己的安全性数据，或「不够安全」的数据。于是你得到的，大多是相当安全的药物数据，看不到所有失败，这对数据来说是一种逆向选择。而且若没有关于「正空间」和活性悬崖的数据，要去预测空白区域会非常难。要在非常高维的空间里预测一个流形，你需要边缘；而你几乎从来没有那种数据。第三，就算你有，每一项检测都像一件艺术品，跨检测去比较简直祝你好运。所以我们在开放吸收分布代谢排泄毒性里做的，是既然已经有了这台生产数据的引擎，能不能把现代技术栈带到小分子安全性数据集的生产上，用也能做高通量合成的平台去探索那些活性悬崖，并用盲测竞赛让领域知道谁比谁更好。这件事我们从去年开始做，有一些非常棒的支持者。它起步于阿帕（ARPA）的一笔资助，很快又有两个机构加入：盖茨基金会和阿斯特拉研究所（Astera Institute）。阿斯特拉很有意思，因为他们一直在推动把盲测竞赛作为一种新的科学组织方式。我们刚刚办了第一场开放吸收分布代谢排泄毒性活动，到目前为止大约做过两场竞赛：一场在十二月，一场仍在进行、大约一周后结束。我们会构建非常大的数据集，先给出训练集；再有一半测试集用于实时排行榜；另有一半完全盲测，用来决定最终排行。竞赛该怎么跑，以及训练和测试该怎么划分，我们都做得很认真，因为这是这个领域里很容易作弊的地方：口口声声说我的决定系数最好，其实是训练测试没划对。这些由一批非营利机构支持。我们想问的只是：小分子的阿尔法折叠时刻何时到来？因为一旦发生，会非常大。如果你能预测小分子安全性，小分子就会变得有点像抗体——抗体之所以出色，是因为它们往往是安全的，除非打到了靶上本身，而且药代动力学也可预测，你知道体内会有多少抗体。若我们能做到这一点，会非常了不起。我并不在乎这件事最后发生在谁手里。"}, {"start_sec": 4655, "type": "text", "speaker_id": "sri", "section_id": "s11", "zh": "我不需要拥有它。如果有人能做到，我很乐意付很多钱。只是大多数人做不到，我们离那一步也不近。那怎样才能靠近？不是靠新闻稿。所以当有人要我买他们的工具时，我会说：好，那就把它放下来，参加公开竞赛。"}, {"start_sec": 4672, "type": "text", "speaker_id": "sri", "section_id": "s11", "zh": "让我看见。可他们会说：我们不想。然后列出一千个不想的理由。那我就说：好，那我没有办法评估你的主张。"}, {"start_sec": 4681, "type": "text", "speaker_id": "host2", "section_id": "s11", "zh": "如果赢了，人们必须开源任何东西吗？赢了是不是只有炫耀的权利？"}, {"start_sec": 4687, "type": "text", "speaker_id": "sri", "section_id": "s11", "zh": "我们确实有一些赛道上的要求，比如要参加颁奖仪式之类，你需要提交一份模型报告。"}, {"start_sec": 4698, "type": "text", "speaker_id": "sri", "section_id": "s11", "zh": "报告要描述你的方法等等，但不必发布代码。我们还在考虑增加一个开源赛道，刚刚也为此开过会，想看看开源模型会走到哪里。我们希望更多靠激励而不是靠规则去做，部分是因为：很多主张是由世界上一些最强的机构提出的——"}, {"start_sec": 4718, "type": "text", "speaker_id": "sri", "section_id": "s11", "zh": "——而这些地方永远不会把他们的东西开源。我们只是想知道，我们和那些东西相比在哪里，开源和那些东西相比又在哪里。我得说，就目前竞赛结果来看，一切并没有那么分化。"}, {"start_sec": 4732, "type": "text", "speaker_id": "sri", "section_id": "s11", "zh": "不是说完全没有小改进，但有点像蛋白质折叠在阿尔法折叠出现之前的状态。"}, {"start_sec": 4740, "type": "text", "speaker_id": "sri", "section_id": "s11", "zh": "我们还没有看到「谷歌就是远超所有人」这种情况。当然他们也可能没参赛。其实可以匿名参赛。有意思的是，很多公司匿名进来，我们往往要等他们自己现身才知道是谁，而愿意现身的，通常是成绩看起来不错的时候。"}, {"start_sec": 4760, "type": "text", "speaker_id": "host1", "section_id": "s11", "zh": "允许这样做很有意思。按我的理解，像机器学习竞赛平台（Kaggle）和部分关键评估蛋白质结构预测竞赛并不允许盲交。有些初创之所以不参加，是因为几乎是个双输局面：你公开参赛，赢了还好，没赢就很难看；可一旦赢了，又可能被要求把模型开源，等于把竞争优势交出去。"}, {"start_sec": 4786, "type": "text", "speaker_id": "sri", "section_id": "s11", "zh": "我自己一生里一直是相当投入的开源开发者，这些年发起过不少开源项目，也把我们平台和许多技术开源过。作为开源开发者，我想知道：我做的这一切，是只落后竞争对手五年、十年，还是永远追不上？正在做开源的人不也想知道，自己到底是不是在建造了不起的东西？所以我的感觉是：我想知道我们和那些人相比处在哪里。我们鼓励大家来。如果东南亚某个不知名的人做出了能做成这一切的神奇神谕，我也想知道——那就意味着这样的东西存在，问题是可解的。而且你猜怎么样？"}, {"start_sec": 4834, "type": "text", "speaker_id": "sri", "section_id": "s11", "zh": "通常当问题被证明可解、人们也知道这一点之后，开源最多也就落后几年。"}, {"start_sec": 4841, "type": "text", "speaker_id": "host1", "section_id": "s11", "zh": "对。一旦知道问题可解，解决它就会容易得多。"}, {"start_sec": 4844, "type": "text", "speaker_id": "sri", "section_id": "s11", "zh": "第二，这是一个值得解决的问题。它是一个共同问题，不只是为了药：你吃的每一种食物，在体内也走同样的过程。我们正在解决的就是这类问题。第三，它不是无限的。大概有一百种、也许两百种蛋白质，若以错误的方式与它们相互作用，就会造成很大的毒性问题。这是一个可解的问题。这场竞赛其实只针对其中之一，叫做孕烷X受体（PXR）。"}, {"start_sec": 4877, "type": "text", "speaker_id": "sri", "section_id": "s11", "zh": "人们正在做，社区里也很酷。我们刚刚第一次把社区聚在一起。正在进行的这场竞赛有数百个参与者，已经有大约三百个组提交了模型。我们在资助申请书里写第一场竞赛时，期望大概是十支队伍。"}, {"start_sec": 4894, "type": "text", "speaker_id": "sri", "section_id": "s11", "zh": "第一场来了大约四百个独立组；第二场仍在进行，目前已经超过三百。社区为此感到兴奋，人们在这些事情上一起做科学的分量也很可观。实时排行榜有意思的地方在于：人们会在那一半实时排行榜上停留一两周，然后所有人都在问「你做了什么」，还有围绕它的即时通讯社群（Discord），非常令人兴奋。公司里的人也很高兴能支持这件事。需要说清楚：这不只是奥克坦特，加州大学旧金山分校（UCSF）也参与了，还有一个叫做开放分子软件基金会（Open Molecular Software Foundation）的组织。我们请来主持这件事的是帕特·沃尔特斯（Pat Walters），他是化学信息学和机器学习领域的传奇人物。对他来说，这差不多是做了一辈子的事，现在终于能赋能整个社区去做。团队合作得非常好，也非常兴奋，资助方也相信这个使命。能参与其中，是一件很酷的事。"}, {"start_sec": 4957, "type": "text", "speaker_id": "host2", "section_id": "s11", "zh": "再确认一下：是其他公司也在生产数据，还是只是在使用数据？"}, {"start_sec": 4961, "type": "text", "speaker_id": "sri", "section_id": "s11", "zh": "也有其他公司在贡献。其实第一场竞赛时，我们自己的数据还没建成，有一家叫扩张治疗（Expansion Therapeutics）的公司——我记不清确切时间点了——他们的项目和创始人非常兴奋，说我想支持这件事，我在这上面有非常多的数据。于是我们按「一个项目是怎样做成的」这种时间线把它发布出来：这里是大批早期化合物，这里是优化后的化合物，分三个阶段，大约涵盖十项不同的测量，他把整套都拿出来了。还有人主动来找我们做类似的事，因为正如你所知，失败率大约是百分之九十五。我们也做了更有针对性的竞赛，并建成了新的方法，例如能比过去更大规模地理解分子如何被分解。这一切都很令人兴奋，对社区也非常好。而这就是一个公地问题：如果我们做对了，每个人都会受益。"}, {"start_sec": 5018, "type": "text", "speaker_id": "host1", "section_id": "s12", "zh": "这听起来非常令人兴奋。我们有两个喜欢问的问题。第一个是：如果你能用一纸命令，为你自己或为整个行业解决一个瓶颈，那会是什么？"}, {"start_sec": 5034, "type": "text", "speaker_id": "sri", "section_id": "s12", "zh": "会是财务这一侧。我发过一条相关的帖子。我们谈药物成本，胰高血糖素样肽-1极大改善了人类健康，按理说它应当便宜到几乎可以免费、人人可及，我同意这一点。但我们也应当奖励那些做成它们的公司。打个比方：苹果的无线耳机（AirPods）大约二十多年前就上市了，直到今天，其销售量级仍可与过去五十年里最重要的药物处于同一水平；而那种药花了大约二十五年才做成，并将在大约两年内变得非常便宜。我们这个行业，我认为是对人类最重要的行业。我自己家里有过这样的经历，药物拯救过我的家人，也拯救过我女儿的生命。这件事极难，我只是希望我们能换一种看法。行业的口碑很差，可我遇见的人往往非常好，他们把一生花在这些事上。我曾在一次商务拓展会上提起：去年我女儿患了癌症，一场试验用药救了她的命，那款药的研发过程极为艰难。自动字幕里的药名听写含糊，把握不足，这里不敢擅自改成某个商品名。我后来读完了相关论文，在摩根大通（JPM）医疗大会上，恰好遇见了那篇论文的末位作者、艾伯维（AbbVie）的安迪·苏尔斯（Andy Souers）。我当时的反应是：天哪，几乎没人知道他的名字。这背后是数千人、多家公司。这样的故事，其实对每一种新药都成立。如果金钱意味着人类全部努力的应用及其结果，我们该如何更多地把它投向这件事？还有什么更值得花？第一，这是非常酷的科学，理解生物学本身就令人兴奋；第二，成功的后果如此惊人。可我们却把大量时间花在讨论「该去买来自中国的肽，因为我们不该为这些药付钱，这款能改变人生的药只该花一百美元」。我们还没有想明白经济学，也没有想明白它如何活在资本主义里。但我确实知道：更多的人类聪明才智应当被用在这项工作上，我们也应当庆祝它。我不知道这算不算一个瓶颈，但我希望能用一纸命令宣布：这种贬低到此结束，我们都——"}, {"start_sec": 5194, "type": "text", "speaker_id": "sri", "section_id": "s12", "zh": "——嘿，这件事一旦做成就是魔法，是极其酷的科学，也是世界上最神秘的事情之一。我们应该在人工智能接手之前把这个关于我们自己的谜解开，因为它们将来会有自己的谜。"}, {"start_sec": 5218, "type": "text", "speaker_id": "host1", "section_id": "s12", "zh": "我喜欢这个回答。另一个问题更实际，是行动号召：对听众而言，也许是我们在招聘，也许是希望你参与开发，或参加开放吸收分布代谢排泄毒性。你最想强调的行动号召是什么？"}, {"start_sec": 5225, "type": "text", "speaker_id": "sri", "section_id": "s12", "zh": "我现在对奥克坦特所处的位置非常兴奋，对我们将能解决、而我认为别人未必能做的那些问题也非常兴奋。公司里走过许多非常优秀的软件工程师和数据科学家。外面正在发生人工智能热潮，我们也鼓励人们去追逐它。我想做的是药。如果你想去做算法、去建人工智能基础设施，我会说：外面正是热潮，我可以帮你找一份工作，或者你自己去做一家公司。我们有过很多人去创业，比如光标的迈克尔，还有曾在我们这里的软件工程师尼古拉斯·拉鲁斯-斯通（Nicholas Larus-Stone），他创办了斯芬克斯（Sphinx），后来被实验室软件公司（Benchling）收购。我们支持这些，去追随你的梦想就好。我认为接下来一年里，不少在过去十年里追随那个梦、而且做得非常出色的人，会在接下来的一批上市之后，进入一种「后经济」的状态。"}, {"start_sec": 5283, "type": "text", "speaker_id": "sri", "section_id": "s12", "zh": "我们正在做一些非常酷的问题，尤其是如何驱动这些循环——工厂已经为这件事建成了。未来几年会有一套很酷的机会，去真正解决一个很难的问题，而我认为它是一个更普遍的问题：你如何解决那些延迟很长、需要大量迭代和下注的科学问题。如果有人对这个问题感兴趣，我很愿意聊聊。来社交网络上私信我吧。"}, {"start_sec": 5310, "type": "text", "speaker_id": "host1", "section_id": "s12", "zh": "非常感谢你抽出时间。周四早上好。"}, {"start_sec": 5314, "type": "text", "speaker_id": "sri", "section_id": "s12", "zh": "谢谢。我爱死早晨的播客了，以后大概只会做早晨的，因为会有咖啡因带来的那种兴奋。"}, {"start_sec": 5321, "type": "text", "speaker_id": "host2", "section_id": "s12", "zh": "是的，这次效果非常好。非常感谢你专程过桥来见我们。"}, {"start_sec": 5327, "type": "text", "speaker_id": "sri", "section_id": "s12", "zh": "谢谢你们。也谢谢。"}]}</script>
+<script>
+(function(){
+// Progressive enhancement only. Content is static HTML; every feature is isolated so one failure can't affect others.
+function safe(f){try{f()}catch(e){}}
+var doc=document,root=doc.documentElement,$=function(s){return doc.querySelector(s)},all=function(s){return Array.prototype.slice.call(doc.querySelectorAll(s))};
+function mq(q){try{return !!(window.matchMedia&&window.matchMedia(q).matches)}catch(e){return false}}
+var store={get:function(k){try{return window.localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{window.localStorage.setItem(k,v)}catch(e){}}};
+safe(function(){root.classList.add('js')});
+// theme
+safe(function(){
+ if(store.get('tp-theme')==='light')root.classList.add('light');
+ $('#theme').onclick=function(){var l=root.classList.toggle('light');store.set('tp-theme',l?'light':'dark')}});
+safe(function(){$('#spk').onchange=function(e){var v=e.target.value;
+ all('.turn').forEach(function(t){t.classList.toggle('hide',!!v&&t.getAttribute('data-spk')!==v)});all('.marker-line').forEach(function(a){a.classList.toggle('hide',!!v)})}});
+// progress, back-to-top
+safe(function(){p=$('#prog'),top=$('#top');
+ function onS(){safe(function(){var st=window.pageYOffset||root.scrollTop,mh=root.scrollHeight-window.innerHeight;p.style.width=(mh>0?st/mh*100:0)+'%';top.classList.toggle('on',st>600);})}
+ window.addEventListener('scroll',onS);onS();top.onclick=function(){try{window.scrollTo(0,0)}catch(e){}}});
+// search
+safe(function(){var M=doc.querySelector('.wrap'),marks=[],cur=-1,cnt=$('#cnt'),q=$('#q'),tm;
+ function clear(){marks.forEach(function(m){var t=doc.createTextNode(m.textContent),pa=m.parentNode;pa.replaceChild(t,m);pa.normalize()});marks=[];cur=-1}
+ function go(d){if(!marks.length)return;if(cur>=0)marks[cur].classList.remove('cur');cur=(cur+d+marks.length)%marks.length;var m=marks[cur];m.classList.add('cur');
+  try{m.scrollIntoView({block:'center'})}catch(e){m.scrollIntoView()}cnt.textContent=(cur+1)+'/'+marks.length}
+ function run(){safe(function(){clear();var s=q.value.trim();if(!s){cnt.textContent='';return}
+  var sl=s.toLowerCase(),w=doc.createTreeWalker(M,NodeFilter.SHOW_TEXT,null,false),ns=[];while(w.nextNode())ns.push(w.currentNode);
+  ns.forEach(function(n){var t=n.nodeValue,tl=t.toLowerCase(),i=tl.indexOf(sl);if(i<0)return;var fr=doc.createDocumentFragment(),j=0;
+   while(i>=0){fr.appendChild(doc.createTextNode(t.slice(j,i)));var m=doc.createElement('mark');m.textContent=t.slice(i,i+s.length);fr.appendChild(m);marks.push(m);j=i+s.length;i=tl.indexOf(sl,j)}
+   fr.appendChild(doc.createTextNode(t.slice(j)));n.parentNode.replaceChild(fr,n)});
+  cnt.textContent=marks.length?'':'无结果';go(1)})}
+ q.oninput=function(){clearTimeout(tm);tm=setTimeout(run,200)};
+ q.onkeydown=function(e){if(e.key==='Enter')go(e.shiftKey?-1:1)};$('#next').onclick=function(){go(1)};$('#prev').onclick=function(){go(-1)}});
+})();
+</script></body></html>

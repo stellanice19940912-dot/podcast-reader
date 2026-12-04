@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>OpenAI一年花掉450亿美元、融资碰壁｜a16z瞄准200亿美元新基金</title>
+<style>
+:root{--bg:#0c0a09;--bg-card:#1c1917;--text:#f5f5f4;--text-muted:#a8a29e;--border:#292524;--link:#60a5fa;--tag-bg:#44403c;--tag-text:#d6d3d1;--hl:#854d0e;--shadow:0 1px 2px rgba(0,0,0,.35);--radius:12px;--max:760px}
+html.light{--bg:#f7f5f2;--bg-card:#fff;--text:#1c1917;--text-muted:#78716c;--border:#e7e5e4;--link:#2563eb;--tag-bg:#e7e5e4;--tag-text:#57534e;--hl:#fde68a;--shadow:0 1px 2px rgba(28,25,23,.04)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.8;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:var(--link)}
+.wrap{max-width:var(--max);margin:0 auto;padding:28px 20px 80px}
+header.hero,.card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:28px 24px 22px;box-shadow:var(--shadow);margin-bottom:22px}
+.card{padding:18px 24px}
+.eyebrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.pill{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--tag-bg);color:var(--tag-text);font-weight:500}
+.pill.accent{background:#172554;color:#93c5fd}html.light .pill.accent{background:#eff6ff;color:#2563eb}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 14px;font-weight:700}
+.sub{color:var(--text-muted);font-size:.95rem;margin:0 0 8px}
+.yt-link{word-break:break-all;text-decoration:none;border-bottom:1px solid var(--link)}
+details.meta{margin-top:16px;border-top:1px solid var(--border);padding-top:12px}
+details summary{cursor:pointer;color:var(--text-muted);font-size:.9rem;user-select:none;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▸ ";display:inline-block;transition:transform .15s}
+details[open]>summary::before{transform:rotate(90deg)}
+.meta-grid{display:grid;gap:8px;margin:12px 0 0}
+.meta-row{display:grid;grid-template-columns:88px 1fr;gap:8px;font-size:.88rem}.meta-row dt{color:var(--text-muted)}.meta-row dd{margin:0}
+.intro h3{font-size:.85rem;color:var(--text-muted);margin:14px 0 4px;font-weight:600}.intro h3:first-child{margin-top:0}.intro p{margin:0}.intro ul{margin:0;padding-left:1.2em}
+.verdict{border-left:3px solid var(--link);padding-left:12px}
+.t{color:var(--text-muted);font-variant-numeric:tabular-nums;font-weight:400;font-size:.85em;margin-right:8px}
+.legend{display:flex;flex-wrap:wrap;gap:10px 16px;margin:0 0 22px;padding:0 4px;font-size:13px;color:var(--text-muted)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.legend em{font-style:normal;font-size:11px;margin-left:4px;opacity:.7}
+main.transcript{display:flex;flex-direction:column;gap:14px}
+.turn{display:grid;grid-template-columns:116px 1fr;gap:12px;align-items:start}
+.transcript.plain .turn,.turn.plain{display:block;grid-template-columns:none}
+.transcript.plain .label,.turn.plain .label{display:none}
+.transcript.plain .content,.turn.plain .content{padding:14px 18px;border-radius:12px;background:var(--cbg,rgba(255,255,255,.04));border-left:3px solid var(--c,#3b6ea5)}
+.transcript.plain .content p{margin:0 0 .85em}.transcript.plain .content p:last-child{margin-bottom:0}
+.label{padding-top:10px}
+.badge{display:inline-block;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:8px;white-space:nowrap;max-width:112px;overflow:hidden;text-overflow:ellipsis;background:var(--cbg);color:var(--c)}
+html.light .badge{background:var(--cbgl)}
+.content{background:var(--bg-card);border:1px solid var(--border);border-left:4px solid var(--c);border-radius:var(--radius);padding:14px 18px;box-shadow:var(--shadow);min-width:0}
+.content p{margin:0 0 .85em}.content p:last-child{margin-bottom:0}
+.tag{display:inline-block;font-size:11.5px;line-height:1.4;padding:1px 7px;margin:0 2px;border-radius:6px;background:var(--tag-bg);color:var(--tag-text);font-weight:500;vertical-align:1px}
+.marker-line{text-align:center;padding:4px 0}.marker-line .tag{font-size:12px;opacity:.85}
+footer.note{margin-top:36px;padding-top:16px;border-top:1px solid var(--border);color:var(--text-muted);font-size:.85rem;text-align:center}
+#prog{position:fixed;top:0;left:0;height:3px;background:var(--link);width:0;z-index:50}
+#bar{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--border);display:none;gap:8px;align-items:center;padding:8px 16px;flex-wrap:wrap}html.js #bar{display:flex}
+#bar input,#bar select,button{font:inherit;font-size:13px;padding:4px 10px;border:1px solid var(--border);border-radius:6px;background:var(--bg-card);color:var(--text)}
+button{cursor:pointer}#bar .sp{flex:1}#cnt{font-size:12px;color:var(--text-muted)}
+mark{background:var(--hl);color:inherit;border-radius:2px}mark.cur{outline:2px solid var(--link)}
+.hide{display:none!important}
+#top{position:fixed;right:20px;bottom:24px;width:42px;height:42px;border-radius:50%;display:none}html.js #top.on{display:block}
+@media(max-width:560px){.turn{grid-template-columns:1fr;gap:6px}.label{padding-top:0}.wrap{padding:20px 12px 60px}header.hero{padding:20px 16px}}
+
+
+/* two-layer: summaries → body */
+.summaries{margin:0 0 28px}
+.sum-head{margin:0 0 14px}
+.sum-head h2{font-size:1.15rem;margin:0 0 4px;font-weight:700}
+.sum-hint{margin:0;color:var(--text-muted);font-size:.88rem}
+.sum-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:none}
+.sum-item{margin:0}
+.sum-card{display:block;text-decoration:none;color:inherit;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow);transition:border-color .15s,box-shadow .15s}
+.sum-card:hover{border-color:var(--link);box-shadow:0 0 0 1px var(--link)}
+.sum-top{display:flex;align-items:baseline;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.sum-num{flex:0 0 auto;width:1.6em;height:1.6em;border-radius:50%;background:var(--link);color:#fff;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.sum-title{font-weight:700;font-size:1.02rem;flex:1;min-width:0}
+.sum-go{font-size:12px;color:var(--link);white-space:nowrap;font-weight:500}
+.sum-body{margin:0 0 .7em;color:var(--text);font-size:.95rem;line-height:1.75}
+.sum-body:last-child{margin-bottom:0}
+.body-div{margin:28px 0 12px;padding-top:18px;border-top:1px solid var(--border)}
+.body-h{font-size:1.15rem;margin:0;font-weight:700}
+.body-sec{margin:0 0 22px;scroll-margin-top:56px}
+.body-sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 10px;flex-wrap:wrap}
+.body-sec-head h3{font-size:1.05rem;margin:0;font-weight:700}
+.back-sum{font-size:12px;color:var(--link);text-decoration:none;white-space:nowrap}
+.back-sum:hover{text-decoration:underline}
+
+/* per-speaker colors */
+.spk-0{--c:#3b6ea5;--cbg:#25313f;--cbgl:#e7eef4}
+.spk-1{--c:#c0663a;--cbg:#4a2f21;--cbgl:#f7ede7}
+.spk-2{--c:#4c8c5a;--cbg:#29392a;--cbgl:#eaf1eb}
+.spk-x{--c:#78716c;--cbg:#36322f;--cbgl:#efeeed}
+</style></head><body>
+<div id="prog"></div>
+<div id="bar"><input id="q" type="search" placeholder="搜索全文…" size="14"><button id="prev" type="button">↑</button><button id="next" type="button">↓</button><span id="cnt"></span>
+<select id="spk"><option value="">全部发言人</option><option value="harry">哈里·斯特宾斯（Harry Stebbings）</option><option value="jason">杰森·莱姆金（Jason Lemkin）</option><option value="rory">罗里·奥德里斯科尔（Rory O&#x27;Driscoll）</option></select><span class="sp"></span><button id="theme" type="button" title="切换明暗">🌓</button></div>
+<div class="wrap">
+<header class="hero">
+<div class="eyebrow"><span class="pill accent">20VC with Harry Stebbings</span><span class="pill">2026-12-03T15:00:31+00:00</span></div>
+<h1>OpenAI一年花掉450亿美元、融资碰壁｜a16z瞄准200亿美元新基金</h1>
+<p class="sub">嘉宾：杰森·莱姆金（Jason Lemkin）、罗里·奥德里斯科尔（Rory O&#x27;Driscoll） · 约 68 分钟（4057 秒）</p>
+<p class="sub">链接：<a class="yt-link" href="https://www.youtube.com/watch?v=fhVLtBTbe9A" target="_blank" rel="noopener">https://www.youtube.com/watch?v=fhVLtBTbe9A</a></p>
+<details class="meta"><summary>元信息 / 字幕说明</summary><dl class="meta-grid"><div class="meta-row"><dt>节目</dt><dd>20VC with Harry Stebbings</dd></div><div class="meta-row"><dt>发布时间</dt><dd>2026-12-03T15:00:31+00:00</dd></div><div class="meta-row"><dt>时长</dt><dd>约 68 分钟（4057 秒）</dd></div><div class="meta-row"><dt>字幕来源</dt><dd>yt-dlp-auto（自动字幕 en-orig）</dd></div><div class="meta-row"><dt>视频 ID</dt><dd>fhVLtBTbe9A</dd></div></dl></details></header>
+<section class="card intro">
+<h3>一句话概述</h3><p>20VC 的哈里·斯特宾斯（Harry Stebbings）请回杰森·莱姆金（Jason Lemkin）和罗里·奥德里斯科尔（Rory O&#x27;Driscoll），用约一小时八分钟讨论这一周最吵的几件事：利奥波德·阿申布伦纳（Leopold Aschenbrenner）那封167页的信、OpenAI 按1.25万亿美元估值融资200亿美元为何碰壁、投资委员会里斯特莱普（Stripe）对十一实验室（ElevenLabs）、安德森·霍维茨（Andreessen Horowitz）瞄准200亿美元新基金，以及扎皮尔（Zapier）在人工智能里的重新创立。罗里把这封信看成四千名对冲基金经理里一次极其成功的议程设定，但不买「明年两家基础模型合计年化收入到9000亿甚至一万亿、远高于约3000亿共识」的推演；杰森则站在重度用户和仿生工程师一边，认为如果这些人的代币开支再翻两到五倍，利奥的估计就说得通。三人认为OpenAI 会被公开市场接住并折价交易，安索皮克（Anthropic）在增长、盈利和账上现金上已经领先；边际上更想押十一实验室而不是斯特莱普；作为有限合伙人会选安德森而不是科斯拉（Khosla），因为要的是每笔交易里的「预先考虑」。结尾处杰森说，2027年再宣布重新创立公司已经晚了，Intercom 的芬（Finn）早在2024年就动手了。</p>
+<h3>核心要点</h3><ul><li>利奥波德那封167页的信几乎人人都收到了PDF：他告诉「情境觉察」大使，第三季度扣除费用后亏了65%（罗里后来说一个季度掉了67%），因七月一批押注炸掉，但称今天的机会是基金有史以来最高的潜在回报。罗里把它视为出色营销和智识议程设定，并读完全文；内容从敏锐洞察排到他不信的部分。杰森觉得这很表演，像当年八百页的有限合伙人长信，目的包括防止波动期撤资，并认为「特斯拉和赛富时将死」偏戏剧化。罗里把它分成三桶：前0.1%的人工智能细思、前10%的对冲基金功课（包括对SK海力士的供应链尽调并赚到大钱），以及最后几章里黄金、房地产、英伟达归零和小行星采矿这类他建议直接忽略的内容。若按2024年《情境觉察》交易，即便经历回撤也还有四五倍；第二季度涨了230%，整体曾有四倍半。</li><li>利奥的核心推演是：模型能力按伊波克（Epoch）等基准明年会加速变好，甚至有递归自我改进的淡淡暗示，因此他不相信分析师的收入下滑预测。若能力和收入的相关性保持，两家基础模型公司合计年化收入约9000亿美元，对比约3000亿的共识，他甚至抛出过年底合计一万亿。OpenAI 已公开说到明年年底1000亿，安索皮克方面暗示过2000亿到2500亿。通往9000亿有两条路：广泛采用，或五万、十万名拥有巨额代币预算的重度用户。罗里因编程之外的企业采用偏慢而不买明年一万亿，但也承认安索皮克在碰到10亿的前十二个月，自己只预测过5亿。杰森相信重度用户开支可再增两到五倍：赛富时传出非技术和销售每月限额100美元、工程和产品约1000美元；能创造回报的人每月花两三万、四万美元说得通；若智能体集群把二十到四十分钟的活压缩到两分钟，他愿意花十倍的钱，小机构也可再多花100万。若这些加总得上利奥的估计，杰森全押。</li><li>OpenAI 据说按1.25万亿美元估值融资200亿美元，并不顺利。罗里指出对手安索皮克规模更大、增长更快、已经盈利且已上市，估值大约1.4万亿；OpenAI 第三季度末账上有1000亿美元，但今年亏损从原计划收窄到两百多亿，变成了450亿，为了竞争而打价格战。杰森说他们把阿斯特拉价格砍到比Opus便宜20%，谷歌也对霓虹在OpenRouter上跟降，价格战赢了份额、烧穿了亏损，作为对标这公司大概值8000亿到9000亿。十二个月后的共识是：OpenAI 会上市，相对当时市值折价30%到40%，并需要1000亿或2000亿美元；私募资金池并非无限，萨姆已跑遍主权财富基金并回头找过黄仁勋。安索皮克账上现金约2000亿美元，大概仅次于伯克希尔·哈撒韦。罗里给出两位数概率：上市后十八到二十四个月内，萨姆可能不再担任首席执行官；杰森认为格雷格·布罗克曼已被往前推，也许是一次试点，萨姆大约四十岁，当初非营利、甚至没拿股权，把位置交给下一个人并不丢脸。</li><li>投资委员会里，斯特莱普估值2000亿，十一实验室330亿。杰森在边际上押十一实验室：这是地球上最进取的团队之一，销售驱动，想做语音和通信智能体里的DoorDash；智能体开工前已选好供应商，请不去吃饭、也骗不走，六十秒就能接上，不会主动切换，先发优势更薄但真实。哈里用杰森大约六个月前「商品化、替代之年」的判断来反问。上周押过的塞拉，联合创始人克莱在哈里节目里称十一实验室是头号对手；罗里认为眼下塞拉的语音收入哈里猜大约10%，两者模态仍分开，明年会更直接竞争。两家估值都在300亿出头，委员会可以两家都做，杰森觉得都有十倍空间。拉远看，斯特莱普2021年1000亿、2022年500亿、现在2000亿，五年约两倍，增速在15%到35%之间；十一实验室过去六个月就是两到三倍，2024年底约20亿，两年十倍以上。罗里说：二十岁会百分之百押十一实验室，八十二岁则大约70%斯特莱普、30%十一实验室。</li><li>哈里曾因「高持股」原则，拒绝在约1亿估值上只投十一实验室25万美元。罗里和杰森都认为他该做：这是进门的一只脚，若一路跟投，现在可能已到500万到1500万美元；要把旧的15%持股模型砍掉三分之二，争取7.5%，5%也得忍。安德森据说在为新基金募200亿美元，一年前刚募过150亿；科斯拉有一只65亿的新基金。塞拉在融15亿，十一实验室或融10亿，科斯拉那只听起来偏紧。200亿做100笔，平均每笔2亿，且是在一年里，但罗里说「平均支票」对超级平台毫无意义：真正要同时写下大量一千万、两千万，以及在安索皮克和OpenAI里放进20亿，跨三到四个数量级，彼得·蒂尔精于此道。要拿下五亿到十亿的成长轮，需要两三亿美元的支票，因而需要二十亿到四十亿的基金；Scale并不打算变成那样的平台。作为有限合伙人，杰森百分之百选安德森而不是科斯拉，要的是每笔交易里的预先考虑；罗里不太情愿地同意，安德森已超越最初两人，建成一台能让马丁·卡萨多这类人自立名声的机器，甚至是少数有朝一日能令人信服地上市的风投之一。红杉、安德森和YC的品牌对创始人而言处在历史最高点；安德森已解散人才团队，创始人要的是尽快把普拉达包式的品牌放进股东名单。</li><li>杰森认为，对还没有全部答案的创始人，YC作为缺口解决者比以往更强，像劳力士一样可以既量大又被向往；两名已经在和投资人拉网络的OpenAI研究者，不需要YC也能拿5000万美元种子轮。罗里记得洛瓦布勒那一批曾被说没东西，后来杀了出来；每个季度约一百家公司，有一两家惊人结果就够。YC是各地本地种子基金的敌人；在斯坦福、麻省理工，退学创业是默认选项，失败后还可以去Meta工作。哈里对比英国和北安普敦：那里创办公司不是确定的路。YC第一张支票约70万美元，演示日通常还能再拼约50万，交出大约8%的公司。扎皮尔方面，杰森用了十年后终于关掉：智能体经MCP和接口直连，上周他们的核心智能体用十五分钟自己建完最后一个Zap。韦德在重新创立，并带着能量留在局里；对比豪伊把艾尔泰布尔卖给本丁斯普恩斯，再加二次出售约2亿、另拿四五千万，转去做HyperAgent并裁员80%。扎皮尔主要是简易协议，贝瑟默等二次份额相对局面微不足道，因而有自由忍受收入下滑再做一遍；但杰森认为2021年高峰本该有人用20亿美元买走它，有时约束比自由更好。他认为2027年再宣布重新创立已经晚了，欧文带领Intercom和芬在2024年就动手；不能因为2024年没做，就在2026年补课。有高兴的存量用户，什么时候都不算太晚，但那只会换来轻轻一声鼓掌；裁员本身除了延长现金，并不算数。</li></ul>
+<h3>值得看 / 可跳过</h3><p class="verdict">值得看：关心人工智能基础模型估值、私募融资能否走通、超级风投平台和有限合伙人该把钱放哪，以及无代码、SaaS公司如何被智能体改写的人，会在约一小时八分钟里听到大量具体数字、对比和来回交锋。可跳过：完全不关心私营市场定价或风险投资机构竞争，只想听单一创始人故事的人——本集是三人小组讨论，信息密度高，没有赞助口播，但也没有一条可以单独当教程的行动清单。</p>
+<h3>适合人群</h3><p>听20VC、关注OpenAI与安索皮克竞争、十一实验室和斯特莱普、a16z与科斯拉新基金，或正在考虑「重新创立」自己公司的创始人、投资人和有限合伙人。</p>
+</section>
+<nav class="summaries" id="summaries">
+<div class="sum-head"><h2>逐段总结</h2><p class="sum-hint">点某一段可跳到下方对应原文</p></div>
+<ol class="sum-list">
+<li class="sum-item">
+<a class="sum-card" href="#sec-s01">
+<div class="sum-top"><span class="sum-num">1</span><span class="sum-title">开场预告，以及利奥波德那封刷屏的信首先是营销</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">片头先抛出后面才会展开的金句：杰森会把有限合伙人的钱投给安德森，连问都不用问；罗里说他们大概是少数能令人信服地上市的风投之一；哈里预告本集将谈利奥波德·阿申布伦纳刷爆互联网的信、斯特莱普对十一实验室，以及安德森和科斯拉的超大新基金；杰森则对「重新创立公司」泼冷水，觉得大多数人撑不过去。正式开场哈里欢迎罗里回来，并给出这封信的关键背景：利奥波德告诉「情境觉察」大使，第三季度扣除费用后亏了65%，因为七月里一批押注炸掉，但同时声称今天的机会是基金有史以来最高的潜在回报。罗里认为最重要的事实是几乎人人都收到了这封信：在大约四千名对冲基金经理里，他认识的人至少都扫过那份167页的PDF，而他本人读完了全文；在讨论对错之前，利奥波德已经把自己立成人工智能议程的设定者，这是极好的产品营销。杰森则想起自己当年做有限合伙人时收到的八百页长信，现在至少可以让克劳德代读；他觉得这很表演，大型风投也会写「我多么聪明」的版本，目的包括防止波动期撤资，并认为「特斯拉和赛富时将死」即便可能说中，也偏戏剧化。哈里自嘲自己也住在玻璃房子里；杰森补了一句：当信里具体谈安索皮克和OpenAI的近端方向时，作者是充分知情、人脉极深的。哈里于是转问罗里：哪些地方真正逼人检视先验判断。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s02">
+<div class="sum-top"><span class="sum-num">2</span><span class="sum-title">模型能力加速，能否把基础模型收入推到万亿？</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">罗里转述利奥波德的核心图表：基础模型收入大致跟着模型有效性走，对照伊波克一类基准，他们预期明年能力会加速变好，甚至带一点递归自我改进的暗示；可明年偏偏是分析师预测收入大幅下滑的一年。因此利奥波德不相信那些预测，并抛出两家基础模型公司到明年年底合计年化收入一万亿美元的说法；若能力与收入的相关性保持，合计年化约9000亿，对比约3000亿的共识。哈里对账：OpenAI已公开说到明年年底1000亿，安索皮克只暗示过2000亿到2500亿。罗里本人强烈不同意明年出现一万亿，理由是编程之外的企业采用偏慢，但承认过去三四年「收入跟着性能走」的历史站在对方一边，而且即便错一半也仍高于当前预测；通往9000亿的另一条路，是五万、十万名拥有巨额代币预算的重度用户。他也指出这并不只是无知：安索皮克碰到10亿的前十二个月，自己只预测过5亿。杰森相信重度用户开支可再增两到五倍——赛富时传出非技术和销售每月限额100美元、工程和产品约1000美元，能创造回报的人每月花两三万、四万美元说得通；若智能体集群把二十到四十分钟的活压缩到两分钟，他愿意花十倍的钱，小机构也可再多花100万，若这些加总得上估计他就全押。罗里把信分成三桶：前0.1%的细思、前10%的基金管理人功课（包括对SK海力士的供应链尽调并赚到大钱），以及最后几章里黄金、房地产、英伟达归零和小行星采矿这类他建议忽略的内容；若按2024年《情境觉察》交易，即便回撤也还有四五倍，第二季度曾涨230%，整体有过四倍半，第三季度则掉了67%。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s03">
+<div class="sum-top"><span class="sum-num">3</span><span class="sum-title">OpenAI 按1.25万亿估值融资200亿：能否做成，又会否上市？</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">哈里转到OpenAI正在市场上融资：据说按1.25万亿美元定价融资200亿美元，而且没有想象中容易。罗里说他们总得融到一些，但对手安索皮克规模更大、增长更快、已经盈利且已上市，估值大约1.4万亿；价格能出清市场，在1.2万亿以下总有一个价能融到1亿美元，他们只是不想那么做。第三季度末账上有1000亿美元，可今年亏损从原计划收窄到两百多亿变成了450亿，因为要打价格战；杰森解释他们把阿斯特拉砍到比Opus便宜20%，谷歌也对霓虹在OpenRouter上跟降，价格战赢了份额、烧穿了亏损，作为对标这公司大概值8000亿到9000亿。罗里六到九个月前就指出，战略优势已让给定价的一方，OpenAI成了价格接受者。看十二个月后，三人的共识是OpenAI会上市，相对当时市值折价30%到40%，并需要1000亿或2000亿美元；安索皮克十一月增长据说超过10%，且账上现金约2000亿美元，大概仅次于伯克希尔·哈撒韦，说明私募市场已经超载。杰森提醒资金池不是无限的，萨姆·奥尔特曼已跑遍主权财富基金并回头找过黄仁勋。罗里给出两位数概率：上市后十八到二十四个月内萨姆可能不再担任首席执行官；杰森认为格雷格·布罗克曼已被往前推，也许是一次试点，萨姆大约四十岁，当初非营利、甚至没拿股权，把位置交给下一个人并不丢脸。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s04">
+<div class="sum-top"><span class="sum-num">4</span><span class="sum-title">投资委员会：斯特莱普2000亿，还是十一实验室330亿？</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">哈里宣布投资委员会开场：一边是估值2000亿美元的斯特莱普，一边是330亿美元的十一实验室。杰森承认很难，但边际上选十一实验室——他的尽调认为这是地球上最进取的团队之一，销售驱动，想拿下语音和连接里的一切，要押语音和通信智能体里的DoorDash；斯特莱普已是人工智能受益者、迎来第三波动能，但没有那么彻底的进取，他站创始人马蒂的团队，并不认为斯特莱普会让他们亏钱。哈里用杰森约六个月前「今年是商品化和替代之年」的判断来反问。杰森说智能体不一样：它们开工前已选好供应商，请不去吃饭也骗不走，只有产品不好用、接口贵三倍、额度不行或MCP很糟才会流失；若又便宜又最好，六十秒就能接上，然后去干剩下的五百件事，先发优势更薄但真实。哈里提醒上周押过塞拉，并说联合创始人克莱在他节目里把十一实验室称作头号对手。罗里认为眼下塞拉的语音收入哈里猜大约10%，两者模态仍分开，塞拉大量高阶客户支持里语音要么缺席要么只占一小部分；到了明年会更直接竞争，但并非百分之百重叠。好消息是现在允许利益冲突，两家都可以做，估值都在300亿出头，杰森觉得都有十倍空间。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s05">
+<div class="sum-top"><span class="sum-num">5</span><span class="sum-title">增长轨迹：十一实验室像十倍选项，斯特莱普更像债券</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">罗里把问题拉远：安索皮克、OpenAI、斯特莱普、数据砖这类大市值私营公司里，有的一年十倍，斯特莱普则更成熟，国内生产总值下行时增速大约15%，与人工智能爆发绑在一起时大约35%。斯特莱普2021年市值1000亿、2022年500亿、现在2000亿，五年大约两倍，轨迹很美但可预测；十一实验室过去六个月就是两到三倍，2024年底约20亿，到2026年12月已是十倍以上。他的比方是：二十岁会百分之百押十一实验室，八十二岁则大约70%斯特莱普、30%十一实验室。哈里曾因「高持股」原则，拒绝在约1亿估值上只投十一实验室25万美元。罗里和杰森都认为他该做：若一路跟投，现在可能已到500万到1500万美元；要把旧的15%持股模型砍掉三分之二，争取7.5%，5%也得忍，先进到好交易里。罗里强调，正确理由不是「25万对基金无关紧要」，而是你认为自己能让它变得要紧，先把脚迈进门。杰森回溯早期：特威利奥大约有50亿美元年化收入，当时若不懂人工智能会觉得对标太糟；十一实验室把总可达市场指数级做大，而塞拉更像黑洞，可能吞掉企业软件里的现有玩家、却并不把蛋糕做大。罗里同意这个区分：塞拉是「你已经在做，现在用更好的软件来做」，十一实验室是「你以前做不到，现在让我们来做」。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s06">
+<div class="sum-top"><span class="sum-num">6</span><span class="sum-title">安德森瞄准200亿美元新基金，巨型平台是否已经赢了？</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">哈里接上：安德森据说正在为新基金募集200亿美元，一年前刚募过150亿；科斯拉则有一只65亿美元的新基金。他引用刚上过节目的VenCap戴维·克拉克：巨型平台已经赢了，现在做种子基金从未如此艰难。罗里认为这是真的：能连续募到这个量级，说明已经做出足够成绩，「赢家更少但更大」加上人工智能的资本密集很适合这些玩家；他不愿唱「潮水退去他们就会错」，最优秀的平台会活下来，这套策略也适合2010年以来的市场。杰森用正在发生的轮次作案例：塞拉在融15亿，十一实验室或融10亿，没有足够大的基金就谈不上真正上场，打电话说有两三千万连秘书那关都过不去；科斯拉那只65亿听起来偏紧。哈里把账摊开：200亿做100笔，平均每笔2亿，而且是在一年里；罗里却说「平均支票」对超级平台毫无意义，真正要同时写下大量一千万、两千万，以及在安索皮克和OpenAI里放进20亿，跨三到四个数量级，彼得·蒂尔精于此道。要赢五亿到十亿的成长轮，需要两三亿美元的支票，因而需要二十亿到四十亿的基金。罗里明确说，Scale并不打算变成那样的平台，他也不认为从现在的位置能走到那里，更不愿拿着二十亿、三十亿包括自己的钱却投不好。杰森认为特殊目的载体还远未到峰值；若早期拥有10%的按比例跟投权可以把后续加到天上，但当公司在融20亿时，能写10亿支票的电话才会先被回。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s07">
+<div class="sum-top"><span class="sum-num">7</span><span class="sum-title">有限合伙人把钱放安德森还是科斯拉，以及品牌为什么空前重要</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">哈里在一段可感的沉默之后问：作为有限合伙人，钱放科斯拉还是安德森。杰森百分之百选安德森，连问都不用问：科斯拉本人也许是这个时代最顶尖的三位单体投资人之一，甚至可能是最好的，可他是一个人；和早期创始人聊天时这个品牌不会冒出来，而安德森强到即便还没进局，每笔交易也会把他们预先纳入考虑，数字更好也改变不了这一点。罗里不太情愿地同意：安德森已超越最初两人，建成一台能让马丁·卡萨多这类人自立名声的机器，甚至是少数有朝一日能令人信服地上市的风投之一。杰森觉得对创始人而言，基金品牌正处在有史以来最重要的位置，他们想尽快收藏普拉达包式的风投并把轮次做完；YC也因此受益，没有品牌的平台并不是完美位置。哈里问通用催化剂有没有品牌，杰森说在他合作的已有收入、但仍偏早期的创始人圈子里几乎不被提起；诺维斯特刚募了约40亿美元，有平台规模，却没有在每场对话里都被提起的品牌，而红杉、安德森和YC几乎处在这条尺度的顶点。罗里把品牌定义成把大量信息压缩进一个词，在走得快、不确定性高的世界里是信息的经济代理。杰森还提到，三十六个月前人们还指望人才基金帮自己找销售副总裁，安德森刚刚解散了人才团队；分发逻辑也变了，以前创始人愿意从20VC拿25万，现在愿意给数百万以打开分发平台，安德森在品牌建设上非常有策略，好处因此落在他们头上。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s08">
+<div class="sum-top"><span class="sum-num">8</span><span class="sum-title">YC 对最好的创始人仍是高质量信号吗？</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">哈里问YC是否仍是高质量信号，尤其对最好的创始人和优秀工程师。杰森认为，对还没有全部答案、却激光般聚焦于成为成功创始人的人，这个品牌比以往更强，它从保罗·格雷厄姆的年代起就是缺口解决者；若你已经跑在跑道上，则不一定需要。罗里强烈同意并先把品牌放到一边：两名二十五到二十七岁、已和投资人拉了两年网络的OpenAI研究者，不需要YC也能拿5000万美元种子轮；可成百上千在硅谷没有关系的一两个人团队，正需要被打磨成至少有机会去融种子轮和A轮的产品。哈里澄清自己不是在问YC是否变差了，而是批次更深、更频繁之后会不会稀释溢价品牌。杰森把YC比作劳力士：可以同时是销量最大和最被向往的；罗里则记得洛瓦布勒出来的那一批曾被说没东西，后来杀了出来，每个季度约一百家公司，有一两家惊人结果就够。杰森说，能从OpenAI出来按1亿投前估值融资的人他不会走YC；但在斯坦福、麻省理工，退学创业是默认选项，YC是下一步想去的学校，一年有三四个超级成功就够，它也因此成了各地本地种子基金的敌人。哈里对比英国和北安普敦：那里创办公司不是确定的路，失败更不被原谅；罗里回忆自己很多十年前在英国失败过，而YC之后失败还可以去Meta找工作。YC第一张支票约70万美元，演示日通常还能再拼约50万，交出大约8%的公司，哈里也称赞他们把Bookface这套投资人反馈平台用得很细。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s09">
+<div class="sum-top"><span class="sum-num">9</span><span class="sum-title">扎皮尔还能不能熬过智能体，以及卖掉、上市还是重新创立</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">哈里转谈扎皮尔在韦德·福斯特带领下的重新创立。杰森先说他们终于关掉了扎皮尔：它在人工智能之前解决了不靠工程师让两个应用互相说话的难题，自己用了十年，几乎是终极的无代码产品，却因为太便宜，花了太久才做到三亿、四亿美元收入。变化来自智能体：MCP从又极客又笨变成每个应用都有服务器，接口也被升级成对智能体友好，它们开始直连；韦德认为这种直连不稳定、加上大模型调用可能更贵，可当10%到80%的连接改走MCP或接口，它仍会像Canva那样被侵蚀。杰森上周才发现，他们的核心智能体用十五分钟自己建完了最后一个Zap，边缘场景他仍会用，但十年之后会关掉它。罗里把选择摊开：继续私营并做自己想做的事，已经上市后像HubSpot那样面对它，还是早该卖掉、拿走那十五亿美元。杰森拿韦德对比豪伊：后者把艾尔泰布尔卖给本丁斯普恩斯，再加二次出售约2亿、另拿四五千万，转去做HyperAgent并裁员80%；韦德还在局里带着能量重新创立，他对此的尊重要高出一百倍。罗里指出结构优势：扎皮尔差不多只有简易协议，贝瑟默等二次份额相对局面微不足道，因而可以忍受收入下滑、为这个时代再做一遍，而不像艾尔泰布尔有一大堆优先清算权。杰森的另一面是：他无法相信2021年高峰没有人用20亿美元买走这位无代码领先者，有时让马克·安德森坐在董事会里比太多自由更好，否则最后往往会变成WordPress或Automattic那样。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s10">
+<div class="sum-top"><span class="sum-num">10</span><span class="sum-title">2027年再重新创立，是不是已经太晚？</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">杰森把话挑明：对一次二十亿、三十亿美元的退出说「去你的」很容易，可有投资人时你往往更认真；他喜欢重新创立，但觉得大多数人撑不过去，因为已经晚了。他对韦德或布莱恩和达梅什没有贬低，可每个在2026年12月才宣布要重新创立的人，都该记得欧文带领Intercom和芬在2024年、人工智能还只是一点点光的时候就动手了；走进2027年才做这件事，从他这儿拿不到掌声。他是芬和Intercom的小投资人，罗里是大投资人。罗里说这个判断可以推得更开：现在很多事情都已经晚了，最难的是承认不能因为2023、2024年没做某笔交易，就在2026年补课；这轮繁荣已进入第四年，当年容易的事情到2026年很可能已经做不到，重新创立正是在问，你的伟大时刻是不是已经闪过了。杰森同意公开做出来有价值，尤其是向员工传递「我们正在做这件事」；若有高兴的存量用户，什么时候都不算太晚，但那只会换来轻轻一声鼓掌。哈里打趣，没有人是为了杰森的掌声才做这件事。杰森把同一套标准用到裁员上：它并不会自动让团队变好，虽然也可能像Cloudflare那样带来改善，但单靠裁员本身除了延长现金，并不算数。哈里以「又回到创业公司的深水区，那才是主场」收束，并再次感谢罗里回来。</p>
+</a></li>
+</ol></nav>
+<div class="body-div" id="body"><h2 class="body-h">原文</h2></div>
+<div class="legend"><span class="spk-0">哈里·斯特宾斯（Harry Stebbings）<em>主持</em></span><span class="spk-1">杰森·莱姆金（Jason Lemkin）<em>嘉宾</em></span><span class="spk-2">罗里·奥德里斯科尔（Rory O&#x27;Driscoll）<em>嘉宾</em></span></div>
+<main class="transcript" id="main">
+<section class="body-sec" id="sec-s01">
+<div class="body-sec-head"><h3>开场预告，以及利奥波德那封刷屏的信首先是营销</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-1 guest" data-spk="jason"><div class="label"><span class="badge" title="杰森·莱姆金（Jason Lemkin）">杰森</span></div><div class="content">
+<p>如果这是工厂活，他们就会按工厂工资付我们钱。</p>
+<p>我肯定会把钱投给安德森·霍维茨（Andreessen Horowitz，简称 a16z）。这连问都不用问。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="rory"><div class="label"><span class="badge" title="罗里·奥德里斯科尔（Rory O&#x27;Driscoll）">罗里</span></div><div class="content">
+<p>他们大概是少数几家有朝一日能令人信服地上市的风险投资机构之一。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>本周我们来谈利奥波德·阿申布伦纳（Leopold Aschenbrenner）那封刷爆互联网的信，你需要知道些什么。然后是斯特莱普（Stripe）对十一实验室（ElevenLabs）：杰森会在投资委员会里选哪一家。接着，安德森和科斯拉（Khosla）带着超大规模的新基金一起走向市场。这些，以及今天节目里更多的内容。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jason"><div class="label"><span class="badge" title="杰森·莱姆金（Jason Lemkin）">杰森</span></div><div class="content">
+<p>这种「重新创立公司」的事，我不知道，伙计。我觉得大多数人撑不过去。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>准备好了，伙计们。又一周，罗里回来了。我们很想念罗里。大家都知道他讨厌出风头，但我们真心想你。罗里，感谢你回来，很高兴又见到你。</p>
+<p>好，我们从利奥波德的信开始。这封信抛出了大量内容，也很有意思。先给一个重要背景：他告诉「情境觉察」（Situational Awareness）的大使们，第三季度在扣除费用后亏了65%，因为他们七月里一批押注炸掉了。但他也说，以今天的机会来看，这是基金有史以来看到的最高潜在回报。在进入细节之前，我先把问题抛出来：你们是怎么读这封信的？有哪些大家未必知道、但我们应该知道的事？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="rory"><div class="label"><span class="badge" title="罗里·奥德里斯科尔（Rory O&#x27;Driscoll）">罗里</span></div><div class="content">
+<p>哈里，我觉得最重要的事实是：每个人都收到了这封信。这是极其出色的营销。我们把镜头拉远一百万英里来看：你可以说，他只是大约四千名对冲基金经理里的一位，可我认识的几乎每个人至少都拿到了那份PDF，并且扫过一眼。我把全部167页都读完了。所以在讨论别的之前，他已经在人工智能这件事上，把自己立成了设定议程的那种智识主导者。这是第一句大局评论。内容本身也很好，从「哦，我从没这么想过，这很有洞察」一直排到「嗯，这个我不太信」。但他把它写出来了，人们会读，因为它和当初那封信一样，就是不一样。就算别的什么都不发生，作为基金经理在卖自己这只产品，这已经是你能做到的最好营销，因为大家都在Reddit上讨论。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jason"><div class="label"><span class="badge" title="杰森·莱姆金（Jason Lemkin）">杰森</span></div><div class="content">
+<p>我已经有一阵子没再以有限合伙人的身份进对冲基金了。但当年我还在投、身边朋友也在投的时候，我也收到过同样那种八百页的长信。好在现在至少可以让克劳德（Claude）帮我读。不是说它没意思，而是太表演了。那些超大型风险投资基金也会写自己的版本：我多么聪明，以下是我的判断。不是说它不精彩，而是对冲基金这么做，有一层表演成分，好让人们在波动时期不要把钱从基金里撤走。所以它有意思，但也是一场比谁看起来更聪明、谁图表堆得更多的竞赛。有些内容确实有趣。他说特斯拉（Tesla）和赛富时（Salesforce）会死掉——他也许是对的，但这也有点太戏剧化了。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>表演成分这事我不太好评论。我觉得那可能是「玻璃房子里别扔石头」。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jason"><div class="label"><span class="badge" title="杰森·莱姆金（Jason Lemkin）">杰森</span></div><div class="content">
+<p>是啊，哈里，你在这点上很警觉，非常警觉。</p>
+<p>你也会给有限合伙人写这类东西。别误会，有些风险投资人确实会写。</p>
+<p>里面既有极其敏锐的评论，也有一些他们直接略过的东西，这次也一样。不过当他具体谈安索皮克（Anthropic）和OpenAI在做什么、以及人工智能近端会往哪走时，他是充分知情的，人脉也极深。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>这些洞察是有分量的，也确实让我重新想了想。你读任何东西时，真正该问的都是：它有没有让你检视自己的先验判断？有没有让你觉得，这件事我得换个角度想？罗里，你觉得哪些地方极其有洞察？</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s02">
+<div class="body-sec-head"><h3>模型能力加速，能否把基础模型收入推到万亿？</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-2 guest" data-spk="rory"><div class="label"><span class="badge" title="罗里·奥德里斯科尔（Rory O&#x27;Driscoll）">罗里</span></div><div class="content">
+<p>他有一个判断：基础模型的收入，大致是跟着模型有效性一起增长的。他用那张图，再对照伊波克（Epoch）那种模型发展基准来衡量，然后指出，他们认为接下来会看到加速发展。换句话说，模型会更快地变得更好，这里有一层递归自我改进的淡淡暗示。他的意思是，按模型公司自己以及伊波克那些基准来看，明年模型能力会比以往任何时候都更强。也就是说，明年这件事会变得更好。可与此同时，明年恰恰是所有商业分析师都在预测收入大幅下滑的一年。</p>
+<p>所以他的评论是：模型能做的事，和现有经济条件允许释放出来的价值之间，能力差距明年还会扩大。因此他不相信那些预测。他认为，模型功能增强，会转化成基础模型公司收入的增长。他一度抛出过一个数字：到明年年底，两家基础模型公司合计的年化收入可能到一万亿美元，比共识高出数千亿美元。这一点让人不得不停下来想一想。我先把我的结论说在前头：我不买账，但它有意思、铺得很清楚，而且非常讲事实。你必须认真对待这一点。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>OpenAI已经公开说过，到明年年底会到1000亿美元，那也就意味着，剩下的9000亿得来自安索皮克。而安索皮克方面大概暗示过2000亿到2500亿。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="rory"><div class="label"><span class="badge" title="罗里·奥德里斯科尔（Rory O&#x27;Driscoll）">罗里</span></div><div class="content">
+<p>没错。他基本上是在说：如果模型能力和收入之间的相关性明年保持不变，这些模型公司合计的年化收入会是9000亿美元，而预测只有3000亿。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>可这为什么算聪明，而不仅仅是无知？世界通常不就是这么运转的吗？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="rory"><div class="label"><span class="badge" title="罗里·奥德里斯科尔（Rory O&#x27;Driscoll）">罗里</span></div><div class="content">
+<p>他的说法会是——奇怪的是，我其实强烈不同意这个结论，原因我稍后会讲——过去三四年，收入是跟着性能走的。模型变好，它们创造的价值变高，你就能从中抽取更多的钱。所以他这边确实有两三年历史站在他那一边。那我为什么觉得这次不成立？</p>
+<p>他还有第二点：就算他错了，他只要错一半，也仍然高于当前预测。所以这个想法本身也有意思：你明明有做到9000亿的潜力，却只预测3000亿，那中间这笔账怎么圆？我之所以不认为会发生，是因为我觉得，一旦走出编程场景，美国企业界的采用周期要慢得多。而且他预见到了这个反驳，非常巧妙。他说，通往9000亿有两条路——再次声明，我不认为他们能走到，所以别剪一段「罗里说会有9000亿」出来。但这两条路，杰森听了会觉得有意思。一条是每个人都用得更多，也就是广泛采用，这是我一直以来的思路。</p>
+<p>另一条是我之前没想过、但确实有意思的：看他们组织内部那些高强度使用场景。他说，也许你不必需要一千万人、每人一年花两千美元，才能做出几十亿、几百亿；也许只要少得多的人，五万、十万人，但他们有极其庞大的代币预算。这是另一种剥猫皮的办法。</p>
+<p>而这基本上就是在反驳我的担心：我觉得编程之外的扩散会拖慢采用，所以目前对OpenAI和安索皮克的预测是说得通的，我完全看不到明年出现一万亿美元。但他提出了另一种可能：少数像杰森这样的人——我猜杰森的代币预算是我的十倍。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>少数这样的人，真的能撑起这个量级？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jason"><div class="label"><span class="badge" title="杰森·莱姆金（Jason Lemkin）">杰森</span></div><div class="content">
+<p>至少得是一百倍。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="rory"><div class="label"><span class="badge" title="罗里·奥德里斯科尔（Rory O&#x27;Driscoll）">罗里</span></div><div class="content">
+<p>好，一百倍也行。他的意思是：我不必把罗里变成重度用户；只要我能拿到五万个杰森，每个人花掉几百万，我一下子就到了。这是两个有意思的论证。回到哈里刚才的问题：这难道只是无知吗？我不认为只是无知。它也许偏乐观、偏长，但它是一套条理清楚的推演，想让基础模型继续做它们已经做过的事：超出所有人的预期。你只要回头检视先验：安索皮克碰到10亿美元那一年，十二个月前他们自己的预测还只是5亿。他们每次都超过预期。若你用一个朴素模型去做预测，大概就是：把他们自己的估计拿来，再加50%。所以他讲的东西并不疯狂，它让我想：嗯，这件事会不会有上行意外，那种意外会怎么发生？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jason"><div class="label"><span class="badge" title="杰森·莱姆金（Jason Lemkin）">杰森</span></div><div class="content">
+<p>我不是不喜欢向比我聪明的人学习，我很喜欢。但这份备忘录以安索皮克作为他的核心仓位，那些鼓点我没法全部吞下去。我也没有按照作业要求读得那么深。可如果其中一个关键点是：重度用户的开支可以从今天再增加两到五倍，这个我信。而且这周有条有意思的消息：我记得赛富时说，他们把非技术员工和销售人员的人工智能预算上限设在每月100美元，工程和产品人员大概是1000美元；再往上就要走例外审批，还得升两级。具体数字我本该核对得更准一些。</p>
+<p>所以我觉得我们会走进这样一个世界。年初的关键词是「代币拉满」和「SaaS末日」，到了年底这两个词其实都还成立，只是正在变成更细的讨论，热度在退。我认为最后会变成：对那些无法从人工智能里挤出巨大投资回报的人设上限，那是浪费；而像我，以及许多比我强得多的人，每月花两三万、四万美元完全说得通。马丁·卡萨多（Martin Casado）这周做了一件大事，讨论智能体集群是否真的管用、生产率能到什么水平。雷普利特（Replit）的工程副总裁出来回应：他们不一定更快，但生产率可以呈几何级、甚至指数级提高。</p>
+<p>他同意，并把整件事过了一遍。我这周就在和雷普利特团队一起干活，做一件很大的事要花二十、三十、四十分钟。如果我们能用智能体集群在两分钟内做完，我会愿意花十倍的钱。我们不一定用世界上最贵的代币，可只要投资回报在，就算是一家小机构，再多花一百万美元也完全没问题。所以这些重度用户，有点像软件史上很多次一样：能从中拿到回报的人身上，有大量的钱。而世界其余的人，明年就会被设上限。伙计，如果你只是普通销售，ChatGPT订阅也赚不到钱，一百美元对你就够了。</p>
+<p>如果这些加总起来能对上利奥的估计，那我全押。我全押，因为明年我们就会看到。我们才刚开始进入「仿生工程师」「仿生产品负责人」这条趋势，今年才刚刚启动，而且把人搞糊涂了。糊涂是因为，会有一堆人跑到20VC上，那些增长正在放缓的首席执行官，表演式地讲自己如何用氛围编程做了客户关系管理系统，用来掩盖增速下滑。但工程和产品侧的生产率这件事才刚刚开始。复合式创业公司的数量，那些优秀工程师几乎按每周六天半、全天候在写软件的密度，都才刚起头。模型变得更好、更快之后，我们都能快五到十倍。那对代币开支意味着什么？</p>
+<p>对，这就是我的看法。所以，利奥加油。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>这封信里还有没有其他内容值得拿出来讨论？里面还有不少引人注目的主张。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="rory"><div class="label"><span class="badge" title="罗里·奥德里斯科尔（Rory O&#x27;Driscoll）">罗里</span></div><div class="content">
+<p>直说吧，我本来想把它分成三桶。第一桶，是对人工智能及其用法的细致思考：地球上前0.1%的人会听、会读、会学。中间那一桶，是如何管理一只对冲基金、如何做风险管理，显然是前10%的水准，听得进、学得走；风险管理上或许还可以再学，但他对自己如何做SK海力士（SK Hynix）这笔投资的说明非常有意思，做得也很扎实。那不是第一桶那种偏玄的洞察，而是他们把经典对冲基金的功课做完了。</p>
+<p>他们做了尽调，摸清了供应链，见了管理层，下了注，也赚了一大笔。所以第二桶是：前10%的资金管理人。然后坦白说，还有第三桶，是最后几章里那些糟糕的喷子内容，你直接忽略就好。我不会因为担心小行星采矿会把黄金价值归零，今天就把黄金卖掉。写长报告的人经常这样：前面写得很连贯，因为那是他们天天聊、真正懂的东西，报告百分之七十都给了自己真懂的部分；写到最后一章，突然发现还得把别的都覆盖上，就开始抛出毫无根基的宏大判断，比如黄金、房地产和英伟达（NVIDIA）都会归零。那一段我的反应就是：谢谢分享，我不觉得世界是这样运转的。所以这是个非常杂的包裹：有绝对精彩的洞察，有扎实的洞察，也有我完全不买账的东西。但见鬼，一份你周日下午读的报告，只要能掏出两条洞察就值了。而且你想，如果你在2024年读了《情境觉察》并据此交易，即便经历了这次回撤，他们也还有四五倍。</p>
+<p>所以这值得一个周日下午，值得把这167页读完。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>听着，至少有一点：这个人回来了。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jason"><div class="label"><span class="badge" title="杰森·莱姆金（Jason Lemkin）">杰森</span></div><div class="content">
+<p>该给他鼓掌。我不是说他已经完全回来了，可你看，整个世界都在谈论一个当年婚礼前后几乎被世界熔断的人。我不会说他成了笑柄，但他一度站在「人工智能海报儿童短暂崩盘」的边缘。这家伙又回来了。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>该鼓掌。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="rory"><div class="label"><span class="badge" title="罗里·奥德里斯科尔（Rory O&#x27;Driscoll）">罗里</span></div><div class="content">
+<p>杰森，你说得完全对。我记得曾经读过，为什么在交易里亏过大钱的人还能东山再起。我想那其实是在讲拉里·芬克（Larry Fink）：他1980年代在美林（Merrill Lynch）亏过一大笔，后来创办了贝莱德（BlackRock）。因为他们至少在高水平上玩过这场游戏。所以有限合伙人会以一种奇怪的方式回来，他们会说：好吧，他一个季度是掉了67%，但他也曾有四倍半，他是会玩的。</p>
+<p>你说得对。也许他比一个还没真正上过场的人更值得押。在这类情境里，如果你看起来已经吸取了教训——我也看到一些评论说，他仍然会做投资人希望他做的那种押注，也就是最大化的人工智能押注。你找利奥，本来就不是为了一只分散的科技组合基金；你找他，是因为你自己也说，要把净资产的多少比例，放到非常进取的人工智能方向上。如果要列出这种进取的人工智能押注，你大概会先想到他。是啊，第三季度掉了67%，出了点篓子；可我第二季度是涨了230%。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jason"><div class="label"><span class="badge" title="杰森·莱姆金（Jason Lemkin）">杰森</span></div><div class="content">
+<p>我真希望利奥下个季度突然拿出一个缤客（Booking.com）仓位，把我们所有人都搞糊涂。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>完全同意。堆进一大堆现金，再试点一下赛富时。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s03">
+<div class="body-sec-head"><h3>OpenAI 按1.25万亿估值融资200亿：能否做成，又会否上市？</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>再说OpenAI，他们正在市场上融资，而且没有人们想象的那么容易。据说他们要按1.25万亿美元的定价，融资200亿美元。伙计们，有挑战。他们能做成这轮吗？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="rory"><div class="label"><span class="badge" title="罗里·奥德里斯科尔（Rory O&#x27;Driscoll）">罗里</span></div><div class="content">
+<p>他们总得融到一些。往后退一步看，当然有挑战：竞争对手规模更大、增长更快、已经盈利而且已经上市，价格还大致相当，加减之后大约1.4万亿美元。所以他们被困在一只定价过高的股票里。你学到的一件事是：价格能出清所有市场。在1.2万亿以下、零以上，总有一个价格能让他们融到1亿美元，他们只是不想那么做。另一件有意思的是，他们刚宣布，到第三季度末资产负债表上有1000亿美元；可今年的亏损原本预计会收窄到两百多亿美元，现在却变成了450亿美元，因为他们在和安索皮克竞争。如果1000亿这个数字是对的，他们还有时间，但估值并没有基本面支撑，而他们迟早还得再融资。我不知道。哈里，你问自己：你会把最后的10亿美元放哪？带优先权的OpenAI私募，估值1.25万亿——杰森会提醒你优先权这事——还是已经上市、估值1.4万亿的安索皮克？这其实不是一道难题。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jason"><div class="label"><span class="badge" title="杰森·莱姆金（Jason Lemkin）">杰森</span></div><div class="content">
+<p>这确实不是一道难题，我同意。还有，你怎么能再多烧掉200亿美元？从二十五到……</p>
+<p>我不知道精确数字，也许有人有更细的洞察。但事情就是这样：当你把阿斯特拉（Astra）的价格砍到比Opus便宜20%，好让自己有竞争力。他们推出了一个终于能和安索皮克最强模型正面竞争的顶尖模型——边上还可以争，但人们喜欢它。你怎么刺激采用？降价20%。然后谷歌（Google）对霓虹（Neon）也做了同样的事，又在OpenRouter上降了一次价，还一度超过了安索皮克。所以这些价格战——我们可以谈安索皮克训练后那惊人的毛利率，但事情显然没那么简单，因为我觉得价格战给OpenAI赢来了市场份额，却把他们的亏损烧穿了，直接烧穿了。如果你能融到钱来补贴，这正是我们向风险投资融资的原因，好去做这类事。可这一次，再加上和安索皮克上市、折价叠在一起的时机，对团队来说是次优的，非常次优。作为对标，我觉得它大概值8000亿、9000亿美元。幸运的是，我们录这期的时候，安索皮克上市后是在涨的。但作为对标，它值多少呢？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="rory"><div class="label"><span class="badge" title="罗里·奥德里斯科尔（Rory O&#x27;Driscoll）">罗里</span></div><div class="content">
+<p>我们六到九个月前就说过：你已经把战略优势让给了对面。因为他们是定价者，而你在每一个维度上——公司价值和产品价值——都是价格接受者。这是个糟糕的位置。你以后会走出来，但现在就是糟糕。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>伙计们，只看十二个月后：OpenAI会在哪？是上市，还是继续私募？价格在哪？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jason"><div class="label"><span class="badge" title="杰森·莱姆金（Jason Lemkin）">杰森</span></div><div class="content">
+<p>我觉得他们会上市。我们录制到节目上线之间还会看到新的东西。有传言说，安索皮克十一月份的增长超过了10%。所以假设安索皮克打爆了预期——我不知道你们有没有读利奥的那篇笔记，但有很多理由相信，安索皮克接下来十二个月会非常好。于是OpenAI这边会稳住。从那次上市，到和黄仁勋（Jensen Huang）相关的那些事，这段时间一直很颠簸，确实是一段颠簸的路。</p>
+<p>我觉得会稳住。利奥很聪明，方向是对的。我认为OpenAI会挑它能找到的最好窗口去上市，而且它需要那1000亿或2000亿美元，因为它显然需要。这件事会做成，它会折价交易，这也没关系。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="rory"><div class="label"><span class="badge" title="罗里·奥德里斯科尔（Rory O&#x27;Driscoll）">罗里</span></div><div class="content">
+<p>我完全同意。上市后，相对当时的市值，会有30%到40%的折价。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>而且这是公平的。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jason"><div class="label"><span class="badge" title="杰森·莱姆金（Jason Lemkin）">杰森</span></div><div class="content">
+<p>这是最可能的结果。同意。</p>
+<p>公平。但我觉得这也提醒我们——也许你们想得比我更透——这里的资金池并不是无限的。我敢肯定，萨姆·奥尔特曼（Sam Altman）已经跑遍了每一家主权财富基金，试图做旁路交易，也回头找过黄仁勋，地球上所有能拿出那额外几十亿、对价格没那么敏感——不是蠢钱，但没那么敏感——的地方，他都去过了，不只是风险投资基金。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="rory"><div class="label"><span class="badge" title="罗里·奥德里斯科尔（Rory O&#x27;Driscoll）">罗里</span></div><div class="content">
+<p>同意。私募资本很进取，但不是无限的，胃口也不是无限的。当你试图融1000亿美元的时候，你大概已经摸到上限了。我总提醒你们：安索皮克现在账上的现金，比美国任何一家公司都多，大概除了伯克希尔·哈撒韦（Berkshire Hathaway）。它大概有2000亿美元上下。你不是随随便便就能拿到1000亿、2000亿的。</p>
+<p>我们已经远远超出了私募市场的承载能力，而这正是公开市场的好处。所以他们得出去。这一切都相当清楚，而且在另外那拨人开始以更现金收敛的方式、更快增长之后，有两三个季度一直都清楚。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>你觉得萨姆会不会离开……</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="rory"><div class="label"><span class="badge" title="罗里·奥德里斯科尔（Rory O&#x27;Driscoll）">罗里</span></div><div class="content">
+<p>我一年半前就说过：再过一年，他的日子会很难受。是的。因为我们都是好胜的人，没有人喜欢输。而这件事你没法换个说法：你就是落后了一大截。看，你仍然建成了地球上最了不起的公司之一，用人工智能改写了技术上的可能性，这是一次本垒打式的胜利。但你还是会对自己说：那些混蛋跑到我前面去了，我现在觉得自己像个傻瓜。我觉得这很折磨。每天醒来，你先把脑袋埋进被子里，然后还是得爬起来，硬着头皮面对这一天。我觉得到上市之后的十八到二十四个月内，他作为首席执行官离开的概率是两位数。我读他的肢体语言和他说的话，觉得有这个可能。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jason"><div class="label"><span class="badge" title="杰森·莱姆金（Jason Lemkin）">杰森</span></div><div class="content">
+<p>然后由格雷格·布罗克曼（Greg Brockman）接任，因为格雷格已经非常靠前。这没问题，替补席很强，也可能是格雷格。他多次说过，自己并不享受所有这些事情。这个周末他还在社交媒体上讲，自己不再有时间锻炼，也不能再做别的，还问这对心理健康好不好。他相当透明，听这些是有帮助的，可这在我听来，不像亚历克斯·卡普（Alex Karp）。</p>
+<p>亚历克斯·卡普的基因，就是要把帕兰蒂尔（Palantir）意志成一家万亿美元公司，一路往上啃泥土、啃钉子。如果OpenAI上市了，经营得不错，但排在第二，那也就这样吧。他仍然建成了地球上也许有史以来第二成功的公司。他和他的伙伴埃隆（Elon）一起，把这东西意志成了现实。而他才四十岁，对吧？他已经完成了这么多。也许该轮到下一个人去做接下来的四十年。这没有什么丢脸的，不是吗？</p>
+<p>是啊。所以如果是格雷格，我不会震惊。格雷格已经在被往前推了，也许原因比我们想的更多，不只是为了公司内部的团结。也许这是一次试点，他在试这套方案。我不会感到意外。而且我觉得他会开心。他做成了很多事。当初是非营利，甚至没拿过一份股权。你还能向一个人要求什么呢？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>一点股权都没有。他有薪水吗？什么都没有。你还能再向一个人要求什么？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="rory"><div class="label"><span class="badge" title="罗里·奥德里斯科尔（Rory O&#x27;Driscoll）">罗里</span></div><div class="content">
+<p>而这很糟糕。你能想象一个普通合伙人不要附带权益，只为了热爱投资、只为了热爱这场游戏本身而工作吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jason"><div class="label"><span class="badge" title="杰森·莱姆金（Jason Lemkin）">杰森</span></div><div class="content">
+<p>我太爱这场游戏了。我要加入20VC，当下一个普通合伙人。没有管理费，没有附带权益，没有任何经济安排，只为了帮助创始人，以及整天在旧金山讨好他们。我就是为这个来的。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s04">
+<div class="body-sec-head"><h3>投资委员会：斯特莱普2000亿，还是十一实验室330亿？</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>杰森。是的，投资委员会在等着。我们上周错过了一次。奥德里斯科尔和斯特宾斯已经到场，杰森·莱姆金进来。一边是估值2000亿美元的斯特莱普，一边是估值330亿美元的十一实验室。杰森，为什么是其中一家？我们该做哪一笔？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jason"><div class="label"><span class="badge" title="杰森·莱姆金（Jason Lemkin）">杰森</span></div><div class="content">
+<p>伙计，这题很难。在边际上，我选十一实验室，我告诉你为什么。这让我想起利奥备忘录里他做SK海力士、追踪那些交易的方法。我们做尽调其实类似，只是抽象层级更高。我的尽调告诉我：十一实验室是地球上最进取的团队之一。他们想拿下语音和连接里的一切。</p>
+<p>他们有商务拓展团队，也有销售团队，他们会拿下这个品类。我们容易把十一实验室想成一个可爱的小应用程序接口，好让我们能做出早年那种哈里的声音。但这是这个星球上最进取的团队之一，也是它如此增长的原因。这是一场销售驱动的、非常进取的动作，技术上可以说没人更好，落地和走向市场也是最强的，团队最狠。我想押语音里的DoorDash，想押通信智能体里的DoorDash。</p>
+<p>他们会把地板擦干净。很少见到领先者在产品、销售、走向市场的各个层面都这么进取、想得这么往前。所以我想押这条趋势。不是说我不爱斯特莱普。斯特莱普已经成了人工智能的受益者，这对他们很好，他们迎来了第三波动能，会打得很漂亮。但我不觉得斯特莱普有十一实验室那么彻底的进取。所以这一次我站马蒂（Mati）的团队。不过我不认为斯特莱普会让我们亏钱，配比交给你们，我押那支最进取的队伍。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>我能推一下杰森吗？有句话一直留在我脑子里。大约六个月前你说过，我们会看到商品化，今年会是替代之年，人们会对价格敏感得多，切换也会发生。是这样吧。你改主意了吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jason"><div class="label"><span class="badge" title="杰森·莱姆金（Jason Lemkin）">杰森</span></div><div class="content">
+<p>我觉得在智能体身上会发生稍有不同的事。智能体在动手之前，就已经知道自己想用哪家供应商。这就是智能体和大模型的本性。就像哈里也知道的、2026年已经显得过时的那种还得由人去问的范式。但智能体已经什么都知道，它们知道所有的模型，知道自己要什么。如果你去问大多数智能体，做语音应用它们会选十一实验室，它们就会选它。价格当然重要，可如果你同时处在「价格有效」和「产品与技术上的头号供应商」那个二维的右上角，这里的教训是：智能体不会离开。它们不像人，请不去打高尔夫，请不去吃饭，也不会被承诺了却做不到功能的销售代表骗走。</p>
+<p>我发现智能体非常固执。产品不好用它们会流失，接口定价贵三倍它们会流失，额度不行它们会流失，MCP很糟它们会流失。可一旦你和十一实验室磨合好了，它又便宜又好用又是最好的那一档，它们就不想走，黏性极强。你也可以强迫智能体，把它们放到OpenRouter上，让它们实时动态做选择，它们会做。可你若想让它们在Opus、霓虹和ChatGPT之间切换，你得推它们一把，或者事先设成规则。所以，如果你又便宜、又最好、又最进取，你就是赢，因为智能体会说：用十一实验室。</p>
+<p>它甚至不会让你看两三家供应商。接下来它会说：哈里，要不要我直接帮你装好？我做过，六十秒就能把十一实验室接上。于是智能体不但会说用十一实验室，还会替你装好。然后它说：我查过了，就我们的场景并没有明显更便宜的选择，你想跑得快、质量高，而且已经在跑了，我已经在后台帮你装好，你为什么还要换？智能体不想切换。</p>
+<p>智能体还要去干今天剩下的五百件事。所以在智能体时代，流失的机制正在彻底改写，我觉得大多数人还没跟上。十一实验室会因此赢，斯特莱普在边际上也会因此赢。斯特莱普贵，但做到规模之后，你有时可以换到别的方案；不过在斯特莱普上做到规模，你往往是把风险收回内部，斯特莱普会变得更便宜，而你能省下的钱也就那么多，况且斯特莱普本身就很好。十一实验室受益更大，因为它处在性能的高端。斯特莱普处在功能的高端，可说到底，它的功能是处理一笔支付，好也就好到那个份上；十一实验室的标杆却在不断往上走。所以只要又便宜、又好用、它们又满意，智能体就不想换。</p>
+<p>它们就是不想换。人们没意识到这一点。所以在很多情况下存在先发优势：如果你最好、最快、也最便宜，智能体会反击——我们还有更大的事要做。这是另一种逻辑，但别假装它不存在，它就在那儿。人们错过了这一点。它更薄、更软，但伙计，它是真的。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>我记得上周的投资委员会，你押了塞拉（Sierra）。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jason"><div class="label"><span class="badge" title="杰森·莱姆金（Jason Lemkin）">杰森</span></div><div class="content">
+<p>对。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>塞拉的头号竞争对手就是十一实验室。</p>
+<p>那会怎么演？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jason"><div class="label"><span class="badge" title="杰森·莱姆金（Jason Lemkin）">杰森</span></div><div class="content">
+<p>我觉得我们会看到。我认为在接下来的十二个月里，它们会越来越成为竞争对手。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="rory"><div class="label"><span class="badge" title="罗里·奥德里斯科尔（Rory O&#x27;Driscoll）">罗里</span></div><div class="content">
+<p>我有两个看法。先讲事实，再给判断。从概念上说，哈里，你是对的：在客户支持这个广泛定义的空间里，塞拉理论上是第一。作为主导者的塞拉，迟早会和十一实验室碰上。我的理解是——</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>等一下，罗里，抱歉打断。这其实是他们在我那一期节目里亲口说的。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="rory"><div class="label"><span class="badge" title="罗里·奥德里斯科尔（Rory O&#x27;Driscoll）">罗里</span></div><div class="content">
+<p>是，我知道他们会那么说。他们不会说对手是十进制（Decagon）。但是哈里，先停一下。这显然是一家非常了不起的公司。可如果你追问一句：你们总收入里，语音占多少？</p>
+<p>你当时问到了吗？你知道塞拉的答案吗？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>不知道。我猜大概10%。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="rory"><div class="label"><span class="badge" title="罗里·奥德里斯科尔（Rory O&#x27;Driscoll）">罗里</span></div><div class="content">
+<p>我的意思是：大家都在做客户支持，这是一个拥挤的市场，模态非常多。电子邮件和网页聊天是一路，语音是一路，还有企业对企业、企业对消费者，还有大客户对小客户。碎片化很严重。也许到某个时点，这些会并成一个更大的市场。</p>
+<p>但现在，我愿意打赌：塞拉做的大量高阶、用人工智能重新构想的客户支持里，语音要么根本不在，要么只占整个问题的一小部分；而十一实验室做的大量客户支持，本身就是语音之战。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jason"><div class="label"><span class="badge" title="杰森·莱姆金（Jason Lemkin）">杰森</span></div><div class="content">
+<p>你当然是对的。但我要站哈里这边。哈里，是谁跟你说的？是布雷特上过节目，还是塞拉里的其他人？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>其实是克莱，是联合创始人克莱。我觉得他们这么说是有原因的，这也是真的。只是，罗里对此时此刻的快照非常准。我觉得到了明年，他们就是直接的竞争对手。不是百分之百重叠，不是百分之百的对手。不过投资委员会的好消息是：我们可以两家都做，哈里。现在允许做利益冲突了。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jason"><div class="label"><span class="badge" title="杰森·莱姆金（Jason Lemkin）">杰森</span></div><div class="content">
+<p>对，我们可以两家都做。而且它们的估值差不多，对吧？都便宜，都在三百亿出头，大约300亿美元估值。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>对，怎么买都可以。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jason"><div class="label"><span class="badge" title="杰森·莱姆金（Jason Lemkin）">杰森</span></div><div class="content">
+<p>两家我都能看到十倍的空间。所以两家都做。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s05">
+<div class="body-sec-head"><h3>增长轨迹：十一实验室像十倍选项，斯特莱普更像债券</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-2 guest" data-spk="rory"><div class="label"><span class="badge" title="罗里·奥德里斯科尔（Rory O&#x27;Driscoll）">罗里</span></div><div class="content">
+<p>有意思。把问题拉远一点：斯特莱普对十一实验室。我觉得这是个有意思的问题，我也想了很久，因为我一直在看那些市值最大的私营公司名单。过去通常是安索皮克、OpenAI，然后是斯特莱普、数据砖（Databricks），如果看国际也许还有Revolut，再往下到Ramp。它们都会被放在这类估值和收入倍数上看。</p>
+<p>说出来会显得很显然，但其中一些公司有着一年十倍的增长轨迹，比如安索皮克；另一些则处于中间那档成熟阶段，比如斯特莱普：国内生产总值往下走时增速大约15%，去年和人工智能爆发绑在一起时大约35%，边界清楚得多。我想说的是：我会毫不犹豫地选十一实验室，只因为斯特莱普的轨迹很美，但可预测。它2021年市值1000亿美元，2022年掉到500亿，现在又回到2000亿。</p>
+<p>你可以说，从2021年到2026年，这是一个两倍。十一实验室则是：过去六个月就是两倍、三倍，很像安索皮克。那些以五倍、十倍速度在增长的东西，如果增长还能持续，就有可能成为五倍、十倍的回报。斯特莱普这边，除了再复合十年——它大概率也会如此——否则很难从现在再走出一个十倍。十一实验室在今天这个位置，我不敢说一定能再十倍，但从更早看显然可以。我回头看2024年底的独角兽，那时十一实验室大概是20亿美元。从2024年12月到现在2026年12月，已经是十倍以上。所以当我看那份按市值排列的独角兽名单时，必须对自己说：增长率和轨迹可以完全不同。这就是一个好例子：两家都是高质量公司，一家几乎像债券。说真的，如果你二十岁，你会百分之百押十一实验室；如果你八十二岁，你大概会70%斯特莱普、30%十一实验室，带一点刺激。可作为风险投资人，你会说：上行在十一实验室，只因为增长。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>我记得我亲爱的合伙人基兰（Kieran）有次午餐前把我拉到一边说：我们只能在100的估值上拿到25万，哈里，你要吗？而我刚和有限合伙人谈过，说自己要做高持股的投资人。我就说：我们不能在1亿估值上只做25万。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="rory"><div class="label"><span class="badge" title="罗里·奥德里斯科尔（Rory O&#x27;Driscoll）">罗里</span></div><div class="content">
+<p>如果这能让你好受一点：这种错我犯过很多次，我想把自己的肠子撕出来。我认为专注持股有它的智慧，但我们已经走进一个我们常说的世界：赢家更少，但更大。</p>
+<p>对。而且我觉得这在结构上是因为人工智能市场的动力学，以及公开市场只想要最大的那些上市。所以在这个背景下，持股目标必须大幅调整，关键是先进到好交易里。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>我同意。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="rory"><div class="label"><span class="badge" title="罗里·奥德里斯科尔（Rory O&#x27;Driscoll）">罗里</span></div><div class="content">
+<p>就我而言，我觉得你当初就该做那笔。它对基金规模无关紧要，而且他想做。如果我在投资委员会里，我会说：往下走吧，不过是25万。</p>
+<p>我记得你请过VenCap那位脾气很坏、却非常非常厉害的人，他是最棒的。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>我喜欢他。</p>
+<p>所以他显得脾气坏。只是先记录在案：他只是英国人。和加州人比，整个民族都显得脾气坏，这只是有点怪。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jason"><div class="label"><span class="badge" title="杰森·莱姆金（Jason Lemkin）">杰森</span></div><div class="content">
+<p>伙计，我不认识他。不过他在我一两篇推特、领英下面写的评论，脾气坏这档绝对拉满，可在有限合伙人聪明程度上是十一分满分。我想到他在你上一期节目里谈持股：在他覆盖的新兴管理人里，持股大概掉了50%。回到基兰那件事，你本来就该做那25万，因为如果你喜欢马蒂，为这点事闹情绪不值得。把罗里的观点浓缩一下，我会这样说：</p>
+<p>我觉得你必须把以前的人工智能持股模型砍掉三分之二。如果以前的模型是持股15%，能拿到7.5%当然好，但成交是5%你也得忍。你应该争取7.5%。这只是我看遍之后的启发式判断。放到投资委员会里我会说：我们2023年或2024年的目标是要持有十一实验室的15%；可如果我们能拿到5%，也应该做，因为即便经过稀释，结果也远不止值回票价。这其实是把他的论点倒过来用。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="rory"><div class="label"><span class="badge" title="罗里·奥德里斯科尔（Rory O&#x27;Driscoll）">罗里</span></div><div class="content">
+<p>杰森，我要推回你的论点，因为我听到你前面那截，基本上是：做这25万吧，反正无关紧要，支票很容易，那就写。让我说完。</p>
+<p>我跟你说，这是个糟糕的理由。它是一个能让谈话停下来的好理由，因为「无关紧要」你就不必再讨论。可我要说的是：你应该做这25万，是因为你认为自己能让它变得要紧。这是更难的讨论。你在1亿估值上投进25万。我愿意打赌，像哈里这样一个讨人喜欢的年轻人，如果当年在1亿估值上拿了十一实验室的25万，他会一路往上跟，现在会到500万、1000万、甚至1500万。</p>
+<p>关键是，这该死的东西还在复合。所以他会先把脚迈进门。这才是这里的恍然大悟。是的，这不是我们过去的风格，但我已经接受：世界现在就是这样。真正了不起的交易很少。如果第一天就能钻进15%，太好了；如果不能，你也得想办法钻进去。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jason"><div class="label"><span class="badge" title="杰森·莱姆金（Jason Lemkin）">杰森</span></div><div class="content">
+<p>再回到十一实验室的早期，这家公司太惊人了。你回头看，特威利奥（Twilio）大概有50亿美元的年化收入。如果你当时不理解人工智能会往哪走，不理解十一实验室的力量，你永远不会想到它能按这个速度增长。你也许会说：我喜欢马蒂，种子轮我做，1亿有点贵，因为你的对标太糟了。通信虽然是最大的空间之一，对标就是不行。你必须眯着眼看，就像很多事情一样。你必须眯着眼看出：天啊，智能体、人工智能和应用的整套工作方式会爆炸。你必须看见这一点，因为这是那些总可达市场最后指数级大于我们预想的案例之一，是指数级地更大。</p>
+<p>塞拉那个案例，总可达市场也许正是我们当初以为的那个，只是他们会像黑洞一样把它吞掉。企业软件里很多人害怕的就是这个：塞拉会把他们全部吃掉。很多企业领袖被吓到了。但我不确定人们是否真的相信它在改变企业软件的总可达市场，他们更像是相信它在吞噬这个市场，就像《星际迷航》里那个飞过来把行星吃掉的东西。他们觉得塞拉就是那个，会把所有企业玩家吃掉，但并不把蛋糕做大。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="rory"><div class="label"><span class="badge" title="罗里·奥德里斯科尔（Rory O&#x27;Driscoll）">罗里</span></div><div class="content">
+<p>对。因为我从根本上觉得，塞拉是「你已经在做这件事，现在用更好的软件来做」；而十一实验室是「你以前做不到，现在让我们来做」。一个本质上是把时间、把市场做大，一个在更宽的层面上是替代。这一点我同意。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s06">
+<div class="body-sec-head"><h3>安德森瞄准200亿美元新基金，巨型平台是否已经赢了？</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>我们刚才谈到结果规模在变大，持股机制在变，而有消息说，安德森正在推进为新基金募集200亿美元。200亿。科斯拉现在也有一只65亿美元的新基金。</p>
+<p>我们请过VenCap的戴维·克拉克（David Clark）上节目，他说巨型平台已经赢了，现在做种子投资人、做种子基金，从未如此艰难。感想，反思？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="rory"><div class="label"><span class="badge" title="罗里·奥德里斯科尔（Rory O&#x27;Driscoll）">罗里</span></div><div class="content">
+<p>我觉得这是真的。所谓「盖棺才能论幸运」，但他们确实正在赢。因为从定义上讲，如果你一年前募了150亿美元，现在又能募200亿，你大概已经做出了足够多的成绩来支撑这件事。这套模式在运转，而「赢家更少但更大」，再加上人工智能世界的资本密集，确实很适合这些玩家。所以是的。我甚至不打算玩那种愤世嫉俗：潮水退去他们就会错。我觉得潮水退去时，我们都会摔在同一类问题上，而平台公司里最优秀的那些会活下来、会持续。所以我认为，这套策略奏效了，也适合我们自2010年以来所处的市场。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jason"><div class="label"><span class="badge" title="杰森·莱姆金（Jason Lemkin）">杰森</span></div><div class="content">
+<p>只看我们的案例：塞拉在融15亿美元，假设十一实验室融10亿。听着，他们不会包整轮，但概念上，你需要那么大的基金，才能在这些交易里真正上场。这都是十亿美元量级的轮次。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="rory"><div class="label"><span class="badge" title="罗里·奥德里斯科尔（Rory O&#x27;Driscoll）">罗里</span></div><div class="content">
+<p>你说得完全对。我可以打电话说：嘿，你这轮我有两三千万。他们会像：伙计，你连秘书那关都过不去。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jason"><div class="label"><span class="badge" title="杰森·莱姆金（Jason Lemkin）">杰森</span></div><div class="content">
+<p>一点没错。你想在一轮里放进去5亿美元以上，基金里还要有一点分散，还要留一点后备，那你得有多大？大概150亿到200亿。科斯拉那只听起来偏小，听起来科斯拉创投（Khosla Ventures）会很紧张，他们大概得往后退，去做一些自己做不了的交易。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>用简单的话把账摊开：如果你募了200亿美元，做100笔交易，平均每笔就是2亿美元。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="rory"><div class="label"><span class="badge" title="罗里·奥德里斯科尔（Rory O&#x27;Driscoll）">罗里</span></div><div class="content">
+<p>平均2亿。把这句话慢慢说一遍。而且他们去年才募了150亿，对吧？同样的算法，平均每笔1.5亿。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jason"><div class="label"><span class="badge" title="杰森·莱姆金（Jason Lemkin）">杰森</span></div><div class="content">
+<p>而且那是在一年里，罗里，这一点很重要。不是分三十三个月摊下去。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="rory"><div class="label"><span class="badge" title="罗里·奥德里斯科尔（Rory O&#x27;Driscoll）">罗里</span></div><div class="content">
+<p>有意思的是，因为我有点强迫症，我会每年回头看退出。在人工智能世界到来之前，这套数学根本撑不住；而现在看起来撑得住。也正因为如此，我才随口说平均支票得是2亿，可这个信息其实完全没用。像我们这种做A轮和B轮的基金，可以说一个平均支票规模，因为标准差很低。可当你在投200亿美元时还谈「平均支票规模」，说明你根本没理解问题。你真正的工作，是既要有大量一千万、两千万的支票，同时又要在安索皮克和OpenAI里放进20亿美元。最大和最小支票之间，得有三到四个数量级的差距，这是唯一能把钱投出去的办法。你不可能全投在A轮和B轮。而如前所述，能做到那个规模的公司本来就很少。所以你必须有能力把支票规模大幅调上去，这正是后来这些后期基金能运转起来的技能。我觉得彼得·蒂尔（Peter Thiel）是个中高手，因为他懂这套数学，而且很多年前就懂了。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>罗里，要让Scale变成一家平台基金，得发生什么？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="rory"><div class="label"><span class="badge" title="罗里·奥德里斯科尔（Rory O&#x27;Driscoll）">罗里</span></div><div class="content">
+<p>你得变得更大。你得募到更多钱，并且募成功。你得变成一个不同的、更复杂的实体。你得能把钱募来，能把钱投出去，还能管得住那样一家公司。这些事情都做得到，但已经有一拨人做得非常好了。这不是我现在想做的事。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>非常感谢。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="rory"><div class="label"><span class="badge" title="罗里·奥德里斯科尔（Rory O&#x27;Driscoll）">罗里</span></div><div class="content">
+<p>这并不是在说「从这里能不能走到那里」。我不认为，从我现在站的位置，能走到那个地方。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>如果有二十亿、三十亿，你难道不会觉得自己装备更好吗？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="rory"><div class="label"><span class="badge" title="罗里·奥德里斯科尔（Rory O&#x27;Driscoll）">罗里</span></div><div class="content">
+<p>可我总要问问题的另一面：你觉得自己投得动吗？你有没有建成能又快又正确地投放的基础设施、能力和组织直觉？钱很快投出去并不难。我不想做的，是拿着二十亿、三十亿却投不好，因为我自己的钱也在里面，而且你对有限合伙人的义务是非常认真的。我觉得会有少数非常成功的平台公司，能穿过下一轮起伏周期；也肯定会有一些人募到很多钱，而从定义上讲，募到很多钱，你也就可能亏掉很多钱。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jason"><div class="label"><span class="badge" title="杰森·莱姆金（Jason Lemkin）">杰森</span></div><div class="content">
+<p>我其实觉得很多人已经在用这套策略。我们还没到特殊目的载体的峰值，连靠近都谈不上。任何人，只要能管好自己的有限合伙人、有足够大的有限合伙人底座，就能把公司一路送到大规模流动性。他们不能错过最新一轮的十一实验室，可人们已经能通过特殊目的载体，给自己的公司带去大量追加投资。先别说机会基金、附属基金，光是拉起超大规模的特殊目的载体就行。有一只专属的200亿当然更舒服，你不必再去拼凑特殊目的载体，但事情没有那么非黑即白。只是，如果你口袋里不一定攥着那5000万，打起这种仗就会很别扭。</p>
+<p>所以这件事在你有按比例跟投权的时候更好使。你的问题其实有两个版本：你能不能够早地进到交易里，然后再把它们一路加到天上去。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="rory"><div class="label"><span class="badge" title="罗里·奥德里斯科尔（Rory O&#x27;Driscoll）">罗里</span></div><div class="content">
+<p>杰森，这正是差别所在，你说得对。如果你早期就在局里，对一家了不起的公司拥有10%的按比例跟投权，你可以把特殊目的载体加到天上去。可这些平台公司的逻辑正好相反：当对方在融20亿美元时，他们会接到两个电话。一个说：嘿，我是安德森，这些年我们聊过，虽然还没投过，但我们有一只200亿美元的基金，可以写10亿美元的支票。另一个是罗里或哈里打来的：嘿，我们有一只9亿美元的基金，可以写四千万、五千万。谁的电话会先被回？关键是：当你在争五亿到十亿美元的轮次时，你必须有足够大的支票才算数，否则你就要担心逆向选择，以及所有其他问题。所以我认为，作为早期投资人，你有很多办法变现按比例跟投权；但如果你想像全阶段投资人那样，拿下五亿到十亿美元的成长轮，你就得能开出两三亿美元的支票；要做到这一点，你就得是一只二十亿到四十亿美元的基金。这就是数学。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s07">
+<div class="body-sec-head"><h3>有限合伙人把钱放安德森还是科斯拉，以及品牌为什么空前重要</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>往下走之前，我要问一个不公平的问题，这非常不像我，你们也知道：作为有限合伙人，科斯拉和安德森之间，你把钱放哪？</p>
+<p>好，我先来……哦，这沉默我都能感觉到。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jason"><div class="label"><span class="badge" title="杰森·莱姆金（Jason Lemkin）">杰森</span></div><div class="content">
+<p>我肯定会把钱投给安德森。百分之百安德森，这连问都不用问。科斯拉本人大概是我们这个时代最顶尖的三位单体投资人之一；按时间加权、再考虑到他起步有多早，他也许是我们这辈子最好的投资人，我赌他是。好。可他是一个人。公司里还有其他相当不错的人。只是当我和早期创始人聊天时，科斯拉这个品牌不会冒出来。我不是说里面的个人不会被提到，而是安德森的品牌强到，作为有限合伙人，我会把钱放在那里，因为我知道：即便他们还没进局，每一笔交易也都会把他们纳入考虑。这就是我在今天这个世界想要的：我要你在每一笔交易里都被预先考虑，不是「考虑一下」，是「预先就在名单上」。所以我必须选安德森。就算科斯拉的数字更好，我也得选安德森。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="rory"><div class="label"><span class="badge" title="罗里·奥德里斯科尔（Rory O&#x27;Driscoll）">罗里</span></div><div class="content">
+<p>不太情愿地，我觉得你是对的。而且他们已经超越了最初那两个人。有意思的是，你现在听到的名字是马丁·卡萨多。他们非常成功地搭起了一块块有活力的基础设施，让卡萨多这样的人能建立自己的名声和声誉，而不是什么都绕回同一个人。所以是的，就机构连续性而言：一边是一位杰出的单体投资人，一边——得给安德森记一功——他们建成了一台机器。</p>
+<p>他们建成了一门生意。他们大概是少数几家有朝一日能令人信服地上市的风险投资机构之一，因为他们可以真正地说：我们已经超越了最初的两位创始人。这是一项了不起的成就。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jason"><div class="label"><span class="badge" title="杰森·莱姆金（Jason Lemkin）">杰森</span></div><div class="content">
+<p>我觉得对创始人来说，风险投资的品牌正处于有史以来最重要的位置，我甚至不太确定为什么。我们经历过几波：资本可以互换的那一波，谁在乎的那一波，我只在乎普通合伙人的那一波，明星普通合伙人的那一波。但基金品牌这件事，只是因为创始人现在动得太快。他们想收藏那个普拉达包式的风投，然后往前走。他们想现在就把这轮做完，而且要从一个品牌名字那里拿。他们不做尽调，我甚至不知道他们除了Cursor和其他几笔之外，是否真的了解马丁·卡萨多做了什么。他们就是想要安德森的品牌，然后马上继续往前。</p>
+<p>他们就要现在。YC也从中受益了。人们甚至不在乎这对自己有没有好处，他们只要这个品牌。现在大家都疯了，YC正处在历史最高点。我们可以谈平台，可没有品牌的平台，并不是完美的位置。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>通用催化剂（General Catalyst）有品牌吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jason"><div class="label"><span class="badge" title="杰森·莱姆金（Jason Lemkin）">杰森</span></div><div class="content">
+<p>没有，至少在我坐的这个位置上没有。我不是说他们没有，也没有贬低的意思，只是在我和已经有收入、但仍偏早期的创始人合作时，它几乎从不被提起。诺维斯特（Norwest）不是刚募了40亿美元，或者差不多这个数吗？我相信他们会做得很出色。可那是有平台规模、却没有在每场对话里都被提起的品牌。我不是说他们不能把基金做到十倍。我只是觉得，直到——红杉（Sequoia）和安德森的品牌，正处在有史以来的峰值。以前有个衡量峰值价值的缩写，我一时想不起来。但就它们此刻的峰值，再加上YC，在「对创始人有多重要」这条风险投资品牌尺度上，我觉得已经高到几乎不能再高了。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="rory"><div class="label"><span class="badge" title="罗里·奥德里斯科尔（Rory O&#x27;Driscoll）">罗里</span></div><div class="content">
+<p>你看，品牌是什么？就是把大量信息压缩进一个词，向桌子对面的人传达某种东西。品牌什么时候特别有用？人们走得很快、不确定性很高的时候。我觉得这正是你现在在人工智能世界里面对的情况。我完全同意，品牌的价值现在极高。说到你刚才的点，我也不喜欢点名说谁没有品牌。我认识和喜欢诺维斯特那些人，我觉得他们是精明、聪明的投资人，也会赚很多钱。我只是觉得，如果你有安德森那样的品牌，这场游戏会更好打。它在这个市场里确实带来实质性优势。于是我们其余的人就得问自己：我们的品牌和那个比起来如何？没有那么响，因此你必须承认，那个品牌会带来某种优势。规模当然也可能有劣势，某一天也许会显出来。但从根本上讲，这是一个非常看重品牌的时刻，而且完全说得通：在经济上，它是信息的代理，用于一个你没有时间去获取信息的世界。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jason"><div class="label"><span class="badge" title="杰森·莱姆金（Jason Lemkin）">杰森</span></div><div class="content">
+<p>好，经典意义上品牌就是信息的代理，这当然对，在所有购买决策里一向如此。听着，这期播出之前我会去YC的演示日，我会带着学生心态进去，把这个问题拿去问每一个人。只是我们有时会稍微忘记：这个世界的节奏已经竞争到这种程度，每一个空间里，更强的竞争对手都比二十四个月前多了二十倍。所以创始人会想，如果能尽快把某种品牌放进股东名单，就会给自己一点优势。三十六个月前，人们想的还是：也许他们的人才基金能帮我找到一位销售副总裁。安德森刚刚放弃了他们的人才团队，直接解散了。现在已经不是人才那档事了。我只是需要世界上每一点优势，如果我要去打十一实验室。我有更好的语音接口，有更好的智能体，可我连20VC都上不去，哈里连我的推文都不回。</p>
+<p>基兰想投进25万，哈里却不愿意做。我该怎么脱颖而出？所以即便它并不真的要紧，你也得去试，你也得把每一点优势都拿到。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>这就像品牌和分发。不是在炫耀，也不是在卖，只是一个有意思的变化。以前创始人会说：好，我愿意从20VC拿25万。现在他们愿意给我们数百万，希望这能打开一个分发平台。创始人的估值标尺变了，方式和品牌那件事很像。不过关于安德森，我还想说——</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jason"><div class="label"><span class="badge" title="杰森·莱姆金（Jason Lemkin）">杰森</span></div><div class="content">
+<p>因为这是同一件事。竞争太激烈了，我只好想：哈里是不是值二十四个月前的十倍、二十倍？也许不是，可我需要一点优势。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>完全是。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jason"><div class="label"><span class="badge" title="杰森·莱姆金（Jason Lemkin）">杰森</span></div><div class="content">
+<p>我有那么多优秀的竞争对手，我需要优势。所以也许它不值这个价，但值得一试，值得一试。我想说的是：我觉得安德森在品牌建设上非常有策略、非常刻意。我完全不是在贬低诺维斯特，我真的很喜欢他们。只是其他公司在品牌建设上，没有安德森那么有策略、那么刻意，好处也就因此落在他们头上。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s08">
+<div class="body-sec-head"><h3>YC 对最好的创始人仍是高质量信号吗？</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>杰森，你觉得YC仍然是高质量信号吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jason"><div class="label"><span class="badge" title="杰森·莱姆金（Jason Lemkin）">杰森</span></div><div class="content">
+<p>对谁而言？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>对最好的那些创始人。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jason"><div class="label"><span class="badge" title="杰森·莱姆金（Jason Lemkin）">杰森</span></div><div class="content">
+<p>绝对是。想进YC的创始人，他们相信这是高质量信号吗？是这个问题吗？那些二十一岁的孩子想进YC吗？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>你觉得优秀的工程师会认为YC是高质量信号吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jason"><div class="label"><span class="badge" title="杰森·莱姆金（Jason Lemkin）">杰森</span></div><div class="content">
+<p>我相信，对于那些激光般聚焦于成为成功创始人、今天还没有全部答案、还没有把一切想明白的人，这个品牌比以往任何时候都更强。如果你已经全部想明白了，你已经在跑道上了，也许就不一定。但YC仍然在填补从第一天起、从保罗·格雷厄姆（Paul Graham）那个年代就存在的那个缺口。它是一个缺口解决者。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="rory"><div class="label"><span class="badge" title="罗里·奥德里斯科尔（Rory O&#x27;Driscoll）">罗里</span></div><div class="content">
+<p>我想接一句，因为我完全同意。品牌这件事有时会把人带偏。杰森，我完全同意你：如果你是两名OpenAI的研究者，哪怕你只有二十五、二十六、二十七岁，过去两年已经在和风险投资人拉网络，你根本不需要任何帮助就能拿到5000万美元的种子轮，完全不需要，也不需要YC，什么都不需要。可还有成百上千想试一把的创业者，他们在硅谷没有关系，不懂门道。YC满足的正是市场需求：把一两个人的创始团队，从只有一个想法、别的什么都没有的天真梦想者，变成至少有像样机会去融种子轮和A轮的、打磨过的产品。所以它有市场需求。我对此强烈同意，而这几乎和品牌无关。现在再谈品牌。哈里，你真正想问的，是不是那个永恒的问题：YC里的东西是不是比以前差了？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>不是，完全不是那个意思。而是随着批次的深度和频率增加，他们还能不能维持一个溢价品牌？就像很多事情一样，当你加入近乎无限的供给，会不会出现品牌稀释？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jason"><div class="label"><span class="badge" title="杰森·莱姆金（Jason Lemkin）">杰森</span></div><div class="content">
+<p>我觉得它像劳力士（Rolex）：两者可以并存。劳力士是手表销量最大的，同时也是最被向往的品牌。你可以在伦敦嘲笑一块劳力士，可YC仍然像创始人里的劳力士。还有别的品牌，但它是第一，而且是奢侈的那一档。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="rory"><div class="label"><span class="badge" title="罗里·奥德里斯科尔（Rory O&#x27;Driscoll）">罗里</span></div><div class="content">
+<p>我会从另一个角度争，因为我其实觉得，他们从一开始就表达过一种愿望：扩大创业者的数量。所以你在往这个方向靠时，几乎会在某种程度上牺牲一点排他性，而这种排他性也许是Neo会去做的。但这没关系。每个人都在抱怨、在发牢骚，可你回头看每一批，总会冒出了不起的东西。我记得洛瓦布勒（Lovable）出来的那一批，人们说YC里没什么东西，然后你看，洛瓦布勒杀出来了。如果你每个季度都收下大约一百家相当高质量的公司，就会有一两家惊人的结果，而这已经足够。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jason"><div class="label"><span class="badge" title="杰森·莱姆金（Jason Lemkin）">杰森</span></div><div class="content">
+<p>我再补一点，也是我觉得YC品牌真正帮到忙的地方。哈里，你问了这个问题，我也看到另一面。听着，如果你从OpenAI出来就能按1亿美元的投前估值融资，你不会去走YC，有些人也许会，那对他们很好。我自己肯定不会浪费那个时间和稀释。可当你和斯坦福、麻省理工的大一学生聊天，他们里的多数人会想：我该不该创业？当然多数人最终不会。剩下的人想进投行，因为他们觉得没有别的工作了。今天好像只剩创业和投行。</p>
+<p>还有少数别的路，但如果你和孩子们聊——而且我觉得YC在很早、我自己还没完全看明白之前，就已经在这件事上投入了。其他人也更早赢过，比如罗里提到的Neo，那大概是我去年、前年「年度公司」的候选，他们也扎进了这条线，而且做得很好。斯坦福、哈佛、麻省理工有的是这样的孩子。如果他们里有一半想创业，而你鼓励他们、并帮助其中一些本来不会迈出那一步的人做成，那就是史诗级的。你丢掉几个给别人没关系，丢掉几个给Neo、给蒂尔（Thiel）以及那些根本没上过大学的人，也没关系。可伙计，它就是一股自然之力。哈里，你当年退学太早，根本没来得及看见——我是说十年前，你已经老了——但在美国那些顶尖大学里，每个孩子都觉得退学去做一家创业公司是酷的。不只是酷，他们在讨论：我们能做什么创业公司？最聪明的那些孩子进了麻省理工、斯坦福、哈佛，他们下一步想去的学校就是YC。不是所有人，但够了，基数够了。你一年大概只需要三四个超级成功，这就够了。</p>
+<p>这也是要点。我觉得YC是每一家本地种子基金的敌人。我把话说死。如果你是澳大利亚或任何一个地方的本地种子基金，它绝对是敌人。劳力士这个比喻我完全喜欢。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>一直都是。我整个风险投资生涯里，它都是那个敌人。杰森，听你刚刚那样说，我其实很难过，因为它和英国、欧洲呈现出鲜明的反差。那里当然也有小的创业热点，但那条确定的路并不是去创办一家公司。它就是不是。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jason"><div class="label"><span class="badge" title="杰森·莱姆金（Jason Lemkin）">杰森</span></div><div class="content">
+<p>在斯坦福和麻省理工，它就是。我敢保证在哈佛也是，在斯坦福更是，它就在街对面，它就是默认选项。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="rory"><div class="label"><span class="badge" title="罗里·奥德里斯科尔（Rory O&#x27;Driscoll）">罗里</span></div><div class="content">
+<p>而这并不能让——我很多十年前在英国创办过公司，难就难在失败是不被原谅的。我在英国失败过，那糟透了。可你如果在YC之后失败，你会去Meta找一份工作。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>我觉得不全是那样。我觉得起步本身也很难。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="rory"><div class="label"><span class="badge" title="罗里·奥德里斯科尔（Rory O&#x27;Driscoll）">罗里</span></div><div class="content">
+<p>对，我同意。起步很难，失败很容易，而失败时又得不到原谅。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>在旧金山，我有一个好想法，跟朋友一聊，罗里你喝咖啡就听说了，然后说：嘿，你听起来挺有意思，要不要来开个会？这比在英国北安普敦（Northampton）一个人埋头苦干、周围没人懂，有意思得多。那太糟了，真的很糟。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jason"><div class="label"><span class="badge" title="杰森·莱姆金（Jason Lemkin）">杰森</span></div><div class="content">
+<p>再想想YC做了什么。你进了，能拿到多少？第一张支票是多少？我忘了，现在是50万，还是80万？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>70万。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jason"><div class="label"><span class="badge" title="杰森·莱姆金（Jason Lemkin）">杰森</span></div><div class="content">
+<p>好，70万。你立刻就能和其他YC创始人住在一起，还可以和他们一起去一家联合办公空间工作。最差的情况，演示日你还能融到50万。少数人一张也拿不到，但通常至少能拼出50万。再差，这笔钱也能让你撑十八个月。我不是说你不必拼命、不必努力，但它已经被产品化了，不像伦敦；而且同一栋楼里还有二十个朋友在支持你。你要做的，不过是交出大约8%的公司，然后就可以上路了。这是一笔好买卖。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>我同意，我同意。他们在Bookface上，也就是那套投资人反馈平台上，也做得非常出色，用得非常细。完全同意。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s09">
+<div class="body-sec-head"><h3>扎皮尔还能不能熬过智能体，以及卖掉、上市还是重新创立</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>好了伙计们，我觉得扎皮尔（Zapier）在韦德·福斯特（Wade Foster）带领下的重新创立很有意思。我不知道你们是不是觉得这不相关。杰森？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jason"><div class="label"><span class="badge" title="杰森·莱姆金（Jason Lemkin）">杰森</span></div><div class="content">
+<p>我们终于关掉了扎皮尔。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>你能先给一点背景吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jason"><div class="label"><span class="badge" title="杰森·莱姆金（Jason Lemkin）">杰森</span></div><div class="content">
+<p>我原来甚至不知道……看，我觉得扎皮尔正处在很多被投公司都会遇到的那种经典困境里，只是某种意义上更好，也某种意义上更糟。扎皮尔在人工智能之前，解决了一个极其难的问题：我怎样才能不靠工程师，就让两个应用互相说话。在那之前，这几乎无法解决。我怎么把马克托（Marketo）连到另一个应用？怎么把HubSpot连到销售用的那个东西？没有工程团队就做不到。而你的工程团队脾气又很坏，不想做，你还得为一种功能或一个HubSpot集成争上四个星期。然后扎皮尔直接帮你接上了，它就是能用，简直太漂亮了。我用了十年。它也不贵，做到规模时可能会贵，但便宜，而且就可用。有时一些连接会有点头疼，你得有点极客才能设好，但整体就是很好。后来很多应用开始内置扎皮尔钩子，数据会自动同步、自动共享。它也许是终极的无代码产品。我觉得它非常出色。</p>
+<p>他们唯一的问题是：它太便宜了。因为是几分钱几分钱地计，这成了一个元问题，他们花了太久才做到三亿、四亿美元的收入。但仍然出色，非常出色。它被嵌进那么多产品，是一道很隐蔽的护城河：你为什么要用别的？又便宜，又已经内置，我不必去弄webhook，甚至在webhook之前扎皮尔就能用。问题是，有了我们所有这些智能体，它们会自己去建。不管是MCP——这个节目刚开始的时候，MCP还显得又极客又笨，现在每个应用都有MCP服务器了——就算没有，大多数人也已经把接口升级成对智能体友好，速率也更高。于是我们的智能体开始直接走。</p>
+<p>它们不再需要扎皮尔。韦德的观点是：那种直连是一次性的，不稳定，而且考虑到持续的大模型调用以及你得自己去建，实际上可能更贵。这些都对，都对。可这意味着它会像Canva那样被侵蚀。不是说我不再需要Canva，也不是说我一定不再需要Zaps；只是当10%、20%、50%、80%的连接改走MCP或接口时，我不再需要它们，因为我的智能体不在乎。我的通用智能体，甚至Muse、Instinct，你用它们的时候，它有多少次会问你要一个Zap？不会。它只是让你通过接口或MCP登录第三方应用。Muse不需要扎皮尔。所以我不认为它会消失。我最后一个故事是：我们那个「什么都管的人工智能营收副总裁」，我上周才发现，它自己直接把我们最后一个Zap建好了。它大概跟阿梅利亚（Amelia）说了一下，然后就不再需要扎皮尔。</p>
+<p>它用了十五分钟。那这不稳定吗？它可能会坏吗？当然。但那是我们的核心智能体，我们每天都在升级，所以没关系。边缘的事情我仍然会用Zaps。可十年之后我们将关掉它，只因为我们的智能体不再需要它。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="rory"><div class="label"><span class="badge" title="罗里·奥德里斯科尔（Rory O&#x27;Driscoll）">罗里</span></div><div class="content">
+<p>这些我都同意。那我们就让它变得更有意思：有了这些信息，你该怎么办？因为这很像许多上一代的上市和私营公司。我在想，如果你去问首席执行官：你现在可以处在三个位置上，你更愿意哪一个？一，像现在这样继续私营，你能做你想做的事；二，情况相同，但你已经上市了，风险投资人已经出局，你得作为上市公司，或者像HubSpot那样去面对这件事；三，你早该卖掉，拿走那十五亿美元，让这不再是一个问题。如果你早就知道这种平台迁移会来，你觉得这位首席执行官会希望自己当时怎么做？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jason"><div class="label"><span class="badge" title="杰森·莱姆金（Jason Lemkin）">杰森</span></div><div class="content">
+<p>认识韦德的人都喜欢韦德，他是那种被大家深爱的创始人，人人喜欢他。该给他鼓掌。这么说可能不公平、也不厚道，你们可以嘲笑我，可我会拿这件事去对比艾尔泰布尔（Airtable）的豪伊（Howie）：在类似的动态里选择放弃，说把蛋糕拿走吧，我拿走那四千万或五千万，再加上二次出售套现的两亿，我去搞HyperAgent，钥匙给你们，然后裁掉80%的员工。韦德还在局里，他在重新创立这家公司，而且是带着微笑和能量在做。作为创始人，我对这个的尊重，要比卖给本丁斯普恩斯（Bending Spoons）高出一百倍。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="rory"><div class="label"><span class="badge" title="罗里·奥德里斯科尔（Rory O&#x27;Driscoll）">罗里</span></div><div class="content">
+<p>同意。也正因为如此，我觉得这非常——</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jason"><div class="label"><span class="badge" title="杰森·莱姆金（Jason Lemkin）">杰森</span></div><div class="content">
+<p>我提起这个，是因为他们都是无代码领域的领先者。但有一个关键差别。这是一个非常有意思的观察，而且我不会去评判任何人：你已经做成了3亿美元收入，已经成功了，现在却意识到，天哪，我实际上得再做一遍，这到底是什么情况。这一定难到不可思议。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="rory"><div class="label"><span class="badge" title="罗里·奥德里斯科尔（Rory O&#x27;Driscoll）">罗里</span></div><div class="content">
+<p>难到超出想象。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jason"><div class="label"><span class="badge" title="杰森·莱姆金（Jason Lemkin）">杰森</span></div><div class="content">
+<p>超出想象，对。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="rory"><div class="label"><span class="badge" title="罗里·奥德里斯科尔（Rory O&#x27;Driscoll）">罗里</span></div><div class="content">
+<p>我其实觉得他有一个优势：他差不多只有那些简易协议，没有更多。艾尔泰布尔的问题是，你有一大堆风险投资，一大堆优先清算权，一大堆要应付的人。可如果你是这项资产的唯一所有者，你可以说：先不管价值最大化，我热爱做我的软件公司，我为上一个时代把它做成了，现在我要为这个时代再做一遍。也许收入会往下走两年，也许现金流会往下走，但这就是我想做的事。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jason"><div class="label"><span class="badge" title="杰森·莱姆金（Jason Lemkin）">杰森</span></div><div class="content">
+<p>我同意。融了一百五十万的简易协议、再二次出售两千万，或者无论他们具体做了什么，这和那种结构完全不同。他们其实——他们没有做二次出售？我的印象是，贝瑟默（Bessemer）和其他几家是通过二次份额买进去的。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="rory"><div class="label"><span class="badge" title="罗里·奥德里斯科尔（Rory O&#x27;Driscoll）">罗里</span></div><div class="content">
+<p>相对整个局面来说，那是微不足道的。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jason"><div class="label"><span class="badge" title="杰森·莱姆金（Jason Lemkin）">杰森</span></div><div class="content">
+<p>所以他有自由去做自己想做的事，不像豪伊，大概正处在碾压式的压力之下；或者说得更重一点，米罗（Miro）的压力甚至更大。所以这一点很重要。可哈里提出的、我也一直在较劲的那道难题是：没有悬置压力的另一面。我在很多地方亲历过、也看见过：那种「不要卖掉」的压力，会让你把一次真正好的机会放走。有时那些只融过象征性一点资本、或者是靠自筹走过来的人，心态会非常不同，这很好、也很有力量，可你也许就会因此拒绝那份十亿美元的报价。我无法相信，在2021年的高峰，居然没有人出价20亿美元把扎皮尔买走。这叫人没法相信。</p>
+<p>那可是无代码领域的领先者，正处在巅峰，正处在自己的市场份额高点。</p>
+<p>资本效率高得惊人，位置也极好。任何处在开发者市场边缘的人，哪怕只是走向市场的边缘，哪怕是赛富时或HubSpot，都该在高点把他们买下来。HubSpot用20亿美元把他们收了，几乎没有下行。我知道拥有自由、能重新创立自己的公司是件好事，可我自己也能想起那么一两次：那种自由，有时反而不如有约束好。你会看到有创始人问：你上一公司已经个人赚了20亿，为什么还要融资？我以前从不信这个，但有时我会说：让马克·安德森坐在我的董事会里是好事，即使我能用自己的英伟达或谷歌的钱把公司养起来，让人踹我一脚也是好事。我以前不信，可我现在觉得这里面有真话。自由太多，你也许会变成——即便他们融了很多钱——变成WordPress或Automattic那样。自由最后往往会把你放在那个位置。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="rory"><div class="label"><span class="badge" title="罗里·奥德里斯科尔（Rory O&#x27;Driscoll）">罗里</span></div><div class="content">
+<p>我理解。一方面，由着自己来，你可以玩得很高兴；另一方面，按你的意思，你也可能稍微走火入魔，错过那个时刻。因为有一件很难真正内化的事——</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s10">
+<div class="body-sec-head"><h3>2027年再重新创立，是不是已经太晚？</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-1 guest" data-spk="jason"><div class="label"><span class="badge" title="杰森·莱姆金（Jason Lemkin）">杰森</span></div><div class="content">
+<p>对一次二十亿、三十亿美元的退出说「去你的」很容易。可如果你有投资人，有时那会迫使你更认真地对待它，比对没有投资人时更认真。这种重新创立的事我喜欢，但伙计，我觉得大多数人撑不过去。原因是：已经晚了。我是这样想的。我对韦德，或对布莱恩和达梅什（Brian and Dharmesh），没有任何贬低，因为我不一定是在说他们。可每个在2026年12月宣布要重新创立公司的人，我都会想：你知道，欧文·麦凯布（Eoghan McCabe）当年就在做这件事。我甚至不确定Intercom的芬（Finn）算不算完全成功。但那是2024年做成的，伙计们，2024年。对我来说，2027年再去重新创立公司，有点晚了。哪怕我参加投资人的董事会，听他们现在才谈这件事，我也会说：很好，去吧，可为什么要花这么久？你们已经丢掉了太多时间，这本来就是显而易见的。罗里和我，我是芬、是Intercom的小投资人，罗里是大投资人。我不知道在今天这个世界它本会走到哪，但那是2024年，欧文回来说：天哪，伙计们，我们得改，哪怕当时人工智能还只是一点点光。2027年，太晚了。也不是绝对太晚，我只是不会在走进2027年的时候，因为你在2027年才重新创立公司，就给你鼓掌。你从我这儿拿不到任何积分，抱歉。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="rory"><div class="label"><span class="badge" title="罗里·奥德里斯科尔（Rory O&#x27;Driscoll）">罗里</span></div><div class="content">
+<p>明白了。我觉得你点出了一个真实的、我也想了很久的问题：现在很多事情都已经晚了。</p>
+<p>晚了。坦率说，我做过的一件事是回头看自己在2023、2024年犯的错，那些本该做的交易。然后我对自己说：最难的是承认，你不能因为2024年没做，就在2026年再做一遍，美其名曰「赶上」。因为世界已经非常不同。我最近还在和人谈一些基础模型、一些新实验室：2026年起步，未必还能做成2024年能做成的那些事。资本未必还在，机会已经走了。我们进入这轮繁荣已经四年，2022、2023年还容易的事情，2024、2025年变难了，到2026年很可能已经做不到。把这一点内化，其实非常重要。你说得对，重新创立就是这类事：你会问，你的伟大时刻，是不是已经闪了一下，然后过去了？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>那你就去做吧。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jason"><div class="label"><span class="badge" title="杰森·莱姆金（Jason Lemkin）">杰森</span></div><div class="content">
+<p>是啊。公开地把这件事做出来，还是有价值的，别误会。我觉得这有好处，它在向你的客户、向你的员工——也许最重要的是向员工——传递：我们正在做这件事。可我不知道，伙计，2027年还是显得晚了。如果你有一个高兴的存量用户基础，什么时候都不算太晚，什么时候都不算太晚。但那只会换来一次轻轻的鼓掌。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>好消息是，我觉得没有人是为了你的掌声才做这件事的，杰森。所以他们会没事的。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jason"><div class="label"><span class="badge" title="杰森·莱姆金（Jason Lemkin）">杰森</span></div><div class="content">
+<p>抱歉。不是，我是觉得，人们以为自己会因此拿到积分，觉得这很了不起。或者像裁员一样，我不在乎。</p>
+<p>对，没有人再在乎了。一次裁员并不会自动让你的团队变好。当然，它也可能让团队变得更好，比如Cloudflare。可单靠裁员本身，除了也许能延长账面现金，什么也完不成。这不算数。</p>
+<p>那次裁员你打算拿来做什么，伙计们？你拿它做什么？这不算数。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>今天就到这里。我喜欢我们又钻进创业公司的深水区，那才是我们的主场。非常感谢。罗里，你能回来真是太好了。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="rory"><div class="label"><span class="badge" title="罗里·奥德里斯科尔（Rory O&#x27;Driscoll）">罗里</span></div><div class="content">
+<p>是啊。</p>
+</div></div>
+</section>
+</main><footer class="note">字幕整理稿 · 仅供阅读参考</footer>
+</div>
+<button id="top" type="button" title="回到顶部">↑</button>
+<script id="data" type="application/json">{"channel": "20VC with Harry Stebbings", "title": "OpenAI一年花掉450亿美元、融资碰壁｜a16z瞄准200亿美元新基金", "url": "https://www.youtube.com/watch?v=fhVLtBTbe9A", "videoId": "fhVLtBTbe9A", "published_at": "2026-12-03T15:00:31+00:00", "duration": 4057, "caption_source": "yt-dlp-auto（自动字幕 en-orig）", "guests": ["杰森·莱姆金（Jason Lemkin）", "罗里·奥德里斯科尔（Rory O'Driscoll）"], "speakers": [{"id": "harry", "name": "哈里·斯特宾斯（Harry Stebbings）", "role": "host", "short": "哈里"}, {"id": "jason", "name": "杰森·莱姆金（Jason Lemkin）", "role": "guest", "short": "杰森"}, {"id": "rory", "name": "罗里·奥德里斯科尔（Rory O'Driscoll）", "role": "guest", "short": "罗里"}], "intro": {"summary": "20VC 的哈里·斯特宾斯（Harry Stebbings）请回杰森·莱姆金（Jason Lemkin）和罗里·奥德里斯科尔（Rory O'Driscoll），用约一小时八分钟讨论这一周最吵的几件事：利奥波德·阿申布伦纳（Leopold Aschenbrenner）那封167页的信、OpenAI 按1.25万亿美元估值融资200亿美元为何碰壁、投资委员会里斯特莱普（Stripe）对十一实验室（ElevenLabs）、安德森·霍维茨（Andreessen Horowitz）瞄准200亿美元新基金，以及扎皮尔（Zapier）在人工智能里的重新创立。罗里把这封信看成四千名对冲基金经理里一次极其成功的议程设定，但不买「明年两家基础模型合计年化收入到9000亿甚至一万亿、远高于约3000亿共识」的推演；杰森则站在重度用户和仿生工程师一边，认为如果这些人的代币开支再翻两到五倍，利奥的估计就说得通。三人认为OpenAI 会被公开市场接住并折价交易，安索皮克（Anthropic）在增长、盈利和账上现金上已经领先；边际上更想押十一实验室而不是斯特莱普；作为有限合伙人会选安德森而不是科斯拉（Khosla），因为要的是每笔交易里的「预先考虑」。结尾处杰森说，2027年再宣布重新创立公司已经晚了，Intercom 的芬（Finn）早在2024年就动手了。", "points": ["利奥波德那封167页的信几乎人人都收到了PDF：他告诉「情境觉察」大使，第三季度扣除费用后亏了65%（罗里后来说一个季度掉了67%），因七月一批押注炸掉，但称今天的机会是基金有史以来最高的潜在回报。罗里把它视为出色营销和智识议程设定，并读完全文；内容从敏锐洞察排到他不信的部分。杰森觉得这很表演，像当年八百页的有限合伙人长信，目的包括防止波动期撤资，并认为「特斯拉和赛富时将死」偏戏剧化。罗里把它分成三桶：前0.1%的人工智能细思、前10%的对冲基金功课（包括对SK海力士的供应链尽调并赚到大钱），以及最后几章里黄金、房地产、英伟达归零和小行星采矿这类他建议直接忽略的内容。若按2024年《情境觉察》交易，即便经历回撤也还有四五倍；第二季度涨了230%，整体曾有四倍半。", "利奥的核心推演是：模型能力按伊波克（Epoch）等基准明年会加速变好，甚至有递归自我改进的淡淡暗示，因此他不相信分析师的收入下滑预测。若能力和收入的相关性保持，两家基础模型公司合计年化收入约9000亿美元，对比约3000亿的共识，他甚至抛出过年底合计一万亿。OpenAI 已公开说到明年年底1000亿，安索皮克方面暗示过2000亿到2500亿。通往9000亿有两条路：广泛采用，或五万、十万名拥有巨额代币预算的重度用户。罗里因编程之外的企业采用偏慢而不买明年一万亿，但也承认安索皮克在碰到10亿的前十二个月，自己只预测过5亿。杰森相信重度用户开支可再增两到五倍：赛富时传出非技术和销售每月限额100美元、工程和产品约1000美元；能创造回报的人每月花两三万、四万美元说得通；若智能体集群把二十到四十分钟的活压缩到两分钟，他愿意花十倍的钱，小机构也可再多花100万。若这些加总得上利奥的估计，杰森全押。", "OpenAI 据说按1.25万亿美元估值融资200亿美元，并不顺利。罗里指出对手安索皮克规模更大、增长更快、已经盈利且已上市，估值大约1.4万亿；OpenAI 第三季度末账上有1000亿美元，但今年亏损从原计划收窄到两百多亿，变成了450亿，为了竞争而打价格战。杰森说他们把阿斯特拉价格砍到比Opus便宜20%，谷歌也对霓虹在OpenRouter上跟降，价格战赢了份额、烧穿了亏损，作为对标这公司大概值8000亿到9000亿。十二个月后的共识是：OpenAI 会上市，相对当时市值折价30%到40%，并需要1000亿或2000亿美元；私募资金池并非无限，萨姆已跑遍主权财富基金并回头找过黄仁勋。安索皮克账上现金约2000亿美元，大概仅次于伯克希尔·哈撒韦。罗里给出两位数概率：上市后十八到二十四个月内，萨姆可能不再担任首席执行官；杰森认为格雷格·布罗克曼已被往前推，也许是一次试点，萨姆大约四十岁，当初非营利、甚至没拿股权，把位置交给下一个人并不丢脸。", "投资委员会里，斯特莱普估值2000亿，十一实验室330亿。杰森在边际上押十一实验室：这是地球上最进取的团队之一，销售驱动，想做语音和通信智能体里的DoorDash；智能体开工前已选好供应商，请不去吃饭、也骗不走，六十秒就能接上，不会主动切换，先发优势更薄但真实。哈里用杰森大约六个月前「商品化、替代之年」的判断来反问。上周押过的塞拉，联合创始人克莱在哈里节目里称十一实验室是头号对手；罗里认为眼下塞拉的语音收入哈里猜大约10%，两者模态仍分开，明年会更直接竞争。两家估值都在300亿出头，委员会可以两家都做，杰森觉得都有十倍空间。拉远看，斯特莱普2021年1000亿、2022年500亿、现在2000亿，五年约两倍，增速在15%到35%之间；十一实验室过去六个月就是两到三倍，2024年底约20亿，两年十倍以上。罗里说：二十岁会百分之百押十一实验室，八十二岁则大约70%斯特莱普、30%十一实验室。", "哈里曾因「高持股」原则，拒绝在约1亿估值上只投十一实验室25万美元。罗里和杰森都认为他该做：这是进门的一只脚，若一路跟投，现在可能已到500万到1500万美元；要把旧的15%持股模型砍掉三分之二，争取7.5%，5%也得忍。安德森据说在为新基金募200亿美元，一年前刚募过150亿；科斯拉有一只65亿的新基金。塞拉在融15亿，十一实验室或融10亿，科斯拉那只听起来偏紧。200亿做100笔，平均每笔2亿，且是在一年里，但罗里说「平均支票」对超级平台毫无意义：真正要同时写下大量一千万、两千万，以及在安索皮克和OpenAI里放进20亿，跨三到四个数量级，彼得·蒂尔精于此道。要拿下五亿到十亿的成长轮，需要两三亿美元的支票，因而需要二十亿到四十亿的基金；Scale并不打算变成那样的平台。作为有限合伙人，杰森百分之百选安德森而不是科斯拉，要的是每笔交易里的预先考虑；罗里不太情愿地同意，安德森已超越最初两人，建成一台能让马丁·卡萨多这类人自立名声的机器，甚至是少数有朝一日能令人信服地上市的风投之一。红杉、安德森和YC的品牌对创始人而言处在历史最高点；安德森已解散人才团队，创始人要的是尽快把普拉达包式的品牌放进股东名单。", "杰森认为，对还没有全部答案的创始人，YC作为缺口解决者比以往更强，像劳力士一样可以既量大又被向往；两名已经在和投资人拉网络的OpenAI研究者，不需要YC也能拿5000万美元种子轮。罗里记得洛瓦布勒那一批曾被说没东西，后来杀了出来；每个季度约一百家公司，有一两家惊人结果就够。YC是各地本地种子基金的敌人；在斯坦福、麻省理工，退学创业是默认选项，失败后还可以去Meta工作。哈里对比英国和北安普敦：那里创办公司不是确定的路。YC第一张支票约70万美元，演示日通常还能再拼约50万，交出大约8%的公司。扎皮尔方面，杰森用了十年后终于关掉：智能体经MCP和接口直连，上周他们的核心智能体用十五分钟自己建完最后一个Zap。韦德在重新创立，并带着能量留在局里；对比豪伊把艾尔泰布尔卖给本丁斯普恩斯，再加二次出售约2亿、另拿四五千万，转去做HyperAgent并裁员80%。扎皮尔主要是简易协议，贝瑟默等二次份额相对局面微不足道，因而有自由忍受收入下滑再做一遍；但杰森认为2021年高峰本该有人用20亿美元买走它，有时约束比自由更好。他认为2027年再宣布重新创立已经晚了，欧文带领Intercom和芬在2024年就动手；不能因为2024年没做，就在2026年补课。有高兴的存量用户，什么时候都不算太晚，但那只会换来轻轻一声鼓掌；裁员本身除了延长现金，并不算数。"], "verdict": "值得看：关心人工智能基础模型估值、私募融资能否走通、超级风投平台和有限合伙人该把钱放哪，以及无代码、SaaS公司如何被智能体改写的人，会在约一小时八分钟里听到大量具体数字、对比和来回交锋。可跳过：完全不关心私营市场定价或风险投资机构竞争，只想听单一创始人故事的人——本集是三人小组讨论，信息密度高，没有赞助口播，但也没有一条可以单独当教程的行动清单。", "audience": "听20VC、关注OpenAI与安索皮克竞争、十一实验室和斯特莱普、a16z与科斯拉新基金，或正在考虑「重新创立」自己公司的创始人、投资人和有限合伙人。"}, "sections": [{"id": "s01", "title": "开场预告，以及利奥波德那封刷屏的信首先是营销", "start_sec": 0, "summary": "片头先抛出后面才会展开的金句：杰森会把有限合伙人的钱投给安德森，连问都不用问；罗里说他们大概是少数能令人信服地上市的风投之一；哈里预告本集将谈利奥波德·阿申布伦纳刷爆互联网的信、斯特莱普对十一实验室，以及安德森和科斯拉的超大新基金；杰森则对「重新创立公司」泼冷水，觉得大多数人撑不过去。正式开场哈里欢迎罗里回来，并给出这封信的关键背景：利奥波德告诉「情境觉察」大使，第三季度扣除费用后亏了65%，因为七月里一批押注炸掉，但同时声称今天的机会是基金有史以来最高的潜在回报。罗里认为最重要的事实是几乎人人都收到了这封信：在大约四千名对冲基金经理里，他认识的人至少都扫过那份167页的PDF，而他本人读完了全文；在讨论对错之前，利奥波德已经把自己立成人工智能议程的设定者，这是极好的产品营销。杰森则想起自己当年做有限合伙人时收到的八百页长信，现在至少可以让克劳德代读；他觉得这很表演，大型风投也会写「我多么聪明」的版本，目的包括防止波动期撤资，并认为「特斯拉和赛富时将死」即便可能说中，也偏戏剧化。哈里自嘲自己也住在玻璃房子里；杰森补了一句：当信里具体谈安索皮克和OpenAI的近端方向时，作者是充分知情、人脉极深的。哈里于是转问罗里：哪些地方真正逼人检视先验判断。"}, {"id": "s02", "title": "模型能力加速，能否把基础模型收入推到万亿？", "start_sec": 220, "summary": "罗里转述利奥波德的核心图表：基础模型收入大致跟着模型有效性走，对照伊波克一类基准，他们预期明年能力会加速变好，甚至带一点递归自我改进的暗示；可明年偏偏是分析师预测收入大幅下滑的一年。因此利奥波德不相信那些预测，并抛出两家基础模型公司到明年年底合计年化收入一万亿美元的说法；若能力与收入的相关性保持，合计年化约9000亿，对比约3000亿的共识。哈里对账：OpenAI已公开说到明年年底1000亿，安索皮克只暗示过2000亿到2500亿。罗里本人强烈不同意明年出现一万亿，理由是编程之外的企业采用偏慢，但承认过去三四年「收入跟着性能走」的历史站在对方一边，而且即便错一半也仍高于当前预测；通往9000亿的另一条路，是五万、十万名拥有巨额代币预算的重度用户。他也指出这并不只是无知：安索皮克碰到10亿的前十二个月，自己只预测过5亿。杰森相信重度用户开支可再增两到五倍——赛富时传出非技术和销售每月限额100美元、工程和产品约1000美元，能创造回报的人每月花两三万、四万美元说得通；若智能体集群把二十到四十分钟的活压缩到两分钟，他愿意花十倍的钱，小机构也可再多花100万，若这些加总得上估计他就全押。罗里把信分成三桶：前0.1%的细思、前10%的基金管理人功课（包括对SK海力士的供应链尽调并赚到大钱），以及最后几章里黄金、房地产、英伟达归零和小行星采矿这类他建议忽略的内容；若按2024年《情境觉察》交易，即便回撤也还有四五倍，第二季度曾涨230%，整体有过四倍半，第三季度则掉了67%。"}, {"id": "s03", "title": "OpenAI 按1.25万亿估值融资200亿：能否做成，又会否上市？", "start_sec": 914, "summary": "哈里转到OpenAI正在市场上融资：据说按1.25万亿美元定价融资200亿美元，而且没有想象中容易。罗里说他们总得融到一些，但对手安索皮克规模更大、增长更快、已经盈利且已上市，估值大约1.4万亿；价格能出清市场，在1.2万亿以下总有一个价能融到1亿美元，他们只是不想那么做。第三季度末账上有1000亿美元，可今年亏损从原计划收窄到两百多亿变成了450亿，因为要打价格战；杰森解释他们把阿斯特拉砍到比Opus便宜20%，谷歌也对霓虹在OpenRouter上跟降，价格战赢了份额、烧穿了亏损，作为对标这公司大概值8000亿到9000亿。罗里六到九个月前就指出，战略优势已让给定价的一方，OpenAI成了价格接受者。看十二个月后，三人的共识是OpenAI会上市，相对当时市值折价30%到40%，并需要1000亿或2000亿美元；安索皮克十一月增长据说超过10%，且账上现金约2000亿美元，大概仅次于伯克希尔·哈撒韦，说明私募市场已经超载。杰森提醒资金池不是无限的，萨姆·奥尔特曼已跑遍主权财富基金并回头找过黄仁勋。罗里给出两位数概率：上市后十八到二十四个月内萨姆可能不再担任首席执行官；杰森认为格雷格·布罗克曼已被往前推，也许是一次试点，萨姆大约四十岁，当初非营利、甚至没拿股权，把位置交给下一个人并不丢脸。"}, {"id": "s04", "title": "投资委员会：斯特莱普2000亿，还是十一实验室330亿？", "start_sec": 1363, "summary": "哈里宣布投资委员会开场：一边是估值2000亿美元的斯特莱普，一边是330亿美元的十一实验室。杰森承认很难，但边际上选十一实验室——他的尽调认为这是地球上最进取的团队之一，销售驱动，想拿下语音和连接里的一切，要押语音和通信智能体里的DoorDash；斯特莱普已是人工智能受益者、迎来第三波动能，但没有那么彻底的进取，他站创始人马蒂的团队，并不认为斯特莱普会让他们亏钱。哈里用杰森约六个月前「今年是商品化和替代之年」的判断来反问。杰森说智能体不一样：它们开工前已选好供应商，请不去吃饭也骗不走，只有产品不好用、接口贵三倍、额度不行或MCP很糟才会流失；若又便宜又最好，六十秒就能接上，然后去干剩下的五百件事，先发优势更薄但真实。哈里提醒上周押过塞拉，并说联合创始人克莱在他节目里把十一实验室称作头号对手。罗里认为眼下塞拉的语音收入哈里猜大约10%，两者模态仍分开，塞拉大量高阶客户支持里语音要么缺席要么只占一小部分；到了明年会更直接竞争，但并非百分之百重叠。好消息是现在允许利益冲突，两家都可以做，估值都在300亿出头，杰森觉得都有十倍空间。"}, {"id": "s05", "title": "增长轨迹：十一实验室像十倍选项，斯特莱普更像债券", "start_sec": 1811, "summary": "罗里把问题拉远：安索皮克、OpenAI、斯特莱普、数据砖这类大市值私营公司里，有的一年十倍，斯特莱普则更成熟，国内生产总值下行时增速大约15%，与人工智能爆发绑在一起时大约35%。斯特莱普2021年市值1000亿、2022年500亿、现在2000亿，五年大约两倍，轨迹很美但可预测；十一实验室过去六个月就是两到三倍，2024年底约20亿，到2026年12月已是十倍以上。他的比方是：二十岁会百分之百押十一实验室，八十二岁则大约70%斯特莱普、30%十一实验室。哈里曾因「高持股」原则，拒绝在约1亿估值上只投十一实验室25万美元。罗里和杰森都认为他该做：若一路跟投，现在可能已到500万到1500万美元；要把旧的15%持股模型砍掉三分之二，争取7.5%，5%也得忍，先进到好交易里。罗里强调，正确理由不是「25万对基金无关紧要」，而是你认为自己能让它变得要紧，先把脚迈进门。杰森回溯早期：特威利奥大约有50亿美元年化收入，当时若不懂人工智能会觉得对标太糟；十一实验室把总可达市场指数级做大，而塞拉更像黑洞，可能吞掉企业软件里的现有玩家、却并不把蛋糕做大。罗里同意这个区分：塞拉是「你已经在做，现在用更好的软件来做」，十一实验室是「你以前做不到，现在让我们来做」。"}, {"id": "s06", "title": "安德森瞄准200亿美元新基金，巨型平台是否已经赢了？", "start_sec": 2240, "summary": "哈里接上：安德森据说正在为新基金募集200亿美元，一年前刚募过150亿；科斯拉则有一只65亿美元的新基金。他引用刚上过节目的VenCap戴维·克拉克：巨型平台已经赢了，现在做种子基金从未如此艰难。罗里认为这是真的：能连续募到这个量级，说明已经做出足够成绩，「赢家更少但更大」加上人工智能的资本密集很适合这些玩家；他不愿唱「潮水退去他们就会错」，最优秀的平台会活下来，这套策略也适合2010年以来的市场。杰森用正在发生的轮次作案例：塞拉在融15亿，十一实验室或融10亿，没有足够大的基金就谈不上真正上场，打电话说有两三千万连秘书那关都过不去；科斯拉那只65亿听起来偏紧。哈里把账摊开：200亿做100笔，平均每笔2亿，而且是在一年里；罗里却说「平均支票」对超级平台毫无意义，真正要同时写下大量一千万、两千万，以及在安索皮克和OpenAI里放进20亿，跨三到四个数量级，彼得·蒂尔精于此道。要赢五亿到十亿的成长轮，需要两三亿美元的支票，因而需要二十亿到四十亿的基金。罗里明确说，Scale并不打算变成那样的平台，他也不认为从现在的位置能走到那里，更不愿拿着二十亿、三十亿包括自己的钱却投不好。杰森认为特殊目的载体还远未到峰值；若早期拥有10%的按比例跟投权可以把后续加到天上，但当公司在融20亿时，能写10亿支票的电话才会先被回。"}, {"id": "s07", "title": "有限合伙人把钱放安德森还是科斯拉，以及品牌为什么空前重要", "start_sec": 2640, "summary": "哈里在一段可感的沉默之后问：作为有限合伙人，钱放科斯拉还是安德森。杰森百分之百选安德森，连问都不用问：科斯拉本人也许是这个时代最顶尖的三位单体投资人之一，甚至可能是最好的，可他是一个人；和早期创始人聊天时这个品牌不会冒出来，而安德森强到即便还没进局，每笔交易也会把他们预先纳入考虑，数字更好也改变不了这一点。罗里不太情愿地同意：安德森已超越最初两人，建成一台能让马丁·卡萨多这类人自立名声的机器，甚至是少数有朝一日能令人信服地上市的风投之一。杰森觉得对创始人而言，基金品牌正处在有史以来最重要的位置，他们想尽快收藏普拉达包式的风投并把轮次做完；YC也因此受益，没有品牌的平台并不是完美位置。哈里问通用催化剂有没有品牌，杰森说在他合作的已有收入、但仍偏早期的创始人圈子里几乎不被提起；诺维斯特刚募了约40亿美元，有平台规模，却没有在每场对话里都被提起的品牌，而红杉、安德森和YC几乎处在这条尺度的顶点。罗里把品牌定义成把大量信息压缩进一个词，在走得快、不确定性高的世界里是信息的经济代理。杰森还提到，三十六个月前人们还指望人才基金帮自己找销售副总裁，安德森刚刚解散了人才团队；分发逻辑也变了，以前创始人愿意从20VC拿25万，现在愿意给数百万以打开分发平台，安德森在品牌建设上非常有策略，好处因此落在他们头上。"}, {"id": "s08", "title": "YC 对最好的创始人仍是高质量信号吗？", "start_sec": 3027, "summary": "哈里问YC是否仍是高质量信号，尤其对最好的创始人和优秀工程师。杰森认为，对还没有全部答案、却激光般聚焦于成为成功创始人的人，这个品牌比以往更强，它从保罗·格雷厄姆的年代起就是缺口解决者；若你已经跑在跑道上，则不一定需要。罗里强烈同意并先把品牌放到一边：两名二十五到二十七岁、已和投资人拉了两年网络的OpenAI研究者，不需要YC也能拿5000万美元种子轮；可成百上千在硅谷没有关系的一两个人团队，正需要被打磨成至少有机会去融种子轮和A轮的产品。哈里澄清自己不是在问YC是否变差了，而是批次更深、更频繁之后会不会稀释溢价品牌。杰森把YC比作劳力士：可以同时是销量最大和最被向往的；罗里则记得洛瓦布勒出来的那一批曾被说没东西，后来杀了出来，每个季度约一百家公司，有一两家惊人结果就够。杰森说，能从OpenAI出来按1亿投前估值融资的人他不会走YC；但在斯坦福、麻省理工，退学创业是默认选项，YC是下一步想去的学校，一年有三四个超级成功就够，它也因此成了各地本地种子基金的敌人。哈里对比英国和北安普敦：那里创办公司不是确定的路，失败更不被原谅；罗里回忆自己很多十年前在英国失败过，而YC之后失败还可以去Meta找工作。YC第一张支票约70万美元，演示日通常还能再拼约50万，交出大约8%的公司，哈里也称赞他们把Bookface这套投资人反馈平台用得很细。"}, {"id": "s09", "title": "扎皮尔还能不能熬过智能体，以及卖掉、上市还是重新创立", "start_sec": 3418, "summary": "哈里转谈扎皮尔在韦德·福斯特带领下的重新创立。杰森先说他们终于关掉了扎皮尔：它在人工智能之前解决了不靠工程师让两个应用互相说话的难题，自己用了十年，几乎是终极的无代码产品，却因为太便宜，花了太久才做到三亿、四亿美元收入。变化来自智能体：MCP从又极客又笨变成每个应用都有服务器，接口也被升级成对智能体友好，它们开始直连；韦德认为这种直连不稳定、加上大模型调用可能更贵，可当10%到80%的连接改走MCP或接口，它仍会像Canva那样被侵蚀。杰森上周才发现，他们的核心智能体用十五分钟自己建完了最后一个Zap，边缘场景他仍会用，但十年之后会关掉它。罗里把选择摊开：继续私营并做自己想做的事，已经上市后像HubSpot那样面对它，还是早该卖掉、拿走那十五亿美元。杰森拿韦德对比豪伊：后者把艾尔泰布尔卖给本丁斯普恩斯，再加二次出售约2亿、另拿四五千万，转去做HyperAgent并裁员80%；韦德还在局里带着能量重新创立，他对此的尊重要高出一百倍。罗里指出结构优势：扎皮尔差不多只有简易协议，贝瑟默等二次份额相对局面微不足道，因而可以忍受收入下滑、为这个时代再做一遍，而不像艾尔泰布尔有一大堆优先清算权。杰森的另一面是：他无法相信2021年高峰没有人用20亿美元买走这位无代码领先者，有时让马克·安德森坐在董事会里比太多自由更好，否则最后往往会变成WordPress或Automattic那样。"}, {"id": "s10", "title": "2027年再重新创立，是不是已经太晚？", "start_sec": 3853, "summary": "杰森把话挑明：对一次二十亿、三十亿美元的退出说「去你的」很容易，可有投资人时你往往更认真；他喜欢重新创立，但觉得大多数人撑不过去，因为已经晚了。他对韦德或布莱恩和达梅什没有贬低，可每个在2026年12月才宣布要重新创立的人，都该记得欧文带领Intercom和芬在2024年、人工智能还只是一点点光的时候就动手了；走进2027年才做这件事，从他这儿拿不到掌声。他是芬和Intercom的小投资人，罗里是大投资人。罗里说这个判断可以推得更开：现在很多事情都已经晚了，最难的是承认不能因为2023、2024年没做某笔交易，就在2026年补课；这轮繁荣已进入第四年，当年容易的事情到2026年很可能已经做不到，重新创立正是在问，你的伟大时刻是不是已经闪过了。杰森同意公开做出来有价值，尤其是向员工传递「我们正在做这件事」；若有高兴的存量用户，什么时候都不算太晚，但那只会换来轻轻一声鼓掌。哈里打趣，没有人是为了杰森的掌声才做这件事。杰森把同一套标准用到裁员上：它并不会自动让团队变好，虽然也可能像Cloudflare那样带来改善，但单靠裁员本身除了延长现金，并不算数。哈里以「又回到创业公司的深水区，那才是主场」收束，并再次感谢罗里回来。"}], "paragraphs": [{"start_sec": 0, "zh": "如果这是工厂活，他们就会按工厂工资付我们钱。", "type": "text", "speaker_id": "jason", "section_id": "s01"}, {"start_sec": 3, "zh": "我肯定会把钱投给安德森·霍维茨（Andreessen Horowitz，简称 a16z）。这连问都不用问。", "type": "text", "speaker_id": "jason", "section_id": "s01"}, {"start_sec": 6, "zh": "他们大概是少数几家有朝一日能令人信服地上市的风险投资机构之一。", "type": "text", "speaker_id": "rory", "section_id": "s01"}, {"start_sec": 8, "zh": "本周我们来谈利奥波德·阿申布伦纳（Leopold Aschenbrenner）那封刷爆互联网的信，你需要知道些什么。然后是斯特莱普（Stripe）对十一实验室（ElevenLabs）：杰森会在投资委员会里选哪一家。接着，安德森和科斯拉（Khosla）带着超大规模的新基金一起走向市场。这些，以及今天节目里更多的内容。", "type": "text", "speaker_id": "harry", "section_id": "s01"}, {"start_sec": 22, "zh": "这种「重新创立公司」的事，我不知道，伙计。我觉得大多数人撑不过去。", "type": "text", "speaker_id": "jason", "section_id": "s01"}, {"start_sec": 32, "zh": "准备好了，伙计们。又一周，罗里回来了。我们很想念罗里。大家都知道他讨厌出风头，但我们真心想你。罗里，感谢你回来，很高兴又见到你。", "type": "text", "speaker_id": "harry", "section_id": "s01"}, {"start_sec": 48, "zh": "好，我们从利奥波德的信开始。这封信抛出了大量内容，也很有意思。先给一个重要背景：他告诉「情境觉察」（Situational Awareness）的大使们，第三季度在扣除费用后亏了65%，因为他们七月里一批押注炸掉了。但他也说，以今天的机会来看，这是基金有史以来看到的最高潜在回报。在进入细节之前，我先把问题抛出来：你们是怎么读这封信的？有哪些大家未必知道、但我们应该知道的事？", "type": "text", "speaker_id": "harry", "section_id": "s01"}, {"start_sec": 89, "zh": "哈里，我觉得最重要的事实是：每个人都收到了这封信。这是极其出色的营销。我们把镜头拉远一百万英里来看：你可以说，他只是大约四千名对冲基金经理里的一位，可我认识的几乎每个人至少都拿到了那份PDF，并且扫过一眼。我把全部167页都读完了。所以在讨论别的之前，他已经在人工智能这件事上，把自己立成了设定议程的那种智识主导者。这是第一句大局评论。内容本身也很好，从「哦，我从没这么想过，这很有洞察」一直排到「嗯，这个我不太信」。但他把它写出来了，人们会读，因为它和当初那封信一样，就是不一样。就算别的什么都不发生，作为基金经理在卖自己这只产品，这已经是你能做到的最好营销，因为大家都在Reddit上讨论。", "type": "text", "speaker_id": "rory", "section_id": "s01"}, {"start_sec": 139, "zh": "我已经有一阵子没再以有限合伙人的身份进对冲基金了。但当年我还在投、身边朋友也在投的时候，我也收到过同样那种八百页的长信。好在现在至少可以让克劳德（Claude）帮我读。不是说它没意思，而是太表演了。那些超大型风险投资基金也会写自己的版本：我多么聪明，以下是我的判断。不是说它不精彩，而是对冲基金这么做，有一层表演成分，好让人们在波动时期不要把钱从基金里撤走。所以它有意思，但也是一场比谁看起来更聪明、谁图表堆得更多的竞赛。有些内容确实有趣。他说特斯拉（Tesla）和赛富时（Salesforce）会死掉——他也许是对的，但这也有点太戏剧化了。", "type": "text", "speaker_id": "jason", "section_id": "s01"}, {"start_sec": 178, "zh": "表演成分这事我不太好评论。我觉得那可能是「玻璃房子里别扔石头」。", "type": "text", "speaker_id": "harry", "section_id": "s01"}, {"start_sec": 183, "zh": "是啊，哈里，你在这点上很警觉，非常警觉。", "type": "text", "speaker_id": "jason", "section_id": "s01"}, {"start_sec": 187, "zh": "你也会给有限合伙人写这类东西。别误会，有些风险投资人确实会写。", "type": "text", "speaker_id": "jason", "section_id": "s01"}, {"start_sec": 192, "zh": "里面既有极其敏锐的评论，也有一些他们直接略过的东西，这次也一样。不过当他具体谈安索皮克（Anthropic）和OpenAI在做什么、以及人工智能近端会往哪走时，他是充分知情的，人脉也极深。", "type": "text", "speaker_id": "jason", "section_id": "s01"}, {"start_sec": 209, "zh": "这些洞察是有分量的，也确实让我重新想了想。你读任何东西时，真正该问的都是：它有没有让你检视自己的先验判断？有没有让你觉得，这件事我得换个角度想？罗里，你觉得哪些地方极其有洞察？", "type": "text", "speaker_id": "harry", "section_id": "s01"}, {"start_sec": 220, "zh": "他有一个判断：基础模型的收入，大致是跟着模型有效性一起增长的。他用那张图，再对照伊波克（Epoch）那种模型发展基准来衡量，然后指出，他们认为接下来会看到加速发展。换句话说，模型会更快地变得更好，这里有一层递归自我改进的淡淡暗示。他的意思是，按模型公司自己以及伊波克那些基准来看，明年模型能力会比以往任何时候都更强。也就是说，明年这件事会变得更好。可与此同时，明年恰恰是所有商业分析师都在预测收入大幅下滑的一年。", "type": "text", "speaker_id": "rory", "section_id": "s02"}, {"start_sec": 267, "zh": "所以他的评论是：模型能做的事，和现有经济条件允许释放出来的价值之间，能力差距明年还会扩大。因此他不相信那些预测。他认为，模型功能增强，会转化成基础模型公司收入的增长。他一度抛出过一个数字：到明年年底，两家基础模型公司合计的年化收入可能到一万亿美元，比共识高出数千亿美元。这一点让人不得不停下来想一想。我先把我的结论说在前头：我不买账，但它有意思、铺得很清楚，而且非常讲事实。你必须认真对待这一点。", "type": "text", "speaker_id": "rory", "section_id": "s02"}, {"start_sec": 310, "zh": "OpenAI已经公开说过，到明年年底会到1000亿美元，那也就意味着，剩下的9000亿得来自安索皮克。而安索皮克方面大概暗示过2000亿到2500亿。", "type": "text", "speaker_id": "harry", "section_id": "s02"}, {"start_sec": 322, "zh": "没错。他基本上是在说：如果模型能力和收入之间的相关性明年保持不变，这些模型公司合计的年化收入会是9000亿美元，而预测只有3000亿。", "type": "text", "speaker_id": "rory", "section_id": "s02"}, {"start_sec": 335, "zh": "可这为什么算聪明，而不仅仅是无知？世界通常不就是这么运转的吗？", "type": "text", "speaker_id": "harry", "section_id": "s02"}, {"start_sec": 342, "zh": "他的说法会是——奇怪的是，我其实强烈不同意这个结论，原因我稍后会讲——过去三四年，收入是跟着性能走的。模型变好，它们创造的价值变高，你就能从中抽取更多的钱。所以他这边确实有两三年历史站在他那一边。那我为什么觉得这次不成立？", "type": "text", "speaker_id": "rory", "section_id": "s02"}, {"start_sec": 368, "zh": "他还有第二点：就算他错了，他只要错一半，也仍然高于当前预测。所以这个想法本身也有意思：你明明有做到9000亿的潜力，却只预测3000亿，那中间这笔账怎么圆？我之所以不认为会发生，是因为我觉得，一旦走出编程场景，美国企业界的采用周期要慢得多。而且他预见到了这个反驳，非常巧妙。他说，通往9000亿有两条路——再次声明，我不认为他们能走到，所以别剪一段「罗里说会有9000亿」出来。但这两条路，杰森听了会觉得有意思。一条是每个人都用得更多，也就是广泛采用，这是我一直以来的思路。", "type": "text", "speaker_id": "rory", "section_id": "s02"}, {"start_sec": 411, "zh": "另一条是我之前没想过、但确实有意思的：看他们组织内部那些高强度使用场景。他说，也许你不必需要一千万人、每人一年花两千美元，才能做出几十亿、几百亿；也许只要少得多的人，五万、十万人，但他们有极其庞大的代币预算。这是另一种剥猫皮的办法。", "type": "text", "speaker_id": "rory", "section_id": "s02"}, {"start_sec": 444, "zh": "而这基本上就是在反驳我的担心：我觉得编程之外的扩散会拖慢采用，所以目前对OpenAI和安索皮克的预测是说得通的，我完全看不到明年出现一万亿美元。但他提出了另一种可能：少数像杰森这样的人——我猜杰森的代币预算是我的十倍。", "type": "text", "speaker_id": "rory", "section_id": "s02"}, {"start_sec": 466, "zh": "少数这样的人，真的能撑起这个量级？", "type": "text", "speaker_id": "harry", "section_id": "s02"}, {"start_sec": 468, "zh": "至少得是一百倍。", "type": "text", "speaker_id": "jason", "section_id": "s02"}, {"start_sec": 470, "zh": "好，一百倍也行。他的意思是：我不必把罗里变成重度用户；只要我能拿到五万个杰森，每个人花掉几百万，我一下子就到了。这是两个有意思的论证。回到哈里刚才的问题：这难道只是无知吗？我不认为只是无知。它也许偏乐观、偏长，但它是一套条理清楚的推演，想让基础模型继续做它们已经做过的事：超出所有人的预期。你只要回头检视先验：安索皮克碰到10亿美元那一年，十二个月前他们自己的预测还只是5亿。他们每次都超过预期。若你用一个朴素模型去做预测，大概就是：把他们自己的估计拿来，再加50%。所以他讲的东西并不疯狂，它让我想：嗯，这件事会不会有上行意外，那种意外会怎么发生？", "type": "text", "speaker_id": "rory", "section_id": "s02"}, {"start_sec": 530, "zh": "我不是不喜欢向比我聪明的人学习，我很喜欢。但这份备忘录以安索皮克作为他的核心仓位，那些鼓点我没法全部吞下去。我也没有按照作业要求读得那么深。可如果其中一个关键点是：重度用户的开支可以从今天再增加两到五倍，这个我信。而且这周有条有意思的消息：我记得赛富时说，他们把非技术员工和销售人员的人工智能预算上限设在每月100美元，工程和产品人员大概是1000美元；再往上就要走例外审批，还得升两级。具体数字我本该核对得更准一些。", "type": "text", "speaker_id": "jason", "section_id": "s02"}, {"start_sec": 571, "zh": "所以我觉得我们会走进这样一个世界。年初的关键词是「代币拉满」和「SaaS末日」，到了年底这两个词其实都还成立，只是正在变成更细的讨论，热度在退。我认为最后会变成：对那些无法从人工智能里挤出巨大投资回报的人设上限，那是浪费；而像我，以及许多比我强得多的人，每月花两三万、四万美元完全说得通。马丁·卡萨多（Martin Casado）这周做了一件大事，讨论智能体集群是否真的管用、生产率能到什么水平。雷普利特（Replit）的工程副总裁出来回应：他们不一定更快，但生产率可以呈几何级、甚至指数级提高。", "type": "text", "speaker_id": "jason", "section_id": "s02"}, {"start_sec": 617, "zh": "他同意，并把整件事过了一遍。我这周就在和雷普利特团队一起干活，做一件很大的事要花二十、三十、四十分钟。如果我们能用智能体集群在两分钟内做完，我会愿意花十倍的钱。我们不一定用世界上最贵的代币，可只要投资回报在，就算是一家小机构，再多花一百万美元也完全没问题。所以这些重度用户，有点像软件史上很多次一样：能从中拿到回报的人身上，有大量的钱。而世界其余的人，明年就会被设上限。伙计，如果你只是普通销售，ChatGPT订阅也赚不到钱，一百美元对你就够了。", "type": "text", "speaker_id": "jason", "section_id": "s02"}, {"start_sec": 656, "zh": "如果这些加总起来能对上利奥的估计，那我全押。我全押，因为明年我们就会看到。我们才刚开始进入「仿生工程师」「仿生产品负责人」这条趋势，今年才刚刚启动，而且把人搞糊涂了。糊涂是因为，会有一堆人跑到20VC上，那些增长正在放缓的首席执行官，表演式地讲自己如何用氛围编程做了客户关系管理系统，用来掩盖增速下滑。但工程和产品侧的生产率这件事才刚刚开始。复合式创业公司的数量，那些优秀工程师几乎按每周六天半、全天候在写软件的密度，都才刚起头。模型变得更好、更快之后，我们都能快五到十倍。那对代币开支意味着什么？", "type": "text", "speaker_id": "jason", "section_id": "s02"}, {"start_sec": 698, "zh": "对，这就是我的看法。所以，利奥加油。", "type": "text", "speaker_id": "jason", "section_id": "s02"}, {"start_sec": 705, "zh": "这封信里还有没有其他内容值得拿出来讨论？里面还有不少引人注目的主张。", "type": "text", "speaker_id": "harry", "section_id": "s02"}, {"start_sec": 712, "zh": "直说吧，我本来想把它分成三桶。第一桶，是对人工智能及其用法的细致思考：地球上前0.1%的人会听、会读、会学。中间那一桶，是如何管理一只对冲基金、如何做风险管理，显然是前10%的水准，听得进、学得走；风险管理上或许还可以再学，但他对自己如何做SK海力士（SK Hynix）这笔投资的说明非常有意思，做得也很扎实。那不是第一桶那种偏玄的洞察，而是他们把经典对冲基金的功课做完了。", "type": "text", "speaker_id": "rory", "section_id": "s02"}, {"start_sec": 745, "zh": "他们做了尽调，摸清了供应链，见了管理层，下了注，也赚了一大笔。所以第二桶是：前10%的资金管理人。然后坦白说，还有第三桶，是最后几章里那些糟糕的喷子内容，你直接忽略就好。我不会因为担心小行星采矿会把黄金价值归零，今天就把黄金卖掉。写长报告的人经常这样：前面写得很连贯，因为那是他们天天聊、真正懂的东西，报告百分之七十都给了自己真懂的部分；写到最后一章，突然发现还得把别的都覆盖上，就开始抛出毫无根基的宏大判断，比如黄金、房地产和英伟达（NVIDIA）都会归零。那一段我的反应就是：谢谢分享，我不觉得世界是这样运转的。所以这是个非常杂的包裹：有绝对精彩的洞察，有扎实的洞察，也有我完全不买账的东西。但见鬼，一份你周日下午读的报告，只要能掏出两条洞察就值了。而且你想，如果你在2024年读了《情境觉察》并据此交易，即便经历了这次回撤，他们也还有四五倍。", "type": "text", "speaker_id": "rory", "section_id": "s02"}, {"start_sec": 811, "zh": "所以这值得一个周日下午，值得把这167页读完。", "type": "text", "speaker_id": "rory", "section_id": "s02"}, {"start_sec": 815, "zh": "听着，至少有一点：这个人回来了。", "type": "text", "speaker_id": "harry", "section_id": "s02"}, {"start_sec": 817, "zh": "该给他鼓掌。我不是说他已经完全回来了，可你看，整个世界都在谈论一个当年婚礼前后几乎被世界熔断的人。我不会说他成了笑柄，但他一度站在「人工智能海报儿童短暂崩盘」的边缘。这家伙又回来了。", "type": "text", "speaker_id": "jason", "section_id": "s02"}, {"start_sec": 834, "zh": "该鼓掌。", "type": "text", "speaker_id": "harry", "section_id": "s02"}, {"start_sec": 836, "zh": "杰森，你说得完全对。我记得曾经读过，为什么在交易里亏过大钱的人还能东山再起。我想那其实是在讲拉里·芬克（Larry Fink）：他1980年代在美林（Merrill Lynch）亏过一大笔，后来创办了贝莱德（BlackRock）。因为他们至少在高水平上玩过这场游戏。所以有限合伙人会以一种奇怪的方式回来，他们会说：好吧，他一个季度是掉了67%，但他也曾有四倍半，他是会玩的。", "type": "text", "speaker_id": "rory", "section_id": "s02"}, {"start_sec": 863, "zh": "你说得对。也许他比一个还没真正上过场的人更值得押。在这类情境里，如果你看起来已经吸取了教训——我也看到一些评论说，他仍然会做投资人希望他做的那种押注，也就是最大化的人工智能押注。你找利奥，本来就不是为了一只分散的科技组合基金；你找他，是因为你自己也说，要把净资产的多少比例，放到非常进取的人工智能方向上。如果要列出这种进取的人工智能押注，你大概会先想到他。是啊，第三季度掉了67%，出了点篓子；可我第二季度是涨了230%。", "type": "text", "speaker_id": "rory", "section_id": "s02"}, {"start_sec": 903, "zh": "我真希望利奥下个季度突然拿出一个缤客（Booking.com）仓位，把我们所有人都搞糊涂。", "type": "text", "speaker_id": "jason", "section_id": "s02"}, {"start_sec": 908, "zh": "完全同意。堆进一大堆现金，再试点一下赛富时。", "type": "text", "speaker_id": "harry", "section_id": "s02"}, {"start_sec": 914, "zh": "再说OpenAI，他们正在市场上融资，而且没有人们想象的那么容易。据说他们要按1.25万亿美元的定价，融资200亿美元。伙计们，有挑战。他们能做成这轮吗？", "type": "text", "speaker_id": "harry", "section_id": "s03"}, {"start_sec": 931, "zh": "他们总得融到一些。往后退一步看，当然有挑战：竞争对手规模更大、增长更快、已经盈利而且已经上市，价格还大致相当，加减之后大约1.4万亿美元。所以他们被困在一只定价过高的股票里。你学到的一件事是：价格能出清所有市场。在1.2万亿以下、零以上，总有一个价格能让他们融到1亿美元，他们只是不想那么做。另一件有意思的是，他们刚宣布，到第三季度末资产负债表上有1000亿美元；可今年的亏损原本预计会收窄到两百多亿美元，现在却变成了450亿美元，因为他们在和安索皮克竞争。如果1000亿这个数字是对的，他们还有时间，但估值并没有基本面支撑，而他们迟早还得再融资。我不知道。哈里，你问自己：你会把最后的10亿美元放哪？带优先权的OpenAI私募，估值1.25万亿——杰森会提醒你优先权这事——还是已经上市、估值1.4万亿的安索皮克？这其实不是一道难题。", "type": "text", "speaker_id": "rory", "section_id": "s03"}, {"start_sec": 995, "zh": "这确实不是一道难题，我同意。还有，你怎么能再多烧掉200亿美元？从二十五到……", "type": "text", "speaker_id": "jason", "section_id": "s03"}, {"start_sec": 1002, "zh": "我不知道精确数字，也许有人有更细的洞察。但事情就是这样：当你把阿斯特拉（Astra）的价格砍到比Opus便宜20%，好让自己有竞争力。他们推出了一个终于能和安索皮克最强模型正面竞争的顶尖模型——边上还可以争，但人们喜欢它。你怎么刺激采用？降价20%。然后谷歌（Google）对霓虹（Neon）也做了同样的事，又在OpenRouter上降了一次价，还一度超过了安索皮克。所以这些价格战——我们可以谈安索皮克训练后那惊人的毛利率，但事情显然没那么简单，因为我觉得价格战给OpenAI赢来了市场份额，却把他们的亏损烧穿了，直接烧穿了。如果你能融到钱来补贴，这正是我们向风险投资融资的原因，好去做这类事。可这一次，再加上和安索皮克上市、折价叠在一起的时机，对团队来说是次优的，非常次优。作为对标，我觉得它大概值8000亿、9000亿美元。幸运的是，我们录这期的时候，安索皮克上市后是在涨的。但作为对标，它值多少呢？", "type": "text", "speaker_id": "jason", "section_id": "s03"}, {"start_sec": 1065, "zh": "我们六到九个月前就说过：你已经把战略优势让给了对面。因为他们是定价者，而你在每一个维度上——公司价值和产品价值——都是价格接受者。这是个糟糕的位置。你以后会走出来，但现在就是糟糕。", "type": "text", "speaker_id": "rory", "section_id": "s03"}, {"start_sec": 1080, "zh": "伙计们，只看十二个月后：OpenAI会在哪？是上市，还是继续私募？价格在哪？", "type": "text", "speaker_id": "harry", "section_id": "s03"}, {"start_sec": 1088, "zh": "我觉得他们会上市。我们录制到节目上线之间还会看到新的东西。有传言说，安索皮克十一月份的增长超过了10%。所以假设安索皮克打爆了预期——我不知道你们有没有读利奥的那篇笔记，但有很多理由相信，安索皮克接下来十二个月会非常好。于是OpenAI这边会稳住。从那次上市，到和黄仁勋（Jensen Huang）相关的那些事，这段时间一直很颠簸，确实是一段颠簸的路。", "type": "text", "speaker_id": "jason", "section_id": "s03"}, {"start_sec": 1113, "zh": "我觉得会稳住。利奥很聪明，方向是对的。我认为OpenAI会挑它能找到的最好窗口去上市，而且它需要那1000亿或2000亿美元，因为它显然需要。这件事会做成，它会折价交易，这也没关系。", "type": "text", "speaker_id": "jason", "section_id": "s03"}, {"start_sec": 1128, "zh": "我完全同意。上市后，相对当时的市值，会有30%到40%的折价。", "type": "text", "speaker_id": "rory", "section_id": "s03"}, {"start_sec": 1134, "zh": "而且这是公平的。", "type": "text", "speaker_id": "harry", "section_id": "s03"}, {"start_sec": 1136, "zh": "这是最可能的结果。同意。", "type": "text", "speaker_id": "jason", "section_id": "s03"}, {"start_sec": 1137, "zh": "公平。但我觉得这也提醒我们——也许你们想得比我更透——这里的资金池并不是无限的。我敢肯定，萨姆·奥尔特曼（Sam Altman）已经跑遍了每一家主权财富基金，试图做旁路交易，也回头找过黄仁勋，地球上所有能拿出那额外几十亿、对价格没那么敏感——不是蠢钱，但没那么敏感——的地方，他都去过了，不只是风险投资基金。", "type": "text", "speaker_id": "jason", "section_id": "s03"}, {"start_sec": 1170, "zh": "同意。私募资本很进取，但不是无限的，胃口也不是无限的。当你试图融1000亿美元的时候，你大概已经摸到上限了。我总提醒你们：安索皮克现在账上的现金，比美国任何一家公司都多，大概除了伯克希尔·哈撒韦（Berkshire Hathaway）。它大概有2000亿美元上下。你不是随随便便就能拿到1000亿、2000亿的。", "type": "text", "speaker_id": "rory", "section_id": "s03"}, {"start_sec": 1196, "zh": "我们已经远远超出了私募市场的承载能力，而这正是公开市场的好处。所以他们得出去。这一切都相当清楚，而且在另外那拨人开始以更现金收敛的方式、更快增长之后，有两三个季度一直都清楚。", "type": "text", "speaker_id": "rory", "section_id": "s03"}, {"start_sec": 1211, "zh": "你觉得萨姆会不会离开……", "type": "text", "speaker_id": "harry", "section_id": "s03"}, {"start_sec": 1213, "zh": "我一年半前就说过：再过一年，他的日子会很难受。是的。因为我们都是好胜的人，没有人喜欢输。而这件事你没法换个说法：你就是落后了一大截。看，你仍然建成了地球上最了不起的公司之一，用人工智能改写了技术上的可能性，这是一次本垒打式的胜利。但你还是会对自己说：那些混蛋跑到我前面去了，我现在觉得自己像个傻瓜。我觉得这很折磨。每天醒来，你先把脑袋埋进被子里，然后还是得爬起来，硬着头皮面对这一天。我觉得到上市之后的十八到二十四个月内，他作为首席执行官离开的概率是两位数。我读他的肢体语言和他说的话，觉得有这个可能。", "type": "text", "speaker_id": "rory", "section_id": "s03"}, {"start_sec": 1258, "zh": "然后由格雷格·布罗克曼（Greg Brockman）接任，因为格雷格已经非常靠前。这没问题，替补席很强，也可能是格雷格。他多次说过，自己并不享受所有这些事情。这个周末他还在社交媒体上讲，自己不再有时间锻炼，也不能再做别的，还问这对心理健康好不好。他相当透明，听这些是有帮助的，可这在我听来，不像亚历克斯·卡普（Alex Karp）。", "type": "text", "speaker_id": "jason", "section_id": "s03"}, {"start_sec": 1284, "zh": "亚历克斯·卡普的基因，就是要把帕兰蒂尔（Palantir）意志成一家万亿美元公司，一路往上啃泥土、啃钉子。如果OpenAI上市了，经营得不错，但排在第二，那也就这样吧。他仍然建成了地球上也许有史以来第二成功的公司。他和他的伙伴埃隆（Elon）一起，把这东西意志成了现实。而他才四十岁，对吧？他已经完成了这么多。也许该轮到下一个人去做接下来的四十年。这没有什么丢脸的，不是吗？", "type": "text", "speaker_id": "jason", "section_id": "s03"}, {"start_sec": 1311, "zh": "是啊。所以如果是格雷格，我不会震惊。格雷格已经在被往前推了，也许原因比我们想的更多，不只是为了公司内部的团结。也许这是一次试点，他在试这套方案。我不会感到意外。而且我觉得他会开心。他做成了很多事。当初是非营利，甚至没拿过一份股权。你还能向一个人要求什么呢？", "type": "text", "speaker_id": "jason", "section_id": "s03"}, {"start_sec": 1330, "zh": "一点股权都没有。他有薪水吗？什么都没有。你还能再向一个人要求什么？", "type": "text", "speaker_id": "harry", "section_id": "s03"}, {"start_sec": 1338, "zh": "而这很糟糕。你能想象一个普通合伙人不要附带权益，只为了热爱投资、只为了热爱这场游戏本身而工作吗？", "type": "text", "speaker_id": "rory", "section_id": "s03"}, {"start_sec": 1348, "zh": "我太爱这场游戏了。我要加入20VC，当下一个普通合伙人。没有管理费，没有附带权益，没有任何经济安排，只为了帮助创始人，以及整天在旧金山讨好他们。我就是为这个来的。", "type": "text", "speaker_id": "jason", "section_id": "s03"}, {"start_sec": 1363, "zh": "杰森。是的，投资委员会在等着。我们上周错过了一次。奥德里斯科尔和斯特宾斯已经到场，杰森·莱姆金进来。一边是估值2000亿美元的斯特莱普，一边是估值330亿美元的十一实验室。杰森，为什么是其中一家？我们该做哪一笔？", "type": "text", "speaker_id": "harry", "section_id": "s04"}, {"start_sec": 1384, "zh": "伙计，这题很难。在边际上，我选十一实验室，我告诉你为什么。这让我想起利奥备忘录里他做SK海力士、追踪那些交易的方法。我们做尽调其实类似，只是抽象层级更高。我的尽调告诉我：十一实验室是地球上最进取的团队之一。他们想拿下语音和连接里的一切。", "type": "text", "speaker_id": "jason", "section_id": "s04"}, {"start_sec": 1410, "zh": "他们有商务拓展团队，也有销售团队，他们会拿下这个品类。我们容易把十一实验室想成一个可爱的小应用程序接口，好让我们能做出早年那种哈里的声音。但这是这个星球上最进取的团队之一，也是它如此增长的原因。这是一场销售驱动的、非常进取的动作，技术上可以说没人更好，落地和走向市场也是最强的，团队最狠。我想押语音里的DoorDash，想押通信智能体里的DoorDash。", "type": "text", "speaker_id": "jason", "section_id": "s04"}, {"start_sec": 1437, "zh": "他们会把地板擦干净。很少见到领先者在产品、销售、走向市场的各个层面都这么进取、想得这么往前。所以我想押这条趋势。不是说我不爱斯特莱普。斯特莱普已经成了人工智能的受益者，这对他们很好，他们迎来了第三波动能，会打得很漂亮。但我不觉得斯特莱普有十一实验室那么彻底的进取。所以这一次我站马蒂（Mati）的团队。不过我不认为斯特莱普会让我们亏钱，配比交给你们，我押那支最进取的队伍。", "type": "text", "speaker_id": "jason", "section_id": "s04"}, {"start_sec": 1468, "zh": "我能推一下杰森吗？有句话一直留在我脑子里。大约六个月前你说过，我们会看到商品化，今年会是替代之年，人们会对价格敏感得多，切换也会发生。是这样吧。你改主意了吗？", "type": "text", "speaker_id": "harry", "section_id": "s04"}, {"start_sec": 1488, "zh": "我觉得在智能体身上会发生稍有不同的事。智能体在动手之前，就已经知道自己想用哪家供应商。这就是智能体和大模型的本性。就像哈里也知道的、2026年已经显得过时的那种还得由人去问的范式。但智能体已经什么都知道，它们知道所有的模型，知道自己要什么。如果你去问大多数智能体，做语音应用它们会选十一实验室，它们就会选它。价格当然重要，可如果你同时处在「价格有效」和「产品与技术上的头号供应商」那个二维的右上角，这里的教训是：智能体不会离开。它们不像人，请不去打高尔夫，请不去吃饭，也不会被承诺了却做不到功能的销售代表骗走。", "type": "text", "speaker_id": "jason", "section_id": "s04"}, {"start_sec": 1538, "zh": "我发现智能体非常固执。产品不好用它们会流失，接口定价贵三倍它们会流失，额度不行它们会流失，MCP很糟它们会流失。可一旦你和十一实验室磨合好了，它又便宜又好用又是最好的那一档，它们就不想走，黏性极强。你也可以强迫智能体，把它们放到OpenRouter上，让它们实时动态做选择，它们会做。可你若想让它们在Opus、霓虹和ChatGPT之间切换，你得推它们一把，或者事先设成规则。所以，如果你又便宜、又最好、又最进取，你就是赢，因为智能体会说：用十一实验室。", "type": "text", "speaker_id": "jason", "section_id": "s04"}, {"start_sec": 1583, "zh": "它甚至不会让你看两三家供应商。接下来它会说：哈里，要不要我直接帮你装好？我做过，六十秒就能把十一实验室接上。于是智能体不但会说用十一实验室，还会替你装好。然后它说：我查过了，就我们的场景并没有明显更便宜的选择，你想跑得快、质量高，而且已经在跑了，我已经在后台帮你装好，你为什么还要换？智能体不想切换。", "type": "text", "speaker_id": "jason", "section_id": "s04"}, {"start_sec": 1606, "zh": "智能体还要去干今天剩下的五百件事。所以在智能体时代，流失的机制正在彻底改写，我觉得大多数人还没跟上。十一实验室会因此赢，斯特莱普在边际上也会因此赢。斯特莱普贵，但做到规模之后，你有时可以换到别的方案；不过在斯特莱普上做到规模，你往往是把风险收回内部，斯特莱普会变得更便宜，而你能省下的钱也就那么多，况且斯特莱普本身就很好。十一实验室受益更大，因为它处在性能的高端。斯特莱普处在功能的高端，可说到底，它的功能是处理一笔支付，好也就好到那个份上；十一实验室的标杆却在不断往上走。所以只要又便宜、又好用、它们又满意，智能体就不想换。", "type": "text", "speaker_id": "jason", "section_id": "s04"}, {"start_sec": 1648, "zh": "它们就是不想换。人们没意识到这一点。所以在很多情况下存在先发优势：如果你最好、最快、也最便宜，智能体会反击——我们还有更大的事要做。这是另一种逻辑，但别假装它不存在，它就在那儿。人们错过了这一点。它更薄、更软，但伙计，它是真的。", "type": "text", "speaker_id": "jason", "section_id": "s04"}, {"start_sec": 1670, "zh": "我记得上周的投资委员会，你押了塞拉（Sierra）。", "type": "text", "speaker_id": "harry", "section_id": "s04"}, {"start_sec": 1674, "zh": "对。", "type": "text", "speaker_id": "jason", "section_id": "s04"}, {"start_sec": 1676, "zh": "塞拉的头号竞争对手就是十一实验室。", "type": "text", "speaker_id": "harry", "section_id": "s04"}, {"start_sec": 1678, "zh": "那会怎么演？", "type": "text", "speaker_id": "harry", "section_id": "s04"}, {"start_sec": 1680, "zh": "我觉得我们会看到。我认为在接下来的十二个月里，它们会越来越成为竞争对手。", "type": "text", "speaker_id": "jason", "section_id": "s04"}, {"start_sec": 1684, "zh": "我有两个看法。先讲事实，再给判断。从概念上说，哈里，你是对的：在客户支持这个广泛定义的空间里，塞拉理论上是第一。作为主导者的塞拉，迟早会和十一实验室碰上。我的理解是——", "type": "text", "speaker_id": "rory", "section_id": "s04"}, {"start_sec": 1701, "zh": "等一下，罗里，抱歉打断。这其实是他们在我那一期节目里亲口说的。", "type": "text", "speaker_id": "harry", "section_id": "s04"}, {"start_sec": 1706, "zh": "是，我知道他们会那么说。他们不会说对手是十进制（Decagon）。但是哈里，先停一下。这显然是一家非常了不起的公司。可如果你追问一句：你们总收入里，语音占多少？", "type": "text", "speaker_id": "rory", "section_id": "s04"}, {"start_sec": 1719, "zh": "你当时问到了吗？你知道塞拉的答案吗？", "type": "text", "speaker_id": "rory", "section_id": "s04"}, {"start_sec": 1722, "zh": "不知道。我猜大概10%。", "type": "text", "speaker_id": "harry", "section_id": "s04"}, {"start_sec": 1725, "zh": "我的意思是：大家都在做客户支持，这是一个拥挤的市场，模态非常多。电子邮件和网页聊天是一路，语音是一路，还有企业对企业、企业对消费者，还有大客户对小客户。碎片化很严重。也许到某个时点，这些会并成一个更大的市场。", "type": "text", "speaker_id": "rory", "section_id": "s04"}, {"start_sec": 1747, "zh": "但现在，我愿意打赌：塞拉做的大量高阶、用人工智能重新构想的客户支持里，语音要么根本不在，要么只占整个问题的一小部分；而十一实验室做的大量客户支持，本身就是语音之战。", "type": "text", "speaker_id": "rory", "section_id": "s04"}, {"start_sec": 1766, "zh": "你当然是对的。但我要站哈里这边。哈里，是谁跟你说的？是布雷特上过节目，还是塞拉里的其他人？", "type": "text", "speaker_id": "jason", "section_id": "s04"}, {"start_sec": 1771, "zh": "其实是克莱，是联合创始人克莱。我觉得他们这么说是有原因的，这也是真的。只是，罗里对此时此刻的快照非常准。我觉得到了明年，他们就是直接的竞争对手。不是百分之百重叠，不是百分之百的对手。不过投资委员会的好消息是：我们可以两家都做，哈里。现在允许做利益冲突了。", "type": "text", "speaker_id": "harry", "section_id": "s04"}, {"start_sec": 1797, "zh": "对，我们可以两家都做。而且它们的估值差不多，对吧？都便宜，都在三百亿出头，大约300亿美元估值。", "type": "text", "speaker_id": "jason", "section_id": "s04"}, {"start_sec": 1806, "zh": "对，怎么买都可以。", "type": "text", "speaker_id": "harry", "section_id": "s04"}, {"start_sec": 1808, "zh": "两家我都能看到十倍的空间。所以两家都做。", "type": "text", "speaker_id": "jason", "section_id": "s04"}, {"start_sec": 1811, "zh": "有意思。把问题拉远一点：斯特莱普对十一实验室。我觉得这是个有意思的问题，我也想了很久，因为我一直在看那些市值最大的私营公司名单。过去通常是安索皮克、OpenAI，然后是斯特莱普、数据砖（Databricks），如果看国际也许还有Revolut，再往下到Ramp。它们都会被放在这类估值和收入倍数上看。", "type": "text", "speaker_id": "rory", "section_id": "s05"}, {"start_sec": 1841, "zh": "说出来会显得很显然，但其中一些公司有着一年十倍的增长轨迹，比如安索皮克；另一些则处于中间那档成熟阶段，比如斯特莱普：国内生产总值往下走时增速大约15%，去年和人工智能爆发绑在一起时大约35%，边界清楚得多。我想说的是：我会毫不犹豫地选十一实验室，只因为斯特莱普的轨迹很美，但可预测。它2021年市值1000亿美元，2022年掉到500亿，现在又回到2000亿。", "type": "text", "speaker_id": "rory", "section_id": "s05"}, {"start_sec": 1880, "zh": "你可以说，从2021年到2026年，这是一个两倍。十一实验室则是：过去六个月就是两倍、三倍，很像安索皮克。那些以五倍、十倍速度在增长的东西，如果增长还能持续，就有可能成为五倍、十倍的回报。斯特莱普这边，除了再复合十年——它大概率也会如此——否则很难从现在再走出一个十倍。十一实验室在今天这个位置，我不敢说一定能再十倍，但从更早看显然可以。我回头看2024年底的独角兽，那时十一实验室大概是20亿美元。从2024年12月到现在2026年12月，已经是十倍以上。所以当我看那份按市值排列的独角兽名单时，必须对自己说：增长率和轨迹可以完全不同。这就是一个好例子：两家都是高质量公司，一家几乎像债券。说真的，如果你二十岁，你会百分之百押十一实验室；如果你八十二岁，你大概会70%斯特莱普、30%十一实验室，带一点刺激。可作为风险投资人，你会说：上行在十一实验室，只因为增长。", "type": "text", "speaker_id": "rory", "section_id": "s05"}, {"start_sec": 1953, "zh": "我记得我亲爱的合伙人基兰（Kieran）有次午餐前把我拉到一边说：我们只能在100的估值上拿到25万，哈里，你要吗？而我刚和有限合伙人谈过，说自己要做高持股的投资人。我就说：我们不能在1亿估值上只做25万。", "type": "text", "speaker_id": "harry", "section_id": "s05"}, {"start_sec": 1971, "zh": "如果这能让你好受一点：这种错我犯过很多次，我想把自己的肠子撕出来。我认为专注持股有它的智慧，但我们已经走进一个我们常说的世界：赢家更少，但更大。", "type": "text", "speaker_id": "rory", "section_id": "s05"}, {"start_sec": 1984, "zh": "对。而且我觉得这在结构上是因为人工智能市场的动力学，以及公开市场只想要最大的那些上市。所以在这个背景下，持股目标必须大幅调整，关键是先进到好交易里。", "type": "text", "speaker_id": "rory", "section_id": "s05"}, {"start_sec": 2001, "zh": "我同意。", "type": "text", "speaker_id": "harry", "section_id": "s05"}, {"start_sec": 2003, "zh": "就我而言，我觉得你当初就该做那笔。它对基金规模无关紧要，而且他想做。如果我在投资委员会里，我会说：往下走吧，不过是25万。", "type": "text", "speaker_id": "rory", "section_id": "s05"}, {"start_sec": 2012, "zh": "我记得你请过VenCap那位脾气很坏、却非常非常厉害的人，他是最棒的。", "type": "text", "speaker_id": "rory", "section_id": "s05"}, {"start_sec": 2017, "zh": "我喜欢他。", "type": "text", "speaker_id": "harry", "section_id": "s05"}, {"start_sec": 2018, "zh": "所以他显得脾气坏。只是先记录在案：他只是英国人。和加州人比，整个民族都显得脾气坏，这只是有点怪。", "type": "text", "speaker_id": "harry", "section_id": "s05"}, {"start_sec": 2024, "zh": "伙计，我不认识他。不过他在我一两篇推特、领英下面写的评论，脾气坏这档绝对拉满，可在有限合伙人聪明程度上是十一分满分。我想到他在你上一期节目里谈持股：在他覆盖的新兴管理人里，持股大概掉了50%。回到基兰那件事，你本来就该做那25万，因为如果你喜欢马蒂，为这点事闹情绪不值得。把罗里的观点浓缩一下，我会这样说：", "type": "text", "speaker_id": "jason", "section_id": "s05"}, {"start_sec": 2051, "zh": "我觉得你必须把以前的人工智能持股模型砍掉三分之二。如果以前的模型是持股15%，能拿到7.5%当然好，但成交是5%你也得忍。你应该争取7.5%。这只是我看遍之后的启发式判断。放到投资委员会里我会说：我们2023年或2024年的目标是要持有十一实验室的15%；可如果我们能拿到5%，也应该做，因为即便经过稀释，结果也远不止值回票价。这其实是把他的论点倒过来用。", "type": "text", "speaker_id": "jason", "section_id": "s05"}, {"start_sec": 2085, "zh": "杰森，我要推回你的论点，因为我听到你前面那截，基本上是：做这25万吧，反正无关紧要，支票很容易，那就写。让我说完。", "type": "text", "speaker_id": "rory", "section_id": "s05"}, {"start_sec": 2098, "zh": "我跟你说，这是个糟糕的理由。它是一个能让谈话停下来的好理由，因为「无关紧要」你就不必再讨论。可我要说的是：你应该做这25万，是因为你认为自己能让它变得要紧。这是更难的讨论。你在1亿估值上投进25万。我愿意打赌，像哈里这样一个讨人喜欢的年轻人，如果当年在1亿估值上拿了十一实验室的25万，他会一路往上跟，现在会到500万、1000万、甚至1500万。", "type": "text", "speaker_id": "rory", "section_id": "s05"}, {"start_sec": 2127, "zh": "关键是，这该死的东西还在复合。所以他会先把脚迈进门。这才是这里的恍然大悟。是的，这不是我们过去的风格，但我已经接受：世界现在就是这样。真正了不起的交易很少。如果第一天就能钻进15%，太好了；如果不能，你也得想办法钻进去。", "type": "text", "speaker_id": "rory", "section_id": "s05"}, {"start_sec": 2145, "zh": "再回到十一实验室的早期，这家公司太惊人了。你回头看，特威利奥（Twilio）大概有50亿美元的年化收入。如果你当时不理解人工智能会往哪走，不理解十一实验室的力量，你永远不会想到它能按这个速度增长。你也许会说：我喜欢马蒂，种子轮我做，1亿有点贵，因为你的对标太糟了。通信虽然是最大的空间之一，对标就是不行。你必须眯着眼看，就像很多事情一样。你必须眯着眼看出：天啊，智能体、人工智能和应用的整套工作方式会爆炸。你必须看见这一点，因为这是那些总可达市场最后指数级大于我们预想的案例之一，是指数级地更大。", "type": "text", "speaker_id": "jason", "section_id": "s05"}, {"start_sec": 2196, "zh": "塞拉那个案例，总可达市场也许正是我们当初以为的那个，只是他们会像黑洞一样把它吞掉。企业软件里很多人害怕的就是这个：塞拉会把他们全部吃掉。很多企业领袖被吓到了。但我不确定人们是否真的相信它在改变企业软件的总可达市场，他们更像是相信它在吞噬这个市场，就像《星际迷航》里那个飞过来把行星吃掉的东西。他们觉得塞拉就是那个，会把所有企业玩家吃掉，但并不把蛋糕做大。", "type": "text", "speaker_id": "jason", "section_id": "s05"}, {"start_sec": 2223, "zh": "对。因为我从根本上觉得，塞拉是「你已经在做这件事，现在用更好的软件来做」；而十一实验室是「你以前做不到，现在让我们来做」。一个本质上是把时间、把市场做大，一个在更宽的层面上是替代。这一点我同意。", "type": "text", "speaker_id": "rory", "section_id": "s05"}, {"start_sec": 2240, "zh": "我们刚才谈到结果规模在变大，持股机制在变，而有消息说，安德森正在推进为新基金募集200亿美元。200亿。科斯拉现在也有一只65亿美元的新基金。", "type": "text", "speaker_id": "harry", "section_id": "s06"}, {"start_sec": 2256, "zh": "我们请过VenCap的戴维·克拉克（David Clark）上节目，他说巨型平台已经赢了，现在做种子投资人、做种子基金，从未如此艰难。感想，反思？", "type": "text", "speaker_id": "harry", "section_id": "s06"}, {"start_sec": 2268, "zh": "我觉得这是真的。所谓「盖棺才能论幸运」，但他们确实正在赢。因为从定义上讲，如果你一年前募了150亿美元，现在又能募200亿，你大概已经做出了足够多的成绩来支撑这件事。这套模式在运转，而「赢家更少但更大」，再加上人工智能世界的资本密集，确实很适合这些玩家。所以是的。我甚至不打算玩那种愤世嫉俗：潮水退去他们就会错。我觉得潮水退去时，我们都会摔在同一类问题上，而平台公司里最优秀的那些会活下来、会持续。所以我认为，这套策略奏效了，也适合我们自2010年以来所处的市场。", "type": "text", "speaker_id": "rory", "section_id": "s06"}, {"start_sec": 2314, "zh": "只看我们的案例：塞拉在融15亿美元，假设十一实验室融10亿。听着，他们不会包整轮，但概念上，你需要那么大的基金，才能在这些交易里真正上场。这都是十亿美元量级的轮次。", "type": "text", "speaker_id": "jason", "section_id": "s06"}, {"start_sec": 2328, "zh": "你说得完全对。我可以打电话说：嘿，你这轮我有两三千万。他们会像：伙计，你连秘书那关都过不去。", "type": "text", "speaker_id": "rory", "section_id": "s06"}, {"start_sec": 2334, "zh": "一点没错。你想在一轮里放进去5亿美元以上，基金里还要有一点分散，还要留一点后备，那你得有多大？大概150亿到200亿。科斯拉那只听起来偏小，听起来科斯拉创投（Khosla Ventures）会很紧张，他们大概得往后退，去做一些自己做不了的交易。", "type": "text", "speaker_id": "jason", "section_id": "s06"}, {"start_sec": 2350, "zh": "用简单的话把账摊开：如果你募了200亿美元，做100笔交易，平均每笔就是2亿美元。", "type": "text", "speaker_id": "harry", "section_id": "s06"}, {"start_sec": 2358, "zh": "平均2亿。把这句话慢慢说一遍。而且他们去年才募了150亿，对吧？同样的算法，平均每笔1.5亿。", "type": "text", "speaker_id": "rory", "section_id": "s06"}, {"start_sec": 2369, "zh": "而且那是在一年里，罗里，这一点很重要。不是分三十三个月摊下去。", "type": "text", "speaker_id": "jason", "section_id": "s06"}, {"start_sec": 2375, "zh": "有意思的是，因为我有点强迫症，我会每年回头看退出。在人工智能世界到来之前，这套数学根本撑不住；而现在看起来撑得住。也正因为如此，我才随口说平均支票得是2亿，可这个信息其实完全没用。像我们这种做A轮和B轮的基金，可以说一个平均支票规模，因为标准差很低。可当你在投200亿美元时还谈「平均支票规模」，说明你根本没理解问题。你真正的工作，是既要有大量一千万、两千万的支票，同时又要在安索皮克和OpenAI里放进20亿美元。最大和最小支票之间，得有三到四个数量级的差距，这是唯一能把钱投出去的办法。你不可能全投在A轮和B轮。而如前所述，能做到那个规模的公司本来就很少。所以你必须有能力把支票规模大幅调上去，这正是后来这些后期基金能运转起来的技能。我觉得彼得·蒂尔（Peter Thiel）是个中高手，因为他懂这套数学，而且很多年前就懂了。", "type": "text", "speaker_id": "rory", "section_id": "s06"}, {"start_sec": 2448, "zh": "罗里，要让Scale变成一家平台基金，得发生什么？", "type": "text", "speaker_id": "harry", "section_id": "s06"}, {"start_sec": 2456, "zh": "你得变得更大。你得募到更多钱，并且募成功。你得变成一个不同的、更复杂的实体。你得能把钱募来，能把钱投出去，还能管得住那样一家公司。这些事情都做得到，但已经有一拨人做得非常好了。这不是我现在想做的事。", "type": "text", "speaker_id": "rory", "section_id": "s06"}, {"start_sec": 2475, "zh": "非常感谢。", "type": "text", "speaker_id": "harry", "section_id": "s06"}, {"start_sec": 2477, "zh": "这并不是在说「从这里能不能走到那里」。我不认为，从我现在站的位置，能走到那个地方。", "type": "text", "speaker_id": "rory", "section_id": "s06"}, {"start_sec": 2483, "zh": "如果有二十亿、三十亿，你难道不会觉得自己装备更好吗？", "type": "text", "speaker_id": "harry", "section_id": "s06"}, {"start_sec": 2485, "zh": "可我总要问问题的另一面：你觉得自己投得动吗？你有没有建成能又快又正确地投放的基础设施、能力和组织直觉？钱很快投出去并不难。我不想做的，是拿着二十亿、三十亿却投不好，因为我自己的钱也在里面，而且你对有限合伙人的义务是非常认真的。我觉得会有少数非常成功的平台公司，能穿过下一轮起伏周期；也肯定会有一些人募到很多钱，而从定义上讲，募到很多钱，你也就可能亏掉很多钱。", "type": "text", "speaker_id": "rory", "section_id": "s06"}, {"start_sec": 2522, "zh": "我其实觉得很多人已经在用这套策略。我们还没到特殊目的载体的峰值，连靠近都谈不上。任何人，只要能管好自己的有限合伙人、有足够大的有限合伙人底座，就能把公司一路送到大规模流动性。他们不能错过最新一轮的十一实验室，可人们已经能通过特殊目的载体，给自己的公司带去大量追加投资。先别说机会基金、附属基金，光是拉起超大规模的特殊目的载体就行。有一只专属的200亿当然更舒服，你不必再去拼凑特殊目的载体，但事情没有那么非黑即白。只是，如果你口袋里不一定攥着那5000万，打起这种仗就会很别扭。", "type": "text", "speaker_id": "jason", "section_id": "s06"}, {"start_sec": 2560, "zh": "所以这件事在你有按比例跟投权的时候更好使。你的问题其实有两个版本：你能不能够早地进到交易里，然后再把它们一路加到天上去。", "type": "text", "speaker_id": "jason", "section_id": "s06"}, {"start_sec": 2570, "zh": "杰森，这正是差别所在，你说得对。如果你早期就在局里，对一家了不起的公司拥有10%的按比例跟投权，你可以把特殊目的载体加到天上去。可这些平台公司的逻辑正好相反：当对方在融20亿美元时，他们会接到两个电话。一个说：嘿，我是安德森，这些年我们聊过，虽然还没投过，但我们有一只200亿美元的基金，可以写10亿美元的支票。另一个是罗里或哈里打来的：嘿，我们有一只9亿美元的基金，可以写四千万、五千万。谁的电话会先被回？关键是：当你在争五亿到十亿美元的轮次时，你必须有足够大的支票才算数，否则你就要担心逆向选择，以及所有其他问题。所以我认为，作为早期投资人，你有很多办法变现按比例跟投权；但如果你想像全阶段投资人那样，拿下五亿到十亿美元的成长轮，你就得能开出两三亿美元的支票；要做到这一点，你就得是一只二十亿到四十亿美元的基金。这就是数学。", "type": "text", "speaker_id": "rory", "section_id": "s06"}, {"start_sec": 2640, "zh": "往下走之前，我要问一个不公平的问题，这非常不像我，你们也知道：作为有限合伙人，科斯拉和安德森之间，你把钱放哪？", "type": "text", "speaker_id": "harry", "section_id": "s07"}, {"start_sec": 2645, "zh": "好，我先来……哦，这沉默我都能感觉到。", "type": "text", "speaker_id": "harry", "section_id": "s07"}, {"start_sec": 2650, "zh": "我肯定会把钱投给安德森。百分之百安德森，这连问都不用问。科斯拉本人大概是我们这个时代最顶尖的三位单体投资人之一；按时间加权、再考虑到他起步有多早，他也许是我们这辈子最好的投资人，我赌他是。好。可他是一个人。公司里还有其他相当不错的人。只是当我和早期创始人聊天时，科斯拉这个品牌不会冒出来。我不是说里面的个人不会被提到，而是安德森的品牌强到，作为有限合伙人，我会把钱放在那里，因为我知道：即便他们还没进局，每一笔交易也都会把他们纳入考虑。这就是我在今天这个世界想要的：我要你在每一笔交易里都被预先考虑，不是「考虑一下」，是「预先就在名单上」。所以我必须选安德森。就算科斯拉的数字更好，我也得选安德森。", "type": "text", "speaker_id": "jason", "section_id": "s07"}, {"start_sec": 2695, "zh": "不太情愿地，我觉得你是对的。而且他们已经超越了最初那两个人。有意思的是，你现在听到的名字是马丁·卡萨多。他们非常成功地搭起了一块块有活力的基础设施，让卡萨多这样的人能建立自己的名声和声誉，而不是什么都绕回同一个人。所以是的，就机构连续性而言：一边是一位杰出的单体投资人，一边——得给安德森记一功——他们建成了一台机器。", "type": "text", "speaker_id": "rory", "section_id": "s07"}, {"start_sec": 2722, "zh": "他们建成了一门生意。他们大概是少数几家有朝一日能令人信服地上市的风险投资机构之一，因为他们可以真正地说：我们已经超越了最初的两位创始人。这是一项了不起的成就。", "type": "text", "speaker_id": "rory", "section_id": "s07"}, {"start_sec": 2736, "zh": "我觉得对创始人来说，风险投资的品牌正处于有史以来最重要的位置，我甚至不太确定为什么。我们经历过几波：资本可以互换的那一波，谁在乎的那一波，我只在乎普通合伙人的那一波，明星普通合伙人的那一波。但基金品牌这件事，只是因为创始人现在动得太快。他们想收藏那个普拉达包式的风投，然后往前走。他们想现在就把这轮做完，而且要从一个品牌名字那里拿。他们不做尽调，我甚至不知道他们除了Cursor和其他几笔之外，是否真的了解马丁·卡萨多做了什么。他们就是想要安德森的品牌，然后马上继续往前。", "type": "text", "speaker_id": "jason", "section_id": "s07"}, {"start_sec": 2782, "zh": "他们就要现在。YC也从中受益了。人们甚至不在乎这对自己有没有好处，他们只要这个品牌。现在大家都疯了，YC正处在历史最高点。我们可以谈平台，可没有品牌的平台，并不是完美的位置。", "type": "text", "speaker_id": "jason", "section_id": "s07"}, {"start_sec": 2799, "zh": "通用催化剂（General Catalyst）有品牌吗？", "type": "text", "speaker_id": "harry", "section_id": "s07"}, {"start_sec": 2801, "zh": "没有，至少在我坐的这个位置上没有。我不是说他们没有，也没有贬低的意思，只是在我和已经有收入、但仍偏早期的创始人合作时，它几乎从不被提起。诺维斯特（Norwest）不是刚募了40亿美元，或者差不多这个数吗？我相信他们会做得很出色。可那是有平台规模、却没有在每场对话里都被提起的品牌。我不是说他们不能把基金做到十倍。我只是觉得，直到——红杉（Sequoia）和安德森的品牌，正处在有史以来的峰值。以前有个衡量峰值价值的缩写，我一时想不起来。但就它们此刻的峰值，再加上YC，在「对创始人有多重要」这条风险投资品牌尺度上，我觉得已经高到几乎不能再高了。", "type": "text", "speaker_id": "jason", "section_id": "s07"}, {"start_sec": 2843, "zh": "你看，品牌是什么？就是把大量信息压缩进一个词，向桌子对面的人传达某种东西。品牌什么时候特别有用？人们走得很快、不确定性很高的时候。我觉得这正是你现在在人工智能世界里面对的情况。我完全同意，品牌的价值现在极高。说到你刚才的点，我也不喜欢点名说谁没有品牌。我认识和喜欢诺维斯特那些人，我觉得他们是精明、聪明的投资人，也会赚很多钱。我只是觉得，如果你有安德森那样的品牌，这场游戏会更好打。它在这个市场里确实带来实质性优势。于是我们其余的人就得问自己：我们的品牌和那个比起来如何？没有那么响，因此你必须承认，那个品牌会带来某种优势。规模当然也可能有劣势，某一天也许会显出来。但从根本上讲，这是一个非常看重品牌的时刻，而且完全说得通：在经济上，它是信息的代理，用于一个你没有时间去获取信息的世界。", "type": "text", "speaker_id": "rory", "section_id": "s07"}, {"start_sec": 2907, "zh": "好，经典意义上品牌就是信息的代理，这当然对，在所有购买决策里一向如此。听着，这期播出之前我会去YC的演示日，我会带着学生心态进去，把这个问题拿去问每一个人。只是我们有时会稍微忘记：这个世界的节奏已经竞争到这种程度，每一个空间里，更强的竞争对手都比二十四个月前多了二十倍。所以创始人会想，如果能尽快把某种品牌放进股东名单，就会给自己一点优势。三十六个月前，人们想的还是：也许他们的人才基金能帮我找到一位销售副总裁。安德森刚刚放弃了他们的人才团队，直接解散了。现在已经不是人才那档事了。我只是需要世界上每一点优势，如果我要去打十一实验室。我有更好的语音接口，有更好的智能体，可我连20VC都上不去，哈里连我的推文都不回。", "type": "text", "speaker_id": "jason", "section_id": "s07"}, {"start_sec": 2959, "zh": "基兰想投进25万，哈里却不愿意做。我该怎么脱颖而出？所以即便它并不真的要紧，你也得去试，你也得把每一点优势都拿到。", "type": "text", "speaker_id": "jason", "section_id": "s07"}, {"start_sec": 2968, "zh": "这就像品牌和分发。不是在炫耀，也不是在卖，只是一个有意思的变化。以前创始人会说：好，我愿意从20VC拿25万。现在他们愿意给我们数百万，希望这能打开一个分发平台。创始人的估值标尺变了，方式和品牌那件事很像。不过关于安德森，我还想说——", "type": "text", "speaker_id": "harry", "section_id": "s07"}, {"start_sec": 2991, "zh": "因为这是同一件事。竞争太激烈了，我只好想：哈里是不是值二十四个月前的十倍、二十倍？也许不是，可我需要一点优势。", "type": "text", "speaker_id": "jason", "section_id": "s07"}, {"start_sec": 3000, "zh": "完全是。", "type": "text", "speaker_id": "harry", "section_id": "s07"}, {"start_sec": 3002, "zh": "我有那么多优秀的竞争对手，我需要优势。所以也许它不值这个价，但值得一试，值得一试。我想说的是：我觉得安德森在品牌建设上非常有策略、非常刻意。我完全不是在贬低诺维斯特，我真的很喜欢他们。只是其他公司在品牌建设上，没有安德森那么有策略、那么刻意，好处也就因此落在他们头上。", "type": "text", "speaker_id": "jason", "section_id": "s07"}, {"start_sec": 3027, "zh": "杰森，你觉得YC仍然是高质量信号吗？", "type": "text", "speaker_id": "harry", "section_id": "s08"}, {"start_sec": 3030, "zh": "对谁而言？", "type": "text", "speaker_id": "jason", "section_id": "s08"}, {"start_sec": 3032, "zh": "对最好的那些创始人。", "type": "text", "speaker_id": "harry", "section_id": "s08"}, {"start_sec": 3034, "zh": "绝对是。想进YC的创始人，他们相信这是高质量信号吗？是这个问题吗？那些二十一岁的孩子想进YC吗？", "type": "text", "speaker_id": "jason", "section_id": "s08"}, {"start_sec": 3042, "zh": "你觉得优秀的工程师会认为YC是高质量信号吗？", "type": "text", "speaker_id": "harry", "section_id": "s08"}, {"start_sec": 3047, "zh": "我相信，对于那些激光般聚焦于成为成功创始人、今天还没有全部答案、还没有把一切想明白的人，这个品牌比以往任何时候都更强。如果你已经全部想明白了，你已经在跑道上了，也许就不一定。但YC仍然在填补从第一天起、从保罗·格雷厄姆（Paul Graham）那个年代就存在的那个缺口。它是一个缺口解决者。", "type": "text", "speaker_id": "jason", "section_id": "s08"}, {"start_sec": 3071, "zh": "我想接一句，因为我完全同意。品牌这件事有时会把人带偏。杰森，我完全同意你：如果你是两名OpenAI的研究者，哪怕你只有二十五、二十六、二十七岁，过去两年已经在和风险投资人拉网络，你根本不需要任何帮助就能拿到5000万美元的种子轮，完全不需要，也不需要YC，什么都不需要。可还有成百上千想试一把的创业者，他们在硅谷没有关系，不懂门道。YC满足的正是市场需求：把一两个人的创始团队，从只有一个想法、别的什么都没有的天真梦想者，变成至少有像样机会去融种子轮和A轮的、打磨过的产品。所以它有市场需求。我对此强烈同意，而这几乎和品牌无关。现在再谈品牌。哈里，你真正想问的，是不是那个永恒的问题：YC里的东西是不是比以前差了？", "type": "text", "speaker_id": "rory", "section_id": "s08"}, {"start_sec": 3125, "zh": "不是，完全不是那个意思。而是随着批次的深度和频率增加，他们还能不能维持一个溢价品牌？就像很多事情一样，当你加入近乎无限的供给，会不会出现品牌稀释？", "type": "text", "speaker_id": "harry", "section_id": "s08"}, {"start_sec": 3139, "zh": "我觉得它像劳力士（Rolex）：两者可以并存。劳力士是手表销量最大的，同时也是最被向往的品牌。你可以在伦敦嘲笑一块劳力士，可YC仍然像创始人里的劳力士。还有别的品牌，但它是第一，而且是奢侈的那一档。", "type": "text", "speaker_id": "jason", "section_id": "s08"}, {"start_sec": 3160, "zh": "我会从另一个角度争，因为我其实觉得，他们从一开始就表达过一种愿望：扩大创业者的数量。所以你在往这个方向靠时，几乎会在某种程度上牺牲一点排他性，而这种排他性也许是Neo会去做的。但这没关系。每个人都在抱怨、在发牢骚，可你回头看每一批，总会冒出了不起的东西。我记得洛瓦布勒（Lovable）出来的那一批，人们说YC里没什么东西，然后你看，洛瓦布勒杀出来了。如果你每个季度都收下大约一百家相当高质量的公司，就会有一两家惊人的结果，而这已经足够。", "type": "text", "speaker_id": "rory", "section_id": "s08"}, {"start_sec": 3192, "zh": "我再补一点，也是我觉得YC品牌真正帮到忙的地方。哈里，你问了这个问题，我也看到另一面。听着，如果你从OpenAI出来就能按1亿美元的投前估值融资，你不会去走YC，有些人也许会，那对他们很好。我自己肯定不会浪费那个时间和稀释。可当你和斯坦福、麻省理工的大一学生聊天，他们里的多数人会想：我该不该创业？当然多数人最终不会。剩下的人想进投行，因为他们觉得没有别的工作了。今天好像只剩创业和投行。", "type": "text", "speaker_id": "jason", "section_id": "s08"}, {"start_sec": 3222, "zh": "还有少数别的路，但如果你和孩子们聊——而且我觉得YC在很早、我自己还没完全看明白之前，就已经在这件事上投入了。其他人也更早赢过，比如罗里提到的Neo，那大概是我去年、前年「年度公司」的候选，他们也扎进了这条线，而且做得很好。斯坦福、哈佛、麻省理工有的是这样的孩子。如果他们里有一半想创业，而你鼓励他们、并帮助其中一些本来不会迈出那一步的人做成，那就是史诗级的。你丢掉几个给别人没关系，丢掉几个给Neo、给蒂尔（Thiel）以及那些根本没上过大学的人，也没关系。可伙计，它就是一股自然之力。哈里，你当年退学太早，根本没来得及看见——我是说十年前，你已经老了——但在美国那些顶尖大学里，每个孩子都觉得退学去做一家创业公司是酷的。不只是酷，他们在讨论：我们能做什么创业公司？最聪明的那些孩子进了麻省理工、斯坦福、哈佛，他们下一步想去的学校就是YC。不是所有人，但够了，基数够了。你一年大概只需要三四个超级成功，这就够了。", "type": "text", "speaker_id": "jason", "section_id": "s08"}, {"start_sec": 3289, "zh": "这也是要点。我觉得YC是每一家本地种子基金的敌人。我把话说死。如果你是澳大利亚或任何一个地方的本地种子基金，它绝对是敌人。劳力士这个比喻我完全喜欢。", "type": "text", "speaker_id": "jason", "section_id": "s08"}, {"start_sec": 3302, "zh": "一直都是。我整个风险投资生涯里，它都是那个敌人。杰森，听你刚刚那样说，我其实很难过，因为它和英国、欧洲呈现出鲜明的反差。那里当然也有小的创业热点，但那条确定的路并不是去创办一家公司。它就是不是。", "type": "text", "speaker_id": "harry", "section_id": "s08"}, {"start_sec": 3320, "zh": "在斯坦福和麻省理工，它就是。我敢保证在哈佛也是，在斯坦福更是，它就在街对面，它就是默认选项。", "type": "text", "speaker_id": "jason", "section_id": "s08"}, {"start_sec": 3328, "zh": "而这并不能让——我很多十年前在英国创办过公司，难就难在失败是不被原谅的。我在英国失败过，那糟透了。可你如果在YC之后失败，你会去Meta找一份工作。", "type": "text", "speaker_id": "rory", "section_id": "s08"}, {"start_sec": 3339, "zh": "我觉得不全是那样。我觉得起步本身也很难。", "type": "text", "speaker_id": "harry", "section_id": "s08"}, {"start_sec": 3343, "zh": "对，我同意。起步很难，失败很容易，而失败时又得不到原谅。", "type": "text", "speaker_id": "rory", "section_id": "s08"}, {"start_sec": 3348, "zh": "在旧金山，我有一个好想法，跟朋友一聊，罗里你喝咖啡就听说了，然后说：嘿，你听起来挺有意思，要不要来开个会？这比在英国北安普敦（Northampton）一个人埋头苦干、周围没人懂，有意思得多。那太糟了，真的很糟。", "type": "text", "speaker_id": "harry", "section_id": "s08"}, {"start_sec": 3365, "zh": "再想想YC做了什么。你进了，能拿到多少？第一张支票是多少？我忘了，现在是50万，还是80万？", "type": "text", "speaker_id": "jason", "section_id": "s08"}, {"start_sec": 3370, "zh": "70万。", "type": "text", "speaker_id": "harry", "section_id": "s08"}, {"start_sec": 3371, "zh": "好，70万。你立刻就能和其他YC创始人住在一起，还可以和他们一起去一家联合办公空间工作。最差的情况，演示日你还能融到50万。少数人一张也拿不到，但通常至少能拼出50万。再差，这笔钱也能让你撑十八个月。我不是说你不必拼命、不必努力，但它已经被产品化了，不像伦敦；而且同一栋楼里还有二十个朋友在支持你。你要做的，不过是交出大约8%的公司，然后就可以上路了。这是一笔好买卖。", "type": "text", "speaker_id": "jason", "section_id": "s08"}, {"start_sec": 3405, "zh": "我同意，我同意。他们在Bookface上，也就是那套投资人反馈平台上，也做得非常出色，用得非常细。完全同意。", "type": "text", "speaker_id": "harry", "section_id": "s08"}, {"start_sec": 3418, "zh": "好了伙计们，我觉得扎皮尔（Zapier）在韦德·福斯特（Wade Foster）带领下的重新创立很有意思。我不知道你们是不是觉得这不相关。杰森？", "type": "text", "speaker_id": "harry", "section_id": "s09"}, {"start_sec": 3426, "zh": "我们终于关掉了扎皮尔。", "type": "text", "speaker_id": "jason", "section_id": "s09"}, {"start_sec": 3428, "zh": "你能先给一点背景吗？", "type": "text", "speaker_id": "harry", "section_id": "s09"}, {"start_sec": 3430, "zh": "我原来甚至不知道……看，我觉得扎皮尔正处在很多被投公司都会遇到的那种经典困境里，只是某种意义上更好，也某种意义上更糟。扎皮尔在人工智能之前，解决了一个极其难的问题：我怎样才能不靠工程师，就让两个应用互相说话。在那之前，这几乎无法解决。我怎么把马克托（Marketo）连到另一个应用？怎么把HubSpot连到销售用的那个东西？没有工程团队就做不到。而你的工程团队脾气又很坏，不想做，你还得为一种功能或一个HubSpot集成争上四个星期。然后扎皮尔直接帮你接上了，它就是能用，简直太漂亮了。我用了十年。它也不贵，做到规模时可能会贵，但便宜，而且就可用。有时一些连接会有点头疼，你得有点极客才能设好，但整体就是很好。后来很多应用开始内置扎皮尔钩子，数据会自动同步、自动共享。它也许是终极的无代码产品。我觉得它非常出色。", "type": "text", "speaker_id": "jason", "section_id": "s09"}, {"start_sec": 3492, "zh": "他们唯一的问题是：它太便宜了。因为是几分钱几分钱地计，这成了一个元问题，他们花了太久才做到三亿、四亿美元的收入。但仍然出色，非常出色。它被嵌进那么多产品，是一道很隐蔽的护城河：你为什么要用别的？又便宜，又已经内置，我不必去弄webhook，甚至在webhook之前扎皮尔就能用。问题是，有了我们所有这些智能体，它们会自己去建。不管是MCP——这个节目刚开始的时候，MCP还显得又极客又笨，现在每个应用都有MCP服务器了——就算没有，大多数人也已经把接口升级成对智能体友好，速率也更高。于是我们的智能体开始直接走。", "type": "text", "speaker_id": "jason", "section_id": "s09"}, {"start_sec": 3532, "zh": "它们不再需要扎皮尔。韦德的观点是：那种直连是一次性的，不稳定，而且考虑到持续的大模型调用以及你得自己去建，实际上可能更贵。这些都对，都对。可这意味着它会像Canva那样被侵蚀。不是说我不再需要Canva，也不是说我一定不再需要Zaps；只是当10%、20%、50%、80%的连接改走MCP或接口时，我不再需要它们，因为我的智能体不在乎。我的通用智能体，甚至Muse、Instinct，你用它们的时候，它有多少次会问你要一个Zap？不会。它只是让你通过接口或MCP登录第三方应用。Muse不需要扎皮尔。所以我不认为它会消失。我最后一个故事是：我们那个「什么都管的人工智能营收副总裁」，我上周才发现，它自己直接把我们最后一个Zap建好了。它大概跟阿梅利亚（Amelia）说了一下，然后就不再需要扎皮尔。", "type": "text", "speaker_id": "jason", "section_id": "s09"}, {"start_sec": 3587, "zh": "它用了十五分钟。那这不稳定吗？它可能会坏吗？当然。但那是我们的核心智能体，我们每天都在升级，所以没关系。边缘的事情我仍然会用Zaps。可十年之后我们将关掉它，只因为我们的智能体不再需要它。", "type": "text", "speaker_id": "jason", "section_id": "s09"}, {"start_sec": 3603, "zh": "这些我都同意。那我们就让它变得更有意思：有了这些信息，你该怎么办？因为这很像许多上一代的上市和私营公司。我在想，如果你去问首席执行官：你现在可以处在三个位置上，你更愿意哪一个？一，像现在这样继续私营，你能做你想做的事；二，情况相同，但你已经上市了，风险投资人已经出局，你得作为上市公司，或者像HubSpot那样去面对这件事；三，你早该卖掉，拿走那十五亿美元，让这不再是一个问题。如果你早就知道这种平台迁移会来，你觉得这位首席执行官会希望自己当时怎么做？", "type": "text", "speaker_id": "rory", "section_id": "s09"}, {"start_sec": 3641, "zh": "认识韦德的人都喜欢韦德，他是那种被大家深爱的创始人，人人喜欢他。该给他鼓掌。这么说可能不公平、也不厚道，你们可以嘲笑我，可我会拿这件事去对比艾尔泰布尔（Airtable）的豪伊（Howie）：在类似的动态里选择放弃，说把蛋糕拿走吧，我拿走那四千万或五千万，再加上二次出售套现的两亿，我去搞HyperAgent，钥匙给你们，然后裁掉80%的员工。韦德还在局里，他在重新创立这家公司，而且是带着微笑和能量在做。作为创始人，我对这个的尊重，要比卖给本丁斯普恩斯（Bending Spoons）高出一百倍。", "type": "text", "speaker_id": "jason", "section_id": "s09"}, {"start_sec": 3678, "zh": "同意。也正因为如此，我觉得这非常——", "type": "text", "speaker_id": "rory", "section_id": "s09"}, {"start_sec": 3680, "zh": "我提起这个，是因为他们都是无代码领域的领先者。但有一个关键差别。这是一个非常有意思的观察，而且我不会去评判任何人：你已经做成了3亿美元收入，已经成功了，现在却意识到，天哪，我实际上得再做一遍，这到底是什么情况。这一定难到不可思议。", "type": "text", "speaker_id": "jason", "section_id": "s09"}, {"start_sec": 3699, "zh": "难到超出想象。", "type": "text", "speaker_id": "rory", "section_id": "s09"}, {"start_sec": 3700, "zh": "超出想象，对。", "type": "text", "speaker_id": "jason", "section_id": "s09"}, {"start_sec": 3701, "zh": "我其实觉得他有一个优势：他差不多只有那些简易协议，没有更多。艾尔泰布尔的问题是，你有一大堆风险投资，一大堆优先清算权，一大堆要应付的人。可如果你是这项资产的唯一所有者，你可以说：先不管价值最大化，我热爱做我的软件公司，我为上一个时代把它做成了，现在我要为这个时代再做一遍。也许收入会往下走两年，也许现金流会往下走，但这就是我想做的事。", "type": "text", "speaker_id": "rory", "section_id": "s09"}, {"start_sec": 3728, "zh": "我同意。融了一百五十万的简易协议、再二次出售两千万，或者无论他们具体做了什么，这和那种结构完全不同。他们其实——他们没有做二次出售？我的印象是，贝瑟默（Bessemer）和其他几家是通过二次份额买进去的。", "type": "text", "speaker_id": "jason", "section_id": "s09"}, {"start_sec": 3741, "zh": "相对整个局面来说，那是微不足道的。", "type": "text", "speaker_id": "rory", "section_id": "s09"}, {"start_sec": 3743, "zh": "所以他有自由去做自己想做的事，不像豪伊，大概正处在碾压式的压力之下；或者说得更重一点，米罗（Miro）的压力甚至更大。所以这一点很重要。可哈里提出的、我也一直在较劲的那道难题是：没有悬置压力的另一面。我在很多地方亲历过、也看见过：那种「不要卖掉」的压力，会让你把一次真正好的机会放走。有时那些只融过象征性一点资本、或者是靠自筹走过来的人，心态会非常不同，这很好、也很有力量，可你也许就会因此拒绝那份十亿美元的报价。我无法相信，在2021年的高峰，居然没有人出价20亿美元把扎皮尔买走。这叫人没法相信。", "type": "text", "speaker_id": "jason", "section_id": "s09"}, {"start_sec": 3786, "zh": "那可是无代码领域的领先者，正处在巅峰，正处在自己的市场份额高点。", "type": "text", "speaker_id": "jason", "section_id": "s09"}, {"start_sec": 3790, "zh": "资本效率高得惊人，位置也极好。任何处在开发者市场边缘的人，哪怕只是走向市场的边缘，哪怕是赛富时或HubSpot，都该在高点把他们买下来。HubSpot用20亿美元把他们收了，几乎没有下行。我知道拥有自由、能重新创立自己的公司是件好事，可我自己也能想起那么一两次：那种自由，有时反而不如有约束好。你会看到有创始人问：你上一公司已经个人赚了20亿，为什么还要融资？我以前从不信这个，但有时我会说：让马克·安德森坐在我的董事会里是好事，即使我能用自己的英伟达或谷歌的钱把公司养起来，让人踹我一脚也是好事。我以前不信，可我现在觉得这里面有真话。自由太多，你也许会变成——即便他们融了很多钱——变成WordPress或Automattic那样。自由最后往往会把你放在那个位置。", "type": "text", "speaker_id": "jason", "section_id": "s09"}, {"start_sec": 3842, "zh": "我理解。一方面，由着自己来，你可以玩得很高兴；另一方面，按你的意思，你也可能稍微走火入魔，错过那个时刻。因为有一件很难真正内化的事——", "type": "text", "speaker_id": "rory", "section_id": "s09"}, {"start_sec": 3853, "zh": "对一次二十亿、三十亿美元的退出说「去你的」很容易。可如果你有投资人，有时那会迫使你更认真地对待它，比对没有投资人时更认真。这种重新创立的事我喜欢，但伙计，我觉得大多数人撑不过去。原因是：已经晚了。我是这样想的。我对韦德，或对布莱恩和达梅什（Brian and Dharmesh），没有任何贬低，因为我不一定是在说他们。可每个在2026年12月宣布要重新创立公司的人，我都会想：你知道，欧文·麦凯布（Eoghan McCabe）当年就在做这件事。我甚至不确定Intercom的芬（Finn）算不算完全成功。但那是2024年做成的，伙计们，2024年。对我来说，2027年再去重新创立公司，有点晚了。哪怕我参加投资人的董事会，听他们现在才谈这件事，我也会说：很好，去吧，可为什么要花这么久？你们已经丢掉了太多时间，这本来就是显而易见的。罗里和我，我是芬、是Intercom的小投资人，罗里是大投资人。我不知道在今天这个世界它本会走到哪，但那是2024年，欧文回来说：天哪，伙计们，我们得改，哪怕当时人工智能还只是一点点光。2027年，太晚了。也不是绝对太晚，我只是不会在走进2027年的时候，因为你在2027年才重新创立公司，就给你鼓掌。你从我这儿拿不到任何积分，抱歉。", "type": "text", "speaker_id": "jason", "section_id": "s10"}, {"start_sec": 3931, "zh": "明白了。我觉得你点出了一个真实的、我也想了很久的问题：现在很多事情都已经晚了。", "type": "text", "speaker_id": "rory", "section_id": "s10"}, {"start_sec": 3937, "zh": "晚了。坦率说，我做过的一件事是回头看自己在2023、2024年犯的错，那些本该做的交易。然后我对自己说：最难的是承认，你不能因为2024年没做，就在2026年再做一遍，美其名曰「赶上」。因为世界已经非常不同。我最近还在和人谈一些基础模型、一些新实验室：2026年起步，未必还能做成2024年能做成的那些事。资本未必还在，机会已经走了。我们进入这轮繁荣已经四年，2022、2023年还容易的事情，2024、2025年变难了，到2026年很可能已经做不到。把这一点内化，其实非常重要。你说得对，重新创立就是这类事：你会问，你的伟大时刻，是不是已经闪了一下，然后过去了？", "type": "text", "speaker_id": "rory", "section_id": "s10"}, {"start_sec": 3986, "zh": "那你就去做吧。", "type": "text", "speaker_id": "harry", "section_id": "s10"}, {"start_sec": 3988, "zh": "是啊。公开地把这件事做出来，还是有价值的，别误会。我觉得这有好处，它在向你的客户、向你的员工——也许最重要的是向员工——传递：我们正在做这件事。可我不知道，伙计，2027年还是显得晚了。如果你有一个高兴的存量用户基础，什么时候都不算太晚，什么时候都不算太晚。但那只会换来一次轻轻的鼓掌。", "type": "text", "speaker_id": "jason", "section_id": "s10"}, {"start_sec": 4010, "zh": "好消息是，我觉得没有人是为了你的掌声才做这件事的，杰森。所以他们会没事的。", "type": "text", "speaker_id": "harry", "section_id": "s10"}, {"start_sec": 4014, "zh": "抱歉。不是，我是觉得，人们以为自己会因此拿到积分，觉得这很了不起。或者像裁员一样，我不在乎。", "type": "text", "speaker_id": "jason", "section_id": "s10"}, {"start_sec": 4021, "zh": "对，没有人再在乎了。一次裁员并不会自动让你的团队变好。当然，它也可能让团队变得更好，比如Cloudflare。可单靠裁员本身，除了也许能延长账面现金，什么也完不成。这不算数。", "type": "text", "speaker_id": "jason", "section_id": "s10"}, {"start_sec": 4030, "zh": "那次裁员你打算拿来做什么，伙计们？你拿它做什么？这不算数。", "type": "text", "speaker_id": "jason", "section_id": "s10"}, {"start_sec": 4035, "zh": "今天就到这里。我喜欢我们又钻进创业公司的深水区，那才是我们的主场。非常感谢。罗里，你能回来真是太好了。", "type": "text", "speaker_id": "harry", "section_id": "s10"}, {"start_sec": 4043, "zh": "是啊。", "type": "text", "speaker_id": "rory", "section_id": "s10"}]}</script>
+<script>
+(function(){
+// Progressive enhancement only. Content is static HTML; every feature is isolated so one failure can't affect others.
+function safe(f){try{f()}catch(e){}}
+var doc=document,root=doc.documentElement,$=function(s){return doc.querySelector(s)},all=function(s){return Array.prototype.slice.call(doc.querySelectorAll(s))};
+function mq(q){try{return !!(window.matchMedia&&window.matchMedia(q).matches)}catch(e){return false}}
+var store={get:function(k){try{return window.localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{window.localStorage.setItem(k,v)}catch(e){}}};
+safe(function(){root.classList.add('js')});
+// theme
+safe(function(){
+ if(store.get('tp-theme')==='light')root.classList.add('light');
+ $('#theme').onclick=function(){var l=root.classList.toggle('light');store.set('tp-theme',l?'light':'dark')}});
+safe(function(){$('#spk').onchange=function(e){var v=e.target.value;
+ all('.turn').forEach(function(t){t.classList.toggle('hide',!!v&&t.getAttribute('data-spk')!==v)});all('.marker-line').forEach(function(a){a.classList.toggle('hide',!!v)})}});
+// progress, back-to-top
+safe(function(){p=$('#prog'),top=$('#top');
+ function onS(){safe(function(){var st=window.pageYOffset||root.scrollTop,mh=root.scrollHeight-window.innerHeight;p.style.width=(mh>0?st/mh*100:0)+'%';top.classList.toggle('on',st>600);})}
+ window.addEventListener('scroll',onS);onS();top.onclick=function(){try{window.scrollTo(0,0)}catch(e){}}});
+// search
+safe(function(){var M=doc.querySelector('.wrap'),marks=[],cur=-1,cnt=$('#cnt'),q=$('#q'),tm;
+ function clear(){marks.forEach(function(m){var t=doc.createTextNode(m.textContent),pa=m.parentNode;pa.replaceChild(t,m);pa.normalize()});marks=[];cur=-1}
+ function go(d){if(!marks.length)return;if(cur>=0)marks[cur].classList.remove('cur');cur=(cur+d+marks.length)%marks.length;var m=marks[cur];m.classList.add('cur');
+  try{m.scrollIntoView({block:'center'})}catch(e){m.scrollIntoView()}cnt.textContent=(cur+1)+'/'+marks.length}
+ function run(){safe(function(){clear();var s=q.value.trim();if(!s){cnt.textContent='';return}
+  var sl=s.toLowerCase(),w=doc.createTreeWalker(M,NodeFilter.SHOW_TEXT,null,false),ns=[];while(w.nextNode())ns.push(w.currentNode);
+  ns.forEach(function(n){var t=n.nodeValue,tl=t.toLowerCase(),i=tl.indexOf(sl);if(i<0)return;var fr=doc.createDocumentFragment(),j=0;
+   while(i>=0){fr.appendChild(doc.createTextNode(t.slice(j,i)));var m=doc.createElement('mark');m.textContent=t.slice(i,i+s.length);fr.appendChild(m);marks.push(m);j=i+s.length;i=tl.indexOf(sl,j)}
+   fr.appendChild(doc.createTextNode(t.slice(j)));n.parentNode.replaceChild(fr,n)});
+  cnt.textContent=marks.length?'':'无结果';go(1)})}
+ q.oninput=function(){clearTimeout(tm);tm=setTimeout(run,200)};
+ q.onkeydown=function(e){if(e.key==='Enter')go(e.shiftKey?-1:1)};$('#next').onclick=function(){go(1)};$('#prev').onclick=function(){go(-1)}});
+})();
+</script></body></html>
