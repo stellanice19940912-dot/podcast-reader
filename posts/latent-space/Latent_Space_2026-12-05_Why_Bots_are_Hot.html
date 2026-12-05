@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>为什么 Bot 正热——劳伦·谭与马特·帕尔默谈 Grok Bot 1.0</title>
+<style>
+:root{--bg:#0c0a09;--bg-card:#1c1917;--text:#f5f5f4;--text-muted:#a8a29e;--border:#292524;--link:#60a5fa;--tag-bg:#44403c;--tag-text:#d6d3d1;--hl:#854d0e;--shadow:0 1px 2px rgba(0,0,0,.35);--radius:12px;--max:760px}
+html.light{--bg:#f7f5f2;--bg-card:#fff;--text:#1c1917;--text-muted:#78716c;--border:#e7e5e4;--link:#2563eb;--tag-bg:#e7e5e4;--tag-text:#57534e;--hl:#fde68a;--shadow:0 1px 2px rgba(28,25,23,.04)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.8;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:var(--link)}
+.wrap{max-width:var(--max);margin:0 auto;padding:28px 20px 80px}
+header.hero,.card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:28px 24px 22px;box-shadow:var(--shadow);margin-bottom:22px}
+.card{padding:18px 24px}
+.eyebrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.pill{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--tag-bg);color:var(--tag-text);font-weight:500}
+.pill.accent{background:#172554;color:#93c5fd}html.light .pill.accent{background:#eff6ff;color:#2563eb}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 14px;font-weight:700}
+.sub{color:var(--text-muted);font-size:.95rem;margin:0 0 8px}
+.yt-link{word-break:break-all;text-decoration:none;border-bottom:1px solid var(--link)}
+details.meta{margin-top:16px;border-top:1px solid var(--border);padding-top:12px}
+details summary{cursor:pointer;color:var(--text-muted);font-size:.9rem;user-select:none;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▸ ";display:inline-block;transition:transform .15s}
+details[open]>summary::before{transform:rotate(90deg)}
+.meta-grid{display:grid;gap:8px;margin:12px 0 0}
+.meta-row{display:grid;grid-template-columns:88px 1fr;gap:8px;font-size:.88rem}.meta-row dt{color:var(--text-muted)}.meta-row dd{margin:0}
+.intro h3{font-size:.85rem;color:var(--text-muted);margin:14px 0 4px;font-weight:600}.intro h3:first-child{margin-top:0}.intro p{margin:0}.intro ul{margin:0;padding-left:1.2em}
+.verdict{border-left:3px solid var(--link);padding-left:12px}
+.t{color:var(--text-muted);font-variant-numeric:tabular-nums;font-weight:400;font-size:.85em;margin-right:8px}
+.legend{display:flex;flex-wrap:wrap;gap:10px 16px;margin:0 0 22px;padding:0 4px;font-size:13px;color:var(--text-muted)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.legend em{font-style:normal;font-size:11px;margin-left:4px;opacity:.7}
+main.transcript{display:flex;flex-direction:column;gap:14px}
+.turn{display:grid;grid-template-columns:116px 1fr;gap:12px;align-items:start}
+.transcript.plain .turn,.turn.plain{display:block;grid-template-columns:none}
+.transcript.plain .label,.turn.plain .label{display:none}
+.transcript.plain .content,.turn.plain .content{padding:14px 18px;border-radius:12px;background:var(--cbg,rgba(255,255,255,.04));border-left:3px solid var(--c,#3b6ea5)}
+.transcript.plain .content p{margin:0 0 .85em}.transcript.plain .content p:last-child{margin-bottom:0}
+.label{padding-top:10px}
+.badge{display:inline-block;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:8px;white-space:nowrap;max-width:112px;overflow:hidden;text-overflow:ellipsis;background:var(--cbg);color:var(--c)}
+html.light .badge{background:var(--cbgl)}
+.content{background:var(--bg-card);border:1px solid var(--border);border-left:4px solid var(--c);border-radius:var(--radius);padding:14px 18px;box-shadow:var(--shadow);min-width:0}
+.content p{margin:0 0 .85em}.content p:last-child{margin-bottom:0}
+.tag{display:inline-block;font-size:11.5px;line-height:1.4;padding:1px 7px;margin:0 2px;border-radius:6px;background:var(--tag-bg);color:var(--tag-text);font-weight:500;vertical-align:1px}
+.marker-line{text-align:center;padding:4px 0}.marker-line .tag{font-size:12px;opacity:.85}
+footer.note{margin-top:36px;padding-top:16px;border-top:1px solid var(--border);color:var(--text-muted);font-size:.85rem;text-align:center}
+#prog{position:fixed;top:0;left:0;height:3px;background:var(--link);width:0;z-index:50}
+#bar{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--border);display:none;gap:8px;align-items:center;padding:8px 16px;flex-wrap:wrap}html.js #bar{display:flex}
+#bar input,#bar select,button{font:inherit;font-size:13px;padding:4px 10px;border:1px solid var(--border);border-radius:6px;background:var(--bg-card);color:var(--text)}
+button{cursor:pointer}#bar .sp{flex:1}#cnt{font-size:12px;color:var(--text-muted)}
+mark{background:var(--hl);color:inherit;border-radius:2px}mark.cur{outline:2px solid var(--link)}
+.hide{display:none!important}
+#top{position:fixed;right:20px;bottom:24px;width:42px;height:42px;border-radius:50%;display:none}html.js #top.on{display:block}
+@media(max-width:560px){.turn{grid-template-columns:1fr;gap:6px}.label{padding-top:0}.wrap{padding:20px 12px 60px}header.hero{padding:20px 16px}}
+
+
+/* two-layer: summaries → body */
+.summaries{margin:0 0 28px}
+.sum-head{margin:0 0 14px}
+.sum-head h2{font-size:1.15rem;margin:0 0 4px;font-weight:700}
+.sum-hint{margin:0;color:var(--text-muted);font-size:.88rem}
+.sum-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:none}
+.sum-item{margin:0}
+.sum-card{display:block;text-decoration:none;color:inherit;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow);transition:border-color .15s,box-shadow .15s}
+.sum-card:hover{border-color:var(--link);box-shadow:0 0 0 1px var(--link)}
+.sum-top{display:flex;align-items:baseline;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.sum-num{flex:0 0 auto;width:1.6em;height:1.6em;border-radius:50%;background:var(--link);color:#fff;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.sum-title{font-weight:700;font-size:1.02rem;flex:1;min-width:0}
+.sum-go{font-size:12px;color:var(--link);white-space:nowrap;font-weight:500}
+.sum-body{margin:0 0 .7em;color:var(--text);font-size:.95rem;line-height:1.75}
+.sum-body:last-child{margin-bottom:0}
+.body-div{margin:28px 0 12px;padding-top:18px;border-top:1px solid var(--border)}
+.body-h{font-size:1.15rem;margin:0;font-weight:700}
+.body-sec{margin:0 0 22px;scroll-margin-top:56px}
+.body-sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 10px;flex-wrap:wrap}
+.body-sec-head h3{font-size:1.05rem;margin:0;font-weight:700}
+.back-sum{font-size:12px;color:var(--link);text-decoration:none;white-space:nowrap}
+.back-sum:hover{text-decoration:underline}
+
+/* per-speaker colors */
+.spk-0{--c:#3b6ea5;--cbg:#25313f;--cbgl:#e7eef4}
+.spk-1{--c:#c0663a;--cbg:#4a2f21;--cbgl:#f7ede7}
+.spk-2{--c:#4c8c5a;--cbg:#29392a;--cbgl:#eaf1eb}
+.spk-x{--c:#78716c;--cbg:#36322f;--cbgl:#efeeed}
+</style></head><body>
+<div id="prog"></div>
+<div id="bar"><input id="q" type="search" placeholder="搜索全文…" size="14"><button id="prev" type="button">↑</button><button id="next" type="button">↓</button><span id="cnt"></span>
+<select id="spk"><option value="">全部发言人</option><option value="swyx">肖恩·王（Shawn Wang / swyx）</option><option value="lauren">劳伦·谭（Lauren Tan）</option><option value="matt">马特·帕尔默（Matt Palmer）</option></select><span class="sp"></span><button id="theme" type="button" title="切换明暗">🌓</button></div>
+<div class="wrap">
+<header class="hero">
+<div class="eyebrow"><span class="pill accent">Latent Space</span><span class="pill">2026-12-05</span></div>
+<h1>为什么 Bot 正热——劳伦·谭与马特·帕尔默谈 Grok Bot 1.0</h1>
+<p class="sub">嘉宾：劳伦·谭（Lauren Tan）、马特·帕尔默（Matt Palmer） · 约 63 分钟（3758 秒）</p>
+<p class="sub">链接：<a class="yt-link" href="https://www.youtube.com/watch?v=wyM8cSv85hk" target="_blank" rel="noopener">https://www.youtube.com/watch?v=wyM8cSv85hk</a></p>
+<details class="meta"><summary>元信息 / 字幕说明</summary><dl class="meta-grid"><div class="meta-row"><dt>节目</dt><dd>Latent Space</dd></div><div class="meta-row"><dt>发布时间</dt><dd>2026-12-05</dd></div><div class="meta-row"><dt>时长</dt><dd>约 63 分钟（3758 秒）</dd></div><div class="meta-row"><dt>字幕来源</dt><dd>yt-dlp-auto（YouTube 自动英文字幕 / auto-en-orig）</dd></div><div class="meta-row"><dt>视频 ID</dt><dd>wyM8cSv85hk</dd></div></dl></details></header>
+<section class="card intro">
+<h3>一句话概述</h3><p>在人工智能工程师大会 CODE（AI Engineer CODE）现场，劳伦·谭（Lauren Tan）与马特·帕尔默（Matt Palmer）加入潜空间（Latent Space），讲述 Grok Bot 如何从「一台始终在线、拥有自己电脑的智能体」变成能在 Slack、应用和会议里共事的队友。主持人肖恩·王（Shawn Wang / swyx）把它放在 Cursor 转向云端智能体、以及业界从「智能体（agents）」改口叫「Bot」（更像数字同事）的背景下：Grok Bot 于 8 月推出，1.0 把多人队友、主动队友、更强的计算机使用与连接能力打包进来。劳伦强调，团队上个月合并了 1.1 万个拉取请求（PR），但其中不到 20% 是新功能，其余用于打磨、修缺陷和提升性能；她还把「用你自己的话复述任务」写成一条极短技能，因为模型越能干，瓶颈就越在意图是否对齐。马特则分享会议 Bot 的头像彩蛋、变更日志视频，以及用连接器和分层用法把助手用成真正的同事。节目后半还谈到技能数量的实际上限、用不同模型家族做盲评、两个 Bot 协作开 PR 时在身份与社交线索上的笨拙，以及内部靠功能开关做实验、没有内部产品拟合就不发布的文化。</p>
+<h3>核心要点</h3><ul><li>劳伦在演讲里提到，上个月合并了 1.1 万个拉取请求，但「这不等于 1.1 万个新功能」：其中不到 20% 用于新功能，其余是打磨、修缺陷、让应用更可靠、更快。团队还经常在「下架」功能，真正决定去留的是内部产品拟合，而不是谁想要某个功能。</li><li>把 Grok Bot 用起来的第一步，是接上日历、邮箱、Slack、Notion、X 等连接器，让它替你找上下文；再往上是把 Bot 当队友，再往上是让一组 Bot 分工。Slack 多人线程和 Cursor 项目的多人模式，正在把助手从桌面界面里的工具，变成住在你协作软件里的同事。</li><li>一条只要一句话的技能「用你自己的话」（in your own words），会要求智能体先用自己的话复述任务再动手。劳伦认为，模型已经能默认写出不错的代码，真正的瓶颈是意图：它到底有没有听懂你要什么。马特补充，你仍需要学会「缓动曲线」这类术语，才能把动画或代码讲清楚，而这种词汇量往往是在和智能体对话时练出来的。</li><li>技能不是越多越好：名称和描述会进上下文，技能之间还会互相干扰，实践中大约 100 个已是上限。劳伦的 P-Stack 给技能加了 front matter 字段 disable model invocation（禁止模型自动调用），让多数套件（harness）不要把描述自动注入，变成按需调用的「宏」，而不是始终在线的环境音。她还用评测手册做量规，并用不同模型家族的裁判交叉打分，因为模型往往偏爱同门输出。</li><li>劳伦自己大约有 10 到 15 个 Bot，它们可以互相交谈，例如去找伊恩（Ian）的 Bot 把事情谈拢再带回一个拉取请求；但模型目前不太理解身份和社交线索，也很难判断该更听产品负责人和该把哪段闲聊当废话。每个 Bot 拥有自己的虚拟机（终端、浏览器、可安装 Linux 软件），并且 Cursor 的插件也是 Grok Bot 的插件。</li><li>用户可以把反馈直接告诉自己的 Bot，消息会进团队的 Slack 频道，再由内部 Bot 接去处理；也可以在 X 上标记他们。马特说自己可能在 X 上待得有点多，但只要你回复，他会看。</li></ul>
+<h3>值得看 / 可跳过</h3><p class="verdict">值得看：关心智能体如何产品化成「数字同事」、技能与套件还该承担什么、以及 Grok Bot 1.0 实际怎么用的人。可跳过：只想听模型评测、对 Cursor / Grok 产品细节和技能工程没有耐心的人。全程约 1 小时 3 分钟，前半的使用层级与技能评测、后半的内部争论和「生产力表演」都比较具体。</p>
+<h3>适合人群</h3><p>关注人工智能工程、Cursor 与 Grok Bot、技能（skills）和套件（harness）设计，以及把智能体用于编码、协作和生活事务的工程师与产品人。</p>
+</section>
+<nav class="summaries" id="summaries">
+<div class="sum-head"><h2>逐段总结</h2><p class="sum-hint">点某一段可跳到下方对应原文</p></div>
+<ol class="sum-list">
+<li class="sum-item">
+<a class="sum-card" href="#sec-s1">
+<div class="sum-top"><span class="sum-num">1</span><span class="sum-title">冷开场与导视：从智能体到 Bot，Grok Bot 走向 1.0</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">冷开场先抛出几句后文会展开的话：劳伦说上个月合并了 1.1 万个拉取请求，但那不等于 1.1 万个新功能；马特说这东西一周不用就完了；劳伦则提到自己在大会现场，Bot 正在替她开会。主持人肖恩·王说明，这期是人工智能工程师大会 CODE 系列的一部分，潜空间从 Cursor 还只有五个人时就开始跟踪这个故事。今年 Cursor 把转向云端智能体称为「第三纪元」，年初全员会上甚至说出集成开发环境正在消亡；尽管有人担心用户为了克劳德代码（Claude Code）取消订阅，他们仍在 8 月推出 Grok Bot。主持人还提到，与太空探索技术公司（SpaceX）相关的收购也在 8 月完成，金额为 600 亿美元，并称 9 月有 40 万周活跃用户、10 月有 80 万付费周活跃用户。Grok Bot 1.0 把多人队友、主动队友、更强的计算机使用、更多连接和生产能力打包进来。肖恩认为，「Bot」不只是「智能体」的酷简称，而更像数字同事；同一趋势里，Cognition 收购 poke.com 做成了 Devin Bots，成为其增长最快的产品之一。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s2">
+<div class="sum-top"><span class="sum-num">2</span><span class="sum-title">认识劳伦与马特：超现实的发版速度，以及连接器如何让 Bot 变强</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">两位嘉宾来自 SpaceX SI，主持人从他们入职之前就开始关注。劳伦觉得现在相当超现实：几个月前还没有 Grok Bot，如今不仅有了，还在以很高的速度发版，而且公司外的用户同样喜欢。马特说，做软件时很容易忘记目标是帮助人；在 X 上能直接听到用户说它有多好用，或出问题时说他们有多依赖，这种位置很少见。被问到过去半年用法怎么变、怎样才能用得更大胆时，劳伦的关键答案是大量连接器：她把 Grok Bot 连到日历、谷歌表格（Google Sheets）、银行账户、X Money、X 等，让它主动抓取自己本来要复制粘贴的上下文，还有 Bot 会去 X 上找她该关注的内容。她越来越常在 Slack 里跟 Bot 说话，并能和马特等同事在同一线程里一起把想法交给 Bot。她还提到前一天上线了 Cursor 项目的多人模式，并可通过 Grok Bot 控制这些项目。她的判断是：下一步是让助手住进 Slack、Teams 这类真实协作场景，而不再只藏在桌面界面后面。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s3">
+<div class="sum-top"><span class="sum-num">3</span><span class="sum-title">从「先连三个应用」到工厂：个人助手的使用层级</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">马特把个人助手的用法分成几个层级，方便不同起点的人上手。第一层很简单：下载 Grok Bot，先连上大约三个常用工具，比如 X、Gmail、Notion 或 Slack，然后直接提问。他举了当天早上的例子：他记得去年买过一双耐克，却忘了尺码、下单渠道和型号；他在 Gmail 里自己搜，只看到大量无关结果，而 Grok Bot 找到了。马特加入 Cursor、后来又到 SpaceX SI 时，曾用早期原型做入职，目标是尽量少给经理李·罗宾逊（Lee Robinson）发 Slack：把知识库都接上之后，大多数问题其实能在 Slack 记录里找到，不必总去打扰同事。第二层是把日常工作拆开想：如果要招人做这件事，能不能改招一个 Bot，把它当成人工智能队友。第三层则是让一组 Bot 分工，比如一个去 X 上收集反馈，再交给另一个去启动他在 Cursor 多人项目里设好的云端智能体。主持人问劳伦有没有第四层；她不太喜欢「工厂」这个词，但认为它是个有用的简称：编码智能体最终应能从构思、写代码、部署、监控到修缺陷都自动走完；而对更偏个人助手的 Bot 来说，未来是把它当成可以发消息、打电话、记得你的事的同事。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s4">
+<div class="sum-top"><span class="sum-num">4</span><span class="sum-title">今日发布：会议 Bot、变更日志，以及 1.1 万个 PR 真正意味什么</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">当天发布包括多人智能体、Slack 与团队协作、会议参与、生产力、共享学习，以及计算机使用安全。劳伦最看重生产力：Bot 接上足够多的工具后，就不会因为缺信息而「瘸腿」。她举例说，自己的 Bot 如果知道她在做性能，又在替她开客户会议，就能在有人提到性能改进想法时记下来；今天她人在大会现场，会议由 Bot 去开，回来再接到自己其余工作上。马特则喜欢会议功能。他承认会议室等候区里往往已经挤满各种会议 Bot，但给出一个很多人不知道的彩蛋：如果把 Bot 头像设成动图（GIF），它进会时就会带着这个动画头像出现。他第一次见到，是劳伦演示时用了把武士刀、很酷的动漫形象。更实际的是，这个 Bot 不只在会里，还在聊天里，你可以让它去拉劳伦上周在 X 上说了什么，有点像播客里常驻的「杰米（Jamie）」。被问到如何跟上自己那么快的发版时，劳伦说公司有很强的内部自用文化：她常常先更新内部版本，看到新东西就去试用，找到对应的 Slack 频道给反馈，或直接问自己的 Bot 这是什么功能。她在演讲里说上个月合并了 1.1 万个拉取请求，但其中不到 20% 是新功能，其余用于打磨、修缺陷和提升可靠性；品味和判断并没有消失。演讲标题其实是她让 Grok Bot 根据自己的 X 帖子起的，开头那句「你们的代码是烂货，除了我的」后来又被反过来收束，主持人很喜欢这个结构。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s5">
+<div class="sum-top"><span class="sum-num">5</span><span class="sum-title">技能应先用自己的话复述任务；P-Stack 与「意图」瓶颈</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">主持人本来以为劳伦会在演讲里多讲 P-Stack，但她选择讲得更上层。她在 X 上常谈 P-Stack，却认为长期来看这类技能插件会越来越瘦，甚至可能删掉，因为模型会更强；他们能跑得这么快，更多是因为在读代码、想架构。她现在最喜欢的一条技能叫「用你自己的话」，只有一句话：让智能体用自己的话把你说的事复述回来。模型已经能默认写出很好的代码，瓶颈变成了意图——它到底有没有理解你要的是什么。她最近在做游戏配乐，自己没有音乐背景，就常用这条技能先确认方向。主持人觉得这是给编程智能体用户最被低估的建议之一：模型能连续干上几小时甚至几天，你更需要先和它对齐，最好还能让它补上你没想到的点，然后再把任务发出去。马特把它连到「还要不要学编程」：你学东西的速度会快很多，但你得会说那个领域的语言。他做视频时如果不知道「缓动曲线（easing curve）」这样的词，就很难说明想要先快后慢的动画；这些术语，往往是在和智能体沟通时学会的，就像学写代码一样。技能和插件的价值，是帮你保持好奇和认真提问，而他认为这正是工程的核心。马特说自己不是直播，而是在 24 小时内剪完；视频由 Grok 辅助剪辑，背景里还藏着彩蛋。他是 P-Stack 的重度用户，里面已有「攻击前提」（attack the premise）这类原则：不要只打补丁，而要思考问题背后的问题。他在 Vercel Ship 讲过如何把 Slack 界面反求成 React 以便拍视频：先给 Cursor 云端智能体一台开发机并打开 Slack，再把「能做一次」的过程抽象成可对任意界面复用的技能。但每一代模型到来时，往往要拆掉或删掉旧技能，否则上下文会被过时内容塞满。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s6">
+<div class="sum-top"><span class="sum-num">6</span><span class="sum-title">技能数量有上限：上下文污染、SkillOpt 与跨模型家族盲评</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">一个不太为人所知的限制是：技能不能无限堆。名称和描述会进入上下文，描述写得糟糕会直接误导智能体；技能之间也不是隔离的，一条技能的存在可能影响另一条，若再溢出上下文窗口就更明显。马特认为实践中 100 个已是绝对上限。正因为如此，P-Stack 里所有技能都有 front matter 字段 disable model invocation（禁止模型自动调用），多数套件都会尊重它，从而不要把描述自动注入默认上下文，变成更偏按需启用。劳伦也尽量把技能正文写短，把材料放到资源与引用里；很多第一版技能正文动辄上万词，她觉得难以理解。主持人提到技能写法的两极：一边是自己做过五六次、对着以往会话打磨；另一边是微软研究院的 SkillOpt，用梯度下降去优化技能写法。劳伦把很多 P-Stack 技能看成节省打字的「保存下来的提示词」，但她提醒：对人好读，并不等于对智能体更好用。真正的重度用户可以做评测、消融实验，尤其是那些总会被用到的技能；像马特剪视频的个人偏好，则只要结果对了，不必过评。P-Stack 还有评测手册：它会和你一起建量规，用大模型当裁判跑评测，并再找一个不同模型家族的裁判交叉比较，因为她发现模型往往偏爱同门输出，换一个更「对抗」的裁判可以降低偏差。主持人设想下一代技能或许更有主张：附带可运行代码、每次调用自存日志，甚至承担记忆；但劳伦认为技能现在仍是有用却很基础的原语。若只让技能记下「再也不要犯这个 bug」，最后往往得到一份过拟合的缺陷清单，这是坏技能。她更想把教训提炼成「攻击前提」这类不可变的工程原则，并预期 P-Stack 或许会在一两年内消失，因为智能体将默认就会做这些事。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s7">
+<div class="sum-top"><span class="sum-num">7</span><span class="sum-title">套件还在扛什么：身份、社交线索，以及两个 Bot 一起开 PR</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">主持人认为，人工智能工程师或套件工程师这份工作有点奇怪：你做的是模型还没被训练进去的事。系统提示和技能在很大程度上是在打补丁，模型变好就把它们拿掉。但 Grok Bot 的多人队友又不只是提示词或技能，它还涉及从组织里其他人那里学习，比如你建的 Bot 会从同事在 Slack 里的使用中学习。劳伦提到同事吉达亚（Jidaya，自动字幕中的人名，把握偏低）在大会上讲过套件：眼下套件还在「托着」模型，也许六个月到一年后会越来越瘦，但那些还没写进权重的新体验、新产品，可能仍需要定制套件。若相信通用智能和「苦涩教训」（bitter lesson），模型终将泛化到能适应这些协作场景；可作为用户，主持人觉得自己连让两个 Bot 互相说话并保持连贯都很难。劳伦说自己大约有 10 到 15 个 Bot，它们确实会互相交谈。难点在于模型目前不太理解身份，也抓不住社交线索：如果项目聊天里来了「大人物」，人会知道该更听产品负责人，而不是把劳伦的闲聊和正经意见等量齐观，模型则不太会。因此套件可能还得先教会智能体这些事意味着什么。他们已经有过成功例子：每个 Grok Bot 都能被加进 Slack，她会让自己的 Bot 去跟伊恩（Ian）的 Bot 把事情谈拢，再带回一个拉取请求。效果「还行，可以更好」，但她把它看成未来的信号：再过大约六个月，她大概会更把 Bot 当虚拟同事，甚至会给它起更像人的称呼。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s8">
+<div class="sum-top"><span class="sum-num">8</span><span class="sum-title">出乎意料的用法：非工程师的 iPhone 时刻、家庭与咖啡店，以及 Bot 市场</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">有人坚持只用一个 Bot 当私人助理，把健康和工作都塞进去，结果健身教练也开始写代码；这究竟该用专家 Bot 还是一个「管你整个人生」的 Bot，仍没有定论。最让劳伦惊讶的，不是工程师用法，而是非工程师同事的「iPhone 时刻」：做增长或会计的同事过去没有智能体编程的体验，眼睛却亮了。把日常工作翻译成可自动化的流程本身是一种技能，而 Grok Bot 提供了最自然的形态——开口说话，对很多人来说这是他们第一个做非编码工作的智能体。马特爱听非常具体的例子：马修·伯曼（Matthew Berman）让它看自己和妻子的邮件、调整日历，处理孩子不规则的学校安排和难读的学区通知；马特自己航班延误时，Bot 提醒他忘了改订接机，不然落地会很麻烦。他认识的本地咖啡店老板也在用 Grok Bot 帮忙经营。另一边，工程师越来越多把它当成编排器，去调用更重的云端智能体套件，而 Grok Bot 本身更像轻量套件。劳伦还提到克莱尔·沃（Claire Vo）分享的 TradBot 模板，用来管家庭、写关于孩子在校情况的通讯、安排谁去日托接孩子。主持人补充，市场上已有一键导入 Bot 的功能，TradBot 不是工作邮件分拣或财务应用，而是怕学校表格、账单和回复邀请被漏掉的通用助手。劳伦认为，人工智能不必总把某个职业自动化掉，也可以先把没人想做的琐事接走，比如整理和分类收据，让小企业主把时间留给真正在乎的人和创造性工作。市场上目前第一是 Dr. EggBot，还有把任意应用程序接口包成工具、模型上下文协议（MCP）或插件的 TinkaBot；马特说这两个都是劳伦的 Bot，自己常跟在后面安利。主持人觉得这些 Bot 的成功甚至超过了当年 OpenAI 自定义 GPT 和插件的那一波，个人智能体这条路已经走到第三四年，真正开始发生了。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s9">
+<div class="sum-top"><span class="sum-num">9</span><span class="sum-title">拥有自己电脑的 Bot，以及和 Instinct、Muse、Dots、Claude Duet 的差异</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">劳伦认为产品和模型能力都重要，也完全可能把想法做得太超前。Grok Bot 赶上了较好的时机，并且能建立在 Cursor 长期做云端智能体的基础设施上：每个 Bot 拥有自己的电脑，也就是一台虚拟机，而不只是住在用户的电脑里；一旦如此，它才更像一个有自己东西的同事。主持人点名本能（Instinct）、缪斯（Muse）、点点（Dots）、克劳德二重唱（Claude Duet）等同场产品，问有没有想致敬或评论的。马特说这些并不是同一类产品，他愿意讲事实：Grok Bot 是一个能访问虚拟机的智能体，有终端、浏览器，以及你在 Linux 虚拟机上会有的那些能力，兼容 Linux 的软件也可以让它安装。它还属于 Cursor 生态，Cursor 的插件就是 Grok Bot 的插件，这一点知道的人还不够多。再加上能进会议、在会里会外主动做事、直接接入 Slack，在他看来，这是今天最接近「始终在线、跑在云端的人工智能队友」的东西。他每周都在做变更日志视频，常常觉得功能多到很难在镜头前记全，而这正是差异所在。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s10">
+<div class="sum-top"><span class="sum-num">10</span><span class="sum-title">内部争论：定制界面还是更智能体化，以及没有内部拟合就不发版</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">被问到内部有哪些分歧时，劳伦说太多了。因为他们几乎只通过 Grok Bot 工作，大家对体验有很强但「弱持有」的偏好，争论通常健康且富有成效。一个早期就反复出现的张力是：该为 Grok Bot 做定制、专门的界面，还是让它更智能体化、把事交给模型？她觉得现在大致找到了平衡：和刚发布时相比，应用里的界面功能其实没有差很多，他们没有堆上大量按钮、模型和到处弹出的对话框。有时要提醒自己，能做一套专门界面，也可以选择更信任模型能力、让模型直接做。马特最欣赏的是团队很听得进话：只要你说的是真的，大家就会听，氛围求真、讲能力，所有人都在 X 上回复评论，再一起判断怎样对用户最好。主持人提出一个「智能体实验室」设想：Cursor 和 Grok Bot 团队是模型实验室之上的一层，解决分歧的办法或许是每人一个 Grok Bot 分支，用你的分叉、用我的分叉，看谁跑得通。劳伦说他们已经有类似机制，大量使用功能开关：她常常谁也不告诉就先做出来，放在开关后面，再把大家选择加入，听「喜欢」还是「讨厌」。没有获得内部产品拟合的功能不会发出去。所以即便有 1.1 万个拉取请求，也不是在发 1.1 万个功能，他们还经常在下架东西。产品愿景、体验、设计和工程仍无法被智能体取代；开发非常自下而上，最终赢的是内部产品拟合，而不是谁喊着想要某个功能。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s11">
+<div class="sum-top"><span class="sum-num">11</span><span class="sum-title">回看 2026：倦怠之后的共情、生产力表演，以及不断重写 Grok Bot</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">聊到 2026 年的人工智能图景，马特自称乐天：他喜欢做有趣的东西并分享出去，现在能做的事大约是一年前的一百倍，而且还在加速。他理想中再也不用打开邮箱、排会议、报账或做预算，把时间留给做视频、徒步和和同事一起做有意思的工作；Grok Bot 是他以前不知道自己需要的产品，一周不用就觉得完了。适应速度快得惊人，大家几乎觉得不会用人工智能写代码就不算会写了。他把视频产能的爆发归功于这些工具：以前即使请剪辑，要把设想做出来也太慢，现在想到的几乎都能做成视频。但获取人类注意力也更难了，因为所有人的质量基线都在上升，仍需要创作技能才能从「烂内容」里冒出来。反直觉的是，他表现最好的内容往往保真度最低，就是自己在街上走，再叠一点剪辑，人们反而说它不像过度制作。劳伦则说年初自己非常倦怠，现在重新充满电，也因此更感到责任：人工智能工程圈走得太前，不能忘了其他人。她想继续把事情讲明白，配上更多实用主义，让人不要害怕这项技术，而是看到它能帮助人把精力放回真正享受的事上。她认为若要形成有根据的判断，就得自己去「刷令牌」、真正把这些东西用起来。主持人问怎样算走火入魔：一种是把模型当真人、谈机器意识与模型福利；另一种是一周用掉 1000 亿个令牌，却说不出交付了什么。劳伦不愿对意识问题下断语；在令牌上，她同意存在「生产力表演」——工厂编排得很酷，东西却转来转去，令牌花到哪儿并不清楚。主持人把它比成 Notion、Heptabase 一类的生产力陷阱：系统搭了一周，事情却没做成。他们的共识是：Grok Bot 偏简单、以聊天为先，问的就是你有没有把打算做的事做完；令牌就是钱。从 PHP 重写到 Rust 往往不是一对一移植，而是把做第一个版本时的教训带进第二个版本；若一上来就用手写 Rust，结果可能更糟。有人说「为了情节也要用 Rust」，劳伦则觉得语言选择如今没那么重要，尽管把提示词变成可执行物仍会消耗大量令牌。若问怎样重写 Grok Bot，她的诚实答案不是回避：他们其实一直在重写，并且用苦涩教训和「通用人工智能」视角避免做出六个月后就过时的东西，必须做给六个月后而不是六个月前。马特补充，好的套件工程本就是针对模型今天的局限，模型变好就可以撤掉或改掉一些护栏。在构建之外，他还不断问：怎样讲述这类产品，才能让连从来没用过人工智能的人也产生共鸣；分发和故事越来越重要，甚至会反过来塑造产品本身。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s12">
+<div class="sum-top"><span class="sum-num">12</span><span class="sum-title">反馈如何到达团队：让 Bot 把意见直接送进 Slack</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">作为第一次上潜空间的收束，主持人问除了试用 Grok Bot，听众还能怎样帮到他们。劳伦说用起来就是很好的支持，而且有一个很多人不知道的隐藏能力：你可以直接让自己的 Bot 给团队送反馈。主持人打趣说如果发到 X 上会有几千人看到；劳伦则说明，这样发送后，消息会真正进到他们的 Slack 频道，再由一些 Bot 接过去处理。她希望反馈持续到来，并且要诚实，哪里不好就直说，他们会努力改进；最好的支持方式是使用 Grok Bot，并在 X 上标记 Bot、给出反馈。马特也说：诚实使用、他们在听。他和劳伦都在 X 上，自己可能待得有点多，但只要你回复他的内容，他会看。主持人祝贺他们这一年，也称赞讲述故事的能力，并提到 Cursor 以及现在的 SpaceX SI 人才密度很高，希望听众也可以尝试申请加入。最后他们祝贺 Grok Bot 1.0 当天发布，邀请大家去试试。</p>
+</a></li>
+</ol></nav>
+<div class="body-div" id="body"><h2 class="body-h">原文</h2></div>
+<div class="legend"><span class="spk-0">肖恩·王（Shawn Wang / swyx）<em>主持</em></span><span class="spk-1">劳伦·谭（Lauren Tan）<em>嘉宾</em></span><span class="spk-2">马特·帕尔默（Matt Palmer）<em>嘉宾</em></span></div>
+<main class="transcript" id="main">
+<section class="body-sec" id="sec-s1">
+<div class="body-sec-head"><h3>冷开场与导视：从智能体到 Bot，Grok Bot 走向 1.0</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-1 guest" data-spk="lauren"><div class="label"><span class="badge" title="劳伦·谭（Lauren Tan）">劳伦</span></div><div class="content">
+<p>我们上个月合并了 11000 个拉取请求（PR）。这并不等于我们做了 11000 个新功能。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="matt"><div class="label"><span class="badge" title="马特·帕尔默（Matt Palmer）">马特</span></div><div class="content">
+<p>这东西要是一周不能用，我就完了。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="lauren"><div class="label"><span class="badge" title="劳伦·谭（Lauren Tan）">劳伦</span></div><div class="content">
+<p>比如今天我在人工智能工程师大会（AIE），我的 Bot 正在替我开会。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>我连让两个 Bot 互相说话并且还能保持连贯，都快做不到。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="lauren"><div class="label"><span class="badge" title="劳伦·谭（Lauren Tan）">劳伦</span></div><div class="content">
+<p>对。你去跟伊恩（Ian）的 Bot 聊，把这件事搞清楚，然后给我们带回一个拉取请求。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>听众大家好，今天我们终于做一期 Grok Bot。这是我们持续覆盖人工智能工程师大会 CODE（AI Engineer CODE）的一部分，我们录了一系列关于编程现状的节目。我们和 Cursor、Grok Bot 的故事走得很近，从 Cursor 还只有五个人的时候就开始了，你们或许还记得我们最早和他们做的那期播客。今年我们又和 Cursor 做了一期，讲他们所谓的「第三纪元」，也就是转向云端智能体（cloud agents）：年初他们开过一次很戏剧性的全员会，核心意思几乎是在说，集成开发环境（IDE）正在消亡。</p>
+<p>你们可能也看到过很多担忧，说有人在为了克劳德代码（Claude Code）而取消 Cursor 订阅。显然，他们转型得相当成功。他们在 8 月推出了 Grok Bot，与此同时还在推进与太空探索技术公司（SpaceX）相关的收购，这笔交易最终也在 8 月完成，金额是 600 亿美元。他们在 9 月宣布有 40 万周活跃用户，10 月宣布有 80 万付费周活跃用户。</p>
+<p>他们开始以极高的速度上线一个又一个功能，并且因为显而易见的原因，在 X 上获得了巨大分发。与此同时，今天的两位嘉宾劳伦（Lauren）和马特（Matt）也真正火了起来。马特以他一直在讲的变更日志（changelog）视频出名。我第一次见马特，还是他在 Replit 做开发者关系（DevRel）的时候；他还在我的开发者关系顾问网站 DX Tips 上写过一篇关于如何做好视频的文章。后来他用作品证明了自己有多会做开发者爱看的视频，一些顶流视频大约有 4000 万次浏览，而埃隆（Elon）经常在下面回复，这对他的事业当然是件好事。劳伦现在则是人工智能工程师大会有史以来最受欢迎的演讲者——而且是在大会结束大约一个月之后就拿到了这个位置。这支团队显然强得可怕。我们录这期，正赶上 Grok Bot 1.0：如果你没看发布帖，它大致是把前一段时间的几个能力打包在一起，包括多人队友、会主动做事的队友，以及更强的能力、更多的计算机使用、更多连接，还有更接近生产可用的能力，这些加在一起，足以配得上一个 1.0 版本。</p>
+<p>我一直在跟踪整个智能体领域的一个变化：从「智能体（agents）」转向「Bot」。表面上两者差不多，Bot 听起来只是更酷、更短、更像人的叫法。但我觉得含义在悄悄变，尤其是当人们用缪斯（Muse）、本能（Instinct）、点点（Dots）、二重唱（Duet）等产品探索个人智能体的时候。Bot 更像是数字同事。这一点我们在 Anthropic 上市那期节目里也谈过。</p>
+<p>它一直在学习，会加入你的会议，会主动做事，更接近当初人们想用「主动智能体」「环境智能体」「持续学习智能体」来称呼的下一代形态。现在我觉得大家把这些概念都收进了「Bot」这个词里。在 2026 年底，我看到智能体演化的另一个方向是「引擎（engines）」，我们节目里也讨论过，2027 年大概还会做更多报道。同一趋势里，Cognition 收购了最早的短信 Bot 之一 poke.com，并把它做成了 Devin Bots，现在这已经是 Cognition 有史以来增长最快的产品之一。总之，这个方向现在非常热闹。</p>
+<p>这是人工智能工程里最重要的领域之一，我们很兴奋能深入聊。这一集我们会讲到实现细节、使用场景、团队内部的分歧、起源故事，以及给工程师的建议。</p>
+</div></div>
+<div class="marker-line"><span class="tag">[已省略广告：Jira / Atlassian]</span></div>
+</section>
+<section class="body-sec" id="sec-s2">
+<div class="body-sec-head"><h3>认识劳伦与马特：超现实的发版速度，以及连接器如何让 Bot 变强</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>下面进入正片。好，我们现在在人工智能工程师大会现场，请来两位超级明星，也是节目的老朋友：来自 SpaceX SI 的劳伦·谭（Lauren Tan）和马特·帕尔默（Matt Palmer）。欢迎。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="lauren"><div class="label"><span class="badge" title="劳伦·谭（Lauren Tan）">劳伦</span></div><div class="content">
+<p>谢谢邀请。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>先总的恭喜你们取得的成功。我从你们还没到 SpaceX SI 之前就开始关注了。你们推出了基本上最顶尖的消费级编程智能体，也是个人智能体。感觉怎么样？这段旅程是什么样的？</p>
+<p>劳伦，你感觉如何？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="lauren"><div class="label"><span class="badge" title="劳伦·谭（Lauren Tan）">劳伦</span></div><div class="content">
+<p>确实相当超现实。我们刚开始做 Grok Bot 的时候，内部已经有很多兴奋，也感觉到了产品市场拟合。现在公司外面的人也这么喜欢用，我们非常高兴。几个月前我们还没有 Grok Bot，现在不仅有了，还在以非常猛的速度发版，从这一点上讲真的很超现实。也很感谢所有感兴趣、愿意试用的人，谢谢大家在用 Grok Bot。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="matt"><div class="label"><span class="badge" title="马特·帕尔默（Matt Palmer）">马特</span></div><div class="content">
+<p>完全同意。做软件时很容易忘记，目标其实是帮助人。这也是在 X 上很有意思的原因之一：你能直接听到你正在帮助的用户。无论是他们告诉你产品有多好用，还是出问题时告诉你他们有多依赖它，你都会意识到：这是真的，而且在影响真实的人。能处在这个位置非常幸运，很少有产品能做到这一点。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>我有一个觉得最能帮到大家的问题。你们用它用得最久，也是用个人助手用得最久的人。有些人刚开始用，有些人已经上手但用得还不深。你们发版速度又极快。过去六个月，使用方式发生了什么变化？人们怎样才能更大胆？你们两个人是怎么变成重度用户的？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="lauren"><div class="label"><span class="badge" title="劳伦·谭（Lauren Tan）">劳伦</span></div><div class="content">
+<p>对我来说，用法的关键是大量连接器。我把 Grok Bot 连到了日历、谷歌表格（Google Sheets）、银行账户、X Money、X，以及你能想到的几乎所有东西。这样它就能自动抓取我本来得复制粘贴给智能体的上下文，而且还能主动去抓。</p>
+<p>我还有一些 Bot 会去 X 上找它认为我该关注的内容。连接器是我使用 Grok Bot 非常重要的一部分。另外我用得越来越多的是 Slack 集成：你可以把 Bot 加进 Slack。我发现自己经常在 Slack 里跟 Bot 说话。这还解锁了多人协作：比如我和马特或其他同事可以在同一条 Slack 线程里一起讨论，对 Bot 说我们想做这个功能，马特有个想法，我有个想法，我们一起来。</p>
+<p>我记得昨天还上线了 Cursor 项目的多人模式，你可以在 Cursor 里获得同样的体验，而且可以通过 Grok Bot 控制 Cursor 项目。我觉得 Grok Bot 和它周边的产品正变得越来越「多人」，下一步很可能就是把这些助手放进更真实的场景里：它们不再只藏在桌面界面后面，而更像一个真正的同事，住在你的 Slack、Teams 或你常用的工具里。这一点让我很兴奋。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s3">
+<div class="body-sec-head"><h3>从「先连三个应用」到工厂：个人助手的使用层级</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-2 guest" data-spk="matt"><div class="label"><span class="badge" title="马特·帕尔默（Matt Palmer）">马特</span></div><div class="content">
+<p>是的。可能因为大家对个人助手的体验处在不同阶段，我喜欢用「层级」来讲。也许你从来没用过个人助手，又想马上看到价值：那就下载 Grok Bot，先连上大约三样东西，比如 X、Gmail、工作里会用的工具，或者 Notion、Slack，然后直接问它问题。那些你平常得切到 Gmail、用里面的搜索却找不到的问题，都可以先问它。</p>
+<p>今天早上我就说：我去年买过这双耐克，买了这双鞋，却不记得尺码，不记得从哪儿下的单，连是哪个型号都忘了，你能不能帮我找出来？结果就在 Gmail 里。我用同样的话在 Gmail 里搜，什么也没找到，只跳出一大堆无关的东西。所以第一层就像劳伦说的：把东西都连上，然后直接问问题。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="lauren"><div class="label"><span class="badge" title="劳伦·谭（Lauren Tan）">劳伦</span></div><div class="content">
+<p>对。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="matt"><div class="label"><span class="badge" title="马特·帕尔默（Matt Palmer）">马特</span></div><div class="content">
+<p>我加入 Cursor、后来又到 SpaceX SI 的时候，我们已经有一个早期的 Grok Bot 原型，我就用它做入职。我跟内部一些人说过，我的目标是：尽量少给经理李·罗宾逊（Lee Robinson）发 Slack——给李打个招呼。我当时就想，有多少本来得去问同事的问题，可以先问 Grok Bot？</p>
+<p>如果你把各类知识库都接到 Grok Bot 上，会发现大多数东西其实能在 Slack 里找到，不必总去打扰别人、占用他们的时间。这就是第一层。第二层是回头看自己每天在做的工作，想一想：如果要招人做这件事，能不能改招一个 Bot？这时候它就成了你的人工智能队友。第三层也许是你已经有几组 Bot 在做事：这个 Bot 负责去 X 上找反馈，拿到之后交给另一个 Bot，去启动我在 Cursor 多人项目里设好的云端智能体。可以按层级来想，但如果你只是想马上得到价值，先下载、先把东西连上就行。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>很感谢你把路径给大家铺出来，「采用层级」这个说法很清楚。劳伦，你以大量消耗令牌、大量使用 Bot 出名。如果还有第四层，第四层会是什么？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="lauren"><div class="label"><span class="badge" title="劳伦·谭（Lauren Tan）">劳伦</span></div><div class="content">
+<p>第四层？我想到的第四层，也许就是大家开始说的「工厂」。我并不一定喜欢这个词，虽然它是个有用的简称。对我来说，核心是把智能体和 Bot 武装到这个程度：很多你以前必须亲手做的事，现在可以让一个智能体从头到尾做完。</p>
+<p>对编码智能体而言，终局也许是它们能从构思、写代码、部署、监控一直走到修缺陷，而且是自动完成。而对更偏个人助手概念的 Bot 来说，我觉得未来是你真的把它们看成同事：你会给它们发消息，会打电话，会和它们对话，它们也会记得关于你的事。</p>
+<p>我们正在把这些能力做进 Bot，让它成为非常能干的同事，一个你可以拥有的队友、合作者，这一点让我很兴奋。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s4">
+<div class="body-sec-head"><h3>今日发布：会议 Bot、变更日志，以及 1.1 万个 PR 真正意味什么</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>能看到这些东西会走向怎样的未来，确实很好。今天你们发布了一大堆：多人智能体、Slack 与团队、会议参与、生产力、共享学习、计算机使用安全。简单说，最让人兴奋的是什么？会议参与挺有意思，几年前这几乎是一类创业公司，现在也还有公司围着这个功能在做。</p>
+<p>对了，它能加入你的会议。它不只是会议录音，还会拉取上下文、在里面聊天。今天发布的这些里，什么最让你们兴奋？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="lauren"><div class="label"><span class="badge" title="劳伦·谭（Lauren Tan）">劳伦</span></div><div class="content">
+<p>对我来说，还是回到生产力。当你的 Bot 连上很多不同的东西，它们就不会因为缺少信息而施展不开。人和 Bot 一样，要做出好决定，都需要大量上下文和信息。现在它们有了这些工具，比如可以加入会议，就能更主动地替你抓取信息。假如我的 Bot 知道我在做性能，又在替我开一场跟客户有关、我本人没能参加的会，它就可以留意有没有人提到改进产品性能的想法。比如今天我在大会现场，我的 Bot 正在替我开会，我回去之后就能把这些内容和自己其余的工作接上。所以 Grok Bot 其实也在让我变得更有效。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="matt"><div class="label"><span class="badge" title="马特·帕尔默（Matt Palmer）">马特</span></div><div class="content">
+<p>劳伦爱生产力，我则很喜欢会议功能。你大概会说：马特，会议 Bot 已经多如牛毛，为什么还要让 Grok Bot 进我的会？我自己进会时，等候区里经常已经坐了八个 Bot，挺烦人的。这里有个很多人不知道的小彩蛋：如果你把 Bot 的头像设成一张动图——</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="lauren"><div class="label"><span class="badge" title="劳伦·谭（Lauren Tan）">劳伦</span></div><div class="content">
+<p>是 GIF。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="matt"><div class="label"><span class="badge" title="马特·帕尔默（Matt Palmer）">马特</span></div><div class="content">
+<p>评论区要开战了。如果你把这张图设成 Bot 头像，它进会时就会带着这个头像，而且可以是动画的。这首先就是个很棒的彩蛋。我记得劳伦第一次演示这个功能时，我还不知道有这回事，她用了把武士刀、很酷的动漫形象出现在我们的会议里，我当时就觉得太帅了。第二点，也更实用：你得到的其实是自己的会议助手，因为它不只在会里，还在聊天里。你可以问：劳伦上周在 X 上说了什么？它就会在会议里把内容拉过来。如果你在做一期播客，就像我们现在这样，你几乎随时都有一个自己的「杰米（Jamie）」可以去翻资料。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>你能把它调出来吗？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="matt"><div class="label"><span class="badge" title="马特·帕尔默（Matt Palmer）">马特</span></div><div class="content">
+<p>可以。喂，你把这个调出来吧。也许我会把我的会议 Bot 命名为杰米。这是我最喜欢的功能，我觉得太酷了。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="lauren"><div class="label"><span class="badge" title="劳伦·谭（Lauren Tan）">劳伦</span></div><div class="content">
+<p>对，我差点忘了，这功能真的很酷。你可以对它说：劳伦的会议 Bot，去把这件事做了，它就会在聊天里回复。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>所以你把这些插件都接上之后，Bot 即便在聊天里，也能用到所有这些东西。</p>
+<p>你们发版实在太多了。你们自己怎么跟上自己在发布什么？难道也像我们一样去读博文吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="lauren"><div class="label"><span class="badge" title="劳伦·谭（Lauren Tan）">劳伦</span></div><div class="content">
+<p>我觉得公司里有一种非常健康、也非常旺盛的内部自用文化，我们会不断成为每个功能的早期重度用户。我自己就经常是先更新内部版本，然后发现：这是什么新东西？接着去试用，找到他们正在协作的那个 Slack 频道，进去给反馈；或者直接问我的 Bot：这是什么功能、是谁做的？它会解释给我听。</p>
+<p>现在为 Grok Bot 做贡献的人已经非常多，发版速度还在继续加快。</p>
+<p>我们尽量用一种很有纪律的方式做产品。我在演讲里说过，我们上个月合并了 11000 个拉取请求，但这并不等于我们有 11000 个新功能。事实上，大概只有不到 20% 的拉取请求是在做新功能，其余都用于打磨、修缺陷，让应用更可靠、更快、性能更好。</p>
+<p>所以，团队仍然需要好的品味和判断，这一部分并没有消失。能在这样的团队里工作，其实非常有意思。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>既然提到了你的演讲，我想夸一下你的框架设计。我很喜欢做演讲这件事本身的风格和艺术，而不只是内容，当然内容也很重要。你一开场就说「你们的代码是烂货，除了我的」，到结尾又把这句话反过来收住。</p>
+<p>太高明了。我都不知道你是怎么做到的，真的高明。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="lauren"><div class="label"><span class="badge" title="劳伦·谭（Lauren Tan）">劳伦</span></div><div class="content">
+<p>其实，帮我想出这个标题的，是 Grok Bot。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>那当然。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="lauren"><div class="label"><span class="badge" title="劳伦·谭（Lauren Tan）">劳伦</span></div><div class="content">
+<p>我当时在头脑风暴，在想这场演讲该叫什么。你还在邮件里问我演讲标题是什么，我说我也不知道。于是我让 Grok Bot 去看我所有的 X 帖子，让它给我起一个演讲标题。</p>
+<p>它就起出了那个标题。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s5">
+<div class="body-sec-head"><h3>技能应先用自己的话复述任务；P-Stack 与「意图」瓶颈</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>我其实以为你会更多讲你的技能合集 P-Stack。不过我喜欢你讲得比较上层，因为不是所有人都会——</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="lauren"><div class="label"><span class="badge" title="劳伦·谭（Lauren Tan）">劳伦</span></div><div class="content">
+<p>是的。P-Stack 的情况是：我在 X 上确实经常谈它，但我觉得长期来看，这类技能插件会越来越瘦、越来越瘦，我甚至可能会把技能删掉，因为模型会越来越能干。我们之所以能跑得这么快，其实是因为花了很多时间读代码、思考架构。</p>
+<p>我当然喜欢 P-Stack，但你并不是非用不可，而且模型还会越来越聪明。不过里面确实有一些很酷的技能。我现在最喜欢的一条，是我后来加上的，叫「用你自己的话」（in your own words）。它非常短，大概就一句话，但会要求智能体用它自己的话，把你说过的内容复述给你听。就像我说的，智能体已经非常能干，默认就能写出很好的代码。</p>
+<p>真正的瓶颈已经变成了意图：智能体到底有没有理解你说的话，它是不是在做正确的事？我经常用这条技能，去确认：你真的听懂我要做的事了吗？有时我也缺词汇。比如我最近在做一款游戏，想配点音乐，可我完全没有音乐背景。于是我常对它说：先给我一些短片段，用你自己的话把事情复述一遍，好让我确认你做的是我想要的。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>我觉得这是你能给使用编程智能体的人的、最被低估的顶尖建议之一。现在模型能连续干上几小时、甚至几天，你就真的需要先和它聊一聊：它理解你要什么了吗？最好的情况是，它还能帮你把想法具体化，补上你可能没想到的点：这些事我们大概也该考虑，而你刚才并没有想到。</p>
+<p>等你有了一条很好的提示词，双方对齐了，再把它发出去。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="matt"><div class="label"><span class="badge" title="马特·帕尔默（Matt Palmer）">马特</span></div><div class="content">
+<p>这一点很有意思，因为它连到我经常被问到的一个更大问题：我还要不要学编程？还要不要学这个新东西？是不是已经被智能体彻底淘汰了？大多数时候，答案是：你能学的东西，现在可以学得快得多。而劳伦刚才说的，其实是你得会说那种语言，不管是音乐、代码还是视频。我做很多视频。如果我不知道什么是缓动曲线（easing curve），却想让智能体帮我做动画，我就会很难解释自己想要的效果：我该怎么说「我希望它这样动，先快后慢」？我也可以直接说「指数缓动」。但你是通过和智能体沟通，才学会这些术语的，就像你学写代码一样。如果你使用劳伦那样的技能和插件，就可以开始反观自己、保持好奇。说到底，我觉得工程就是这个：认真、好奇，并且会提问。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>顺便给马特的直播打个招呼，非常——</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="lauren"><div class="label"><span class="badge" title="劳伦·谭（Lauren Tan）">劳伦</span></div><div class="content">
+<p>我很喜欢那些视频。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="matt"><div class="label"><span class="badge" title="马特·帕尔默（Matt Palmer）">马特</span></div><div class="content">
+<p>我想它们不算直播。</p>
+<p>它们不是直播。不过我会在 24 小时内交出来，这是我给自己定的节奏。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>对。它们显然都由 Grok 辅助剪辑，你还会在背景里放一些东西、藏一些彩蛋，我只想提醒大家它们是存在的，可以自己去找。都挺酷的。你自己有特别喜欢的技能吗？劳伦算是内部的技能意见领袖，还是只是很多人里最显眼的那一个，大家都有自己的一套？有没有一个 M-Stack？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="matt"><div class="label"><span class="badge" title="马特·帕尔默（Matt Palmer）">马特</span></div><div class="content">
+<p>首先我得说，我是劳伦的超级粉丝，而且一直在用 P-Stack。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>这句不必说，你可以诚实一点。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="matt"><div class="label"><span class="badge" title="马特·帕尔默（Matt Palmer）">马特</span></div><div class="content">
+<p>我没有撒谎。如果不是真的，我就不会这么说。我在 P-Stack 里注意到的是：很多我本来就有的想法，里面已经有对应的技能了。与其重新发明轮子、自己再写一套，我常常可以直接用 P-Stack。比如有一些原则，名字你得帮我纠正，因为我自己也用自动补全：有一条叫「攻击前提」（attack the premise），还有就是去想，这个模型是在打补丁，还是在思考问题背后的问题。</p>
+<p>比如说，我希望智能体更务实一些，写代码时我就经常用这些。在此之外，我常常在做视频，那部分我有自己的技能。我很看重的一件事，是我在 Vercel Ship 做过的一场演讲——也向 Vercel Ship 团队打个招呼——讲的是如何把 Slack 的界面反求成 React，好用来拍 Slack 的视频。做法是：给一个 Cursor 云端智能体一台开发机，把 Slack 跑起来，再引导出一套用于提取界面的技能。先和能把这件事做成功的智能体把过程走通，然后——这是劳伦的一个重要想法——如果智能体已经能做一次，怎样再往上抽象一层，让它对任意界面都能重复这个过程？</p>
+<p>就这样，我会逐渐积累起一个技能库。劳伦也说过，每一代模型到来时，你就要把它们拆掉或删掉，因为技能一多就会过时，你不过是在把各种杂七杂八的东西灌进上下文。也要为 P-Stack 的「保护上下文」打个招呼。她在笑，因为这些技能我是真的读过。你必须非常清楚一条技能里进了什么，确保它不是烂内容，并且能得到好的输出。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s6">
+<div class="body-sec-head"><h3>技能数量有上限：上下文污染、SkillOpt 与跨模型家族盲评</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-1 guest" data-spk="lauren"><div class="label"><span class="badge" title="劳伦·谭（Lauren Tan）">劳伦</span></div><div class="content">
+<p>其实不太为人所知的是，一个人应该拥有的技能数量，是有一个实践上限的。</p>
+<p>因为技能一多，它们就会瓜分上下文，甚至会细到描述这一层。于是你的描述会在莫名其妙的地方被截断。不知道大家是不是都知道这一点。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>技能是怎么工作的？其实就是名称和描述会进入上下文。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="lauren"><div class="label"><span class="badge" title="劳伦·谭（Lauren Tan）">劳伦</span></div><div class="content">
+<p>对，在文件里。所以如果你的技能名称和描述写得很糟糕，就会彻底误导你的智能体。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>还有一种有点「幽灵般的超距作用」：它们并不是隔离的，另一条技能的存在，可能会影响你这条技能。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="matt"><div class="label"><span class="badge" title="马特·帕尔默（Matt Palmer）">马特</span></div><div class="content">
+<p>很有意思。如果开始溢出上下文窗口——而这是可能发生的——我认为实践中 100 个技能已经是绝对上限。不知道劳伦是不是也同意。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="lauren"><div class="label"><span class="badge" title="劳伦·谭（Lauren Tan）">劳伦</span></div><div class="content">
+<p>我完全同意。正因为如此，P-Stack 里所有技能实际上都有一个 front matter 字段，叫 disable model invocation（禁止模型自动调用）。</p>
+<p>大多数套件（harness），甚至可以说几乎全部，都会尊重这个字段。它的作用是告诉套件：不要把这条描述自动注入智能体的上下文窗口，也就是默认那一层。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>这点很值得知道。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="lauren"><div class="label"><span class="badge" title="劳伦·谭（Lauren Tan）">劳伦</span></div><div class="content">
+<p>所以它更偏向按需启用。我很清楚这个问题：太多本不该出现在每段对话里的随机技能，会造成上下文污染。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="matt"><div class="label"><span class="badge" title="马特·帕尔默（Matt Palmer）">马特</span></div><div class="content">
+<p>劳伦使用技能的方式，很多时候更像是一种宏：只有我真正有意识地调用时，才把它拉进来。而技能最初的设计，似乎更像是——</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="lauren"><div class="label"><span class="badge" title="劳伦·谭（Lauren Tan）">劳伦</span></div><div class="content">
+<p>有点像始终在线的、短暂的环境音。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>对。很多东西通常你并不想那样。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="lauren"><div class="label"><span class="badge" title="劳伦·谭（Lauren Tan）">劳伦</span></div><div class="content">
+<p>通常不想。另一件我尽量做的事，是把正文写得相对短，把材料放到资源（assets）和引用（references）里。因为我觉得很多第一版技能的正文动辄上万词，你会想：这东西到底在干什么？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>你们写技能时，会读到多深？整个创作过程是怎样的？我自己会做很多——</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="lauren"><div class="label"><span class="badge" title="劳伦·谭（Lauren Tan）">劳伦</span></div><div class="content">
+<p>马特读得比我多。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="matt"><div class="label"><span class="badge" title="马特·帕尔默（Matt Palmer）">马特</span></div><div class="content">
+<p>我确实会读很多。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>这对我来说还比较新。我常见的一端是：这件事我已经做过五六次了，翻以前的会话，看上下文，和我一起聊、一起打磨。另一端，微软研究院有 SkillOpt，用梯度下降去优化「怎样写技能才最优」，还有相关论文。两个极端都有：有人从没做过这件事，却一上来就想把它写成技能，这对有些人有效；也有人会测试、通读。马特，你是会把技能文件读完的。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="matt"><div class="label"><span class="badge" title="马特·帕尔默（Matt Palmer）">马特</span></div><div class="content">
+<p>很高兴我开始有了这种名声：这家伙在那儿读技能。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>他会看数据。这人真的读。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="matt"><div class="label"><span class="badge" title="马特·帕尔默（Matt Palmer）">马特</span></div><div class="content">
+<p>不是，劳伦也读。劳伦读得比我还多，她非常博学。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="lauren"><div class="label"><span class="badge" title="劳伦·谭（Lauren Tan）">劳伦</span></div><div class="content">
+<p>你刚才说到很多很好的点。对我来说，P-Stack 里的很多技能，其实就是保存下来的提示词，它们主要为我节省——</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>打字。那可是上万词的打字量。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="lauren"><div class="label"><span class="badge" title="劳伦·谭（Lauren Tan）">劳伦</span></div><div class="content">
+<p>但刚开始的时候，它们更关于「怎么做」。那时智能体或模型还没有这么能干，你可能需要写更多步骤：先做这个，再跑这条命令，诸如此类。随着模型和能力变强，技能里需要写进去的东西可以大幅变瘦。不过还有一个差别：对人类好读的技能，并不一定意味着对智能体有更好的表现。</p>
+<p>所以，如果你是真正的技能重度用户，想用更客观的方式来用它们，就可以走进评测、消融实验这一类事情里，用那套术语去搞清楚：这条技能对你的智能体设置到底有没有带来差别。如果这是一条总会被用到的技能，也许值得做这些。但如果只是像马特剪视频的个人偏好那样、一条保存下来的提示词，只要结果是对的，就不必评测得那么深。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="matt"><div class="label"><span class="badge" title="马特·帕尔默（Matt Palmer）">马特</span></div><div class="content">
+<p>以后应该给你看看我在做的一些——</p>
+<p>剪视频的东西，已经有点旧了。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="lauren"><div class="label"><span class="badge" title="劳伦·谭（Lauren Tan）">劳伦</span></div><div class="content">
+<p>不过对 P-Stack，我自己的技能也是会做评测的。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="matt"><div class="label"><span class="badge" title="马特·帕尔默（Matt Palmer）">马特</span></div><div class="content">
+<p>我通常的做法是：先开始做这条技能，也许是智能体在写，然后我会说，我们怎样验证这是一条成功的技能？我既要某种结果，也要某种效率，怎样把令牌降下来？接着我会把它交给 P-Stack：把这东西拿去，让它对自己更高效。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="lauren"><div class="label"><span class="badge" title="劳伦·谭（Lauren Tan）">劳伦</span></div><div class="content">
+<p>对。P-Stack 也有一套评测手册，它会和你一起建一份量规，然后用大模型当裁判去跑一些评测。它还会再找一个来自不同模型家族的裁判，和最初那个「父」裁判做交叉比较。因为我发现，模型往往偏爱来自自己家族的回答。</p>
+<p>所以如果你再配上一个更「对抗」的模型，就能得到偏差更小的结果。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>会调用其他模型的技能，我觉得其实被低估了，即便是像「委员会」（council）这种已经比较流行的技能。那里面有很多很酷的东西。我自己其实也在想：如果有下一代技能，附带的东西更多、主张更明确，那会是什么样子？</p>
+<p>我还不知道。比如，我会把技能和代码一起发布。一部分只是可以复制、改写的示例代码，但有一部分也许本就应该是可运行的代码；还有一部分也许应该是调用日志，每次调用一条技能，技能就自己把日志存下来。</p>
+<p>这会有意思吗？我觉得这里还有更多可以做的，去改进记忆。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="lauren"><div class="label"><span class="badge" title="劳伦·谭（Lauren Tan）">劳伦</span></div><div class="content">
+<p>对，因为我们中的一些人实际上是在把技能当记忆来用，而我不确定它是不是为这个用途设计得好。</p>
+<p>我同意。技能现在非常有用，但仍然是很基础的原语。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>很期待看到你和其他人接下来会做出什么。</p>
+<p>你有没有试过：你写了点东西，出了个缺陷，然后对技能说，请把这个我真实遇到过的缺陷记下来，以后千万不要再犯。结果你得到的只是一份缺陷清单。那其实是一条很坏的技能。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="lauren"><div class="label"><span class="badge" title="劳伦·谭（Lauren Tan）">劳伦</span></div><div class="content">
+<p>完全同意。我觉得那是——</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>过拟合。我把它叫做过拟合。</p>
+<p>可那些是模型的缺陷，我真的不希望它们再出现。下次做下一个项目时，我想调用那条技能，让这种事不再发生。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="lauren"><div class="label"><span class="badge" title="劳伦·谭（Lauren Tan）">劳伦</span></div><div class="content">
+<p>这正好说到我设计和思考 P-Stack 时的一个重点。就像马特说的，里面有一批「原则类」技能，它们更像是把教训蒸馏成一条不可变的核心原则：怎样做一个好工程师。比如「攻击前提」：如果你在一个问题上反复撞墙，就应该开始质疑前提本身，质疑你想解决的那件事所处的情境，而不是假定自己原先的假设都成立，要回去真正攻击那些前提。</p>
+<p>这更上层，也不像刚才说的过拟合那样，去罗列那些已经发生过的非常具体的事故。你可以先从那些事故出发，但我会试着把它抽到更高的层次。我预期随着时间推移，P-Stack 会更多地解体成这些原则类技能，只教智能体「该怎样做」；也许到某个时候我可以直接把它们删掉，因为智能体默认就会这样做。</p>
+<p>所以我其实觉得，P-Stack 也许会是那个逐渐消失的插件：再过一年或两年，不再有 P-Stack，你直接用 Grok Bot 就行。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s7">
+<div class="body-sec-head"><h3>套件还在扛什么：身份、社交线索，以及两个 Bot 一起开 PR</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>我觉得这是人工智能工程师、或者说套件工程师——不管我们怎么称呼这份工作——一种很奇怪的职责：你做的，其实是那些还没被训练进模型的事情。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="lauren"><div class="label"><span class="badge" title="劳伦·谭（Lauren Tan）">劳伦</span></div><div class="content">
+<p>对。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>因为如果它已经被训练进模型，你只需要一层很薄的东西，比如「用 P-Stack」，就结束了。但所有系统提示都只是在打补丁，所有技能也只是在打补丁，因为模型还做不到。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="lauren"><div class="label"><span class="badge" title="劳伦·谭（Lauren Tan）">劳伦</span></div><div class="content">
+<p>同意。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>然后随着模型变好，你就把这些东西拿掉。</p>
+<p>某种程度上，也有把模型调教成擅长特定事情的问题。比如你们给 Grok Bot 发布了多人队友，这看起来不只是系统提示，也不只是技能。我让你们来解释，但我觉得很有意思：它不只是加入会议，还会从组织里的其他人那里学习。我创建的 Bot，会从同事在 Slack 里使用它的过程中学习。</p>
+<p>所以你可以用这种方式去做产品：一年后模型也许会很强，但它仍然需要一些引导，才能知道在这种和其他场景不同的环境里该如何表现。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="lauren"><div class="label"><span class="badge" title="劳伦·谭（Lauren Tan）">劳伦</span></div><div class="content">
+<p>是的。我们有一位同事吉达亚（Jidaya）在人工智能工程师大会上做过一场关于套件的演讲，正好说到这一点。我觉得眼下套件还在一定程度上「托着」模型。也许再过六个月到一年，套件会越来越瘦。但我也认为，可能会有一些新体验、新产品、新想法，是权重里还没有捕捉到的，那时你可能仍然希望拥有一套定制的套件。</p>
+<p>所以这是一个非常有意思的领域。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>这也许是个很好的例子：Grok Bot 开始处理的这些多少有些奇特的知识工作、这些多人互动，以前到底被观测过多少？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="lauren"><div class="label"><span class="badge" title="劳伦·谭（Lauren Tan）">劳伦</span></div><div class="content">
+<p>我不确定。不过，如果你相信通用智能，也相信「苦涩教训」（bitter lesson），那么到某个时候，模型会把知识学习或泛化到足以适应这些情境。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>对，在很大程度上它们已经差不多能做到。</p>
+<p>可作为用户，我有点被压得不堪重负，也很困惑。我在这边连让两个 Bot 互相说话并且还能保持连贯都快做不到。我们现在到底处在什么位置？</p>
+<p>也先向兰斯（Lance）打个招呼，那篇文章很棒。</p>
+<p>你有四个五个？还是十个、二十个？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="lauren"><div class="label"><span class="badge" title="劳伦·谭（Lauren Tan）">劳伦</span></div><div class="content">
+<p>我的 Bot 吗？大概有十到十五个。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>它们都会互相说话，而且都是自主运行的？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="lauren"><div class="label"><span class="badge" title="劳伦·谭（Lauren Tan）">劳伦</span></div><div class="content">
+<p>会的，它们会。它们有这样的智能体——</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>我只是想先确认，这大概就是上限、就是你的「峰值」。也许其他人处在峰值的 50%。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="lauren"><div class="label"><span class="badge" title="劳伦·谭（Lauren Tan）">劳伦</span></div><div class="content">
+<p>这也相当难，因为智能体，或者至少模型，目前其实不太理解身份。这很有意思。在多人场景里最容易把它们绊倒的一点，就是：现在是谁在说话？它们似乎也不太懂社交线索。比如说——</p>
+<p>假如我们的项目聊天里来了某位「大人物」，我们也许该更听产品负责人的，而不是听劳伦在那儿讲些无聊的话。它并不会像人那样捕捉到这些社交线索。所以在有些地方，也许还需要套件进来，帮助教会智能体这些事到底意味着什么。</p>
+<p>当然，随着时间推移，模型会越来越聪明，它们也许能把知识泛化，并以某种方式理解人类如何协作，那时我们就不需要那层套件了。但就目前而言，身份这一块确实比较棘手。我们也有过一些例子：因为每个 Grok Bot 都能被加进 Slack，我们的 Bot 也在彼此协作。比如我的 Bot 会去和伊恩（Ian）的 Bot 说话，我会说：你去跟伊恩的 Bot 把这件事搞清楚，然后回到我们这儿，带一个拉取请求来。我们就是以这种方式协作的。</p>
+<p>它现在的工作方式还行，可以更好。但我觉得这是未来的信号：Bot、智能体，会更像真正的同事，你会几乎把它们当成一个虚拟的人。我觉得我们还没完全到那一步，但再过六个月，你肯定会看到，我会开始更多地把我的 Bot 拟人化，会说「那边的 potato」之类的话，开始更把它们当一个人来想。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s8">
+<div class="body-sec-head"><h3>出乎意料的用法：非工程师的 iPhone 时刻、家庭与咖啡店，以及 Bot 市场</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>这是一种很有意思的混合。我觉得仍有很多人是「单 Bot」派：这是我的行政助理，是我的那个人。你们会把健康的事、工作的事都放进去，然后你想把所有健康相关的事都设好，结果你的健身教练也开始写代码，只因为你做得到，而且它还能用。人们怎么用，挺有意思的。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="lauren"><div class="label"><span class="badge" title="劳伦·谭（Lauren Tan）">劳伦</span></div><div class="content">
+<p>这其实是最接近通用人工智能的那种版本，对吧？某种交叉，让你对整个人生都有一个完整的视角。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>这很值得讨论：你是要一堆专家，还是只要一个管你人生的？如果可以拥有更多，你想要更多吗？你大概永远不会去管理一百个、一千个「你自己的员工」，但你到底需不需要更多？我觉得大家会看到什么适合自己。一个有趣的问题是：你们内部自用 Grok Bot 用得最深，同时也有数百万人在用。有没有什么有意思的、让你们感到惊讶的用法，是大家可以看一看、好让自己更大胆一些的？有什么特别突出的吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="lauren"><div class="label"><span class="badge" title="劳伦·谭（Lauren Tan）">劳伦</span></div><div class="content">
+<p>因为我是工程师，我自己的 Grok Bot 用法当然非常偏工程。但最让我惊讶的是：我们刚开始做 Grok Bot 的时候，它对非工程师来说，简直像一个 iPhone 时刻。我们自己长期使用 Cursor，知道智能体编程的威力，也知道我自己那种把令牌用到极限的玩法。</p>
+<p>可我们做增长、做会计的同事，并没有同样的体验。当我们看到他们眼睛亮起来，就会发现——这不是在贬低任何人——要把自己每天做的工作翻译成自动化，其实非常难，这本身就是一种技能。而 Grok Bot 给了我们最自然的形态：你只要和一个智能体说话。对很多人来说，这是他们用过的第一个去做非编码工作的智能体。</p>
+<p>最让我高兴的就是这一点：我们真的在把人工智能，或者也可以说是 SI，带给更广泛的人，帮助他们的工作。人们开始看见，这些东西可以让生活更好，也可以让工作和生活都更好。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="matt"><div class="label"><span class="badge" title="马特·帕尔默（Matt Palmer）">马特</span></div><div class="content">
+<p>我很喜欢这一点。我显然会和很多人交流，也特别喜欢非常具体、非常务实的用例。比如我会出去聊天，向马修·伯曼（Matthew Berman）打个招呼，他是我们节目和人工智能圈子里很好的朋友。他说：它会看我的邮件和我妻子的邮件，调整我们的日历，我们再也不用为孩子那种疯狂的学校时间表操心，也不用去啃学区发来的、特别难读的邮件。我觉得，这就是成年、成家之后会拖住生活的那些琐事，而它能把这些负担减轻。再比如，我有一次航班延误，机场还有车来接。大家可能都烦航班的例子，随便吧，不是说我多懂这些，但 Bot 会说：马特，你忘了改订那辆来接你的车，要是落地才发现，会非常麻烦。我很喜欢这类事，也觉得很惊人：外面那些普通人也在从 Grok Bot 里得到非常好的帮助，工程师同样如此。你如果去 X 上看，会越来越多地看到这种模式：工程师也把它当个人助手来用，更像一个编排器。他们会说，我在这些云端智能体里排好了技能，Grok Bot 负责把它们启动，或者做编排，从不同地方拉取上下文，再导向那些更重的套件。我们常说 Grok Bot 本身更像一个轻量套件。这种反差很有意思：有人用它管理家庭和生意。我最爱讲的一个故事是，我本地咖啡店的老板是非常重度的 Grok 用户，他用 Grok Bot 帮忙经营咖啡店，这太出色了。</p>
+<p>与此同时，当我在 X 上看到很多我非常尊重的工程师也在用这个产品，这本身就是对劳伦和团队有多强的证明，因为他们认它。这是高质量的软件，如果它不能把事做成，工程师是不会用的。我知道，工程师如果觉得不好用、又没有时间，他们会去自己做一套。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="lauren"><div class="label"><span class="badge" title="劳伦·谭（Lauren Tan）">劳伦</span></div><div class="content">
+<p>顺着这个说，也想给克莱尔·沃（Claire Vo）打个招呼，她分享过一个很酷的 Bot 模板，叫 TradBot。不知道你有没有听过，它基本上在帮她管理家庭：会生成通讯，讲孩子们在学校的情况、谁该去日托接谁，诸如此类。我觉得，对世界上很多人来说，「智能体帮你处理生活和工作」这个概念还非常新。我们这些在人工智能工程师圈子里的人处在最前沿，已经把这些东西试得很深，走得很前；后面还有长长的一截人，并没有跟上智能体现在能做的最新进展。作为这个行业，我们欠自己一笔账，就是真的把人们带上来。因为人们对人工智能可能有很多误解。</p>
+<p>而当他们看见它真的能帮助自己的生活和工作，就会以更积极的眼光看待它，因为它确实在帮他们。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>非常可爱。我们稍后可以屏幕分享一下 TradBot。我们刚才忘了提：已经有一个市场，可以一键导入 Bot。它不是一个工作邮件分拣或财务应用，而是一个通用助手，生怕学校表格、账单和回复邀请被漏掉。所以值得打个招呼，希望有人去试试。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="lauren"><div class="label"><span class="badge" title="劳伦·谭（Lauren Tan）">劳伦</span></div><div class="content">
+<p>对，我再补一句，因为这一点非常重要，也关系到我们怎么思考做产品。我觉得很多人把目光放在「我们正在把某个职业、某件事自动化掉」，但现实里，人工智能也可以只是帮你做那些没人想做的无聊事，让你把生活和体验往上提一层：把更多时间留给在乎的人，留给有创造性、有乐趣的事。没有人想去保存收据，再一张张分类，像会计那样逐张归类。可一个小企业主，肖恩，你大概有会计团队，或者有人替你做这些；而我可以让一个 Bot 在自己的小生意里做这件事。我请不起人，它却能提升我的生活质量，让我把精力放在工作上。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>我还得检查「我的人类」做的工作，因为人也会出错。然后我就想：好吧，那我得在每个其他人身边再跑一个智能体。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="lauren"><div class="label"><span class="badge" title="劳伦·谭（Lauren Tan）">劳伦</span></div><div class="content">
+<p>所以我想说的是：如果你能做出一个让人愉快的产品，帮助人们把生活变得轻松一点，或者把更多时间留给家人，这就已经很有分量。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>我们也该给 Dr. EggBot 打个招呼，它目前在 Bot 市场上排第一。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="matt"><div class="label"><span class="badge" title="马特·帕尔默（Matt Palmer）">马特</span></div><div class="content">
+<p>我用的就是排第一的 Dr. EggBot，然后是 TinkaBot，也是很棒的 Bot。TinkaBot 能把任意应用程序接口包一层，变成工具、变成模型上下文协议（MCP），其实是变成插件。</p>
+<p>所以每当我想做自定义插件，就会对 TinkaBot 说：去看看 Typefully，给我做一个可以给我的 Bot 用的小插件。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>顺便说一句，这两个都是劳伦的 Bot。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="matt"><div class="label"><span class="badge" title="马特·帕尔默（Matt Palmer）">马特</span></div><div class="content">
+<p>我就是在打广告。我跟着劳伦转，告诉所有人我是怎么用她这些东西的。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>不，也有很多人做出了很棒的精选 Bot。向莱尼（Lenny）、Overheard、精选 Bot 埃里克（Eric）、IAMBot 打个招呼。</p>
+<p>有意思的是，这些 Bot 的成功，甚至超过了 OpenAI 当年的自定义 GPT。还记得他们刚推出自定义 GPT 的时候，大家也在把那些东西发布出去。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="lauren"><div class="label"><span class="badge" title="劳伦·谭（Lauren Tan）">劳伦</span></div><div class="content">
+<p>插件也是。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>看着这件事这些年演化，真的很有意思。这条「做个人智能体」的路大概已经走到第三四年，现在才真正开始发生。我很想知道，其中有多少是产品本身，有多少只是在等模型变好。这显然很难讲清楚。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s9">
+<div class="body-sec-head"><h3>拥有自己电脑的 Bot，以及和 Instinct、Muse、Dots、Claude Duet 的差异</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-1 guest" data-spk="lauren"><div class="label"><span class="badge" title="劳伦·谭（Lauren Tan）">劳伦</span></div><div class="content">
+<p>我觉得是两者的混合。把想法做得太超前，完全可能发生：技术还没到，甚至人们想怎么用这个东西的心态也不同。对 Grok Bot 来说，我们也许只是时机很好，而且我们一直在做的很多事是互补的。Cursor 已经做了很长时间的云端智能体，我们在那套基础设施上花了很多时间；做 Grok Bot 时，很多能力是可以建立在已有基础之上的。比如每个 Bot 都有自己的电脑、自己的虚拟机，而不只是住在你的电脑里。一旦 Bot 拥有自己的电脑，它才开始更像一个同事，像一个有自己东西的人。</p>
+<p>也向在我们之前尝试过不同想法的人致敬。时机确实很重要。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>这是一个很热的领域，也许是个有点辣的问题：还有一些其他玩家，有没有什么默认该提到的？比如本能（Instinct）、缪斯（Muse）、点点（Dots）、克劳德二重唱（Claude Duet），每家都有自己的版本。有没有想致敬的，或想对其他产品做的评论？</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="matt"><div class="label"><span class="badge" title="马特·帕尔默（Matt Palmer）">马特</span></div><div class="content">
+<p>我只想说，你刚才列出来的那些，并不是同一类产品。你如果看 Grok Bot 是什么、它能做什么，我愿意讲事实：Grok Bot 拥有一台电脑，它是一个能访问虚拟机的智能体，因此能用终端、浏览器，以及你在 Linux 虚拟机上会有的那些东西。如果你让它安装兼容 Linux 的软件，它也做得到。它还是 Cursor 生态的一部分，所以任何 Cursor 插件同时也是 Grok Bot 插件，知道这一点的人还不够多。它在各个平台上都有应用。我强调这些，是因为并非所有那些产品都在做同一件事。而 Grok Bot 可以加入会议，在会里主动做事，在会外也主动做事，并且直接接入 Slack。当你想到什么是始终在线、跑在云端的主动人工智能队友时，我觉得这是我们今天最接近的东西。我们发版非常快，我每周都在做这些视频，几乎每天、每周都在想：我怎么才能把这么多功能记下来，好在镜头前讲？所以在我心里，这就是它的差异所在。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s10">
+<div class="body-sec-head"><h3>内部争论：定制界面还是更智能体化，以及没有内部拟合就不发版</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>说得很有底气。能看到这种热情是好事。我很想听一点幕后，然后我们也可以把讨论从 Grok Bot 再推开一些，因为刚才已经聚焦很多了。你们内部有什么样的分歧？能不能带我们看看设计和产品过程的幕后？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="lauren"><div class="label"><span class="badge" title="劳伦·谭（Lauren Tan）">劳伦</span></div><div class="content">
+<p>太多了。我们不断会有——团队里有很多人对产品和用户体验非常有热情，很大程度是因为我们如此深度地内部自用自己的工具，基本上只通过 Grok Bot 工作。于是大家会对自己的偏好、对喜欢的工作方式，形成非常强、但持有得并不僵硬的意见。关于某些东西究竟该怎么运作，我们经常会有非常有成效、也非常健康的争论。</p>
+<p>比如一个早期就很常见的争论：我们到底该在 Grok Bot 里做一套定制的、专门的界面，还是让它更智能体化？我觉得我们大概已经找到了一个不错的平衡。但即便到今天，如果你去比较 Grok Bot 各个应用里的界面功能和刚发布时相比，其实找不出太大差别。</p>
+<p>还是同一种风格的界面。我们没有给它堆上大量按钮，也没有让各种模型和对话框到处弹出来。所以这是一个不断演化的产品愿景，我们一直在互相讨论希望产品往哪走。你有时就是会进入那种健康的分歧，讨论产品该去向何处。很多时候出发点都很好，是想做出最好的体验。同时我们也必须记住那个张力：你可以为它做一套专门的东西，也可以选择更深入地依靠模型能力，让模型替你做。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="matt"><div class="label"><span class="badge" title="马特·帕尔默（Matt Palmer）">马特</span></div><div class="content">
+<p>我最喜欢这支团队的一点，就是每个人都非常听得进话。如果你说的是真的，大家就会听。非常求真、讲能力：所有人都听用户的，我们都在 X 上，都在回复评论，然后一起想怎样对用户最好。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>我自己一直在构建一个「智能体实验室」的设想：Grok Bot 和 Cursor 团队，实际上是模型实验室——也就是训练模型的那些人——之上的一层智能体实验室。我有一种想法：每个人都该有自己的 Grok Bot 分叉。解决分歧的唯一办法，也许就是用我的分叉、用你的分叉，让不同分支跑一跑，看怎样行得通。</p>
+<p>这可能太混乱了，我也不确定。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="lauren"><div class="label"><span class="badge" title="劳伦·谭（Lauren Tan）">劳伦</span></div><div class="content">
+<p>我们有某种类似的机制，因为我们大量使用功能开关。很多时候我会先自己做出来，谁也不告诉，把它放在开关后面，然后说：来试试这个实验，我把你们都选择加入，告诉我你们怎么想。他们会告诉我：我喜欢，或者我讨厌。这也是我们内部自用文化的一部分：我们实际上不会发布那些没有获得内部产品拟合的功能。</p>
+<p>所以即便我们有 11000 个拉取请求这种惊人的数字，也不是在发 11000 个功能。事实上我们还经常在下架东西。这又回到最初那件事：要有真正的产品愿景。就目前而言，这一点仍然无法被智能体取代。我们有很好的分工，有人负责 Grok Bot 的产品体验、设计，有很多出色的设计师和产品经理，工程这边也是。我觉得大家都有很大的灵活性和自主权。而且我会说，Grok Bot 的开发非常自下而上。就像我说的，我们有大量功能开关，在尝试不同想法，最终赢的是产品市场拟合，而不是任何一个人说「我想要这个功能」。关键就是那种内部的产品拟合。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s11">
+<div class="body-sec-head"><h3>回看 2026：倦怠之后的共情、生产力表演，以及不断重写 Grok Bot</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>好，把镜头从你们此刻所在的位置再拉远一点。回看 2026 年的人工智能，你是什么感觉？这一年疯狂得不得了，发生了很多事。除了你们两人在事业上都很顺利之外，对整个图景怎么看？这个问题我完全开放，你们想到什么就说什么。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="matt"><div class="label"><span class="badge" title="马特·帕尔默（Matt Palmer）">马特</span></div><div class="content">
+<p>我有一些看法。我这个人天生比较乐观，喜欢看到人最好的一面，这就是我的世界观。我的事业很大程度上是建立在把有趣的东西做出来、再分享给别人。而现在，我能做的事大约是一年前的一百倍，而且还在加速。于是我就会想，未来自己能做的事，以及——更重要的——那些我不必再做的事。理想中我再也不用打开邮箱，再也不用在日历上安排会议，再也不用报账、做预算，或任何这类「成年事务」。</p>
+<p>理想中，其中大部分都可以交给人工智能，我就可以把时间用来做视频、去徒步、和同事一起做有意思的工作。这让我觉得非常兴奋。也能看到像 Grok Bot 这样、我以前不知道自己需要的产品出现，然后现在变成：这东西要是一周不能用，我就完了。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>我们适应这类东西的速度也很好笑：一旦你拥有了，就会觉得没有它活不了。写代码的人工智能只是其中一个例子。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="matt"><div class="label"><span class="badge" title="马特·帕尔默（Matt Palmer）">马特</span></div><div class="content">
+<p>是啊，我们以前都能做那些事，现在却觉得自己几乎不会写代码了。</p>
+<p>真的是这样。我不想说太多，只想讲一点：肖恩刚才也提到了视频。以前我既没有时间也没有资源，即便请剪辑，要把一个设想做出来也要等很久。现在呢，凡是我能想到的，几乎都能做成视频。这太疯狂了。对一个喜欢创造的人、对想借助这些工具的艺术家或创作者来说，这真的非常令人兴奋。所以我很兴奋，也很乐观，非常期待接下来会发生什么。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>我也想说，获取人类注意力正变得越来越难，因为所有人的质量基线都在往上走。</p>
+<p>当然也存在某种「烂内容」，但你仍然非常需要自己的技能和内容创作能力，因为你还是得从其他所有人正在生产的东西里冒出来。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="matt"><div class="label"><span class="badge" title="马特·帕尔默（Matt Palmer）">马特</span></div><div class="content">
+<p>反直觉的是，我表现最好的一些内容，保真度反而是最低的。就是我在街上走，然后再叠一些剪辑，但人们总说：它看起来不像过度制作。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>人们对什么会变很难讲，但内容更多了，发布的人更多了，而人们的注意力仍然很短，尤其是在被更多东西淹没的时候。</p>
+<p>劳伦，你在期待什么？你现在是什么感觉，最期待的是什么？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="lauren"><div class="label"><span class="badge" title="劳伦·谭（Lauren Tan）">劳伦</span></div><div class="content">
+<p>我心里有很多感受。2026 年对我个人来说当然非常兴奋。年初的时候我感觉非常倦怠，现在却重新充满电，对自己做的工作感到兴奋，这对我当然非常好。但我也有一部分担忧，就是我前面说过的：我们这些处在人工智能工程领域的人，在思考和运用智能体或聊天机器人的方式上，已经比大多数人走得非常靠前。</p>
+<p>做 Grok Bot 和其他产品时，我感到一种责任：要有共情，不要忘了其他人。这也是我想继续做的事。即便我尝试发出去的很多内容，也是想把事情讲明白。人们太容易陷入「人工智能将改变一切」、把它当成能解决所有问题的神奇新事物。我喜欢给它配上更多实用主义，也思考怎样把人们带上这段旅程，让他们不要被这项技术吓到，而是希望他们能看见：它可以非常正向，可以帮助我们作为人、作为文明，去真正做那些我们享受的事。这又回到我自己的故事：曾经觉得倦怠，而现在更有乐趣了，我觉得自己正在做最好的工作。我希望每个人都能有这种感觉，觉得自己可以做成最好的工作。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>这个说法非常好。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="lauren"><div class="label"><span class="badge" title="劳伦·谭（Lauren Tan）">劳伦</span></div><div class="content">
+<p>这就是我今年和明年的个人目标：继续这样做，并分享这个信息。如果人们会听你说话，那你就应该自己去试这些东西，并形成自己的判断。如果不去真正把令牌用到极限、把这些东西试起来，是很难形成那种判断的。如果我没有做过那么多「刷令牌」，也不会建立起现在这些看法。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>怎样才算现在已经走得太远，让你会觉得：不对，你显然错了？比如有些人会把线画在把大模型人格化上，把它们当成真人，关心模型福利，关心它们的感受。</p>
+<p>一旦开始深入谈论机器意识。</p>
+<p>这是一种版本。另一种版本是：好，你这周已经花了 1000 亿个令牌，你到底交付了什么？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="lauren"><div class="label"><span class="badge" title="劳伦·谭（Lauren Tan）">劳伦</span></div><div class="content">
+<p>然后答不上来，对吧。关于意识那条，我不确定。我不想自信满满地断言一种或另一种，因为谁知道呢，它会怎么演化我并不清楚，所以我想把判断留到以后。至于令牌用量，我同意。人们会掉进我所说的「生产力表演」：我在搭我的工厂，会很酷，做这件事会触发那件事。可接下来问题就来了：这些令牌到底花到哪儿去了？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>「我把工厂建好了，真漂亮。」</p>
+<p>工厂建好了，可工厂什么也不生产。</p>
+<p>这就是生产力陷阱，对吧？我有 Notion、有 Heptabase，还有所有这些，你在管理自己的生产力，却没在做任何事。你到底做成了什么？你用一周时间做了一个很棒的系统。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="lauren"><div class="label"><span class="badge" title="劳伦·谭（Lauren Tan）">劳伦</span></div><div class="content">
+<p>这和 Grok Bot 的理念贴得很近：它某种意义上很简单，非常以聊天为先，也许正好处在那条钟形曲线的中间。你的目标是什么？你打算做的事，做成了吗？如果你的目标是把东西发出去，却一直没在发，把时间都花在配置自己的环境上，那这就是在糟蹋钱——而令牌就是钱。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>我觉得这也是钟形曲线的一种：你先全力冲出去，然后再回来。走过一遍之后会发现，其实苹果备忘录（Apple Notes）就够用了。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="matt"><div class="label"><span class="badge" title="马特·帕尔默（Matt Palmer）">马特</span></div><div class="content">
+<p>我可以第一个承认，我在所有这些事情上都浪费过时间和金钱。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="lauren"><div class="label"><span class="badge" title="劳伦·谭（Lauren Tan）">劳伦</span></div><div class="content">
+<p>我也浪费过，肯定浪费过。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="matt"><div class="label"><span class="badge" title="马特·帕尔默（Matt Palmer）">马特</span></div><div class="content">
+<p>正因为你浪费过，你才有依据去说：实际上有这一部分，后来证明并不是浪费。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>一次学习。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="matt"><div class="label"><span class="badge" title="马特·帕尔默（Matt Palmer）">马特</span></div><div class="content">
+<p>对，你可以把它叫做学习。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="lauren"><div class="label"><span class="badge" title="劳伦·谭（Lauren Tan）">劳伦</span></div><div class="content">
+<p>我们就是把这叫做学习，是某种经验教训。即便你最后未必把它用进自己的工作流，也许两个月后，你会因为那段经历而受到启发。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>我觉得，我做的这件事有一个危险：我们是一台热度机器，有时会觉得有点不负责任。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="matt"><div class="label"><span class="badge" title="马特·帕尔默（Matt Palmer）">马特</span></div><div class="content">
+<p>也可以这样看：即便在人工智能出现之前，我也做过很多东西，后来删掉再重建，那并不是在浪费时间，我是在学习做这些事的正确方法。有了人工智能之后，同样有很多我做过、却不再使用、后来又重建或改写的东西，生产力工具也是如此。所以从那个角度看，分野也许在于：你有没有从中学习，并根据输入去改变自己的行为，从而得到不同的输出。如果有，那就是一次学习经历。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="lauren"><div class="label"><span class="badge" title="劳伦·谭（Lauren Tan）">劳伦</span></div><div class="content">
+<p>对。我觉得这和代码重写是同一类平行现象。</p>
+<p>人们常说：我从 PHP 转到了 Rust，然后就会称赞，因为有了 Rust 我们才能做到这些，快了这么多。但实际上那往往不是一对一的移植，你还把做第一个东西时得到的教训，带进了略有不同的第二个东西里。所以并不是说第一个东西毫无价值，也不是说第二个东西在所有方面都更优越。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>如果一上来就用 Rust 做，相信我，结果会差得多。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="lauren"><div class="label"><span class="badge" title="劳伦·谭（Lauren Tan）">劳伦</span></div><div class="content">
+<p>是啊，如果当初就用手写 Rust，也许会更糟，你会搬起石头砸自己的脚。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>不过现在也没关系了，对吧？人们会说：把这个做了，用 Rust 做，就用 Rust 吧，我觉得会更快。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="matt"><div class="label"><span class="badge" title="马特·帕尔默（Matt Palmer）">马特</span></div><div class="content">
+<p>为了情节。就为了情节做吧。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="lauren"><div class="label"><span class="badge" title="劳伦·谭（Lauren Tan）">劳伦</span></div><div class="content">
+<p>对。我确实会想一个问题：会不会有东西取代 GitHub？我觉得这些天来，语言的选择已经没那么重要了。当然，把提示词转换成可执行物仍然会消耗大量令牌。但这是我会思考的事。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>这就引出一个问题。我本来打算在这里结束，但还是得问：如果要重写 Grok Bot，带着你们全部的教训，你们会做得有什么不同？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="lauren"><div class="label"><span class="badge" title="劳伦·谭（Lauren Tan）">劳伦</span></div><div class="content">
+<p>我们会怎样重写？我不知道。诚实的答案并不是在回避：我们其实一直在重写。我们不断在重新发明 Grok Bot，不断在思考和演化这个产品。我们一直在想，怎样做出最好的体验，怎样对「苦涩教训」和通用人工智能保持敏感，而不去造出六个月后就会过时的东西。</p>
+<p>从那个角度看，你几乎必须不断重新发明它，否则你做出来的就会是给六个月前准备的工具，而不是给六个月后准备的。那样就是在亏待我们的用户和客户。所以这份工作的本质就是：必须不断重新思考，一切将如何改变。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="matt"><div class="label"><span class="badge" title="马特·帕尔默（Matt Palmer）">马特</span></div><div class="content">
+<p>某种程度上你必须这样做。好的套件工程，本身就针对模型今天所处的局限。而正如我们所看到的，模型变好之后，你就可以撤掉一些护栏，或至少改掉其中一部分。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>很好。抱歉，你先说。</p>
+<p>我本来准备收束了，除非你们还有——</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="matt"><div class="label"><span class="badge" title="马特·帕尔默（Matt Palmer）">马特</span></div><div class="content">
+<p>我只想再补一句，不是在构建这一侧。我不断问自己的一件事是：我们怎样谈论这类产品，才能让它与人产生共鸣，哪怕是从来没用过人工智能的人。产品开发中越来越大的一部分，其实是分发和讲故事。我们在讲的故事是什么？在某些方面，这可能更重要，因为它反过来会塑造产品本身做什么。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="lauren"><div class="label"><span class="badge" title="劳伦·谭（Lauren Tan）">劳伦</span></div><div class="content">
+<p>对，因为你几乎可以把任何事情变成现实，所以故事更值得先讲对。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s12">
+<div class="body-sec-head"><h3>反馈如何到达团队：让 Bot 把意见直接送进 Slack</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>在结束之前，收束的问题是：这是你们第一次上潜空间（Latent Space）。除了试用 Grok Bot，大家还能怎样帮助你们？对听众有什么想说的吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="lauren"><div class="label"><span class="badge" title="劳伦·谭（Lauren Tan）">劳伦</span></div><div class="content">
+<p>我觉得使用 Grok Bot 就是很好的方式。我们也非常喜欢听到用户的反馈。其实你可以直接发给我们——我发现很多人并不知道——你其实可以让自己的 Bot 给我们送反馈。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>哦。所以这其实是一个隐藏——</p>
+<p>你要是发到 X 上，会有几千人看到。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="lauren"><div class="label"><span class="badge" title="劳伦·谭（Lauren Tan）">劳伦</span></div><div class="content">
+<p>我希望把反馈直接送到工程师手里，而且——</p>
+<p>对。你那样做之后，它会真的给我们发一条消息，进到我们的 Slack 频道里，然后我们有一些 Bot 会把它接起来，真正去处理这些事。所以一定要让反馈继续过来。你们所有的反馈我们都听得到。支持我们最好的方式，就是使用 Grok Bot，在 X 上标记 Bot，把反馈给我们，并且要诚实：哪里不好就告诉我们，我们会努力改进。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="matt"><div class="label"><span class="badge" title="马特·帕尔默（Matt Palmer）">马特</span></div><div class="content">
+<p>请诚实，请使用这个产品。我们想听到你们的声音，我们在听。我在 X 上，劳伦也在 X 上。我可能在 X 上待得有点多，但只要你回复我的内容，我都会看。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>非常感谢。恭喜你们度过了如此出色的一年。你们也是很会讲故事的人，能看到这样的人才密度非常惊人。Cursor 以及现在的 SpaceX SI，板凳深度都非常强。能和这么出色的同事一起工作，一定很棒。也希望正在听的人可以申请，试着加入你们。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="lauren"><div class="label"><span class="badge" title="劳伦·谭（Lauren Tan）">劳伦</span></div><div class="content">
+<p>是的。也祝贺今天发布的 Bot 1.0。</p>
+</div></div>
+<div class="turn spk-2 guest" data-spk="matt"><div class="label"><span class="badge" title="马特·帕尔默（Matt Palmer）">马特</span></div><div class="content">
+<p>对，1.0。大家都去试试吧。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>太好了，谢谢。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="lauren"><div class="label"><span class="badge" title="劳伦·谭（Lauren Tan）">劳伦</span></div><div class="content">
+<p>谢谢大家。</p>
+</div></div>
+</section>
+</main><footer class="note">字幕整理稿 · 仅供阅读参考</footer>
+</div>
+<button id="top" type="button" title="回到顶部">↑</button>
+<script id="data" type="application/json">{"channel": "Latent Space", "title": "为什么 Bot 正热——劳伦·谭与马特·帕尔默谈 Grok Bot 1.0", "url": "https://www.youtube.com/watch?v=wyM8cSv85hk", "videoId": "wyM8cSv85hk", "published_at": "2026-12-05", "duration": 3758, "caption_source": "yt-dlp-auto（YouTube 自动英文字幕 / auto-en-orig）", "guests": ["劳伦·谭（Lauren Tan）", "马特·帕尔默（Matt Palmer）"], "speakers": [{"id": "swyx", "name": "肖恩·王（Shawn Wang / swyx）", "role": "host", "short": "肖恩"}, {"id": "lauren", "name": "劳伦·谭（Lauren Tan）", "role": "guest", "short": "劳伦"}, {"id": "matt", "name": "马特·帕尔默（Matt Palmer）", "role": "guest", "short": "马特"}], "intro": {"summary": "在人工智能工程师大会 CODE（AI Engineer CODE）现场，劳伦·谭（Lauren Tan）与马特·帕尔默（Matt Palmer）加入潜空间（Latent Space），讲述 Grok Bot 如何从「一台始终在线、拥有自己电脑的智能体」变成能在 Slack、应用和会议里共事的队友。主持人肖恩·王（Shawn Wang / swyx）把它放在 Cursor 转向云端智能体、以及业界从「智能体（agents）」改口叫「Bot」（更像数字同事）的背景下：Grok Bot 于 8 月推出，1.0 把多人队友、主动队友、更强的计算机使用与连接能力打包进来。劳伦强调，团队上个月合并了 1.1 万个拉取请求（PR），但其中不到 20% 是新功能，其余用于打磨、修缺陷和提升性能；她还把「用你自己的话复述任务」写成一条极短技能，因为模型越能干，瓶颈就越在意图是否对齐。马特则分享会议 Bot 的头像彩蛋、变更日志视频，以及用连接器和分层用法把助手用成真正的同事。节目后半还谈到技能数量的实际上限、用不同模型家族做盲评、两个 Bot 协作开 PR 时在身份与社交线索上的笨拙，以及内部靠功能开关做实验、没有内部产品拟合就不发布的文化。", "points": ["劳伦在演讲里提到，上个月合并了 1.1 万个拉取请求，但「这不等于 1.1 万个新功能」：其中不到 20% 用于新功能，其余是打磨、修缺陷、让应用更可靠、更快。团队还经常在「下架」功能，真正决定去留的是内部产品拟合，而不是谁想要某个功能。", "把 Grok Bot 用起来的第一步，是接上日历、邮箱、Slack、Notion、X 等连接器，让它替你找上下文；再往上是把 Bot 当队友，再往上是让一组 Bot 分工。Slack 多人线程和 Cursor 项目的多人模式，正在把助手从桌面界面里的工具，变成住在你协作软件里的同事。", "一条只要一句话的技能「用你自己的话」（in your own words），会要求智能体先用自己的话复述任务再动手。劳伦认为，模型已经能默认写出不错的代码，真正的瓶颈是意图：它到底有没有听懂你要什么。马特补充，你仍需要学会「缓动曲线」这类术语，才能把动画或代码讲清楚，而这种词汇量往往是在和智能体对话时练出来的。", "技能不是越多越好：名称和描述会进上下文，技能之间还会互相干扰，实践中大约 100 个已是上限。劳伦的 P-Stack 给技能加了 front matter 字段 disable model invocation（禁止模型自动调用），让多数套件（harness）不要把描述自动注入，变成按需调用的「宏」，而不是始终在线的环境音。她还用评测手册做量规，并用不同模型家族的裁判交叉打分，因为模型往往偏爱同门输出。", "劳伦自己大约有 10 到 15 个 Bot，它们可以互相交谈，例如去找伊恩（Ian）的 Bot 把事情谈拢再带回一个拉取请求；但模型目前不太理解身份和社交线索，也很难判断该更听产品负责人和该把哪段闲聊当废话。每个 Bot 拥有自己的虚拟机（终端、浏览器、可安装 Linux 软件），并且 Cursor 的插件也是 Grok Bot 的插件。", "用户可以把反馈直接告诉自己的 Bot，消息会进团队的 Slack 频道，再由内部 Bot 接去处理；也可以在 X 上标记他们。马特说自己可能在 X 上待得有点多，但只要你回复，他会看。"], "verdict": "值得看：关心智能体如何产品化成「数字同事」、技能与套件还该承担什么、以及 Grok Bot 1.0 实际怎么用的人。可跳过：只想听模型评测、对 Cursor / Grok 产品细节和技能工程没有耐心的人。全程约 1 小时 3 分钟，前半的使用层级与技能评测、后半的内部争论和「生产力表演」都比较具体。", "audience": "关注人工智能工程、Cursor 与 Grok Bot、技能（skills）和套件（harness）设计，以及把智能体用于编码、协作和生活事务的工程师与产品人。"}, "sections": [{"id": "s1", "title": "冷开场与导视：从智能体到 Bot，Grok Bot 走向 1.0", "start_sec": 0, "summary": "冷开场先抛出几句后文会展开的话：劳伦说上个月合并了 1.1 万个拉取请求，但那不等于 1.1 万个新功能；马特说这东西一周不用就完了；劳伦则提到自己在大会现场，Bot 正在替她开会。主持人肖恩·王说明，这期是人工智能工程师大会 CODE 系列的一部分，潜空间从 Cursor 还只有五个人时就开始跟踪这个故事。今年 Cursor 把转向云端智能体称为「第三纪元」，年初全员会上甚至说出集成开发环境正在消亡；尽管有人担心用户为了克劳德代码（Claude Code）取消订阅，他们仍在 8 月推出 Grok Bot。主持人还提到，与太空探索技术公司（SpaceX）相关的收购也在 8 月完成，金额为 600 亿美元，并称 9 月有 40 万周活跃用户、10 月有 80 万付费周活跃用户。Grok Bot 1.0 把多人队友、主动队友、更强的计算机使用、更多连接和生产能力打包进来。肖恩认为，「Bot」不只是「智能体」的酷简称，而更像数字同事；同一趋势里，Cognition 收购 poke.com 做成了 Devin Bots，成为其增长最快的产品之一。"}, {"id": "s2", "title": "认识劳伦与马特：超现实的发版速度，以及连接器如何让 Bot 变强", "start_sec": 263, "summary": "两位嘉宾来自 SpaceX SI，主持人从他们入职之前就开始关注。劳伦觉得现在相当超现实：几个月前还没有 Grok Bot，如今不仅有了，还在以很高的速度发版，而且公司外的用户同样喜欢。马特说，做软件时很容易忘记目标是帮助人；在 X 上能直接听到用户说它有多好用，或出问题时说他们有多依赖，这种位置很少见。被问到过去半年用法怎么变、怎样才能用得更大胆时，劳伦的关键答案是大量连接器：她把 Grok Bot 连到日历、谷歌表格（Google Sheets）、银行账户、X Money、X 等，让它主动抓取自己本来要复制粘贴的上下文，还有 Bot 会去 X 上找她该关注的内容。她越来越常在 Slack 里跟 Bot 说话，并能和马特等同事在同一线程里一起把想法交给 Bot。她还提到前一天上线了 Cursor 项目的多人模式，并可通过 Grok Bot 控制这些项目。她的判断是：下一步是让助手住进 Slack、Teams 这类真实协作场景，而不再只藏在桌面界面后面。"}, {"id": "s3", "title": "从「先连三个应用」到工厂：个人助手的使用层级", "start_sec": 495, "summary": "马特把个人助手的用法分成几个层级，方便不同起点的人上手。第一层很简单：下载 Grok Bot，先连上大约三个常用工具，比如 X、Gmail、Notion 或 Slack，然后直接提问。他举了当天早上的例子：他记得去年买过一双耐克，却忘了尺码、下单渠道和型号；他在 Gmail 里自己搜，只看到大量无关结果，而 Grok Bot 找到了。马特加入 Cursor、后来又到 SpaceX SI 时，曾用早期原型做入职，目标是尽量少给经理李·罗宾逊（Lee Robinson）发 Slack：把知识库都接上之后，大多数问题其实能在 Slack 记录里找到，不必总去打扰同事。第二层是把日常工作拆开想：如果要招人做这件事，能不能改招一个 Bot，把它当成人工智能队友。第三层则是让一组 Bot 分工，比如一个去 X 上收集反馈，再交给另一个去启动他在 Cursor 多人项目里设好的云端智能体。主持人问劳伦有没有第四层；她不太喜欢「工厂」这个词，但认为它是个有用的简称：编码智能体最终应能从构思、写代码、部署、监控到修缺陷都自动走完；而对更偏个人助手的 Bot 来说，未来是把它当成可以发消息、打电话、记得你的事的同事。"}, {"id": "s4", "title": "今日发布：会议 Bot、变更日志，以及 1.1 万个 PR 真正意味什么", "start_sec": 690, "summary": "当天发布包括多人智能体、Slack 与团队协作、会议参与、生产力、共享学习，以及计算机使用安全。劳伦最看重生产力：Bot 接上足够多的工具后，就不会因为缺信息而「瘸腿」。她举例说，自己的 Bot 如果知道她在做性能，又在替她开客户会议，就能在有人提到性能改进想法时记下来；今天她人在大会现场，会议由 Bot 去开，回来再接到自己其余工作上。马特则喜欢会议功能。他承认会议室等候区里往往已经挤满各种会议 Bot，但给出一个很多人不知道的彩蛋：如果把 Bot 头像设成动图（GIF），它进会时就会带着这个动画头像出现。他第一次见到，是劳伦演示时用了把武士刀、很酷的动漫形象。更实际的是，这个 Bot 不只在会里，还在聊天里，你可以让它去拉劳伦上周在 X 上说了什么，有点像播客里常驻的「杰米（Jamie）」。被问到如何跟上自己那么快的发版时，劳伦说公司有很强的内部自用文化：她常常先更新内部版本，看到新东西就去试用，找到对应的 Slack 频道给反馈，或直接问自己的 Bot 这是什么功能。她在演讲里说上个月合并了 1.1 万个拉取请求，但其中不到 20% 是新功能，其余用于打磨、修缺陷和提升可靠性；品味和判断并没有消失。演讲标题其实是她让 Grok Bot 根据自己的 X 帖子起的，开头那句「你们的代码是烂货，除了我的」后来又被反过来收束，主持人很喜欢这个结构。"}, {"id": "s5", "title": "技能应先用自己的话复述任务；P-Stack 与「意图」瓶颈", "start_sec": 997, "summary": "主持人本来以为劳伦会在演讲里多讲 P-Stack，但她选择讲得更上层。她在 X 上常谈 P-Stack，却认为长期来看这类技能插件会越来越瘦，甚至可能删掉，因为模型会更强；他们能跑得这么快，更多是因为在读代码、想架构。她现在最喜欢的一条技能叫「用你自己的话」，只有一句话：让智能体用自己的话把你说的事复述回来。模型已经能默认写出很好的代码，瓶颈变成了意图——它到底有没有理解你要的是什么。她最近在做游戏配乐，自己没有音乐背景，就常用这条技能先确认方向。主持人觉得这是给编程智能体用户最被低估的建议之一：模型能连续干上几小时甚至几天，你更需要先和它对齐，最好还能让它补上你没想到的点，然后再把任务发出去。马特把它连到「还要不要学编程」：你学东西的速度会快很多，但你得会说那个领域的语言。他做视频时如果不知道「缓动曲线（easing curve）」这样的词，就很难说明想要先快后慢的动画；这些术语，往往是在和智能体沟通时学会的，就像学写代码一样。技能和插件的价值，是帮你保持好奇和认真提问，而他认为这正是工程的核心。马特说自己不是直播，而是在 24 小时内剪完；视频由 Grok 辅助剪辑，背景里还藏着彩蛋。他是 P-Stack 的重度用户，里面已有「攻击前提」（attack the premise）这类原则：不要只打补丁，而要思考问题背后的问题。他在 Vercel Ship 讲过如何把 Slack 界面反求成 React 以便拍视频：先给 Cursor 云端智能体一台开发机并打开 Slack，再把「能做一次」的过程抽象成可对任意界面复用的技能。但每一代模型到来时，往往要拆掉或删掉旧技能，否则上下文会被过时内容塞满。"}, {"id": "s6", "title": "技能数量有上限：上下文污染、SkillOpt 与跨模型家族盲评", "start_sec": 1323, "summary": "一个不太为人所知的限制是：技能不能无限堆。名称和描述会进入上下文，描述写得糟糕会直接误导智能体；技能之间也不是隔离的，一条技能的存在可能影响另一条，若再溢出上下文窗口就更明显。马特认为实践中 100 个已是绝对上限。正因为如此，P-Stack 里所有技能都有 front matter 字段 disable model invocation（禁止模型自动调用），多数套件都会尊重它，从而不要把描述自动注入默认上下文，变成更偏按需启用。劳伦也尽量把技能正文写短，把材料放到资源与引用里；很多第一版技能正文动辄上万词，她觉得难以理解。主持人提到技能写法的两极：一边是自己做过五六次、对着以往会话打磨；另一边是微软研究院的 SkillOpt，用梯度下降去优化技能写法。劳伦把很多 P-Stack 技能看成节省打字的「保存下来的提示词」，但她提醒：对人好读，并不等于对智能体更好用。真正的重度用户可以做评测、消融实验，尤其是那些总会被用到的技能；像马特剪视频的个人偏好，则只要结果对了，不必过评。P-Stack 还有评测手册：它会和你一起建量规，用大模型当裁判跑评测，并再找一个不同模型家族的裁判交叉比较，因为她发现模型往往偏爱同门输出，换一个更「对抗」的裁判可以降低偏差。主持人设想下一代技能或许更有主张：附带可运行代码、每次调用自存日志，甚至承担记忆；但劳伦认为技能现在仍是有用却很基础的原语。若只让技能记下「再也不要犯这个 bug」，最后往往得到一份过拟合的缺陷清单，这是坏技能。她更想把教训提炼成「攻击前提」这类不可变的工程原则，并预期 P-Stack 或许会在一两年内消失，因为智能体将默认就会做这些事。"}, {"id": "s7", "title": "套件还在扛什么：身份、社交线索，以及两个 Bot 一起开 PR", "start_sec": 1821, "summary": "主持人认为，人工智能工程师或套件工程师这份工作有点奇怪：你做的是模型还没被训练进去的事。系统提示和技能在很大程度上是在打补丁，模型变好就把它们拿掉。但 Grok Bot 的多人队友又不只是提示词或技能，它还涉及从组织里其他人那里学习，比如你建的 Bot 会从同事在 Slack 里的使用中学习。劳伦提到同事吉达亚（Jidaya，自动字幕中的人名，把握偏低）在大会上讲过套件：眼下套件还在「托着」模型，也许六个月到一年后会越来越瘦，但那些还没写进权重的新体验、新产品，可能仍需要定制套件。若相信通用智能和「苦涩教训」（bitter lesson），模型终将泛化到能适应这些协作场景；可作为用户，主持人觉得自己连让两个 Bot 互相说话并保持连贯都很难。劳伦说自己大约有 10 到 15 个 Bot，它们确实会互相交谈。难点在于模型目前不太理解身份，也抓不住社交线索：如果项目聊天里来了「大人物」，人会知道该更听产品负责人，而不是把劳伦的闲聊和正经意见等量齐观，模型则不太会。因此套件可能还得先教会智能体这些事意味着什么。他们已经有过成功例子：每个 Grok Bot 都能被加进 Slack，她会让自己的 Bot 去跟伊恩（Ian）的 Bot 把事情谈拢，再带回一个拉取请求。效果「还行，可以更好」，但她把它看成未来的信号：再过大约六个月，她大概会更把 Bot 当虚拟同事，甚至会给它起更像人的称呼。"}, {"id": "s8", "title": "出乎意料的用法：非工程师的 iPhone 时刻、家庭与咖啡店，以及 Bot 市场", "start_sec": 2106, "summary": "有人坚持只用一个 Bot 当私人助理，把健康和工作都塞进去，结果健身教练也开始写代码；这究竟该用专家 Bot 还是一个「管你整个人生」的 Bot，仍没有定论。最让劳伦惊讶的，不是工程师用法，而是非工程师同事的「iPhone 时刻」：做增长或会计的同事过去没有智能体编程的体验，眼睛却亮了。把日常工作翻译成可自动化的流程本身是一种技能，而 Grok Bot 提供了最自然的形态——开口说话，对很多人来说这是他们第一个做非编码工作的智能体。马特爱听非常具体的例子：马修·伯曼（Matthew Berman）让它看自己和妻子的邮件、调整日历，处理孩子不规则的学校安排和难读的学区通知；马特自己航班延误时，Bot 提醒他忘了改订接机，不然落地会很麻烦。他认识的本地咖啡店老板也在用 Grok Bot 帮忙经营。另一边，工程师越来越多把它当成编排器，去调用更重的云端智能体套件，而 Grok Bot 本身更像轻量套件。劳伦还提到克莱尔·沃（Claire Vo）分享的 TradBot 模板，用来管家庭、写关于孩子在校情况的通讯、安排谁去日托接孩子。主持人补充，市场上已有一键导入 Bot 的功能，TradBot 不是工作邮件分拣或财务应用，而是怕学校表格、账单和回复邀请被漏掉的通用助手。劳伦认为，人工智能不必总把某个职业自动化掉，也可以先把没人想做的琐事接走，比如整理和分类收据，让小企业主把时间留给真正在乎的人和创造性工作。市场上目前第一是 Dr. EggBot，还有把任意应用程序接口包成工具、模型上下文协议（MCP）或插件的 TinkaBot；马特说这两个都是劳伦的 Bot，自己常跟在后面安利。主持人觉得这些 Bot 的成功甚至超过了当年 OpenAI 自定义 GPT 和插件的那一波，个人智能体这条路已经走到第三四年，真正开始发生了。"}, {"id": "s9", "title": "拥有自己电脑的 Bot，以及和 Instinct、Muse、Dots、Claude Duet 的差异", "start_sec": 2600, "summary": "劳伦认为产品和模型能力都重要，也完全可能把想法做得太超前。Grok Bot 赶上了较好的时机，并且能建立在 Cursor 长期做云端智能体的基础设施上：每个 Bot 拥有自己的电脑，也就是一台虚拟机，而不只是住在用户的电脑里；一旦如此，它才更像一个有自己东西的同事。主持人点名本能（Instinct）、缪斯（Muse）、点点（Dots）、克劳德二重唱（Claude Duet）等同场产品，问有没有想致敬或评论的。马特说这些并不是同一类产品，他愿意讲事实：Grok Bot 是一个能访问虚拟机的智能体，有终端、浏览器，以及你在 Linux 虚拟机上会有的那些能力，兼容 Linux 的软件也可以让它安装。它还属于 Cursor 生态，Cursor 的插件就是 Grok Bot 的插件，这一点知道的人还不够多。再加上能进会议、在会里会外主动做事、直接接入 Slack，在他看来，这是今天最接近「始终在线、跑在云端的人工智能队友」的东西。他每周都在做变更日志视频，常常觉得功能多到很难在镜头前记全，而这正是差异所在。"}, {"id": "s10", "title": "内部争论：定制界面还是更智能体化，以及没有内部拟合就不发版", "start_sec": 2751, "summary": "被问到内部有哪些分歧时，劳伦说太多了。因为他们几乎只通过 Grok Bot 工作，大家对体验有很强但「弱持有」的偏好，争论通常健康且富有成效。一个早期就反复出现的张力是：该为 Grok Bot 做定制、专门的界面，还是让它更智能体化、把事交给模型？她觉得现在大致找到了平衡：和刚发布时相比，应用里的界面功能其实没有差很多，他们没有堆上大量按钮、模型和到处弹出的对话框。有时要提醒自己，能做一套专门界面，也可以选择更信任模型能力、让模型直接做。马特最欣赏的是团队很听得进话：只要你说的是真的，大家就会听，氛围求真、讲能力，所有人都在 X 上回复评论，再一起判断怎样对用户最好。主持人提出一个「智能体实验室」设想：Cursor 和 Grok Bot 团队是模型实验室之上的一层，解决分歧的办法或许是每人一个 Grok Bot 分支，用你的分叉、用我的分叉，看谁跑得通。劳伦说他们已经有类似机制，大量使用功能开关：她常常谁也不告诉就先做出来，放在开关后面，再把大家选择加入，听「喜欢」还是「讨厌」。没有获得内部产品拟合的功能不会发出去。所以即便有 1.1 万个拉取请求，也不是在发 1.1 万个功能，他们还经常在下架东西。产品愿景、体验、设计和工程仍无法被智能体取代；开发非常自下而上，最终赢的是内部产品拟合，而不是谁喊着想要某个功能。"}, {"id": "s11", "title": "回看 2026：倦怠之后的共情、生产力表演，以及不断重写 Grok Bot", "start_sec": 3004, "summary": "聊到 2026 年的人工智能图景，马特自称乐天：他喜欢做有趣的东西并分享出去，现在能做的事大约是一年前的一百倍，而且还在加速。他理想中再也不用打开邮箱、排会议、报账或做预算，把时间留给做视频、徒步和和同事一起做有意思的工作；Grok Bot 是他以前不知道自己需要的产品，一周不用就觉得完了。适应速度快得惊人，大家几乎觉得不会用人工智能写代码就不算会写了。他把视频产能的爆发归功于这些工具：以前即使请剪辑，要把设想做出来也太慢，现在想到的几乎都能做成视频。但获取人类注意力也更难了，因为所有人的质量基线都在上升，仍需要创作技能才能从「烂内容」里冒出来。反直觉的是，他表现最好的内容往往保真度最低，就是自己在街上走，再叠一点剪辑，人们反而说它不像过度制作。劳伦则说年初自己非常倦怠，现在重新充满电，也因此更感到责任：人工智能工程圈走得太前，不能忘了其他人。她想继续把事情讲明白，配上更多实用主义，让人不要害怕这项技术，而是看到它能帮助人把精力放回真正享受的事上。她认为若要形成有根据的判断，就得自己去「刷令牌」、真正把这些东西用起来。主持人问怎样算走火入魔：一种是把模型当真人、谈机器意识与模型福利；另一种是一周用掉 1000 亿个令牌，却说不出交付了什么。劳伦不愿对意识问题下断语；在令牌上，她同意存在「生产力表演」——工厂编排得很酷，东西却转来转去，令牌花到哪儿并不清楚。主持人把它比成 Notion、Heptabase 一类的生产力陷阱：系统搭了一周，事情却没做成。他们的共识是：Grok Bot 偏简单、以聊天为先，问的就是你有没有把打算做的事做完；令牌就是钱。从 PHP 重写到 Rust 往往不是一对一移植，而是把做第一个版本时的教训带进第二个版本；若一上来就用手写 Rust，结果可能更糟。有人说「为了情节也要用 Rust」，劳伦则觉得语言选择如今没那么重要，尽管把提示词变成可执行物仍会消耗大量令牌。若问怎样重写 Grok Bot，她的诚实答案不是回避：他们其实一直在重写，并且用苦涩教训和「通用人工智能」视角避免做出六个月后就过时的东西，必须做给六个月后而不是六个月前。马特补充，好的套件工程本就是针对模型今天的局限，模型变好就可以撤掉或改掉一些护栏。在构建之外，他还不断问：怎样讲述这类产品，才能让连从来没用过人工智能的人也产生共鸣；分发和故事越来越重要，甚至会反过来塑造产品本身。"}, {"id": "s12", "title": "反馈如何到达团队：让 Bot 把意见直接送进 Slack", "start_sec": 3654, "summary": "作为第一次上潜空间的收束，主持人问除了试用 Grok Bot，听众还能怎样帮到他们。劳伦说用起来就是很好的支持，而且有一个很多人不知道的隐藏能力：你可以直接让自己的 Bot 给团队送反馈。主持人打趣说如果发到 X 上会有几千人看到；劳伦则说明，这样发送后，消息会真正进到他们的 Slack 频道，再由一些 Bot 接过去处理。她希望反馈持续到来，并且要诚实，哪里不好就直说，他们会努力改进；最好的支持方式是使用 Grok Bot，并在 X 上标记 Bot、给出反馈。马特也说：诚实使用、他们在听。他和劳伦都在 X 上，自己可能待得有点多，但只要你回复他的内容，他会看。主持人祝贺他们这一年，也称赞讲述故事的能力，并提到 Cursor 以及现在的 SpaceX SI 人才密度很高，希望听众也可以尝试申请加入。最后他们祝贺 Grok Bot 1.0 当天发布，邀请大家去试试。"}], "paragraphs": [{"start_sec": 0, "zh": "我们上个月合并了 11000 个拉取请求（PR）。这并不等于我们做了 11000 个新功能。", "type": "text", "speaker_id": "lauren", "section_id": "s1"}, {"start_sec": 5, "zh": "这东西要是一周不能用，我就完了。", "type": "text", "speaker_id": "matt", "section_id": "s1"}, {"start_sec": 8, "zh": "比如今天我在人工智能工程师大会（AIE），我的 Bot 正在替我开会。", "type": "text", "speaker_id": "lauren", "section_id": "s1"}, {"start_sec": 12, "zh": "我连让两个 Bot 互相说话并且还能保持连贯，都快做不到。", "type": "text", "speaker_id": "swyx", "section_id": "s1"}, {"start_sec": 16, "zh": "对。你去跟伊恩（Ian）的 Bot 聊，把这件事搞清楚，然后给我们带回一个拉取请求。", "type": "text", "speaker_id": "lauren", "section_id": "s1"}, {"start_sec": 20, "zh": "听众大家好，今天我们终于做一期 Grok Bot。这是我们持续覆盖人工智能工程师大会 CODE（AI Engineer CODE）的一部分，我们录了一系列关于编程现状的节目。我们和 Cursor、Grok Bot 的故事走得很近，从 Cursor 还只有五个人的时候就开始了，你们或许还记得我们最早和他们做的那期播客。今年我们又和 Cursor 做了一期，讲他们所谓的「第三纪元」，也就是转向云端智能体（cloud agents）：年初他们开过一次很戏剧性的全员会，核心意思几乎是在说，集成开发环境（IDE）正在消亡。", "type": "text", "speaker_id": "swyx", "section_id": "s1"}, {"start_sec": 49, "zh": "你们可能也看到过很多担忧，说有人在为了克劳德代码（Claude Code）而取消 Cursor 订阅。显然，他们转型得相当成功。他们在 8 月推出了 Grok Bot，与此同时还在推进与太空探索技术公司（SpaceX）相关的收购，这笔交易最终也在 8 月完成，金额是 600 亿美元。他们在 9 月宣布有 40 万周活跃用户，10 月宣布有 80 万付费周活跃用户。", "type": "text", "speaker_id": "swyx", "section_id": "s1"}, {"start_sec": 74, "zh": "他们开始以极高的速度上线一个又一个功能，并且因为显而易见的原因，在 X 上获得了巨大分发。与此同时，今天的两位嘉宾劳伦（Lauren）和马特（Matt）也真正火了起来。马特以他一直在讲的变更日志（changelog）视频出名。我第一次见马特，还是他在 Replit 做开发者关系（DevRel）的时候；他还在我的开发者关系顾问网站 DX Tips 上写过一篇关于如何做好视频的文章。后来他用作品证明了自己有多会做开发者爱看的视频，一些顶流视频大约有 4000 万次浏览，而埃隆（Elon）经常在下面回复，这对他的事业当然是件好事。劳伦现在则是人工智能工程师大会有史以来最受欢迎的演讲者——而且是在大会结束大约一个月之后就拿到了这个位置。这支团队显然强得可怕。我们录这期，正赶上 Grok Bot 1.0：如果你没看发布帖，它大致是把前一段时间的几个能力打包在一起，包括多人队友、会主动做事的队友，以及更强的能力、更多的计算机使用、更多连接，还有更接近生产可用的能力，这些加在一起，足以配得上一个 1.0 版本。", "type": "text", "speaker_id": "swyx", "section_id": "s1"}, {"start_sec": 152, "zh": "我一直在跟踪整个智能体领域的一个变化：从「智能体（agents）」转向「Bot」。表面上两者差不多，Bot 听起来只是更酷、更短、更像人的叫法。但我觉得含义在悄悄变，尤其是当人们用缪斯（Muse）、本能（Instinct）、点点（Dots）、二重唱（Duet）等产品探索个人智能体的时候。Bot 更像是数字同事。这一点我们在 Anthropic 上市那期节目里也谈过。", "type": "text", "speaker_id": "swyx", "section_id": "s1"}, {"start_sec": 187, "zh": "它一直在学习，会加入你的会议，会主动做事，更接近当初人们想用「主动智能体」「环境智能体」「持续学习智能体」来称呼的下一代形态。现在我觉得大家把这些概念都收进了「Bot」这个词里。在 2026 年底，我看到智能体演化的另一个方向是「引擎（engines）」，我们节目里也讨论过，2027 年大概还会做更多报道。同一趋势里，Cognition 收购了最早的短信 Bot 之一 poke.com，并把它做成了 Devin Bots，现在这已经是 Cognition 有史以来增长最快的产品之一。总之，这个方向现在非常热闹。", "type": "text", "speaker_id": "swyx", "section_id": "s1"}, {"start_sec": 234, "zh": "这是人工智能工程里最重要的领域之一，我们很兴奋能深入聊。这一集我们会讲到实现细节、使用场景、团队内部的分歧、起源故事，以及给工程师的建议。", "type": "text", "speaker_id": "swyx", "section_id": "s1"}, {"start_sec": 234, "type": "ad_omitted", "ad_brand": "Jira / Atlassian", "section_id": "s1"}, {"start_sec": 263, "zh": "下面进入正片。好，我们现在在人工智能工程师大会现场，请来两位超级明星，也是节目的老朋友：来自 SpaceX SI 的劳伦·谭（Lauren Tan）和马特·帕尔默（Matt Palmer）。欢迎。", "type": "text", "speaker_id": "swyx", "section_id": "s2"}, {"start_sec": 277, "zh": "谢谢邀请。", "type": "text", "speaker_id": "lauren", "section_id": "s2"}, {"start_sec": 277, "zh": "先总的恭喜你们取得的成功。我从你们还没到 SpaceX SI 之前就开始关注了。你们推出了基本上最顶尖的消费级编程智能体，也是个人智能体。感觉怎么样？这段旅程是什么样的？", "type": "text", "speaker_id": "swyx", "section_id": "s2"}, {"start_sec": 294, "zh": "劳伦，你感觉如何？", "type": "text", "speaker_id": "swyx", "section_id": "s2"}, {"start_sec": 294, "zh": "确实相当超现实。我们刚开始做 Grok Bot 的时候，内部已经有很多兴奋，也感觉到了产品市场拟合。现在公司外面的人也这么喜欢用，我们非常高兴。几个月前我们还没有 Grok Bot，现在不仅有了，还在以非常猛的速度发版，从这一点上讲真的很超现实。也很感谢所有感兴趣、愿意试用的人，谢谢大家在用 Grok Bot。", "type": "text", "speaker_id": "lauren", "section_id": "s2"}, {"start_sec": 332, "zh": "完全同意。做软件时很容易忘记，目标其实是帮助人。这也是在 X 上很有意思的原因之一：你能直接听到你正在帮助的用户。无论是他们告诉你产品有多好用，还是出问题时告诉你他们有多依赖它，你都会意识到：这是真的，而且在影响真实的人。能处在这个位置非常幸运，很少有产品能做到这一点。", "type": "text", "speaker_id": "matt", "section_id": "s2"}, {"start_sec": 360, "zh": "我有一个觉得最能帮到大家的问题。你们用它用得最久，也是用个人助手用得最久的人。有些人刚开始用，有些人已经上手但用得还不深。你们发版速度又极快。过去六个月，使用方式发生了什么变化？人们怎样才能更大胆？你们两个人是怎么变成重度用户的？", "type": "text", "speaker_id": "swyx", "section_id": "s2"}, {"start_sec": 386, "zh": "对我来说，用法的关键是大量连接器。我把 Grok Bot 连到了日历、谷歌表格（Google Sheets）、银行账户、X Money、X，以及你能想到的几乎所有东西。这样它就能自动抓取我本来得复制粘贴给智能体的上下文，而且还能主动去抓。", "type": "text", "speaker_id": "lauren", "section_id": "s2"}, {"start_sec": 419, "zh": "我还有一些 Bot 会去 X 上找它认为我该关注的内容。连接器是我使用 Grok Bot 非常重要的一部分。另外我用得越来越多的是 Slack 集成：你可以把 Bot 加进 Slack。我发现自己经常在 Slack 里跟 Bot 说话。这还解锁了多人协作：比如我和马特或其他同事可以在同一条 Slack 线程里一起讨论，对 Bot 说我们想做这个功能，马特有个想法，我有个想法，我们一起来。", "type": "text", "speaker_id": "lauren", "section_id": "s2"}, {"start_sec": 460, "zh": "我记得昨天还上线了 Cursor 项目的多人模式，你可以在 Cursor 里获得同样的体验，而且可以通过 Grok Bot 控制 Cursor 项目。我觉得 Grok Bot 和它周边的产品正变得越来越「多人」，下一步很可能就是把这些助手放进更真实的场景里：它们不再只藏在桌面界面后面，而更像一个真正的同事，住在你的 Slack、Teams 或你常用的工具里。这一点让我很兴奋。", "type": "text", "speaker_id": "lauren", "section_id": "s2"}, {"start_sec": 495, "zh": "是的。可能因为大家对个人助手的体验处在不同阶段，我喜欢用「层级」来讲。也许你从来没用过个人助手，又想马上看到价值：那就下载 Grok Bot，先连上大约三样东西，比如 X、Gmail、工作里会用的工具，或者 Notion、Slack，然后直接问它问题。那些你平常得切到 Gmail、用里面的搜索却找不到的问题，都可以先问它。", "type": "text", "speaker_id": "matt", "section_id": "s3"}, {"start_sec": 523, "zh": "今天早上我就说：我去年买过这双耐克，买了这双鞋，却不记得尺码，不记得从哪儿下的单，连是哪个型号都忘了，你能不能帮我找出来？结果就在 Gmail 里。我用同样的话在 Gmail 里搜，什么也没找到，只跳出一大堆无关的东西。所以第一层就像劳伦说的：把东西都连上，然后直接问问题。", "type": "text", "speaker_id": "matt", "section_id": "s3"}, {"start_sec": 542, "zh": "对。", "type": "text", "speaker_id": "lauren", "section_id": "s3"}, {"start_sec": 542, "zh": "我加入 Cursor、后来又到 SpaceX SI 的时候，我们已经有一个早期的 Grok Bot 原型，我就用它做入职。我跟内部一些人说过，我的目标是：尽量少给经理李·罗宾逊（Lee Robinson）发 Slack——给李打个招呼。我当时就想，有多少本来得去问同事的问题，可以先问 Grok Bot？", "type": "text", "speaker_id": "matt", "section_id": "s3"}, {"start_sec": 567, "zh": "如果你把各类知识库都接到 Grok Bot 上，会发现大多数东西其实能在 Slack 里找到，不必总去打扰别人、占用他们的时间。这就是第一层。第二层是回头看自己每天在做的工作，想一想：如果要招人做这件事，能不能改招一个 Bot？这时候它就成了你的人工智能队友。第三层也许是你已经有几组 Bot 在做事：这个 Bot 负责去 X 上找反馈，拿到之后交给另一个 Bot，去启动我在 Cursor 多人项目里设好的云端智能体。可以按层级来想，但如果你只是想马上得到价值，先下载、先把东西连上就行。", "type": "text", "speaker_id": "matt", "section_id": "s3"}, {"start_sec": 606, "zh": "很感谢你把路径给大家铺出来，「采用层级」这个说法很清楚。劳伦，你以大量消耗令牌、大量使用 Bot 出名。如果还有第四层，第四层会是什么？", "type": "text", "speaker_id": "swyx", "section_id": "s3"}, {"start_sec": 620, "zh": "第四层？我想到的第四层，也许就是大家开始说的「工厂」。我并不一定喜欢这个词，虽然它是个有用的简称。对我来说，核心是把智能体和 Bot 武装到这个程度：很多你以前必须亲手做的事，现在可以让一个智能体从头到尾做完。", "type": "text", "speaker_id": "lauren", "section_id": "s3"}, {"start_sec": 646, "zh": "对编码智能体而言，终局也许是它们能从构思、写代码、部署、监控一直走到修缺陷，而且是自动完成。而对更偏个人助手概念的 Bot 来说，我觉得未来是你真的把它们看成同事：你会给它们发消息，会打电话，会和它们对话，它们也会记得关于你的事。", "type": "text", "speaker_id": "lauren", "section_id": "s3"}, {"start_sec": 679, "zh": "我们正在把这些能力做进 Bot，让它成为非常能干的同事，一个你可以拥有的队友、合作者，这一点让我很兴奋。", "type": "text", "speaker_id": "lauren", "section_id": "s3"}, {"start_sec": 690, "zh": "能看到这些东西会走向怎样的未来，确实很好。今天你们发布了一大堆：多人智能体、Slack 与团队、会议参与、生产力、共享学习、计算机使用安全。简单说，最让人兴奋的是什么？会议参与挺有意思，几年前这几乎是一类创业公司，现在也还有公司围着这个功能在做。", "type": "text", "speaker_id": "swyx", "section_id": "s4"}, {"start_sec": 714, "zh": "对了，它能加入你的会议。它不只是会议录音，还会拉取上下文、在里面聊天。今天发布的这些里，什么最让你们兴奋？", "type": "text", "speaker_id": "swyx", "section_id": "s4"}, {"start_sec": 725, "zh": "对我来说，还是回到生产力。当你的 Bot 连上很多不同的东西，它们就不会因为缺少信息而施展不开。人和 Bot 一样，要做出好决定，都需要大量上下文和信息。现在它们有了这些工具，比如可以加入会议，就能更主动地替你抓取信息。假如我的 Bot 知道我在做性能，又在替我开一场跟客户有关、我本人没能参加的会，它就可以留意有没有人提到改进产品性能的想法。比如今天我在大会现场，我的 Bot 正在替我开会，我回去之后就能把这些内容和自己其余的工作接上。所以 Grok Bot 其实也在让我变得更有效。", "type": "text", "speaker_id": "lauren", "section_id": "s4"}, {"start_sec": 786, "zh": "劳伦爱生产力，我则很喜欢会议功能。你大概会说：马特，会议 Bot 已经多如牛毛，为什么还要让 Grok Bot 进我的会？我自己进会时，等候区里经常已经坐了八个 Bot，挺烦人的。这里有个很多人不知道的小彩蛋：如果你把 Bot 的头像设成一张动图——", "type": "text", "speaker_id": "matt", "section_id": "s4"}, {"start_sec": 811, "zh": "是 GIF。", "type": "text", "speaker_id": "lauren", "section_id": "s4"}, {"start_sec": 814, "zh": "评论区要开战了。如果你把这张图设成 Bot 头像，它进会时就会带着这个头像，而且可以是动画的。这首先就是个很棒的彩蛋。我记得劳伦第一次演示这个功能时，我还不知道有这回事，她用了把武士刀、很酷的动漫形象出现在我们的会议里，我当时就觉得太帅了。第二点，也更实用：你得到的其实是自己的会议助手，因为它不只在会里，还在聊天里。你可以问：劳伦上周在 X 上说了什么？它就会在会议里把内容拉过来。如果你在做一期播客，就像我们现在这样，你几乎随时都有一个自己的「杰米（Jamie）」可以去翻资料。", "type": "text", "speaker_id": "matt", "section_id": "s4"}, {"start_sec": 858, "zh": "你能把它调出来吗？", "type": "text", "speaker_id": "swyx", "section_id": "s4"}, {"start_sec": 858, "zh": "可以。喂，你把这个调出来吧。也许我会把我的会议 Bot 命名为杰米。这是我最喜欢的功能，我觉得太酷了。", "type": "text", "speaker_id": "matt", "section_id": "s4"}, {"start_sec": 864, "zh": "对，我差点忘了，这功能真的很酷。你可以对它说：劳伦的会议 Bot，去把这件事做了，它就会在聊天里回复。", "type": "text", "speaker_id": "lauren", "section_id": "s4"}, {"start_sec": 871, "zh": "所以你把这些插件都接上之后，Bot 即便在聊天里，也能用到所有这些东西。", "type": "text", "speaker_id": "swyx", "section_id": "s4"}, {"start_sec": 875, "zh": "你们发版实在太多了。你们自己怎么跟上自己在发布什么？难道也像我们一样去读博文吗？", "type": "text", "speaker_id": "swyx", "section_id": "s4"}, {"start_sec": 885, "zh": "我觉得公司里有一种非常健康、也非常旺盛的内部自用文化，我们会不断成为每个功能的早期重度用户。我自己就经常是先更新内部版本，然后发现：这是什么新东西？接着去试用，找到他们正在协作的那个 Slack 频道，进去给反馈；或者直接问我的 Bot：这是什么功能、是谁做的？它会解释给我听。", "type": "text", "speaker_id": "lauren", "section_id": "s4"}, {"start_sec": 917, "zh": "现在为 Grok Bot 做贡献的人已经非常多，发版速度还在继续加快。", "type": "text", "speaker_id": "lauren", "section_id": "s4"}, {"start_sec": 925, "zh": "我们尽量用一种很有纪律的方式做产品。我在演讲里说过，我们上个月合并了 11000 个拉取请求，但这并不等于我们有 11000 个新功能。事实上，大概只有不到 20% 的拉取请求是在做新功能，其余都用于打磨、修缺陷，让应用更可靠、更快、性能更好。", "type": "text", "speaker_id": "lauren", "section_id": "s4"}, {"start_sec": 951, "zh": "所以，团队仍然需要好的品味和判断，这一部分并没有消失。能在这样的团队里工作，其实非常有意思。", "type": "text", "speaker_id": "lauren", "section_id": "s4"}, {"start_sec": 962, "zh": "既然提到了你的演讲，我想夸一下你的框架设计。我很喜欢做演讲这件事本身的风格和艺术，而不只是内容，当然内容也很重要。你一开场就说「你们的代码是烂货，除了我的」，到结尾又把这句话反过来收住。", "type": "text", "speaker_id": "swyx", "section_id": "s4"}, {"start_sec": 977, "zh": "太高明了。我都不知道你是怎么做到的，真的高明。", "type": "text", "speaker_id": "swyx", "section_id": "s4"}, {"start_sec": 980, "zh": "其实，帮我想出这个标题的，是 Grok Bot。", "type": "text", "speaker_id": "lauren", "section_id": "s4"}, {"start_sec": 982, "zh": "那当然。", "type": "text", "speaker_id": "swyx", "section_id": "s4"}, {"start_sec": 982, "zh": "我当时在头脑风暴，在想这场演讲该叫什么。你还在邮件里问我演讲标题是什么，我说我也不知道。于是我让 Grok Bot 去看我所有的 X 帖子，让它给我起一个演讲标题。", "type": "text", "speaker_id": "lauren", "section_id": "s4"}, {"start_sec": 995, "zh": "它就起出了那个标题。", "type": "text", "speaker_id": "lauren", "section_id": "s4"}, {"start_sec": 997, "zh": "我其实以为你会更多讲你的技能合集 P-Stack。不过我喜欢你讲得比较上层，因为不是所有人都会——", "type": "text", "speaker_id": "swyx", "section_id": "s5"}, {"start_sec": 1005, "zh": "是的。P-Stack 的情况是：我在 X 上确实经常谈它，但我觉得长期来看，这类技能插件会越来越瘦、越来越瘦，我甚至可能会把技能删掉，因为模型会越来越能干。我们之所以能跑得这么快，其实是因为花了很多时间读代码、思考架构。", "type": "text", "speaker_id": "lauren", "section_id": "s5"}, {"start_sec": 1031, "zh": "我当然喜欢 P-Stack，但你并不是非用不可，而且模型还会越来越聪明。不过里面确实有一些很酷的技能。我现在最喜欢的一条，是我后来加上的，叫「用你自己的话」（in your own words）。它非常短，大概就一句话，但会要求智能体用它自己的话，把你说过的内容复述给你听。就像我说的，智能体已经非常能干，默认就能写出很好的代码。", "type": "text", "speaker_id": "lauren", "section_id": "s5"}, {"start_sec": 1062, "zh": "真正的瓶颈已经变成了意图：智能体到底有没有理解你说的话，它是不是在做正确的事？我经常用这条技能，去确认：你真的听懂我要做的事了吗？有时我也缺词汇。比如我最近在做一款游戏，想配点音乐，可我完全没有音乐背景。于是我常对它说：先给我一些短片段，用你自己的话把事情复述一遍，好让我确认你做的是我想要的。", "type": "text", "speaker_id": "lauren", "section_id": "s5"}, {"start_sec": 1093, "zh": "我觉得这是你能给使用编程智能体的人的、最被低估的顶尖建议之一。现在模型能连续干上几小时、甚至几天，你就真的需要先和它聊一聊：它理解你要什么了吗？最好的情况是，它还能帮你把想法具体化，补上你可能没想到的点：这些事我们大概也该考虑，而你刚才并没有想到。", "type": "text", "speaker_id": "swyx", "section_id": "s5"}, {"start_sec": 1119, "zh": "等你有了一条很好的提示词，双方对齐了，再把它发出去。", "type": "text", "speaker_id": "swyx", "section_id": "s5"}, {"start_sec": 1125, "zh": "这一点很有意思，因为它连到我经常被问到的一个更大问题：我还要不要学编程？还要不要学这个新东西？是不是已经被智能体彻底淘汰了？大多数时候，答案是：你能学的东西，现在可以学得快得多。而劳伦刚才说的，其实是你得会说那种语言，不管是音乐、代码还是视频。我做很多视频。如果我不知道什么是缓动曲线（easing curve），却想让智能体帮我做动画，我就会很难解释自己想要的效果：我该怎么说「我希望它这样动，先快后慢」？我也可以直接说「指数缓动」。但你是通过和智能体沟通，才学会这些术语的，就像你学写代码一样。如果你使用劳伦那样的技能和插件，就可以开始反观自己、保持好奇。说到底，我觉得工程就是这个：认真、好奇，并且会提问。", "type": "text", "speaker_id": "matt", "section_id": "s5"}, {"start_sec": 1177, "zh": "顺便给马特的直播打个招呼，非常——", "type": "text", "speaker_id": "swyx", "section_id": "s5"}, {"start_sec": 1181, "zh": "我很喜欢那些视频。", "type": "text", "speaker_id": "lauren", "section_id": "s5"}, {"start_sec": 1181, "zh": "我想它们不算直播。", "type": "text", "speaker_id": "matt", "section_id": "s5"}, {"start_sec": 1183, "zh": "它们不是直播。不过我会在 24 小时内交出来，这是我给自己定的节奏。", "type": "text", "speaker_id": "matt", "section_id": "s5"}, {"start_sec": 1186, "zh": "对。它们显然都由 Grok 辅助剪辑，你还会在背景里放一些东西、藏一些彩蛋，我只想提醒大家它们是存在的，可以自己去找。都挺酷的。你自己有特别喜欢的技能吗？劳伦算是内部的技能意见领袖，还是只是很多人里最显眼的那一个，大家都有自己的一套？有没有一个 M-Stack？", "type": "text", "speaker_id": "swyx", "section_id": "s5"}, {"start_sec": 1209, "zh": "首先我得说，我是劳伦的超级粉丝，而且一直在用 P-Stack。", "type": "text", "speaker_id": "matt", "section_id": "s5"}, {"start_sec": 1215, "zh": "这句不必说，你可以诚实一点。", "type": "text", "speaker_id": "swyx", "section_id": "s5"}, {"start_sec": 1217, "zh": "我没有撒谎。如果不是真的，我就不会这么说。我在 P-Stack 里注意到的是：很多我本来就有的想法，里面已经有对应的技能了。与其重新发明轮子、自己再写一套，我常常可以直接用 P-Stack。比如有一些原则，名字你得帮我纠正，因为我自己也用自动补全：有一条叫「攻击前提」（attack the premise），还有就是去想，这个模型是在打补丁，还是在思考问题背后的问题。", "type": "text", "speaker_id": "matt", "section_id": "s5"}, {"start_sec": 1253, "zh": "比如说，我希望智能体更务实一些，写代码时我就经常用这些。在此之外，我常常在做视频，那部分我有自己的技能。我很看重的一件事，是我在 Vercel Ship 做过的一场演讲——也向 Vercel Ship 团队打个招呼——讲的是如何把 Slack 的界面反求成 React，好用来拍 Slack 的视频。做法是：给一个 Cursor 云端智能体一台开发机，把 Slack 跑起来，再引导出一套用于提取界面的技能。先和能把这件事做成功的智能体把过程走通，然后——这是劳伦的一个重要想法——如果智能体已经能做一次，怎样再往上抽象一层，让它对任意界面都能重复这个过程？", "type": "text", "speaker_id": "matt", "section_id": "s5"}, {"start_sec": 1293, "zh": "就这样，我会逐渐积累起一个技能库。劳伦也说过，每一代模型到来时，你就要把它们拆掉或删掉，因为技能一多就会过时，你不过是在把各种杂七杂八的东西灌进上下文。也要为 P-Stack 的「保护上下文」打个招呼。她在笑，因为这些技能我是真的读过。你必须非常清楚一条技能里进了什么，确保它不是烂内容，并且能得到好的输出。", "type": "text", "speaker_id": "matt", "section_id": "s5"}, {"start_sec": 1323, "zh": "其实不太为人所知的是，一个人应该拥有的技能数量，是有一个实践上限的。", "type": "text", "speaker_id": "lauren", "section_id": "s6"}, {"start_sec": 1328, "zh": "因为技能一多，它们就会瓜分上下文，甚至会细到描述这一层。于是你的描述会在莫名其妙的地方被截断。不知道大家是不是都知道这一点。", "type": "text", "speaker_id": "lauren", "section_id": "s6"}, {"start_sec": 1341, "zh": "技能是怎么工作的？其实就是名称和描述会进入上下文。", "type": "text", "speaker_id": "swyx", "section_id": "s6"}, {"start_sec": 1347, "zh": "对，在文件里。所以如果你的技能名称和描述写得很糟糕，就会彻底误导你的智能体。", "type": "text", "speaker_id": "lauren", "section_id": "s6"}, {"start_sec": 1353, "zh": "还有一种有点「幽灵般的超距作用」：它们并不是隔离的，另一条技能的存在，可能会影响你这条技能。", "type": "text", "speaker_id": "swyx", "section_id": "s6"}, {"start_sec": 1361, "zh": "很有意思。如果开始溢出上下文窗口——而这是可能发生的——我认为实践中 100 个技能已经是绝对上限。不知道劳伦是不是也同意。", "type": "text", "speaker_id": "matt", "section_id": "s6"}, {"start_sec": 1374, "zh": "我完全同意。正因为如此，P-Stack 里所有技能实际上都有一个 front matter 字段，叫 disable model invocation（禁止模型自动调用）。", "type": "text", "speaker_id": "lauren", "section_id": "s6"}, {"start_sec": 1381, "zh": "大多数套件（harness），甚至可以说几乎全部，都会尊重这个字段。它的作用是告诉套件：不要把这条描述自动注入智能体的上下文窗口，也就是默认那一层。", "type": "text", "speaker_id": "lauren", "section_id": "s6"}, {"start_sec": 1395, "zh": "这点很值得知道。", "type": "text", "speaker_id": "swyx", "section_id": "s6"}, {"start_sec": 1395, "zh": "所以它更偏向按需启用。我很清楚这个问题：太多本不该出现在每段对话里的随机技能，会造成上下文污染。", "type": "text", "speaker_id": "lauren", "section_id": "s6"}, {"start_sec": 1408, "zh": "劳伦使用技能的方式，很多时候更像是一种宏：只有我真正有意识地调用时，才把它拉进来。而技能最初的设计，似乎更像是——", "type": "text", "speaker_id": "matt", "section_id": "s6"}, {"start_sec": 1420, "zh": "有点像始终在线的、短暂的环境音。", "type": "text", "speaker_id": "lauren", "section_id": "s6"}, {"start_sec": 1422, "zh": "对。很多东西通常你并不想那样。", "type": "text", "speaker_id": "swyx", "section_id": "s6"}, {"start_sec": 1426, "zh": "通常不想。另一件我尽量做的事，是把正文写得相对短，把材料放到资源（assets）和引用（references）里。因为我觉得很多第一版技能的正文动辄上万词，你会想：这东西到底在干什么？", "type": "text", "speaker_id": "lauren", "section_id": "s6"}, {"start_sec": 1440, "zh": "你们写技能时，会读到多深？整个创作过程是怎样的？我自己会做很多——", "type": "text", "speaker_id": "swyx", "section_id": "s6"}, {"start_sec": 1447, "zh": "马特读得比我多。", "type": "text", "speaker_id": "lauren", "section_id": "s6"}, {"start_sec": 1447, "zh": "我确实会读很多。", "type": "text", "speaker_id": "matt", "section_id": "s6"}, {"start_sec": 1450, "zh": "这对我来说还比较新。我常见的一端是：这件事我已经做过五六次了，翻以前的会话，看上下文，和我一起聊、一起打磨。另一端，微软研究院有 SkillOpt，用梯度下降去优化「怎样写技能才最优」，还有相关论文。两个极端都有：有人从没做过这件事，却一上来就想把它写成技能，这对有些人有效；也有人会测试、通读。马特，你是会把技能文件读完的。", "type": "text", "speaker_id": "swyx", "section_id": "s6"}, {"start_sec": 1485, "zh": "很高兴我开始有了这种名声：这家伙在那儿读技能。", "type": "text", "speaker_id": "matt", "section_id": "s6"}, {"start_sec": 1489, "zh": "他会看数据。这人真的读。", "type": "text", "speaker_id": "swyx", "section_id": "s6"}, {"start_sec": 1492, "zh": "不是，劳伦也读。劳伦读得比我还多，她非常博学。", "type": "text", "speaker_id": "matt", "section_id": "s6"}, {"start_sec": 1497, "zh": "你刚才说到很多很好的点。对我来说，P-Stack 里的很多技能，其实就是保存下来的提示词，它们主要为我节省——", "type": "text", "speaker_id": "lauren", "section_id": "s6"}, {"start_sec": 1515, "zh": "打字。那可是上万词的打字量。", "type": "text", "speaker_id": "swyx", "section_id": "s6"}, {"start_sec": 1517, "zh": "但刚开始的时候，它们更关于「怎么做」。那时智能体或模型还没有这么能干，你可能需要写更多步骤：先做这个，再跑这条命令，诸如此类。随着模型和能力变强，技能里需要写进去的东西可以大幅变瘦。不过还有一个差别：对人类好读的技能，并不一定意味着对智能体有更好的表现。", "type": "text", "speaker_id": "lauren", "section_id": "s6"}, {"start_sec": 1550, "zh": "所以，如果你是真正的技能重度用户，想用更客观的方式来用它们，就可以走进评测、消融实验这一类事情里，用那套术语去搞清楚：这条技能对你的智能体设置到底有没有带来差别。如果这是一条总会被用到的技能，也许值得做这些。但如果只是像马特剪视频的个人偏好那样、一条保存下来的提示词，只要结果是对的，就不必评测得那么深。", "type": "text", "speaker_id": "lauren", "section_id": "s6"}, {"start_sec": 1590, "zh": "以后应该给你看看我在做的一些——", "type": "text", "speaker_id": "matt", "section_id": "s6"}, {"start_sec": 1591, "zh": "剪视频的东西，已经有点旧了。", "type": "text", "speaker_id": "matt", "section_id": "s6"}, {"start_sec": 1591, "zh": "不过对 P-Stack，我自己的技能也是会做评测的。", "type": "text", "speaker_id": "lauren", "section_id": "s6"}, {"start_sec": 1595, "zh": "我通常的做法是：先开始做这条技能，也许是智能体在写，然后我会说，我们怎样验证这是一条成功的技能？我既要某种结果，也要某种效率，怎样把令牌降下来？接着我会把它交给 P-Stack：把这东西拿去，让它对自己更高效。", "type": "text", "speaker_id": "matt", "section_id": "s6"}, {"start_sec": 1615, "zh": "对。P-Stack 也有一套评测手册，它会和你一起建一份量规，然后用大模型当裁判去跑一些评测。它还会再找一个来自不同模型家族的裁判，和最初那个「父」裁判做交叉比较。因为我发现，模型往往偏爱来自自己家族的回答。", "type": "text", "speaker_id": "lauren", "section_id": "s6"}, {"start_sec": 1639, "zh": "所以如果你再配上一个更「对抗」的模型，就能得到偏差更小的结果。", "type": "text", "speaker_id": "lauren", "section_id": "s6"}, {"start_sec": 1646, "zh": "会调用其他模型的技能，我觉得其实被低估了，即便是像「委员会」（council）这种已经比较流行的技能。那里面有很多很酷的东西。我自己其实也在想：如果有下一代技能，附带的东西更多、主张更明确，那会是什么样子？", "type": "text", "speaker_id": "swyx", "section_id": "s6"}, {"start_sec": 1669, "zh": "我还不知道。比如，我会把技能和代码一起发布。一部分只是可以复制、改写的示例代码，但有一部分也许本就应该是可运行的代码；还有一部分也许应该是调用日志，每次调用一条技能，技能就自己把日志存下来。", "type": "text", "speaker_id": "swyx", "section_id": "s6"}, {"start_sec": 1690, "zh": "这会有意思吗？我觉得这里还有更多可以做的，去改进记忆。", "type": "text", "speaker_id": "swyx", "section_id": "s6"}, {"start_sec": 1696, "zh": "对，因为我们中的一些人实际上是在把技能当记忆来用，而我不确定它是不是为这个用途设计得好。", "type": "text", "speaker_id": "lauren", "section_id": "s6"}, {"start_sec": 1705, "zh": "我同意。技能现在非常有用，但仍然是很基础的原语。", "type": "text", "speaker_id": "lauren", "section_id": "s6"}, {"start_sec": 1710, "zh": "很期待看到你和其他人接下来会做出什么。", "type": "text", "speaker_id": "swyx", "section_id": "s6"}, {"start_sec": 1713, "zh": "你有没有试过：你写了点东西，出了个缺陷，然后对技能说，请把这个我真实遇到过的缺陷记下来，以后千万不要再犯。结果你得到的只是一份缺陷清单。那其实是一条很坏的技能。", "type": "text", "speaker_id": "swyx", "section_id": "s6"}, {"start_sec": 1730, "zh": "完全同意。我觉得那是——", "type": "text", "speaker_id": "lauren", "section_id": "s6"}, {"start_sec": 1730, "zh": "过拟合。我把它叫做过拟合。", "type": "text", "speaker_id": "swyx", "section_id": "s6"}, {"start_sec": 1734, "zh": "可那些是模型的缺陷，我真的不希望它们再出现。下次做下一个项目时，我想调用那条技能，让这种事不再发生。", "type": "text", "speaker_id": "swyx", "section_id": "s6"}, {"start_sec": 1742, "zh": "这正好说到我设计和思考 P-Stack 时的一个重点。就像马特说的，里面有一批「原则类」技能，它们更像是把教训蒸馏成一条不可变的核心原则：怎样做一个好工程师。比如「攻击前提」：如果你在一个问题上反复撞墙，就应该开始质疑前提本身，质疑你想解决的那件事所处的情境，而不是假定自己原先的假设都成立，要回去真正攻击那些前提。", "type": "text", "speaker_id": "lauren", "section_id": "s6"}, {"start_sec": 1785, "zh": "这更上层，也不像刚才说的过拟合那样，去罗列那些已经发生过的非常具体的事故。你可以先从那些事故出发，但我会试着把它抽到更高的层次。我预期随着时间推移，P-Stack 会更多地解体成这些原则类技能，只教智能体「该怎样做」；也许到某个时候我可以直接把它们删掉，因为智能体默认就会这样做。", "type": "text", "speaker_id": "lauren", "section_id": "s6"}, {"start_sec": 1812, "zh": "所以我其实觉得，P-Stack 也许会是那个逐渐消失的插件：再过一年或两年，不再有 P-Stack，你直接用 Grok Bot 就行。", "type": "text", "speaker_id": "lauren", "section_id": "s6"}, {"start_sec": 1821, "zh": "我觉得这是人工智能工程师、或者说套件工程师——不管我们怎么称呼这份工作——一种很奇怪的职责：你做的，其实是那些还没被训练进模型的事情。", "type": "text", "speaker_id": "swyx", "section_id": "s7"}, {"start_sec": 1832, "zh": "对。", "type": "text", "speaker_id": "lauren", "section_id": "s7"}, {"start_sec": 1832, "zh": "因为如果它已经被训练进模型，你只需要一层很薄的东西，比如「用 P-Stack」，就结束了。但所有系统提示都只是在打补丁，所有技能也只是在打补丁，因为模型还做不到。", "type": "text", "speaker_id": "swyx", "section_id": "s7"}, {"start_sec": 1845, "zh": "同意。", "type": "text", "speaker_id": "lauren", "section_id": "s7"}, {"start_sec": 1845, "zh": "然后随着模型变好，你就把这些东西拿掉。", "type": "text", "speaker_id": "swyx", "section_id": "s7"}, {"start_sec": 1849, "zh": "某种程度上，也有把模型调教成擅长特定事情的问题。比如你们给 Grok Bot 发布了多人队友，这看起来不只是系统提示，也不只是技能。我让你们来解释，但我觉得很有意思：它不只是加入会议，还会从组织里的其他人那里学习。我创建的 Bot，会从同事在 Slack 里使用它的过程中学习。", "type": "text", "speaker_id": "swyx", "section_id": "s7"}, {"start_sec": 1876, "zh": "所以你可以用这种方式去做产品：一年后模型也许会很强，但它仍然需要一些引导，才能知道在这种和其他场景不同的环境里该如何表现。", "type": "text", "speaker_id": "swyx", "section_id": "s7"}, {"start_sec": 1891, "zh": "是的。我们有一位同事吉达亚（Jidaya）在人工智能工程师大会上做过一场关于套件的演讲，正好说到这一点。我觉得眼下套件还在一定程度上「托着」模型。也许再过六个月到一年，套件会越来越瘦。但我也认为，可能会有一些新体验、新产品、新想法，是权重里还没有捕捉到的，那时你可能仍然希望拥有一套定制的套件。", "type": "text", "speaker_id": "lauren", "section_id": "s7"}, {"start_sec": 1924, "zh": "所以这是一个非常有意思的领域。", "type": "text", "speaker_id": "lauren", "section_id": "s7"}, {"start_sec": 1927, "zh": "这也许是个很好的例子：Grok Bot 开始处理的这些多少有些奇特的知识工作、这些多人互动，以前到底被观测过多少？", "type": "text", "speaker_id": "swyx", "section_id": "s7"}, {"start_sec": 1940, "zh": "我不确定。不过，如果你相信通用智能，也相信「苦涩教训」（bitter lesson），那么到某个时候，模型会把知识学习或泛化到足以适应这些情境。", "type": "text", "speaker_id": "lauren", "section_id": "s7"}, {"start_sec": 1954, "zh": "对，在很大程度上它们已经差不多能做到。", "type": "text", "speaker_id": "swyx", "section_id": "s7"}, {"start_sec": 1956, "zh": "可作为用户，我有点被压得不堪重负，也很困惑。我在这边连让两个 Bot 互相说话并且还能保持连贯都快做不到。我们现在到底处在什么位置？", "type": "text", "speaker_id": "swyx", "section_id": "s7"}, {"start_sec": 1967, "zh": "也先向兰斯（Lance）打个招呼，那篇文章很棒。", "type": "text", "speaker_id": "swyx", "section_id": "s7"}, {"start_sec": 1970, "zh": "你有四个五个？还是十个、二十个？", "type": "text", "speaker_id": "swyx", "section_id": "s7"}, {"start_sec": 1976, "zh": "我的 Bot 吗？大概有十到十五个。", "type": "text", "speaker_id": "lauren", "section_id": "s7"}, {"start_sec": 1980, "zh": "它们都会互相说话，而且都是自主运行的？", "type": "text", "speaker_id": "swyx", "section_id": "s7"}, {"start_sec": 1983, "zh": "会的，它们会。它们有这样的智能体——", "type": "text", "speaker_id": "lauren", "section_id": "s7"}, {"start_sec": 1985, "zh": "我只是想先确认，这大概就是上限、就是你的「峰值」。也许其他人处在峰值的 50%。", "type": "text", "speaker_id": "swyx", "section_id": "s7"}, {"start_sec": 1993, "zh": "这也相当难，因为智能体，或者至少模型，目前其实不太理解身份。这很有意思。在多人场景里最容易把它们绊倒的一点，就是：现在是谁在说话？它们似乎也不太懂社交线索。比如说——", "type": "text", "speaker_id": "lauren", "section_id": "s7"}, {"start_sec": 2014, "zh": "假如我们的项目聊天里来了某位「大人物」，我们也许该更听产品负责人的，而不是听劳伦在那儿讲些无聊的话。它并不会像人那样捕捉到这些社交线索。所以在有些地方，也许还需要套件进来，帮助教会智能体这些事到底意味着什么。", "type": "text", "speaker_id": "lauren", "section_id": "s7"}, {"start_sec": 2041, "zh": "当然，随着时间推移，模型会越来越聪明，它们也许能把知识泛化，并以某种方式理解人类如何协作，那时我们就不需要那层套件了。但就目前而言，身份这一块确实比较棘手。我们也有过一些例子：因为每个 Grok Bot 都能被加进 Slack，我们的 Bot 也在彼此协作。比如我的 Bot 会去和伊恩（Ian）的 Bot 说话，我会说：你去跟伊恩的 Bot 把这件事搞清楚，然后回到我们这儿，带一个拉取请求来。我们就是以这种方式协作的。", "type": "text", "speaker_id": "lauren", "section_id": "s7"}, {"start_sec": 2077, "zh": "它现在的工作方式还行，可以更好。但我觉得这是未来的信号：Bot、智能体，会更像真正的同事，你会几乎把它们当成一个虚拟的人。我觉得我们还没完全到那一步，但再过六个月，你肯定会看到，我会开始更多地把我的 Bot 拟人化，会说「那边的 potato」之类的话，开始更把它们当一个人来想。", "type": "text", "speaker_id": "lauren", "section_id": "s7"}, {"start_sec": 2106, "zh": "这是一种很有意思的混合。我觉得仍有很多人是「单 Bot」派：这是我的行政助理，是我的那个人。你们会把健康的事、工作的事都放进去，然后你想把所有健康相关的事都设好，结果你的健身教练也开始写代码，只因为你做得到，而且它还能用。人们怎么用，挺有意思的。", "type": "text", "speaker_id": "swyx", "section_id": "s8"}, {"start_sec": 2127, "zh": "这其实是最接近通用人工智能的那种版本，对吧？某种交叉，让你对整个人生都有一个完整的视角。", "type": "text", "speaker_id": "lauren", "section_id": "s8"}, {"start_sec": 2133, "zh": "这很值得讨论：你是要一堆专家，还是只要一个管你人生的？如果可以拥有更多，你想要更多吗？你大概永远不会去管理一百个、一千个「你自己的员工」，但你到底需不需要更多？我觉得大家会看到什么适合自己。一个有趣的问题是：你们内部自用 Grok Bot 用得最深，同时也有数百万人在用。有没有什么有意思的、让你们感到惊讶的用法，是大家可以看一看、好让自己更大胆一些的？有什么特别突出的吗？", "type": "text", "speaker_id": "swyx", "section_id": "s8"}, {"start_sec": 2170, "zh": "因为我是工程师，我自己的 Grok Bot 用法当然非常偏工程。但最让我惊讶的是：我们刚开始做 Grok Bot 的时候，它对非工程师来说，简直像一个 iPhone 时刻。我们自己长期使用 Cursor，知道智能体编程的威力，也知道我自己那种把令牌用到极限的玩法。", "type": "text", "speaker_id": "lauren", "section_id": "s8"}, {"start_sec": 2200, "zh": "可我们做增长、做会计的同事，并没有同样的体验。当我们看到他们眼睛亮起来，就会发现——这不是在贬低任何人——要把自己每天做的工作翻译成自动化，其实非常难，这本身就是一种技能。而 Grok Bot 给了我们最自然的形态：你只要和一个智能体说话。对很多人来说，这是他们用过的第一个去做非编码工作的智能体。", "type": "text", "speaker_id": "lauren", "section_id": "s8"}, {"start_sec": 2235, "zh": "最让我高兴的就是这一点：我们真的在把人工智能，或者也可以说是 SI，带给更广泛的人，帮助他们的工作。人们开始看见，这些东西可以让生活更好，也可以让工作和生活都更好。", "type": "text", "speaker_id": "lauren", "section_id": "s8"}, {"start_sec": 2255, "zh": "我很喜欢这一点。我显然会和很多人交流，也特别喜欢非常具体、非常务实的用例。比如我会出去聊天，向马修·伯曼（Matthew Berman）打个招呼，他是我们节目和人工智能圈子里很好的朋友。他说：它会看我的邮件和我妻子的邮件，调整我们的日历，我们再也不用为孩子那种疯狂的学校时间表操心，也不用去啃学区发来的、特别难读的邮件。我觉得，这就是成年、成家之后会拖住生活的那些琐事，而它能把这些负担减轻。再比如，我有一次航班延误，机场还有车来接。大家可能都烦航班的例子，随便吧，不是说我多懂这些，但 Bot 会说：马特，你忘了改订那辆来接你的车，要是落地才发现，会非常麻烦。我很喜欢这类事，也觉得很惊人：外面那些普通人也在从 Grok Bot 里得到非常好的帮助，工程师同样如此。你如果去 X 上看，会越来越多地看到这种模式：工程师也把它当个人助手来用，更像一个编排器。他们会说，我在这些云端智能体里排好了技能，Grok Bot 负责把它们启动，或者做编排，从不同地方拉取上下文，再导向那些更重的套件。我们常说 Grok Bot 本身更像一个轻量套件。这种反差很有意思：有人用它管理家庭和生意。我最爱讲的一个故事是，我本地咖啡店的老板是非常重度的 Grok 用户，他用 Grok Bot 帮忙经营咖啡店，这太出色了。", "type": "text", "speaker_id": "matt", "section_id": "s8"}, {"start_sec": 2358, "zh": "与此同时，当我在 X 上看到很多我非常尊重的工程师也在用这个产品，这本身就是对劳伦和团队有多强的证明，因为他们认它。这是高质量的软件，如果它不能把事做成，工程师是不会用的。我知道，工程师如果觉得不好用、又没有时间，他们会去自己做一套。", "type": "text", "speaker_id": "matt", "section_id": "s8"}, {"start_sec": 2380, "zh": "顺着这个说，也想给克莱尔·沃（Claire Vo）打个招呼，她分享过一个很酷的 Bot 模板，叫 TradBot。不知道你有没有听过，它基本上在帮她管理家庭：会生成通讯，讲孩子们在学校的情况、谁该去日托接谁，诸如此类。我觉得，对世界上很多人来说，「智能体帮你处理生活和工作」这个概念还非常新。我们这些在人工智能工程师圈子里的人处在最前沿，已经把这些东西试得很深，走得很前；后面还有长长的一截人，并没有跟上智能体现在能做的最新进展。作为这个行业，我们欠自己一笔账，就是真的把人们带上来。因为人们对人工智能可能有很多误解。", "type": "text", "speaker_id": "lauren", "section_id": "s8"}, {"start_sec": 2440, "zh": "而当他们看见它真的能帮助自己的生活和工作，就会以更积极的眼光看待它，因为它确实在帮他们。", "type": "text", "speaker_id": "lauren", "section_id": "s8"}, {"start_sec": 2449, "zh": "非常可爱。我们稍后可以屏幕分享一下 TradBot。我们刚才忘了提：已经有一个市场，可以一键导入 Bot。它不是一个工作邮件分拣或财务应用，而是一个通用助手，生怕学校表格、账单和回复邀请被漏掉。所以值得打个招呼，希望有人去试试。", "type": "text", "speaker_id": "swyx", "section_id": "s8"}, {"start_sec": 2468, "zh": "对，我再补一句，因为这一点非常重要，也关系到我们怎么思考做产品。我觉得很多人把目光放在「我们正在把某个职业、某件事自动化掉」，但现实里，人工智能也可以只是帮你做那些没人想做的无聊事，让你把生活和体验往上提一层：把更多时间留给在乎的人，留给有创造性、有乐趣的事。没有人想去保存收据，再一张张分类，像会计那样逐张归类。可一个小企业主，肖恩，你大概有会计团队，或者有人替你做这些；而我可以让一个 Bot 在自己的小生意里做这件事。我请不起人，它却能提升我的生活质量，让我把精力放在工作上。", "type": "text", "speaker_id": "lauren", "section_id": "s8"}, {"start_sec": 2515, "zh": "我还得检查「我的人类」做的工作，因为人也会出错。然后我就想：好吧，那我得在每个其他人身边再跑一个智能体。", "type": "text", "speaker_id": "swyx", "section_id": "s8"}, {"start_sec": 2523, "zh": "所以我想说的是：如果你能做出一个让人愉快的产品，帮助人们把生活变得轻松一点，或者把更多时间留给家人，这就已经很有分量。", "type": "text", "speaker_id": "lauren", "section_id": "s8"}, {"start_sec": 2533, "zh": "我们也该给 Dr. EggBot 打个招呼，它目前在 Bot 市场上排第一。", "type": "text", "speaker_id": "swyx", "section_id": "s8"}, {"start_sec": 2538, "zh": "我用的就是排第一的 Dr. EggBot，然后是 TinkaBot，也是很棒的 Bot。TinkaBot 能把任意应用程序接口包一层，变成工具、变成模型上下文协议（MCP），其实是变成插件。", "type": "text", "speaker_id": "matt", "section_id": "s8"}, {"start_sec": 2547, "zh": "所以每当我想做自定义插件，就会对 TinkaBot 说：去看看 Typefully，给我做一个可以给我的 Bot 用的小插件。", "type": "text", "speaker_id": "matt", "section_id": "s8"}, {"start_sec": 2556, "zh": "顺便说一句，这两个都是劳伦的 Bot。", "type": "text", "speaker_id": "swyx", "section_id": "s8"}, {"start_sec": 2556, "zh": "我就是在打广告。我跟着劳伦转，告诉所有人我是怎么用她这些东西的。", "type": "text", "speaker_id": "matt", "section_id": "s8"}, {"start_sec": 2563, "zh": "不，也有很多人做出了很棒的精选 Bot。向莱尼（Lenny）、Overheard、精选 Bot 埃里克（Eric）、IAMBot 打个招呼。", "type": "text", "speaker_id": "swyx", "section_id": "s8"}, {"start_sec": 2570, "zh": "有意思的是，这些 Bot 的成功，甚至超过了 OpenAI 当年的自定义 GPT。还记得他们刚推出自定义 GPT 的时候，大家也在把那些东西发布出去。", "type": "text", "speaker_id": "swyx", "section_id": "s8"}, {"start_sec": 2581, "zh": "插件也是。", "type": "text", "speaker_id": "lauren", "section_id": "s8"}, {"start_sec": 2581, "zh": "看着这件事这些年演化，真的很有意思。这条「做个人智能体」的路大概已经走到第三四年，现在才真正开始发生。我很想知道，其中有多少是产品本身，有多少只是在等模型变好。这显然很难讲清楚。", "type": "text", "speaker_id": "swyx", "section_id": "s8"}, {"start_sec": 2600, "zh": "我觉得是两者的混合。把想法做得太超前，完全可能发生：技术还没到，甚至人们想怎么用这个东西的心态也不同。对 Grok Bot 来说，我们也许只是时机很好，而且我们一直在做的很多事是互补的。Cursor 已经做了很长时间的云端智能体，我们在那套基础设施上花了很多时间；做 Grok Bot 时，很多能力是可以建立在已有基础之上的。比如每个 Bot 都有自己的电脑、自己的虚拟机，而不只是住在你的电脑里。一旦 Bot 拥有自己的电脑，它才开始更像一个同事，像一个有自己东西的人。", "type": "text", "speaker_id": "lauren", "section_id": "s9"}, {"start_sec": 2653, "zh": "也向在我们之前尝试过不同想法的人致敬。时机确实很重要。", "type": "text", "speaker_id": "lauren", "section_id": "s9"}, {"start_sec": 2666, "zh": "这是一个很热的领域，也许是个有点辣的问题：还有一些其他玩家，有没有什么默认该提到的？比如本能（Instinct）、缪斯（Muse）、点点（Dots）、克劳德二重唱（Claude Duet），每家都有自己的版本。有没有想致敬的，或想对其他产品做的评论？", "type": "text", "speaker_id": "swyx", "section_id": "s9"}, {"start_sec": 2685, "zh": "我只想说，你刚才列出来的那些，并不是同一类产品。你如果看 Grok Bot 是什么、它能做什么，我愿意讲事实：Grok Bot 拥有一台电脑，它是一个能访问虚拟机的智能体，因此能用终端、浏览器，以及你在 Linux 虚拟机上会有的那些东西。如果你让它安装兼容 Linux 的软件，它也做得到。它还是 Cursor 生态的一部分，所以任何 Cursor 插件同时也是 Grok Bot 插件，知道这一点的人还不够多。它在各个平台上都有应用。我强调这些，是因为并非所有那些产品都在做同一件事。而 Grok Bot 可以加入会议，在会里主动做事，在会外也主动做事，并且直接接入 Slack。当你想到什么是始终在线、跑在云端的主动人工智能队友时，我觉得这是我们今天最接近的东西。我们发版非常快，我每周都在做这些视频，几乎每天、每周都在想：我怎么才能把这么多功能记下来，好在镜头前讲？所以在我心里，这就是它的差异所在。", "type": "text", "speaker_id": "matt", "section_id": "s9"}, {"start_sec": 2751, "zh": "说得很有底气。能看到这种热情是好事。我很想听一点幕后，然后我们也可以把讨论从 Grok Bot 再推开一些，因为刚才已经聚焦很多了。你们内部有什么样的分歧？能不能带我们看看设计和产品过程的幕后？", "type": "text", "speaker_id": "swyx", "section_id": "s10"}, {"start_sec": 2773, "zh": "太多了。我们不断会有——团队里有很多人对产品和用户体验非常有热情，很大程度是因为我们如此深度地内部自用自己的工具，基本上只通过 Grok Bot 工作。于是大家会对自己的偏好、对喜欢的工作方式，形成非常强、但持有得并不僵硬的意见。关于某些东西究竟该怎么运作，我们经常会有非常有成效、也非常健康的争论。", "type": "text", "speaker_id": "lauren", "section_id": "s10"}, {"start_sec": 2802, "zh": "比如一个早期就很常见的争论：我们到底该在 Grok Bot 里做一套定制的、专门的界面，还是让它更智能体化？我觉得我们大概已经找到了一个不错的平衡。但即便到今天，如果你去比较 Grok Bot 各个应用里的界面功能和刚发布时相比，其实找不出太大差别。", "type": "text", "speaker_id": "lauren", "section_id": "s10"}, {"start_sec": 2829, "zh": "还是同一种风格的界面。我们没有给它堆上大量按钮，也没有让各种模型和对话框到处弹出来。所以这是一个不断演化的产品愿景，我们一直在互相讨论希望产品往哪走。你有时就是会进入那种健康的分歧，讨论产品该去向何处。很多时候出发点都很好，是想做出最好的体验。同时我们也必须记住那个张力：你可以为它做一套专门的东西，也可以选择更深入地依靠模型能力，让模型替你做。", "type": "text", "speaker_id": "lauren", "section_id": "s10"}, {"start_sec": 2875, "zh": "我最喜欢这支团队的一点，就是每个人都非常听得进话。如果你说的是真的，大家就会听。非常求真、讲能力：所有人都听用户的，我们都在 X 上，都在回复评论，然后一起想怎样对用户最好。", "type": "text", "speaker_id": "matt", "section_id": "s10"}, {"start_sec": 2895, "zh": "我自己一直在构建一个「智能体实验室」的设想：Grok Bot 和 Cursor 团队，实际上是模型实验室——也就是训练模型的那些人——之上的一层智能体实验室。我有一种想法：每个人都该有自己的 Grok Bot 分叉。解决分歧的唯一办法，也许就是用我的分叉、用你的分叉，让不同分支跑一跑，看怎样行得通。", "type": "text", "speaker_id": "swyx", "section_id": "s10"}, {"start_sec": 2921, "zh": "这可能太混乱了，我也不确定。", "type": "text", "speaker_id": "swyx", "section_id": "s10"}, {"start_sec": 2924, "zh": "我们有某种类似的机制，因为我们大量使用功能开关。很多时候我会先自己做出来，谁也不告诉，把它放在开关后面，然后说：来试试这个实验，我把你们都选择加入，告诉我你们怎么想。他们会告诉我：我喜欢，或者我讨厌。这也是我们内部自用文化的一部分：我们实际上不会发布那些没有获得内部产品拟合的功能。", "type": "text", "speaker_id": "lauren", "section_id": "s10"}, {"start_sec": 2948, "zh": "所以即便我们有 11000 个拉取请求这种惊人的数字，也不是在发 11000 个功能。事实上我们还经常在下架东西。这又回到最初那件事：要有真正的产品愿景。就目前而言，这一点仍然无法被智能体取代。我们有很好的分工，有人负责 Grok Bot 的产品体验、设计，有很多出色的设计师和产品经理，工程这边也是。我觉得大家都有很大的灵活性和自主权。而且我会说，Grok Bot 的开发非常自下而上。就像我说的，我们有大量功能开关，在尝试不同想法，最终赢的是产品市场拟合，而不是任何一个人说「我想要这个功能」。关键就是那种内部的产品拟合。", "type": "text", "speaker_id": "lauren", "section_id": "s10"}, {"start_sec": 3004, "zh": "好，把镜头从你们此刻所在的位置再拉远一点。回看 2026 年的人工智能，你是什么感觉？这一年疯狂得不得了，发生了很多事。除了你们两人在事业上都很顺利之外，对整个图景怎么看？这个问题我完全开放，你们想到什么就说什么。", "type": "text", "speaker_id": "swyx", "section_id": "s11"}, {"start_sec": 3026, "zh": "我有一些看法。我这个人天生比较乐观，喜欢看到人最好的一面，这就是我的世界观。我的事业很大程度上是建立在把有趣的东西做出来、再分享给别人。而现在，我能做的事大约是一年前的一百倍，而且还在加速。于是我就会想，未来自己能做的事，以及——更重要的——那些我不必再做的事。理想中我再也不用打开邮箱，再也不用在日历上安排会议，再也不用报账、做预算，或任何这类「成年事务」。", "type": "text", "speaker_id": "matt", "section_id": "s11"}, {"start_sec": 3064, "zh": "理想中，其中大部分都可以交给人工智能，我就可以把时间用来做视频、去徒步、和同事一起做有意思的工作。这让我觉得非常兴奋。也能看到像 Grok Bot 这样、我以前不知道自己需要的产品出现，然后现在变成：这东西要是一周不能用，我就完了。", "type": "text", "speaker_id": "matt", "section_id": "s11"}, {"start_sec": 3081, "zh": "我们适应这类东西的速度也很好笑：一旦你拥有了，就会觉得没有它活不了。写代码的人工智能只是其中一个例子。", "type": "text", "speaker_id": "swyx", "section_id": "s11"}, {"start_sec": 3087, "zh": "是啊，我们以前都能做那些事，现在却觉得自己几乎不会写代码了。", "type": "text", "speaker_id": "matt", "section_id": "s11"}, {"start_sec": 3092, "zh": "真的是这样。我不想说太多，只想讲一点：肖恩刚才也提到了视频。以前我既没有时间也没有资源，即便请剪辑，要把一个设想做出来也要等很久。现在呢，凡是我能想到的，几乎都能做成视频。这太疯狂了。对一个喜欢创造的人、对想借助这些工具的艺术家或创作者来说，这真的非常令人兴奋。所以我很兴奋，也很乐观，非常期待接下来会发生什么。", "type": "text", "speaker_id": "matt", "section_id": "s11"}, {"start_sec": 3125, "zh": "我也想说，获取人类注意力正变得越来越难，因为所有人的质量基线都在往上走。", "type": "text", "speaker_id": "swyx", "section_id": "s11"}, {"start_sec": 3131, "zh": "当然也存在某种「烂内容」，但你仍然非常需要自己的技能和内容创作能力，因为你还是得从其他所有人正在生产的东西里冒出来。", "type": "text", "speaker_id": "swyx", "section_id": "s11"}, {"start_sec": 3143, "zh": "反直觉的是，我表现最好的一些内容，保真度反而是最低的。就是我在街上走，然后再叠一些剪辑，但人们总说：它看起来不像过度制作。", "type": "text", "speaker_id": "matt", "section_id": "s11"}, {"start_sec": 3155, "zh": "人们对什么会变很难讲，但内容更多了，发布的人更多了，而人们的注意力仍然很短，尤其是在被更多东西淹没的时候。", "type": "text", "speaker_id": "swyx", "section_id": "s11"}, {"start_sec": 3166, "zh": "劳伦，你在期待什么？你现在是什么感觉，最期待的是什么？", "type": "text", "speaker_id": "swyx", "section_id": "s11"}, {"start_sec": 3172, "zh": "我心里有很多感受。2026 年对我个人来说当然非常兴奋。年初的时候我感觉非常倦怠，现在却重新充满电，对自己做的工作感到兴奋，这对我当然非常好。但我也有一部分担忧，就是我前面说过的：我们这些处在人工智能工程领域的人，在思考和运用智能体或聊天机器人的方式上，已经比大多数人走得非常靠前。", "type": "text", "speaker_id": "lauren", "section_id": "s11"}, {"start_sec": 3207, "zh": "做 Grok Bot 和其他产品时，我感到一种责任：要有共情，不要忘了其他人。这也是我想继续做的事。即便我尝试发出去的很多内容，也是想把事情讲明白。人们太容易陷入「人工智能将改变一切」、把它当成能解决所有问题的神奇新事物。我喜欢给它配上更多实用主义，也思考怎样把人们带上这段旅程，让他们不要被这项技术吓到，而是希望他们能看见：它可以非常正向，可以帮助我们作为人、作为文明，去真正做那些我们享受的事。这又回到我自己的故事：曾经觉得倦怠，而现在更有乐趣了，我觉得自己正在做最好的工作。我希望每个人都能有这种感觉，觉得自己可以做成最好的工作。", "type": "text", "speaker_id": "lauren", "section_id": "s11"}, {"start_sec": 3273, "zh": "这个说法非常好。", "type": "text", "speaker_id": "swyx", "section_id": "s11"}, {"start_sec": 3275, "zh": "这就是我今年和明年的个人目标：继续这样做，并分享这个信息。如果人们会听你说话，那你就应该自己去试这些东西，并形成自己的判断。如果不去真正把令牌用到极限、把这些东西试起来，是很难形成那种判断的。如果我没有做过那么多「刷令牌」，也不会建立起现在这些看法。", "type": "text", "speaker_id": "lauren", "section_id": "s11"}, {"start_sec": 3296, "zh": "怎样才算现在已经走得太远，让你会觉得：不对，你显然错了？比如有些人会把线画在把大模型人格化上，把它们当成真人，关心模型福利，关心它们的感受。", "type": "text", "speaker_id": "swyx", "section_id": "s11"}, {"start_sec": 3312, "zh": "一旦开始深入谈论机器意识。", "type": "text", "speaker_id": "swyx", "section_id": "s11"}, {"start_sec": 3316, "zh": "这是一种版本。另一种版本是：好，你这周已经花了 1000 亿个令牌，你到底交付了什么？", "type": "text", "speaker_id": "swyx", "section_id": "s11"}, {"start_sec": 3323, "zh": "然后答不上来，对吧。关于意识那条，我不确定。我不想自信满满地断言一种或另一种，因为谁知道呢，它会怎么演化我并不清楚，所以我想把判断留到以后。至于令牌用量，我同意。人们会掉进我所说的「生产力表演」：我在搭我的工厂，会很酷，做这件事会触发那件事。可接下来问题就来了：这些令牌到底花到哪儿去了？", "type": "text", "speaker_id": "lauren", "section_id": "s11"}, {"start_sec": 3369, "zh": "「我把工厂建好了，真漂亮。」", "type": "text", "speaker_id": "swyx", "section_id": "s11"}, {"start_sec": 3371, "zh": "工厂建好了，可工厂什么也不生产。", "type": "text", "speaker_id": "swyx", "section_id": "s11"}, {"start_sec": 3374, "zh": "这就是生产力陷阱，对吧？我有 Notion、有 Heptabase，还有所有这些，你在管理自己的生产力，却没在做任何事。你到底做成了什么？你用一周时间做了一个很棒的系统。", "type": "text", "speaker_id": "swyx", "section_id": "s11"}, {"start_sec": 3385, "zh": "这和 Grok Bot 的理念贴得很近：它某种意义上很简单，非常以聊天为先，也许正好处在那条钟形曲线的中间。你的目标是什么？你打算做的事，做成了吗？如果你的目标是把东西发出去，却一直没在发，把时间都花在配置自己的环境上，那这就是在糟蹋钱——而令牌就是钱。", "type": "text", "speaker_id": "lauren", "section_id": "s11"}, {"start_sec": 3407, "zh": "我觉得这也是钟形曲线的一种：你先全力冲出去，然后再回来。走过一遍之后会发现，其实苹果备忘录（Apple Notes）就够用了。", "type": "text", "speaker_id": "swyx", "section_id": "s11"}, {"start_sec": 3417, "zh": "我可以第一个承认，我在所有这些事情上都浪费过时间和金钱。", "type": "text", "speaker_id": "matt", "section_id": "s11"}, {"start_sec": 3420, "zh": "我也浪费过，肯定浪费过。", "type": "text", "speaker_id": "lauren", "section_id": "s11"}, {"start_sec": 3423, "zh": "正因为你浪费过，你才有依据去说：实际上有这一部分，后来证明并不是浪费。", "type": "text", "speaker_id": "matt", "section_id": "s11"}, {"start_sec": 3431, "zh": "一次学习。", "type": "text", "speaker_id": "swyx", "section_id": "s11"}, {"start_sec": 3433, "zh": "对，你可以把它叫做学习。", "type": "text", "speaker_id": "matt", "section_id": "s11"}, {"start_sec": 3435, "zh": "我们就是把这叫做学习，是某种经验教训。即便你最后未必把它用进自己的工作流，也许两个月后，你会因为那段经历而受到启发。", "type": "text", "speaker_id": "lauren", "section_id": "s11"}, {"start_sec": 3446, "zh": "我觉得，我做的这件事有一个危险：我们是一台热度机器，有时会觉得有点不负责任。", "type": "text", "speaker_id": "swyx", "section_id": "s11"}, {"start_sec": 3453, "zh": "也可以这样看：即便在人工智能出现之前，我也做过很多东西，后来删掉再重建，那并不是在浪费时间，我是在学习做这些事的正确方法。有了人工智能之后，同样有很多我做过、却不再使用、后来又重建或改写的东西，生产力工具也是如此。所以从那个角度看，分野也许在于：你有没有从中学习，并根据输入去改变自己的行为，从而得到不同的输出。如果有，那就是一次学习经历。", "type": "text", "speaker_id": "matt", "section_id": "s11"}, {"start_sec": 3482, "zh": "对。我觉得这和代码重写是同一类平行现象。", "type": "text", "speaker_id": "lauren", "section_id": "s11"}, {"start_sec": 3487, "zh": "人们常说：我从 PHP 转到了 Rust，然后就会称赞，因为有了 Rust 我们才能做到这些，快了这么多。但实际上那往往不是一对一的移植，你还把做第一个东西时得到的教训，带进了略有不同的第二个东西里。所以并不是说第一个东西毫无价值，也不是说第二个东西在所有方面都更优越。", "type": "text", "speaker_id": "lauren", "section_id": "s11"}, {"start_sec": 3511, "zh": "如果一上来就用 Rust 做，相信我，结果会差得多。", "type": "text", "speaker_id": "swyx", "section_id": "s11"}, {"start_sec": 3515, "zh": "是啊，如果当初就用手写 Rust，也许会更糟，你会搬起石头砸自己的脚。", "type": "text", "speaker_id": "lauren", "section_id": "s11"}, {"start_sec": 3519, "zh": "不过现在也没关系了，对吧？人们会说：把这个做了，用 Rust 做，就用 Rust 吧，我觉得会更快。", "type": "text", "speaker_id": "swyx", "section_id": "s11"}, {"start_sec": 3525, "zh": "为了情节。就为了情节做吧。", "type": "text", "speaker_id": "matt", "section_id": "s11"}, {"start_sec": 3527, "zh": "对。我确实会想一个问题：会不会有东西取代 GitHub？我觉得这些天来，语言的选择已经没那么重要了。当然，把提示词转换成可执行物仍然会消耗大量令牌。但这是我会思考的事。", "type": "text", "speaker_id": "lauren", "section_id": "s11"}, {"start_sec": 3544, "zh": "这就引出一个问题。我本来打算在这里结束，但还是得问：如果要重写 Grok Bot，带着你们全部的教训，你们会做得有什么不同？", "type": "text", "speaker_id": "swyx", "section_id": "s11"}, {"start_sec": 3556, "zh": "我们会怎样重写？我不知道。诚实的答案并不是在回避：我们其实一直在重写。我们不断在重新发明 Grok Bot，不断在思考和演化这个产品。我们一直在想，怎样做出最好的体验，怎样对「苦涩教训」和通用人工智能保持敏感，而不去造出六个月后就会过时的东西。", "type": "text", "speaker_id": "lauren", "section_id": "s11"}, {"start_sec": 3582, "zh": "从那个角度看，你几乎必须不断重新发明它，否则你做出来的就会是给六个月前准备的工具，而不是给六个月后准备的。那样就是在亏待我们的用户和客户。所以这份工作的本质就是：必须不断重新思考，一切将如何改变。", "type": "text", "speaker_id": "lauren", "section_id": "s11"}, {"start_sec": 3608, "zh": "某种程度上你必须这样做。好的套件工程，本身就针对模型今天所处的局限。而正如我们所看到的，模型变好之后，你就可以撤掉一些护栏，或至少改掉其中一部分。", "type": "text", "speaker_id": "matt", "section_id": "s11"}, {"start_sec": 3622, "zh": "很好。抱歉，你先说。", "type": "text", "speaker_id": "swyx", "section_id": "s11"}, {"start_sec": 3624, "zh": "我本来准备收束了，除非你们还有——", "type": "text", "speaker_id": "swyx", "section_id": "s11"}, {"start_sec": 3625, "zh": "我只想再补一句，不是在构建这一侧。我不断问自己的一件事是：我们怎样谈论这类产品，才能让它与人产生共鸣，哪怕是从来没用过人工智能的人。产品开发中越来越大的一部分，其实是分发和讲故事。我们在讲的故事是什么？在某些方面，这可能更重要，因为它反过来会塑造产品本身做什么。", "type": "text", "speaker_id": "matt", "section_id": "s11"}, {"start_sec": 3650, "zh": "对，因为你几乎可以把任何事情变成现实，所以故事更值得先讲对。", "type": "text", "speaker_id": "lauren", "section_id": "s11"}, {"start_sec": 3654, "zh": "在结束之前，收束的问题是：这是你们第一次上潜空间（Latent Space）。除了试用 Grok Bot，大家还能怎样帮助你们？对听众有什么想说的吗？", "type": "text", "speaker_id": "swyx", "section_id": "s12"}, {"start_sec": 3667, "zh": "我觉得使用 Grok Bot 就是很好的方式。我们也非常喜欢听到用户的反馈。其实你可以直接发给我们——我发现很多人并不知道——你其实可以让自己的 Bot 给我们送反馈。", "type": "text", "speaker_id": "lauren", "section_id": "s12"}, {"start_sec": 3680, "zh": "哦。所以这其实是一个隐藏——", "type": "text", "speaker_id": "swyx", "section_id": "s12"}, {"start_sec": 3682, "zh": "你要是发到 X 上，会有几千人看到。", "type": "text", "speaker_id": "swyx", "section_id": "s12"}, {"start_sec": 3686, "zh": "我希望把反馈直接送到工程师手里，而且——", "type": "text", "speaker_id": "lauren", "section_id": "s12"}, {"start_sec": 3689, "zh": "对。你那样做之后，它会真的给我们发一条消息，进到我们的 Slack 频道里，然后我们有一些 Bot 会把它接起来，真正去处理这些事。所以一定要让反馈继续过来。你们所有的反馈我们都听得到。支持我们最好的方式，就是使用 Grok Bot，在 X 上标记 Bot，把反馈给我们，并且要诚实：哪里不好就告诉我们，我们会努力改进。", "type": "text", "speaker_id": "lauren", "section_id": "s12"}, {"start_sec": 3718, "zh": "请诚实，请使用这个产品。我们想听到你们的声音，我们在听。我在 X 上，劳伦也在 X 上。我可能在 X 上待得有点多，但只要你回复我的内容，我都会看。", "type": "text", "speaker_id": "matt", "section_id": "s12"}, {"start_sec": 3726, "zh": "非常感谢。恭喜你们度过了如此出色的一年。你们也是很会讲故事的人，能看到这样的人才密度非常惊人。Cursor 以及现在的 SpaceX SI，板凳深度都非常强。能和这么出色的同事一起工作，一定很棒。也希望正在听的人可以申请，试着加入你们。", "type": "text", "speaker_id": "swyx", "section_id": "s12"}, {"start_sec": 3749, "zh": "是的。也祝贺今天发布的 Bot 1.0。", "type": "text", "speaker_id": "lauren", "section_id": "s12"}, {"start_sec": 3752, "zh": "对，1.0。大家都去试试吧。", "type": "text", "speaker_id": "matt", "section_id": "s12"}, {"start_sec": 3755, "zh": "太好了，谢谢。", "type": "text", "speaker_id": "swyx", "section_id": "s12"}, {"start_sec": 3755, "zh": "谢谢大家。", "type": "text", "speaker_id": "lauren", "section_id": "s12"}]}</script>
+<script>
+(function(){
+// Progressive enhancement only. Content is static HTML; every feature is isolated so one failure can't affect others.
+function safe(f){try{f()}catch(e){}}
+var doc=document,root=doc.documentElement,$=function(s){return doc.querySelector(s)},all=function(s){return Array.prototype.slice.call(doc.querySelectorAll(s))};
+function mq(q){try{return !!(window.matchMedia&&window.matchMedia(q).matches)}catch(e){return false}}
+var store={get:function(k){try{return window.localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{window.localStorage.setItem(k,v)}catch(e){}}};
+safe(function(){root.classList.add('js')});
+// theme
+safe(function(){
+ if(store.get('tp-theme')==='light')root.classList.add('light');
+ $('#theme').onclick=function(){var l=root.classList.toggle('light');store.set('tp-theme',l?'light':'dark')}});
+safe(function(){$('#spk').onchange=function(e){var v=e.target.value;
+ all('.turn').forEach(function(t){t.classList.toggle('hide',!!v&&t.getAttribute('data-spk')!==v)});all('.marker-line').forEach(function(a){a.classList.toggle('hide',!!v)})}});
+// progress, back-to-top
+safe(function(){p=$('#prog'),top=$('#top');
+ function onS(){safe(function(){var st=window.pageYOffset||root.scrollTop,mh=root.scrollHeight-window.innerHeight;p.style.width=(mh>0?st/mh*100:0)+'%';top.classList.toggle('on',st>600);})}
+ window.addEventListener('scroll',onS);onS();top.onclick=function(){try{window.scrollTo(0,0)}catch(e){}}});
+// search
+safe(function(){var M=doc.querySelector('.wrap'),marks=[],cur=-1,cnt=$('#cnt'),q=$('#q'),tm;
+ function clear(){marks.forEach(function(m){var t=doc.createTextNode(m.textContent),pa=m.parentNode;pa.replaceChild(t,m);pa.normalize()});marks=[];cur=-1}
+ function go(d){if(!marks.length)return;if(cur>=0)marks[cur].classList.remove('cur');cur=(cur+d+marks.length)%marks.length;var m=marks[cur];m.classList.add('cur');
+  try{m.scrollIntoView({block:'center'})}catch(e){m.scrollIntoView()}cnt.textContent=(cur+1)+'/'+marks.length}
+ function run(){safe(function(){clear();var s=q.value.trim();if(!s){cnt.textContent='';return}
+  var sl=s.toLowerCase(),w=doc.createTreeWalker(M,NodeFilter.SHOW_TEXT,null,false),ns=[];while(w.nextNode())ns.push(w.currentNode);
+  ns.forEach(function(n){var t=n.nodeValue,tl=t.toLowerCase(),i=tl.indexOf(sl);if(i<0)return;var fr=doc.createDocumentFragment(),j=0;
+   while(i>=0){fr.appendChild(doc.createTextNode(t.slice(j,i)));var m=doc.createElement('mark');m.textContent=t.slice(i,i+s.length);fr.appendChild(m);marks.push(m);j=i+s.length;i=tl.indexOf(sl,j)}
+   fr.appendChild(doc.createTextNode(t.slice(j)));n.parentNode.replaceChild(fr,n)});
+  cnt.textContent=marks.length?'':'无结果';go(1)})}
+ q.oninput=function(){clearTimeout(tm);tm=setTimeout(run,200)};
+ q.onkeydown=function(e){if(e.key==='Enter')go(e.shiftKey?-1:1)};$('#next').onclick=function(){go(1)};$('#prev').onclick=function(){go(-1)}});
+})();
+</script></body></html>

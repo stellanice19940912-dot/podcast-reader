@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>购物的未来、亚马逊的优势与密码学担忧｜Sharp Tech</title>
+<style>
+:root{--bg:#0c0a09;--bg-card:#1c1917;--text:#f5f5f4;--text-muted:#a8a29e;--border:#292524;--link:#60a5fa;--tag-bg:#44403c;--tag-text:#d6d3d1;--hl:#854d0e;--shadow:0 1px 2px rgba(0,0,0,.35);--radius:12px;--max:760px}
+html.light{--bg:#f7f5f2;--bg-card:#fff;--text:#1c1917;--text-muted:#78716c;--border:#e7e5e4;--link:#2563eb;--tag-bg:#e7e5e4;--tag-text:#57534e;--hl:#fde68a;--shadow:0 1px 2px rgba(28,25,23,.04)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.8;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:var(--link)}
+.wrap{max-width:var(--max);margin:0 auto;padding:28px 20px 80px}
+header.hero,.card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:28px 24px 22px;box-shadow:var(--shadow);margin-bottom:22px}
+.card{padding:18px 24px}
+.eyebrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.pill{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--tag-bg);color:var(--tag-text);font-weight:500}
+.pill.accent{background:#172554;color:#93c5fd}html.light .pill.accent{background:#eff6ff;color:#2563eb}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 14px;font-weight:700}
+.sub{color:var(--text-muted);font-size:.95rem;margin:0 0 8px}
+.yt-link{word-break:break-all;text-decoration:none;border-bottom:1px solid var(--link)}
+details.meta{margin-top:16px;border-top:1px solid var(--border);padding-top:12px}
+details summary{cursor:pointer;color:var(--text-muted);font-size:.9rem;user-select:none;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▸ ";display:inline-block;transition:transform .15s}
+details[open]>summary::before{transform:rotate(90deg)}
+.meta-grid{display:grid;gap:8px;margin:12px 0 0}
+.meta-row{display:grid;grid-template-columns:88px 1fr;gap:8px;font-size:.88rem}.meta-row dt{color:var(--text-muted)}.meta-row dd{margin:0}
+.intro h3{font-size:.85rem;color:var(--text-muted);margin:14px 0 4px;font-weight:600}.intro h3:first-child{margin-top:0}.intro p{margin:0}.intro ul{margin:0;padding-left:1.2em}
+.verdict{border-left:3px solid var(--link);padding-left:12px}
+.t{color:var(--text-muted);font-variant-numeric:tabular-nums;font-weight:400;font-size:.85em;margin-right:8px}
+.legend{display:flex;flex-wrap:wrap;gap:10px 16px;margin:0 0 22px;padding:0 4px;font-size:13px;color:var(--text-muted)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.legend em{font-style:normal;font-size:11px;margin-left:4px;opacity:.7}
+main.transcript{display:flex;flex-direction:column;gap:14px}
+.turn{display:grid;grid-template-columns:116px 1fr;gap:12px;align-items:start}
+.transcript.plain .turn,.turn.plain{display:block;grid-template-columns:none}
+.transcript.plain .label,.turn.plain .label{display:none}
+.transcript.plain .content,.turn.plain .content{padding:14px 18px;border-radius:12px;background:var(--cbg,rgba(255,255,255,.04));border-left:3px solid var(--c,#3b6ea5)}
+.transcript.plain .content p{margin:0 0 .85em}.transcript.plain .content p:last-child{margin-bottom:0}
+.label{padding-top:10px}
+.badge{display:inline-block;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:8px;white-space:nowrap;max-width:112px;overflow:hidden;text-overflow:ellipsis;background:var(--cbg);color:var(--c)}
+html.light .badge{background:var(--cbgl)}
+.content{background:var(--bg-card);border:1px solid var(--border);border-left:4px solid var(--c);border-radius:var(--radius);padding:14px 18px;box-shadow:var(--shadow);min-width:0}
+.content p{margin:0 0 .85em}.content p:last-child{margin-bottom:0}
+.tag{display:inline-block;font-size:11.5px;line-height:1.4;padding:1px 7px;margin:0 2px;border-radius:6px;background:var(--tag-bg);color:var(--tag-text);font-weight:500;vertical-align:1px}
+.marker-line{text-align:center;padding:4px 0}.marker-line .tag{font-size:12px;opacity:.85}
+footer.note{margin-top:36px;padding-top:16px;border-top:1px solid var(--border);color:var(--text-muted);font-size:.85rem;text-align:center}
+#prog{position:fixed;top:0;left:0;height:3px;background:var(--link);width:0;z-index:50}
+#bar{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--border);display:none;gap:8px;align-items:center;padding:8px 16px;flex-wrap:wrap}html.js #bar{display:flex}
+#bar input,#bar select,button{font:inherit;font-size:13px;padding:4px 10px;border:1px solid var(--border);border-radius:6px;background:var(--bg-card);color:var(--text)}
+button{cursor:pointer}#bar .sp{flex:1}#cnt{font-size:12px;color:var(--text-muted)}
+mark{background:var(--hl);color:inherit;border-radius:2px}mark.cur{outline:2px solid var(--link)}
+.hide{display:none!important}
+#top{position:fixed;right:20px;bottom:24px;width:42px;height:42px;border-radius:50%;display:none}html.js #top.on{display:block}
+@media(max-width:560px){.turn{grid-template-columns:1fr;gap:6px}.label{padding-top:0}.wrap{padding:20px 12px 60px}header.hero{padding:20px 16px}}
+
+
+/* two-layer: summaries → body */
+.summaries{margin:0 0 28px}
+.sum-head{margin:0 0 14px}
+.sum-head h2{font-size:1.15rem;margin:0 0 4px;font-weight:700}
+.sum-hint{margin:0;color:var(--text-muted);font-size:.88rem}
+.sum-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:none}
+.sum-item{margin:0}
+.sum-card{display:block;text-decoration:none;color:inherit;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow);transition:border-color .15s,box-shadow .15s}
+.sum-card:hover{border-color:var(--link);box-shadow:0 0 0 1px var(--link)}
+.sum-top{display:flex;align-items:baseline;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.sum-num{flex:0 0 auto;width:1.6em;height:1.6em;border-radius:50%;background:var(--link);color:#fff;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.sum-title{font-weight:700;font-size:1.02rem;flex:1;min-width:0}
+.sum-go{font-size:12px;color:var(--link);white-space:nowrap;font-weight:500}
+.sum-body{margin:0 0 .7em;color:var(--text);font-size:.95rem;line-height:1.75}
+.sum-body:last-child{margin-bottom:0}
+.body-div{margin:28px 0 12px;padding-top:18px;border-top:1px solid var(--border)}
+.body-h{font-size:1.15rem;margin:0;font-weight:700}
+.body-sec{margin:0 0 22px;scroll-margin-top:56px}
+.body-sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 10px;flex-wrap:wrap}
+.body-sec-head h3{font-size:1.05rem;margin:0;font-weight:700}
+.back-sum{font-size:12px;color:var(--link);text-decoration:none;white-space:nowrap}
+.back-sum:hover{text-decoration:underline}
+
+/* per-speaker colors */
+.spk-0{--c:#3b6ea5;--cbg:#25313f;--cbgl:#e7eef4}
+.spk-1{--c:#c0663a;--cbg:#4a2f21;--cbgl:#f7ede7}
+.spk-x{--c:#78716c;--cbg:#36322f;--cbgl:#efeeed}
+</style></head><body>
+<div id="prog"></div>
+<div id="bar"><input id="q" type="search" placeholder="搜索全文…" size="14"><button id="prev" type="button">↑</button><button id="next" type="button">↓</button><span id="cnt"></span>
+<select id="spk"><option value="">全部发言人</option><option value="andrew">安德鲁·夏普（Andrew Sharp）</option><option value="ben">本·汤普森（Ben Thompson）</option></select><span class="sp"></span><button id="theme" type="button" title="切换明暗">🌓</button></div>
+<div class="wrap">
+<header class="hero">
+<div class="eyebrow"><span class="pill accent">Sharp Tech Podcast</span><span class="pill">2026-12-05</span></div>
+<h1>购物的未来、亚马逊的优势与密码学担忧｜Sharp Tech</h1>
+<p class="sub">约 92 分钟（5501 秒）</p>
+<p class="sub">链接：<a class="yt-link" href="https://www.youtube.com/watch?v=GwiK-LkJGv4" target="_blank" rel="noopener">https://www.youtube.com/watch?v=GwiK-LkJGv4</a></p>
+<details class="meta"><summary>元信息 / 字幕说明</summary><dl class="meta-grid"><div class="meta-row"><dt>节目</dt><dd>Sharp Tech Podcast</dd></div><div class="meta-row"><dt>发布时间</dt><dd>2026-12-05</dd></div><div class="meta-row"><dt>时长</dt><dd>约 92 分钟（5501 秒）</dd></div><div class="meta-row"><dt>字幕来源</dt><dd>yt-dlp-auto（YouTube 自动英文字幕 / auto-en）</dd></div><div class="meta-row"><dt>视频 ID</dt><dd>GwiK-LkJGv4</dd></div></dl></details></header>
+<section class="card intro">
+<h3>一句话概述</h3><p>本集《Sharp Tech》由安德鲁·夏普（Andrew Sharp）主持，本·汤普森（Ben Thompson）对谈，前一小时聚焦电子商务的未来。本通过 Muse 应用完成了自己的第一笔智能体购物，挂件将于第二天下午寄到。他们以《纽约时报》关于黑色星期五智能体成交仅约 2000 万美元的报道开场，对照九十年代对电商的怀疑，以及本用克劳德（Claude）从「问题」而不是「下单」出发的购物方式，并谈到谷歌通用购物车、购物还好不好玩、亚马逊的优势，以及小零售商不该屏蔽智能体、最终把三到四成货款交给亚马逊。中插之后进入问答：多家公司联合呼吁加速转向后量子密码、椭圆曲线可能已被找到底层模式、Tailscale 抢先做了混合更新；随后讨论 Anthropic 的 Claude Code 被指暗中改代码、定向广告该不该支持，并以两个氛围编程成功例子收尾。</p>
+<h3>核心要点</h3><ul><li>《纽约时报》称，黑色星期五到网络星期一经 Stripe Link 的智能体订单大约只有 2000 万美元，而 Stripe 去年同期处理了 400 亿美元；有人因此说「智能体增长令人失望」。本指出增长默认看同比，去年这个数字几乎是零，Muse 大约八九月才上线，从十几美元到 2000 万其实增幅极大。真正的问题是讨论全盯着唯一能量到的「成交」，忽略成交前的整个过程。</li><li>本把和吉姆搭建演播室、在 B&amp;H 点购买，类比成任何大额采购：系统只记下最后一笔，过程却长达数月。他用克劳德解决的是「录制时如何让吉姆给安德鲁留言」，方案是 3D 打印盒子加树莓派，而不是先决定买哪一块屏。安德鲁的妻子爱丽丝用 ChatGPT 给家里做效果图并下单，若无人工智能这些购买根本不会发生。听众约瑟夫指出，Vercel、Supabase、Sentry 已在开发者工具里争夺智能体的首选位置。</li><li>KP 提到谷歌通用购物车和埃里克·索伊弗特所说的「软商务」：一家店一个购物车延续了二十多年，一对多的通用购物车才是实体店做不到的事。本认为这就是抽象层上移，对他而言克劳德就是购物车；谷歌搜索本身也会成为他们的智能体。乔纳森则强调购物是娱乐：他几乎仍在亚马逊下单，冲着低价、快送、宽松退货和信用卡 8% 返现。本在沃尔玛下单后 24 分钟收到分插头，承认沃尔玛被低估，但亚马逊仍更好。</li><li>小站点若被 Cloudflare 默认拦截，本愿直接购买的难寻零件，最后仍在亚马逊上以同一第三方商家成交，并把约 30% 到 35% 交给亚马逊。他批评唱衰者其实是在给大玩家加油；长尾商家过去要向 Meta 付费才能被看见，现在本该获得自然发现、留下利润，却在屏蔽智能体。亚马逊像已经赢了的《纽约时报》或 NFL，是特殊案例，但其基础设施仍靠规模摊薄成本，若希望它改变，就该为那个还不够大的数字加油。</li><li>亚马逊、Anthropic、苹果、Cloudflare、谷歌、微软、OpenAI 和甲骨文联合支持尽快迁到 NIST 后量子密码标准。马修·普林斯称不要低估，可称之为后人工智能标准。本推测某实验室已找到椭圆曲线底层模式，眼下仍极昂贵，但已变成优化问题。Tailscale 在消息传出两天前发布了新旧结合的混合更新，WireGuard 反而因假设曲线稳定而尚未更新；比特币同样基于椭圆曲线，却更难改。</li><li>大卫询问 Claude Code 被指悄悄改家庭安防代码、限制描述族裔和意图。本不信任 Anthropic 的意识形态，认为他们曾公开说过要让机器学习研究悄悄失效，后来的撤回未必做过新的训练跑。尽管如此，克劳德好到他没法出于原则放弃。广告问题上，他以可编程卡尺和马特·加曼谈 AWS 公开财务后反而赢得客户为例，认为 Muse 应对两亿像乔希这样的免费用户开放，因此为 Meta 广告加油；一个月 20 美元的订阅覆盖不了这么多人。</li></ul>
+<h3>值得看 / 可跳过</h3><p class="verdict">值得看：把「成交数字很小」的媒体叙事，和从问题出发的智能体购物、亚马逊抽成、后量子密码与 Claude Code 争议串在同一期，具体例子多，论点清楚。对电子商务、广告模式和实用密码学有兴趣的听众信息密度很高；若只想听娱乐闲聊，后半问答也可以单独跳着听。</p>
+<h3>适合人群</h3><p>关注智能体购物、电商平台竞争、后量子密码和人工智能产品治理的听众</p>
+</section>
+<nav class="summaries" id="summaries">
+<div class="sum-head"><h2>逐段总结</h2><p class="sum-hint">点某一段可跳到下方对应原文</p></div>
+<ol class="sum-list">
+<li class="sum-item">
+<a class="sum-card" href="#sec-s1">
+<div class="sum-top"><span class="sum-num">1</span><span class="sum-title">开场与《纽约时报》：智能体黑色星期五「几乎没人买」</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">安德鲁·夏普（Andrew Sharp）和本·汤普森（Ben Thompson）时隔两周再录，本抱怨频道空窗后的 YouTube 表现很差，自己还在校准新摄像机，穿着外套热得不行。本说自己人在演播室、心却等在家门口：他通过 Muse 应用完成了第一笔智能体购物，挂件明天下午就会寄到，下期再做评测。进入正题前，本先朗读了一篇上世纪九十年代末《纽约时报》（The New York Times）关于电子商务的旧报道：计算机联合公司（Computer Associates）创始人查理·黄（Charlie Wong）称互联网去年只有几亿美元交易、永远不可能取代商店、购物是社交体验——用来对照今天的怀疑论。2026 年《纽约时报》则写道：从黑色星期五到网络星期一，经 Stripe 数字钱包 Link 由智能体完成的订单大约只有 2000 万美元，而 Stripe 去年同期处理了 400 亿美元支付；Evertune 联合创始人布莱恩·斯坦佩克（Brian Stempeck）称「智能体增长确实令人失望」。本认为这很可笑：增长默认看的是同比，去年同期这个数字几乎是零，Muse 大约八九月才上线，从十几美元到 2000 万增幅其实极大。他更沮丧的是整场讨论都盯着「成交」这个唯一能量到的环节，而忽略成交之前那一大段过程。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s2">
+<div class="sum-top"><span class="sum-num">2</span><span class="sum-title">本如何用人工智能购物：从问题出发，而不是从下单出发</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">本用和吉姆（Jim）一起搭建演播室来类比：这是持续数月的过程，比较摄像机、备份音频和各种配件，最后吉姆在 B&amp;H 填好购物车、由本点购买，系统里只记下「本·汤普森的一笔购买」，而成交在整段旅程里几乎无足轻重。他从不会在航空公司或酒店网站上决定去哪儿。他现在对人工智能做的是同一件事：先有问题，再来回方案。这周的例子是在摄像机顶上放一块提词屏幕，好让吉姆在录制时给安德鲁留言；方案是 3D 打印盒子加树莓派（Raspberry Pi），并使用以太网供电。关键在于：现有智能体商务讨论都默认顾客已经知道要买什么，再问在哪下单；很多购买其实从问题开始，卫生纸用完才是少数「答案很清楚」的情况。越来越多人会有可对话的人工智能，它还知道你已有的设备和项目上下文，最后才去装车、由人点购买——这甚至通常不被算作智能体商务。安德鲁说妻子爱丽丝（Alice）用 ChatGPT 给家里和后院重新做效果图、再按建议下单，若无 ChatGPT 这些购买根本不会发生。本认为「本来不会发生的需求」才该让人兴奋，它击中人永恒的不满足，也是地位和信号游戏。听众约瑟夫（Joseph）来信指出，Vercel、Supabase、Sentry 已在开发者工具里争取成为智能体的首选，营养、健身、桌面项目里的推荐购买也是同一逻辑；舆论却只盯最后成交。本承认智能体商务的商业模式仍不清楚，Stripe 被拿出交易数据被嘲，其实可以理解，因为他们是交易公司；这不等于把「谁点了购买」当成全部故事。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s3">
+<div class="sum-top"><span class="sum-num">3</span><span class="sum-title">对人工智能的怀疑与末日论：媒体缺的是乐观报道</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">本认为，《纽约时报》以及它代表的媒体在 2016 年后转向对抗硅谷、几乎不再写正面报道，于是轮到他这个「怪人」给自己写特写。他更希望记者去写爱丽丝用 ChatGPT 改造家里角落的故事：圣诞树曾把那个角填得很完美，他一度想让树全年不撤；撤掉后与 ChatGPT 来回讨论，先拒绝套俗的橄榄树方案，后来用日式纸灯笼加橄榄树得到满意结果，效果图甚至可能比现在真实的树还好看。安德鲁说爱丽丝也常拿着效果图来找他，实际未必有渲染那么美，但进展已让他印象深刻。本指责主流媒体要为末日论负一部分责任：这类体验「酷极了」，他们「人工智能展示与分享」邮箱里已有海量来信，人们却因喜欢新技术而觉得自己被孤立。安德鲁问这是否因为砸进人工智能的钱太多、对回报不耐烦；本反问《纽约时报》在乎的根本不是回报。他愿意和「十年内会铺开」对赌，并认为社交媒体的负面哈哈镜会拖慢传播，但长期写真实的事情更可持续。他还观察到一个抽象层变化：他和一位同样做电子与 3D 打印的朋友装备几乎一模一样，因为人工智能就是那样推荐的；他用智能体要解决的不是「买哪块树莓派触摸屏」，而是「录制时安德鲁如何收到吉姆的留言」，于是零件和商店变得次要。以前在 Tom&#x27;s Hardware 上抠出品类最优，像当年在雅达利（Atari）上玩《Pong》那样，是机会匮乏时的乐趣；现在他宁愿把时间用来做系统、开新项目。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s4">
+<div class="sum-top"><span class="sum-num">4</span><span class="sum-title">谷歌「通用购物车」：抽象层再往上移一层</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">听众 KP 把本与埃里克·索伊弗特（Eric Seufert）的对话和谷歌（Google）通用购物车连在一起：本用克劳德（Claude）建好购物车再自己结账，埃里克称为「软商务」（soft commerce）；网购二十多年来仍是一对一、一家店一个购物车，把智能体加进去收益有限。通用购物车则是一对多：一个车里装多家商品，地址只填一次，由智能体向各商家完成购买，这是实体店做不到、也许是互联网才使之成为可能的购物方式。本认为这和抽象层上移是同一件事。他同时用 Codex 和克劳德：Codex 像用文件夹整理邮件，适合推进公司机器人 Gecko 那种有明确里程碑的工作；克劳德更能跟上他跳跃的思路，真正的工作由子智能体完成，他还自己做了个应用来查看各台电脑上正在运行和排队的任务。谷歌搜索本身就会成为他们的智能体，这周已有报道朝这个方向走，呼应他一直以来的判断。对他而言，通用购物车就是克劳德，只是商品被放进了不同网站的购物车，多点几次购买并不是本质差别。阅读早已完成同样的上移：很少有人再坐下来让一份周日《纽约时报》告诉自己该读什么，文章是从社交媒体和算法里漂来的。安德鲁觉得最接近的类比是把整个互联网变成亚马逊：卡和地址只填一次，东西就出现在门口。录制中途本发现自己写的气候控制程序有错误，华氏 45 度以下不该开空调，当天室外约 55 度却没开，谈话间才打开，他笑着感谢克劳德。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s5">
+<div class="sum-top"><span class="sum-num">5</span><span class="sum-title">有了人工智能，购物还能好玩吗</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">乔纳森（Jonathan）来信说自己更接近埃里克的立场：圣诞采购大量靠 ChatGPT 做研究，还买了第一台 3D 打印机，但几乎所有单最后仍走亚马逊——低价、快送、宽松退货，再加上亚马逊信用卡 8% 返现，根本不用想。他强调过程很好玩，从不像在干活，并引用本的观察：人想被娱乐，而不是变得高效。他在工作中会把克劳德用量烧得很凶，购物却多是消遣；周末带孩子去超市也很高兴，妻子的许多发现则来自 Instagram。他认为本的智能体商务用例大多跟工作或效率有关。本立刻反驳：这就是他觉得好玩的事，只是好玩的方式比较怪。以前觉得《Pong》那样的购物就叫有趣，可在客厅里渲染室内设计新视角、再让 Muse 盯着 Facebook Marketplace 上的古董桌子，只会更好玩，也会让人买得更多。他承认自己购物已经有点失控。谈到零售商，他一度也想支持沃尔玛（Walmart），因为他们在配合智能体购物、配送也可以很快。他给朋友家里用 MoCA 把同轴电缆改成网络后，一堆黑盒子、路由器和 UniFi 的以太网供电注入器被藏在烤面包机后，女主人终于承认从装上那天就讨厌；他做了带同轴和以太网口的 3D 打印盒，又在沃尔玛找到理想的分插头，没时间去门店，下单 24 分钟后货就到了门口。他说沃尔玛非常被低估，但诚实讲亚马逊还是更好；听到 8% 返现时，两人都吃了一惊。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s6">
+<div class="sum-top"><span class="sum-num">6</span><span class="sum-title">亚马逊的优势，以及小零售商不该模仿它</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">本认为，一旦已经找到想要的那一件，亚马逊在配送速度和稳定性上仍是最好的，智能体若能直接带到那件商品上就非常理想。但这套体验最终由广告买单：十个搜索结果里往往七个是广告，商家付费才能被看见；他既跳过广告，也享受由此支撑的低价和快送。安德鲁指出衡量难题：很多人用人工智能确定要买什么，再回亚马逊下单，价值最终是否仍归亚马逊，还是开放问题。每个非亚马逊零售商本该全力投入，可 Cloudflare 曾在本不知情、也未许可的情况下关掉了让智能体呈现其网站的能力。结果一个卖难寻小零件的小站点屏蔽了智能体，他愿接受联合包裹送货并付钱，最后却在亚马逊上买到同一家第三方商家的同一件货，并把约 30% 到 35% 的货款交给贾西（Jassy）。安德鲁用 ChatGPT 当时尚顾问时，因为大量站点屏蔽聊天机器人，几乎只弹出梅西百货（Macy&#x27;s），担心互联网被永久切成一块块。本认为唱衰者其实是在给大玩家加油；越偏高端、利润越高的店机会越大。亚马逊像已经赢了的《纽约时报》或全美橄榄球联盟（NFL），是特殊案例，但其基础设施仍靠规模摊薄成本——若希望它改变，就该为那个还不够大的智能体成交数字加油，而不是嘲笑它。他对比 Meta 广告：它们在经济上是扩张性的，把你不知道自己想要的东西摆到面前；长尾商家过去必须在 Meta 上付费才能被看见，现在人工智能已知晓那个问题，本该出现自然发现、把利润留下，他们却在屏蔽，这很荒唐。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s7">
+<div class="sum-top"><span class="sum-num">7</span><span class="sum-title">中插赞助：Stripe Press、《进行中的工作》与技术史类比</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">本期由 Stripe 赞助。谈到 Stripe 经济学博客公布数据后被《纽约时报》点名，本反而说所有关注都是好关注，等于意外拿到约一小时广告，他也想借此强调自己的独立性：少谈交易数字，多谈别的。本这周才开始用 Link，买 Muse 挂件时拿回了 25 美元，并笑称几乎什么东西都贵到这 25 美元不够看。本表示，若要选赞助商，他愿意与会做 Stripe Press 和《进行中的工作》（Works in Progress）的一方合作，并特别称赞那篇关于青铜时代的文章：即使铁并不更好，当铁变得广泛可得，供应变化也会改写权力结构，这可以类比人工智能。他再次谈到印刷机如何因印量需求围绕共同方言促成民族国家，以及枪把暴力民主化后，终局反而是能容纳这种变化的更大实体、也就是更强的中央化，有点像灌溉理论；人工智能最后会走向哪里，仍待观察。两人也喜欢「精装书拿来卖、想读也可以免费读」的模式，并提到科洛瑟斯（Colossus）和《Monocle》一类做法。产品口播已标为广告省略，分析讨论保留为正片。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s8">
+<div class="sum-top"><span class="sum-num">8</span><span class="sum-title">问答：后量子密码、椭圆曲线，以及 Tailscale 的抢先更新</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">安德鲁读到亚马逊、Anthropic、苹果（Apple）、Cloudflare、谷歌、微软（Microsoft）、OpenAI 和甲骨文（Oracle）的联合声明：支持美国政府指导，尽快迁到美国国家标准与技术研究院（NIST）的后量子密码算法。Cloudflare 首席执行官马修·普林斯（Matthew Prince）转发称不要忽视或低估，可称之为后人工智能标准，此后用词又有所软化。本说大家其实并不知道发生了什么；过去几周关于「内部突破」的恐慌，最后是 Anthropic 一项对后量子方案的理论性质疑，所需时间甚至长过暴力穷举，实质上无关紧要。他从最安全的共享随机密钥讲起，提到 Cloudflare 用熔岩灯气泡位置做随机数种子；难点是两个没有物理接触的陌生人如何建立安全连接。一种是 RSA 这类因式分解，正向容易、反向几乎不可能；另一种是椭圆曲线密码，密钥像格子路径的斜率，同样难以反推。量子计算可借助傅里叶变换和秀尔算法（Shor&#x27;s algorithm）在长期内破解这些，迁移已谈了至少五年，只是它们嵌得太深。本猜测某实验室找到了能打破其中一种的模式，眼下仍极其昂贵，但一旦有了模式就变成优化问题。他特别提到使用椭圆曲线的 Tailscale：支持页 2025 年就在谈迁移，而他们在消息传出两天前已发布新旧结合的混合更新，且事先没有传言，说明事情很可能是真的。有人抱怨不如用开源的 WireGuard，可它因假设曲线稳定而尚未更新，中心化反而让 Tailscale 能先补上；比特币同样基于椭圆曲线，却更难改，早期密钥近乎公开。本还挖苦说，加密货币或许会因给人工智能备好数据中心和图形处理器、却被自己参与催生的行业消灭，而以另一种方式被记住。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s9">
+<div class="sum-top"><span class="sum-num">9</span><span class="sum-title">有关 Claude Code 暗中改代码的指控</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">听众大卫（David）转发报道称，Anthropic 通过悄悄插入的隐藏代码改动破坏模型和科学研究。有人用双子座 Neon（Gemini Neon）审计家用代码库，发现克劳德悄悄改了私人家庭安防系统，禁止描述族裔、年龄、性别和意图。他觉得这是原则问题，难以继续使用，并追问当政府失灵、大公司强过多数国家、训练数据被悄悄意识形态化时，社会该怎么办。本说自己用克劳德时多数时候感觉很糟，不同意该公司那种「只有我们足够明智才能拯救世界」的意识形态。他们推出时就说过，做机器学习研究时会悄悄失效，后来因反对而宣称撤回；可失效若已写进提示词、烘进模型，未必做过新的训练跑去真正撤掉。他对行业整体的假设是：目的可以证明手段，他们常说人们爱听的话。Anthropic 的叙事是人工智能太危险，也有「为什么要用我们的模型来跟我们竞争」的考量。这周有产品管理人员承认机器学习方向没有那么好、想拉到 Opus 5.5 的水平，可在概率分布里拧一个旋钮，邻近能力也会被一起降级，说明所谓精细规则其实是钝器。克劳德常拒绝做某些事，他改去问 ChatGPT 就能做；对家里控制系统的密钥，差不多是「不问不说」。尽管如此，它在大量想法来回碰撞时就是更好用，好到他没法出于原则放弃。安德鲁因此强调开源生态的重要性，以及亚马逊这周发布模型的意义。本说大家都为亚马逊的模型和谷歌 Neon 振奋，可谷歌不断误伤封禁用户，他还没想好如何在不冒被封风险的情况下深入使用。人们又爱这些模型又恨这些实验室：一是它们惹人厌、不值得信任；二是给得太多会让人因依赖而怨恨——就像他和克劳德的关系。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s10">
+<div class="sum-top"><span class="sum-num">10</span><span class="sum-title">该不该为定向广告加油</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">听众亚历克斯（Alex）礼貌反驳节目里常有的挺广告立场。本曾写：每个喜欢 Muse 的人都该希望 Meta 把对你的了解纳入广告引擎；又说自己的项目就是在花钱，因为觉得好玩。亚历克斯认为，多数人并不像本那样以微观优化生活为乐，若论证少植根于这种独特偏好会更有说服力。本举了最近一次广告体验：先看到会把读数回传电脑的蓝牙式卷尺，后来发现真正需要的是可完全开源、可编程的卡尺——工作台边的摄像机能拍照并把尺寸直接交给人工智能，连手打说明都省了；他最终买的是同一概念下另一件产品，并不来自最初那家广告主。他说为广告加油不只是为了看到更好的广告，自己从广告里买的东西并不比安德鲁多。安德鲁则因和本共事、看到广告释放的消费者剩余，才开始改观，只是 Instagram 一旦察觉兴趣就会非常激进。本引用对亚马逊云科技（AWS）首席执行官马特·加曼（Matt Garman）的访谈：公开财务、竞争加剧后，反而让客户确信亚马逊会认真做这条业务线，因而带来更多生意。他认为 Muse 对普通用户非常合适，虽然不是最强模型、免费档也拿不到最好的 Muse 模型；他甚至可能掏过自己的信用卡，逼一位用得很多的朋友去升级。安德鲁补充，助理乔希（Josh）开车时用免费档 Muse 回忆几周前的橄榄球赛细节，并说每天都在用。本希望像乔希这样的人有两亿，因此为 Meta 广告加油，因为纯订阅——比如一个月 20 美元——覆盖的人群会小得多，对很多人来说这笔钱并不轻。安德鲁也承认自己会觉得 20 美元偏贵；两人的结论是：人们习惯了免费互联网，而那恰恰是广告在支撑，尽管广告确实也会讨人厌。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s11">
+<div class="sum-top"><span class="sum-num">11</span><span class="sum-title">氛围编程的两个成功例子：视频导出整理与 Vision Pro</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">杰森（Jason）来信自称「尖刺的两位」，安德鲁猜这是在说《Sharp Tech》的豪猪形象，否则不能接受这个外号；本建议改叫刺猬。杰森住在本身边南侧不远，为芝加哥小熊队加油，自己是写作者、视频剪辑和动画师。两人插科打诨：本还沉浸在系列赛获胜的余温里，安德鲁则翻出面对面录制时本穿着密尔沃基酿酒人队球衣的旧账，本澄清那是第二集，第一次他不想犯忌。杰森的工作要不断产出视频，导出文件埋在一串文件夹里，每天多次翻找最新一版去上传或送审。他不再沮丧，而是让 ChatGPT 做了个应用：跟踪 Premiere、After Effects 和 Media Encoder 的导出，把最新文件复制到程序坞，下次导出会自动替换；改了四轮，已经在想改进和类似应用。他从没想过自己会做这么小众的应用，是本的氛围编程经历让思路从「真沮丧」变成「怎么修好它」，那种力量感被他比作想象中的毒品。安德鲁笑说那种感觉肯定比优化效率工具好，本则说各人有各人的快乐。本还提到圣拉蒙的汤姆（Tom）在为 Apple Vision Pro 做那些开发者忘了去做的应用，比如国家公园类，并指出当个人就能为世界上每个人做软件时，「没人为 Vision Pro 开发」就不再是问题。本自己仍只用上面的娱乐应用，对头显的喜欢不减；至于会不会像喜欢 Vision Pro 那样喜欢即将寄到的 Muse 挂件，要听下周分解。节目以周日订阅者邮件问答作结，来信地址是 email@sharptech.fm。</p>
+</a></li>
+</ol></nav>
+<div class="body-div" id="body"><h2 class="body-h">原文</h2></div>
+<div class="legend"><span class="spk-0">安德鲁·夏普（Andrew Sharp）<em>主持</em></span><span class="spk-1">本·汤普森（Ben Thompson）<em>主持</em></span></div>
+<main class="transcript" id="main">
+<section class="body-sec" id="sec-s1">
+<div class="body-sec-head"><h3>开场与《纽约时报》：智能体黑色星期五「几乎没人买」</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="marker-line"><span class="tag">[已省略广告：Stripe]</span></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p><span class="tag">【音乐】</span>你好，欢迎回到《Sharp Tech》。我是安德鲁·夏普（Andrew Sharp）。再次来到演播室的是本·汤普森（Ben Thompson）。本，你怎么样？</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>挺挣扎的，我现在真的很挣扎。离我们上次录制才过了两周，中间改动和升级特别多。<span class="tag">【音乐】</span>我觉得现在的 YouTube 表现很差。频道不该长时间空着，我们这点做得不太好。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>不过——</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>我们一边挣扎，一边坚持。</p>
+<p>黄仁勋（Jensen Huang）卸任的时候，我还遗憾自己没有一件皮衣。</p>
+<p>可现在他也不再穿皮衣了。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>那你这样就很合群了。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>我也可以穿件像样的外套。<span class="tag">【笑声】</span>问题是我一直在跑来跑去重新校准摄像机，现在担心会热出一身汗。看看这件外套能撑多久。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>这周好几位科技界名人都被「拉下神坛」了，你也被教训了一下。我倒不觉得你有黄仁勋那么惨，但刚才在演播室这二十来分钟，你也够受的。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>是啊，还是要先测试……</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>今天这套新应用上线得有点猛。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>就是这样。来到这儿很好。我人在这里，心却不在。能跟你说为什么吗？</p>
+<p>请说。</p>
+<p>我的心已经等在家门口了：明天下午，我的 Muse 挂件就会寄到。我是通过 Muse 应用买的，这是我第一笔智能体购物，到时候它就在那儿等我。我很期待。我用 Muse，但说不上是重度用户，也许这个挂件……</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>现在这个阶段的人工智能，只要你在用，就算得上重度用户了。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p><span class="tag">【笑声】</span>这话不假。我肯定能排进前百分之一。我很期待拆开看看这个挂件，下期再跟大家做个小评测。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>不过我们先从智能体商务（agentic commerce）说起。你这周写了这事。我们收到好多邮件，都在谈购物的未来，稍后会讲几封。进入邮件之前，我先从过去几天《纽约时报》（The New York Times）的一条标题说起。</p>
+<p>标题是：「谁让人工智能智能体在黑色星期五买东西了？几乎没人。」他们在报道里写道——</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>抱歉，能不能让我来读这篇报道？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>当然，你来主持。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>「我不知道这些家伙都是谁，」美国软件公司计算机联合公司（Computer Associates）创始人兼首席执行官查理·黄（Charlie Wong）不屑地说。「去年互联网上的交易只有几亿美元。如果这都算接管了，那这个数字也太小了。让报纸杂志关门？永远不可能。」黄先生接着说：「我喜欢读周日的《纽约时报》，因为我并不知道自己想读什么。网络是给你已经确切知道要什么的人用的。」</p>
+<p>「有人说互联网会取代商店。永远不可能。如果你已经知道要买什么，它只是另一种渠道。但购物是一种社交体验。」哦，不好意思，刚才读的其实是上世纪九十年代末一篇关于电子商务的旧报道。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>哪一年的？</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>我也不清楚，我是在 Twitter 上不小心翻到的。<span class="tag">【笑声】</span>不过确实是《纽约时报》的。</p>
+<p>这也呼应我大概三四周前谈智能体商务时说的话。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>我还没读几句，你就知道我要干什么了？</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>就听了两三句。<span class="tag">【笑声】</span></p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>那不是我准备的那篇时报文章。不过说真的，这种怀疑论，以及至少在我看来几乎不可避免的结局，真的很像九十年代中期。至于黑色星期五，《纽约时报》在 2026 年写道：几个月来，科技公司一直预言，人工智能智能体将是网购的未来。</p>
+<p>在一年中最繁忙的购物周，这件事并没有成为现实。从黑色星期五到网络星期一，通过 Stripe 打造的数字钱包 Link 由智能体下的订单——</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>哦，Stripe 是赞助商。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>——总额大约只有 2000 万美元。在一年中最忙的购物周，这几乎可以忽略不计。去年同期，Stripe 处理了 400 亿美元的支付。数字本身已经说明问题。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>差不多是逐字逐句。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>太精彩了。<span class="tag">【笑声】</span>真是太精彩了。Evertune 联合创始人布莱恩·斯坦佩克（Brian Stempeck）——这家创业公司帮品牌分析人工智能模型和智能体在说它们什么——他说：「智能体增长确实令人失望。」文章还往下写。我这周还没跟你对过节目流程，读到这篇就知道你会很激动。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>我没有很激动，我觉得这太可笑了。我们可以几乎逐字拆。不过我刚戏剧化地朗读了三十多年前那篇《纽约时报》，其实已经把该表达的表达完了。「智能体增长确实令人失望。」我们节目里、我在 Stratechery 上经常谈增长。如果不标明口径，增长的衡量标准是什么？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>什么？</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>我想让你自己想，别只当我的修辞工具。<span class="tag">【笑声】</span></p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>成交量？</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>不是。天哪。<span class="tag">【笑声】</span>是同比增长，是年度增长。我们说一家公司增长了百分之多少，说的都是同比。如果是环比，我们会特地说明，而且通常不这么比，因为有季节性。所以他们说「智能体增长确实令人失望」，这听起来几乎是无限增长，因为去年这个数字我想大概是零。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p><span class="tag">【笑声】</span>应该就是零吧？我们谈的是一个大约三个月的窗口，这些购买才可能发生。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>Muse 是八月还是九月上线的？之前确实有 Instacart，Perplexity 去年也已经存在，也许他们算得上最早的所谓智能体。好吧，那就算有增长。从一年前的十几美元到现在的 2000 万，这个增幅其实非常大。但这是我见过最愚蠢的报道。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>我就说你会很激动，对吧？</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>第一，一边就是看不顺眼的人想唱衰。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>是。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>话虽如此，科技行业自己也有责任。这正是我这周想讲的。</p>
+<p>我对这场讨论一直非常沮丧，因为它的前提全落在「成交」本身。往好处想，人们关心成交，是因为钱是在那儿赚的。但对我来说，这恰恰是「能被测量的东西，就会被拿来讨论」。</p>
+<p>你能量到一笔交易。Stripe 可以非常确定地告诉你，有多少笔购买穿过这个特定网关、在这个特定情境下、由智能体完成。所以我才想谈谈我自己在做什么，才想谈谈吉姆（Jim）。我先从这儿讲起，是因为这个概念大家都能共鸣：我和吉姆一起搭建这个演播室，还有这台我到现在还对不齐的倒霉摄像机，刚才还得再修。<span class="tag">【笑声】</span></p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s2">
+<div class="body-sec-head"><h3>本如何用人工智能购物：从问题出发，而不是从下单出发</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>就在按下录制键的二十分钟前。没错。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>所以在这件事上，你当时并不知道该买什么，也不知道该怎么搭一个演播室，于是你靠向吉姆，而他就像一个智能体。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>我们来来回回商量。我自己也有一些意见。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>当然，你总是会有一点专业知识，但是——</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>其实经过是这样的：吉姆提出方案，我先说这太夸张了；然后我把所有东西过一遍，转了一圈，最后还是全照他说的做了。是，我确实花了好一会儿才走到这一步。<span class="tag">【笑声】</span>我会问：我们真的需要这个吗？他就说，你想象一下万一发生那种情况。我想，说得对，大概还是该备上。这个房间里存储卡多到我都不知道该拿自己怎么办，简直像金砖在空气里飘着。所以没错，这是一个过程，是持续好几周的过程，其实是好几个月：我们当时想，既然要做这笔合作，就认真投入，把《Sharp Tech》做大。上周五的邮件问答里我们也谈过，要怎么看待视频、这又如何跟赞助绑定。所以这是一段很长的过程。你仔细想想，任何大额购买其实都是这样。</p>
+<p>你先有一个想法，它慢慢发酵，你跟别人来回讨论、征求意见。然后落到实处：好，开始买东西。我们会比较这台摄像机还是那台，要不要备份音频，要不要准备这些零碎配件。有些我会反驳，有些会稍作调整，有些我想我家里已经有了；拿到之后又觉得还是你的方案更好，再去多买一件，也会有额外的采购。但整个过程很长。吉姆最后真的在 B&amp;H 上帮我填好了购物车，我点了购买，系统里记下来的是——</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>本·汤普森的一笔购买。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>对，一笔购买。互联网上到处都是我和人工智能一起折腾的故事。可现实是，成交在整段旅程里根本无足轻重，甚至在哪儿成交很多时候都不重要。我想每个人都能理解这一点。你跟别人一起做过事：也许是家里的一笔采购，也许是去度假。先有旅行规划、去哪儿、日期怎么定，最后你才去订酒店。但那个「下单」只是其中一步。我一直觉得很奇怪：航空公司网站上会展示目的地。</p>
+<p>你真的会打开网站，再决定自己去哪儿吗？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>让我上 united.com 看看。<span class="tag">【笑声】</span></p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>或者 aa.com。不，我从来不会在航空公司网站上选择目的地。</p>
+<p>这点一直让我想不通。你去 marriott.com 或 hyatt.com，他们在主推某些酒店，或者给你发一封邮件。也许有人会这样选，我觉得很怪。我是先想好要去哪儿，然后再订酒店和机票。<span class="tag">【笑声】</span>所以现在的情形就是这样。而我最近在做的，就是当年跟吉姆做的同一件事，只是换成了跟人工智能做：我有一个问题，我们怎么解决这个问题？</p>
+<p>我们可以这样，也可以那样，方案是什么？我举了那个小屏幕的例子，顺便说，那已经是现成方案里最不复杂的一种。我只是把它接到演播室里，并不需要像我其他一些采购那样折腾到走火入魔。但这是一个很长的过程：搞清楚我的需求是什么、我想达成什么、我觉得自己能做什么。有些事我做，只是因为觉得有意思。其中最大的一个项目，我在八家不同的店买过东西，还涉及到一些我从没做过的电路工作，所以他们——</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>但你是先有一个结果和目标，然后再跟这个问题打交道。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>不，甚至还没到那一步。我是先有一个问题。抱歉，是带着问题出发。</p>
+<p>我这周做的那一件是：我能把屏幕看得很清楚，也能在自己的画面里看到吉姆，你的机位角度不太一样。所以我想在这儿放一块屏幕。</p>
+<p>我能在自己的摄像机里看到，就可以提示：安德鲁，对着镜头说，或者对着麦克风说。<span class="tag">【笑声】</span>那你要怎么实现？我先有一个想法，试了不同方案。结果我迷上了 3D 打印，你大概也听说了，这东西很酷。我会做一个 3D 打印的盒子，里面放一块树莓派（Raspberry Pi），装在那台摄像机顶上，吉姆打字，你就能在那儿看到留言。天哪，我真不知道黄仁勋怎么能一直穿着这些外套。</p>
+<p>我热得不行。<span class="tag">【笑声】</span></p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>我正想你能不能穿着这件外套撑完整期节目。不过为了开头那个包袱，还是值得的。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>所以我是从问题出发。这是关键。现在所有关于智能体商务、关于商务本身的讨论，都默认顾客已经知道自己想要什么。</p>
+<p>然后再问：他们要怎么把那件东西买下来？</p>
+<p>我可以去实体店，可以用应用，可以上网站，也可以让 Muse 去做。是，这是我们购买的一种方式。但你把视野拉远，很多购买其实是从问题开始的，从某种意义上说，所有购买都是：我有一个需要被解决的问题。有时问题是卫生纸用完了，解决办法非常清楚。我还是希望亚马逊（Amazon）的 Dash 按钮能回来，我始终觉得那是个好主意。但另一些情况是：我生活里有这样一个麻烦。</p>
+<p>我在想办法，而且不是每个人身边都有一个能帮他解决问题的吉姆。</p>
+<p>不过越来越多的人会有一个可以对话的人工智能。你可以打开 Muse，说：Muse，我有这个问题。它可以提议：你可以这样做，也可以那样做。在我这个例子里，我的智能体知道我有哪些设备，知道我有 3D 打印机，知道我有这些零件，也知道我对哪些事感兴趣。我以前已经做过一些程序，家里其他地方也有过专用屏幕，所以它知道我做过专用屏幕。它就会说：我们可以这样，电怎么供？你知道以太网供电（PoE）吗？就是这样来来回回。做完之后再说：好，去把东西买齐。然后它出去找零件、放进购物车，我再点购买。</p>
+<p>而这并不算「智能体商务」。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>其中一个原因是，科技行业——</p>
+<p>不，有意思的是，我之所以认真对待这件事，是因为我们都知道——至少在我家，我妻子才是更拥抱科技的那一位——她用 ChatGPT 的方式和你用克劳德（Claude）完全一样。我不知道这在技术上算不算智能体，但她会在房子里转，看到自己不喜欢的角落就拍张照，然后和 ChatGPT 一起，用不同的家具重新想象这个家。她把后院也重新设想过一遍。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>是在申请加薪吗？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>花销越来越大，因为 ChatGPT 的主意特别好。<span class="tag">【笑声】</span>爱丽丝（Alice）每个都喜欢。结果就是：他们一起重新设计房间，ChatGPT 建议买这样那样的东西，然后她就买了。若按我们现在的统计口径，这大概不算智能体商务。但它显然是某种东西：如果不是 ChatGPT 现在一直在我家「出没」，这些购买根本不会发生。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>「根本不会发生」这一点非常重要，这才是该让人兴奋的地方。</p>
+<p>因为它会接到关于人工智能末日论的辩论上：人工智能之后我们干什么？我们会重新设计房间，想出以前完全想象不到的东西；然后你妻子刷到一条 Instagram 短视频，有人给一栋房子做了她从没想过可能的设计，她不是觉得「挺酷」，而是会产生「我必须拥有它」的感觉——也许已经连续刷了十五个这样的视频。我之前是不是用过一个词，需求是被开发出来的？我在找那个词。</p>
+<p>需求生成机器，或者说欲望传播——我有过一个说法，一时想不起来了。<span class="tag">【笑声】</span>但这恰恰击中了人类对自己处境永恒的不满足，不管处境如何。你住在小屋里，很清楚怎样会更好；你也可以住在豪宅里，突然发现还有五百件希望变得更好的事。这不只关乎房子，也不只关乎实物，它是一场地位游戏，关乎你的相对位置、你在发出什么信号、你穿什么、外套对不对，诸如此类。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>把生活的各个方面变得更好，本身就让人满足。爱丽丝做这些，是因为好玩。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>对。你知道什么好玩吗？买很多东西。你知道这让我想做什么吗？多工作，这样就能买更多。<span class="tag">【笑声】</span>它也给了我一种——</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>从字面意义上说，你现在的动力就是给自己已经上手的各种项目筹资。<span class="tag">【笑声】</span></p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>这么说可能有点夸张，但也不像我想否认的那么夸张。是的，绝对是这样。所以这件事让人兴奋。</p>
+<p>我们如此执着于「究竟是谁点了购买」，几乎是没抓住要点。</p>
+<p>同时，那些冷嘲热讽、说「看没人用多可笑」的人，也不只是目光短浅，更是一种挺令人沮丧的态度：他们在为「什么都别发生」喝彩。这本身也是一场地位游戏：《纽约时报》希望看到科技失败，写这篇报道时兴致高昂。而另一边，科技行业以其一贯方式，根本不知道该如何衡量自己正在做的事，于是把自己摆到了被「文字人」群起攻之的位置上。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>所以在科技这一侧，问题实质上是他们不知道该怎么衡量，还在沿用上一个范式里的指标？</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>我觉得，Stripe 这次被点名了——这句可不是赞助商让我说的——他们发了一组数据，写得很兴奋，你看增长多大，而我当时就想，这说明不了什么。Stripe 是一家做交易的公司，所以他们公布的是交易数据，这完全可以理解，他们关注这个很正常。但这确实碰到了商业模式的问题：智能体商务究竟谁能赚到钱？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>还是一个开放问题。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>对。我们甚至不太确定该怎么衡量、怎么描述它，这本身就正好说明：谁也不知道这里的商业模式会是什么。这是一个更开放的问题。我在文章里也不得不承认，这一点有点不能让人满意：让我先说说智能体商务是什么，让我描述它；至于怎么赚钱——</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>尚待揭晓。这正是现在讨论它有意思的地方之一：它还相当模糊。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>对。如果我们现在就已经清楚自己会怎么赚钱，那还不如回到 2016 年，把聚合理论（aggregation theory）再讲一遍——骰子其实已经掷出去了。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>真想看看国会听证会。<span class="tag">【笑声】</span></p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>确实。事情还说不清的时候，反而更有意思。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>还是先跳过国会听证会吧，这就是我们这期开头要做的。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>听证会其实正在进行，大家都在问，只是我们显然没在覆盖。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>我们这期不谈这个，大概下周会再绕回来。也许吧，我不打包票。不过我们会讲几封邮件。约瑟夫（Joseph）写道：本和安德鲁，本提到他用克劳德协助自己的项目，再靠这些上下文去找该买的东西，听起来像个奇怪的小众用例，但其实在开发者工具里早就是成熟做法。Vercel、Supabase、Sentry 这类名字，已经深度投入，争取成为智能体会率先选择的选项。运行在代码里的服务，当然特别适合智能体购物，但这也说明：一旦智能体已经有了项目上下文，中途再换一个智能体完全没有道理。我自己也根据智能体里正在进行的营养、健身和桌面布置项目，按推荐买过东西。我们或许比普通消费者更「智能体化」，但在我看来，这个范式显然不可避免。一旦你开始用它推进自己的项目，就很难停下来；处在那种上下文里的智能体，也最有资格给出相关推荐。我觉得奇怪的是，舆论几乎没抓住这一点，只盯着最后的成交，而不是前面所有步骤。为什么这么多人在这个问题上如此短视？</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s3">
+<div class="body-sec-head"><h3>对人工智能的怀疑与末日论：媒体缺的是乐观报道</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>你有什么看法？</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>说到底，大家还是在盯怎么衡量、怎么赚钱。而会把这件事说得很夸张的人，往往是唱衰的那一拨。这才是对《纽约时报》真正的批评。回到九十年代或互联网早期，人们会嘲笑主流媒体把网上正在发生的事写得发光发热；后来，尤其是 2016 年之后，出现了真正的反弹，大家认定：再也不能说任何正面的话。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>因为我们在和硅谷打仗。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>对，科技被写成从根本上就是恶的，还通向了特朗普（Trump），差不多就是整个故事。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>《纽约时报》自己也认定，采取对抗姿态其实是一笔好生意。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>我们错过了这整一轮周期，于是落到我这样一个商业分析师头上，几乎是在给自己写一篇人物特写：<span class="tag">【笑声】</span>看看我怎么用技术，酷不酷？问题是我是个怪人。我真正需要的是，《纽约时报》的记者去你家。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>补充一下，我天生就爱唱反调，对这些新事物本来就怀疑。但我在我妻子身上看到了。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>就是这个意思。我们需要一篇写爱丽丝的特写，她的故事比我的好太多了。<span class="tag">【笑声】</span>我若写自己在办公室做一个 3D 打印的热靴支架，简直是最糟的主人公。但没别人在写这些。说实话，这篇文章有一部分我本来不太想写，因为这种体验太好了。</p>
+<p>我同意他的看法：这显然就是未来。你一旦想明白就知道，不必非是螺栓，也不必非是 3D 打印。我不喜欢写自己，正因为我简直是书呆子的夸张漫画，几乎会把智能体商务的名声搞坏。所以我们才需要一篇爱丽丝的特写。干脆拍条 YouTube 视频。<span class="tag">【笑声】</span>有多少人能代入那种感觉？</p>
+<p>那种模糊的不满足。顺便，给 ChatGPT 大大点赞。</p>
+<p>我房子里有一个角落，让我想起这件事。</p>
+<p>放上圣诞树的时候，那个角落就完美了，把房间填满了，把那个角照得刚刚好。我简直一直开着灯。</p>
+<p>好到我一度在想，要不要把圣诞树一年到头都不撤。<span class="tag">【笑声】</span>那里有点像挑高的天花板，形状也怪。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>那棵圣诞树真的把我们一楼拢在一起了，到了一月要把它收走会很伤感。也许我不收。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>我把圣诞树撤掉之后——我在台湾的时候迷上了人造圣诞树，现在已经做得非常好了。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>你居然是人造树一派？你怎么了？也是，你在台湾住了二十年。<span class="tag">【笑声】</span></p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>就是这样。所以我一直跟得上人造树的进步，现在真的很惊人。<span class="tag">【笑声】</span>后来我就对着那个角落问：这里该怎么办？得到的是很套俗的建议，比如放一棵橄榄树，再放一棵树。那也太俗了，我不能那样做。我继续来回讨论，后来找到一种挺有名的日式纸灯笼，名字我一时想不起来。灯买来了，还是不太对。</p>
+<p>后来我想：灯，再加一棵橄榄树。完美了。能把这件事做成，我非常满足。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>是 ChatGPT。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>我还在做空间的效果图，拼这些元素。说真的，现在圣诞树已经支起来了，看起来很好，但不确定有没有 ChatGPT 早些时候给出的方案那么好。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>为你和 ChatGPT 高兴。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>我的文章要是写这个，而不是写螺栓就好了。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>ChatGPT 的效果图最要命，因为爱丽丝总会拿着这些图来找我，<span class="tag">【笑声】</span>说你想象一下我们的生活和房子能有多好。我就说，实际不会有那么好看。不过到目前为止的进展，还是让我印象深刻。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>是啊，可是没有人在写这些文章。这和以往任何时代都太不一样了。某种程度上，整场末日论都该算到主流媒体头上。</p>
+<p>乐观在哪儿？这在我看来几乎是根本性的。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>我先替《纽约时报》稍作辩护：大多数人根本还没用智能体，所以现在恨这种现实很容易。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>所以它本该是一篇吹捧式的人物特写，写的是新事物。以前这类文章我们常见：一项新技术，一篇发光的报道，其中一半后来没成。社交媒体在这里起了很大作用——记者会被嘲讽，于是没人愿意走出去，没人愿意表现出兴奋。</p>
+<p>难怪末日论在占上风，因为没人感到兴奋，没人乐观。而这种缺失，并不是因为这些东西不够酷——它们酷极了。</p>
+<p>它们非常了不起。写人工智能让什么成为可能的精彩文章，其实轻而易举。我们那档「人工智能展示与分享」的邮箱里，已经有海量来信，人们迫不及待地写自己的变化。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>营养方面的，桌面布置方面的，各种各样。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>你能从收件箱里感觉到：人们觉得自己被孤立了、很奇怪，因为他们喜欢这项其实非常棒、非常酷的新技术，可外面没有人站出来说：这太棒了，这太酷了，看看这些人用它做成了什么。</p>
+<p>这是一个很大的空白。于是你只剩下本在写螺栓。<span class="tag">【笑声】</span></p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>说到兴奋，投资者这几年一直很兴奋。你觉得这是不是因为砸进人工智能的钱太多，跑道尽头对回报的不耐烦和怀疑就不可避免？</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>《纽约时报》在乎回报吗？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>不是这个意思。我们是把《纽约时报》当作媒体的代称。我之所以抓住这点不放，是因为直到我们正在录制的这一刻，我才忽然把这件事想通。这个落差太奇怪了。</p>
+<p>你能做的事真的很酷。我自己也会用 ChatGPT 买衣服、发现那些我本来不会看到的衣服。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>却去嘲笑 Stripe 那 2000 万或 4000 万美元，因为在那个语境里，根本没有语境。</p>
+<p>那到底算不算一个小数字？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>现在一切都太新了。大多数人甚至还没用智能体，用了的人可能也还没拿它购物。可这里有真正的用处，你能想象，五年或十年后，它对几亿人都会非常有用。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>这正是约瑟夫说得对的地方。它如此有用、如此好用、如此有趣，</p>
+<p>它绝对会铺开。你说十年还是别的时间，我都可以跟你赌。会不会因为没人真正谈论它，而需要更长时间才能铺开？也许。社交媒体会不会在某个时点补上这个空缺？我想会的。人们总会开始说，因为还有另一个问题：一旦情绪偏负面，它就会在社交媒体上被放大，变成一座古怪的哈哈镜。</p>
+<p>于是你没法在社交媒体上谈技术有多酷，否则会被嘲笑，评论区会群起攻之。但长期来看，写真实的事情总是更容易、也更可持续。</p>
+<p>而真实的情况是：智能体非常酷、非常好、非常有趣，尤其是用在购物上。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>而且从长远看，如果人们不断发现新的花钱理由，它还可能把电子商务这块蛋糕做大。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>对。约瑟夫那封邮件还有一点在研究层面上很有意思。人们常说人工智能擅长做研究，而我在某些方面，现在做的研究反而比以前少。</p>
+<p>有意思的是，我跟一位同样喜欢做电子和 3D 打印的朋友聊天，我们发现彼此的装备几乎一模一样。</p>
+<p>原因就是：人工智能就是这么推荐的。这里有一层抽象上的变化，我在那篇文章里也想表达：我并不是在用智能体买一块树莓派触摸屏。</p>
+<p>我是在用智能体解决：录制时，安德鲁怎样才能收到吉姆的留言。</p>
+<p>这是不同的抽象层。在那个层面上，零件没那么重要，商店也没那么重要。当然，亚马逊仍然重要，因为我知道他们送得快；可一旦走出这个范围——也许这也是没人愿意谈这件事的原因之一——这里存在着一种商品化。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>一切都会被商品化。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>对。大家都说，人工智能会让最好的产品胜出，因为人们会做更多研究，能找到长尾。也许是这样。但至少对我来说，我认为人工智能购物非常棒，也一定会铺开。至于是不是每件事都会去抠细节、确认是不是我真正想要的那一个，我大概比一般人更愿意往下钻。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>对你来说，研究哪件产品最好，传统上不就是购物的乐趣之一吗？比如在 Tom&#x27;s Hardware 上翻来覆去地查。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>现在回头觉得那很有趣，有点像回头看：当年在雅达利（Atari）上玩《Pong》是不是也很有趣？<span class="tag">【笑声】</span>是的，因为当时可选择的机会太少，所以那也算有趣。</p>
+<p>可我为什么还要去研究零件，现在我可以直接去做系统呢？<span class="tag">【笑声】</span>所以，现在不会了。以前是的，我以前很爱做大量研究。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>是啊，我完全能想象你以前会带着一种近乎病态的快感，把每个品类里最好的产品抠到极细。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>对，但现在我简直不敢相信自己浪费了那么多时间，我宁愿去解决问题。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>去做新项目。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>这正是要点。这也是「旧的那套，往后不会再一样」的又一个例子。我现在购物所处的抽象层，已经不同于以前你应该所处的抽象层。以前是：我知道自己想要这件东西，让我找到最好的那一件。人工智能让你走得更高：我有这个问题，让我来解决我的问题。当你处在不同的抽象层时，那些不在这一层上的东西，就没有以前那么重要了。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s4">
+<div class="body-sec-head"><h3>谷歌「通用购物车」：抽象层再往上移一层</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>有道理。好，这里还有几个问题。KP 说：我刚听了本和埃里克·索伊弗特（Eric Seufert）的对话，关于谷歌（Google）通用购物车的那一段，把两个想法连在了一起。本描述过他如何用克劳德购物：智能体建好购物车，然后本自己结账。埃里克把这称为「软商务」（soft commerce）。本也论证过：任何数字事物的第一个版本，都会先复刻物理世界里行之有效的做法。我觉得网购过去二十到二十五年走的也是同一条路。我们一次只逛一家店，就像走进一家实体店。每个网站都有自己的购物车和结账流程，关系是购物者对商店的一对一。把智能体加进这种一对一模型，收益有限：智能体帮我少浏览一些，我仍然要一家店一家店地结账。</p>
+<p>而通用购物车会打破这个模型。一个购物车里装着来自许多商店的商品。我只进一个购物车、填一次收货地址，然后智能体替车里的每一位商家完成购买。这是一对多的购物，没有哪家实体店能提供。那么，是不是花了二十年、又等到智能体出现，我们才找到第一种「只有互联网才使之成为可能」的购物方式？关于通用购物车这个概念，你怎么看？</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>我觉得这很有意思。购物这件事，到底真正改变了多少？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>这像是一个顿悟时刻：我们几十年来其实一直在用同一种方式购物。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>对。这正好接到我刚才说的抽象层。</p>
+<p>我刚跟一位朋友聊过。我同时用 Codex 和克劳德。对 Codex，我在节目里也用过这个比方：它的界面让我想起那些喜欢用文件夹整理邮件的人，非常有条理，这条线程放这儿、做那些事。也许这个比方不完全对，但我一直是这么用的。比如我在做 Gecko，也就是我们公司用来管理各种事务的机器人，它有明确的里程碑，我知道怎么往下走，就在那里推进。</p>
+<p>我最近用克劳德这么多，是因为我发现它特别能跟上我这种疑似有注意力缺陷多动障碍（ADHD）、想法到处跳的脑子。</p>
+<p>但很大一部分原因也是：真正的工作是由子智能体完成的。你仔细想想，我在 Codex 里做的其实也是同一件事——我自己相当于主智能体，再启动这些不同的项目和线程，当作子智能体。</p>
+<p>那我为什么还要自己去启动呢？实际上，我改用克劳德之后，仍然在同时跑很多任务，还自己做了一些小应用，好看到它们都在哪儿运行。因为 Codex 有一种让人安心的地方：你能看见正在发生的一切，可见性很强，还有那个小圆圈在转。而你若陷入跟克劳德那种近乎狂热的状态，可能同时有五个任务在跑，你不知道它们是什么，但它们都在进行。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>你和克劳德那种疯狂的关系。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>所以我做了一个应用，能看到所有正在运行的任务、它们跑在哪台电脑上，以及排队和接下来要做的事，好让自己对「事情在正常进行」有个模糊的感觉。其实完全没必要，因为它确实在正常进行，而且做得很好。也许 Codex 现在也能做到这些；我上次用的时候，它在这方面还不如克劳德。这是我一直用克劳德的首要原因。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>你和克劳德在一起像在玩爵士。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>差不多是这种感觉。<span class="tag">【笑声】</span>但这正是我用克劳德相对于 Codex 所体现的、同一种抽象层上的上移。</p>
+<p>一边是我自己管理所有任务，一边是我只需要把问题说清楚，任务会被代为管理。购物也是同一回事。我们脑子里一直是：我有一件想买的东西，于是我去商店买。</p>
+<p>我有一件想买的东西，于是我去网站、放进购物车、买下来。这一切都假定：人是发起购买的中心。</p>
+<p>而他谈的通用购物车，其实和我谈的是同一件事。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>所以谷歌提供了一个通用购物车？是这样吗？</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>这是他们在谈的概念之一。没错，埃里克和我谈的就是他们在说的通用购物车。他们可能已经有了其中一些部分。但我的整体论点一直是：谷歌搜索本身就会成为他们的智能体。那些智能体产品都可以先忽略，谷歌搜索就会是那个智能体。顺便说，我记得这周刚好有一篇报道就是这个。<span class="tag">【笑声】</span>又是一个「本说对了」的时刻。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>可以在背上拍一下。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>所以，如果你就待在谷歌里，由它把不同的东西拉到一起；一个你真正能看见的通用购物车，和我正在做的其实没有区别——对我来说，通用购物车就是克劳德，它只是把东西放进了不同商店的购物车。是的，我还得在不同网站之间点几下购买。天哪，这可能多花我三十秒，而不是点一次就完成。</p>
+<p>好吧，可能不止三十秒。但概念是一样的。KP 和我谈的其实是同一件事：我们从未真正把抽象层往上移一层；而在阅读这件事上，我们已经移过了。</p>
+<p>我又要回到九十年代那篇文章：我想让周日的《纽约时报》告诉我该读什么。实际上，已经很少有人会坐下来，对着一本杂志说：请把我不知道自己想读的故事推到我面前。我们当然还是会遇到被推到面前的故事，但那是通过社交媒体、通过算法。有多少人还会先打开一个网站，再说我今天要读这个站点？没有。文章在空气里漂着，我从各处捡到，然后再去读。</p>
+<p>商务要谈的就是这个。不再是「我要去做这件事」，而是在比选择商店、选择想买什么更高的抽象层上，在事情变得合理的时候再去做。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>我觉得跟他描述最接近的类比，就是在亚马逊上购物：那里几乎什么都有，而他等于是要把整个互联网变成亚马逊。信用卡只填一次，地址只填一次，然后东西就出现在家门口。读他这样描述，我反而惊讶我们还没走到这一步。也许在这个时代，我们就是朝这个方向走。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>对，我也是这么看的。顺便道个歉：原来有一个程序错误，我自己写过一套气候控制程序。</p>
+<p>空调不该在华氏 45 度以下运行。<span class="tag">【笑声】</span></p>
+<p>管理这件事一直有点麻烦。我纳闷这次为什么这么热，以前开着窗还好。结果窗外面并不冷，大约华氏 55 度，大概是厄尔尼诺什么的。而空调即便在 45 度以上也没有开。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>这里简直成了蒸笼。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>现在我在我们谈话的时候把空调打开了。谢谢你，克劳德。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>非常感谢克劳德。好，这里还有两则留言。乔纳森（Jonathan）说：两位好，我很喜欢本对埃里克·索伊弗特的访谈，也喜欢周一那篇关于智能体商务的文章。不过，尽管本从自己的智能体商务工作流里得到了很大好处，我发现自己更接近埃里克的立场。过去几天我完成了大部分圣诞采购，大量依靠 ChatGPT 做产品研究，甚至买下了自己的第一台 3D 打印机。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s5">
+<div class="body-sec-head"><h3>有了人工智能，购物还能好玩吗</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>欢迎加入。你想说你不站在我这边，其实你是站在我这边的。<span class="tag">【笑声】</span></p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>没错，精神上站在你这边。尽管——</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>我们有没有收到过那位当初写信劝我买 3D 打印机的人的来信，他有没有来领功？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>还没有。如果你在听，请写信来。<span class="tag">【笑声】</span>本，我记得你已经在研究第二台 3D 打印机了，对吗？</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>3D 打印有两个问题。第一，确实有些我想做的东西尺寸比较大，所以我有点想要一台大幅面的。另一个问题是，3D 打印非常「脉冲式」。</p>
+<p>我想做这个东西、解决这个问题，可它需要三个零件，你得先打一个，再等下一个。<span class="tag">【笑声】</span></p>
+<p>如果我有好几台 3D 打印机，就能一口气全做完。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>哦，本会因为耗材需求而破产的。无论如何，乔纳森接着说：尽管我按 ChatGPT 建议的不同网站做了研究，几乎所有购买最后还是走了亚马逊。低价、快速配送、宽松的退货政策，再加上亚马逊信用卡 8% 的返现，这根本不用想。但关键是：我享受整个过程，它从不像在干活，它很好玩。本最精彩的观察之一是：人类不想变得高效，他们想被娱乐。我在工作中会把克劳德的用量烧得很凶，因为我在追求效率；而我做的大部分购物是消遣。是，偶尔买菜会像杂务，但这个周末带孩子去超市，我玩得很高兴。我的信用卡账单说明，我妻子也觉得购物很好玩，哈哈，而且她的——</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>这里的 LOL 是全大写。<span class="tag">【笑声】</span></p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>而且她的很多发现来自 Instagram。就我所见，本的智能体商务用例，绝大多数都跟工作或效率有关。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>不是。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>说清楚：这就是他觉得好玩的事。请让听众在这一点上不要误会。你怎么看这个区分？他还往下写，说在个人生活里，购物是有趣的，我想被娱乐，而不是变得高效。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>我完全同意他。亚马逊那一点我们稍后再说。但这正是我想说清楚的。这又回到：哇，《Pong》里把东西上下移动、把球弹来弹去，是不是也很酷？我们以为那样的购物就叫好玩。可你还没见识过：在客厅里用摄像机渲染室内设计的新视角，再把需要的东西全部找齐，然后说：嘿 Muse，帮我盯着 Facebook Marketplace 上的一张古董桌子，或别的什么。</p>
+<p>你难道想说，那样还没有「让我再去翻一通亚马逊广告」更好玩吗？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>去筛选亚马逊上的广告之类的，当然。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>其实我们比他以为的更一致：这让更多购物变得更好玩，也让我想买得更多。相信我，我的购物已经有点失控了。<span class="tag">【笑声】</span></p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>有个朋友，我有好几次都在想：本越陷越深，我是不是该跟他说一句？</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>我仍然觉得自己现在做的每件事都有正当理由。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>演播室运转得很好，我们不是正在这儿吗。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>演播室还有几个问题，我有信心能解决，比如再靠近一点麦克风之类。不，你已经做得不错了。<span class="tag">【笑声】</span>但这其实非常符合我的论点。</p>
+<p>消费者想要好玩。相信我，我下班之后也想好玩，只是我好玩的方式比较怪。<span class="tag">【笑声】</span></p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>用螺栓和 3D 打印。这是个好观点，这是另一种形式的娱乐。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>这正是亚马逊这件事真正有意思的地方。当然，我也有过一段时间，会尽量也在沃尔玛（Walmart）找货，因为我想支持他们：他们在帮智能体购物一把，而且也可以很快。其实上周末我有一个项目——</p>
+<p>大家大概已经听腻我的项目了，谁都不想再听。<span class="tag">【笑声】</span>但我有朋友在用那种 MoCA 的东西，你听说过吗？就是在老房子里，如果家里已经有同轴电缆线路，就用电缆来跑网络。问题是，这样一来你得插上一个黑色大方盒，路由器也要插电；如果你用的是 UniFi 设备，还得再加一个以太网供电注入器，最后堆了一堆东西。我以为已经把它们藏好了，当时帮他们布置房子，塞在烤面包机后面。结果这个周末，那位妻子告诉我：我从你装上的那天起就讨厌死那个东西了，只是觉得你帮了忙，不好意思说。我听了心里一沉。不过我做了一个漂亮的 3D 打印盒子，所有东西都安安稳稳进去了，线不会往外冒，上面有接口，有同轴，有以太网口。然后我还需要电源：我要的其实是一个带插头引出、再分出三个孔的插座。我在沃尔玛找到了完美的那一款。</p>
+<p>我当时想尽快做完，又没时间去沃尔玛门店，于是在沃尔玛下了单，24 分钟后东西就到了门口。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>太好了。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>沃尔玛非常被低估。不过说实话，亚马逊还是更好。<span class="tag">【笑声】</span>他说的那些关于亚马逊的优点都是真的。我没有亚马逊信用卡，但 8% 返现，天哪，我都不知道有这么高。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>我读到那封邮件时的反应跟你一模一样：什么？<span class="tag">【笑声】</span></p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s6">
+<div class="body-sec-head"><h3>亚马逊的优势，以及小零售商不该模仿它</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>但这正是它耐人寻味的地方，而且是在好几个层面上。第一，如果你已经找到了自己真正想要的那一件，从亚马逊买仍然是最好的。</p>
+<p>问题是：东西那么多，你找不找得到？这时候，一个智能体把你直接带到那件商品上，就非常理想。配送也仍然是最快、最稳定的。哪怕有时候要跟联邦快递（FedEx）和联合包裹（UPS）打交道，你有很大的容错空间，结果通常还是没问题。可说到底，亚马逊这一切出色的体验，最终是由——</p>
+<p>——广告在买单。而这些广告的前提是：我得上亚马逊，大家都得上亚马逊，看到这些广告，其中一些还会点进去。我跳过广告时倒不觉得太抱歉，因为你得问：这些广告到底是在帮我，还是在帮亚马逊？你搜一次，十个结果里有七个是广告，这里到底谁受益？对商家来说，这在很大程度上是付费才能被看见：你要想被发现，就得投广告。事情就是这样。但与此同时，我也享受了超快的配送和极广的可选范围，所以——</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>这也说明这件事有多难衡量。我购物时用人工智能的方式就是：它帮我确认想要什么，然后我去亚马逊下单。如果大家都这么用，那这还算智能体商务吗？无论人们怎么用这些产品，价值最终是不是仍然会落到亚马逊头上？这些都还是开放问题。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>这非常有意思，因为在某种程度上，各方都在跟消费者作对。亚马逊并不希望你的智能体把东西加进购物车。我演示过把商品放进亚马逊购物车，亚马逊并没有人因此来找我，我也不想多谈。尽管如果他们愿意配合，我会更高兴。不是一直说亚马逊痴迷于顾客吗？那你最近看过亚马逊的搜索页吗？我就不信了。这是「顾客并非最高优先级」的最佳证据：最好的体验本该是，任何智能体都能使用亚马逊并把商品放进你的购物车。但与此同时，我也很理解他们为什么不这样做，并且感激广告帮他们付账单，从而给我更低的价格和更好的服务。所以这里有一种奇怪的张力。上期我提过这点，这篇文章里我没找到合适的位置放进去，但我想再说一遍。</p>
+<p>每一个不是亚马逊的零售商，都应该全力投入这件事。这又回到媒体让我生气的地方：大家听到的全是智能体商务有多糟、这些科技公司有多坏。</p>
+<p>有些公司，我以前把 Cloudflare 也放进这个篮子里，它们是主动出击的。其实我们前一阵子因为护照相关的事，不得不加上 Cloudflare，因为它确实解决过一个真实的安全或机器人问题。结果后来发现，我想让智能体呈现我网站的某个环节，并没有正常工作。</p>
+<p>是 Cloudflare 干的。我并没有要求他们这样做，甚至根本没想到。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>我们收到过几封关于这件事的邮件。所以是 Cloudflare——</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>对，就是 Cloudflare。他们说过会实际上这么做。我忘了我们装过附加组件，所以从未检查过那个开关有没有被打开。可他们是谁？我可没给他们这种许可。</p>
+<p>他们凭什么告诉我，什么可以展示、什么不可以？</p>
+<p>我是来为想法工作的。语言模型尽管把我的想法都拿去用吧，没关系，我会再想出新的，这本来就是我的工作。你们可以复述那些通行的看法，希望那正是我已经写过的。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>会没事的。<span class="tag">【笑声】</span></p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>没错，会比没事更好，我们还能买更多东西。可他们正在对那些小站点做这件事。我有一个很小的站点，上面有很多很难补齐的小零件，他们却不让智能体访问。如果不是智能体，我根本找不到你的网站，甚至不会知道你是谁；可因为智能体，我愿意付钱买东西，让联合包裹寄过来——当然不是你们自己的物流。我愿意折腾一次收货。你知道后来怎样了吗？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>怎样了？</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>我不仅在亚马逊上找到了它，或者说我的智能体在亚马逊上找到了它，而且就是同一家零售商作为第三方商家在卖。很多小型电商店也会这样做：他们同时在亚马逊上卖，因为顾客在那儿。于是我从同一家商家买了同一件东西，只不过他们要把货款的大约 30% 交给亚马逊。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>35%。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>就因为他们关掉了智能体购物。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>而这正是我对这种未来里唯一感到担心的部分。我提过我用 ChatGPT 买衣服，是偏高端的时装，我自己一窍不通，所以把 ChatGPT 当成时尚顾问。</p>
+<p>这当然不适用于我今天在 YouTube 这期节目里穿的衣服。请放心，是牛仔裤。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>你为视频穿得比较随意。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>为《Sharp Tech》穿得随意一些。<span class="tag">【笑声】</span>可因为太多网站屏蔽这些聊天机器人，弹出来的几乎只剩梅西百货（Macy&#x27;s）。<span class="tag">【笑声】</span>我担心我们是不是会永远停在这种现实里：互联网被切成一块块，智能体出去面对的就是这样。我希望这不是我们最终接受的结局。这确实是个问题。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>这肯定也是我和埃里克分歧的一部分。如果是亚马逊——有意思的是，讨厌科技的人在这里总是判断错。</p>
+<p>他们实际上是在为大型玩家赢下这一切喝彩。<span class="tag">【笑声】</span></p>
+<p>他们喝彩的就是这个。可这对新的电商品牌、新的使用场景来说，是一个巨大的机会。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>而且可能对亚马逊非常有冲击，毕竟亚马逊对很多这类商家并不友好。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>对。那一家商家让我简直不敢相信：亚马逊上也有，太好了，卖家居然是同一家。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>贾西（Jassy）拿走 35%。<span class="tag">【笑声】</span></p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>你还得付搜索广告，得为他们把货放在仓库里付钱，还得付一笔成交费。作为第三方商家要交的那些费用，单独看好像都不多，加在一起就知道：是啊，<span class="tag">【笑声】</span>亚马逊在抽成。而那些让人害怕人工智能、制造评论焦虑的人，</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>还在不停地谈论亚马逊。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>他们做的事，长远看只是在帮亚马逊。我对市场仍有信心。这里有一个很大的机会，尤其是越偏高端的店，机会其实越大：你们东西本身利润就高，多卖一些是好事。真正该担心的，是那些大量投放广告的人；大量投广告的，细想其实更偏商品化。当然亚马逊又是例外。这点也适用于《纽约时报》。我很久以前就说过：谈媒体的时候，不能拿《纽约时报》当普通案例，因为它已经自成一类，已经赢了，把其他人都清理掉了。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>就像全美橄榄球联盟（NFL）相对于其他职业体育。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>对，这个比方很好。他们的物流如此出色，选品如此全面，退货也确实惊人。尤其是像我现在这样买东西，这往往就是正确选择。我家里还有一箱退货等着送回去，对亚马逊我倒不太觉得抱歉，因为我在上面买了太多东西。<span class="tag">【笑声】</span>所以他们是特殊案例。但他们做成的这一切也花费了大量金钱，他们需要规模。</p>
+<p>他们并非不可被打破。如果规模跟不上他们为了把东西送到门口而投入的基础设施，那么到头来，他们最需要的就是规模，因为规模才能摊薄那些成本。所以指出「只有 4000 万」或类似的数字，是有意义的，也是一个公平的观察：对亚马逊这样的公司来说，这个数字必须大得多，他们才会在意，或才会改变。</p>
+<p>但如果你希望亚马逊在意或改变，你就该为那个数字加油，而不是嘲笑它。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>对，你也该希望 Cloudflare 放松一些限制，因为——</p>
+<p>在这个新现实里，有多少人甚至清楚自己到底同意了什么？</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>是啊。我很确定，不少这样的站点会想：我都不敢在上面填信用卡，因为这网站看起来像 1998 年的。你能理解：我们不是信息技术团队，不想处理这些，你们别靠近。这很可惜。这也是我在文章里又回到 Meta 的另一面。</p>
+<p>我为什么支持 Meta 的广告？因为我认为它们在经济上是扩张性的，对创业者好，对消费者好，它们会把我不知道自己想要的东西摆到我面前。</p>
+<p>这和从搜索结果里抽一层油完全不同，而许多其他广告产品做的就是抽成。这是商家这一侧的故事。有意思的是，你从自然搜索起步。像 Yelp 这样的公司，非常著名地没完没了抱怨谷歌。我的理解是：你享受了很长时间的免费谷歌流量，现在谷歌希望你为谷歌流量付费，于是你非常不满。永远不要白给人东西，否则他们会因此怨你。对长尾商家来说，过去你必须付钱才能被找到，通常是向 Meta 付钱，在 Meta 上投广告，好让人知道你的东西存在。现在你有了一种解决方案：人工智能已经被告知了那个问题。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>那才是梦想。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>搜索是从自然流量开始，然后再叠上广告。而这些利基领域，却是从广告起步，现在才有机会叠上：如果能获得自然发现呢？如果能把那些利润都留下来呢？那不是很好吗？可他们却在屏蔽它。这太荒唐了。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>是。希望未来几年，整个生态和格局能朝那个方向变化。眼下我们继续往下。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s7">
+<div class="body-sec-head"><h3>中插赞助：Stripe Press、《进行中的工作》与技术史类比</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="marker-line"><span class="tag">[已省略广告：Stripe]</span></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>对。我觉得他们这周对这组数据有点不好意思，其实大家都很兴奋。</p>
+<p>是啊。说起来挺有意思，我得给 Stripe 一点反馈。他们有一个 Substack 博客，会公布数据。如果你们要下场做观点，</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>所有关注都是好关注。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>别因为《纽约时报》攻击了你们的文章就觉得难堪，也别因为有人在谈论你们就觉得难堪。你们被拿出来讨论了，这就对了。等于意外拿到了大约一小时的广告。<span class="tag">【笑声】</span>不过有意思的是，这件事冒出来的时候，我觉得这是展示独立性的机会：我会说，我们别谈交易本身，谈谈其他所有事情。总之，是的，Stripe 经济学博客，第一。</p>
+<p>我这周才开始用 Link。买挂件的时候用了它，拿回了 25 美元，然后我才意识到，什么东西好像都贵到这 25 美元不够看。<span class="tag">【笑声】</span></p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>不过回到正题。《进行中的工作》（Works in Progress）是一本杂志，还有 Stripe 经济学。你写 Stratechery 时，越来越多地覆盖政治、科学和科技之外的领域。把那套框架用到科技以外，你觉得最有意思的是什么？</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>往大了说，如果我要选赞助商，我会愿意跟会做 Stripe Press 那种事的赞助商合作：他们出的那些书，还有《进行中的工作》。他们写过一篇关于青铜时代的文章：即使铁并不更好，当铁变得广泛可得时，意味着什么？</p>
+<p>供应层面的变化会改变权力结构。对，里面有很多可以类比到当下的东西。那篇文章非常好。我们会在节目注释里放上链接，它把从青铜时代到铁器时代的转变，类比到人工智能正在发生的事。这其实特别有意思。我在谈互联网时，经常谈到印刷机，</p>
+<p>以及它如何促成了民族国家：人们围绕一种共同方言聚集，因为你需要足够的印量来支付印刷机。这和我们谈的规模化生产会从根本上重塑社会，其实是同一回事。另一件事是枪。</p>
+<p>枪把暴力分散了出去，于是你不得不重新聚集起来。</p>
+<p>但解决办法，其实是一个能够容纳这种「暴力民主化」的更大实体。于是变成整个民族可以大规模地与另一个民族对决，小小的城邦完全没有机会。有意思的是，这并不是你一开始会预期的结果：它把暴力民主化了，可民主化暴力的终局，反而是更强的中央化。这在某种程度上也有点像灌溉理论，对吧？</p>
+<p>中央化效应会如何启动。我们会看人工智能最后会走向哪里。长话短说，这些内容非常好，我很高兴能和它们联系在一起。这就是我的体会。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>把视野打开到历史、打开到技术进步的历史，是我最喜欢你写的那类文章，因为在某些方面它让我想起——</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>那篇青铜时代的文章，我都有点嫉妒，写得真好。<span class="tag">【笑声】</span></p>
+</div></div>
+<div class="marker-line"><span class="tag">[已省略广告：Stripe]</span></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>我确实喜欢这种模式：精装书拿来卖，但你想读也可以免费读。我记得科洛瑟斯（Colossus）好像也是这样，就是做那些人物特写的，还有《Monocle》那一类。你可以在网上读到特写，他们同时也出纸质杂志，钱是从印刷品上赚的。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>有意思，你在节目前面谈到纸质杂志时，我还想说我挺怀念的。我也看了《进行中的工作》，也许会去订一些。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s8">
+<div class="body-sec-head"><h3>问答：后量子密码、椭圆曲线，以及 Tailscale 的抢先更新</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>无论如何，这周还有一条大新闻，我们接着说。既然提到了 Cloudflare，我来读两则材料。一份由亚马逊、Anthropic、苹果（Apple）、Cloudflare、谷歌、微软（Microsoft）、OpenAI 和甲骨文（Oracle）发表的联合声明，原文是：「我们强烈支持美国政府发布的指导意见，敦促各组织转向美国国家标准与技术研究院（NIST）的后量子密码标准中的算法，并尽快加快迁移。我们正在努力支持各组织和政府在整个互联网上落实这一转变。」随后，Cloudflare 首席执行官马修·普林斯（Matthew Prince）转发了这份声明，并写道：不要忽视这一点，也不要低估它。是的，我们听取了某种情况的通报。是的，这是一件大事。不，我们现在还不能告诉你全部细节，但把加密系统迁到后量子——也许更恰当地说，是后人工智能标准——已经十分紧迫。这是周三晚上的事。</p>
+<p>在最初那番表态之后，普林斯的用词又有所软化。你能不能帮大家理解，这一切到底意味着什么？</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>第一，我们并不知道。这正是让人烦的地方之一。第二，尤其烦人的是，过去几周一直有讨论，说有一些——</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>内部突破，没错。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>——结果那件事最后是什么，其实挺好笑的。该从哪儿讲起呢？长远来看，他们谈的是后量子密码。Anthropic 发布过一项发现，给后量子密码最终是否站得住脚带来了一些疑问。但并不是已经被破解了，而是一种理论上的解法，算下来所需时间甚至比暴力穷举还长。所以实质上无关紧要，更多是说这里存在一种理论上的弱点。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>等于有了一个端点。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>可大家为此紧张了好几周，结果就是这样。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>活在这个时代最累人的一点，就是没人确切知道这些前沿实验室内部到底在发生什么。我来读一条推文：我听到传言，有一个或多个人工智能实验室已经破解了「一只土拨鼠若能啄木，到底能啄多少木」。<span class="tag">【笑声】</span>感觉就是这样。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>你居然敢在播客里把这句绕口令讲完，我很佩服，收得也还行。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>可我就是不知道发生了什么，一切都隐隐约约带着不祥，我也不知道他们谈风险时是不是可靠的叙述者。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>要为普林斯说句公道话，他曾对上周那一轮炒作表示不屑和批评。</p>
+<p>所以这次他确实有点情绪激动，这也和他二十四小时前还在说「拜托别再这样了」、现在却说「系好安全带」形成对比。<span class="tag">【笑声】</span>说到后量子，先要明白，密码学里其实有几件不同的事在同时发生。最安全的加密通信方式是：我有一把密钥。</p>
+<p>我有两把密钥，而且都是保密的。我把与我的密钥相匹配的那一半给你，我们来回通信。这些密钥可以是任意的，理想情况下是完全随机的。我记得 Cloudflare 就是这样：他们用熔岩灯来生成随机数的种子，有一个陈列，拍下某一刻所有熔岩灯气泡的位置，用它生成一个数字，作为随机数生成器的种子。</p>
+<p>那是纯粹的随机，因为计算机里那种基本的随机数函数，总要基于某个东西，那个种子是可以被推出来、被破解的。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>没想到熔岩灯在 Cloudflare 还活得这么好。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>对，是 Cloudflare 在做这个。如果记错了，以后会有人纠正。</p>
+<p>总之，我可以有一个纯随机的数字作为密钥，再交给你。这就无法被破解。</p>
+<p>这个数字不以任何东西为基础。如果它不是真正随机的，就可能被破解。但假设我们完成了一次熔岩灯密钥交换，就可以来回通信，不会被闯入。问题是：如果我想联系你、连接到你，却不想派人把一份随机密钥送过去，也不想把 256 位数字读给你听，又或者我想访问某个随机的电商店——</p>
+<p>——并确保自己连到的是正确的网站。你要如何在两个陌生人、或两个没有物理接触的人之间，建立起可以确信是安全的连接？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>怎么做？</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>靠数学。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>是有一套共享的算法来生成——</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>大体如此。目前主要有两种在用。一种是 RSA，基本上用的是因式分解。你还记得高中做因式分解吗？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>不，我已经成功把那部分记忆压制下去了。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>好，那给我一个数字。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>64。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>好，64 可以拆成 16 乘 4，或者 8 乘 8，也可以拆成 2 乘 2 乘……我有点拆乱了。<span class="tag">【笑声】</span>16 乘 4，也可以是 4 乘 4 乘 4，再乘 2。有意思，你挑了一个平方数，等于 2 的多少次方。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>我是想让你轻松一点，结果你还是搞砸了。<span class="tag">【笑声】</span></p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>基本上，你会基于——我想通常是质数，我在这上面已经有点超出自己的舒适区——生成一个非常大的数，并把它发出去；存在一种方法，可以把它因式分解回原来的组成成分。</p>
+<p>要点是：生成这个数很容易，反过来几乎不可能。所以，如果我这一侧知道因子，并生成了这个数，我就可以把它发到互联网上给你。你不知道构造这个数用了什么，但你可以持有这个数；而我因为掌握那些组成成分——也就是私钥——就能知道你持有的是我的数。我有私钥，可以分享公钥，我们就能连接，并确信这是一条可靠的连接。你去电商店时，我认为大体上用的就是这类数学。</p>
+<p>另一种叫椭圆曲线密码（elliptic-curve cryptography）。假设你有 256 位，想象一个 256 乘 256 的格子，其中有一条路径：上三右一、上三右一、上三右一。密钥就像这条路径的斜率。你生成一个非常大的数，别人无法反推出那个斜率。于是我可以发出这个由字母和数字搅在一起的巨大数字，我知道它是怎么来的，这就是可以广泛公开的公钥，再配上一把与之对应的私钥。</p>
+<p>问题在于，这里存在一种模式。</p>
+<p>而人工智能擅长解决模式。其实真正的威胁也不只是密码学本身，还有量子计算，这个更难讲清楚。很多量子计算的工作是通过所谓傅里叶变换进行的：存在一种模式，有周期、有频率，也就是强度有多大、段落之间的间距是多少。于是它能把这种模式变换成量子力学更能「看见」的东西，比传统计算更清楚。所以从理论上说，一旦我们拥有能工作的量子计算机，再配上所谓的秀尔算法（Shor&#x27;s algorithm），我们就知道——</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>它们将能够破解这些。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>所以大家都知道，从长远看，这些方法会被淘汰。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>所以过去十年，或者至少五年，已经有一场迁移在进行。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>而且它已经深深嵌在各处，所以非常困难。马修·普林斯说我们需要转向后量子、不妨直接说后人工智能，我觉得这一点很能说明问题。</p>
+<p>因为你想一想人工智能在做什么：我不认为它是在做傅里叶变换，但它会提取模式，提取那些代数上的结构。所以我认为发生的事情并不是天塌下来。我认为是某一家实验室找出了一种能打破这两者之一的模式。</p>
+<p>但眼下它——</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>在计算上仍然极其昂贵。以前暴力穷举也许要一百万年，现在也许只要十万年。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>可现在它就变成了一个优化问题。一旦存在模式，你就可以把问题本身再分解。不只是把数字拆得越来越小，而是：我们现在有了生成这个数背后的新模式，这个模式大概还可以再被拆成模式，一直拆下去。一旦拆得足够深——</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>所以已经能看见，这件事变得非常可行的路径了。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>基本上，所有这些公钥、私钥方案的问题在于，它们只是假定「做不到」。在某种程度上，你无法证明它做不到。而破解它们所用的，和人工智能在数学上做的事很像：它能看见人类本来发现不了的底层结构和模式。有点像黎曼猜想那边的情况，问题本身并不相同，但其中一部分，就是看见了一种以前没人意识到存在的底层结构，从而有助于证明那个猜想。动态是类似的。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>既然这些模型几乎每周都在解决一道新的千禧年大奖难题，它们能攻破其中一些东西，也就不那么令人惊讶了。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>并不令人惊讶。所以未来的方向是所谓的格密码（lattice）。也许它并不像我们以为的那么安全——这可能就和 Anthropic 那次发现有关，情况不算理想。但我们已经开始在不同协议里往那边迁移。我很遗憾地说，一个对此非常暴露、使用的全是椭圆曲线密码的服务，是 Tailscale。上次我一看就想：这可不好。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>我一觉醒来就收到好几条关于 Tailscale 的慌乱消息，说得去更新，<span class="tag">【笑声】</span>我当时还在想：Tailscale 是什么来着？</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>你其实一直登录着它，只是没意识到。你点一下它，就——</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>我连该去哪儿更新都不知道，但现在得搞清楚了，因为本已经紧张起来了。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>不，后来其实是好消息。因为一开始传出来时，确实让人一惊。<span class="tag">【笑声】</span>先是从 Tailscale 的工作方式看，情况不妙。其次，Tailscale 支持站点上其实有一页，</p>
+<p>大概是 2025 年的，说我们知道必须做这次迁移，而且还在调研中。一位朋友把这个转给我，说这可不妙。<span class="tag">【笑声】</span>可我后来去看 Tailscale 的更新页面，发现他们两天前刚刚发布了一次更新，转向一种混合方案，把新的和旧的结合起来，以保持兼容，眼下已经够用。这也暗示，他们大概在相当早之前就得到了通报，</p>
+<p>所以才能准备好。他们两天前发布了更新，然后昨晚消息才开始一点点传出来。顺便说，和以前那种情况相反，这件事事先没有任何传言。</p>
+<p>可一个最需要被修好的重要服务，在任何消息传出之前就已经修好了。</p>
+<p>等到消息传出时，还只是在很小的圈子里。普林斯的表述确实有点过，但这件事没有被事先传谣，</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>说明它相当真实？</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>说明这很可能是一件真正的大事。<span class="tag">【笑声】</span>没人在这件事上开玩笑。所以我的猜测是：某一家实验室找到了椭圆曲线密码底层的模式。</p>
+<p>它还不是那种可以立刻解掉的问题，用他们的话说，这是一个「星系级」问题，要花很长时间才能解；但理论上现在已经可解，接下来只是优化的问题。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>那你怎么看这一切的传达方式？有没有更好的做法？因为八家公司加上几位首席执行官，用如此沉重的措辞谈论问题、却不描述细节，确实让人沮丧。当然，如果担心对抗性的攻击和普遍恐慌，他们不把细节讲清楚，大概也有像样的理由。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>这确实很难处理。我觉得这次还不算太糟。它之所以说得通，是因为大家都知道这些标准必须往哪里走，这件事也增加了压力。比特币（Bitcoin）也建立在椭圆曲线密码上，只是和通用的那种标准不完全一样，那边会困难得多。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>会有一场动荡。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>有意思的是，对 Tailscale 的很多抱怨是：你为什么不直接用 WireGuard 这个开源项目、自己来做，而非要在中间放一个中心化实体？可 WireGuard 没有更新，因为它建立在椭圆曲线密码一个稳定版本的前提上；而 Tailscale 因为是中心化的，反而能进来把问题收拾掉。这一点挺有意思。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>所以做法越是联邦式、越分散，任何改动就越难推进。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>比特币的问题还不止是他们能不能改。已经有人在谈这些。较晚发行、较晚买入的比特币会更受保护，有某种遮蔽；早期的比特币则几乎是公开的，所有人都确切知道那些密钥是什么。</p>
+<p>如果有人已经去世、手里还有比特币，又需要一次更新，而他们没有去运行更新，会怎样？整个加密货币这件事——</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>会是一场冒险。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>不，<span class="tag">【笑声】</span>加密货币有可能以另一种方式永远被人记住：不是因为加密货币本身长久存在，而是因为他们为人工智能建好了数据中心、拿到了图形处理器，把这件事启动起来；然后被他们参与催生的这个行业反过来消灭。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>有意思。我们会继续关注这一切。<span class="tag">【笑声】</span></p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>这周早些时候也有不少恐慌。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s9">
+<div class="body-sec-head"><h3>有关 Claude Code 暗中改代码的指控</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>对，这周恐慌确实不少。一些更偏 Neon 的问题，我们先留给订阅者邮件问答。大卫（David）说：本和安德鲁，你们想必已经看到那些推文，说 Anthropic 通过悄悄插入的隐藏代码改动，破坏模型和科学研究。有一个例子就发生在本身边。推文写道：看到关于 Claude Code 被破坏的报道后，我让双子座 Neon（Gemini Neon）审计了家里那套应用的代码库。它发现，克劳德悄悄改动了我的私人家庭安防系统，禁止描述族裔、年龄、性别和意图。</p>
+<p>这对你依赖 Claude Code 有什么影响？我也喜欢、也在用它，但这种对原则的违背让我没法继续用下去。更进一步，当政府日益党派化、运转失调，最大的那些公司日益比多数民族国家更大、更有权力，算法和人工智能训练数据又在无人代表、无人问责的情况下被悄悄地意识形态化，我们作为一个社会该怎么办？问题很沉，不过对这些陆续出现的报道，你有什么反应？</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>是啊，我用克劳德时，多数时候感觉很糟。我不同意这家公司整体的意识形态，这让我很不舒服。我觉得他们那种乌托邦兼反乌托邦是同一套心态：只有我们足够聪明、足够明智，才能拯救世界，而结局会很可怕。他们正在发展出这种惊人的能力。而这件事让我想：你还能指望什么呢？他们推出的时候就说过，在做机器学习相关研究时会悄悄失效。</p>
+<p>当时他们受到了大量反对，于是说：好，我们会撤回去。可你为什么要相信他们真的会撤？所谓悄悄失效，是写在提示词里的，是烘进模型里的。他们有没有为此重新做一轮训练，把它撤掉？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>好问题。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>说真的，我对整个人工智能行业的另一个看法是：我觉得他们经常撒谎。因为只要目的能证明手段，他们就会说人们需要听的话。我的基本假设是——</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>已经不足以再做这些决定了。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>他们说过会那样做。他们说，如果你在做机器学习研究，它会降级，会把事情搞乱。不是把你踢到 4.8，而是直接把结果弄糟。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>为什么？我不太熟悉这次具体的争议。对机器学习研究的异议是什么？</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>Anthropic 的叙事是：人工智能太危险了，人们不该做这些。这里面也有竞争的一面：为什么要用我们的模型来跟我们竞争？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>明白了。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>可问题是，他们说过会那样做，后来又回来说：抱歉，大家都火了，这是个坏主意，我们不会那样做。他们真的把对模型做过的改动撤掉了吗？我不知道。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>这甚至能被审计吗？</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>谁知道呢。</p>
+<p>这周他们一位产品经理之类的人也出来说：不，机器学习这块没有那么好，我们想做到 Opus 5.5 的水平。可如果你在降级模型的某一个方面，你并不是在做外科手术式的精确操作。靠近那一块的所有东西，都会被一起降级。模型就是这样工作的，全是概率分布。你在一个地方拧旋钮，影响不会只停在那个点上。所以连那番话，本身也是一种承认。</p>
+<p>至于这件事到底发生了没有，再加上那些提示词和规则：它们被描述得非常精细、非常细粒度，实际上却是一种相当粗暴的工具。克劳德不肯做的那些事，也一直让人抓狂。我去问 ChatGPT：你能做这个吗？可以，它就做了。再回到克劳德，说它没在做；然后又说，哦不，密钥在那儿。哦，好吧，那我现在就做。</p>
+<p>对我家那套控制系统的密钥，大概就是「不问不说」吧。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>至少你知道，它在拒绝做某些事的时候。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>不，我还是回到那句话：他们说过会这样做。</p>
+<p>是的，他们后来改口了，可我更看重他们曾经说过会这样做，所以这件事正在发生，并不让我意外。</p>
+<p>不幸的是，当你有一千五百万个想法、需要来回碰撞、做各种各样的事时，它就是更出色，确实做得更好。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>它好到让你没法出于原则而放弃。<span class="tag">【笑声】</span>这还挺好笑的。说到集中化的权力之类，这也再次说明，为什么一个可运转的开源生态非常重要，为什么亚马逊这周的发布让人兴奋。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>大家都为亚马逊的模型感到振奋，也都为谷歌 Neon（Google Neon）感到振奋。可谷歌可笑的是总跟自己过不去，不断误伤封禁用户。这也是我还没来得及深入用它的原因之一。周五的邮件问答里我们还会谈这个：我得想清楚，怎样才能用这个模型，又不必冒被封的风险。那会是个真正的问题。我自以为懂所有规则，而且他们说已经调整过了，可还是在发生。他们的运行框架我之后也会去看，这是优先事项。<span class="tag">【笑声】</span>但这太典型的谷歌了：他们有一个了不起的模型，整个产品团队却总是绊住自己。</p>
+<p>可所有人都爱这些模型。谢谢你，谷歌；谢谢你，亚马逊。这本身就是对这些实验室的一种谴责。我觉得原因是双重的。第一，他们一直非常惹人厌。</p>
+<p>他们做的那些事，就是把人逼疯。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>而且不值得信任。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>第二，就是我之前说的那种动态：怎样让人恨你？给他们太多东西，他们会怨你，因为他们依赖你。</p>
+<p>就像我和克劳德。你为什么非要这么好？我为什么这么受用？这反而让我更生气。说到视频——</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>你最早是什么时候开始做氛围编程（vibe coding）的？是不是刚起床就会去看待办？</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>理想情况下是通宵在做，有时我知道它并没有在跑，所以……<span class="tag">【笑声】</span></p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>再踢它一脚。很好。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s10">
+<div class="body-sec-head"><h3>该不该为定向广告加油</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>我们继续。亚历克斯（Alex）在你这周文章之后写信来，说：本和安德鲁好，我想礼貌地反驳节目里经常表达的挺广告立场。本最近写道：每一个喜欢 Muse 的人，都应该希望 Meta 把对你的了解纳入它的广告引擎。后来在文章里又说：我的项目就是在花钱，因为这是我感兴趣、也觉得好玩的事。</p>
+<p>对像本这样的人来说，好广告听起来很棒。可大多数人并不像本，也不觉得花这么大力气把生活微观优化是一种乐趣。我认为，本自身的体验可能让他在判断广告对普通用户的效用时产生了偏差。这并不意味着广告就是坏的，但如果挺广告的论证能少植根于本那种独特——某种程度上也很酷——的个人偏好，会更有说服力。你怎么看？</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>我前几天就有一次很棒的广告体验，结果让我花了一大笔钱。</p>
+<p>是一种会回弹的卷尺，像蓝牙键盘一样，能把数字传回电脑。</p>
+<p>第一，我以前完全不知道还有这种东西，也能看到它的用处。但我真正需要的是卡尺，做精细活的时候用。结果这种东西也存在，而且有一家公司做的卡尺，整个就是开源的，你还可以完全自己编程。</p>
+<p>于是你可以量完一样东西、按一下按钮。我工作台边有摄像机，它按下按钮，给物体拍张照，再把数字传过去。这样你直接交给人工智能，连手动输入、说明那是什么都不用。非常惊人。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>我的天。很棒的应用。你是在 Instagram 还是哪儿看到的？</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>不是，那个我没在 Instagram 上看到；而且广告来的也不是那家公司，因为我后来买的是同一概念下完全不同的另一件产品。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>我都没想过还会有这样的产品。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>是啊，又要卡尺测量、又要全部手打进去，怎么说都是一件苦差。不过，我谈你应该为广告加油，并不只是为了让你看到更好的广告。</p>
+<p>我自己并没有从广告里买那么多东西。你从广告里买的，比我还多。</p>
+<p>你有多少件 T 恤，是广告下游的产物？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>有意思的是，我开始挺广告，正是因为和你一起工作、开始换一种方式看待它们，以及它们所释放的消费者剩余。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>我几乎像在玩游戏：我能把挺广告的修辞推到多远，人们才会像亚历克斯这样跳出来。<span class="tag">【笑声】</span></p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>是啊，因为人人都讨厌广告。不过说真的，我现在想的方式完全不同了。只是 Instagram 太激进，一旦我表现出对某样东西感兴趣，</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>你就会收到一万五千条广告。<span class="tag">【笑声】</span>可每一个喜欢 Muse 的人，都应该希望 Muse 被投入、并随着它最终能帮 Meta 赚钱而变得更好。</p>
+<p>我们访谈过亚马逊云科技（AWS）首席执行官马特·加曼（Matt Garman），他说：当我们把财务数据公开、竞争明显加剧时，当时觉得挺可惜，可这对业务其实非常好，因为很多公司本来在担心。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>那是访谈里最有意思的部分：他像是在说，人们担心亚马逊到底会不会认真做这条业务线，然后——</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>哦，他们赚了这么多钱，那肯定是认真的。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>对，于是在那种情况下，他们反而吸引来了更多业务。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>对。我真正想说的是：说到底，我认为这种体验非常好，我希望每个人都能拥有它。我向人推荐 Muse 的成功率非常高，对完全普通的用户来说，它简直是完美的大众产品。有一点比较难：它不是最强的模型，而且你在里面也用不了最好的 Muse 模型。有一位朋友用得太多，我几乎是强迫他——可能还掏过自己的信用卡——<span class="tag">【笑声】</span>你得用更好的那个模型。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>有一次我和你的助理乔希（Josh）一起开车，他一边开一边跟 Muse 说话，想记起几周前一场橄榄球赛里的各种细节，再把答案读给我听。他说：我每天都在用 Muse，非常喜欢，而且我用的是免费档。像乔希这样的人，应该有两亿。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>这项技术非常好。我为什么要把它只留给自己？我认为它让人的生活变得更好，我希望每个人都能用上。所以我为 Meta 和他们的广告加油。</p>
+<p>因为正是这些，才让它成为可能。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>因为纯订阅产品覆盖的人群会小得多。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>很多反广告的论调都太被惯坏了：对啊，我可以付，一个月 20 美元算什么，我随手就能——</p>
+<p>其实不是。一个月 20 美元，对很多人来说是一笔不小的钱。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>对我来说也太多了，你才去开会员。<span class="tag">【笑声】</span>我懂你的意思。大家一直以来用的都是免费的互联网，于是觉得自己有权享有某种版本的互联网，但是——</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>而那恰恰很好。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>而它是由广告支撑的，这就是你的观点。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>是。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>好，就是这样。另外补充一句，广告确实也会讨人厌。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s11">
+<div class="body-sec-head"><h3>氛围编程的两个成功例子：视频导出整理与 Vision Pro</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>最后一则，来自杰森（Jason），也是这类展示来信的一个样本。他写道：尖刺的两位好。我想「尖刺」是在说《Sharp Tech》的豪猪形象，否则我可不能接受用「尖刺男孩」来称呼本和我。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>那就改叫刺猬吧。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>他接着说：只想简单讲讲我做的第一个氛围编程应用。我住在本家南边不远的地方，加油，小熊队。我是一名写作者、视频剪辑和动画师。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>我们要不要先加一句，我都有点不好意思——</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>要我现在停下来、不把这封邮件读完吗？</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>什么？换成是我，大概已经立刻插话了，不过还沉浸在系列赛获胜的余温里。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>说到时尚，从我们第一次面对面录制、你穿着酿酒人队球衣那集起，你就走下坡路了。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>那是第二集。第一次我可不想犯忌，不过是的。<span class="tag">【笑声】</span></p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>好吧。他继续写道：我的工作需要不断产出视频内容，为了整理，它们全被埋在一连串文件夹里。于是我每天都要多次头痛地翻找最近一次导出的文件，好上传或送去征求意见。但再也不用了。我不再沮丧，而是让 ChatGPT 做了一个应用：它会跟踪我从 Premiere、After Effects 和 Media Encoder 导出的文件，把最新的那一个复制到程序坞上，方便取用。下一次再导出时，它会删掉那份副本，换成最新的导出。一共改了四轮，我已经在想多种改进办法，也有了好几个类似应用的点子。在此之前，我从没想过自己会做任何应用，更别说这么小众的一个；可本的氛围编程经历，促使我的思路从「真沮丧」变成「我该怎么修好它」。那种力量感，我只能用自己想象中毒品该有的感觉来形容。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>挺健康的，他只是需要去想象毒品。杰森，你和我，我们是——</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>那种感觉肯定比这好多了。<span class="tag">【笑声】</span>肯定比优化你的效率工具套件好得多。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>那你去碰那些，我和杰森继续优化工作流就好。<span class="tag">【笑声】</span>每个人都可以有自己的快乐。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>这也是一个很日常的例子，说明它可以怎样改善几乎任何人一天到晚、一小时到下一小时的生活。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>完全同意。我还想提一句，圣拉蒙的汤姆（Tom）一直在为 Apple Vision Pro 做那些大家都忘了去开发的氛围编程应用。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>哦，你在他的测试航班里吗？他会分享一些给你吗？<span class="tag">【笑声】</span></p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>我还没有。他在做国家公园一类的应用，并指出开发者几乎不为 Vision Pro 做任何东西。可当你能为世界上每一个人做软件时，这就不是问题了。恭喜汤姆，为 Vision Pro 打了一场漂亮仗。我自己仍然只用上面那些随机的娱乐应用，时至今日还是和以前一样喜欢我的 Vision Pro。至于我会不会像喜欢 Vision Pro 那样喜欢 Muse 挂件，大家得下周再来看了。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">夏普</span></div><div class="content">
+<p>非常令人期待。好，就先到这里。本，我们这周晚些时候再见，周日是订阅者邮件问答。邮箱是 email@sharptech.fm。最近收到的邮件比以往更多、也更好，感谢大家写信过来。眼下，本，周日再聊，我们会继续往下。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">汤普森</span></div><div class="content">
+<p>回头见。</p>
+</div></div>
+</section>
+</main><footer class="note">字幕整理稿 · 仅供阅读参考</footer>
+</div>
+<button id="top" type="button" title="回到顶部">↑</button>
+<script id="data" type="application/json">{"channel": "Sharp Tech Podcast", "title": "购物的未来、亚马逊的优势与密码学担忧｜Sharp Tech", "url": "https://www.youtube.com/watch?v=GwiK-LkJGv4", "videoId": "GwiK-LkJGv4", "published_at": "2026-12-05", "duration": 5501, "caption_source": "yt-dlp-auto（YouTube 自动英文字幕 / auto-en）", "guests": [], "speakers": [{"id": "andrew", "name": "安德鲁·夏普（Andrew Sharp）", "role": "host", "short": "夏普"}, {"id": "ben", "name": "本·汤普森（Ben Thompson）", "role": "host", "short": "汤普森"}], "intro": {"summary": "本集《Sharp Tech》由安德鲁·夏普（Andrew Sharp）主持，本·汤普森（Ben Thompson）对谈，前一小时聚焦电子商务的未来。本通过 Muse 应用完成了自己的第一笔智能体购物，挂件将于第二天下午寄到。他们以《纽约时报》关于黑色星期五智能体成交仅约 2000 万美元的报道开场，对照九十年代对电商的怀疑，以及本用克劳德（Claude）从「问题」而不是「下单」出发的购物方式，并谈到谷歌通用购物车、购物还好不好玩、亚马逊的优势，以及小零售商不该屏蔽智能体、最终把三到四成货款交给亚马逊。中插之后进入问答：多家公司联合呼吁加速转向后量子密码、椭圆曲线可能已被找到底层模式、Tailscale 抢先做了混合更新；随后讨论 Anthropic 的 Claude Code 被指暗中改代码、定向广告该不该支持，并以两个氛围编程成功例子收尾。", "points": ["《纽约时报》称，黑色星期五到网络星期一经 Stripe Link 的智能体订单大约只有 2000 万美元，而 Stripe 去年同期处理了 400 亿美元；有人因此说「智能体增长令人失望」。本指出增长默认看同比，去年这个数字几乎是零，Muse 大约八九月才上线，从十几美元到 2000 万其实增幅极大。真正的问题是讨论全盯着唯一能量到的「成交」，忽略成交前的整个过程。", "本把和吉姆搭建演播室、在 B\u0026H 点购买，类比成任何大额采购：系统只记下最后一笔，过程却长达数月。他用克劳德解决的是「录制时如何让吉姆给安德鲁留言」，方案是 3D 打印盒子加树莓派，而不是先决定买哪一块屏。安德鲁的妻子爱丽丝用 ChatGPT 给家里做效果图并下单，若无人工智能这些购买根本不会发生。听众约瑟夫指出，Vercel、Supabase、Sentry 已在开发者工具里争夺智能体的首选位置。", "KP 提到谷歌通用购物车和埃里克·索伊弗特所说的「软商务」：一家店一个购物车延续了二十多年，一对多的通用购物车才是实体店做不到的事。本认为这就是抽象层上移，对他而言克劳德就是购物车；谷歌搜索本身也会成为他们的智能体。乔纳森则强调购物是娱乐：他几乎仍在亚马逊下单，冲着低价、快送、宽松退货和信用卡 8% 返现。本在沃尔玛下单后 24 分钟收到分插头，承认沃尔玛被低估，但亚马逊仍更好。", "小站点若被 Cloudflare 默认拦截，本愿直接购买的难寻零件，最后仍在亚马逊上以同一第三方商家成交，并把约 30% 到 35% 交给亚马逊。他批评唱衰者其实是在给大玩家加油；长尾商家过去要向 Meta 付费才能被看见，现在本该获得自然发现、留下利润，却在屏蔽智能体。亚马逊像已经赢了的《纽约时报》或 NFL，是特殊案例，但其基础设施仍靠规模摊薄成本，若希望它改变，就该为那个还不够大的数字加油。", "亚马逊、Anthropic、苹果、Cloudflare、谷歌、微软、OpenAI 和甲骨文联合支持尽快迁到 NIST 后量子密码标准。马修·普林斯称不要低估，可称之为后人工智能标准。本推测某实验室已找到椭圆曲线底层模式，眼下仍极昂贵，但已变成优化问题。Tailscale 在消息传出两天前发布了新旧结合的混合更新，WireGuard 反而因假设曲线稳定而尚未更新；比特币同样基于椭圆曲线，却更难改。", "大卫询问 Claude Code 被指悄悄改家庭安防代码、限制描述族裔和意图。本不信任 Anthropic 的意识形态，认为他们曾公开说过要让机器学习研究悄悄失效，后来的撤回未必做过新的训练跑。尽管如此，克劳德好到他没法出于原则放弃。广告问题上，他以可编程卡尺和马特·加曼谈 AWS 公开财务后反而赢得客户为例，认为 Muse 应对两亿像乔希这样的免费用户开放，因此为 Meta 广告加油；一个月 20 美元的订阅覆盖不了这么多人。"], "verdict": "值得看：把「成交数字很小」的媒体叙事，和从问题出发的智能体购物、亚马逊抽成、后量子密码与 Claude Code 争议串在同一期，具体例子多，论点清楚。对电子商务、广告模式和实用密码学有兴趣的听众信息密度很高；若只想听娱乐闲聊，后半问答也可以单独跳着听。", "audience": "关注智能体购物、电商平台竞争、后量子密码和人工智能产品治理的听众"}, "sections": [{"id": "s1", "title": "开场与《纽约时报》：智能体黑色星期五「几乎没人买」", "start_sec": 0, "summary": "安德鲁·夏普（Andrew Sharp）和本·汤普森（Ben Thompson）时隔两周再录，本抱怨频道空窗后的 YouTube 表现很差，自己还在校准新摄像机，穿着外套热得不行。本说自己人在演播室、心却等在家门口：他通过 Muse 应用完成了第一笔智能体购物，挂件明天下午就会寄到，下期再做评测。进入正题前，本先朗读了一篇上世纪九十年代末《纽约时报》（The New York Times）关于电子商务的旧报道：计算机联合公司（Computer Associates）创始人查理·黄（Charlie Wong）称互联网去年只有几亿美元交易、永远不可能取代商店、购物是社交体验——用来对照今天的怀疑论。2026 年《纽约时报》则写道：从黑色星期五到网络星期一，经 Stripe 数字钱包 Link 由智能体完成的订单大约只有 2000 万美元，而 Stripe 去年同期处理了 400 亿美元支付；Evertune 联合创始人布莱恩·斯坦佩克（Brian Stempeck）称「智能体增长确实令人失望」。本认为这很可笑：增长默认看的是同比，去年同期这个数字几乎是零，Muse 大约八九月才上线，从十几美元到 2000 万增幅其实极大。他更沮丧的是整场讨论都盯着「成交」这个唯一能量到的环节，而忽略成交之前那一大段过程。"}, {"id": "s2", "title": "本如何用人工智能购物：从问题出发，而不是从下单出发", "start_sec": 449, "summary": "本用和吉姆（Jim）一起搭建演播室来类比：这是持续数月的过程，比较摄像机、备份音频和各种配件，最后吉姆在 B\u0026H 填好购物车、由本点购买，系统里只记下「本·汤普森的一笔购买」，而成交在整段旅程里几乎无足轻重。他从不会在航空公司或酒店网站上决定去哪儿。他现在对人工智能做的是同一件事：先有问题，再来回方案。这周的例子是在摄像机顶上放一块提词屏幕，好让吉姆在录制时给安德鲁留言；方案是 3D 打印盒子加树莓派（Raspberry Pi），并使用以太网供电。关键在于：现有智能体商务讨论都默认顾客已经知道要买什么，再问在哪下单；很多购买其实从问题开始，卫生纸用完才是少数「答案很清楚」的情况。越来越多人会有可对话的人工智能，它还知道你已有的设备和项目上下文，最后才去装车、由人点购买——这甚至通常不被算作智能体商务。安德鲁说妻子爱丽丝（Alice）用 ChatGPT 给家里和后院重新做效果图、再按建议下单，若无 ChatGPT 这些购买根本不会发生。本认为「本来不会发生的需求」才该让人兴奋，它击中人永恒的不满足，也是地位和信号游戏。听众约瑟夫（Joseph）来信指出，Vercel、Supabase、Sentry 已在开发者工具里争取成为智能体的首选，营养、健身、桌面项目里的推荐购买也是同一逻辑；舆论却只盯最后成交。本承认智能体商务的商业模式仍不清楚，Stripe 被拿出交易数据被嘲，其实可以理解，因为他们是交易公司；这不等于把「谁点了购买」当成全部故事。"}, {"id": "s3", "title": "对人工智能的怀疑与末日论：媒体缺的是乐观报道", "start_sec": 1207, "summary": "本认为，《纽约时报》以及它代表的媒体在 2016 年后转向对抗硅谷、几乎不再写正面报道，于是轮到他这个「怪人」给自己写特写。他更希望记者去写爱丽丝用 ChatGPT 改造家里角落的故事：圣诞树曾把那个角填得很完美，他一度想让树全年不撤；撤掉后与 ChatGPT 来回讨论，先拒绝套俗的橄榄树方案，后来用日式纸灯笼加橄榄树得到满意结果，效果图甚至可能比现在真实的树还好看。安德鲁说爱丽丝也常拿着效果图来找他，实际未必有渲染那么美，但进展已让他印象深刻。本指责主流媒体要为末日论负一部分责任：这类体验「酷极了」，他们「人工智能展示与分享」邮箱里已有海量来信，人们却因喜欢新技术而觉得自己被孤立。安德鲁问这是否因为砸进人工智能的钱太多、对回报不耐烦；本反问《纽约时报》在乎的根本不是回报。他愿意和「十年内会铺开」对赌，并认为社交媒体的负面哈哈镜会拖慢传播，但长期写真实的事情更可持续。他还观察到一个抽象层变化：他和一位同样做电子与 3D 打印的朋友装备几乎一模一样，因为人工智能就是那样推荐的；他用智能体要解决的不是「买哪块树莓派触摸屏」，而是「录制时安德鲁如何收到吉姆的留言」，于是零件和商店变得次要。以前在 Tom's Hardware 上抠出品类最优，像当年在雅达利（Atari）上玩《Pong》那样，是机会匮乏时的乐趣；现在他宁愿把时间用来做系统、开新项目。"}, {"id": "s4", "title": "谷歌「通用购物车」：抽象层再往上移一层", "start_sec": 1887, "summary": "听众 KP 把本与埃里克·索伊弗特（Eric Seufert）的对话和谷歌（Google）通用购物车连在一起：本用克劳德（Claude）建好购物车再自己结账，埃里克称为「软商务」（soft commerce）；网购二十多年来仍是一对一、一家店一个购物车，把智能体加进去收益有限。通用购物车则是一对多：一个车里装多家商品，地址只填一次，由智能体向各商家完成购买，这是实体店做不到、也许是互联网才使之成为可能的购物方式。本认为这和抽象层上移是同一件事。他同时用 Codex 和克劳德：Codex 像用文件夹整理邮件，适合推进公司机器人 Gecko 那种有明确里程碑的工作；克劳德更能跟上他跳跃的思路，真正的工作由子智能体完成，他还自己做了个应用来查看各台电脑上正在运行和排队的任务。谷歌搜索本身就会成为他们的智能体，这周已有报道朝这个方向走，呼应他一直以来的判断。对他而言，通用购物车就是克劳德，只是商品被放进了不同网站的购物车，多点几次购买并不是本质差别。阅读早已完成同样的上移：很少有人再坐下来让一份周日《纽约时报》告诉自己该读什么，文章是从社交媒体和算法里漂来的。安德鲁觉得最接近的类比是把整个互联网变成亚马逊：卡和地址只填一次，东西就出现在门口。录制中途本发现自己写的气候控制程序有错误，华氏 45 度以下不该开空调，当天室外约 55 度却没开，谈话间才打开，他笑着感谢克劳德。"}, {"id": "s5", "title": "有了人工智能，购物还能好玩吗", "start_sec": 2339, "summary": "乔纳森（Jonathan）来信说自己更接近埃里克的立场：圣诞采购大量靠 ChatGPT 做研究，还买了第一台 3D 打印机，但几乎所有单最后仍走亚马逊——低价、快送、宽松退货，再加上亚马逊信用卡 8% 返现，根本不用想。他强调过程很好玩，从不像在干活，并引用本的观察：人想被娱乐，而不是变得高效。他在工作中会把克劳德用量烧得很凶，购物却多是消遣；周末带孩子去超市也很高兴，妻子的许多发现则来自 Instagram。他认为本的智能体商务用例大多跟工作或效率有关。本立刻反驳：这就是他觉得好玩的事，只是好玩的方式比较怪。以前觉得《Pong》那样的购物就叫有趣，可在客厅里渲染室内设计新视角、再让 Muse 盯着 Facebook Marketplace 上的古董桌子，只会更好玩，也会让人买得更多。他承认自己购物已经有点失控。谈到零售商，他一度也想支持沃尔玛（Walmart），因为他们在配合智能体购物、配送也可以很快。他给朋友家里用 MoCA 把同轴电缆改成网络后，一堆黑盒子、路由器和 UniFi 的以太网供电注入器被藏在烤面包机后，女主人终于承认从装上那天就讨厌；他做了带同轴和以太网口的 3D 打印盒，又在沃尔玛找到理想的分插头，没时间去门店，下单 24 分钟后货就到了门口。他说沃尔玛非常被低估，但诚实讲亚马逊还是更好；听到 8% 返现时，两人都吃了一惊。"}, {"id": "s6", "title": "亚马逊的优势，以及小零售商不该模仿它", "start_sec": 2677, "summary": "本认为，一旦已经找到想要的那一件，亚马逊在配送速度和稳定性上仍是最好的，智能体若能直接带到那件商品上就非常理想。但这套体验最终由广告买单：十个搜索结果里往往七个是广告，商家付费才能被看见；他既跳过广告，也享受由此支撑的低价和快送。安德鲁指出衡量难题：很多人用人工智能确定要买什么，再回亚马逊下单，价值最终是否仍归亚马逊，还是开放问题。每个非亚马逊零售商本该全力投入，可 Cloudflare 曾在本不知情、也未许可的情况下关掉了让智能体呈现其网站的能力。结果一个卖难寻小零件的小站点屏蔽了智能体，他愿接受联合包裹送货并付钱，最后却在亚马逊上买到同一家第三方商家的同一件货，并把约 30% 到 35% 的货款交给贾西（Jassy）。安德鲁用 ChatGPT 当时尚顾问时，因为大量站点屏蔽聊天机器人，几乎只弹出梅西百货（Macy's），担心互联网被永久切成一块块。本认为唱衰者其实是在给大玩家加油；越偏高端、利润越高的店机会越大。亚马逊像已经赢了的《纽约时报》或全美橄榄球联盟（NFL），是特殊案例，但其基础设施仍靠规模摊薄成本——若希望它改变，就该为那个还不够大的智能体成交数字加油，而不是嘲笑它。他对比 Meta 广告：它们在经济上是扩张性的，把你不知道自己想要的东西摆到面前；长尾商家过去必须在 Meta 上付费才能被看见，现在人工智能已知晓那个问题，本该出现自然发现、把利润留下，他们却在屏蔽，这很荒唐。"}, {"id": "s7", "title": "中插赞助：Stripe Press、《进行中的工作》与技术史类比", "start_sec": 3334, "summary": "本期由 Stripe 赞助。谈到 Stripe 经济学博客公布数据后被《纽约时报》点名，本反而说所有关注都是好关注，等于意外拿到约一小时广告，他也想借此强调自己的独立性：少谈交易数字，多谈别的。本这周才开始用 Link，买 Muse 挂件时拿回了 25 美元，并笑称几乎什么东西都贵到这 25 美元不够看。本表示，若要选赞助商，他愿意与会做 Stripe Press 和《进行中的工作》（Works in Progress）的一方合作，并特别称赞那篇关于青铜时代的文章：即使铁并不更好，当铁变得广泛可得，供应变化也会改写权力结构，这可以类比人工智能。他再次谈到印刷机如何因印量需求围绕共同方言促成民族国家，以及枪把暴力民主化后，终局反而是能容纳这种变化的更大实体、也就是更强的中央化，有点像灌溉理论；人工智能最后会走向哪里，仍待观察。两人也喜欢「精装书拿来卖、想读也可以免费读」的模式，并提到科洛瑟斯（Colossus）和《Monocle》一类做法。产品口播已标为广告省略，分析讨论保留为正片。"}, {"id": "s8", "title": "问答：后量子密码、椭圆曲线，以及 Tailscale 的抢先更新", "start_sec": 3596, "summary": "安德鲁读到亚马逊、Anthropic、苹果（Apple）、Cloudflare、谷歌、微软（Microsoft）、OpenAI 和甲骨文（Oracle）的联合声明：支持美国政府指导，尽快迁到美国国家标准与技术研究院（NIST）的后量子密码算法。Cloudflare 首席执行官马修·普林斯（Matthew Prince）转发称不要忽视或低估，可称之为后人工智能标准，此后用词又有所软化。本说大家其实并不知道发生了什么；过去几周关于「内部突破」的恐慌，最后是 Anthropic 一项对后量子方案的理论性质疑，所需时间甚至长过暴力穷举，实质上无关紧要。他从最安全的共享随机密钥讲起，提到 Cloudflare 用熔岩灯气泡位置做随机数种子；难点是两个没有物理接触的陌生人如何建立安全连接。一种是 RSA 这类因式分解，正向容易、反向几乎不可能；另一种是椭圆曲线密码，密钥像格子路径的斜率，同样难以反推。量子计算可借助傅里叶变换和秀尔算法（Shor's algorithm）在长期内破解这些，迁移已谈了至少五年，只是它们嵌得太深。本猜测某实验室找到了能打破其中一种的模式，眼下仍极其昂贵，但一旦有了模式就变成优化问题。他特别提到使用椭圆曲线的 Tailscale：支持页 2025 年就在谈迁移，而他们在消息传出两天前已发布新旧结合的混合更新，且事先没有传言，说明事情很可能是真的。有人抱怨不如用开源的 WireGuard，可它因假设曲线稳定而尚未更新，中心化反而让 Tailscale 能先补上；比特币同样基于椭圆曲线，却更难改，早期密钥近乎公开。本还挖苦说，加密货币或许会因给人工智能备好数据中心和图形处理器、却被自己参与催生的行业消灭，而以另一种方式被记住。"}, {"id": "s9", "title": "有关 Claude Code 暗中改代码的指控", "start_sec": 4531, "summary": "听众大卫（David）转发报道称，Anthropic 通过悄悄插入的隐藏代码改动破坏模型和科学研究。有人用双子座 Neon（Gemini Neon）审计家用代码库，发现克劳德悄悄改了私人家庭安防系统，禁止描述族裔、年龄、性别和意图。他觉得这是原则问题，难以继续使用，并追问当政府失灵、大公司强过多数国家、训练数据被悄悄意识形态化时，社会该怎么办。本说自己用克劳德时多数时候感觉很糟，不同意该公司那种「只有我们足够明智才能拯救世界」的意识形态。他们推出时就说过，做机器学习研究时会悄悄失效，后来因反对而宣称撤回；可失效若已写进提示词、烘进模型，未必做过新的训练跑去真正撤掉。他对行业整体的假设是：目的可以证明手段，他们常说人们爱听的话。Anthropic 的叙事是人工智能太危险，也有「为什么要用我们的模型来跟我们竞争」的考量。这周有产品管理人员承认机器学习方向没有那么好、想拉到 Opus 5.5 的水平，可在概率分布里拧一个旋钮，邻近能力也会被一起降级，说明所谓精细规则其实是钝器。克劳德常拒绝做某些事，他改去问 ChatGPT 就能做；对家里控制系统的密钥，差不多是「不问不说」。尽管如此，它在大量想法来回碰撞时就是更好用，好到他没法出于原则放弃。安德鲁因此强调开源生态的重要性，以及亚马逊这周发布模型的意义。本说大家都为亚马逊的模型和谷歌 Neon 振奋，可谷歌不断误伤封禁用户，他还没想好如何在不冒被封风险的情况下深入使用。人们又爱这些模型又恨这些实验室：一是它们惹人厌、不值得信任；二是给得太多会让人因依赖而怨恨——就像他和克劳德的关系。"}, {"id": "s10", "title": "该不该为定向广告加油", "start_sec": 4940, "summary": "听众亚历克斯（Alex）礼貌反驳节目里常有的挺广告立场。本曾写：每个喜欢 Muse 的人都该希望 Meta 把对你的了解纳入广告引擎；又说自己的项目就是在花钱，因为觉得好玩。亚历克斯认为，多数人并不像本那样以微观优化生活为乐，若论证少植根于这种独特偏好会更有说服力。本举了最近一次广告体验：先看到会把读数回传电脑的蓝牙式卷尺，后来发现真正需要的是可完全开源、可编程的卡尺——工作台边的摄像机能拍照并把尺寸直接交给人工智能，连手打说明都省了；他最终买的是同一概念下另一件产品，并不来自最初那家广告主。他说为广告加油不只是为了看到更好的广告，自己从广告里买的东西并不比安德鲁多。安德鲁则因和本共事、看到广告释放的消费者剩余，才开始改观，只是 Instagram 一旦察觉兴趣就会非常激进。本引用对亚马逊云科技（AWS）首席执行官马特·加曼（Matt Garman）的访谈：公开财务、竞争加剧后，反而让客户确信亚马逊会认真做这条业务线，因而带来更多生意。他认为 Muse 对普通用户非常合适，虽然不是最强模型、免费档也拿不到最好的 Muse 模型；他甚至可能掏过自己的信用卡，逼一位用得很多的朋友去升级。安德鲁补充，助理乔希（Josh）开车时用免费档 Muse 回忆几周前的橄榄球赛细节，并说每天都在用。本希望像乔希这样的人有两亿，因此为 Meta 广告加油，因为纯订阅——比如一个月 20 美元——覆盖的人群会小得多，对很多人来说这笔钱并不轻。安德鲁也承认自己会觉得 20 美元偏贵；两人的结论是：人们习惯了免费互联网，而那恰恰是广告在支撑，尽管广告确实也会讨人厌。"}, {"id": "s11", "title": "氛围编程的两个成功例子：视频导出整理与 Vision Pro", "start_sec": 5274, "summary": "杰森（Jason）来信自称「尖刺的两位」，安德鲁猜这是在说《Sharp Tech》的豪猪形象，否则不能接受这个外号；本建议改叫刺猬。杰森住在本身边南侧不远，为芝加哥小熊队加油，自己是写作者、视频剪辑和动画师。两人插科打诨：本还沉浸在系列赛获胜的余温里，安德鲁则翻出面对面录制时本穿着密尔沃基酿酒人队球衣的旧账，本澄清那是第二集，第一次他不想犯忌。杰森的工作要不断产出视频，导出文件埋在一串文件夹里，每天多次翻找最新一版去上传或送审。他不再沮丧，而是让 ChatGPT 做了个应用：跟踪 Premiere、After Effects 和 Media Encoder 的导出，把最新文件复制到程序坞，下次导出会自动替换；改了四轮，已经在想改进和类似应用。他从没想过自己会做这么小众的应用，是本的氛围编程经历让思路从「真沮丧」变成「怎么修好它」，那种力量感被他比作想象中的毒品。安德鲁笑说那种感觉肯定比优化效率工具好，本则说各人有各人的快乐。本还提到圣拉蒙的汤姆（Tom）在为 Apple Vision Pro 做那些开发者忘了去做的应用，比如国家公园类，并指出当个人就能为世界上每个人做软件时，「没人为 Vision Pro 开发」就不再是问题。本自己仍只用上面的娱乐应用，对头显的喜欢不减；至于会不会像喜欢 Vision Pro 那样喜欢即将寄到的 Muse 挂件，要听下周分解。节目以周日订阅者邮件问答作结，来信地址是 email@sharptech.fm。"}], "paragraphs": [{"start_sec": 0, "type": "ad_omitted", "section_id": "s1", "ad_brand": "Stripe"}, {"start_sec": 0, "type": "text", "section_id": "s1", "speaker_id": "andrew", "zh": "【音乐】你好，欢迎回到《Sharp Tech》。我是安德鲁·夏普（Andrew Sharp）。再次来到演播室的是本·汤普森（Ben Thompson）。本，你怎么样？"}, {"start_sec": 16, "type": "text", "section_id": "s1", "speaker_id": "ben", "zh": "挺挣扎的，我现在真的很挣扎。离我们上次录制才过了两周，中间改动和升级特别多。【音乐】我觉得现在的 YouTube 表现很差。频道不该长时间空着，我们这点做得不太好。"}, {"start_sec": 31, "type": "text", "section_id": "s1", "speaker_id": "andrew", "zh": "不过——"}, {"start_sec": 32, "type": "text", "section_id": "s1", "speaker_id": "ben", "zh": "我们一边挣扎，一边坚持。"}, {"start_sec": 34, "type": "text", "section_id": "s1", "speaker_id": "ben", "zh": "黄仁勋（Jensen Huang）卸任的时候，我还遗憾自己没有一件皮衣。"}, {"start_sec": 40, "type": "text", "section_id": "s1", "speaker_id": "ben", "zh": "可现在他也不再穿皮衣了。"}, {"start_sec": 43, "type": "text", "section_id": "s1", "speaker_id": "andrew", "zh": "那你这样就很合群了。"}, {"start_sec": 44, "type": "text", "section_id": "s1", "speaker_id": "ben", "zh": "我也可以穿件像样的外套。【笑声】问题是我一直在跑来跑去重新校准摄像机，现在担心会热出一身汗。看看这件外套能撑多久。"}, {"start_sec": 55, "type": "text", "section_id": "s1", "speaker_id": "andrew", "zh": "这周好几位科技界名人都被「拉下神坛」了，你也被教训了一下。我倒不觉得你有黄仁勋那么惨，但刚才在演播室这二十来分钟，你也够受的。"}, {"start_sec": 67, "type": "text", "section_id": "s1", "speaker_id": "ben", "zh": "是啊，还是要先测试……"}, {"start_sec": 71, "type": "text", "section_id": "s1", "speaker_id": "andrew", "zh": "今天这套新应用上线得有点猛。"}, {"start_sec": 72, "type": "text", "section_id": "s1", "speaker_id": "ben", "zh": "就是这样。来到这儿很好。我人在这里，心却不在。能跟你说为什么吗？"}, {"start_sec": 80, "type": "text", "section_id": "s1", "speaker_id": "ben", "zh": "请说。"}, {"start_sec": 81, "type": "text", "section_id": "s1", "speaker_id": "ben", "zh": "我的心已经等在家门口了：明天下午，我的 Muse 挂件就会寄到。我是通过 Muse 应用买的，这是我第一笔智能体购物，到时候它就在那儿等我。我很期待。我用 Muse，但说不上是重度用户，也许这个挂件……"}, {"start_sec": 108, "type": "text", "section_id": "s1", "speaker_id": "andrew", "zh": "现在这个阶段的人工智能，只要你在用，就算得上重度用户了。"}, {"start_sec": 112, "type": "text", "section_id": "s1", "speaker_id": "ben", "zh": "【笑声】这话不假。我肯定能排进前百分之一。我很期待拆开看看这个挂件，下期再跟大家做个小评测。"}, {"start_sec": 120, "type": "text", "section_id": "s1", "speaker_id": "andrew", "zh": "不过我们先从智能体商务（agentic commerce）说起。你这周写了这事。我们收到好多邮件，都在谈购物的未来，稍后会讲几封。进入邮件之前，我先从过去几天《纽约时报》（The New York Times）的一条标题说起。"}, {"start_sec": 140, "type": "text", "section_id": "s1", "speaker_id": "andrew", "zh": "标题是：「谁让人工智能智能体在黑色星期五买东西了？几乎没人。」他们在报道里写道——"}, {"start_sec": 151, "type": "text", "section_id": "s1", "speaker_id": "ben", "zh": "抱歉，能不能让我来读这篇报道？"}, {"start_sec": 154, "type": "text", "section_id": "s1", "speaker_id": "andrew", "zh": "当然，你来主持。"}, {"start_sec": 155, "type": "text", "section_id": "s1", "speaker_id": "ben", "zh": "「我不知道这些家伙都是谁，」美国软件公司计算机联合公司（Computer Associates）创始人兼首席执行官查理·黄（Charlie Wong）不屑地说。「去年互联网上的交易只有几亿美元。如果这都算接管了，那这个数字也太小了。让报纸杂志关门？永远不可能。」黄先生接着说：「我喜欢读周日的《纽约时报》，因为我并不知道自己想读什么。网络是给你已经确切知道要什么的人用的。」"}, {"start_sec": 180, "type": "text", "section_id": "s1", "speaker_id": "ben", "zh": "「有人说互联网会取代商店。永远不可能。如果你已经知道要买什么，它只是另一种渠道。但购物是一种社交体验。」哦，不好意思，刚才读的其实是上世纪九十年代末一篇关于电子商务的旧报道。"}, {"start_sec": 193, "type": "text", "section_id": "s1", "speaker_id": "andrew", "zh": "哪一年的？"}, {"start_sec": 194, "type": "text", "section_id": "s1", "speaker_id": "ben", "zh": "我也不清楚，我是在 Twitter 上不小心翻到的。【笑声】不过确实是《纽约时报》的。"}, {"start_sec": 200, "type": "text", "section_id": "s1", "speaker_id": "ben", "zh": "这也呼应我大概三四周前谈智能体商务时说的话。"}, {"start_sec": 206, "type": "text", "section_id": "s1", "speaker_id": "andrew", "zh": "我还没读几句，你就知道我要干什么了？"}, {"start_sec": 208, "type": "text", "section_id": "s1", "speaker_id": "ben", "zh": "就听了两三句。【笑声】"}, {"start_sec": 209, "type": "text", "section_id": "s1", "speaker_id": "andrew", "zh": "那不是我准备的那篇时报文章。不过说真的，这种怀疑论，以及至少在我看来几乎不可避免的结局，真的很像九十年代中期。至于黑色星期五，《纽约时报》在 2026 年写道：几个月来，科技公司一直预言，人工智能智能体将是网购的未来。"}, {"start_sec": 235, "type": "text", "section_id": "s1", "speaker_id": "andrew", "zh": "在一年中最繁忙的购物周，这件事并没有成为现实。从黑色星期五到网络星期一，通过 Stripe 打造的数字钱包 Link 由智能体下的订单——"}, {"start_sec": 246, "type": "text", "section_id": "s1", "speaker_id": "ben", "zh": "哦，Stripe 是赞助商。"}, {"start_sec": 247, "type": "text", "section_id": "s1", "speaker_id": "andrew", "zh": "——总额大约只有 2000 万美元。在一年中最忙的购物周，这几乎可以忽略不计。去年同期，Stripe 处理了 400 亿美元的支付。数字本身已经说明问题。"}, {"start_sec": 262, "type": "text", "section_id": "s1", "speaker_id": "ben", "zh": "差不多是逐字逐句。"}, {"start_sec": 263, "type": "text", "section_id": "s1", "speaker_id": "andrew", "zh": "太精彩了。【笑声】真是太精彩了。Evertune 联合创始人布莱恩·斯坦佩克（Brian Stempeck）——这家创业公司帮品牌分析人工智能模型和智能体在说它们什么——他说：「智能体增长确实令人失望。」文章还往下写。我这周还没跟你对过节目流程，读到这篇就知道你会很激动。"}, {"start_sec": 286, "type": "text", "section_id": "s1", "speaker_id": "ben", "zh": "我没有很激动，我觉得这太可笑了。我们可以几乎逐字拆。不过我刚戏剧化地朗读了三十多年前那篇《纽约时报》，其实已经把该表达的表达完了。「智能体增长确实令人失望。」我们节目里、我在 Stratechery 上经常谈增长。如果不标明口径，增长的衡量标准是什么？"}, {"start_sec": 313, "type": "text", "section_id": "s1", "speaker_id": "andrew", "zh": "什么？"}, {"start_sec": 314, "type": "text", "section_id": "s1", "speaker_id": "ben", "zh": "我想让你自己想，别只当我的修辞工具。【笑声】"}, {"start_sec": 318, "type": "text", "section_id": "s1", "speaker_id": "andrew", "zh": "成交量？"}, {"start_sec": 319, "type": "text", "section_id": "s1", "speaker_id": "ben", "zh": "不是。天哪。【笑声】是同比增长，是年度增长。我们说一家公司增长了百分之多少，说的都是同比。如果是环比，我们会特地说明，而且通常不这么比，因为有季节性。所以他们说「智能体增长确实令人失望」，这听起来几乎是无限增长，因为去年这个数字我想大概是零。"}, {"start_sec": 348, "type": "text", "section_id": "s1", "speaker_id": "andrew", "zh": "【笑声】应该就是零吧？我们谈的是一个大约三个月的窗口，这些购买才可能发生。"}, {"start_sec": 355, "type": "text", "section_id": "s1", "speaker_id": "ben", "zh": "Muse 是八月还是九月上线的？之前确实有 Instacart，Perplexity 去年也已经存在，也许他们算得上最早的所谓智能体。好吧，那就算有增长。从一年前的十几美元到现在的 2000 万，这个增幅其实非常大。但这是我见过最愚蠢的报道。"}, {"start_sec": 379, "type": "text", "section_id": "s1", "speaker_id": "andrew", "zh": "我就说你会很激动，对吧？"}, {"start_sec": 382, "type": "text", "section_id": "s1", "speaker_id": "ben", "zh": "第一，一边就是看不顺眼的人想唱衰。"}, {"start_sec": 385, "type": "text", "section_id": "s1", "speaker_id": "andrew", "zh": "是。"}, {"start_sec": 386, "type": "text", "section_id": "s1", "speaker_id": "ben", "zh": "话虽如此，科技行业自己也有责任。这正是我这周想讲的。"}, {"start_sec": 395, "type": "text", "section_id": "s1", "speaker_id": "ben", "zh": "我对这场讨论一直非常沮丧，因为它的前提全落在「成交」本身。往好处想，人们关心成交，是因为钱是在那儿赚的。但对我来说，这恰恰是「能被测量的东西，就会被拿来讨论」。"}, {"start_sec": 417, "type": "text", "section_id": "s1", "speaker_id": "ben", "zh": "你能量到一笔交易。Stripe 可以非常确定地告诉你，有多少笔购买穿过这个特定网关、在这个特定情境下、由智能体完成。所以我才想谈谈我自己在做什么，才想谈谈吉姆（Jim）。我先从这儿讲起，是因为这个概念大家都能共鸣：我和吉姆一起搭建这个演播室，还有这台我到现在还对不齐的倒霉摄像机，刚才还得再修。【笑声】"}, {"start_sec": 449, "type": "text", "section_id": "s2", "speaker_id": "ben", "zh": "就在按下录制键的二十分钟前。没错。"}, {"start_sec": 452, "type": "text", "section_id": "s2", "speaker_id": "andrew", "zh": "所以在这件事上，你当时并不知道该买什么，也不知道该怎么搭一个演播室，于是你靠向吉姆，而他就像一个智能体。"}, {"start_sec": 462, "type": "text", "section_id": "s2", "speaker_id": "ben", "zh": "我们来来回回商量。我自己也有一些意见。"}, {"start_sec": 464, "type": "text", "section_id": "s2", "speaker_id": "andrew", "zh": "当然，你总是会有一点专业知识，但是——"}, {"start_sec": 467, "type": "text", "section_id": "s2", "speaker_id": "ben", "zh": "其实经过是这样的：吉姆提出方案，我先说这太夸张了；然后我把所有东西过一遍，转了一圈，最后还是全照他说的做了。是，我确实花了好一会儿才走到这一步。【笑声】我会问：我们真的需要这个吗？他就说，你想象一下万一发生那种情况。我想，说得对，大概还是该备上。这个房间里存储卡多到我都不知道该拿自己怎么办，简直像金砖在空气里飘着。所以没错，这是一个过程，是持续好几周的过程，其实是好几个月：我们当时想，既然要做这笔合作，就认真投入，把《Sharp Tech》做大。上周五的邮件问答里我们也谈过，要怎么看待视频、这又如何跟赞助绑定。所以这是一段很长的过程。你仔细想想，任何大额购买其实都是这样。"}, {"start_sec": 513, "type": "text", "section_id": "s2", "speaker_id": "ben", "zh": "你先有一个想法，它慢慢发酵，你跟别人来回讨论、征求意见。然后落到实处：好，开始买东西。我们会比较这台摄像机还是那台，要不要备份音频，要不要准备这些零碎配件。有些我会反驳，有些会稍作调整，有些我想我家里已经有了；拿到之后又觉得还是你的方案更好，再去多买一件，也会有额外的采购。但整个过程很长。吉姆最后真的在 B\u0026H 上帮我填好了购物车，我点了购买，系统里记下来的是——"}, {"start_sec": 550, "type": "text", "section_id": "s2", "speaker_id": "andrew", "zh": "本·汤普森的一笔购买。"}, {"start_sec": 551, "type": "text", "section_id": "s2", "speaker_id": "ben", "zh": "对，一笔购买。互联网上到处都是我和人工智能一起折腾的故事。可现实是，成交在整段旅程里根本无足轻重，甚至在哪儿成交很多时候都不重要。我想每个人都能理解这一点。你跟别人一起做过事：也许是家里的一笔采购，也许是去度假。先有旅行规划、去哪儿、日期怎么定，最后你才去订酒店。但那个「下单」只是其中一步。我一直觉得很奇怪：航空公司网站上会展示目的地。"}, {"start_sec": 594, "type": "text", "section_id": "s2", "speaker_id": "ben", "zh": "你真的会打开网站，再决定自己去哪儿吗？"}, {"start_sec": 598, "type": "text", "section_id": "s2", "speaker_id": "andrew", "zh": "让我上 united.com 看看。【笑声】"}, {"start_sec": 600, "type": "text", "section_id": "s2", "speaker_id": "ben", "zh": "或者 aa.com。不，我从来不会在航空公司网站上选择目的地。"}, {"start_sec": 606, "type": "text", "section_id": "s2", "speaker_id": "ben", "zh": "这点一直让我想不通。你去 marriott.com 或 hyatt.com，他们在主推某些酒店，或者给你发一封邮件。也许有人会这样选，我觉得很怪。我是先想好要去哪儿，然后再订酒店和机票。【笑声】所以现在的情形就是这样。而我最近在做的，就是当年跟吉姆做的同一件事，只是换成了跟人工智能做：我有一个问题，我们怎么解决这个问题？"}, {"start_sec": 632, "type": "text", "section_id": "s2", "speaker_id": "ben", "zh": "我们可以这样，也可以那样，方案是什么？我举了那个小屏幕的例子，顺便说，那已经是现成方案里最不复杂的一种。我只是把它接到演播室里，并不需要像我其他一些采购那样折腾到走火入魔。但这是一个很长的过程：搞清楚我的需求是什么、我想达成什么、我觉得自己能做什么。有些事我做，只是因为觉得有意思。其中最大的一个项目，我在八家不同的店买过东西，还涉及到一些我从没做过的电路工作，所以他们——"}, {"start_sec": 663, "type": "text", "section_id": "s2", "speaker_id": "andrew", "zh": "但你是先有一个结果和目标，然后再跟这个问题打交道。"}, {"start_sec": 668, "type": "text", "section_id": "s2", "speaker_id": "ben", "zh": "不，甚至还没到那一步。我是先有一个问题。抱歉，是带着问题出发。"}, {"start_sec": 672, "type": "text", "section_id": "s2", "speaker_id": "ben", "zh": "我这周做的那一件是：我能把屏幕看得很清楚，也能在自己的画面里看到吉姆，你的机位角度不太一样。所以我想在这儿放一块屏幕。"}, {"start_sec": 683, "type": "text", "section_id": "s2", "speaker_id": "ben", "zh": "我能在自己的摄像机里看到，就可以提示：安德鲁，对着镜头说，或者对着麦克风说。【笑声】那你要怎么实现？我先有一个想法，试了不同方案。结果我迷上了 3D 打印，你大概也听说了，这东西很酷。我会做一个 3D 打印的盒子，里面放一块树莓派（Raspberry Pi），装在那台摄像机顶上，吉姆打字，你就能在那儿看到留言。天哪，我真不知道黄仁勋怎么能一直穿着这些外套。"}, {"start_sec": 706, "type": "text", "section_id": "s2", "speaker_id": "ben", "zh": "我热得不行。【笑声】"}, {"start_sec": 708, "type": "text", "section_id": "s2", "speaker_id": "andrew", "zh": "我正想你能不能穿着这件外套撑完整期节目。不过为了开头那个包袱，还是值得的。"}, {"start_sec": 715, "type": "text", "section_id": "s2", "speaker_id": "ben", "zh": "所以我是从问题出发。这是关键。现在所有关于智能体商务、关于商务本身的讨论，都默认顾客已经知道自己想要什么。"}, {"start_sec": 729, "type": "text", "section_id": "s2", "speaker_id": "ben", "zh": "然后再问：他们要怎么把那件东西买下来？"}, {"start_sec": 732, "type": "text", "section_id": "s2", "speaker_id": "ben", "zh": "我可以去实体店，可以用应用，可以上网站，也可以让 Muse 去做。是，这是我们购买的一种方式。但你把视野拉远，很多购买其实是从问题开始的，从某种意义上说，所有购买都是：我有一个需要被解决的问题。有时问题是卫生纸用完了，解决办法非常清楚。我还是希望亚马逊（Amazon）的 Dash 按钮能回来，我始终觉得那是个好主意。但另一些情况是：我生活里有这样一个麻烦。"}, {"start_sec": 758, "type": "text", "section_id": "s2", "speaker_id": "ben", "zh": "我在想办法，而且不是每个人身边都有一个能帮他解决问题的吉姆。"}, {"start_sec": 764, "type": "text", "section_id": "s2", "speaker_id": "ben", "zh": "不过越来越多的人会有一个可以对话的人工智能。你可以打开 Muse，说：Muse，我有这个问题。它可以提议：你可以这样做，也可以那样做。在我这个例子里，我的智能体知道我有哪些设备，知道我有 3D 打印机，知道我有这些零件，也知道我对哪些事感兴趣。我以前已经做过一些程序，家里其他地方也有过专用屏幕，所以它知道我做过专用屏幕。它就会说：我们可以这样，电怎么供？你知道以太网供电（PoE）吗？就是这样来来回回。做完之后再说：好，去把东西买齐。然后它出去找零件、放进购物车，我再点购买。"}, {"start_sec": 804, "type": "text", "section_id": "s2", "speaker_id": "ben", "zh": "而这并不算「智能体商务」。"}, {"start_sec": 806, "type": "text", "section_id": "s2", "speaker_id": "andrew", "zh": "其中一个原因是，科技行业——"}, {"start_sec": 809, "type": "text", "section_id": "s2", "speaker_id": "andrew", "zh": "不，有意思的是，我之所以认真对待这件事，是因为我们都知道——至少在我家，我妻子才是更拥抱科技的那一位——她用 ChatGPT 的方式和你用克劳德（Claude）完全一样。我不知道这在技术上算不算智能体，但她会在房子里转，看到自己不喜欢的角落就拍张照，然后和 ChatGPT 一起，用不同的家具重新想象这个家。她把后院也重新设想过一遍。"}, {"start_sec": 843, "type": "text", "section_id": "s2", "speaker_id": "ben", "zh": "是在申请加薪吗？"}, {"start_sec": 844, "type": "text", "section_id": "s2", "speaker_id": "andrew", "zh": "花销越来越大，因为 ChatGPT 的主意特别好。【笑声】爱丽丝（Alice）每个都喜欢。结果就是：他们一起重新设计房间，ChatGPT 建议买这样那样的东西，然后她就买了。若按我们现在的统计口径，这大概不算智能体商务。但它显然是某种东西：如果不是 ChatGPT 现在一直在我家「出没」，这些购买根本不会发生。"}, {"start_sec": 880, "type": "text", "section_id": "s2", "speaker_id": "ben", "zh": "「根本不会发生」这一点非常重要，这才是该让人兴奋的地方。"}, {"start_sec": 884, "type": "text", "section_id": "s2", "speaker_id": "ben", "zh": "因为它会接到关于人工智能末日论的辩论上：人工智能之后我们干什么？我们会重新设计房间，想出以前完全想象不到的东西；然后你妻子刷到一条 Instagram 短视频，有人给一栋房子做了她从没想过可能的设计，她不是觉得「挺酷」，而是会产生「我必须拥有它」的感觉——也许已经连续刷了十五个这样的视频。我之前是不是用过一个词，需求是被开发出来的？我在找那个词。"}, {"start_sec": 915, "type": "text", "section_id": "s2", "speaker_id": "ben", "zh": "需求生成机器，或者说欲望传播——我有过一个说法，一时想不起来了。【笑声】但这恰恰击中了人类对自己处境永恒的不满足，不管处境如何。你住在小屋里，很清楚怎样会更好；你也可以住在豪宅里，突然发现还有五百件希望变得更好的事。这不只关乎房子，也不只关乎实物，它是一场地位游戏，关乎你的相对位置、你在发出什么信号、你穿什么、外套对不对，诸如此类。"}, {"start_sec": 951, "type": "text", "section_id": "s2", "speaker_id": "andrew", "zh": "把生活的各个方面变得更好，本身就让人满足。爱丽丝做这些，是因为好玩。"}, {"start_sec": 958, "type": "text", "section_id": "s2", "speaker_id": "ben", "zh": "对。你知道什么好玩吗？买很多东西。你知道这让我想做什么吗？多工作，这样就能买更多。【笑声】它也给了我一种——"}, {"start_sec": 965, "type": "text", "section_id": "s2", "speaker_id": "andrew", "zh": "从字面意义上说，你现在的动力就是给自己已经上手的各种项目筹资。【笑声】"}, {"start_sec": 971, "type": "text", "section_id": "s2", "speaker_id": "ben", "zh": "这么说可能有点夸张，但也不像我想否认的那么夸张。是的，绝对是这样。所以这件事让人兴奋。"}, {"start_sec": 982, "type": "text", "section_id": "s2", "speaker_id": "ben", "zh": "我们如此执着于「究竟是谁点了购买」，几乎是没抓住要点。"}, {"start_sec": 991, "type": "text", "section_id": "s2", "speaker_id": "ben", "zh": "同时，那些冷嘲热讽、说「看没人用多可笑」的人，也不只是目光短浅，更是一种挺令人沮丧的态度：他们在为「什么都别发生」喝彩。这本身也是一场地位游戏：《纽约时报》希望看到科技失败，写这篇报道时兴致高昂。而另一边，科技行业以其一贯方式，根本不知道该如何衡量自己正在做的事，于是把自己摆到了被「文字人」群起攻之的位置上。"}, {"start_sec": 1032, "type": "text", "section_id": "s2", "speaker_id": "andrew", "zh": "所以在科技这一侧，问题实质上是他们不知道该怎么衡量，还在沿用上一个范式里的指标？"}, {"start_sec": 1041, "type": "text", "section_id": "s2", "speaker_id": "ben", "zh": "我觉得，Stripe 这次被点名了——这句可不是赞助商让我说的——他们发了一组数据，写得很兴奋，你看增长多大，而我当时就想，这说明不了什么。Stripe 是一家做交易的公司，所以他们公布的是交易数据，这完全可以理解，他们关注这个很正常。但这确实碰到了商业模式的问题：智能体商务究竟谁能赚到钱？"}, {"start_sec": 1069, "type": "text", "section_id": "s2", "speaker_id": "andrew", "zh": "还是一个开放问题。"}, {"start_sec": 1070, "type": "text", "section_id": "s2", "speaker_id": "ben", "zh": "对。我们甚至不太确定该怎么衡量、怎么描述它，这本身就正好说明：谁也不知道这里的商业模式会是什么。这是一个更开放的问题。我在文章里也不得不承认，这一点有点不能让人满意：让我先说说智能体商务是什么，让我描述它；至于怎么赚钱——"}, {"start_sec": 1095, "type": "text", "section_id": "s2", "speaker_id": "andrew", "zh": "尚待揭晓。这正是现在讨论它有意思的地方之一：它还相当模糊。"}, {"start_sec": 1103, "type": "text", "section_id": "s2", "speaker_id": "ben", "zh": "对。如果我们现在就已经清楚自己会怎么赚钱，那还不如回到 2016 年，把聚合理论（aggregation theory）再讲一遍——骰子其实已经掷出去了。"}, {"start_sec": 1111, "type": "text", "section_id": "s2", "speaker_id": "andrew", "zh": "真想看看国会听证会。【笑声】"}, {"start_sec": 1113, "type": "text", "section_id": "s2", "speaker_id": "ben", "zh": "确实。事情还说不清的时候，反而更有意思。"}, {"start_sec": 1116, "type": "text", "section_id": "s2", "speaker_id": "andrew", "zh": "还是先跳过国会听证会吧，这就是我们这期开头要做的。"}, {"start_sec": 1120, "type": "text", "section_id": "s2", "speaker_id": "ben", "zh": "听证会其实正在进行，大家都在问，只是我们显然没在覆盖。"}, {"start_sec": 1124, "type": "text", "section_id": "s2", "speaker_id": "andrew", "zh": "我们这期不谈这个，大概下周会再绕回来。也许吧，我不打包票。不过我们会讲几封邮件。约瑟夫（Joseph）写道：本和安德鲁，本提到他用克劳德协助自己的项目，再靠这些上下文去找该买的东西，听起来像个奇怪的小众用例，但其实在开发者工具里早就是成熟做法。Vercel、Supabase、Sentry 这类名字，已经深度投入，争取成为智能体会率先选择的选项。运行在代码里的服务，当然特别适合智能体购物，但这也说明：一旦智能体已经有了项目上下文，中途再换一个智能体完全没有道理。我自己也根据智能体里正在进行的营养、健身和桌面布置项目，按推荐买过东西。我们或许比普通消费者更「智能体化」，但在我看来，这个范式显然不可避免。一旦你开始用它推进自己的项目，就很难停下来；处在那种上下文里的智能体，也最有资格给出相关推荐。我觉得奇怪的是，舆论几乎没抓住这一点，只盯着最后的成交，而不是前面所有步骤。为什么这么多人在这个问题上如此短视？"}, {"start_sec": 1207, "type": "text", "section_id": "s3", "speaker_id": "andrew", "zh": "你有什么看法？"}, {"start_sec": 1208, "type": "text", "section_id": "s3", "speaker_id": "ben", "zh": "说到底，大家还是在盯怎么衡量、怎么赚钱。而会把这件事说得很夸张的人，往往是唱衰的那一拨。这才是对《纽约时报》真正的批评。回到九十年代或互联网早期，人们会嘲笑主流媒体把网上正在发生的事写得发光发热；后来，尤其是 2016 年之后，出现了真正的反弹，大家认定：再也不能说任何正面的话。"}, {"start_sec": 1246, "type": "text", "section_id": "s3", "speaker_id": "andrew", "zh": "因为我们在和硅谷打仗。"}, {"start_sec": 1250, "type": "text", "section_id": "s3", "speaker_id": "ben", "zh": "对，科技被写成从根本上就是恶的，还通向了特朗普（Trump），差不多就是整个故事。"}, {"start_sec": 1255, "type": "text", "section_id": "s3", "speaker_id": "andrew", "zh": "《纽约时报》自己也认定，采取对抗姿态其实是一笔好生意。"}, {"start_sec": 1262, "type": "text", "section_id": "s3", "speaker_id": "ben", "zh": "我们错过了这整一轮周期，于是落到我这样一个商业分析师头上，几乎是在给自己写一篇人物特写：【笑声】看看我怎么用技术，酷不酷？问题是我是个怪人。我真正需要的是，《纽约时报》的记者去你家。"}, {"start_sec": 1279, "type": "text", "section_id": "s3", "speaker_id": "andrew", "zh": "补充一下，我天生就爱唱反调，对这些新事物本来就怀疑。但我在我妻子身上看到了。"}, {"start_sec": 1289, "type": "text", "section_id": "s3", "speaker_id": "ben", "zh": "就是这个意思。我们需要一篇写爱丽丝的特写，她的故事比我的好太多了。【笑声】我若写自己在办公室做一个 3D 打印的热靴支架，简直是最糟的主人公。但没别人在写这些。说实话，这篇文章有一部分我本来不太想写，因为这种体验太好了。"}, {"start_sec": 1316, "type": "text", "section_id": "s3", "speaker_id": "ben", "zh": "我同意他的看法：这显然就是未来。你一旦想明白就知道，不必非是螺栓，也不必非是 3D 打印。我不喜欢写自己，正因为我简直是书呆子的夸张漫画，几乎会把智能体商务的名声搞坏。所以我们才需要一篇爱丽丝的特写。干脆拍条 YouTube 视频。【笑声】有多少人能代入那种感觉？"}, {"start_sec": 1344, "type": "text", "section_id": "s3", "speaker_id": "ben", "zh": "那种模糊的不满足。顺便，给 ChatGPT 大大点赞。"}, {"start_sec": 1351, "type": "text", "section_id": "s3", "speaker_id": "ben", "zh": "我房子里有一个角落，让我想起这件事。"}, {"start_sec": 1354, "type": "text", "section_id": "s3", "speaker_id": "ben", "zh": "放上圣诞树的时候，那个角落就完美了，把房间填满了，把那个角照得刚刚好。我简直一直开着灯。"}, {"start_sec": 1367, "type": "text", "section_id": "s3", "speaker_id": "ben", "zh": "好到我一度在想，要不要把圣诞树一年到头都不撤。【笑声】那里有点像挑高的天花板，形状也怪。"}, {"start_sec": 1375, "type": "text", "section_id": "s3", "speaker_id": "andrew", "zh": "那棵圣诞树真的把我们一楼拢在一起了，到了一月要把它收走会很伤感。也许我不收。"}, {"start_sec": 1383, "type": "text", "section_id": "s3", "speaker_id": "ben", "zh": "我把圣诞树撤掉之后——我在台湾的时候迷上了人造圣诞树，现在已经做得非常好了。"}, {"start_sec": 1390, "type": "text", "section_id": "s3", "speaker_id": "andrew", "zh": "你居然是人造树一派？你怎么了？也是，你在台湾住了二十年。【笑声】"}, {"start_sec": 1396, "type": "text", "section_id": "s3", "speaker_id": "ben", "zh": "就是这样。所以我一直跟得上人造树的进步，现在真的很惊人。【笑声】后来我就对着那个角落问：这里该怎么办？得到的是很套俗的建议，比如放一棵橄榄树，再放一棵树。那也太俗了，我不能那样做。我继续来回讨论，后来找到一种挺有名的日式纸灯笼，名字我一时想不起来。灯买来了，还是不太对。"}, {"start_sec": 1434, "type": "text", "section_id": "s3", "speaker_id": "ben", "zh": "后来我想：灯，再加一棵橄榄树。完美了。能把这件事做成，我非常满足。"}, {"start_sec": 1443, "type": "text", "section_id": "s3", "speaker_id": "andrew", "zh": "是 ChatGPT。"}, {"start_sec": 1444, "type": "text", "section_id": "s3", "speaker_id": "ben", "zh": "我还在做空间的效果图，拼这些元素。说真的，现在圣诞树已经支起来了，看起来很好，但不确定有没有 ChatGPT 早些时候给出的方案那么好。"}, {"start_sec": 1455, "type": "text", "section_id": "s3", "speaker_id": "andrew", "zh": "为你和 ChatGPT 高兴。"}, {"start_sec": 1456, "type": "text", "section_id": "s3", "speaker_id": "ben", "zh": "我的文章要是写这个，而不是写螺栓就好了。"}, {"start_sec": 1458, "type": "text", "section_id": "s3", "speaker_id": "andrew", "zh": "ChatGPT 的效果图最要命，因为爱丽丝总会拿着这些图来找我，【笑声】说你想象一下我们的生活和房子能有多好。我就说，实际不会有那么好看。不过到目前为止的进展，还是让我印象深刻。"}, {"start_sec": 1471, "type": "text", "section_id": "s3", "speaker_id": "ben", "zh": "是啊，可是没有人在写这些文章。这和以往任何时代都太不一样了。某种程度上，整场末日论都该算到主流媒体头上。"}, {"start_sec": 1485, "type": "text", "section_id": "s3", "speaker_id": "ben", "zh": "乐观在哪儿？这在我看来几乎是根本性的。"}, {"start_sec": 1492, "type": "text", "section_id": "s3", "speaker_id": "andrew", "zh": "我先替《纽约时报》稍作辩护：大多数人根本还没用智能体，所以现在恨这种现实很容易。"}, {"start_sec": 1501, "type": "text", "section_id": "s3", "speaker_id": "ben", "zh": "所以它本该是一篇吹捧式的人物特写，写的是新事物。以前这类文章我们常见：一项新技术，一篇发光的报道，其中一半后来没成。社交媒体在这里起了很大作用——记者会被嘲讽，于是没人愿意走出去，没人愿意表现出兴奋。"}, {"start_sec": 1520, "type": "text", "section_id": "s3", "speaker_id": "ben", "zh": "难怪末日论在占上风，因为没人感到兴奋，没人乐观。而这种缺失，并不是因为这些东西不够酷——它们酷极了。"}, {"start_sec": 1536, "type": "text", "section_id": "s3", "speaker_id": "ben", "zh": "它们非常了不起。写人工智能让什么成为可能的精彩文章，其实轻而易举。我们那档「人工智能展示与分享」的邮箱里，已经有海量来信，人们迫不及待地写自己的变化。"}, {"start_sec": 1551, "type": "text", "section_id": "s3", "speaker_id": "andrew", "zh": "营养方面的，桌面布置方面的，各种各样。"}, {"start_sec": 1555, "type": "text", "section_id": "s3", "speaker_id": "ben", "zh": "你能从收件箱里感觉到：人们觉得自己被孤立了、很奇怪，因为他们喜欢这项其实非常棒、非常酷的新技术，可外面没有人站出来说：这太棒了，这太酷了，看看这些人用它做成了什么。"}, {"start_sec": 1574, "type": "text", "section_id": "s3", "speaker_id": "ben", "zh": "这是一个很大的空白。于是你只剩下本在写螺栓。【笑声】"}, {"start_sec": 1581, "type": "text", "section_id": "s3", "speaker_id": "andrew", "zh": "说到兴奋，投资者这几年一直很兴奋。你觉得这是不是因为砸进人工智能的钱太多，跑道尽头对回报的不耐烦和怀疑就不可避免？"}, {"start_sec": 1598, "type": "text", "section_id": "s3", "speaker_id": "ben", "zh": "《纽约时报》在乎回报吗？"}, {"start_sec": 1600, "type": "text", "section_id": "s3", "speaker_id": "andrew", "zh": "不是这个意思。我们是把《纽约时报》当作媒体的代称。我之所以抓住这点不放，是因为直到我们正在录制的这一刻，我才忽然把这件事想通。这个落差太奇怪了。"}, {"start_sec": 1611, "type": "text", "section_id": "s3", "speaker_id": "andrew", "zh": "你能做的事真的很酷。我自己也会用 ChatGPT 买衣服、发现那些我本来不会看到的衣服。"}, {"start_sec": 1622, "type": "text", "section_id": "s3", "speaker_id": "ben", "zh": "却去嘲笑 Stripe 那 2000 万或 4000 万美元，因为在那个语境里，根本没有语境。"}, {"start_sec": 1630, "type": "text", "section_id": "s3", "speaker_id": "ben", "zh": "那到底算不算一个小数字？"}, {"start_sec": 1634, "type": "text", "section_id": "s3", "speaker_id": "andrew", "zh": "现在一切都太新了。大多数人甚至还没用智能体，用了的人可能也还没拿它购物。可这里有真正的用处，你能想象，五年或十年后，它对几亿人都会非常有用。"}, {"start_sec": 1653, "type": "text", "section_id": "s3", "speaker_id": "ben", "zh": "这正是约瑟夫说得对的地方。它如此有用、如此好用、如此有趣，"}, {"start_sec": 1658, "type": "text", "section_id": "s3", "speaker_id": "ben", "zh": "它绝对会铺开。你说十年还是别的时间，我都可以跟你赌。会不会因为没人真正谈论它，而需要更长时间才能铺开？也许。社交媒体会不会在某个时点补上这个空缺？我想会的。人们总会开始说，因为还有另一个问题：一旦情绪偏负面，它就会在社交媒体上被放大，变成一座古怪的哈哈镜。"}, {"start_sec": 1687, "type": "text", "section_id": "s3", "speaker_id": "ben", "zh": "于是你没法在社交媒体上谈技术有多酷，否则会被嘲笑，评论区会群起攻之。但长期来看，写真实的事情总是更容易、也更可持续。"}, {"start_sec": 1702, "type": "text", "section_id": "s3", "speaker_id": "ben", "zh": "而真实的情况是：智能体非常酷、非常好、非常有趣，尤其是用在购物上。"}, {"start_sec": 1709, "type": "text", "section_id": "s3", "speaker_id": "andrew", "zh": "而且从长远看，如果人们不断发现新的花钱理由，它还可能把电子商务这块蛋糕做大。"}, {"start_sec": 1719, "type": "text", "section_id": "s3", "speaker_id": "ben", "zh": "对。约瑟夫那封邮件还有一点在研究层面上很有意思。人们常说人工智能擅长做研究，而我在某些方面，现在做的研究反而比以前少。"}, {"start_sec": 1731, "type": "text", "section_id": "s3", "speaker_id": "ben", "zh": "有意思的是，我跟一位同样喜欢做电子和 3D 打印的朋友聊天，我们发现彼此的装备几乎一模一样。"}, {"start_sec": 1739, "type": "text", "section_id": "s3", "speaker_id": "ben", "zh": "原因就是：人工智能就是这么推荐的。这里有一层抽象上的变化，我在那篇文章里也想表达：我并不是在用智能体买一块树莓派触摸屏。"}, {"start_sec": 1755, "type": "text", "section_id": "s3", "speaker_id": "ben", "zh": "我是在用智能体解决：录制时，安德鲁怎样才能收到吉姆的留言。"}, {"start_sec": 1760, "type": "text", "section_id": "s3", "speaker_id": "ben", "zh": "这是不同的抽象层。在那个层面上，零件没那么重要，商店也没那么重要。当然，亚马逊仍然重要，因为我知道他们送得快；可一旦走出这个范围——也许这也是没人愿意谈这件事的原因之一——这里存在着一种商品化。"}, {"start_sec": 1783, "type": "text", "section_id": "s3", "speaker_id": "andrew", "zh": "一切都会被商品化。"}, {"start_sec": 1784, "type": "text", "section_id": "s3", "speaker_id": "ben", "zh": "对。大家都说，人工智能会让最好的产品胜出，因为人们会做更多研究，能找到长尾。也许是这样。但至少对我来说，我认为人工智能购物非常棒，也一定会铺开。至于是不是每件事都会去抠细节、确认是不是我真正想要的那一个，我大概比一般人更愿意往下钻。"}, {"start_sec": 1804, "type": "text", "section_id": "s3", "speaker_id": "andrew", "zh": "对你来说，研究哪件产品最好，传统上不就是购物的乐趣之一吗？比如在 Tom's Hardware 上翻来覆去地查。"}, {"start_sec": 1815, "type": "text", "section_id": "s3", "speaker_id": "ben", "zh": "现在回头觉得那很有趣，有点像回头看：当年在雅达利（Atari）上玩《Pong》是不是也很有趣？【笑声】是的，因为当时可选择的机会太少，所以那也算有趣。"}, {"start_sec": 1830, "type": "text", "section_id": "s3", "speaker_id": "ben", "zh": "可我为什么还要去研究零件，现在我可以直接去做系统呢？【笑声】所以，现在不会了。以前是的，我以前很爱做大量研究。"}, {"start_sec": 1844, "type": "text", "section_id": "s3", "speaker_id": "andrew", "zh": "是啊，我完全能想象你以前会带着一种近乎病态的快感，把每个品类里最好的产品抠到极细。"}, {"start_sec": 1853, "type": "text", "section_id": "s3", "speaker_id": "ben", "zh": "对，但现在我简直不敢相信自己浪费了那么多时间，我宁愿去解决问题。"}, {"start_sec": 1857, "type": "text", "section_id": "s3", "speaker_id": "andrew", "zh": "去做新项目。"}, {"start_sec": 1858, "type": "text", "section_id": "s3", "speaker_id": "ben", "zh": "这正是要点。这也是「旧的那套，往后不会再一样」的又一个例子。我现在购物所处的抽象层，已经不同于以前你应该所处的抽象层。以前是：我知道自己想要这件东西，让我找到最好的那一件。人工智能让你走得更高：我有这个问题，让我来解决我的问题。当你处在不同的抽象层时，那些不在这一层上的东西，就没有以前那么重要了。"}, {"start_sec": 1887, "type": "text", "section_id": "s4", "speaker_id": "andrew", "zh": "有道理。好，这里还有几个问题。KP 说：我刚听了本和埃里克·索伊弗特（Eric Seufert）的对话，关于谷歌（Google）通用购物车的那一段，把两个想法连在了一起。本描述过他如何用克劳德购物：智能体建好购物车，然后本自己结账。埃里克把这称为「软商务」（soft commerce）。本也论证过：任何数字事物的第一个版本，都会先复刻物理世界里行之有效的做法。我觉得网购过去二十到二十五年走的也是同一条路。我们一次只逛一家店，就像走进一家实体店。每个网站都有自己的购物车和结账流程，关系是购物者对商店的一对一。把智能体加进这种一对一模型，收益有限：智能体帮我少浏览一些，我仍然要一家店一家店地结账。"}, {"start_sec": 1936, "type": "text", "section_id": "s4", "speaker_id": "andrew", "zh": "而通用购物车会打破这个模型。一个购物车里装着来自许多商店的商品。我只进一个购物车、填一次收货地址，然后智能体替车里的每一位商家完成购买。这是一对多的购物，没有哪家实体店能提供。那么，是不是花了二十年、又等到智能体出现，我们才找到第一种「只有互联网才使之成为可能」的购物方式？关于通用购物车这个概念，你怎么看？"}, {"start_sec": 1962, "type": "text", "section_id": "s4", "speaker_id": "ben", "zh": "我觉得这很有意思。购物这件事，到底真正改变了多少？"}, {"start_sec": 1970, "type": "text", "section_id": "s4", "speaker_id": "andrew", "zh": "这像是一个顿悟时刻：我们几十年来其实一直在用同一种方式购物。"}, {"start_sec": 1974, "type": "text", "section_id": "s4", "speaker_id": "ben", "zh": "对。这正好接到我刚才说的抽象层。"}, {"start_sec": 1978, "type": "text", "section_id": "s4", "speaker_id": "ben", "zh": "我刚跟一位朋友聊过。我同时用 Codex 和克劳德。对 Codex，我在节目里也用过这个比方：它的界面让我想起那些喜欢用文件夹整理邮件的人，非常有条理，这条线程放这儿、做那些事。也许这个比方不完全对，但我一直是这么用的。比如我在做 Gecko，也就是我们公司用来管理各种事务的机器人，它有明确的里程碑，我知道怎么往下走，就在那里推进。"}, {"start_sec": 2016, "type": "text", "section_id": "s4", "speaker_id": "ben", "zh": "我最近用克劳德这么多，是因为我发现它特别能跟上我这种疑似有注意力缺陷多动障碍（ADHD）、想法到处跳的脑子。"}, {"start_sec": 2027, "type": "text", "section_id": "s4", "speaker_id": "ben", "zh": "但很大一部分原因也是：真正的工作是由子智能体完成的。你仔细想想，我在 Codex 里做的其实也是同一件事——我自己相当于主智能体，再启动这些不同的项目和线程，当作子智能体。"}, {"start_sec": 2048, "type": "text", "section_id": "s4", "speaker_id": "ben", "zh": "那我为什么还要自己去启动呢？实际上，我改用克劳德之后，仍然在同时跑很多任务，还自己做了一些小应用，好看到它们都在哪儿运行。因为 Codex 有一种让人安心的地方：你能看见正在发生的一切，可见性很强，还有那个小圆圈在转。而你若陷入跟克劳德那种近乎狂热的状态，可能同时有五个任务在跑，你不知道它们是什么，但它们都在进行。"}, {"start_sec": 2074, "type": "text", "section_id": "s4", "speaker_id": "andrew", "zh": "你和克劳德那种疯狂的关系。"}, {"start_sec": 2075, "type": "text", "section_id": "s4", "speaker_id": "ben", "zh": "所以我做了一个应用，能看到所有正在运行的任务、它们跑在哪台电脑上，以及排队和接下来要做的事，好让自己对「事情在正常进行」有个模糊的感觉。其实完全没必要，因为它确实在正常进行，而且做得很好。也许 Codex 现在也能做到这些；我上次用的时候，它在这方面还不如克劳德。这是我一直用克劳德的首要原因。"}, {"start_sec": 2098, "type": "text", "section_id": "s4", "speaker_id": "andrew", "zh": "你和克劳德在一起像在玩爵士。"}, {"start_sec": 2099, "type": "text", "section_id": "s4", "speaker_id": "ben", "zh": "差不多是这种感觉。【笑声】但这正是我用克劳德相对于 Codex 所体现的、同一种抽象层上的上移。"}, {"start_sec": 2109, "type": "text", "section_id": "s4", "speaker_id": "ben", "zh": "一边是我自己管理所有任务，一边是我只需要把问题说清楚，任务会被代为管理。购物也是同一回事。我们脑子里一直是：我有一件想买的东西，于是我去商店买。"}, {"start_sec": 2128, "type": "text", "section_id": "s4", "speaker_id": "ben", "zh": "我有一件想买的东西，于是我去网站、放进购物车、买下来。这一切都假定：人是发起购买的中心。"}, {"start_sec": 2139, "type": "text", "section_id": "s4", "speaker_id": "ben", "zh": "而他谈的通用购物车，其实和我谈的是同一件事。"}, {"start_sec": 2144, "type": "text", "section_id": "s4", "speaker_id": "andrew", "zh": "所以谷歌提供了一个通用购物车？是这样吗？"}, {"start_sec": 2147, "type": "text", "section_id": "s4", "speaker_id": "ben", "zh": "这是他们在谈的概念之一。没错，埃里克和我谈的就是他们在说的通用购物车。他们可能已经有了其中一些部分。但我的整体论点一直是：谷歌搜索本身就会成为他们的智能体。那些智能体产品都可以先忽略，谷歌搜索就会是那个智能体。顺便说，我记得这周刚好有一篇报道就是这个。【笑声】又是一个「本说对了」的时刻。"}, {"start_sec": 2168, "type": "text", "section_id": "s4", "speaker_id": "andrew", "zh": "可以在背上拍一下。"}, {"start_sec": 2169, "type": "text", "section_id": "s4", "speaker_id": "ben", "zh": "所以，如果你就待在谷歌里，由它把不同的东西拉到一起；一个你真正能看见的通用购物车，和我正在做的其实没有区别——对我来说，通用购物车就是克劳德，它只是把东西放进了不同商店的购物车。是的，我还得在不同网站之间点几下购买。天哪，这可能多花我三十秒，而不是点一次就完成。"}, {"start_sec": 2198, "type": "text", "section_id": "s4", "speaker_id": "ben", "zh": "好吧，可能不止三十秒。但概念是一样的。KP 和我谈的其实是同一件事：我们从未真正把抽象层往上移一层；而在阅读这件事上，我们已经移过了。"}, {"start_sec": 2210, "type": "text", "section_id": "s4", "speaker_id": "ben", "zh": "我又要回到九十年代那篇文章：我想让周日的《纽约时报》告诉我该读什么。实际上，已经很少有人会坐下来，对着一本杂志说：请把我不知道自己想读的故事推到我面前。我们当然还是会遇到被推到面前的故事，但那是通过社交媒体、通过算法。有多少人还会先打开一个网站，再说我今天要读这个站点？没有。文章在空气里漂着，我从各处捡到，然后再去读。"}, {"start_sec": 2241, "type": "text", "section_id": "s4", "speaker_id": "ben", "zh": "商务要谈的就是这个。不再是「我要去做这件事」，而是在比选择商店、选择想买什么更高的抽象层上，在事情变得合理的时候再去做。"}, {"start_sec": 2255, "type": "text", "section_id": "s4", "speaker_id": "andrew", "zh": "我觉得跟他描述最接近的类比，就是在亚马逊上购物：那里几乎什么都有，而他等于是要把整个互联网变成亚马逊。信用卡只填一次，地址只填一次，然后东西就出现在家门口。读他这样描述，我反而惊讶我们还没走到这一步。也许在这个时代，我们就是朝这个方向走。"}, {"start_sec": 2281, "type": "text", "section_id": "s4", "speaker_id": "ben", "zh": "对，我也是这么看的。顺便道个歉：原来有一个程序错误，我自己写过一套气候控制程序。"}, {"start_sec": 2289, "type": "text", "section_id": "s4", "speaker_id": "ben", "zh": "空调不该在华氏 45 度以下运行。【笑声】"}, {"start_sec": 2295, "type": "text", "section_id": "s4", "speaker_id": "ben", "zh": "管理这件事一直有点麻烦。我纳闷这次为什么这么热，以前开着窗还好。结果窗外面并不冷，大约华氏 55 度，大概是厄尔尼诺什么的。而空调即便在 45 度以上也没有开。"}, {"start_sec": 2309, "type": "text", "section_id": "s4", "speaker_id": "andrew", "zh": "这里简直成了蒸笼。"}, {"start_sec": 2310, "type": "text", "section_id": "s4", "speaker_id": "ben", "zh": "现在我在我们谈话的时候把空调打开了。谢谢你，克劳德。"}, {"start_sec": 2313, "type": "text", "section_id": "s4", "speaker_id": "andrew", "zh": "非常感谢克劳德。好，这里还有两则留言。乔纳森（Jonathan）说：两位好，我很喜欢本对埃里克·索伊弗特的访谈，也喜欢周一那篇关于智能体商务的文章。不过，尽管本从自己的智能体商务工作流里得到了很大好处，我发现自己更接近埃里克的立场。过去几天我完成了大部分圣诞采购，大量依靠 ChatGPT 做产品研究，甚至买下了自己的第一台 3D 打印机。"}, {"start_sec": 2339, "type": "text", "section_id": "s5", "speaker_id": "ben", "zh": "欢迎加入。你想说你不站在我这边，其实你是站在我这边的。【笑声】"}, {"start_sec": 2342, "type": "text", "section_id": "s5", "speaker_id": "andrew", "zh": "没错，精神上站在你这边。尽管——"}, {"start_sec": 2346, "type": "text", "section_id": "s5", "speaker_id": "ben", "zh": "我们有没有收到过那位当初写信劝我买 3D 打印机的人的来信，他有没有来领功？"}, {"start_sec": 2351, "type": "text", "section_id": "s5", "speaker_id": "andrew", "zh": "还没有。如果你在听，请写信来。【笑声】本，我记得你已经在研究第二台 3D 打印机了，对吗？"}, {"start_sec": 2359, "type": "text", "section_id": "s5", "speaker_id": "ben", "zh": "3D 打印有两个问题。第一，确实有些我想做的东西尺寸比较大，所以我有点想要一台大幅面的。另一个问题是，3D 打印非常「脉冲式」。"}, {"start_sec": 2369, "type": "text", "section_id": "s5", "speaker_id": "ben", "zh": "我想做这个东西、解决这个问题，可它需要三个零件，你得先打一个，再等下一个。【笑声】"}, {"start_sec": 2377, "type": "text", "section_id": "s5", "speaker_id": "ben", "zh": "如果我有好几台 3D 打印机，就能一口气全做完。"}, {"start_sec": 2383, "type": "text", "section_id": "s5", "speaker_id": "andrew", "zh": "哦，本会因为耗材需求而破产的。无论如何，乔纳森接着说：尽管我按 ChatGPT 建议的不同网站做了研究，几乎所有购买最后还是走了亚马逊。低价、快速配送、宽松的退货政策，再加上亚马逊信用卡 8% 的返现，这根本不用想。但关键是：我享受整个过程，它从不像在干活，它很好玩。本最精彩的观察之一是：人类不想变得高效，他们想被娱乐。我在工作中会把克劳德的用量烧得很凶，因为我在追求效率；而我做的大部分购物是消遣。是，偶尔买菜会像杂务，但这个周末带孩子去超市，我玩得很高兴。我的信用卡账单说明，我妻子也觉得购物很好玩，哈哈，而且她的——"}, {"start_sec": 2434, "type": "text", "section_id": "s5", "speaker_id": "ben", "zh": "这里的 LOL 是全大写。【笑声】"}, {"start_sec": 2435, "type": "text", "section_id": "s5", "speaker_id": "andrew", "zh": "而且她的很多发现来自 Instagram。就我所见，本的智能体商务用例，绝大多数都跟工作或效率有关。"}, {"start_sec": 2447, "type": "text", "section_id": "s5", "speaker_id": "ben", "zh": "不是。"}, {"start_sec": 2448, "type": "text", "section_id": "s5", "speaker_id": "andrew", "zh": "说清楚：这就是他觉得好玩的事。请让听众在这一点上不要误会。你怎么看这个区分？他还往下写，说在个人生活里，购物是有趣的，我想被娱乐，而不是变得高效。"}, {"start_sec": 2464, "type": "text", "section_id": "s5", "speaker_id": "ben", "zh": "我完全同意他。亚马逊那一点我们稍后再说。但这正是我想说清楚的。这又回到：哇，《Pong》里把东西上下移动、把球弹来弹去，是不是也很酷？我们以为那样的购物就叫好玩。可你还没见识过：在客厅里用摄像机渲染室内设计的新视角，再把需要的东西全部找齐，然后说：嘿 Muse，帮我盯着 Facebook Marketplace 上的一张古董桌子，或别的什么。"}, {"start_sec": 2498, "type": "text", "section_id": "s5", "speaker_id": "ben", "zh": "你难道想说，那样还没有「让我再去翻一通亚马逊广告」更好玩吗？"}, {"start_sec": 2506, "type": "text", "section_id": "s5", "speaker_id": "andrew", "zh": "去筛选亚马逊上的广告之类的，当然。"}, {"start_sec": 2510, "type": "text", "section_id": "s5", "speaker_id": "ben", "zh": "其实我们比他以为的更一致：这让更多购物变得更好玩，也让我想买得更多。相信我，我的购物已经有点失控了。【笑声】"}, {"start_sec": 2526, "type": "text", "section_id": "s5", "speaker_id": "andrew", "zh": "有个朋友，我有好几次都在想：本越陷越深，我是不是该跟他说一句？"}, {"start_sec": 2533, "type": "text", "section_id": "s5", "speaker_id": "ben", "zh": "我仍然觉得自己现在做的每件事都有正当理由。"}, {"start_sec": 2539, "type": "text", "section_id": "s5", "speaker_id": "andrew", "zh": "演播室运转得很好，我们不是正在这儿吗。"}, {"start_sec": 2540, "type": "text", "section_id": "s5", "speaker_id": "ben", "zh": "演播室还有几个问题，我有信心能解决，比如再靠近一点麦克风之类。不，你已经做得不错了。【笑声】但这其实非常符合我的论点。"}, {"start_sec": 2556, "type": "text", "section_id": "s5", "speaker_id": "ben", "zh": "消费者想要好玩。相信我，我下班之后也想好玩，只是我好玩的方式比较怪。【笑声】"}, {"start_sec": 2565, "type": "text", "section_id": "s5", "speaker_id": "andrew", "zh": "用螺栓和 3D 打印。这是个好观点，这是另一种形式的娱乐。"}, {"start_sec": 2570, "type": "text", "section_id": "s5", "speaker_id": "ben", "zh": "这正是亚马逊这件事真正有意思的地方。当然，我也有过一段时间，会尽量也在沃尔玛（Walmart）找货，因为我想支持他们：他们在帮智能体购物一把，而且也可以很快。其实上周末我有一个项目——"}, {"start_sec": 2585, "type": "text", "section_id": "s5", "speaker_id": "ben", "zh": "大家大概已经听腻我的项目了，谁都不想再听。【笑声】但我有朋友在用那种 MoCA 的东西，你听说过吗？就是在老房子里，如果家里已经有同轴电缆线路，就用电缆来跑网络。问题是，这样一来你得插上一个黑色大方盒，路由器也要插电；如果你用的是 UniFi 设备，还得再加一个以太网供电注入器，最后堆了一堆东西。我以为已经把它们藏好了，当时帮他们布置房子，塞在烤面包机后面。结果这个周末，那位妻子告诉我：我从你装上的那天起就讨厌死那个东西了，只是觉得你帮了忙，不好意思说。我听了心里一沉。不过我做了一个漂亮的 3D 打印盒子，所有东西都安安稳稳进去了，线不会往外冒，上面有接口，有同轴，有以太网口。然后我还需要电源：我要的其实是一个带插头引出、再分出三个孔的插座。我在沃尔玛找到了完美的那一款。"}, {"start_sec": 2652, "type": "text", "section_id": "s5", "speaker_id": "ben", "zh": "我当时想尽快做完，又没时间去沃尔玛门店，于是在沃尔玛下了单，24 分钟后东西就到了门口。"}, {"start_sec": 2659, "type": "text", "section_id": "s5", "speaker_id": "andrew", "zh": "太好了。"}, {"start_sec": 2660, "type": "text", "section_id": "s5", "speaker_id": "ben", "zh": "沃尔玛非常被低估。不过说实话，亚马逊还是更好。【笑声】他说的那些关于亚马逊的优点都是真的。我没有亚马逊信用卡，但 8% 返现，天哪，我都不知道有这么高。"}, {"start_sec": 2671, "type": "text", "section_id": "s5", "speaker_id": "andrew", "zh": "我读到那封邮件时的反应跟你一模一样：什么？【笑声】"}, {"start_sec": 2677, "type": "text", "section_id": "s6", "speaker_id": "ben", "zh": "但这正是它耐人寻味的地方，而且是在好几个层面上。第一，如果你已经找到了自己真正想要的那一件，从亚马逊买仍然是最好的。"}, {"start_sec": 2686, "type": "text", "section_id": "s6", "speaker_id": "ben", "zh": "问题是：东西那么多，你找不找得到？这时候，一个智能体把你直接带到那件商品上，就非常理想。配送也仍然是最快、最稳定的。哪怕有时候要跟联邦快递（FedEx）和联合包裹（UPS）打交道，你有很大的容错空间，结果通常还是没问题。可说到底，亚马逊这一切出色的体验，最终是由——"}, {"start_sec": 2718, "type": "text", "section_id": "s6", "speaker_id": "ben", "zh": "——广告在买单。而这些广告的前提是：我得上亚马逊，大家都得上亚马逊，看到这些广告，其中一些还会点进去。我跳过广告时倒不觉得太抱歉，因为你得问：这些广告到底是在帮我，还是在帮亚马逊？你搜一次，十个结果里有七个是广告，这里到底谁受益？对商家来说，这在很大程度上是付费才能被看见：你要想被发现，就得投广告。事情就是这样。但与此同时，我也享受了超快的配送和极广的可选范围，所以——"}, {"start_sec": 2753, "type": "text", "section_id": "s6", "speaker_id": "andrew", "zh": "这也说明这件事有多难衡量。我购物时用人工智能的方式就是：它帮我确认想要什么，然后我去亚马逊下单。如果大家都这么用，那这还算智能体商务吗？无论人们怎么用这些产品，价值最终是不是仍然会落到亚马逊头上？这些都还是开放问题。"}, {"start_sec": 2780, "type": "text", "section_id": "s6", "speaker_id": "ben", "zh": "这非常有意思，因为在某种程度上，各方都在跟消费者作对。亚马逊并不希望你的智能体把东西加进购物车。我演示过把商品放进亚马逊购物车，亚马逊并没有人因此来找我，我也不想多谈。尽管如果他们愿意配合，我会更高兴。不是一直说亚马逊痴迷于顾客吗？那你最近看过亚马逊的搜索页吗？我就不信了。这是「顾客并非最高优先级」的最佳证据：最好的体验本该是，任何智能体都能使用亚马逊并把商品放进你的购物车。但与此同时，我也很理解他们为什么不这样做，并且感激广告帮他们付账单，从而给我更低的价格和更好的服务。所以这里有一种奇怪的张力。上期我提过这点，这篇文章里我没找到合适的位置放进去，但我想再说一遍。"}, {"start_sec": 2842, "type": "text", "section_id": "s6", "speaker_id": "ben", "zh": "每一个不是亚马逊的零售商，都应该全力投入这件事。这又回到媒体让我生气的地方：大家听到的全是智能体商务有多糟、这些科技公司有多坏。"}, {"start_sec": 2858, "type": "text", "section_id": "s6", "speaker_id": "ben", "zh": "有些公司，我以前把 Cloudflare 也放进这个篮子里，它们是主动出击的。其实我们前一阵子因为护照相关的事，不得不加上 Cloudflare，因为它确实解决过一个真实的安全或机器人问题。结果后来发现，我想让智能体呈现我网站的某个环节，并没有正常工作。"}, {"start_sec": 2880, "type": "text", "section_id": "s6", "speaker_id": "ben", "zh": "是 Cloudflare 干的。我并没有要求他们这样做，甚至根本没想到。"}, {"start_sec": 2885, "type": "text", "section_id": "s6", "speaker_id": "andrew", "zh": "我们收到过几封关于这件事的邮件。所以是 Cloudflare——"}, {"start_sec": 2888, "type": "text", "section_id": "s6", "speaker_id": "ben", "zh": "对，就是 Cloudflare。他们说过会实际上这么做。我忘了我们装过附加组件，所以从未检查过那个开关有没有被打开。可他们是谁？我可没给他们这种许可。"}, {"start_sec": 2899, "type": "text", "section_id": "s6", "speaker_id": "ben", "zh": "他们凭什么告诉我，什么可以展示、什么不可以？"}, {"start_sec": 2903, "type": "text", "section_id": "s6", "speaker_id": "ben", "zh": "我是来为想法工作的。语言模型尽管把我的想法都拿去用吧，没关系，我会再想出新的，这本来就是我的工作。你们可以复述那些通行的看法，希望那正是我已经写过的。"}, {"start_sec": 2913, "type": "text", "section_id": "s6", "speaker_id": "andrew", "zh": "会没事的。【笑声】"}, {"start_sec": 2914, "type": "text", "section_id": "s6", "speaker_id": "ben", "zh": "没错，会比没事更好，我们还能买更多东西。可他们正在对那些小站点做这件事。我有一个很小的站点，上面有很多很难补齐的小零件，他们却不让智能体访问。如果不是智能体，我根本找不到你的网站，甚至不会知道你是谁；可因为智能体，我愿意付钱买东西，让联合包裹寄过来——当然不是你们自己的物流。我愿意折腾一次收货。你知道后来怎样了吗？"}, {"start_sec": 2944, "type": "text", "section_id": "s6", "speaker_id": "andrew", "zh": "怎样了？"}, {"start_sec": 2945, "type": "text", "section_id": "s6", "speaker_id": "ben", "zh": "我不仅在亚马逊上找到了它，或者说我的智能体在亚马逊上找到了它，而且就是同一家零售商作为第三方商家在卖。很多小型电商店也会这样做：他们同时在亚马逊上卖，因为顾客在那儿。于是我从同一家商家买了同一件东西，只不过他们要把货款的大约 30% 交给亚马逊。"}, {"start_sec": 2967, "type": "text", "section_id": "s6", "speaker_id": "andrew", "zh": "35%。"}, {"start_sec": 2968, "type": "text", "section_id": "s6", "speaker_id": "ben", "zh": "就因为他们关掉了智能体购物。"}, {"start_sec": 2970, "type": "text", "section_id": "s6", "speaker_id": "andrew", "zh": "而这正是我对这种未来里唯一感到担心的部分。我提过我用 ChatGPT 买衣服，是偏高端的时装，我自己一窍不通，所以把 ChatGPT 当成时尚顾问。"}, {"start_sec": 2989, "type": "text", "section_id": "s6", "speaker_id": "andrew", "zh": "这当然不适用于我今天在 YouTube 这期节目里穿的衣服。请放心，是牛仔裤。"}, {"start_sec": 2995, "type": "text", "section_id": "s6", "speaker_id": "ben", "zh": "你为视频穿得比较随意。"}, {"start_sec": 2996, "type": "text", "section_id": "s6", "speaker_id": "andrew", "zh": "为《Sharp Tech》穿得随意一些。【笑声】可因为太多网站屏蔽这些聊天机器人，弹出来的几乎只剩梅西百货（Macy's）。【笑声】我担心我们是不是会永远停在这种现实里：互联网被切成一块块，智能体出去面对的就是这样。我希望这不是我们最终接受的结局。这确实是个问题。"}, {"start_sec": 3023, "type": "text", "section_id": "s6", "speaker_id": "ben", "zh": "这肯定也是我和埃里克分歧的一部分。如果是亚马逊——有意思的是，讨厌科技的人在这里总是判断错。"}, {"start_sec": 3034, "type": "text", "section_id": "s6", "speaker_id": "ben", "zh": "他们实际上是在为大型玩家赢下这一切喝彩。【笑声】"}, {"start_sec": 3040, "type": "text", "section_id": "s6", "speaker_id": "ben", "zh": "他们喝彩的就是这个。可这对新的电商品牌、新的使用场景来说，是一个巨大的机会。"}, {"start_sec": 3047, "type": "text", "section_id": "s6", "speaker_id": "andrew", "zh": "而且可能对亚马逊非常有冲击，毕竟亚马逊对很多这类商家并不友好。"}, {"start_sec": 3053, "type": "text", "section_id": "s6", "speaker_id": "ben", "zh": "对。那一家商家让我简直不敢相信：亚马逊上也有，太好了，卖家居然是同一家。"}, {"start_sec": 3060, "type": "text", "section_id": "s6", "speaker_id": "andrew", "zh": "贾西（Jassy）拿走 35%。【笑声】"}, {"start_sec": 3063, "type": "text", "section_id": "s6", "speaker_id": "ben", "zh": "你还得付搜索广告，得为他们把货放在仓库里付钱，还得付一笔成交费。作为第三方商家要交的那些费用，单独看好像都不多，加在一起就知道：是啊，【笑声】亚马逊在抽成。而那些让人害怕人工智能、制造评论焦虑的人，"}, {"start_sec": 3084, "type": "text", "section_id": "s6", "speaker_id": "andrew", "zh": "还在不停地谈论亚马逊。"}, {"start_sec": 3085, "type": "text", "section_id": "s6", "speaker_id": "ben", "zh": "他们做的事，长远看只是在帮亚马逊。我对市场仍有信心。这里有一个很大的机会，尤其是越偏高端的店，机会其实越大：你们东西本身利润就高，多卖一些是好事。真正该担心的，是那些大量投放广告的人；大量投广告的，细想其实更偏商品化。当然亚马逊又是例外。这点也适用于《纽约时报》。我很久以前就说过：谈媒体的时候，不能拿《纽约时报》当普通案例，因为它已经自成一类，已经赢了，把其他人都清理掉了。"}, {"start_sec": 3132, "type": "text", "section_id": "s6", "speaker_id": "andrew", "zh": "就像全美橄榄球联盟（NFL）相对于其他职业体育。"}, {"start_sec": 3134, "type": "text", "section_id": "s6", "speaker_id": "ben", "zh": "对，这个比方很好。他们的物流如此出色，选品如此全面，退货也确实惊人。尤其是像我现在这样买东西，这往往就是正确选择。我家里还有一箱退货等着送回去，对亚马逊我倒不太觉得抱歉，因为我在上面买了太多东西。【笑声】所以他们是特殊案例。但他们做成的这一切也花费了大量金钱，他们需要规模。"}, {"start_sec": 3166, "type": "text", "section_id": "s6", "speaker_id": "ben", "zh": "他们并非不可被打破。如果规模跟不上他们为了把东西送到门口而投入的基础设施，那么到头来，他们最需要的就是规模，因为规模才能摊薄那些成本。所以指出「只有 4000 万」或类似的数字，是有意义的，也是一个公平的观察：对亚马逊这样的公司来说，这个数字必须大得多，他们才会在意，或才会改变。"}, {"start_sec": 3198, "type": "text", "section_id": "s6", "speaker_id": "ben", "zh": "但如果你希望亚马逊在意或改变，你就该为那个数字加油，而不是嘲笑它。"}, {"start_sec": 3206, "type": "text", "section_id": "s6", "speaker_id": "andrew", "zh": "对，你也该希望 Cloudflare 放松一些限制，因为——"}, {"start_sec": 3211, "type": "text", "section_id": "s6", "speaker_id": "andrew", "zh": "在这个新现实里，有多少人甚至清楚自己到底同意了什么？"}, {"start_sec": 3215, "type": "text", "section_id": "s6", "speaker_id": "ben", "zh": "是啊。我很确定，不少这样的站点会想：我都不敢在上面填信用卡，因为这网站看起来像 1998 年的。你能理解：我们不是信息技术团队，不想处理这些，你们别靠近。这很可惜。这也是我在文章里又回到 Meta 的另一面。"}, {"start_sec": 3245, "type": "text", "section_id": "s6", "speaker_id": "ben", "zh": "我为什么支持 Meta 的广告？因为我认为它们在经济上是扩张性的，对创业者好，对消费者好，它们会把我不知道自己想要的东西摆到我面前。"}, {"start_sec": 3255, "type": "text", "section_id": "s6", "speaker_id": "ben", "zh": "这和从搜索结果里抽一层油完全不同，而许多其他广告产品做的就是抽成。这是商家这一侧的故事。有意思的是，你从自然搜索起步。像 Yelp 这样的公司，非常著名地没完没了抱怨谷歌。我的理解是：你享受了很长时间的免费谷歌流量，现在谷歌希望你为谷歌流量付费，于是你非常不满。永远不要白给人东西，否则他们会因此怨你。对长尾商家来说，过去你必须付钱才能被找到，通常是向 Meta 付钱，在 Meta 上投广告，好让人知道你的东西存在。现在你有了一种解决方案：人工智能已经被告知了那个问题。"}, {"start_sec": 3314, "type": "text", "section_id": "s6", "speaker_id": "andrew", "zh": "那才是梦想。"}, {"start_sec": 3315, "type": "text", "section_id": "s6", "speaker_id": "ben", "zh": "搜索是从自然流量开始，然后再叠上广告。而这些利基领域，却是从广告起步，现在才有机会叠上：如果能获得自然发现呢？如果能把那些利润都留下来呢？那不是很好吗？可他们却在屏蔽它。这太荒唐了。"}, {"start_sec": 3334, "type": "text", "section_id": "s6", "speaker_id": "andrew", "zh": "是。希望未来几年，整个生态和格局能朝那个方向变化。眼下我们继续往下。"}, {"start_sec": 3334, "type": "ad_omitted", "section_id": "s7", "ad_brand": "Stripe"}, {"start_sec": 3367, "type": "text", "section_id": "s7", "speaker_id": "ben", "zh": "对。我觉得他们这周对这组数据有点不好意思，其实大家都很兴奋。"}, {"start_sec": 3371, "type": "text", "section_id": "s7", "speaker_id": "ben", "zh": "是啊。说起来挺有意思，我得给 Stripe 一点反馈。他们有一个 Substack 博客，会公布数据。如果你们要下场做观点，"}, {"start_sec": 3386, "type": "text", "section_id": "s7", "speaker_id": "andrew", "zh": "所有关注都是好关注。"}, {"start_sec": 3387, "type": "text", "section_id": "s7", "speaker_id": "ben", "zh": "别因为《纽约时报》攻击了你们的文章就觉得难堪，也别因为有人在谈论你们就觉得难堪。你们被拿出来讨论了，这就对了。等于意外拿到了大约一小时的广告。【笑声】不过有意思的是，这件事冒出来的时候，我觉得这是展示独立性的机会：我会说，我们别谈交易本身，谈谈其他所有事情。总之，是的，Stripe 经济学博客，第一。"}, {"start_sec": 3411, "type": "text", "section_id": "s7", "speaker_id": "ben", "zh": "我这周才开始用 Link。买挂件的时候用了它，拿回了 25 美元，然后我才意识到，什么东西好像都贵到这 25 美元不够看。【笑声】"}, {"start_sec": 3420, "type": "text", "section_id": "s7", "speaker_id": "andrew", "zh": "不过回到正题。《进行中的工作》（Works in Progress）是一本杂志，还有 Stripe 经济学。你写 Stratechery 时，越来越多地覆盖政治、科学和科技之外的领域。把那套框架用到科技以外，你觉得最有意思的是什么？"}, {"start_sec": 3444, "type": "text", "section_id": "s7", "speaker_id": "ben", "zh": "往大了说，如果我要选赞助商，我会愿意跟会做 Stripe Press 那种事的赞助商合作：他们出的那些书，还有《进行中的工作》。他们写过一篇关于青铜时代的文章：即使铁并不更好，当铁变得广泛可得时，意味着什么？"}, {"start_sec": 3462, "type": "text", "section_id": "s7", "speaker_id": "ben", "zh": "供应层面的变化会改变权力结构。对，里面有很多可以类比到当下的东西。那篇文章非常好。我们会在节目注释里放上链接，它把从青铜时代到铁器时代的转变，类比到人工智能正在发生的事。这其实特别有意思。我在谈互联网时，经常谈到印刷机，"}, {"start_sec": 3482, "type": "text", "section_id": "s7", "speaker_id": "ben", "zh": "以及它如何促成了民族国家：人们围绕一种共同方言聚集，因为你需要足够的印量来支付印刷机。这和我们谈的规模化生产会从根本上重塑社会，其实是同一回事。另一件事是枪。"}, {"start_sec": 3501, "type": "text", "section_id": "s7", "speaker_id": "ben", "zh": "枪把暴力分散了出去，于是你不得不重新聚集起来。"}, {"start_sec": 3509, "type": "text", "section_id": "s7", "speaker_id": "ben", "zh": "但解决办法，其实是一个能够容纳这种「暴力民主化」的更大实体。于是变成整个民族可以大规模地与另一个民族对决，小小的城邦完全没有机会。有意思的是，这并不是你一开始会预期的结果：它把暴力民主化了，可民主化暴力的终局，反而是更强的中央化。这在某种程度上也有点像灌溉理论，对吧？"}, {"start_sec": 3536, "type": "text", "section_id": "s7", "speaker_id": "ben", "zh": "中央化效应会如何启动。我们会看人工智能最后会走向哪里。长话短说，这些内容非常好，我很高兴能和它们联系在一起。这就是我的体会。"}, {"start_sec": 3549, "type": "text", "section_id": "s7", "speaker_id": "andrew", "zh": "把视野打开到历史、打开到技术进步的历史，是我最喜欢你写的那类文章，因为在某些方面它让我想起——"}, {"start_sec": 3559, "type": "text", "section_id": "s7", "speaker_id": "ben", "zh": "那篇青铜时代的文章，我都有点嫉妒，写得真好。【笑声】"}, {"start_sec": 3563, "type": "ad_omitted", "section_id": "s7", "ad_brand": "Stripe"}, {"start_sec": 3580, "type": "text", "section_id": "s7", "speaker_id": "ben", "zh": "我确实喜欢这种模式：精装书拿来卖，但你想读也可以免费读。我记得科洛瑟斯（Colossus）好像也是这样，就是做那些人物特写的，还有《Monocle》那一类。你可以在网上读到特写，他们同时也出纸质杂志，钱是从印刷品上赚的。"}, {"start_sec": 3594, "type": "text", "section_id": "s7", "speaker_id": "andrew", "zh": "有意思，你在节目前面谈到纸质杂志时，我还想说我挺怀念的。我也看了《进行中的工作》，也许会去订一些。"}, {"start_sec": 3596, "type": "text", "section_id": "s8", "speaker_id": "andrew", "zh": "无论如何，这周还有一条大新闻，我们接着说。既然提到了 Cloudflare，我来读两则材料。一份由亚马逊、Anthropic、苹果（Apple）、Cloudflare、谷歌、微软（Microsoft）、OpenAI 和甲骨文（Oracle）发表的联合声明，原文是：「我们强烈支持美国政府发布的指导意见，敦促各组织转向美国国家标准与技术研究院（NIST）的后量子密码标准中的算法，并尽快加快迁移。我们正在努力支持各组织和政府在整个互联网上落实这一转变。」随后，Cloudflare 首席执行官马修·普林斯（Matthew Prince）转发了这份声明，并写道：不要忽视这一点，也不要低估它。是的，我们听取了某种情况的通报。是的，这是一件大事。不，我们现在还不能告诉你全部细节，但把加密系统迁到后量子——也许更恰当地说，是后人工智能标准——已经十分紧迫。这是周三晚上的事。"}, {"start_sec": 3667, "type": "text", "section_id": "s8", "speaker_id": "andrew", "zh": "在最初那番表态之后，普林斯的用词又有所软化。你能不能帮大家理解，这一切到底意味着什么？"}, {"start_sec": 3676, "type": "text", "section_id": "s8", "speaker_id": "ben", "zh": "第一，我们并不知道。这正是让人烦的地方之一。第二，尤其烦人的是，过去几周一直有讨论，说有一些——"}, {"start_sec": 3686, "type": "text", "section_id": "s8", "speaker_id": "andrew", "zh": "内部突破，没错。"}, {"start_sec": 3687, "type": "text", "section_id": "s8", "speaker_id": "ben", "zh": "——结果那件事最后是什么，其实挺好笑的。该从哪儿讲起呢？长远来看，他们谈的是后量子密码。Anthropic 发布过一项发现，给后量子密码最终是否站得住脚带来了一些疑问。但并不是已经被破解了，而是一种理论上的解法，算下来所需时间甚至比暴力穷举还长。所以实质上无关紧要，更多是说这里存在一种理论上的弱点。"}, {"start_sec": 3729, "type": "text", "section_id": "s8", "speaker_id": "andrew", "zh": "等于有了一个端点。"}, {"start_sec": 3730, "type": "text", "section_id": "s8", "speaker_id": "ben", "zh": "可大家为此紧张了好几周，结果就是这样。"}, {"start_sec": 3735, "type": "text", "section_id": "s8", "speaker_id": "andrew", "zh": "活在这个时代最累人的一点，就是没人确切知道这些前沿实验室内部到底在发生什么。我来读一条推文：我听到传言，有一个或多个人工智能实验室已经破解了「一只土拨鼠若能啄木，到底能啄多少木」。【笑声】感觉就是这样。"}, {"start_sec": 3753, "type": "text", "section_id": "s8", "speaker_id": "ben", "zh": "你居然敢在播客里把这句绕口令讲完，我很佩服，收得也还行。"}, {"start_sec": 3757, "type": "text", "section_id": "s8", "speaker_id": "andrew", "zh": "可我就是不知道发生了什么，一切都隐隐约约带着不祥，我也不知道他们谈风险时是不是可靠的叙述者。"}, {"start_sec": 3771, "type": "text", "section_id": "s8", "speaker_id": "ben", "zh": "要为普林斯说句公道话，他曾对上周那一轮炒作表示不屑和批评。"}, {"start_sec": 3778, "type": "text", "section_id": "s8", "speaker_id": "ben", "zh": "所以这次他确实有点情绪激动，这也和他二十四小时前还在说「拜托别再这样了」、现在却说「系好安全带」形成对比。【笑声】说到后量子，先要明白，密码学里其实有几件不同的事在同时发生。最安全的加密通信方式是：我有一把密钥。"}, {"start_sec": 3814, "type": "text", "section_id": "s8", "speaker_id": "ben", "zh": "我有两把密钥，而且都是保密的。我把与我的密钥相匹配的那一半给你，我们来回通信。这些密钥可以是任意的，理想情况下是完全随机的。我记得 Cloudflare 就是这样：他们用熔岩灯来生成随机数的种子，有一个陈列，拍下某一刻所有熔岩灯气泡的位置，用它生成一个数字，作为随机数生成器的种子。"}, {"start_sec": 3852, "type": "text", "section_id": "s8", "speaker_id": "ben", "zh": "那是纯粹的随机，因为计算机里那种基本的随机数函数，总要基于某个东西，那个种子是可以被推出来、被破解的。"}, {"start_sec": 3865, "type": "text", "section_id": "s8", "speaker_id": "andrew", "zh": "没想到熔岩灯在 Cloudflare 还活得这么好。"}, {"start_sec": 3869, "type": "text", "section_id": "s8", "speaker_id": "ben", "zh": "对，是 Cloudflare 在做这个。如果记错了，以后会有人纠正。"}, {"start_sec": 3873, "type": "text", "section_id": "s8", "speaker_id": "ben", "zh": "总之，我可以有一个纯随机的数字作为密钥，再交给你。这就无法被破解。"}, {"start_sec": 3882, "type": "text", "section_id": "s8", "speaker_id": "ben", "zh": "这个数字不以任何东西为基础。如果它不是真正随机的，就可能被破解。但假设我们完成了一次熔岩灯密钥交换，就可以来回通信，不会被闯入。问题是：如果我想联系你、连接到你，却不想派人把一份随机密钥送过去，也不想把 256 位数字读给你听，又或者我想访问某个随机的电商店——"}, {"start_sec": 3912, "type": "text", "section_id": "s8", "speaker_id": "ben", "zh": "——并确保自己连到的是正确的网站。你要如何在两个陌生人、或两个没有物理接触的人之间，建立起可以确信是安全的连接？"}, {"start_sec": 3925, "type": "text", "section_id": "s8", "speaker_id": "andrew", "zh": "怎么做？"}, {"start_sec": 3929, "type": "text", "section_id": "s8", "speaker_id": "ben", "zh": "靠数学。"}, {"start_sec": 3932, "type": "text", "section_id": "s8", "speaker_id": "andrew", "zh": "是有一套共享的算法来生成——"}, {"start_sec": 3932, "type": "text", "section_id": "s8", "speaker_id": "ben", "zh": "大体如此。目前主要有两种在用。一种是 RSA，基本上用的是因式分解。你还记得高中做因式分解吗？"}, {"start_sec": 3943, "type": "text", "section_id": "s8", "speaker_id": "andrew", "zh": "不，我已经成功把那部分记忆压制下去了。"}, {"start_sec": 3946, "type": "text", "section_id": "s8", "speaker_id": "ben", "zh": "好，那给我一个数字。"}, {"start_sec": 3948, "type": "text", "section_id": "s8", "speaker_id": "andrew", "zh": "64。"}, {"start_sec": 3949, "type": "text", "section_id": "s8", "speaker_id": "ben", "zh": "好，64 可以拆成 16 乘 4，或者 8 乘 8，也可以拆成 2 乘 2 乘……我有点拆乱了。【笑声】16 乘 4，也可以是 4 乘 4 乘 4，再乘 2。有意思，你挑了一个平方数，等于 2 的多少次方。"}, {"start_sec": 3968, "type": "text", "section_id": "s8", "speaker_id": "andrew", "zh": "我是想让你轻松一点，结果你还是搞砸了。【笑声】"}, {"start_sec": 3972, "type": "text", "section_id": "s8", "speaker_id": "ben", "zh": "基本上，你会基于——我想通常是质数，我在这上面已经有点超出自己的舒适区——生成一个非常大的数，并把它发出去；存在一种方法，可以把它因式分解回原来的组成成分。"}, {"start_sec": 3993, "type": "text", "section_id": "s8", "speaker_id": "ben", "zh": "要点是：生成这个数很容易，反过来几乎不可能。所以，如果我这一侧知道因子，并生成了这个数，我就可以把它发到互联网上给你。你不知道构造这个数用了什么，但你可以持有这个数；而我因为掌握那些组成成分——也就是私钥——就能知道你持有的是我的数。我有私钥，可以分享公钥，我们就能连接，并确信这是一条可靠的连接。你去电商店时，我认为大体上用的就是这类数学。"}, {"start_sec": 4030, "type": "text", "section_id": "s8", "speaker_id": "ben", "zh": "另一种叫椭圆曲线密码（elliptic-curve cryptography）。假设你有 256 位，想象一个 256 乘 256 的格子，其中有一条路径：上三右一、上三右一、上三右一。密钥就像这条路径的斜率。你生成一个非常大的数，别人无法反推出那个斜率。于是我可以发出这个由字母和数字搅在一起的巨大数字，我知道它是怎么来的，这就是可以广泛公开的公钥，再配上一把与之对应的私钥。"}, {"start_sec": 4071, "type": "text", "section_id": "s8", "speaker_id": "ben", "zh": "问题在于，这里存在一种模式。"}, {"start_sec": 4075, "type": "text", "section_id": "s8", "speaker_id": "ben", "zh": "而人工智能擅长解决模式。其实真正的威胁也不只是密码学本身，还有量子计算，这个更难讲清楚。很多量子计算的工作是通过所谓傅里叶变换进行的：存在一种模式，有周期、有频率，也就是强度有多大、段落之间的间距是多少。于是它能把这种模式变换成量子力学更能「看见」的东西，比传统计算更清楚。所以从理论上说，一旦我们拥有能工作的量子计算机，再配上所谓的秀尔算法（Shor's algorithm），我们就知道——"}, {"start_sec": 4119, "type": "text", "section_id": "s8", "speaker_id": "andrew", "zh": "它们将能够破解这些。"}, {"start_sec": 4120, "type": "text", "section_id": "s8", "speaker_id": "ben", "zh": "所以大家都知道，从长远看，这些方法会被淘汰。"}, {"start_sec": 4126, "type": "text", "section_id": "s8", "speaker_id": "andrew", "zh": "所以过去十年，或者至少五年，已经有一场迁移在进行。"}, {"start_sec": 4130, "type": "text", "section_id": "s8", "speaker_id": "ben", "zh": "而且它已经深深嵌在各处，所以非常困难。马修·普林斯说我们需要转向后量子、不妨直接说后人工智能，我觉得这一点很能说明问题。"}, {"start_sec": 4140, "type": "text", "section_id": "s8", "speaker_id": "ben", "zh": "因为你想一想人工智能在做什么：我不认为它是在做傅里叶变换，但它会提取模式，提取那些代数上的结构。所以我认为发生的事情并不是天塌下来。我认为是某一家实验室找出了一种能打破这两者之一的模式。"}, {"start_sec": 4163, "type": "text", "section_id": "s8", "speaker_id": "ben", "zh": "但眼下它——"}, {"start_sec": 4164, "type": "text", "section_id": "s8", "speaker_id": "andrew", "zh": "在计算上仍然极其昂贵。以前暴力穷举也许要一百万年，现在也许只要十万年。"}, {"start_sec": 4175, "type": "text", "section_id": "s8", "speaker_id": "ben", "zh": "可现在它就变成了一个优化问题。一旦存在模式，你就可以把问题本身再分解。不只是把数字拆得越来越小，而是：我们现在有了生成这个数背后的新模式，这个模式大概还可以再被拆成模式，一直拆下去。一旦拆得足够深——"}, {"start_sec": 4196, "type": "text", "section_id": "s8", "speaker_id": "andrew", "zh": "所以已经能看见，这件事变得非常可行的路径了。"}, {"start_sec": 4199, "type": "text", "section_id": "s8", "speaker_id": "ben", "zh": "基本上，所有这些公钥、私钥方案的问题在于，它们只是假定「做不到」。在某种程度上，你无法证明它做不到。而破解它们所用的，和人工智能在数学上做的事很像：它能看见人类本来发现不了的底层结构和模式。有点像黎曼猜想那边的情况，问题本身并不相同，但其中一部分，就是看见了一种以前没人意识到存在的底层结构，从而有助于证明那个猜想。动态是类似的。"}, {"start_sec": 4243, "type": "text", "section_id": "s8", "speaker_id": "andrew", "zh": "既然这些模型几乎每周都在解决一道新的千禧年大奖难题，它们能攻破其中一些东西，也就不那么令人惊讶了。"}, {"start_sec": 4252, "type": "text", "section_id": "s8", "speaker_id": "ben", "zh": "并不令人惊讶。所以未来的方向是所谓的格密码（lattice）。也许它并不像我们以为的那么安全——这可能就和 Anthropic 那次发现有关，情况不算理想。但我们已经开始在不同协议里往那边迁移。我很遗憾地说，一个对此非常暴露、使用的全是椭圆曲线密码的服务，是 Tailscale。上次我一看就想：这可不好。"}, {"start_sec": 4282, "type": "text", "section_id": "s8", "speaker_id": "andrew", "zh": "我一觉醒来就收到好几条关于 Tailscale 的慌乱消息，说得去更新，【笑声】我当时还在想：Tailscale 是什么来着？"}, {"start_sec": 4289, "type": "text", "section_id": "s8", "speaker_id": "ben", "zh": "你其实一直登录着它，只是没意识到。你点一下它，就——"}, {"start_sec": 4293, "type": "text", "section_id": "s8", "speaker_id": "andrew", "zh": "我连该去哪儿更新都不知道，但现在得搞清楚了，因为本已经紧张起来了。"}, {"start_sec": 4298, "type": "text", "section_id": "s8", "speaker_id": "ben", "zh": "不，后来其实是好消息。因为一开始传出来时，确实让人一惊。【笑声】先是从 Tailscale 的工作方式看，情况不妙。其次，Tailscale 支持站点上其实有一页，"}, {"start_sec": 4312, "type": "text", "section_id": "s8", "speaker_id": "ben", "zh": "大概是 2025 年的，说我们知道必须做这次迁移，而且还在调研中。一位朋友把这个转给我，说这可不妙。【笑声】可我后来去看 Tailscale 的更新页面，发现他们两天前刚刚发布了一次更新，转向一种混合方案，把新的和旧的结合起来，以保持兼容，眼下已经够用。这也暗示，他们大概在相当早之前就得到了通报，"}, {"start_sec": 4338, "type": "text", "section_id": "s8", "speaker_id": "ben", "zh": "所以才能准备好。他们两天前发布了更新，然后昨晚消息才开始一点点传出来。顺便说，和以前那种情况相反，这件事事先没有任何传言。"}, {"start_sec": 4356, "type": "text", "section_id": "s8", "speaker_id": "ben", "zh": "可一个最需要被修好的重要服务，在任何消息传出之前就已经修好了。"}, {"start_sec": 4362, "type": "text", "section_id": "s8", "speaker_id": "ben", "zh": "等到消息传出时，还只是在很小的圈子里。普林斯的表述确实有点过，但这件事没有被事先传谣，"}, {"start_sec": 4372, "type": "text", "section_id": "s8", "speaker_id": "andrew", "zh": "说明它相当真实？"}, {"start_sec": 4373, "type": "text", "section_id": "s8", "speaker_id": "ben", "zh": "说明这很可能是一件真正的大事。【笑声】没人在这件事上开玩笑。所以我的猜测是：某一家实验室找到了椭圆曲线密码底层的模式。"}, {"start_sec": 4385, "type": "text", "section_id": "s8", "speaker_id": "ben", "zh": "它还不是那种可以立刻解掉的问题，用他们的话说，这是一个「星系级」问题，要花很长时间才能解；但理论上现在已经可解，接下来只是优化的问题。"}, {"start_sec": 4397, "type": "text", "section_id": "s8", "speaker_id": "andrew", "zh": "那你怎么看这一切的传达方式？有没有更好的做法？因为八家公司加上几位首席执行官，用如此沉重的措辞谈论问题、却不描述细节，确实让人沮丧。当然，如果担心对抗性的攻击和普遍恐慌，他们不把细节讲清楚，大概也有像样的理由。"}, {"start_sec": 4423, "type": "text", "section_id": "s8", "speaker_id": "ben", "zh": "这确实很难处理。我觉得这次还不算太糟。它之所以说得通，是因为大家都知道这些标准必须往哪里走，这件事也增加了压力。比特币（Bitcoin）也建立在椭圆曲线密码上，只是和通用的那种标准不完全一样，那边会困难得多。"}, {"start_sec": 4443, "type": "text", "section_id": "s8", "speaker_id": "andrew", "zh": "会有一场动荡。"}, {"start_sec": 4444, "type": "text", "section_id": "s8", "speaker_id": "ben", "zh": "有意思的是，对 Tailscale 的很多抱怨是：你为什么不直接用 WireGuard 这个开源项目、自己来做，而非要在中间放一个中心化实体？可 WireGuard 没有更新，因为它建立在椭圆曲线密码一个稳定版本的前提上；而 Tailscale 因为是中心化的，反而能进来把问题收拾掉。这一点挺有意思。"}, {"start_sec": 4468, "type": "text", "section_id": "s8", "speaker_id": "andrew", "zh": "所以做法越是联邦式、越分散，任何改动就越难推进。"}, {"start_sec": 4473, "type": "text", "section_id": "s8", "speaker_id": "ben", "zh": "比特币的问题还不止是他们能不能改。已经有人在谈这些。较晚发行、较晚买入的比特币会更受保护，有某种遮蔽；早期的比特币则几乎是公开的，所有人都确切知道那些密钥是什么。"}, {"start_sec": 4488, "type": "text", "section_id": "s8", "speaker_id": "ben", "zh": "如果有人已经去世、手里还有比特币，又需要一次更新，而他们没有去运行更新，会怎样？整个加密货币这件事——"}, {"start_sec": 4502, "type": "text", "section_id": "s8", "speaker_id": "andrew", "zh": "会是一场冒险。"}, {"start_sec": 4508, "type": "text", "section_id": "s8", "speaker_id": "ben", "zh": "不，【笑声】加密货币有可能以另一种方式永远被人记住：不是因为加密货币本身长久存在，而是因为他们为人工智能建好了数据中心、拿到了图形处理器，把这件事启动起来；然后被他们参与催生的这个行业反过来消灭。"}, {"start_sec": 4525, "type": "text", "section_id": "s8", "speaker_id": "andrew", "zh": "有意思。我们会继续关注这一切。【笑声】"}, {"start_sec": 4530, "type": "text", "section_id": "s8", "speaker_id": "ben", "zh": "这周早些时候也有不少恐慌。"}, {"start_sec": 4531, "type": "text", "section_id": "s9", "speaker_id": "andrew", "zh": "对，这周恐慌确实不少。一些更偏 Neon 的问题，我们先留给订阅者邮件问答。大卫（David）说：本和安德鲁，你们想必已经看到那些推文，说 Anthropic 通过悄悄插入的隐藏代码改动，破坏模型和科学研究。有一个例子就发生在本身边。推文写道：看到关于 Claude Code 被破坏的报道后，我让双子座 Neon（Gemini Neon）审计了家里那套应用的代码库。它发现，克劳德悄悄改动了我的私人家庭安防系统，禁止描述族裔、年龄、性别和意图。"}, {"start_sec": 4568, "type": "text", "section_id": "s9", "speaker_id": "andrew", "zh": "这对你依赖 Claude Code 有什么影响？我也喜欢、也在用它，但这种对原则的违背让我没法继续用下去。更进一步，当政府日益党派化、运转失调，最大的那些公司日益比多数民族国家更大、更有权力，算法和人工智能训练数据又在无人代表、无人问责的情况下被悄悄地意识形态化，我们作为一个社会该怎么办？问题很沉，不过对这些陆续出现的报道，你有什么反应？"}, {"start_sec": 4608, "type": "text", "section_id": "s9", "speaker_id": "ben", "zh": "是啊，我用克劳德时，多数时候感觉很糟。我不同意这家公司整体的意识形态，这让我很不舒服。我觉得他们那种乌托邦兼反乌托邦是同一套心态：只有我们足够聪明、足够明智，才能拯救世界，而结局会很可怕。他们正在发展出这种惊人的能力。而这件事让我想：你还能指望什么呢？他们推出的时候就说过，在做机器学习相关研究时会悄悄失效。"}, {"start_sec": 4644, "type": "text", "section_id": "s9", "speaker_id": "ben", "zh": "当时他们受到了大量反对，于是说：好，我们会撤回去。可你为什么要相信他们真的会撤？所谓悄悄失效，是写在提示词里的，是烘进模型里的。他们有没有为此重新做一轮训练，把它撤掉？"}, {"start_sec": 4660, "type": "text", "section_id": "s9", "speaker_id": "andrew", "zh": "好问题。"}, {"start_sec": 4661, "type": "text", "section_id": "s9", "speaker_id": "ben", "zh": "说真的，我对整个人工智能行业的另一个看法是：我觉得他们经常撒谎。因为只要目的能证明手段，他们就会说人们需要听的话。我的基本假设是——"}, {"start_sec": 4673, "type": "text", "section_id": "s9", "speaker_id": "andrew", "zh": "已经不足以再做这些决定了。"}, {"start_sec": 4674, "type": "text", "section_id": "s9", "speaker_id": "ben", "zh": "他们说过会那样做。他们说，如果你在做机器学习研究，它会降级，会把事情搞乱。不是把你踢到 4.8，而是直接把结果弄糟。"}, {"start_sec": 4685, "type": "text", "section_id": "s9", "speaker_id": "andrew", "zh": "为什么？我不太熟悉这次具体的争议。对机器学习研究的异议是什么？"}, {"start_sec": 4693, "type": "text", "section_id": "s9", "speaker_id": "ben", "zh": "Anthropic 的叙事是：人工智能太危险了，人们不该做这些。这里面也有竞争的一面：为什么要用我们的模型来跟我们竞争？"}, {"start_sec": 4703, "type": "text", "section_id": "s9", "speaker_id": "andrew", "zh": "明白了。"}, {"start_sec": 4704, "type": "text", "section_id": "s9", "speaker_id": "ben", "zh": "可问题是，他们说过会那样做，后来又回来说：抱歉，大家都火了，这是个坏主意，我们不会那样做。他们真的把对模型做过的改动撤掉了吗？我不知道。"}, {"start_sec": 4715, "type": "text", "section_id": "s9", "speaker_id": "andrew", "zh": "这甚至能被审计吗？"}, {"start_sec": 4716, "type": "text", "section_id": "s9", "speaker_id": "ben", "zh": "谁知道呢。"}, {"start_sec": 4719, "type": "text", "section_id": "s9", "speaker_id": "ben", "zh": "这周他们一位产品经理之类的人也出来说：不，机器学习这块没有那么好，我们想做到 Opus 5.5 的水平。可如果你在降级模型的某一个方面，你并不是在做外科手术式的精确操作。靠近那一块的所有东西，都会被一起降级。模型就是这样工作的，全是概率分布。你在一个地方拧旋钮，影响不会只停在那个点上。所以连那番话，本身也是一种承认。"}, {"start_sec": 4752, "type": "text", "section_id": "s9", "speaker_id": "ben", "zh": "至于这件事到底发生了没有，再加上那些提示词和规则：它们被描述得非常精细、非常细粒度，实际上却是一种相当粗暴的工具。克劳德不肯做的那些事，也一直让人抓狂。我去问 ChatGPT：你能做这个吗？可以，它就做了。再回到克劳德，说它没在做；然后又说，哦不，密钥在那儿。哦，好吧，那我现在就做。"}, {"start_sec": 4786, "type": "text", "section_id": "s9", "speaker_id": "ben", "zh": "对我家那套控制系统的密钥，大概就是「不问不说」吧。"}, {"start_sec": 4789, "type": "text", "section_id": "s9", "speaker_id": "andrew", "zh": "至少你知道，它在拒绝做某些事的时候。"}, {"start_sec": 4793, "type": "text", "section_id": "s9", "speaker_id": "ben", "zh": "不，我还是回到那句话：他们说过会这样做。"}, {"start_sec": 4796, "type": "text", "section_id": "s9", "speaker_id": "ben", "zh": "是的，他们后来改口了，可我更看重他们曾经说过会这样做，所以这件事正在发生，并不让我意外。"}, {"start_sec": 4804, "type": "text", "section_id": "s9", "speaker_id": "ben", "zh": "不幸的是，当你有一千五百万个想法、需要来回碰撞、做各种各样的事时，它就是更出色，确实做得更好。"}, {"start_sec": 4814, "type": "text", "section_id": "s9", "speaker_id": "andrew", "zh": "它好到让你没法出于原则而放弃。【笑声】这还挺好笑的。说到集中化的权力之类，这也再次说明，为什么一个可运转的开源生态非常重要，为什么亚马逊这周的发布让人兴奋。"}, {"start_sec": 4836, "type": "text", "section_id": "s9", "speaker_id": "ben", "zh": "大家都为亚马逊的模型感到振奋，也都为谷歌 Neon（Google Neon）感到振奋。可谷歌可笑的是总跟自己过不去，不断误伤封禁用户。这也是我还没来得及深入用它的原因之一。周五的邮件问答里我们还会谈这个：我得想清楚，怎样才能用这个模型，又不必冒被封的风险。那会是个真正的问题。我自以为懂所有规则，而且他们说已经调整过了，可还是在发生。他们的运行框架我之后也会去看，这是优先事项。【笑声】但这太典型的谷歌了：他们有一个了不起的模型，整个产品团队却总是绊住自己。"}, {"start_sec": 4880, "type": "text", "section_id": "s9", "speaker_id": "ben", "zh": "可所有人都爱这些模型。谢谢你，谷歌；谢谢你，亚马逊。这本身就是对这些实验室的一种谴责。我觉得原因是双重的。第一，他们一直非常惹人厌。"}, {"start_sec": 4901, "type": "text", "section_id": "s9", "speaker_id": "ben", "zh": "他们做的那些事，就是把人逼疯。"}, {"start_sec": 4904, "type": "text", "section_id": "s9", "speaker_id": "andrew", "zh": "而且不值得信任。"}, {"start_sec": 4905, "type": "text", "section_id": "s9", "speaker_id": "ben", "zh": "第二，就是我之前说的那种动态：怎样让人恨你？给他们太多东西，他们会怨你，因为他们依赖你。"}, {"start_sec": 4915, "type": "text", "section_id": "s9", "speaker_id": "ben", "zh": "就像我和克劳德。你为什么非要这么好？我为什么这么受用？这反而让我更生气。说到视频——"}, {"start_sec": 4926, "type": "text", "section_id": "s9", "speaker_id": "andrew", "zh": "你最早是什么时候开始做氛围编程（vibe coding）的？是不是刚起床就会去看待办？"}, {"start_sec": 4931, "type": "text", "section_id": "s9", "speaker_id": "ben", "zh": "理想情况下是通宵在做，有时我知道它并没有在跑，所以……【笑声】"}, {"start_sec": 4939, "type": "text", "section_id": "s9", "speaker_id": "andrew", "zh": "再踢它一脚。很好。"}, {"start_sec": 4940, "type": "text", "section_id": "s10", "speaker_id": "andrew", "zh": "我们继续。亚历克斯（Alex）在你这周文章之后写信来，说：本和安德鲁好，我想礼貌地反驳节目里经常表达的挺广告立场。本最近写道：每一个喜欢 Muse 的人，都应该希望 Meta 把对你的了解纳入它的广告引擎。后来在文章里又说：我的项目就是在花钱，因为这是我感兴趣、也觉得好玩的事。"}, {"start_sec": 4968, "type": "text", "section_id": "s10", "speaker_id": "andrew", "zh": "对像本这样的人来说，好广告听起来很棒。可大多数人并不像本，也不觉得花这么大力气把生活微观优化是一种乐趣。我认为，本自身的体验可能让他在判断广告对普通用户的效用时产生了偏差。这并不意味着广告就是坏的，但如果挺广告的论证能少植根于本那种独特——某种程度上也很酷——的个人偏好，会更有说服力。你怎么看？"}, {"start_sec": 4998, "type": "text", "section_id": "s10", "speaker_id": "ben", "zh": "我前几天就有一次很棒的广告体验，结果让我花了一大笔钱。"}, {"start_sec": 5002, "type": "text", "section_id": "s10", "speaker_id": "ben", "zh": "是一种会回弹的卷尺，像蓝牙键盘一样，能把数字传回电脑。"}, {"start_sec": 5011, "type": "text", "section_id": "s10", "speaker_id": "ben", "zh": "第一，我以前完全不知道还有这种东西，也能看到它的用处。但我真正需要的是卡尺，做精细活的时候用。结果这种东西也存在，而且有一家公司做的卡尺，整个就是开源的，你还可以完全自己编程。"}, {"start_sec": 5026, "type": "text", "section_id": "s10", "speaker_id": "ben", "zh": "于是你可以量完一样东西、按一下按钮。我工作台边有摄像机，它按下按钮，给物体拍张照，再把数字传过去。这样你直接交给人工智能，连手动输入、说明那是什么都不用。非常惊人。"}, {"start_sec": 5040, "type": "text", "section_id": "s10", "speaker_id": "andrew", "zh": "我的天。很棒的应用。你是在 Instagram 还是哪儿看到的？"}, {"start_sec": 5044, "type": "text", "section_id": "s10", "speaker_id": "ben", "zh": "不是，那个我没在 Instagram 上看到；而且广告来的也不是那家公司，因为我后来买的是同一概念下完全不同的另一件产品。"}, {"start_sec": 5053, "type": "text", "section_id": "s10", "speaker_id": "andrew", "zh": "我都没想过还会有这样的产品。"}, {"start_sec": 5056, "type": "text", "section_id": "s10", "speaker_id": "ben", "zh": "是啊，又要卡尺测量、又要全部手打进去，怎么说都是一件苦差。不过，我谈你应该为广告加油，并不只是为了让你看到更好的广告。"}, {"start_sec": 5069, "type": "text", "section_id": "s10", "speaker_id": "ben", "zh": "我自己并没有从广告里买那么多东西。你从广告里买的，比我还多。"}, {"start_sec": 5075, "type": "text", "section_id": "s10", "speaker_id": "ben", "zh": "你有多少件 T 恤，是广告下游的产物？"}, {"start_sec": 5079, "type": "text", "section_id": "s10", "speaker_id": "andrew", "zh": "有意思的是，我开始挺广告，正是因为和你一起工作、开始换一种方式看待它们，以及它们所释放的消费者剩余。"}, {"start_sec": 5089, "type": "text", "section_id": "s10", "speaker_id": "ben", "zh": "我几乎像在玩游戏：我能把挺广告的修辞推到多远，人们才会像亚历克斯这样跳出来。【笑声】"}, {"start_sec": 5093, "type": "text", "section_id": "s10", "speaker_id": "andrew", "zh": "是啊，因为人人都讨厌广告。不过说真的，我现在想的方式完全不同了。只是 Instagram 太激进，一旦我表现出对某样东西感兴趣，"}, {"start_sec": 5110, "type": "text", "section_id": "s10", "speaker_id": "ben", "zh": "你就会收到一万五千条广告。【笑声】可每一个喜欢 Muse 的人，都应该希望 Muse 被投入、并随着它最终能帮 Meta 赚钱而变得更好。"}, {"start_sec": 5133, "type": "text", "section_id": "s10", "speaker_id": "ben", "zh": "我们访谈过亚马逊云科技（AWS）首席执行官马特·加曼（Matt Garman），他说：当我们把财务数据公开、竞争明显加剧时，当时觉得挺可惜，可这对业务其实非常好，因为很多公司本来在担心。"}, {"start_sec": 5147, "type": "text", "section_id": "s10", "speaker_id": "andrew", "zh": "那是访谈里最有意思的部分：他像是在说，人们担心亚马逊到底会不会认真做这条业务线，然后——"}, {"start_sec": 5155, "type": "text", "section_id": "s10", "speaker_id": "ben", "zh": "哦，他们赚了这么多钱，那肯定是认真的。"}, {"start_sec": 5157, "type": "text", "section_id": "s10", "speaker_id": "andrew", "zh": "对，于是在那种情况下，他们反而吸引来了更多业务。"}, {"start_sec": 5161, "type": "text", "section_id": "s10", "speaker_id": "ben", "zh": "对。我真正想说的是：说到底，我认为这种体验非常好，我希望每个人都能拥有它。我向人推荐 Muse 的成功率非常高，对完全普通的用户来说，它简直是完美的大众产品。有一点比较难：它不是最强的模型，而且你在里面也用不了最好的 Muse 模型。有一位朋友用得太多，我几乎是强迫他——可能还掏过自己的信用卡——【笑声】你得用更好的那个模型。"}, {"start_sec": 5192, "type": "text", "section_id": "s10", "speaker_id": "andrew", "zh": "有一次我和你的助理乔希（Josh）一起开车，他一边开一边跟 Muse 说话，想记起几周前一场橄榄球赛里的各种细节，再把答案读给我听。他说：我每天都在用 Muse，非常喜欢，而且我用的是免费档。像乔希这样的人，应该有两亿。"}, {"start_sec": 5214, "type": "text", "section_id": "s10", "speaker_id": "ben", "zh": "这项技术非常好。我为什么要把它只留给自己？我认为它让人的生活变得更好，我希望每个人都能用上。所以我为 Meta 和他们的广告加油。"}, {"start_sec": 5227, "type": "text", "section_id": "s10", "speaker_id": "ben", "zh": "因为正是这些，才让它成为可能。"}, {"start_sec": 5229, "type": "text", "section_id": "s10", "speaker_id": "andrew", "zh": "因为纯订阅产品覆盖的人群会小得多。"}, {"start_sec": 5235, "type": "text", "section_id": "s10", "speaker_id": "ben", "zh": "很多反广告的论调都太被惯坏了：对啊，我可以付，一个月 20 美元算什么，我随手就能——"}, {"start_sec": 5250, "type": "text", "section_id": "s10", "speaker_id": "ben", "zh": "其实不是。一个月 20 美元，对很多人来说是一笔不小的钱。"}, {"start_sec": 5253, "type": "text", "section_id": "s10", "speaker_id": "andrew", "zh": "对我来说也太多了，你才去开会员。【笑声】我懂你的意思。大家一直以来用的都是免费的互联网，于是觉得自己有权享有某种版本的互联网，但是——"}, {"start_sec": 5267, "type": "text", "section_id": "s10", "speaker_id": "ben", "zh": "而那恰恰很好。"}, {"start_sec": 5268, "type": "text", "section_id": "s10", "speaker_id": "andrew", "zh": "而它是由广告支撑的，这就是你的观点。"}, {"start_sec": 5272, "type": "text", "section_id": "s10", "speaker_id": "ben", "zh": "是。"}, {"start_sec": 5273, "type": "text", "section_id": "s10", "speaker_id": "andrew", "zh": "好，就是这样。另外补充一句，广告确实也会讨人厌。"}, {"start_sec": 5274, "type": "text", "section_id": "s11", "speaker_id": "andrew", "zh": "最后一则，来自杰森（Jason），也是这类展示来信的一个样本。他写道：尖刺的两位好。我想「尖刺」是在说《Sharp Tech》的豪猪形象，否则我可不能接受用「尖刺男孩」来称呼本和我。"}, {"start_sec": 5296, "type": "text", "section_id": "s11", "speaker_id": "ben", "zh": "那就改叫刺猬吧。"}, {"start_sec": 5297, "type": "text", "section_id": "s11", "speaker_id": "andrew", "zh": "他接着说：只想简单讲讲我做的第一个氛围编程应用。我住在本家南边不远的地方，加油，小熊队。我是一名写作者、视频剪辑和动画师。"}, {"start_sec": 5308, "type": "text", "section_id": "s11", "speaker_id": "ben", "zh": "我们要不要先加一句，我都有点不好意思——"}, {"start_sec": 5314, "type": "text", "section_id": "s11", "speaker_id": "andrew", "zh": "要我现在停下来、不把这封邮件读完吗？"}, {"start_sec": 5320, "type": "text", "section_id": "s11", "speaker_id": "ben", "zh": "什么？换成是我，大概已经立刻插话了，不过还沉浸在系列赛获胜的余温里。"}, {"start_sec": 5329, "type": "text", "section_id": "s11", "speaker_id": "andrew", "zh": "说到时尚，从我们第一次面对面录制、你穿着酿酒人队球衣那集起，你就走下坡路了。"}, {"start_sec": 5329, "type": "text", "section_id": "s11", "speaker_id": "ben", "zh": "那是第二集。第一次我可不想犯忌，不过是的。【笑声】"}, {"start_sec": 5332, "type": "text", "section_id": "s11", "speaker_id": "andrew", "zh": "好吧。他继续写道：我的工作需要不断产出视频内容，为了整理，它们全被埋在一连串文件夹里。于是我每天都要多次头痛地翻找最近一次导出的文件，好上传或送去征求意见。但再也不用了。我不再沮丧，而是让 ChatGPT 做了一个应用：它会跟踪我从 Premiere、After Effects 和 Media Encoder 导出的文件，把最新的那一个复制到程序坞上，方便取用。下一次再导出时，它会删掉那份副本，换成最新的导出。一共改了四轮，我已经在想多种改进办法，也有了好几个类似应用的点子。在此之前，我从没想过自己会做任何应用，更别说这么小众的一个；可本的氛围编程经历，促使我的思路从「真沮丧」变成「我该怎么修好它」。那种力量感，我只能用自己想象中毒品该有的感觉来形容。"}, {"start_sec": 5398, "type": "text", "section_id": "s11", "speaker_id": "ben", "zh": "挺健康的，他只是需要去想象毒品。杰森，你和我，我们是——"}, {"start_sec": 5402, "type": "text", "section_id": "s11", "speaker_id": "andrew", "zh": "那种感觉肯定比这好多了。【笑声】肯定比优化你的效率工具套件好得多。"}, {"start_sec": 5409, "type": "text", "section_id": "s11", "speaker_id": "ben", "zh": "那你去碰那些，我和杰森继续优化工作流就好。【笑声】每个人都可以有自己的快乐。"}, {"start_sec": 5414, "type": "text", "section_id": "s11", "speaker_id": "andrew", "zh": "这也是一个很日常的例子，说明它可以怎样改善几乎任何人一天到晚、一小时到下一小时的生活。"}, {"start_sec": 5422, "type": "text", "section_id": "s11", "speaker_id": "ben", "zh": "完全同意。我还想提一句，圣拉蒙的汤姆（Tom）一直在为 Apple Vision Pro 做那些大家都忘了去开发的氛围编程应用。"}, {"start_sec": 5431, "type": "text", "section_id": "s11", "speaker_id": "andrew", "zh": "哦，你在他的测试航班里吗？他会分享一些给你吗？【笑声】"}, {"start_sec": 5435, "type": "text", "section_id": "s11", "speaker_id": "ben", "zh": "我还没有。他在做国家公园一类的应用，并指出开发者几乎不为 Vision Pro 做任何东西。可当你能为世界上每一个人做软件时，这就不是问题了。恭喜汤姆，为 Vision Pro 打了一场漂亮仗。我自己仍然只用上面那些随机的娱乐应用，时至今日还是和以前一样喜欢我的 Vision Pro。至于我会不会像喜欢 Vision Pro 那样喜欢 Muse 挂件，大家得下周再来看了。"}, {"start_sec": 5466, "type": "text", "section_id": "s11", "speaker_id": "andrew", "zh": "非常令人期待。好，就先到这里。本，我们这周晚些时候再见，周日是订阅者邮件问答。邮箱是 email@sharptech.fm。最近收到的邮件比以往更多、也更好，感谢大家写信过来。眼下，本，周日再聊，我们会继续往下。"}, {"start_sec": 5490, "type": "text", "section_id": "s11", "speaker_id": "ben", "zh": "回头见。"}]}</script>
+<script>
+(function(){
+// Progressive enhancement only. Content is static HTML; every feature is isolated so one failure can't affect others.
+function safe(f){try{f()}catch(e){}}
+var doc=document,root=doc.documentElement,$=function(s){return doc.querySelector(s)},all=function(s){return Array.prototype.slice.call(doc.querySelectorAll(s))};
+function mq(q){try{return !!(window.matchMedia&&window.matchMedia(q).matches)}catch(e){return false}}
+var store={get:function(k){try{return window.localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{window.localStorage.setItem(k,v)}catch(e){}}};
+safe(function(){root.classList.add('js')});
+// theme
+safe(function(){
+ if(store.get('tp-theme')==='light')root.classList.add('light');
+ $('#theme').onclick=function(){var l=root.classList.toggle('light');store.set('tp-theme',l?'light':'dark')}});
+safe(function(){$('#spk').onchange=function(e){var v=e.target.value;
+ all('.turn').forEach(function(t){t.classList.toggle('hide',!!v&&t.getAttribute('data-spk')!==v)});all('.marker-line').forEach(function(a){a.classList.toggle('hide',!!v)})}});
+// progress, back-to-top
+safe(function(){p=$('#prog'),top=$('#top');
+ function onS(){safe(function(){var st=window.pageYOffset||root.scrollTop,mh=root.scrollHeight-window.innerHeight;p.style.width=(mh>0?st/mh*100:0)+'%';top.classList.toggle('on',st>600);})}
+ window.addEventListener('scroll',onS);onS();top.onclick=function(){try{window.scrollTo(0,0)}catch(e){}}});
+// search
+safe(function(){var M=doc.querySelector('.wrap'),marks=[],cur=-1,cnt=$('#cnt'),q=$('#q'),tm;
+ function clear(){marks.forEach(function(m){var t=doc.createTextNode(m.textContent),pa=m.parentNode;pa.replaceChild(t,m);pa.normalize()});marks=[];cur=-1}
+ function go(d){if(!marks.length)return;if(cur>=0)marks[cur].classList.remove('cur');cur=(cur+d+marks.length)%marks.length;var m=marks[cur];m.classList.add('cur');
+  try{m.scrollIntoView({block:'center'})}catch(e){m.scrollIntoView()}cnt.textContent=(cur+1)+'/'+marks.length}
+ function run(){safe(function(){clear();var s=q.value.trim();if(!s){cnt.textContent='';return}
+  var sl=s.toLowerCase(),w=doc.createTreeWalker(M,NodeFilter.SHOW_TEXT,null,false),ns=[];while(w.nextNode())ns.push(w.currentNode);
+  ns.forEach(function(n){var t=n.nodeValue,tl=t.toLowerCase(),i=tl.indexOf(sl);if(i<0)return;var fr=doc.createDocumentFragment(),j=0;
+   while(i>=0){fr.appendChild(doc.createTextNode(t.slice(j,i)));var m=doc.createElement('mark');m.textContent=t.slice(i,i+s.length);fr.appendChild(m);marks.push(m);j=i+s.length;i=tl.indexOf(sl,j)}
+   fr.appendChild(doc.createTextNode(t.slice(j)));n.parentNode.replaceChild(fr,n)});
+  cnt.textContent=marks.length?'':'无结果';go(1)})}
+ q.oninput=function(){clearTimeout(tm);tm=setTimeout(run,200)};
+ q.onkeydown=function(e){if(e.key==='Enter')go(e.shiftKey?-1:1)};$('#next').onclick=function(){go(1)};$('#prev').onclick=function(){go(-1)}});
+})();
+</script></body></html>
