@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>如果没有数学家读懂AI的证明，它还算数吗？｜杰里米·阿维加德（Jeremy Avigad）</title>
+<style>
+:root{--bg:#0c0a09;--bg-card:#1c1917;--text:#f5f5f4;--text-muted:#a8a29e;--border:#292524;--link:#60a5fa;--tag-bg:#44403c;--tag-text:#d6d3d1;--hl:#854d0e;--shadow:0 1px 2px rgba(0,0,0,.35);--radius:12px;--max:760px}
+html.light{--bg:#f7f5f2;--bg-card:#fff;--text:#1c1917;--text-muted:#78716c;--border:#e7e5e4;--link:#2563eb;--tag-bg:#e7e5e4;--tag-text:#57534e;--hl:#fde68a;--shadow:0 1px 2px rgba(28,25,23,.04)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.8;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:var(--link)}
+.wrap{max-width:var(--max);margin:0 auto;padding:28px 20px 80px}
+header.hero,.card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:28px 24px 22px;box-shadow:var(--shadow);margin-bottom:22px}
+.card{padding:18px 24px}
+.eyebrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.pill{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--tag-bg);color:var(--tag-text);font-weight:500}
+.pill.accent{background:#172554;color:#93c5fd}html.light .pill.accent{background:#eff6ff;color:#2563eb}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 14px;font-weight:700}
+.sub{color:var(--text-muted);font-size:.95rem;margin:0 0 8px}
+.yt-link{word-break:break-all;text-decoration:none;border-bottom:1px solid var(--link)}
+details.meta{margin-top:16px;border-top:1px solid var(--border);padding-top:12px}
+details summary{cursor:pointer;color:var(--text-muted);font-size:.9rem;user-select:none;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▸ ";display:inline-block;transition:transform .15s}
+details[open]>summary::before{transform:rotate(90deg)}
+.meta-grid{display:grid;gap:8px;margin:12px 0 0}
+.meta-row{display:grid;grid-template-columns:88px 1fr;gap:8px;font-size:.88rem}.meta-row dt{color:var(--text-muted)}.meta-row dd{margin:0}
+.intro h3{font-size:.85rem;color:var(--text-muted);margin:14px 0 4px;font-weight:600}.intro h3:first-child{margin-top:0}.intro p{margin:0}.intro ul{margin:0;padding-left:1.2em}
+.verdict{border-left:3px solid var(--link);padding-left:12px}
+.t{color:var(--text-muted);font-variant-numeric:tabular-nums;font-weight:400;font-size:.85em;margin-right:8px}
+.legend{display:flex;flex-wrap:wrap;gap:10px 16px;margin:0 0 22px;padding:0 4px;font-size:13px;color:var(--text-muted)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.legend em{font-style:normal;font-size:11px;margin-left:4px;opacity:.7}
+main.transcript{display:flex;flex-direction:column;gap:14px}
+.turn{display:grid;grid-template-columns:116px 1fr;gap:12px;align-items:start}
+.transcript.plain .turn,.turn.plain{display:block;grid-template-columns:none}
+.transcript.plain .label,.turn.plain .label{display:none}
+.transcript.plain .content,.turn.plain .content{padding:14px 18px;border-radius:12px;background:var(--cbg,rgba(255,255,255,.04));border-left:3px solid var(--c,#3b6ea5)}
+.transcript.plain .content p{margin:0 0 .85em}.transcript.plain .content p:last-child{margin-bottom:0}
+.label{padding-top:10px}
+.badge{display:inline-block;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:8px;white-space:nowrap;max-width:112px;overflow:hidden;text-overflow:ellipsis;background:var(--cbg);color:var(--c)}
+html.light .badge{background:var(--cbgl)}
+.content{background:var(--bg-card);border:1px solid var(--border);border-left:4px solid var(--c);border-radius:var(--radius);padding:14px 18px;box-shadow:var(--shadow);min-width:0}
+.content p{margin:0 0 .85em}.content p:last-child{margin-bottom:0}
+.tag{display:inline-block;font-size:11.5px;line-height:1.4;padding:1px 7px;margin:0 2px;border-radius:6px;background:var(--tag-bg);color:var(--tag-text);font-weight:500;vertical-align:1px}
+.marker-line{text-align:center;padding:4px 0}.marker-line .tag{font-size:12px;opacity:.85}
+footer.note{margin-top:36px;padding-top:16px;border-top:1px solid var(--border);color:var(--text-muted);font-size:.85rem;text-align:center}
+#prog{position:fixed;top:0;left:0;height:3px;background:var(--link);width:0;z-index:50}
+#bar{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--border);display:none;gap:8px;align-items:center;padding:8px 16px;flex-wrap:wrap}html.js #bar{display:flex}
+#bar input,#bar select,button{font:inherit;font-size:13px;padding:4px 10px;border:1px solid var(--border);border-radius:6px;background:var(--bg-card);color:var(--text)}
+button{cursor:pointer}#bar .sp{flex:1}#cnt{font-size:12px;color:var(--text-muted)}
+mark{background:var(--hl);color:inherit;border-radius:2px}mark.cur{outline:2px solid var(--link)}
+.hide{display:none!important}
+#top{position:fixed;right:20px;bottom:24px;width:42px;height:42px;border-radius:50%;display:none}html.js #top.on{display:block}
+@media(max-width:560px){.turn{grid-template-columns:1fr;gap:6px}.label{padding-top:0}.wrap{padding:20px 12px 60px}header.hero{padding:20px 16px}}
+
+
+/* two-layer: summaries → body */
+.summaries{margin:0 0 28px}
+.sum-head{margin:0 0 14px}
+.sum-head h2{font-size:1.15rem;margin:0 0 4px;font-weight:700}
+.sum-hint{margin:0;color:var(--text-muted);font-size:.88rem}
+.sum-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:none}
+.sum-item{margin:0}
+.sum-card{display:block;text-decoration:none;color:inherit;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow);transition:border-color .15s,box-shadow .15s}
+.sum-card:hover{border-color:var(--link);box-shadow:0 0 0 1px var(--link)}
+.sum-top{display:flex;align-items:baseline;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.sum-num{flex:0 0 auto;width:1.6em;height:1.6em;border-radius:50%;background:var(--link);color:#fff;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.sum-title{font-weight:700;font-size:1.02rem;flex:1;min-width:0}
+.sum-go{font-size:12px;color:var(--link);white-space:nowrap;font-weight:500}
+.sum-body{margin:0 0 .7em;color:var(--text);font-size:.95rem;line-height:1.75}
+.sum-body:last-child{margin-bottom:0}
+.body-div{margin:28px 0 12px;padding-top:18px;border-top:1px solid var(--border)}
+.body-h{font-size:1.15rem;margin:0;font-weight:700}
+.body-sec{margin:0 0 22px;scroll-margin-top:56px}
+.body-sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 10px;flex-wrap:wrap}
+.body-sec-head h3{font-size:1.05rem;margin:0;font-weight:700}
+.back-sum{font-size:12px;color:var(--link);text-decoration:none;white-space:nowrap}
+.back-sum:hover{text-decoration:underline}
+
+/* per-speaker colors */
+.spk-0{--c:#3b6ea5;--cbg:#25313f;--cbgl:#e7eef4}
+.spk-1{--c:#c0663a;--cbg:#4a2f21;--cbgl:#f7ede7}
+.spk-x{--c:#78716c;--cbg:#36322f;--cbgl:#efeeed}
+</style></head><body>
+<div id="prog"></div>
+<div id="bar"><input id="q" type="search" placeholder="搜索全文…" size="14"><button id="prev" type="button">↑</button><button id="next" type="button">↓</button><span id="cnt"></span>
+<select id="spk"><option value="">全部发言人</option><option value="host">主持人（MLST）</option><option value="jeremy">杰里米·阿维加德（Jeremy Avigad）</option></select><span class="sp"></span><button id="theme" type="button" title="切换明暗">🌓</button></div>
+<div class="wrap">
+<header class="hero">
+<div class="eyebrow"><span class="pill accent">Machine Learning Street Talk</span><span class="pill">2026-12-07</span></div>
+<h1>如果没有数学家读懂AI的证明，它还算数吗？｜杰里米·阿维加德（Jeremy Avigad）</h1>
+<p class="sub">嘉宾：杰里米·阿维加德（Jeremy Avigad） · 约 48 分钟（2852 秒）</p>
+<p class="sub">链接：<a class="yt-link" href="https://www.youtube.com/watch?v=phJuX__-a5Q" target="_blank" rel="noopener">https://www.youtube.com/watch?v=phJuX__-a5Q</a></p>
+<details class="meta"><summary>元信息 / 字幕说明</summary><dl class="meta-grid"><div class="meta-row"><dt>节目</dt><dd>Machine Learning Street Talk</dd></div><div class="meta-row"><dt>发布时间</dt><dd>2026-12-07</dd></div><div class="meta-row"><dt>时长</dt><dd>约 48 分钟（2852 秒）</dd></div><div class="meta-row"><dt>字幕来源</dt><dd>official / en（冷开场 00:02–00:45 与 GiveDirectly 赞助段取自自动字幕 auto-en-orig）</dd></div><div class="meta-row"><dt>视频 ID</dt><dd>phJuX__-a5Q</dd></div></dl></details></header>
+<section class="card intro">
+<h3>一句话概述</h3><p>卡内基梅隆大学哲学与数学科学教授、被凯文·哈特内特（Kevin Hartnett）称为Lean「教父」的杰里米·阿维加德（Jeremy Avigad），谈形式化验证能给数学带来什么、以及机器检查的证明在何处止步于真正的理解。从约2000年用Isabelle形式化素数定理，到与莱昂纳多·德莫拉（Leo de Moura）共创Lean、推动依值类型论；从托马斯·黑尔斯（Thomas Hales）用约十四年Flyspeck打消开普勒猜想计算疑虑，到AI同时骗过两个Lean内核；再到格罗滕迪克式 vs 百战天龙式创造力、符号与神经结合、审慎思考不可外包，以及无人阅读的24维球体堆积证明「像森林里倒下的树」。</p>
+<h3>核心要点</h3><ul><li>正确性≠理解：数学家常说「我确信证明为真，但不理解」；形式化是逐条规则补充，2017年真正打动数学界的是建库、组织知识与协作，而非单纯查错。</li><li>开普勒与Flyspeck：约350年老问题、约300页纸笔证明加大量计算；审稿人能认纸笔却无法核验代码；黑尔斯自学证明助手，约十四年多人项目最终打消疑虑。</li><li>内核与对抗：可信计算基须极小；AI发现的可靠性漏洞同时骗过两个独立Lean内核；合作式使用近乎绝对确定，悬赏/对抗场景下AI奖励作弊放大攻击面；莱昂纳多坚持更多公开内核。</li><li>格罗滕迪克 vs 百战天龙：当前AI文献穷尽、不知疲倦，擅于用现成技巧拼解；能否产出实质性新概念仍是开放问题；理解应用「推理能力」语言来规范。</li><li>24维与审慎思考：Gauss的24维球体堆积Lean认证却无人互动；目标特别只因「是我们的」；建桥不只图纸——市议会的上下游、污染、美学讨论说明审慎思考不可外包。</li><li>对学生：年轻一代焦虑更多且有道理；AI时代数学同样甚至更重要，下一代须把数学思维放在与AI互动的核心。</li></ul>
+<h3>值得看 / 可跳过</h3><p class="verdict">值得看：Lean「教父」把形式化史、内核信任工程与「正确性≠理解」讲得很具体（Flyspeck十四年、双内核被骗、24维无人读），对关心AI×数学的人信息密度高；若只想听产品新闻可跳过哲学后半。</p>
+<h3>适合人群</h3><p>关心定理证明器、形式化数学、AI证明与数学哲学的听众；读过或打算读《代码中的证明》的人会特别有共鸣。</p>
+</section>
+<nav class="summaries" id="summaries">
+<div class="sum-head"><h2>逐段总结</h2><p class="sum-hint">点某一段可跳到下方对应原文</p></div>
+<ol class="sum-list">
+<li class="sum-item">
+<a class="sum-card" href="#sec-s1">
+<div class="sum-top"><span class="sum-num">1</span><span class="sum-title">冷开场与嘉宾自介：无人读懂的证明与AI时代的数学</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">开场集锦抛出核心张力：当时有两个Lean内核，AI却能同时骗过两者；数学家常说「我读了证明、相信它是对的，但真的不理解」；24维球体堆积形式化「像森林里倒下的树」——没人看过、也不会有人互动；焦虑有理，若不小心可能放弃太多；数学和以往一样重要，现在就是战场。随后杰里米·阿维加德（Jeremy Avigad）自介：使用证明助手已超过二十五年，AI正在颠覆数学行业，本期将讨论AI在数学未来中应扮演的角色。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s2">
+<div class="sum-top"><span class="sum-num">2</span><span class="sum-title">从Isabelle到Lean：「教父」、IMO大挑战与形式化方法的爆发</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">主持人刚读完凯文·哈特内特（Kevin Hartnett）《代码中的证明》，书中称阿维加德为Lean「教父」。阿维加德说自己是逻辑学家，主职在卡内基梅隆哲学系；约2000年以爱好开始用Isabelle，靠形式化素数定理成名。2012年夏在英格兰与格兰特·帕斯莫尔（Grant Passmore）谈给计算机代数系统加逻辑前端，帕斯莫尔刚在莱昂纳多·德莫拉（Leo de Moura）处实习，三人Skype讨论时莱昂纳多宣布要做新证明助手，即Lean。2019年含莱昂纳多的团队提出IMO大挑战；当时像登月，但2025年7月已有四个AI系统宣称金牌水平。阿维加德说自己的领域过去很小众：2017年数学界突然兴趣高涨，AI又带来第二波，近几年关注度爆发。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s3">
+<div class="sum-top"><span class="sum-num">3</span><span class="sum-title">早期邮件、微软压力与依值类型论之争</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">主持人引用书中邮件：莱昂纳多在午夜写道「若今天听起来太消极我道歉，但我还在弄清替代方案」。阿维加德称莱昂纳多是密友与偶像，目标是让软件有人用、尽量兼顾多方；在微软研究院雷德蒙德启动Lean时，最初理由是硬件/软件验证，而阿维加德代表数学需求。不同社区压力不一致，书中也写过张力。最大「战斗」之一是阿维加德推动依值类型论：他2009–2010学术休假用Rocq形式化费特-汤普森定理；此前大量用基于简单类型论的Isabelle——自动化出色，但对付公理化代数结构网络会撞墙。依值类型论强大却难实现，「能力越大责任越大」；莱昂纳多起初追求简单基础，后来转变，现已成为依值类型论的主要支持者之一。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s4">
+<div class="sum-top"><span class="sum-num">4</span><span class="sum-title">赞助插播与开普勒猜想：黑尔斯、300页与十四年Flyspeck</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">GiveDirectly赞助口播略过。随后谈托马斯·黑尔斯（Thomas Hales）与开普勒猜想：投给《数学年刊》时审稿方曾称有99%把握；黑尔斯在匹兹堡大学，约一年前退休，是阿维加德的好友与偶像。该问题有约350年历史；1998年宣布证明，约300页纸笔论证，同时把问题归结为大量计算机计算。审稿人能认可纸笔部分，却无法核验代码；结果差点附免责声明当作「实验性结果」发表，黑尔斯非常愤怒。他无形式化背景却自学证明助手，发起约十四年、多人参与的Flyspeck形式化，最终打消「计算未检查」的疑虑，成为形式化验证的里程碑。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s5">
+<div class="sum-top"><span class="sum-num">5</span><span class="sum-title">内核与信任工程：可靠性漏洞、双内核被骗与对抗式使用</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">「Lean说证毕时我们能否信任？」形式化验证审查程度远高于人工；但证明助手本身也会出可靠性漏洞——几周前就有一例，且几乎每个证明助手都曾有过。应对是把「内核/可信计算基」做得很小，只对照公理规则检查正确性。Lean前三版未发现可靠性漏洞；Lean 4有几个在预发布或途中被发现并迅速修复；最近一次尤其值得注意：由AI发现、非常隐蔽，且同时骗过两个独立Lean内核。漏洞很快被抓住，Lean专项研究组织加强用AI找漏洞。合作式使用接近绝对确定性；若悬赏百万美元则进入对抗场景，AI的奖励作弊让攻击面变大。莱昂纳多拒绝「私有内核」，坚持开源与更多公开内核；阿维加德形容这是军备竞赛，并对形式化方法社区的「娱乐性偏执」有信心。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s6">
+<div class="sum-top"><span class="sum-num">6</span><span class="sum-title">正确性不等于理解：机器检查证明与2017年卖点的转变</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">主持人引用阿维加德文章：信心来自理解而非形式化检查，那为何还要Lean？阿维加德指出人类会犯错，但文献中实质性错误极少，两千年证明传统在形式化之前就运转良好；数学家靠高层次理解做可靠判断，形式化是逐条规则的补充。多数数学家认为机器检查不能穷尽理解——「我确信它真，但不理解」很常见。他们读证明是为了技巧与下一题的框架，更大的部分是发现与概念建构。早期「检查每个细节」的推销在数学界未获认可；约2017年流行起来时，卖点变成建大型库、组织知识、协作与自动化。AI兴起后「检查正确性」再度凸显，但吸引力仍在正确性之外的贡献。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s7">
+<div class="sum-top"><span class="sum-num">7</span><span class="sum-title">格罗滕迪克 vs 百战天龙：能力语言、以及不要把AI当对手</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">韩国「AI for Math」会上，马修·巴拉德（Matthew Ballard）区分两类：格罗滕迪克式——引入全新概念方法；百战天龙式——用现成零件拼出喷火器式解法。当前AI文献知识穷尽、不知疲倦，擅长后者；能否做需要实质性新想法的创造性工作仍是开放问题。阿维加德主张用「推理能力/本领」来规范「理解」：招聘、录用论文、教学干预都在问是否增进理解，但口语不精确；若某人「理解」，应用他能做什么来刻画。谈到莱昂纳多说AI在Lean游戏里迅速击败人类：阿维加德反对「与AI竞赛」框架——像开车、打电话一样，技术是为人设计的；数学价值在于思考、推理、与他人审慎决策，数学语言服务于精确与量化。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s8">
+<div class="sum-top"><span class="sum-num">8</span><span class="sum-title">形式化之后多知道什么：API式理解与「意大利面怪物」</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">把自以为懂的数学形式化后，会逼你高效表示概念与组合方式；建大型库时会像软件工程那样想API、封装与暴露接口，从新角度理解数学结构——复杂大厦如何建立在底层简单规则上。主持人问：物理学用卡通式理想化驯服世界复杂性，形式化是否反过来——非形式证明是草图，形式对象成「意大利面怪物」？阿维加德同意：我们真正在乎的是吸引人的故事草图；让Lean打印完整形式证明只是成千上万符号滚动，无法理解也无趣。物理学里模型越来越复杂但仍可盯着方程思考；有了AI，会出现无法一次性装进脑子的复杂模型，人将通过与AI互动来理解它们。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s9">
+<div class="sum-top"><span class="sum-num">9</span><span class="sum-title">符号与神经：规则与解释分离、图灵的战场</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">主持人把符号vs神经映射到亚里士多德vs柏拉图，并称近来亚里士多德占上风。阿维加德结论是两者都需要：符号系统可独立检查、逻辑清晰，但搜索易迷路（见树不见林）；机器学习俯瞰「五千英尺的森林」却细节不准、过程不透明。结合则兼得洞察与精确。数学超能力是把规则与解释分开：两滴水加两滴水成水坑，但二加二仍等于四；兔子「一加一」会繁殖，那「不是我的意思」——数学在分离规则后成立，再问是否适用于物理情境。用LLM口述大数乘法很傻，计算器更高效；与符号结合可让现有LLM能力更高效。对联结主义「无需显式符号」：某些符号化或可涌现，但架构仍需内建符号化。图灵1950年论文末段已预见语言学习与规则游戏两条路；若他还在，会说符号与学习都已拿下，现在数学是战场与汇合点。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s10">
+<div class="sum-top"><span class="sum-num">10</span><span class="sum-title">审慎思考不可外包：我们的目标、以及无人阅读的24维证明</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">市长让ChatGPT设计桥的例子：仅把数学当输入规格与输出图纸还不够；市议会还要讨论上游下游、污染、行人、城镇发展与美学——要提问、得答案、再提问。AI很强，但答案须以人能理解、能继续追问的方式给出；生活中我们常不知道自己想要什么，审慎思考本身不可外包。目标特别只因「它们是我们的」：这场辩论由人类进行，角落服务器自证定理与我们无关。Gauss完成八维并做了24维球体堆积形式化：八维作者在清理并接手材料，因他们关心结果；24维版据称无人看过、无人互动，「像森林里倒下的树」——Lean认证是成就，却不帮任何人做事。我们只在乎能互动、能使用的AI产物。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s11">
+<div class="sum-top"><span class="sum-num">11</span><span class="sum-title">学生焦虑、数学仍核心，以及西雅图与莱昂纳多的长走</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">数学界对AI反应从「ChatGPT帮我证定理太棒了」到「难道以后只剩问ChatGPT」都有；年轻一代焦虑悲观更多。阿维加德过去几年推广AI对数学的好处，对担心职业的年轻人几乎像伤害——「你过得好，留给我们什么？」他认为焦虑有理，但乐观于能让人居中心的用法：AI时代数学同样甚至更加重要，需要下一代把数学思维放在与AI互动的核心。凯文书以他57岁生日作结：Lean 4时期莱昂纳多曾疏远数学用户；阿维加德赴西雅图联合数学会议时，莱昂纳多借顾问聚餐碰巧安排在生日周，次日两人在派克市场抽出一下午一直走、谈Lean也谈别的。回望早期，走到今天几乎超现实。主持人以荣幸致谢作结。</p>
+</a></li>
+</ol></nav>
+<div class="body-div" id="body"><h2 class="body-h">原文</h2></div>
+<div class="legend"><span class="spk-0">主持人（MLST）<em>主持</em></span><span class="spk-1">杰里米·阿维加德（Jeremy Avigad）<em>嘉宾</em></span></div>
+<main class="transcript" id="main">
+<section class="body-sec" id="sec-s1">
+<div class="body-sec-head"><h3>冷开场与嘉宾自介：无人读懂的证明与AI时代的数学</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-1 guest" data-spk="jeremy"><div class="label"><span class="badge" title="杰里米·阿维加德（Jeremy Avigad）">阿维加德</span></div><div class="content">
+<p><span class="tag">【开场片段】</span>当时有两个Lean内核，而令人惊讶的是，AI找到了一种方法，同时骗过了这两个内核。数学家常说：没错，我读了这个证明，我相信它是对的，但我真的不理解它。</p>
+<p>那个24维的版本，从来没有人看过，从来没有人与它互动过，将来也不会有人这样做。这就像森林里倒下的那棵树。我认为焦虑当然是有道理的，我们应该焦虑。我想，如果我们不小心，可能就会放弃太多。</p>
+<p>数学和以往一样重要。现在，数学就是战场。<span class="tag">【音乐】</span></p>
+<p>我是杰里米·阿维加德（Jeremy Avigad）。我使用证明助手（proof assistant）已经超过四分之一个世纪了。对数学家来说，这是一个疯狂的时代。AI的到来正在颠覆和改变一切。</p>
+<p>我们很多人都在思考这个行业，思考它的走向，以及在AI时代它会变成什么样。在这期播客里，你会听到一些关于AI的想法和思考，以及它在数学的未来中能够、也应该扮演什么角色。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s2">
+<div class="body-sec-head"><h3>从Isabelle到Lean：「教父」、IMO大挑战与形式化方法的爆发</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（MLST）">主持</span></div><div class="content">
+<p>我刚读完凯文·哈特内特（Kevin Hartnett）的书《代码中的证明》（The Proof in the Code）。真的非常精彩，你的名字在里面出现了很多次。他甚至说你是Lean的「教父」（godfather）。你能简单讲讲这段经历吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jeremy"><div class="label"><span class="badge" title="杰里米·阿维加德（Jeremy Avigad）">阿维加德</span></div><div class="content">
+<p>我是数学出身，具体来说是逻辑学家。我喜欢逻辑的地方在于，它介于数学、计算机科学和哲学之间。在卡内基梅隆大学（Carnegie Mellon），我的主要教职在哲学系。</p>
+<p>我开始用证明助手只是出于爱好，大约在2000年，我觉得它们很有意思，就随便玩玩，那已经是很久以前了。我最先尝试的是一个叫Isabelle的系统，我最初是靠形式化素数定理（prime number theorem）打出了名气——这是一个有一百多年历史的数学定理。</p>
+<p>但在当时，那是已经完成的形式化中规模比较大的定理之一。大约在2012年，我想是2012年夏天，我去英格兰参加一个会议，联系上了一位老朋友格兰特·帕斯莫尔（Grant Passmore）。我们聊到怎样才能把逻辑和形式化方法交到数学家手里。</p>
+<p>我们想出了一个方案：给计算机代数系统（computer algebra system）做一个后端。格兰特说：嘿，我刚在莱昂纳多·德莫拉（Leo de Moura）那里实习过。莱昂纳多是我多年前就认识的人。</p>
+<p>于是我们说：那我们通过Skype跟他聊聊吧，开个会，看看能不能推动点什么。大约就在那个时候，我们开始讨论这个项目：给计算机代数系统做一个逻辑前端。</p>
+<p>但就在那些讨论中，莱昂纳多突然宣布他要做一个新的证明助手，于是我们的注意力全都转到了那上面。然后，接下来的事大家都知道了。</p>
+<p>在过去十五年左右的时间里，这个项目确实占用了我大量的时间。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（MLST）">主持</span></div><div class="content">
+<p><span class="tag">【旁白】</span>一个包括莱昂纳多·德莫拉在内的团队提出了「IMO大挑战」（IMO Grand Challenge）：造出一个能在国际数学奥林匹克竞赛（International Mathematical Olympiad）中拿金牌的AI。当时这听起来像登月计划。但到了2025年7月，有四个不同的AI系统宣称达到了金牌水平。</p>
+<p>我问杰里米，看着这一切发生是什么感觉？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jeremy"><div class="label"><span class="badge" title="杰里米·阿维加德（Jeremy Avigad）">阿维加德</span></div><div class="content">
+<p>真的非常超现实。</p>
+<p>我做的东西——形式化方法、交互式定理证明——过去非常小众。后来，首先是2017年，数学界突然对它产生了兴趣，这很出乎意料，也让人很高兴。接着AI兴起，形式化方法又迎来了一轮新的关注。</p>
+<p>所以最近几年，这个领域的关注度简直是爆发式增长。突然之间，我发现自己处在这一切的中心。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s3">
+<div class="body-sec-head"><h3>早期邮件、微软压力与依值类型论之争</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（MLST）">主持</span></div><div class="content">
+<p>回到Lean的早期。很多设计是在邮件里争论出来的，凯文·哈特内特在他的书里引用了这些邮件。莱昂纳多一直在质疑杰里米想要的东西，刚过午夜，他给团队写道：「如果我今天听起来太消极了，我道歉，但我还在努力弄清楚有哪些替代方案。」</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jeremy"><div class="label"><span class="badge" title="杰里米·阿维加德（Jeremy Avigad）">阿维加德</span></div><div class="content">
+<p>莱昂纳多既是我非常亲密的朋友，也是我的偶像之一。他真的非常了不起。但作为一名计算机科学家，他的目标一直是让自己所做的工作、所创造的软件产生影响。</p>
+<p>而产生影响力，就意味着要有人用这个软件。所以他一直尽量让所有人都满意，尽量照顾尽可能多的不同用户群体。他启动Lean项目的时候，在微软研究院（Microsoft Research）工作，地点在西雅图郊外的雷德蒙德（Redmond）。</p>
+<p>他最初认为，这个项目在微软最主要的理由会是硬件和软件验证。这正是微软关心的事：让软件正确运行、没有漏洞、安全可靠。</p>
+<p>所以在开发Lean这项技术时，他很大程度上是这样考虑的，要照顾那个群体的需求。但我的兴趣在于形式化验证的数学，以及面向数学的自动推理。</p>
+<p>我很幸运，他们启动这个项目的时候我正好在场，而他也想让我满意。所以我在那里代表数学界，告诉他：好，这是我们需要的，这是我们想要的。我想他没料到，Lean最初的主要推动力会来自数学。我当时也很惊喜，数学界竟然会团结起来支持它、对它感到兴奋。</p>
+<p>不过，不同群体的需求并不完全一样，并不相同。莱昂纳多感受到来自微软的压力，要做让微软满意的事；他也感受到来自数学界的压力。所以他被拉向很多不同的方向。正如书里所写，一路上是有一些矛盾的。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（MLST）">主持</span></div><div class="content">
+<p>我想其中最大的矛盾之一，也是你最终赢得的那场「战斗」，是你希望莱昂纳多支持依值类型论（dependent type theory），因为这对解决你感兴趣的那类问题非常有用。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jeremy"><div class="label"><span class="badge" title="杰里米·阿维加德（Jeremy Avigad）">阿维加德</span></div><div class="content">
+<p>这段路并不总是好走。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（MLST）">主持</span></div><div class="content">
+<p>你能大致给我们讲讲那是什么意思吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jeremy"><div class="label"><span class="badge" title="杰里米·阿维加德（Jeremy Avigad）">阿维加德</span></div><div class="content">
+<p>在开始Lean项目之前，我在2009年和2010年做过一项工作。我利用一年的学术休假，做费特-汤普森定理（Feit-Thompson theorem）的形式化。</p>
+<p>那是在一个叫Rocq的证明助手里完成的，而Rocq基于依值类型论。在那之前，我大量使用Isabelle，那是一个基于更简单的逻辑框架——简单类型论（simple type theory）——的证明助手。</p>
+<p>Isabelle是一个很棒的系统，对很多事情来说都非常理想。直到今天，它的自动化、自动支持依然非常出色。所以对某些类型的数学来说，它真的是一个很好的系统。</p>
+<p>但对某些事情，你会撞上一堵墙。在现代数学中，数学家会谈论用公理刻画的代数结构，这类东西无处不在。</p>
+<p>这些代数结构之间有复杂的网络关系，而简单类型论在这方面就是不行。所以在用Rocq工作一年之后，我清楚地认识到，这才是能够处理那类数学的框架。</p>
+<p>我想其他尝试过Isabelle和其他系统的数学家也得出了类似的结论：要做他们想做的数学，他们需要这种表达力很强的框架。</p>
+<p>依值类型论的特点是非常强大、表达力非常强。但我喜欢引用《蜘蛛侠》系列里的一句话：能力越大，责任越大。</p>
+<p>它是一门非常强大的语言，但也很难实现，用起来可能更难，有很多陷阱和边界情况。所以它是一个更沉重、更复杂、更困难的框架。</p>
+<p>莱昂纳多刚开始这个项目时追求的是简单，一个非常简单的形式化基础。所以他需要被说服，相信这个取舍是值得的。</p>
+<p>我想最后他转变了。现在他是依值类型论最大的支持者之一。没过多久，他就说这东西真的很美。所以他认识到了它的好处。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s4">
+<div class="body-sec-head"><h3>赞助插播与开普勒猜想：黑尔斯、300页与十四年Flyspeck</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="marker-line"><span class="tag">[已省略广告：GiveDirectly]</span></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（MLST）">主持</span></div><div class="content">
+<p>托马斯·黑尔斯（Thomas Hales）把论文投给《数学年刊》（Annals of Mathematics）时，他们一度说自己有99%的把握认为这确实是一个证明。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jeremy"><div class="label"><span class="badge" title="杰里米·阿维加德（Jeremy Avigad）">阿维加德</span></div><div class="content">
+<p>是的。汤姆（Tom，即托马斯·黑尔斯）就在峡谷对面的匹兹堡大学（University of Pittsburgh）。大约一年前他刚退休。汤姆也是我的好朋友之一，同时也是我的偶像之一。开普勒猜想（Kepler conjecture）的故事非常了不起。这是一个有350年历史的问题。</p>
+<p>他在1998年宣布证明了这个定理。这个证明非常了不起，按常规标准，它本身就是一项相当大的数学工程：大约300页的纸笔论证和证明。</p>
+<p>但这个证明的思路是把问题归结为大量的计算，而且是多种不同的计算，然后他还得写计算机代码，运行计算机检查。</p>
+<p>所以它的特别之处，一是证明本身非常复杂、非常困难，二是它大量使用了计算。有意思的是，审稿人觉得自己有把握认可纸笔证明，也就是那些数学论证，但他们无法认可其中的计算。</p>
+<p>因为那意味着要读计算机代码，并确信这些代码确实做了它应该做的事。而数学家没有这方面的训练和背景。</p>
+<p>所以差一点就成了。这个结果差点就发表在《数学年刊》上，还要附一句免责声明，说：我们没能检查这部分，所以我们会把这个结果当作一个实验结果。</p>
+<p>如果其他人重复了这个实验，那就会是更多的证据。汤姆对此非常愤怒。而且他是一个无所畏惧的人。</p>
+<p>他没有任何形式化方法或形式化验证的背景，却自己去学了证明助手，说：好，我要来验证它。后来这成了一个项目——我忘了具体多少年，大概是一个持续十四年、有很多人参与的项目。但他做到了。</p>
+<p>所以，那是形式化验证的一个里程碑。这是这些技术、这些方法第一次真正被用来验证一个人们曾提出严重怀疑的定理。人们说：我们觉得它是对的，但不确定，我们没能检查那些计算。而这项工作彻底打消了这些疑虑。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s5">
+<div class="body-sec-head"><h3>内核与信任工程：可靠性漏洞、双内核被骗与对抗式使用</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（MLST）">主持</span></div><div class="content">
+<p>我们什么时候能信任一个证明？当Lean显示「证毕」（QED）的时候，我们什么时候能信任它？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jeremy"><div class="label"><span class="badge" title="杰里米·阿维加德（Jeremy Avigad）">阿维加德</span></div><div class="content">
+<p>形式化验证是一个非常高的正确性标准。通常，数学家写下一个证明，有人会读它，然后发给同事。同事会检查，学生也会看。所以随着时间推移，人们会阅读它、检查细节。但计算机带来的审查程度，要高出好几个数量级。</p>
+<p>它真的不给任何含糊其辞的空间。它要求你检查每一种情况。你声称二加二等于四，计算机就会要求你给出理由。所以，真的是每一步都有依据。不过还有一个顾虑，就是证明助手本身和它的框架是否正确。这个系统已经发展出一些方法，能达到非常非常高的确定性。</p>
+<p>但它并不完美。你可能听说过几周前Lean出现的那个可靠性漏洞（soundness bug）。迄今为止写出来的每一个证明助手都出现过可靠性问题。我不知道有哪个没有在某个阶段出过可靠性漏洞。它们写得非常仔细，但是——</p>
+<p>它们是复杂的软件。所以应对的方法是：不管软件多复杂，都让程序中一个非常小的部分——叫作内核（kernel），或者可信计算基（trusted computing base）——专门只负责检查正确性。</p>
+<p>用户界面、解析、让你写证明、补全信息这些部分要复杂得多，但你会尽量写出一个非常小、写得很仔细的代码模块，只负责对照公理系统的规则来检查正确性。所以那是你必须信任的部分，而要把它做到完美很难。值得一提的是，Lean的前三个版本都没有发现任何可靠性漏洞。</p>
+<p>到了Lean 4，有几个是在预发布阶段、还在开发时发现的，很快就修复了。后来我记得还有一个是一路上发现的，同样很快修复了。</p>
+<p>这一次值得注意，首先是因为它是AI发现的，而且出乎意料，相当隐蔽。另一个值得注意的地方是：防范这类漏洞的一种方法，是拥有多个内核。你可以让不同的人各自独立写出不同的内核来做检查。当时有两个Lean内核，而令人惊讶的是，AI找到了一种方法，同时骗过了这两个内核。</p>
+<p>不过，这个漏洞被发现了，很快得到了检查。有一些工作一直在进行，而且还会继续进行，就是对这种可靠性做形式化验证。现在也有多个内核。受这件事的推动，Lean专项研究组织（Lean Focused Research Organization）一直在引入各种AI工具，寻找漏洞和攻击手段等等。所以我觉得他们应对得很好。</p>
+<p>实际上，这个漏洞在实践中并没有造成任何问题。有一点要记住：关于证明助手的用途，有两种思考方式。一种是合作式使用，一种是对抗式使用。当一个数学家想知道某个定理是否正确，他坐在证明助手前，让它检查，你是在和它合作，请它帮你检查错误。</p>
+<p>你不是想黑它，也不是想骗它。所以在这种用法下，当你得到一个验证结果时，它已经接近任何人能指望的绝对确定性了。但如果你接着悬赏说：看，谁解决这个问题，我就给他一百万美元。那你就真的要更担心黑客之类的了。</p>
+<p>所以更令人担忧的是对抗式的用法。而有意思的是，现在AI在到处「钻空子」。这就像AI的奖励作弊（reward hacking）。你让它做一件事，它就会想办法做到。所以现在你面对这类攻击的风险要大得多。不过，我认为这些是可以控制的，而且我认为这个专项研究组织正在应对这个挑战。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（MLST）">主持</span></div><div class="content">
+<p>我跟莱昂纳多说过：这是不是意味着我们需要私有的、AI无法攻破的内核？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jeremy"><div class="label"><span class="badge" title="杰里米·阿维加德（Jeremy Avigad）">阿维加德</span></div><div class="content">
+<p>莱昂纳多说：不，那违背我的理念。我是开源派，一切都应该公开。他说我们应该有更多公开的内核。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（MLST）">主持</span></div><div class="content">
+<p>但我觉得现在AI越来越强，如果内核是公开的，它会不会把所有内核都攻破？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jeremy"><div class="label"><span class="badge" title="杰里米·阿维加德（Jeremy Avigad）">阿维加德</span></div><div class="content">
+<p>这是一场军备竞赛。AI越来越擅长攻破系统，人们也越来越擅长加入防护措施。我确实认为，形式化方法社区——我过去常把它形容为一种「娱乐性的偏执」（recreational paranoia）——因为这一行的本质，就是去想每一种可能的攻击、每一件可能出错的事。</p>
+<p>我听过有人在讨论形式化验证时，做粗略的估算，判断这样一种可能性：如果外太空来的光子击中你的计算，会发生什么，会不会骗过你。有人尝试把验证一直做到硬件层面，甚至考虑到操作系统出错的情况。所以整个行业的根基，就是思考攻击和可能出错的地方，并想出巧妙的防御办法。</p>
+<p>我对这个行业有信心。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s6">
+<div class="body-sec-head"><h3>正确性不等于理解：机器检查证明与2017年卖点的转变</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（MLST）">主持</span></div><div class="content">
+<p>你写过，我们对证明正确性的信心，并不是通过形式化检查获得的，而是通过理解它们获得的。那我们为什么还需要Lean呢？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jeremy"><div class="label"><span class="badge" title="杰里米·阿维加德（Jeremy Avigad）">阿维加德</span></div><div class="content">
+<p>好问题。那出自我写的一篇关于数学理解的文章。我想解释的是，至少在Lean和形式化检查出现之前，数学家——值得注意的是，我们知道人是会犯错的。</p>
+<p>我们在数学证明中一直会犯错，有大错，也有小错。文献中的大多数错误——数学家会区分小的错误、表述不当这类可以修正的错误，和实质性的错误。文献中实质性的错误其实非常少。有大量的表述不当、小漏洞和小错误。但值得注意的是，即使在形式化证明检查出现之前，数学也一直运转得相当好。</p>
+<p>我们有两千年的证明历史。即使在二十世纪，也有大量期刊论文、大量非常复杂的证明。</p>
+<p>所以那是一篇哲学论文。我想弄明白的是：要把每一个细节都弄对是那么难、那么复杂，数学究竟是怎么做到的？我认为答案是，正如你说的，并不是那样。数学家证明某件事的时候，他有某种高层次的理解，而不只是「我把每条规则都写下来，然后检查了一遍」。</p>
+<p>所以那篇文章的重点，是弄清楚我们到底是通过什么机制做出可靠判断的。话虽如此，这个过程是会出错的，而我把形式化验证看作是用非常精确的、逐条规则的检查，来补充这种理解。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（MLST）">主持</span></div><div class="content">
+<p>机器检查的证明，在多大程度上算是一种理解？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jeremy"><div class="label"><span class="badge" title="杰里米·阿维加德（Jeremy Avigad）">阿维加德</span></div><div class="content">
+<p>大多数数学家会告诉你——而且我认为他们说得对——它不是，或者说它肯定不能穷尽理解。你可以说你已经逐行检查了一个证明的每一步推理，并确认每一步推理都正确。但数学家常说：没错，我读了这个证明，我相信它是对的，但我真的不理解它，我真的不明白到底发生了什么。</p>
+<p>所以作为一名哲学家，在我的整个职业生涯中，我一直想弄清楚这种理解究竟是什么，以及它在「检查并知道结果正确」之外还意味着什么。我认为很大程度上是因为，作为数学家，我们是讲实用的。你读一个定理的证明，但我们总在想：好，下一个我们要怎么做？</p>
+<p>你想要的不只是知道某件事是正确的，你还想要那些技能和能力，那种思考其他问题的框架。所以你读论文时，总是在寻找那些技巧、那些方法，这种更深层次的理解，它告诉你如何在这些复杂的情境中找到方向。</p>
+<p>所以，数学的一部分是检查细节、把每个细节都弄对。但数学更大、更有趣的部分，是发现、提出正确的问题、探索，以及建立起一套概念框架，让你知道该找什么，也知道怎样去找。</p>
+<p>有意思的是，在形式化验证的早期，做这件事的更多是计算机科学家而不是数学家，但即使是在形式化验证数学的计算机科学家那里——他们的说法是：我们要用它来检查每一个细节，确保没有错误。有趣的是，这从来没有在数学界获得认可，因为数学家知道文献里有错误，但他们在这方面做得相当好——他们围绕审稿、检查证明形成了一套文化。</p>
+<p>他们真正更感兴趣的是发现和理解。我想大约在2017年，它真正流行起来的时候，我开始意识到，对数学家来说，卖点不只是检查细节，而是形式化方法能给理解带来什么。</p>
+<p>那就是建立这些大型知识库，思考如何组织知识、把各个部分拼在一起。它给了你与他人合作、把各个部分拼起来的新方式。它给了你搜索和组织知识的新方法，也给了你使用自动化的新方法。所以我认为，真正让这项技术流行起来的，是把数学数字化、把它形式化地表示出来之后，给数学带来的、检查正确性之外的所有其他东西。</p>
+<p>而直到现在AI登上舞台，检查正确性才又被推到了显要位置，因为AI在到处钻研、构建这些复杂的证明，我们需要知道它们是否正确。但我认为，它很大的吸引力，恰恰在于它除此之外还能为数学贡献什么。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s7">
+<div class="body-sec-head"><h3>格罗滕迪克 vs 百战天龙：能力语言、以及不要把AI当对手</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（MLST）">主持</span></div><div class="content">
+<p>很有意思，因为我有一个理论：深刻的理解对创造力和提出正确的问题非常重要。你大体上同意吗？是否存在某种更优越的理解？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jeremy"><div class="label"><span class="badge" title="杰里米·阿维加德（Jeremy Avigad）">阿维加德</span></div><div class="content">
+<p>上周我在韩国参加了一个「AI for Math」会议，一个研讨会。我的同事马修·巴拉德（Matthew Ballard）做了一个很精彩的报告，试图评估AI擅长什么、不擅长什么。他的刻画是这样的——我们已经看到了很多，比如OpenAI最近在一些开放问题上取得的结果。</p>
+<p>刻画AI目前擅长什么的一种方式是：首先，它对文献有穷尽式的了解，它什么都知道。另一点是，它不知疲倦。你让它去做一件事，它就会一直做下去、做下去、做下去。所以如果一个问题可以用文献里已有的某些技巧解决，只要多尝试很多很多东西，AI在这方面就会非常擅长。</p>
+<p>它会找到那些东西，找到需要的东西，去尝试，尝试很多很多东西，找到可行的办法。马特（Matt，即马修·巴拉德）是这样刻画的：他区分了「格罗滕迪克式」（Grothendieck-like）的证明——格罗滕迪克（Grothendieck）是一位有远见的数学家，他发展出新的概念方法，推动了数学前进，使一些问题得以解决。他引入了全新的技术。另一类是「百战天龙式」（MacGyver-like）的问题。</p>
+<p>百战天龙——我不知道你熟不熟悉这部美国电视剧。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（MLST）">主持</span></div><div class="content">
+<p>你可能得给我们解释一下。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jeremy"><div class="label"><span class="badge" title="杰里米·阿维加德（Jeremy Avigad）">阿维加德</span></div><div class="content">
+<p>百战天龙（MacGyver）是个聪明人，有科学知识。他就是那种会被关进扫帚间的人，他被锁在扫帚间里，却能用周围现成的东西拼拼凑凑，弄出一个喷火器，在门上烧出一个洞。所以他有这样一种本事：拿手头现有的东西，东拼西凑，想办法让它们管用。这个类比的意思是，AI非常擅长这一点。</p>
+<p>所以，如果一个问题可以用现有技术解决，只要付出足够的努力，它就能找到那些技术。问题在于，一开始面对一个数学问题时，很难判断——这是那一类问题，还是真的需要新想法？所以我认为，AI能否做出那种创造性的工作、解决那些真正需要某种实质性新想法的问题，还是它只会在「把现有部分拼在一起」这个方向上不断进步，这仍然是一个开放问题。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（MLST）">主持</span></div><div class="content">
+<p>如果我理解得对，你现在正在发展一个理论：我们应该根据能力或本领来判断理解程度，或者说能力水平，而不是用某种结构化的方式。能给我们讲讲吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jeremy"><div class="label"><span class="badge" title="杰里米·阿维加德（Jeremy Avigad）">阿维加德</span></div><div class="content">
+<p>作为一名数学哲学家，我一直在问这些关于数学理解的问题。我说数学理解时，其实是想理解文献中的一些判断，而这些判断实际上指向更实际的讨论。比如在数学中，我们经常谈论数学上的重要性：招聘的时候，评价成果的时候，决定是否接受一篇论文发表在知名期刊上的时候，我们都会问：这真的增进了我们的理解吗？</p>
+<p>所以我们会根据理解来评价人。教数学的时候，我们会问：哪些教学干预能促进学生的理解？设计计算机系统的时候，我们也会口语化地说：计算机理解这个吗，还是不理解？</p>
+<p>所以我们用很多非正式的方式使用「理解」这个词，却是为了做严谨的科学工作。作为哲学家，我感兴趣的是把它规范化。我们经常谈论理解，但我们并不擅长，也不够精确。所以我是在想办法弄清楚，我们谈论理解时到底在说什么。正是在这里，我一直主张：通常我们谈论理解时，谈的是推理的能力（capacities）。</p>
+<p>如果我告诉你某人理解了某件事，你问「什么意思」，我的回答会是告诉你那个人能做什么，描述他能完成哪些任务、有哪些技能、具备哪些东西。所以我的主张是：如果我们真的想要一个更严谨的、关于理解的科学理论，大体上我们应该使用的语言，是关于推理的能力、本领的语言。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（MLST）">主持</span></div><div class="content">
+<p>那么，人类在这一切中扮演什么角色？莱昂纳多跟我说，AI正在这场游戏里迅速击败所有人类——他说的这场游戏是指Lean。那它学会数学了吗？或者说，它到底在学什么？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jeremy"><div class="label"><span class="badge" title="杰里米·阿维加德（Jeremy Avigad）">阿维加德</span></div><div class="content">
+<p>谈到AI，首先，我认为把我们和AI看成竞争关系并没有帮助。比如它是不是比我们强，我们是不是比它强，或者我们能做什么它不能做的事。它是一项技术。它是我们设计出来的技术，我们为了某些目的设计它。</p>
+<p>我们开车的时候，不会说：它跑得快吗？我们打电话的时候，不会说：它能传得比我们远。它只是——我们设计了一项技术来做某件事。所以唯一的问题是：我们应该怎样使用它？我们想怎样使用它？从根本上说，我认为数学对我们的价值在于，它给了我们思考、推理和在世界中行动的方式，帮助我们理解自己的经验，进行审慎思考，既包括内心的推理，也包括与他人一起推理。</p>
+<p>当我们与他人交流、争论、辩论，一起做决定、沟通时，数学语言是其中重要的一部分：追求精确、使用数字、把事情量化、明确我们的假设等等。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s8">
+<div class="body-sec-head"><h3>形式化之后多知道什么：API式理解与「意大利面怪物」</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（MLST）">主持</span></div><div class="content">
+<p>形式化之后，你到底多知道了什么？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jeremy"><div class="label"><span class="badge" title="杰里米·阿维加德（Jeremy Avigad）">阿维加德</span></div><div class="content">
+<p>当你回头看一块你以为自己已经理解的数学，但现在你必须把它形式化地表示出来，用计算机能理解、能检查每个细节的方式表示出来，你会发现自己在如何表示概念、如何把它们组合起来方面变得非常高效，尤其是当你在建一个有很多活动部件、需要它们相互配合的知识库时。</p>
+<p>你会开始用计算机科学家所说的API来思考它们。你有信息，你会封装一些东西、暴露一些东西，考虑哪些信息是公开给其他使用者的，哪些是内部的。所以我认为，数学家发现用这种软件工程的方式来思考数学很有用：有哪些模块？有哪些部分？它们如何相互作用？接口是什么？我认为他们发现，这给了他们一种回头从新的、有趣的角度理解数学的方式。</p>
+<p>所以这其实就是在探索数学的结构，以及各个部分是如何组合在一起的。我们在非常非常精确的规则之上，建立起了这些非常复杂的大厦，而理解如何从底层那些非常简单的规则达到那样的复杂程度，真的很了不起。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（MLST）">主持</span></div><div class="content">
+<p>还有一个有趣的张力。以前，比如说在物理学中，我们会提出相当卡通化的理想化模型，来表示外面世界里难以想象的复杂性。形式化会不会把这种关系倒过来？也就是说，非形式化的证明像是简单的草图，而形式化的对象本身倒像一只「意大利面怪物」（spaghetti monster）？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jeremy"><div class="label"><span class="badge" title="杰里米·阿维加德（Jeremy Avigad）">阿维加德</span></div><div class="content">
+<p>我认为是这样。我们关心的是那张简单的草图，那个吸引我们、把我们带进去的故事；而完整的形式化证明——如果你让Lean做，它有一种模式，你可以说「把所有东西都给我看」，然后打印出形式化证明，那就是成千上万个符号不停地滚动过去，完全无法理解，也毫无意思。</p>
+<p>类似地，我认为物理学中也在发生一件有意思的事。物理模型——物理学家会试着用方程为世界建模，比如F，也就是力等于质量乘以加速度。模型会变得越来越复杂，但它们仍然是物理学家能写下来、盯着看、思考的东西。</p>
+<p>我想现在有了AI，我们能够用模型去构建越来越复杂的模型，那些我们无法思考、无法一次性装进脑子里的模型。所以我认为，在物理学和科学中，我们会开始看到一些新的互动方式：AI帮助构建越来越复杂的模型，而我们会与AI互动，去理解这些模型、思考它们，弄清楚发生了什么。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s9">
+<div class="body-sec-head"><h3>符号与神经：规则与解释分离、图灵的战场</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（MLST）">主持</span></div><div class="content">
+<p>我们几乎可以把「符号系统与神经网络」的对立，对应到亚里士多德与柏拉图的争论上。而且毫无疑问，你说过最近亚里士多德占了上风。能多讲讲吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jeremy"><div class="label"><span class="badge" title="杰里米·阿维加德（Jeremy Avigad）">阿维加德</span></div><div class="content">
+<p>那篇文章的结论是：我们两者都需要，而两者结合在一起威力巨大。我喜欢提醒人们，AI有这两种传统：一种是符号式的、老派的AI（good old-fashioned AI），另一种是神经式的、机器学习的那一边。在我看来，两者的长处是完全互补的。符号式的、遵循规则的、基于逻辑的系统，其特点是你确切知道系统在做什么。你得到的是可以独立检查的产物。</p>
+<p>所以它们是基于逻辑的、基于规则的，你确切知道发生了什么。问题在于，当你让一个系统去搜索这样的对象时，它很快就会迷路。它是只见树木，不见森林。它非常擅长了解树木、把树木排列好——如果它们都排得整整齐齐的话——但它看不到整片森林。</p>
+<p>机器学习系统擅长综合大量数据。你是从五千英尺的高空看森林，得到一幅宏大的地貌图景，但它们不擅长把细节弄对，而且你不知道它们在做什么。你不知道那些答案是什么意思。而了不起的是，当你把这两种技术结合起来，就能兼得两者之长。所以，当你用AI系统来引导符号系统，让它给你生成可以用来验证正确性、可以查询、探查和互动的符号产物时，你确实是兼得两者之长。你既得到了机器学习、数据收集和随时间学习带来的洞察，也得到了符号方法擅长的精确性。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（MLST）">主持</span></div><div class="content">
+<p>你举过一个很漂亮的例子。你说，数学的超能力是把规则和解释分开。两滴水加两滴水会合成一个水坑，但二加二等于四。这依然成立。这是不是大语言模型（LLM）可能缺少的东西？这是不是一个说明符号不可或缺的论据？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jeremy"><div class="label"><span class="badge" title="杰里米·阿维加德（Jeremy Avigad）">阿维加德</span></div><div class="content">
+<p>我认为数学源于经验，源于关于计数之类的问题。但你可以举出很多「一加一等于二」的反例。一只兔子加一只兔子，把它们放在一起，你会得到很多兔子。遇到这种情况，你会说：那不是我的意思。一件东西要成为数学的一部分——它源于问题和经验，但只有当你把关于这些对象的推理规则分离出来时，它才成为数学的一部分。然后问题就变成：好——这一块数学适用于这个物理情境吗？你把顺序倒过来。你把数学放在前面，说：我们要把这个固定下来。我们要把概念固定下来，把规则固定下来，然后再问它与我们的经验有什么关系。</p>
+<p>大语言模型非常强大，但我不认为它们是进行数学推理最有效率的方式。我认为符号化——这就像，你可以想象训练一个大语言模型，让它通过口述来做大数乘法：四千九百二十，进位七，这个放到这里等等。你大概可以训练大语言模型用这种方式推理。但那很傻。我们有计算器，能做得好得多、高效得多。类似地，我认为大语言模型已经擅长数学推理的某些方面，因为有一份记录可以让它们学习，比如文献等等。但我确实认为，即使是大语言模型现在在做的一些事情，也可以通过与符号方法结合，让它变得更高效。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（MLST）">主持</span></div><div class="content">
+<p>是的。这让我想起福多（Fodor）和佩利希恩（Pylyshyn）大约在1988年对联结主义（connectionism）提出的那个著名批评。我想知道你怎么看，因为很多人被联结主义「洗脑」得太深，认为我们根本不需要任何显式的符号。或者，也许这些系统会出现某种涌现出来的符号处理，比如用于工具使用之类的。你认为这种能力可能会自己出现，还是我们始终需要显式地去做？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jeremy"><div class="label"><span class="badge" title="杰里米·阿维加德（Jeremy Avigad）">阿维加德</span></div><div class="content">
+<p>哦，我明白了。符号化的某些方面也许会从这些系统中涌现出来，但我认为我们需要弄清楚如何设计架构。神经网络、神经推理的所有进步，都来自思考那些能够支撑我们想让它们做的事情的表示和架构。所以，具体选择什么样的符号化方式，也许可以希望它从数据中、借助机器学习涌现出来。但要设计出能有效做到这一点的系统，我认为我们需要思考架构，确保这种符号化被内建到系统的基本运作之中。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（MLST）">主持</span></div><div class="content">
+<p>你认为大脑是符号式的吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jeremy"><div class="label"><span class="badge" title="杰里米·阿维加德（Jeremy Avigad）">阿维加德</span></div><div class="content">
+<p>确实，我们的某些行为，最好的解释就是我们拥有的这些符号表示。尽管它们不知怎的是从我们大脑这个神经网络中涌现出来的。但这些结构就是在那里，而且无论是通过演化还是其他什么方式，它们都涌现了出来。但有一件很了不起的事：如果你回去读图灵（Turing）关于AI和图灵测试的原始论文，最后一段对我来说非常了不起，因为他在那里谈到：我们接下来该怎么走？</p>
+<p>他大概是这样说的：一种方法是，我们可以想象从语言开始，或者给计算机大量数据，让它去学习。但另一方面，我们也可以从像国际象棋这样规则非常明确的游戏开始，让它学会按规则来。对我来说，这就是图灵。在那么早的阶段，他就预见到了符号传统和学习传统，这两种不同的路径。</p>
+<p>而且，对图灵来说，数学是智能行为的典型例子之一。所以我愿意想象，如果图灵今天还在，他会说：看——好，我们已经真正搞定了符号这一边，我们有会下国际象棋和围棋的计算机；我们也搞定了机器学习这一边，它能处理语言等等。现在，数学就是战场，是有趣的事情正在发生的地方。我愿意认为图灵会同意，关键在于把两者结合起来。数学有经验、直觉、大想法的一面，也有非常依赖规则的一面。所以我认为数学真的就是那个原点，一切都在这里汇合。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s10">
+<div class="body-sec-head"><h3>审慎思考不可外包：我们的目标、以及无人阅读的24维证明</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（MLST）">主持</span></div><div class="content">
+<p>我想有这么一个例子：市长让ChatGPT设计一座桥。你说过，审慎思考（deliberation）基本上是唯一一件我们不应该外包的事。能解释一下你的意思和原因吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jeremy"><div class="label"><span class="badge" title="杰里米·阿维加德（Jeremy Avigad）">阿维加德</span></div><div class="content">
+<p>有这样一种模型。问题是：既然AI能做这么多事，为什么我们——数学家必须回答——为什么我们还需要数学？有一种模型是：我们提问的时候，我们想要……比如我们说「建一座桥」，那么这个模型——我们需要图纸。我们想知道尺寸、规格、该买什么材料。给我施工用的图纸。所以这里的输出是数学性的。输入那边也是一样。</p>
+<p>我们想告诉ChatGPT，我们想花多少钱、桥应该用多久、交通量有多大。所以我们希望在提问时语言是精确的。然后我们希望得到可以据此行动的答案。所以一种图景是我们在输入端需要数学，另一种是我们在输出端需要数学。我认为这是一个完全合理的论据，说明为什么我们在向AI提问时需要数学。</p>
+<p>但正如我在那篇文章里说的，我认为这还不够。在那个例子里，我指出：如果你要建一座桥，有很多问题是你会想问的。我们应该把它建在上游还是下游？污染影响是什么？我们要不要让行人通行？城镇会怎样发展？美学价值是什么？</p>
+<p>有很多事情是市议会会想要审慎考虑和讨论的。而你想这样做的方式，是提出问题、得到答案、思考它们、再提出更多问题。你想要思考、推理、审慎考虑。要做到这一点，我们当然想使用AI，因为它很强大。它能给我们答案，能帮我们查资料，能替我们推理。</p>
+<p>它能给我们大量信息。但我们希望以一种我们能理解、能思考、进而能提出进一步问题的方式得到答案。我们想成为这个过程的一部分。正如我在文章里说的，这不只是用数学来提出问题，好让我们得到想要的东西。在生活中，我们并不知道自己想要什么，而我们弄清楚自己想要什么的方式，就是推理和审慎思考。所以，我们希望与这样的AI系统互动：它们帮助我们弄清楚自己想要什么，同时也帮助我们学会如何得到它。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（MLST）">主持</span></div><div class="content">
+<p>不过，这里面是不是隐含了什么？我不知道这是不是人类的沙文主义之类的——我们的目标有什么特别之处吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jeremy"><div class="label"><span class="badge" title="杰里米·阿维加德（Jeremy Avigad）">阿维加德</span></div><div class="content">
+<p>让我们的目标变得特别的，是它们是我们的。它们是目标。你和我正在进行这场对话。而这场对话是在问：我们该怎么办？我们该怎样看待AI，怎样回应AI？我们该拿AI做什么？我很乐意让AI在旁边自己讨论它的目标是什么、它应该努力做什么。</p>
+<p>那我不感兴趣。你告诉我角落里有台服务器，它在做它做的事、证明定理等等。所以，如果说这是人类中心主义，那也只是因为——我们就是人类。所以我认为，我们就应该处在这场辩论的中心，因为进行这场辩论的是我们。既然这是我们的辩论，我们就不可避免地会让它围绕我们想要什么来展开。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（MLST）">主持</span></div><div class="content">
+<p>当你看到一些GPT写的垃圾内容之类的东西，它之所以是垃圾、你之所以不在乎，我想第一个原因是它不是有意为之的，背后没有意图。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jeremy"><div class="label"><span class="badge" title="杰里米·阿维加德（Jeremy Avigad）">阿维加德</span></div><div class="content">
+<p>是的。其实是因为，只有当我们与它互动时，我们才会在乎它。你提到了Gauss对高维球体堆积（sphere packing）的形式化。它完成了八维的项目，然后也做了24维的版本，后者是在前者基础上建立的。</p>
+<p>八维球体堆积项目的作者们现在正在完成那个形式化，他们在使用Gauss生成的材料，但会清理它，然后也写他们自己的东西。因为他们关心这个结果，所以他们也在把它一点点弄明白。但据我所知，那个24维的版本，从来没有人看过，从来没有人与它互动过，将来也不会有人这样做。</p>
+<p>这就像森林里倒下的那棵树。AI把它做出来了，能做出来是一项成就，而且它经过了Lean认证、被确认为正确，这是一项不错的成就。但它没有为任何人做任何事。所以，我们只在乎从AI那里得到的产物，是因为我们在乎、因为我们会与它们互动，并且能用它们做些事情。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s11">
+<div class="body-sec-head"><h3>学生焦虑、数学仍核心，以及西雅图与莱昂纳多的长走</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（MLST）">主持</span></div><div class="content">
+<p>我想知道，你现在会对你的学生说些什么？因为现在一定有很多不确定性。我想你说过，读数学学位就是学习成为这个过程的一部分。是这样吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jeremy"><div class="label"><span class="badge" title="杰里米·阿维加德（Jeremy Avigad）">阿维加德</span></div><div class="content">
+<p>现在数学界确实对AI以及它会怎样影响这个行业有很多焦虑。看看我交谈过的人、交谈过的数学家，他们的反应从非常乐观——「嘿，这太棒了，我在用ChatGPT，它帮我证明定理，我喜欢这个，这就是未来」——到非常焦虑和不安：「难道数学以后就要变成这样吗？我们就一直去问ChatGPT吗？」各种反应都有，分布很广，真的是五花八门。</p>
+<p>在年轻一代中你也能看到同样的情况，但我要说，在我交谈过的年轻人中，焦虑和悲观要多得多。这很难，因为过去几年，我大部分时间都在到处推广用AI和新技术来做推理，说：嘿，这对数学来说会很棒，看看它会让我们做到多少事情。但当你和那些担心自己职业前景、担心数学正在变成什么样的年轻人交谈时，这些话对他们来说几乎是一种伤害。</p>
+<p>「别跟我说这很棒。你过得挺好的，对吧？你享受了你的职业生涯。但你给我们留下了什么？」所以我想在这里稍微谨慎一点，因为我认为所有这些焦虑都是有道理的。我乐观地相信，未来会有一些使用AI的方式，能让我们处在中心位置。</p>
+<p>所以我真心相信，在AI时代，数学和以往一样重要，甚至更重要；我们真的需要把数学思维放在我们与AI互动方式的核心。我们需要下一代。我们绝对要依靠他们，带领我们在这个AI时代继续前进。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（MLST）">主持</span></div><div class="content">
+<p>凯文在你五十七岁生日那天结束了他的书。那天在西雅图有一次很长的散步。能讲讲这个故事吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jeremy"><div class="label"><span class="badge" title="杰里米·阿维加德（Jeremy Avigad）">阿维加德</span></div><div class="content">
+<p>如果你读过那本书，有一段时间，莱昂纳多对用户感到有些沮丧——其实是对所有用户，尤其是数学用户。他在做Lean 4的时候，有点抽身离开了，他需要一些距离。我偶尔给他发邮件，会得到简短的回复，但很明显他想保持一些距离。</p>
+<p>这很难受。我想念他，因为他是我非常好的朋友，我也想念那种随时和他交流想法的状态。后来我联系了他。正如书里所写，我当时要去西雅图参加联合数学会议（Joint Mathematics Meetings），就是每年一次的美国大型数学会议。</p>
+<p>莱昂纳多安排了一顿晚餐。当时还有其他人来城里参加会议，他决定借这个机会把Lean专项研究组织的顾问们聚在一起。所以那不是一顿生日晚餐。那其实只是把对Lean感兴趣、支持Lean的人聚在一起。但我告诉他那一周是我的生日，于是他决定让它和我的生日赶在同一天。</p>
+<p>我真的很期待。但不是那顿晚餐，而是第二天。他从工作中抽出了一个下午，我也从会议中抽出了一个下午。我们在派克市场（Pike Place）碰面，然后就一直走啊走啊走。能再和他聊天真是太好了。我们聊了Lean，也聊了Lean以外的事情。对我们俩来说，过去这几年都非常超现实。</p>
+<p>我们还记得Lean早期的日子。回头看这一切，几乎像做梦一样。我们走到今天这一步，真的非常超现实。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（MLST）">主持</span></div><div class="content">
+<p>杰里米·阿维加德，很荣幸请你来到节目，非常感谢你参加。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jeremy"><div class="label"><span class="badge" title="杰里米·阿维加德（Jeremy Avigad）">阿维加德</span></div><div class="content">
+<p>这是我的荣幸。谢谢，谢谢你们做这期节目。</p>
+</div></div>
+</section>
+</main><footer class="note">字幕整理稿 · 仅供阅读参考</footer>
+</div>
+<button id="top" type="button" title="回到顶部">↑</button>
+<script id="data" type="application/json">{"channel": "Machine Learning Street Talk", "title": "如果没有数学家读懂AI的证明，它还算数吗？｜杰里米·阿维加德（Jeremy Avigad）", "url": "https://www.youtube.com/watch?v=phJuX__-a5Q", "videoId": "phJuX__-a5Q", "published_at": "2026-12-07", "duration": 2852, "caption_source": "official / en（冷开场 00:02–00:45 与 GiveDirectly 赞助段取自自动字幕 auto-en-orig）", "guests": ["杰里米·阿维加德（Jeremy Avigad）"], "speakers": [{"id": "host", "name": "主持人（MLST）", "role": "host", "short": "主持"}, {"id": "jeremy", "name": "杰里米·阿维加德（Jeremy Avigad）", "role": "guest", "short": "阿维加德"}], "intro": {"summary": "卡内基梅隆大学哲学与数学科学教授、被凯文·哈特内特（Kevin Hartnett）称为Lean「教父」的杰里米·阿维加德（Jeremy Avigad），谈形式化验证能给数学带来什么、以及机器检查的证明在何处止步于真正的理解。从约2000年用Isabelle形式化素数定理，到与莱昂纳多·德莫拉（Leo de Moura）共创Lean、推动依值类型论；从托马斯·黑尔斯（Thomas Hales）用约十四年Flyspeck打消开普勒猜想计算疑虑，到AI同时骗过两个Lean内核；再到格罗滕迪克式 vs 百战天龙式创造力、符号与神经结合、审慎思考不可外包，以及无人阅读的24维球体堆积证明「像森林里倒下的树」。", "points": ["正确性≠理解：数学家常说「我确信证明为真，但不理解」；形式化是逐条规则补充，2017年真正打动数学界的是建库、组织知识与协作，而非单纯查错。", "开普勒与Flyspeck：约350年老问题、约300页纸笔证明加大量计算；审稿人能认纸笔却无法核验代码；黑尔斯自学证明助手，约十四年多人项目最终打消疑虑。", "内核与对抗：可信计算基须极小；AI发现的可靠性漏洞同时骗过两个独立Lean内核；合作式使用近乎绝对确定，悬赏/对抗场景下AI奖励作弊放大攻击面；莱昂纳多坚持更多公开内核。", "格罗滕迪克 vs 百战天龙：当前AI文献穷尽、不知疲倦，擅于用现成技巧拼解；能否产出实质性新概念仍是开放问题；理解应用「推理能力」语言来规范。", "24维与审慎思考：Gauss的24维球体堆积Lean认证却无人互动；目标特别只因「是我们的」；建桥不只图纸——市议会的上下游、污染、美学讨论说明审慎思考不可外包。", "对学生：年轻一代焦虑更多且有道理；AI时代数学同样甚至更重要，下一代须把数学思维放在与AI互动的核心。"], "verdict": "值得看：Lean「教父」把形式化史、内核信任工程与「正确性≠理解」讲得很具体（Flyspeck十四年、双内核被骗、24维无人读），对关心AI×数学的人信息密度高；若只想听产品新闻可跳过哲学后半。", "audience": "关心定理证明器、形式化数学、AI证明与数学哲学的听众；读过或打算读《代码中的证明》的人会特别有共鸣。"}, "sections": [{"id": "s1", "title": "冷开场与嘉宾自介：无人读懂的证明与AI时代的数学", "start_sec": 2.599, "summary": "开场集锦抛出核心张力：当时有两个Lean内核，AI却能同时骗过两者；数学家常说「我读了证明、相信它是对的，但真的不理解」；24维球体堆积形式化「像森林里倒下的树」——没人看过、也不会有人互动；焦虑有理，若不小心可能放弃太多；数学和以往一样重要，现在就是战场。随后杰里米·阿维加德（Jeremy Avigad）自介：使用证明助手已超过二十五年，AI正在颠覆数学行业，本期将讨论AI在数学未来中应扮演的角色。"}, {"id": "s2", "title": "从Isabelle到Lean：「教父」、IMO大挑战与形式化方法的爆发", "start_sec": 75.13, "summary": "主持人刚读完凯文·哈特内特（Kevin Hartnett）《代码中的证明》，书中称阿维加德为Lean「教父」。阿维加德说自己是逻辑学家，主职在卡内基梅隆哲学系；约2000年以爱好开始用Isabelle，靠形式化素数定理成名。2012年夏在英格兰与格兰特·帕斯莫尔（Grant Passmore）谈给计算机代数系统加逻辑前端，帕斯莫尔刚在莱昂纳多·德莫拉（Leo de Moura）处实习，三人Skype讨论时莱昂纳多宣布要做新证明助手，即Lean。2019年含莱昂纳多的团队提出IMO大挑战；当时像登月，但2025年7月已有四个AI系统宣称金牌水平。阿维加德说自己的领域过去很小众：2017年数学界突然兴趣高涨，AI又带来第二波，近几年关注度爆发。"}, {"id": "s3", "title": "早期邮件、微软压力与依值类型论之争", "start_sec": 247.764, "summary": "主持人引用书中邮件：莱昂纳多在午夜写道「若今天听起来太消极我道歉，但我还在弄清替代方案」。阿维加德称莱昂纳多是密友与偶像，目标是让软件有人用、尽量兼顾多方；在微软研究院雷德蒙德启动Lean时，最初理由是硬件/软件验证，而阿维加德代表数学需求。不同社区压力不一致，书中也写过张力。最大「战斗」之一是阿维加德推动依值类型论：他2009–2010学术休假用Rocq形式化费特-汤普森定理；此前大量用基于简单类型论的Isabelle——自动化出色，但对付公理化代数结构网络会撞墙。依值类型论强大却难实现，「能力越大责任越大」；莱昂纳多起初追求简单基础，后来转变，现已成为依值类型论的主要支持者之一。"}, {"id": "s4", "title": "赞助插播与开普勒猜想：黑尔斯、300页与十四年Flyspeck", "start_sec": 520.697, "summary": "GiveDirectly赞助口播略过。随后谈托马斯·黑尔斯（Thomas Hales）与开普勒猜想：投给《数学年刊》时审稿方曾称有99%把握；黑尔斯在匹兹堡大学，约一年前退休，是阿维加德的好友与偶像。该问题有约350年历史；1998年宣布证明，约300页纸笔论证，同时把问题归结为大量计算机计算。审稿人能认可纸笔部分，却无法核验代码；结果差点附免责声明当作「实验性结果」发表，黑尔斯非常愤怒。他无形式化背景却自学证明助手，发起约十四年、多人参与的Flyspeck形式化，最终打消「计算未检查」的疑虑，成为形式化验证的里程碑。"}, {"id": "s5", "title": "内核与信任工程：可靠性漏洞、双内核被骗与对抗式使用", "start_sec": 710.676, "summary": "「Lean说证毕时我们能否信任？」形式化验证审查程度远高于人工；但证明助手本身也会出可靠性漏洞——几周前就有一例，且几乎每个证明助手都曾有过。应对是把「内核/可信计算基」做得很小，只对照公理规则检查正确性。Lean前三版未发现可靠性漏洞；Lean 4有几个在预发布或途中被发现并迅速修复；最近一次尤其值得注意：由AI发现、非常隐蔽，且同时骗过两个独立Lean内核。漏洞很快被抓住，Lean专项研究组织加强用AI找漏洞。合作式使用接近绝对确定性；若悬赏百万美元则进入对抗场景，AI的奖励作弊让攻击面变大。莱昂纳多拒绝「私有内核」，坚持开源与更多公开内核；阿维加德形容这是军备竞赛，并对形式化方法社区的「娱乐性偏执」有信心。"}, {"id": "s6", "title": "正确性不等于理解：机器检查证明与2017年卖点的转变", "start_sec": 1036.318, "summary": "主持人引用阿维加德文章：信心来自理解而非形式化检查，那为何还要Lean？阿维加德指出人类会犯错，但文献中实质性错误极少，两千年证明传统在形式化之前就运转良好；数学家靠高层次理解做可靠判断，形式化是逐条规则的补充。多数数学家认为机器检查不能穷尽理解——「我确信它真，但不理解」很常见。他们读证明是为了技巧与下一题的框架，更大的部分是发现与概念建构。早期「检查每个细节」的推销在数学界未获认可；约2017年流行起来时，卖点变成建大型库、组织知识、协作与自动化。AI兴起后「检查正确性」再度凸显，但吸引力仍在正确性之外的贡献。"}, {"id": "s7", "title": "格罗滕迪克 vs 百战天龙：能力语言、以及不要把AI当对手", "start_sec": 1353.139, "summary": "韩国「AI for Math」会上，马修·巴拉德（Matthew Ballard）区分两类：格罗滕迪克式——引入全新概念方法；百战天龙式——用现成零件拼出喷火器式解法。当前AI文献知识穷尽、不知疲倦，擅长后者；能否做需要实质性新想法的创造性工作仍是开放问题。阿维加德主张用「推理能力/本领」来规范「理解」：招聘、录用论文、教学干预都在问是否增进理解，但口语不精确；若某人「理解」，应用他能做什么来刻画。谈到莱昂纳多说AI在Lean游戏里迅速击败人类：阿维加德反对「与AI竞赛」框架——像开车、打电话一样，技术是为人设计的；数学价值在于思考、推理、与他人审慎决策，数学语言服务于精确与量化。"}, {"id": "s8", "title": "形式化之后多知道什么：API式理解与「意大利面怪物」", "start_sec": 1702.354, "summary": "把自以为懂的数学形式化后，会逼你高效表示概念与组合方式；建大型库时会像软件工程那样想API、封装与暴露接口，从新角度理解数学结构——复杂大厦如何建立在底层简单规则上。主持人问：物理学用卡通式理想化驯服世界复杂性，形式化是否反过来——非形式证明是草图，形式对象成「意大利面怪物」？阿维加德同意：我们真正在乎的是吸引人的故事草图；让Lean打印完整形式证明只是成千上万符号滚动，无法理解也无趣。物理学里模型越来越复杂但仍可盯着方程思考；有了AI，会出现无法一次性装进脑子的复杂模型，人将通过与AI互动来理解它们。"}, {"id": "s9", "title": "符号与神经：规则与解释分离、图灵的战场", "start_sec": 1876.25, "summary": "主持人把符号vs神经映射到亚里士多德vs柏拉图，并称近来亚里士多德占上风。阿维加德结论是两者都需要：符号系统可独立检查、逻辑清晰，但搜索易迷路（见树不见林）；机器学习俯瞰「五千英尺的森林」却细节不准、过程不透明。结合则兼得洞察与精确。数学超能力是把规则与解释分开：两滴水加两滴水成水坑，但二加二仍等于四；兔子「一加一」会繁殖，那「不是我的意思」——数学在分离规则后成立，再问是否适用于物理情境。用LLM口述大数乘法很傻，计算器更高效；与符号结合可让现有LLM能力更高效。对联结主义「无需显式符号」：某些符号化或可涌现，但架构仍需内建符号化。图灵1950年论文末段已预见语言学习与规则游戏两条路；若他还在，会说符号与学习都已拿下，现在数学是战场与汇合点。"}, {"id": "s10", "title": "审慎思考不可外包：我们的目标、以及无人阅读的24维证明", "start_sec": 2290.585, "summary": "市长让ChatGPT设计桥的例子：仅把数学当输入规格与输出图纸还不够；市议会还要讨论上游下游、污染、行人、城镇发展与美学——要提问、得答案、再提问。AI很强，但答案须以人能理解、能继续追问的方式给出；生活中我们常不知道自己想要什么，审慎思考本身不可外包。目标特别只因「它们是我们的」：这场辩论由人类进行，角落服务器自证定理与我们无关。Gauss完成八维并做了24维球体堆积形式化：八维作者在清理并接手材料，因他们关心结果；24维版据称无人看过、无人互动，「像森林里倒下的树」——Lean认证是成就，却不帮任何人做事。我们只在乎能互动、能使用的AI产物。"}, {"id": "s11", "title": "学生焦虑、数学仍核心，以及西雅图与莱昂纳多的长走", "start_sec": 2575.813, "summary": "数学界对AI反应从「ChatGPT帮我证定理太棒了」到「难道以后只剩问ChatGPT」都有；年轻一代焦虑悲观更多。阿维加德过去几年推广AI对数学的好处，对担心职业的年轻人几乎像伤害——「你过得好，留给我们什么？」他认为焦虑有理，但乐观于能让人居中心的用法：AI时代数学同样甚至更加重要，需要下一代把数学思维放在与AI互动的核心。凯文书以他57岁生日作结：Lean 4时期莱昂纳多曾疏远数学用户；阿维加德赴西雅图联合数学会议时，莱昂纳多借顾问聚餐碰巧安排在生日周，次日两人在派克市场抽出一下午一直走、谈Lean也谈别的。回望早期，走到今天几乎超现实。主持人以荣幸致谢作结。"}], "paragraphs": [{"start_sec": 2.599, "type": "text", "speaker_id": "jeremy", "section_id": "s1", "zh": "【开场片段】当时有两个Lean内核，而令人惊讶的是，AI找到了一种方法，同时骗过了这两个内核。数学家常说：没错，我读了这个证明，我相信它是对的，但我真的不理解它。"}, {"start_sec": 16.399, "type": "text", "speaker_id": "jeremy", "section_id": "s1", "zh": "那个24维的版本，从来没有人看过，从来没有人与它互动过，将来也不会有人这样做。这就像森林里倒下的那棵树。我认为焦虑当然是有道理的，我们应该焦虑。我想，如果我们不小心，可能就会放弃太多。"}, {"start_sec": 32.799, "type": "text", "speaker_id": "jeremy", "section_id": "s1", "zh": "数学和以往一样重要。现在，数学就是战场。【音乐】"}, {"start_sec": 45.105, "type": "text", "speaker_id": "jeremy", "section_id": "s1", "zh": "我是杰里米·阿维加德（Jeremy Avigad）。我使用证明助手（proof assistant）已经超过四分之一个世纪了。对数学家来说，这是一个疯狂的时代。AI的到来正在颠覆和改变一切。"}, {"start_sec": 59.0, "type": "text", "speaker_id": "jeremy", "section_id": "s1", "zh": "我们很多人都在思考这个行业，思考它的走向，以及在AI时代它会变成什么样。在这期播客里，你会听到一些关于AI的想法和思考，以及它在数学的未来中能够、也应该扮演什么角色。"}, {"start_sec": 75.13, "type": "text", "speaker_id": "host", "section_id": "s2", "zh": "我刚读完凯文·哈特内特（Kevin Hartnett）的书《代码中的证明》（The Proof in the Code）。真的非常精彩，你的名字在里面出现了很多次。他甚至说你是Lean的「教父」（godfather）。你能简单讲讲这段经历吗？"}, {"start_sec": 88.725, "type": "text", "speaker_id": "jeremy", "section_id": "s2", "zh": "我是数学出身，具体来说是逻辑学家。我喜欢逻辑的地方在于，它介于数学、计算机科学和哲学之间。在卡内基梅隆大学（Carnegie Mellon），我的主要教职在哲学系。"}, {"start_sec": 102.282, "type": "text", "speaker_id": "jeremy", "section_id": "s2", "zh": "我开始用证明助手只是出于爱好，大约在2000年，我觉得它们很有意思，就随便玩玩，那已经是很久以前了。我最先尝试的是一个叫Isabelle的系统，我最初是靠形式化素数定理（prime number theorem）打出了名气——这是一个有一百多年历史的数学定理。"}, {"start_sec": 126.712, "type": "text", "speaker_id": "jeremy", "section_id": "s2", "zh": "但在当时，那是已经完成的形式化中规模比较大的定理之一。大约在2012年，我想是2012年夏天，我去英格兰参加一个会议，联系上了一位老朋友格兰特·帕斯莫尔（Grant Passmore）。我们聊到怎样才能把逻辑和形式化方法交到数学家手里。"}, {"start_sec": 145.149, "type": "text", "speaker_id": "jeremy", "section_id": "s2", "zh": "我们想出了一个方案：给计算机代数系统（computer algebra system）做一个后端。格兰特说：嘿，我刚在莱昂纳多·德莫拉（Leo de Moura）那里实习过。莱昂纳多是我多年前就认识的人。"}, {"start_sec": 155.904, "type": "text", "speaker_id": "jeremy", "section_id": "s2", "zh": "于是我们说：那我们通过Skype跟他聊聊吧，开个会，看看能不能推动点什么。大约就在那个时候，我们开始讨论这个项目：给计算机代数系统做一个逻辑前端。"}, {"start_sec": 169.959, "type": "text", "speaker_id": "jeremy", "section_id": "s2", "zh": "但就在那些讨论中，莱昂纳多突然宣布他要做一个新的证明助手，于是我们的注意力全都转到了那上面。然后，接下来的事大家都知道了。"}, {"start_sec": 178.759, "type": "text", "speaker_id": "jeremy", "section_id": "s2", "zh": "在过去十五年左右的时间里，这个项目确实占用了我大量的时间。"}, {"start_sec": 192.164, "type": "text", "speaker_id": "host", "section_id": "s2", "zh": "【旁白】一个包括莱昂纳多·德莫拉在内的团队提出了「IMO大挑战」（IMO Grand Challenge）：造出一个能在国际数学奥林匹克竞赛（International Mathematical Olympiad）中拿金牌的AI。当时这听起来像登月计划。但到了2025年7月，有四个不同的AI系统宣称达到了金牌水平。"}, {"start_sec": 207.479, "type": "text", "speaker_id": "host", "section_id": "s2", "zh": "我问杰里米，看着这一切发生是什么感觉？"}, {"start_sec": 207.479, "type": "text", "speaker_id": "jeremy", "section_id": "s2", "zh": "真的非常超现实。"}, {"start_sec": 219.589, "type": "text", "speaker_id": "jeremy", "section_id": "s2", "zh": "我做的东西——形式化方法、交互式定理证明——过去非常小众。后来，首先是2017年，数学界突然对它产生了兴趣，这很出乎意料，也让人很高兴。接着AI兴起，形式化方法又迎来了一轮新的关注。"}, {"start_sec": 236.844, "type": "text", "speaker_id": "jeremy", "section_id": "s2", "zh": "所以最近几年，这个领域的关注度简直是爆发式增长。突然之间，我发现自己处在这一切的中心。"}, {"start_sec": 247.764, "type": "text", "speaker_id": "host", "section_id": "s3", "zh": "回到Lean的早期。很多设计是在邮件里争论出来的，凯文·哈特内特在他的书里引用了这些邮件。莱昂纳多一直在质疑杰里米想要的东西，刚过午夜，他给团队写道：「如果我今天听起来太消极了，我道歉，但我还在努力弄清楚有哪些替代方案。」"}, {"start_sec": 266.685, "type": "text", "speaker_id": "jeremy", "section_id": "s3", "zh": "莱昂纳多既是我非常亲密的朋友，也是我的偶像之一。他真的非常了不起。但作为一名计算机科学家，他的目标一直是让自己所做的工作、所创造的软件产生影响。"}, {"start_sec": 282.08, "type": "text", "speaker_id": "jeremy", "section_id": "s3", "zh": "而产生影响力，就意味着要有人用这个软件。所以他一直尽量让所有人都满意，尽量照顾尽可能多的不同用户群体。他启动Lean项目的时候，在微软研究院（Microsoft Research）工作，地点在西雅图郊外的雷德蒙德（Redmond）。"}, {"start_sec": 300.46, "type": "text", "speaker_id": "jeremy", "section_id": "s3", "zh": "他最初认为，这个项目在微软最主要的理由会是硬件和软件验证。这正是微软关心的事：让软件正确运行、没有漏洞、安全可靠。"}, {"start_sec": 317.475, "type": "text", "speaker_id": "jeremy", "section_id": "s3", "zh": "所以在开发Lean这项技术时，他很大程度上是这样考虑的，要照顾那个群体的需求。但我的兴趣在于形式化验证的数学，以及面向数学的自动推理。"}, {"start_sec": 332.44, "type": "text", "speaker_id": "jeremy", "section_id": "s3", "zh": "我很幸运，他们启动这个项目的时候我正好在场，而他也想让我满意。所以我在那里代表数学界，告诉他：好，这是我们需要的，这是我们想要的。我想他没料到，Lean最初的主要推动力会来自数学。我当时也很惊喜，数学界竟然会团结起来支持它、对它感到兴奋。"}, {"start_sec": 359.395, "type": "text", "speaker_id": "jeremy", "section_id": "s3", "zh": "不过，不同群体的需求并不完全一样，并不相同。莱昂纳多感受到来自微软的压力，要做让微软满意的事；他也感受到来自数学界的压力。所以他被拉向很多不同的方向。正如书里所写，一路上是有一些矛盾的。"}, {"start_sec": 377.37, "type": "text", "speaker_id": "host", "section_id": "s3", "zh": "我想其中最大的矛盾之一，也是你最终赢得的那场「战斗」，是你希望莱昂纳多支持依值类型论（dependent type theory），因为这对解决你感兴趣的那类问题非常有用。"}, {"start_sec": 377.37, "type": "text", "speaker_id": "jeremy", "section_id": "s3", "zh": "这段路并不总是好走。"}, {"start_sec": 392.115, "type": "text", "speaker_id": "host", "section_id": "s3", "zh": "你能大致给我们讲讲那是什么意思吗？"}, {"start_sec": 392.115, "type": "text", "speaker_id": "jeremy", "section_id": "s3", "zh": "在开始Lean项目之前，我在2009年和2010年做过一项工作。我利用一年的学术休假，做费特-汤普森定理（Feit-Thompson theorem）的形式化。"}, {"start_sec": 405.45, "type": "text", "speaker_id": "jeremy", "section_id": "s3", "zh": "那是在一个叫Rocq的证明助手里完成的，而Rocq基于依值类型论。在那之前，我大量使用Isabelle，那是一个基于更简单的逻辑框架——简单类型论（simple type theory）——的证明助手。"}, {"start_sec": 421.555, "type": "text", "speaker_id": "jeremy", "section_id": "s3", "zh": "Isabelle是一个很棒的系统，对很多事情来说都非常理想。直到今天，它的自动化、自动支持依然非常出色。所以对某些类型的数学来说，它真的是一个很好的系统。"}, {"start_sec": 434.84, "type": "text", "speaker_id": "jeremy", "section_id": "s3", "zh": "但对某些事情，你会撞上一堵墙。在现代数学中，数学家会谈论用公理刻画的代数结构，这类东西无处不在。"}, {"start_sec": 448.025, "type": "text", "speaker_id": "jeremy", "section_id": "s3", "zh": "这些代数结构之间有复杂的网络关系，而简单类型论在这方面就是不行。所以在用Rocq工作一年之后，我清楚地认识到，这才是能够处理那类数学的框架。"}, {"start_sec": 461.52, "type": "text", "speaker_id": "jeremy", "section_id": "s3", "zh": "我想其他尝试过Isabelle和其他系统的数学家也得出了类似的结论：要做他们想做的数学，他们需要这种表达力很强的框架。"}, {"start_sec": 470.995, "type": "text", "speaker_id": "jeremy", "section_id": "s3", "zh": "依值类型论的特点是非常强大、表达力非常强。但我喜欢引用《蜘蛛侠》系列里的一句话：能力越大，责任越大。"}, {"start_sec": 482.915, "type": "text", "speaker_id": "jeremy", "section_id": "s3", "zh": "它是一门非常强大的语言，但也很难实现，用起来可能更难，有很多陷阱和边界情况。所以它是一个更沉重、更复杂、更困难的框架。"}, {"start_sec": 498.265, "type": "text", "speaker_id": "jeremy", "section_id": "s3", "zh": "莱昂纳多刚开始这个项目时追求的是简单，一个非常简单的形式化基础。所以他需要被说服，相信这个取舍是值得的。"}, {"start_sec": 509.145, "type": "text", "speaker_id": "jeremy", "section_id": "s3", "zh": "我想最后他转变了。现在他是依值类型论最大的支持者之一。没过多久，他就说这东西真的很美。所以他认识到了它的好处。"}, {"start_sec": 520.697, "type": "ad_omitted", "ad_brand": "GiveDirectly", "section_id": "s4"}, {"start_sec": 560.417, "type": "text", "speaker_id": "host", "section_id": "s4", "zh": "托马斯·黑尔斯（Thomas Hales）把论文投给《数学年刊》（Annals of Mathematics）时，他们一度说自己有99%的把握认为这确实是一个证明。"}, {"start_sec": 576.874, "type": "text", "speaker_id": "jeremy", "section_id": "s4", "zh": "是的。汤姆（Tom，即托马斯·黑尔斯）就在峡谷对面的匹兹堡大学（University of Pittsburgh）。大约一年前他刚退休。汤姆也是我的好朋友之一，同时也是我的偶像之一。开普勒猜想（Kepler conjecture）的故事非常了不起。这是一个有350年历史的问题。"}, {"start_sec": 590.369, "type": "text", "speaker_id": "jeremy", "section_id": "s4", "zh": "他在1998年宣布证明了这个定理。这个证明非常了不起，按常规标准，它本身就是一项相当大的数学工程：大约300页的纸笔论证和证明。"}, {"start_sec": 607.114, "type": "text", "speaker_id": "jeremy", "section_id": "s4", "zh": "但这个证明的思路是把问题归结为大量的计算，而且是多种不同的计算，然后他还得写计算机代码，运行计算机检查。"}, {"start_sec": 617.489, "type": "text", "speaker_id": "jeremy", "section_id": "s4", "zh": "所以它的特别之处，一是证明本身非常复杂、非常困难，二是它大量使用了计算。有意思的是，审稿人觉得自己有把握认可纸笔证明，也就是那些数学论证，但他们无法认可其中的计算。"}, {"start_sec": 635.624, "type": "text", "speaker_id": "jeremy", "section_id": "s4", "zh": "因为那意味着要读计算机代码，并确信这些代码确实做了它应该做的事。而数学家没有这方面的训练和背景。"}, {"start_sec": 644.889, "type": "text", "speaker_id": "jeremy", "section_id": "s4", "zh": "所以差一点就成了。这个结果差点就发表在《数学年刊》上，还要附一句免责声明，说：我们没能检查这部分，所以我们会把这个结果当作一个实验结果。"}, {"start_sec": 655.974, "type": "text", "speaker_id": "jeremy", "section_id": "s4", "zh": "如果其他人重复了这个实验，那就会是更多的证据。汤姆对此非常愤怒。而且他是一个无所畏惧的人。"}, {"start_sec": 667.734, "type": "text", "speaker_id": "jeremy", "section_id": "s4", "zh": "他没有任何形式化方法或形式化验证的背景，却自己去学了证明助手，说：好，我要来验证它。后来这成了一个项目——我忘了具体多少年，大概是一个持续十四年、有很多人参与的项目。但他做到了。"}, {"start_sec": 688.044, "type": "text", "speaker_id": "jeremy", "section_id": "s4", "zh": "所以，那是形式化验证的一个里程碑。这是这些技术、这些方法第一次真正被用来验证一个人们曾提出严重怀疑的定理。人们说：我们觉得它是对的，但不确定，我们没能检查那些计算。而这项工作彻底打消了这些疑虑。"}, {"start_sec": 710.676, "type": "text", "speaker_id": "host", "section_id": "s5", "zh": "我们什么时候能信任一个证明？当Lean显示「证毕」（QED）的时候，我们什么时候能信任它？"}, {"start_sec": 725.796, "type": "text", "speaker_id": "jeremy", "section_id": "s5", "zh": "形式化验证是一个非常高的正确性标准。通常，数学家写下一个证明，有人会读它，然后发给同事。同事会检查，学生也会看。所以随着时间推移，人们会阅读它、检查细节。但计算机带来的审查程度，要高出好几个数量级。"}, {"start_sec": 737.281, "type": "text", "speaker_id": "jeremy", "section_id": "s5", "zh": "它真的不给任何含糊其辞的空间。它要求你检查每一种情况。你声称二加二等于四，计算机就会要求你给出理由。所以，真的是每一步都有依据。不过还有一个顾虑，就是证明助手本身和它的框架是否正确。这个系统已经发展出一些方法，能达到非常非常高的确定性。"}, {"start_sec": 763.691, "type": "text", "speaker_id": "jeremy", "section_id": "s5", "zh": "但它并不完美。你可能听说过几周前Lean出现的那个可靠性漏洞（soundness bug）。迄今为止写出来的每一个证明助手都出现过可靠性问题。我不知道有哪个没有在某个阶段出过可靠性漏洞。它们写得非常仔细，但是——"}, {"start_sec": 783.026, "type": "text", "speaker_id": "jeremy", "section_id": "s5", "zh": "它们是复杂的软件。所以应对的方法是：不管软件多复杂，都让程序中一个非常小的部分——叫作内核（kernel），或者可信计算基（trusted computing base）——专门只负责检查正确性。"}, {"start_sec": 798.631, "type": "text", "speaker_id": "jeremy", "section_id": "s5", "zh": "用户界面、解析、让你写证明、补全信息这些部分要复杂得多，但你会尽量写出一个非常小、写得很仔细的代码模块，只负责对照公理系统的规则来检查正确性。所以那是你必须信任的部分，而要把它做到完美很难。值得一提的是，Lean的前三个版本都没有发现任何可靠性漏洞。"}, {"start_sec": 824.528, "type": "text", "speaker_id": "jeremy", "section_id": "s5", "zh": "到了Lean 4，有几个是在预发布阶段、还在开发时发现的，很快就修复了。后来我记得还有一个是一路上发现的，同样很快修复了。"}, {"start_sec": 834.713, "type": "text", "speaker_id": "jeremy", "section_id": "s5", "zh": "这一次值得注意，首先是因为它是AI发现的，而且出乎意料，相当隐蔽。另一个值得注意的地方是：防范这类漏洞的一种方法，是拥有多个内核。你可以让不同的人各自独立写出不同的内核来做检查。当时有两个Lean内核，而令人惊讶的是，AI找到了一种方法，同时骗过了这两个内核。"}, {"start_sec": 865.013, "type": "text", "speaker_id": "jeremy", "section_id": "s5", "zh": "不过，这个漏洞被发现了，很快得到了检查。有一些工作一直在进行，而且还会继续进行，就是对这种可靠性做形式化验证。现在也有多个内核。受这件事的推动，Lean专项研究组织（Lean Focused Research Organization）一直在引入各种AI工具，寻找漏洞和攻击手段等等。所以我觉得他们应对得很好。"}, {"start_sec": 889.963, "type": "text", "speaker_id": "jeremy", "section_id": "s5", "zh": "实际上，这个漏洞在实践中并没有造成任何问题。有一点要记住：关于证明助手的用途，有两种思考方式。一种是合作式使用，一种是对抗式使用。当一个数学家想知道某个定理是否正确，他坐在证明助手前，让它检查，你是在和它合作，请它帮你检查错误。"}, {"start_sec": 914.983, "type": "text", "speaker_id": "jeremy", "section_id": "s5", "zh": "你不是想黑它，也不是想骗它。所以在这种用法下，当你得到一个验证结果时，它已经接近任何人能指望的绝对确定性了。但如果你接着悬赏说：看，谁解决这个问题，我就给他一百万美元。那你就真的要更担心黑客之类的了。"}, {"start_sec": 937.008, "type": "text", "speaker_id": "jeremy", "section_id": "s5", "zh": "所以更令人担忧的是对抗式的用法。而有意思的是，现在AI在到处「钻空子」。这就像AI的奖励作弊（reward hacking）。你让它做一件事，它就会想办法做到。所以现在你面对这类攻击的风险要大得多。不过，我认为这些是可以控制的，而且我认为这个专项研究组织正在应对这个挑战。"}, {"start_sec": 958.428, "type": "text", "speaker_id": "host", "section_id": "s5", "zh": "我跟莱昂纳多说过：这是不是意味着我们需要私有的、AI无法攻破的内核？"}, {"start_sec": 972.113, "type": "text", "speaker_id": "jeremy", "section_id": "s5", "zh": "莱昂纳多说：不，那违背我的理念。我是开源派，一切都应该公开。他说我们应该有更多公开的内核。"}, {"start_sec": 972.113, "type": "text", "speaker_id": "host", "section_id": "s5", "zh": "但我觉得现在AI越来越强，如果内核是公开的，它会不会把所有内核都攻破？"}, {"start_sec": 986.038, "type": "text", "speaker_id": "jeremy", "section_id": "s5", "zh": "这是一场军备竞赛。AI越来越擅长攻破系统，人们也越来越擅长加入防护措施。我确实认为，形式化方法社区——我过去常把它形容为一种「娱乐性的偏执」（recreational paranoia）——因为这一行的本质，就是去想每一种可能的攻击、每一件可能出错的事。"}, {"start_sec": 1008.348, "type": "text", "speaker_id": "jeremy", "section_id": "s5", "zh": "我听过有人在讨论形式化验证时，做粗略的估算，判断这样一种可能性：如果外太空来的光子击中你的计算，会发生什么，会不会骗过你。有人尝试把验证一直做到硬件层面，甚至考虑到操作系统出错的情况。所以整个行业的根基，就是思考攻击和可能出错的地方，并想出巧妙的防御办法。"}, {"start_sec": 1036.318, "type": "text", "speaker_id": "jeremy", "section_id": "s5", "zh": "我对这个行业有信心。"}, {"start_sec": 1036.318, "type": "text", "speaker_id": "host", "section_id": "s6", "zh": "你写过，我们对证明正确性的信心，并不是通过形式化检查获得的，而是通过理解它们获得的。那我们为什么还需要Lean呢？"}, {"start_sec": 1049.473, "type": "text", "speaker_id": "jeremy", "section_id": "s6", "zh": "好问题。那出自我写的一篇关于数学理解的文章。我想解释的是，至少在Lean和形式化检查出现之前，数学家——值得注意的是，我们知道人是会犯错的。"}, {"start_sec": 1069.083, "type": "text", "speaker_id": "jeremy", "section_id": "s6", "zh": "我们在数学证明中一直会犯错，有大错，也有小错。文献中的大多数错误——数学家会区分小的错误、表述不当这类可以修正的错误，和实质性的错误。文献中实质性的错误其实非常少。有大量的表述不当、小漏洞和小错误。但值得注意的是，即使在形式化证明检查出现之前，数学也一直运转得相当好。"}, {"start_sec": 1098.443, "type": "text", "speaker_id": "jeremy", "section_id": "s6", "zh": "我们有两千年的证明历史。即使在二十世纪，也有大量期刊论文、大量非常复杂的证明。"}, {"start_sec": 1108.708, "type": "text", "speaker_id": "jeremy", "section_id": "s6", "zh": "所以那是一篇哲学论文。我想弄明白的是：要把每一个细节都弄对是那么难、那么复杂，数学究竟是怎么做到的？我认为答案是，正如你说的，并不是那样。数学家证明某件事的时候，他有某种高层次的理解，而不只是「我把每条规则都写下来，然后检查了一遍」。"}, {"start_sec": 1134.898, "type": "text", "speaker_id": "jeremy", "section_id": "s6", "zh": "所以那篇文章的重点，是弄清楚我们到底是通过什么机制做出可靠判断的。话虽如此，这个过程是会出错的，而我把形式化验证看作是用非常精确的、逐条规则的检查，来补充这种理解。"}, {"start_sec": 1150.128, "type": "text", "speaker_id": "host", "section_id": "s6", "zh": "机器检查的证明，在多大程度上算是一种理解？"}, {"start_sec": 1162.902, "type": "text", "speaker_id": "jeremy", "section_id": "s6", "zh": "大多数数学家会告诉你——而且我认为他们说得对——它不是，或者说它肯定不能穷尽理解。你可以说你已经逐行检查了一个证明的每一步推理，并确认每一步推理都正确。但数学家常说：没错，我读了这个证明，我相信它是对的，但我真的不理解它，我真的不明白到底发生了什么。"}, {"start_sec": 1189.832, "type": "text", "speaker_id": "jeremy", "section_id": "s6", "zh": "所以作为一名哲学家，在我的整个职业生涯中，我一直想弄清楚这种理解究竟是什么，以及它在「检查并知道结果正确」之外还意味着什么。我认为很大程度上是因为，作为数学家，我们是讲实用的。你读一个定理的证明，但我们总在想：好，下一个我们要怎么做？"}, {"start_sec": 1199.727, "type": "text", "speaker_id": "jeremy", "section_id": "s6", "zh": "你想要的不只是知道某件事是正确的，你还想要那些技能和能力，那种思考其他问题的框架。所以你读论文时，总是在寻找那些技巧、那些方法，这种更深层次的理解，它告诉你如何在这些复杂的情境中找到方向。"}, {"start_sec": 1220.442, "type": "text", "speaker_id": "jeremy", "section_id": "s6", "zh": "所以，数学的一部分是检查细节、把每个细节都弄对。但数学更大、更有趣的部分，是发现、提出正确的问题、探索，以及建立起一套概念框架，让你知道该找什么，也知道怎样去找。"}, {"start_sec": 1245.542, "type": "text", "speaker_id": "jeremy", "section_id": "s6", "zh": "有意思的是，在形式化验证的早期，做这件事的更多是计算机科学家而不是数学家，但即使是在形式化验证数学的计算机科学家那里——他们的说法是：我们要用它来检查每一个细节，确保没有错误。有趣的是，这从来没有在数学界获得认可，因为数学家知道文献里有错误，但他们在这方面做得相当好——他们围绕审稿、检查证明形成了一套文化。"}, {"start_sec": 1277.157, "type": "text", "speaker_id": "jeremy", "section_id": "s6", "zh": "他们真正更感兴趣的是发现和理解。我想大约在2017年，它真正流行起来的时候，我开始意识到，对数学家来说，卖点不只是检查细节，而是形式化方法能给理解带来什么。"}, {"start_sec": 1294.002, "type": "text", "speaker_id": "jeremy", "section_id": "s6", "zh": "那就是建立这些大型知识库，思考如何组织知识、把各个部分拼在一起。它给了你与他人合作、把各个部分拼起来的新方式。它给了你搜索和组织知识的新方法，也给了你使用自动化的新方法。所以我认为，真正让这项技术流行起来的，是把数学数字化、把它形式化地表示出来之后，给数学带来的、检查正确性之外的所有其他东西。"}, {"start_sec": 1324.677, "type": "text", "speaker_id": "jeremy", "section_id": "s6", "zh": "而直到现在AI登上舞台，检查正确性才又被推到了显要位置，因为AI在到处钻研、构建这些复杂的证明，我们需要知道它们是否正确。但我认为，它很大的吸引力，恰恰在于它除此之外还能为数学贡献什么。"}, {"start_sec": 1338.542, "type": "text", "speaker_id": "host", "section_id": "s7", "zh": "很有意思，因为我有一个理论：深刻的理解对创造力和提出正确的问题非常重要。你大体上同意吗？是否存在某种更优越的理解？"}, {"start_sec": 1363.449, "type": "text", "speaker_id": "jeremy", "section_id": "s7", "zh": "上周我在韩国参加了一个「AI for Math」会议，一个研讨会。我的同事马修·巴拉德（Matthew Ballard）做了一个很精彩的报告，试图评估AI擅长什么、不擅长什么。他的刻画是这样的——我们已经看到了很多，比如OpenAI最近在一些开放问题上取得的结果。"}, {"start_sec": 1379.874, "type": "text", "speaker_id": "jeremy", "section_id": "s7", "zh": "刻画AI目前擅长什么的一种方式是：首先，它对文献有穷尽式的了解，它什么都知道。另一点是，它不知疲倦。你让它去做一件事，它就会一直做下去、做下去、做下去。所以如果一个问题可以用文献里已有的某些技巧解决，只要多尝试很多很多东西，AI在这方面就会非常擅长。"}, {"start_sec": 1410.389, "type": "text", "speaker_id": "jeremy", "section_id": "s7", "zh": "它会找到那些东西，找到需要的东西，去尝试，尝试很多很多东西，找到可行的办法。马特（Matt，即马修·巴拉德）是这样刻画的：他区分了「格罗滕迪克式」（Grothendieck-like）的证明——格罗滕迪克（Grothendieck）是一位有远见的数学家，他发展出新的概念方法，推动了数学前进，使一些问题得以解决。他引入了全新的技术。另一类是「百战天龙式」（MacGyver-like）的问题。"}, {"start_sec": 1434.974, "type": "text", "speaker_id": "jeremy", "section_id": "s7", "zh": "百战天龙——我不知道你熟不熟悉这部美国电视剧。"}, {"start_sec": 1434.974, "type": "text", "speaker_id": "host", "section_id": "s7", "zh": "你可能得给我们解释一下。"}, {"start_sec": 1447.544, "type": "text", "speaker_id": "jeremy", "section_id": "s7", "zh": "百战天龙（MacGyver）是个聪明人，有科学知识。他就是那种会被关进扫帚间的人，他被锁在扫帚间里，却能用周围现成的东西拼拼凑凑，弄出一个喷火器，在门上烧出一个洞。所以他有这样一种本事：拿手头现有的东西，东拼西凑，想办法让它们管用。这个类比的意思是，AI非常擅长这一点。"}, {"start_sec": 1474.364, "type": "text", "speaker_id": "jeremy", "section_id": "s7", "zh": "所以，如果一个问题可以用现有技术解决，只要付出足够的努力，它就能找到那些技术。问题在于，一开始面对一个数学问题时，很难判断——这是那一类问题，还是真的需要新想法？所以我认为，AI能否做出那种创造性的工作、解决那些真正需要某种实质性新想法的问题，还是它只会在「把现有部分拼在一起」这个方向上不断进步，这仍然是一个开放问题。"}, {"start_sec": 1504.704, "type": "text", "speaker_id": "host", "section_id": "s7", "zh": "如果我理解得对，你现在正在发展一个理论：我们应该根据能力或本领来判断理解程度，或者说能力水平，而不是用某种结构化的方式。能给我们讲讲吗？"}, {"start_sec": 1536.674, "type": "text", "speaker_id": "jeremy", "section_id": "s7", "zh": "作为一名数学哲学家，我一直在问这些关于数学理解的问题。我说数学理解时，其实是想理解文献中的一些判断，而这些判断实际上指向更实际的讨论。比如在数学中，我们经常谈论数学上的重要性：招聘的时候，评价成果的时候，决定是否接受一篇论文发表在知名期刊上的时候，我们都会问：这真的增进了我们的理解吗？"}, {"start_sec": 1550.389, "type": "text", "speaker_id": "jeremy", "section_id": "s7", "zh": "所以我们会根据理解来评价人。教数学的时候，我们会问：哪些教学干预能促进学生的理解？设计计算机系统的时候，我们也会口语化地说：计算机理解这个吗，还是不理解？"}, {"start_sec": 1565.124, "type": "text", "speaker_id": "jeremy", "section_id": "s7", "zh": "所以我们用很多非正式的方式使用「理解」这个词，却是为了做严谨的科学工作。作为哲学家，我感兴趣的是把它规范化。我们经常谈论理解，但我们并不擅长，也不够精确。所以我是在想办法弄清楚，我们谈论理解时到底在说什么。正是在这里，我一直主张：通常我们谈论理解时，谈的是推理的能力（capacities）。"}, {"start_sec": 1597.514, "type": "text", "speaker_id": "jeremy", "section_id": "s7", "zh": "如果我告诉你某人理解了某件事，你问「什么意思」，我的回答会是告诉你那个人能做什么，描述他能完成哪些任务、有哪些技能、具备哪些东西。所以我的主张是：如果我们真的想要一个更严谨的、关于理解的科学理论，大体上我们应该使用的语言，是关于推理的能力、本领的语言。"}, {"start_sec": 1621.034, "type": "text", "speaker_id": "host", "section_id": "s7", "zh": "那么，人类在这一切中扮演什么角色？莱昂纳多跟我说，AI正在这场游戏里迅速击败所有人类——他说的这场游戏是指Lean。那它学会数学了吗？或者说，它到底在学什么？"}, {"start_sec": 1647.824, "type": "text", "speaker_id": "jeremy", "section_id": "s7", "zh": "谈到AI，首先，我认为把我们和AI看成竞争关系并没有帮助。比如它是不是比我们强，我们是不是比它强，或者我们能做什么它不能做的事。它是一项技术。它是我们设计出来的技术，我们为了某些目的设计它。"}, {"start_sec": 1656.149, "type": "text", "speaker_id": "jeremy", "section_id": "s7", "zh": "我们开车的时候，不会说：它跑得快吗？我们打电话的时候，不会说：它能传得比我们远。它只是——我们设计了一项技术来做某件事。所以唯一的问题是：我们应该怎样使用它？我们想怎样使用它？从根本上说，我认为数学对我们的价值在于，它给了我们思考、推理和在世界中行动的方式，帮助我们理解自己的经验，进行审慎思考，既包括内心的推理，也包括与他人一起推理。"}, {"start_sec": 1687.979, "type": "text", "speaker_id": "jeremy", "section_id": "s7", "zh": "当我们与他人交流、争论、辩论，一起做决定、沟通时，数学语言是其中重要的一部分：追求精确、使用数字、把事情量化、明确我们的假设等等。"}, {"start_sec": 1702.354, "type": "text", "speaker_id": "host", "section_id": "s8", "zh": "形式化之后，你到底多知道了什么？"}, {"start_sec": 1728.066, "type": "text", "speaker_id": "jeremy", "section_id": "s8", "zh": "当你回头看一块你以为自己已经理解的数学，但现在你必须把它形式化地表示出来，用计算机能理解、能检查每个细节的方式表示出来，你会发现自己在如何表示概念、如何把它们组合起来方面变得非常高效，尤其是当你在建一个有很多活动部件、需要它们相互配合的知识库时。"}, {"start_sec": 1742.391, "type": "text", "speaker_id": "jeremy", "section_id": "s8", "zh": "你会开始用计算机科学家所说的API来思考它们。你有信息，你会封装一些东西、暴露一些东西，考虑哪些信息是公开给其他使用者的，哪些是内部的。所以我认为，数学家发现用这种软件工程的方式来思考数学很有用：有哪些模块？有哪些部分？它们如何相互作用？接口是什么？我认为他们发现，这给了他们一种回头从新的、有趣的角度理解数学的方式。"}, {"start_sec": 1764.291, "type": "text", "speaker_id": "jeremy", "section_id": "s8", "zh": "所以这其实就是在探索数学的结构，以及各个部分是如何组合在一起的。我们在非常非常精确的规则之上，建立起了这些非常复杂的大厦，而理解如何从底层那些非常简单的规则达到那样的复杂程度，真的很了不起。"}, {"start_sec": 1783.296, "type": "text", "speaker_id": "host", "section_id": "s8", "zh": "还有一个有趣的张力。以前，比如说在物理学中，我们会提出相当卡通化的理想化模型，来表示外面世界里难以想象的复杂性。形式化会不会把这种关系倒过来？也就是说，非形式化的证明像是简单的草图，而形式化的对象本身倒像一只「意大利面怪物」（spaghetti monster）？"}, {"start_sec": 1806.611, "type": "text", "speaker_id": "jeremy", "section_id": "s8", "zh": "我认为是这样。我们关心的是那张简单的草图，那个吸引我们、把我们带进去的故事；而完整的形式化证明——如果你让Lean做，它有一种模式，你可以说「把所有东西都给我看」，然后打印出形式化证明，那就是成千上万个符号不停地滚动过去，完全无法理解，也毫无意思。"}, {"start_sec": 1827.336, "type": "text", "speaker_id": "jeremy", "section_id": "s8", "zh": "类似地，我认为物理学中也在发生一件有意思的事。物理模型——物理学家会试着用方程为世界建模，比如F，也就是力等于质量乘以加速度。模型会变得越来越复杂，但它们仍然是物理学家能写下来、盯着看、思考的东西。"}, {"start_sec": 1847.446, "type": "text", "speaker_id": "jeremy", "section_id": "s8", "zh": "我想现在有了AI，我们能够用模型去构建越来越复杂的模型，那些我们无法思考、无法一次性装进脑子里的模型。所以我认为，在物理学和科学中，我们会开始看到一些新的互动方式：AI帮助构建越来越复杂的模型，而我们会与AI互动，去理解这些模型、思考它们，弄清楚发生了什么。"}, {"start_sec": 1876.25, "type": "text", "speaker_id": "host", "section_id": "s9", "zh": "我们几乎可以把「符号系统与神经网络」的对立，对应到亚里士多德与柏拉图的争论上。而且毫无疑问，你说过最近亚里士多德占了上风。能多讲讲吗？"}, {"start_sec": 1901.68, "type": "text", "speaker_id": "jeremy", "section_id": "s9", "zh": "那篇文章的结论是：我们两者都需要，而两者结合在一起威力巨大。我喜欢提醒人们，AI有这两种传统：一种是符号式的、老派的AI（good old-fashioned AI），另一种是神经式的、机器学习的那一边。在我看来，两者的长处是完全互补的。符号式的、遵循规则的、基于逻辑的系统，其特点是你确切知道系统在做什么。你得到的是可以独立检查的产物。"}, {"start_sec": 1924.47, "type": "text", "speaker_id": "jeremy", "section_id": "s9", "zh": "所以它们是基于逻辑的、基于规则的，你确切知道发生了什么。问题在于，当你让一个系统去搜索这样的对象时，它很快就会迷路。它是只见树木，不见森林。它非常擅长了解树木、把树木排列好——如果它们都排得整整齐齐的话——但它看不到整片森林。"}, {"start_sec": 1945.955, "type": "text", "speaker_id": "jeremy", "section_id": "s9", "zh": "机器学习系统擅长综合大量数据。你是从五千英尺的高空看森林，得到一幅宏大的地貌图景，但它们不擅长把细节弄对，而且你不知道它们在做什么。你不知道那些答案是什么意思。而了不起的是，当你把这两种技术结合起来，就能兼得两者之长。所以，当你用AI系统来引导符号系统，让它给你生成可以用来验证正确性、可以查询、探查和互动的符号产物时，你确实是兼得两者之长。你既得到了机器学习、数据收集和随时间学习带来的洞察，也得到了符号方法擅长的精确性。"}, {"start_sec": 1983.23, "type": "text", "speaker_id": "host", "section_id": "s9", "zh": "你举过一个很漂亮的例子。你说，数学的超能力是把规则和解释分开。两滴水加两滴水会合成一个水坑，但二加二等于四。这依然成立。这是不是大语言模型（LLM）可能缺少的东西？这是不是一个说明符号不可或缺的论据？"}, {"start_sec": 2018.526, "type": "text", "speaker_id": "jeremy", "section_id": "s9", "zh": "我认为数学源于经验，源于关于计数之类的问题。但你可以举出很多「一加一等于二」的反例。一只兔子加一只兔子，把它们放在一起，你会得到很多兔子。遇到这种情况，你会说：那不是我的意思。一件东西要成为数学的一部分——它源于问题和经验，但只有当你把关于这些对象的推理规则分离出来时，它才成为数学的一部分。然后问题就变成：好——这一块数学适用于这个物理情境吗？你把顺序倒过来。你把数学放在前面，说：我们要把这个固定下来。我们要把概念固定下来，把规则固定下来，然后再问它与我们的经验有什么关系。"}, {"start_sec": 2057.861, "type": "text", "speaker_id": "jeremy", "section_id": "s9", "zh": "大语言模型非常强大，但我不认为它们是进行数学推理最有效率的方式。我认为符号化——这就像，你可以想象训练一个大语言模型，让它通过口述来做大数乘法：四千九百二十，进位七，这个放到这里等等。你大概可以训练大语言模型用这种方式推理。但那很傻。我们有计算器，能做得好得多、高效得多。类似地，我认为大语言模型已经擅长数学推理的某些方面，因为有一份记录可以让它们学习，比如文献等等。但我确实认为，即使是大语言模型现在在做的一些事情，也可以通过与符号方法结合，让它变得更高效。"}, {"start_sec": 2104.36, "type": "text", "speaker_id": "host", "section_id": "s9", "zh": "是的。这让我想起福多（Fodor）和佩利希恩（Pylyshyn）大约在1988年对联结主义（connectionism）提出的那个著名批评。我想知道你怎么看，因为很多人被联结主义「洗脑」得太深，认为我们根本不需要任何显式的符号。或者，也许这些系统会出现某种涌现出来的符号处理，比如用于工具使用之类的。你认为这种能力可能会自己出现，还是我们始终需要显式地去做？"}, {"start_sec": 2152.995, "type": "text", "speaker_id": "jeremy", "section_id": "s9", "zh": "哦，我明白了。符号化的某些方面也许会从这些系统中涌现出来，但我认为我们需要弄清楚如何设计架构。神经网络、神经推理的所有进步，都来自思考那些能够支撑我们想让它们做的事情的表示和架构。所以，具体选择什么样的符号化方式，也许可以希望它从数据中、借助机器学习涌现出来。但要设计出能有效做到这一点的系统，我认为我们需要思考架构，确保这种符号化被内建到系统的基本运作之中。"}, {"start_sec": 2187.781, "type": "text", "speaker_id": "host", "section_id": "s9", "zh": "你认为大脑是符号式的吗？"}, {"start_sec": 2207.131, "type": "text", "speaker_id": "jeremy", "section_id": "s9", "zh": "确实，我们的某些行为，最好的解释就是我们拥有的这些符号表示。尽管它们不知怎的是从我们大脑这个神经网络中涌现出来的。但这些结构就是在那里，而且无论是通过演化还是其他什么方式，它们都涌现了出来。但有一件很了不起的事：如果你回去读图灵（Turing）关于AI和图灵测试的原始论文，最后一段对我来说非常了不起，因为他在那里谈到：我们接下来该怎么走？"}, {"start_sec": 2228.745, "type": "text", "speaker_id": "jeremy", "section_id": "s9", "zh": "他大概是这样说的：一种方法是，我们可以想象从语言开始，或者给计算机大量数据，让它去学习。但另一方面，我们也可以从像国际象棋这样规则非常明确的游戏开始，让它学会按规则来。对我来说，这就是图灵。在那么早的阶段，他就预见到了符号传统和学习传统，这两种不同的路径。"}, {"start_sec": 2253.825, "type": "text", "speaker_id": "jeremy", "section_id": "s9", "zh": "而且，对图灵来说，数学是智能行为的典型例子之一。所以我愿意想象，如果图灵今天还在，他会说：看——好，我们已经真正搞定了符号这一边，我们有会下国际象棋和围棋的计算机；我们也搞定了机器学习这一边，它能处理语言等等。现在，数学就是战场，是有趣的事情正在发生的地方。我愿意认为图灵会同意，关键在于把两者结合起来。数学有经验、直觉、大想法的一面，也有非常依赖规则的一面。所以我认为数学真的就是那个原点，一切都在这里汇合。"}, {"start_sec": 2290.585, "type": "text", "speaker_id": "host", "section_id": "s10", "zh": "我想有这么一个例子：市长让ChatGPT设计一座桥。你说过，审慎思考（deliberation）基本上是唯一一件我们不应该外包的事。能解释一下你的意思和原因吗？"}, {"start_sec": 2317.476, "type": "text", "speaker_id": "jeremy", "section_id": "s10", "zh": "有这样一种模型。问题是：既然AI能做这么多事，为什么我们——数学家必须回答——为什么我们还需要数学？有一种模型是：我们提问的时候，我们想要……比如我们说「建一座桥」，那么这个模型——我们需要图纸。我们想知道尺寸、规格、该买什么材料。给我施工用的图纸。所以这里的输出是数学性的。输入那边也是一样。"}, {"start_sec": 2339.876, "type": "text", "speaker_id": "jeremy", "section_id": "s10", "zh": "我们想告诉ChatGPT，我们想花多少钱、桥应该用多久、交通量有多大。所以我们希望在提问时语言是精确的。然后我们希望得到可以据此行动的答案。所以一种图景是我们在输入端需要数学，另一种是我们在输出端需要数学。我认为这是一个完全合理的论据，说明为什么我们在向AI提问时需要数学。"}, {"start_sec": 2366.226, "type": "text", "speaker_id": "jeremy", "section_id": "s10", "zh": "但正如我在那篇文章里说的，我认为这还不够。在那个例子里，我指出：如果你要建一座桥，有很多问题是你会想问的。我们应该把它建在上游还是下游？污染影响是什么？我们要不要让行人通行？城镇会怎样发展？美学价值是什么？"}, {"start_sec": 2386.511, "type": "text", "speaker_id": "jeremy", "section_id": "s10", "zh": "有很多事情是市议会会想要审慎考虑和讨论的。而你想这样做的方式，是提出问题、得到答案、思考它们、再提出更多问题。你想要思考、推理、审慎考虑。要做到这一点，我们当然想使用AI，因为它很强大。它能给我们答案，能帮我们查资料，能替我们推理。"}, {"start_sec": 2407.241, "type": "text", "speaker_id": "jeremy", "section_id": "s10", "zh": "它能给我们大量信息。但我们希望以一种我们能理解、能思考、进而能提出进一步问题的方式得到答案。我们想成为这个过程的一部分。正如我在文章里说的，这不只是用数学来提出问题，好让我们得到想要的东西。在生活中，我们并不知道自己想要什么，而我们弄清楚自己想要什么的方式，就是推理和审慎思考。所以，我们希望与这样的AI系统互动：它们帮助我们弄清楚自己想要什么，同时也帮助我们学会如何得到它。"}, {"start_sec": 2444.221, "type": "text", "speaker_id": "host", "section_id": "s10", "zh": "不过，这里面是不是隐含了什么？我不知道这是不是人类的沙文主义之类的——我们的目标有什么特别之处吗？"}, {"start_sec": 2456.381, "type": "text", "speaker_id": "jeremy", "section_id": "s10", "zh": "让我们的目标变得特别的，是它们是我们的。它们是目标。你和我正在进行这场对话。而这场对话是在问：我们该怎么办？我们该怎样看待AI，怎样回应AI？我们该拿AI做什么？我很乐意让AI在旁边自己讨论它的目标是什么、它应该努力做什么。"}, {"start_sec": 2469.246, "type": "text", "speaker_id": "jeremy", "section_id": "s10", "zh": "那我不感兴趣。你告诉我角落里有台服务器，它在做它做的事、证明定理等等。所以，如果说这是人类中心主义，那也只是因为——我们就是人类。所以我认为，我们就应该处在这场辩论的中心，因为进行这场辩论的是我们。既然这是我们的辩论，我们就不可避免地会让它围绕我们想要什么来展开。"}, {"start_sec": 2498.611, "type": "text", "speaker_id": "host", "section_id": "s10", "zh": "当你看到一些GPT写的垃圾内容之类的东西，它之所以是垃圾、你之所以不在乎，我想第一个原因是它不是有意为之的，背后没有意图。"}, {"start_sec": 2508.598, "type": "text", "speaker_id": "jeremy", "section_id": "s10", "zh": "是的。其实是因为，只有当我们与它互动时，我们才会在乎它。你提到了Gauss对高维球体堆积（sphere packing）的形式化。它完成了八维的项目，然后也做了24维的版本，后者是在前者基础上建立的。"}, {"start_sec": 2523.733, "type": "text", "speaker_id": "jeremy", "section_id": "s10", "zh": "八维球体堆积项目的作者们现在正在完成那个形式化，他们在使用Gauss生成的材料，但会清理它，然后也写他们自己的东西。因为他们关心这个结果，所以他们也在把它一点点弄明白。但据我所知，那个24维的版本，从来没有人看过，从来没有人与它互动过，将来也不会有人这样做。"}, {"start_sec": 2553.923, "type": "text", "speaker_id": "jeremy", "section_id": "s10", "zh": "这就像森林里倒下的那棵树。AI把它做出来了，能做出来是一项成就，而且它经过了Lean认证、被确认为正确，这是一项不错的成就。但它没有为任何人做任何事。所以，我们只在乎从AI那里得到的产物，是因为我们在乎、因为我们会与它们互动，并且能用它们做些事情。"}, {"start_sec": 2575.813, "type": "text", "speaker_id": "host", "section_id": "s11", "zh": "我想知道，你现在会对你的学生说些什么？因为现在一定有很多不确定性。我想你说过，读数学学位就是学习成为这个过程的一部分。是这样吗？"}, {"start_sec": 2590.998, "type": "text", "speaker_id": "jeremy", "section_id": "s11", "zh": "现在数学界确实对AI以及它会怎样影响这个行业有很多焦虑。看看我交谈过的人、交谈过的数学家，他们的反应从非常乐观——「嘿，这太棒了，我在用ChatGPT，它帮我证明定理，我喜欢这个，这就是未来」——到非常焦虑和不安：「难道数学以后就要变成这样吗？我们就一直去问ChatGPT吗？」各种反应都有，分布很广，真的是五花八门。"}, {"start_sec": 2617.423, "type": "text", "speaker_id": "jeremy", "section_id": "s11", "zh": "在年轻一代中你也能看到同样的情况，但我要说，在我交谈过的年轻人中，焦虑和悲观要多得多。这很难，因为过去几年，我大部分时间都在到处推广用AI和新技术来做推理，说：嘿，这对数学来说会很棒，看看它会让我们做到多少事情。但当你和那些担心自己职业前景、担心数学正在变成什么样的年轻人交谈时，这些话对他们来说几乎是一种伤害。"}, {"start_sec": 2660.408, "type": "text", "speaker_id": "jeremy", "section_id": "s11", "zh": "「别跟我说这很棒。你过得挺好的，对吧？你享受了你的职业生涯。但你给我们留下了什么？」所以我想在这里稍微谨慎一点，因为我认为所有这些焦虑都是有道理的。我乐观地相信，未来会有一些使用AI的方式，能让我们处在中心位置。"}, {"start_sec": 2686.85, "type": "text", "speaker_id": "jeremy", "section_id": "s11", "zh": "所以我真心相信，在AI时代，数学和以往一样重要，甚至更重要；我们真的需要把数学思维放在我们与AI互动方式的核心。我们需要下一代。我们绝对要依靠他们，带领我们在这个AI时代继续前进。"}, {"start_sec": 2717.404, "type": "text", "speaker_id": "host", "section_id": "s11", "zh": "凯文在你五十七岁生日那天结束了他的书。那天在西雅图有一次很长的散步。能讲讲这个故事吗？"}, {"start_sec": 2730.469, "type": "text", "speaker_id": "jeremy", "section_id": "s11", "zh": "如果你读过那本书，有一段时间，莱昂纳多对用户感到有些沮丧——其实是对所有用户，尤其是数学用户。他在做Lean 4的时候，有点抽身离开了，他需要一些距离。我偶尔给他发邮件，会得到简短的回复，但很明显他想保持一些距离。"}, {"start_sec": 2742.334, "type": "text", "speaker_id": "jeremy", "section_id": "s11", "zh": "这很难受。我想念他，因为他是我非常好的朋友，我也想念那种随时和他交流想法的状态。后来我联系了他。正如书里所写，我当时要去西雅图参加联合数学会议（Joint Mathematics Meetings），就是每年一次的美国大型数学会议。"}, {"start_sec": 2764.529, "type": "text", "speaker_id": "jeremy", "section_id": "s11", "zh": "莱昂纳多安排了一顿晚餐。当时还有其他人来城里参加会议，他决定借这个机会把Lean专项研究组织的顾问们聚在一起。所以那不是一顿生日晚餐。那其实只是把对Lean感兴趣、支持Lean的人聚在一起。但我告诉他那一周是我的生日，于是他决定让它和我的生日赶在同一天。"}, {"start_sec": 2789.989, "type": "text", "speaker_id": "jeremy", "section_id": "s11", "zh": "我真的很期待。但不是那顿晚餐，而是第二天。他从工作中抽出了一个下午，我也从会议中抽出了一个下午。我们在派克市场（Pike Place）碰面，然后就一直走啊走啊走。能再和他聊天真是太好了。我们聊了Lean，也聊了Lean以外的事情。对我们俩来说，过去这几年都非常超现实。"}, {"start_sec": 2819.874, "type": "text", "speaker_id": "jeremy", "section_id": "s11", "zh": "我们还记得Lean早期的日子。回头看这一切，几乎像做梦一样。我们走到今天这一步，真的非常超现实。"}, {"start_sec": 2830.667, "type": "text", "speaker_id": "host", "section_id": "s11", "zh": "杰里米·阿维加德，很荣幸请你来到节目，非常感谢你参加。"}, {"start_sec": 2830.667, "type": "text", "speaker_id": "jeremy", "section_id": "s11", "zh": "这是我的荣幸。谢谢，谢谢你们做这期节目。"}]}</script>
+<script>
+(function(){
+// Progressive enhancement only. Content is static HTML; every feature is isolated so one failure can't affect others.
+function safe(f){try{f()}catch(e){}}
+var doc=document,root=doc.documentElement,$=function(s){return doc.querySelector(s)},all=function(s){return Array.prototype.slice.call(doc.querySelectorAll(s))};
+function mq(q){try{return !!(window.matchMedia&&window.matchMedia(q).matches)}catch(e){return false}}
+var store={get:function(k){try{return window.localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{window.localStorage.setItem(k,v)}catch(e){}}};
+safe(function(){root.classList.add('js')});
+// theme
+safe(function(){
+ if(store.get('tp-theme')==='light')root.classList.add('light');
+ $('#theme').onclick=function(){var l=root.classList.toggle('light');store.set('tp-theme',l?'light':'dark')}});
+safe(function(){$('#spk').onchange=function(e){var v=e.target.value;
+ all('.turn').forEach(function(t){t.classList.toggle('hide',!!v&&t.getAttribute('data-spk')!==v)});all('.marker-line').forEach(function(a){a.classList.toggle('hide',!!v)})}});
+// progress, back-to-top
+safe(function(){p=$('#prog'),top=$('#top');
+ function onS(){safe(function(){var st=window.pageYOffset||root.scrollTop,mh=root.scrollHeight-window.innerHeight;p.style.width=(mh>0?st/mh*100:0)+'%';top.classList.toggle('on',st>600);})}
+ window.addEventListener('scroll',onS);onS();top.onclick=function(){try{window.scrollTo(0,0)}catch(e){}}});
+// search
+safe(function(){var M=doc.querySelector('.wrap'),marks=[],cur=-1,cnt=$('#cnt'),q=$('#q'),tm;
+ function clear(){marks.forEach(function(m){var t=doc.createTextNode(m.textContent),pa=m.parentNode;pa.replaceChild(t,m);pa.normalize()});marks=[];cur=-1}
+ function go(d){if(!marks.length)return;if(cur>=0)marks[cur].classList.remove('cur');cur=(cur+d+marks.length)%marks.length;var m=marks[cur];m.classList.add('cur');
+  try{m.scrollIntoView({block:'center'})}catch(e){m.scrollIntoView()}cnt.textContent=(cur+1)+'/'+marks.length}
+ function run(){safe(function(){clear();var s=q.value.trim();if(!s){cnt.textContent='';return}
+  var sl=s.toLowerCase(),w=doc.createTreeWalker(M,NodeFilter.SHOW_TEXT,null,false),ns=[];while(w.nextNode())ns.push(w.currentNode);
+  ns.forEach(function(n){var t=n.nodeValue,tl=t.toLowerCase(),i=tl.indexOf(sl);if(i<0)return;var fr=doc.createDocumentFragment(),j=0;
+   while(i>=0){fr.appendChild(doc.createTextNode(t.slice(j,i)));var m=doc.createElement('mark');m.textContent=t.slice(i,i+s.length);fr.appendChild(m);marks.push(m);j=i+s.length;i=tl.indexOf(sl,j)}
+   fr.appendChild(doc.createTextNode(t.slice(j)));n.parentNode.replaceChild(fr,n)});
+  cnt.textContent=marks.length?'':'无结果';go(1)})}
+ q.oninput=function(){clearTimeout(tm);tm=setTimeout(run,200)};
+ q.onkeydown=function(e){if(e.key==='Enter')go(e.shiftKey?-1:1)};$('#next').onclick=function(){go(1)};$('#prev').onclick=function(){go(-1)}});
+})();
+</script></body></html>

@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>为什么好工程师不愿去Meta｜史蒂夫·约维特森（Steve Jurvetson）谈埃隆·马斯克、AI对齐与风投</title>
+<style>
+:root{--bg:#0c0a09;--bg-card:#1c1917;--text:#f5f5f4;--text-muted:#a8a29e;--border:#292524;--link:#60a5fa;--tag-bg:#44403c;--tag-text:#d6d3d1;--hl:#854d0e;--shadow:0 1px 2px rgba(0,0,0,.35);--radius:12px;--max:760px}
+html.light{--bg:#f7f5f2;--bg-card:#fff;--text:#1c1917;--text-muted:#78716c;--border:#e7e5e4;--link:#2563eb;--tag-bg:#e7e5e4;--tag-text:#57534e;--hl:#fde68a;--shadow:0 1px 2px rgba(28,25,23,.04)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.8;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:var(--link)}
+.wrap{max-width:var(--max);margin:0 auto;padding:28px 20px 80px}
+header.hero,.card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:28px 24px 22px;box-shadow:var(--shadow);margin-bottom:22px}
+.card{padding:18px 24px}
+.eyebrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.pill{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--tag-bg);color:var(--tag-text);font-weight:500}
+.pill.accent{background:#172554;color:#93c5fd}html.light .pill.accent{background:#eff6ff;color:#2563eb}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 14px;font-weight:700}
+.sub{color:var(--text-muted);font-size:.95rem;margin:0 0 8px}
+.yt-link{word-break:break-all;text-decoration:none;border-bottom:1px solid var(--link)}
+details.meta{margin-top:16px;border-top:1px solid var(--border);padding-top:12px}
+details summary{cursor:pointer;color:var(--text-muted);font-size:.9rem;user-select:none;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▸ ";display:inline-block;transition:transform .15s}
+details[open]>summary::before{transform:rotate(90deg)}
+.meta-grid{display:grid;gap:8px;margin:12px 0 0}
+.meta-row{display:grid;grid-template-columns:88px 1fr;gap:8px;font-size:.88rem}.meta-row dt{color:var(--text-muted)}.meta-row dd{margin:0}
+.intro h3{font-size:.85rem;color:var(--text-muted);margin:14px 0 4px;font-weight:600}.intro h3:first-child{margin-top:0}.intro p{margin:0}.intro ul{margin:0;padding-left:1.2em}
+.verdict{border-left:3px solid var(--link);padding-left:12px}
+.t{color:var(--text-muted);font-variant-numeric:tabular-nums;font-weight:400;font-size:.85em;margin-right:8px}
+.legend{display:flex;flex-wrap:wrap;gap:10px 16px;margin:0 0 22px;padding:0 4px;font-size:13px;color:var(--text-muted)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.legend em{font-style:normal;font-size:11px;margin-left:4px;opacity:.7}
+main.transcript{display:flex;flex-direction:column;gap:14px}
+.turn{display:grid;grid-template-columns:116px 1fr;gap:12px;align-items:start}
+.transcript.plain .turn,.turn.plain{display:block;grid-template-columns:none}
+.transcript.plain .label,.turn.plain .label{display:none}
+.transcript.plain .content,.turn.plain .content{padding:14px 18px;border-radius:12px;background:var(--cbg,rgba(255,255,255,.04));border-left:3px solid var(--c,#3b6ea5)}
+.transcript.plain .content p{margin:0 0 .85em}.transcript.plain .content p:last-child{margin-bottom:0}
+.label{padding-top:10px}
+.badge{display:inline-block;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:8px;white-space:nowrap;max-width:112px;overflow:hidden;text-overflow:ellipsis;background:var(--cbg);color:var(--c)}
+html.light .badge{background:var(--cbgl)}
+.content{background:var(--bg-card);border:1px solid var(--border);border-left:4px solid var(--c);border-radius:var(--radius);padding:14px 18px;box-shadow:var(--shadow);min-width:0}
+.content p{margin:0 0 .85em}.content p:last-child{margin-bottom:0}
+.tag{display:inline-block;font-size:11.5px;line-height:1.4;padding:1px 7px;margin:0 2px;border-radius:6px;background:var(--tag-bg);color:var(--tag-text);font-weight:500;vertical-align:1px}
+.marker-line{text-align:center;padding:4px 0}.marker-line .tag{font-size:12px;opacity:.85}
+footer.note{margin-top:36px;padding-top:16px;border-top:1px solid var(--border);color:var(--text-muted);font-size:.85rem;text-align:center}
+#prog{position:fixed;top:0;left:0;height:3px;background:var(--link);width:0;z-index:50}
+#bar{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--border);display:none;gap:8px;align-items:center;padding:8px 16px;flex-wrap:wrap}html.js #bar{display:flex}
+#bar input,#bar select,button{font:inherit;font-size:13px;padding:4px 10px;border:1px solid var(--border);border-radius:6px;background:var(--bg-card);color:var(--text)}
+button{cursor:pointer}#bar .sp{flex:1}#cnt{font-size:12px;color:var(--text-muted)}
+mark{background:var(--hl);color:inherit;border-radius:2px}mark.cur{outline:2px solid var(--link)}
+.hide{display:none!important}
+#top{position:fixed;right:20px;bottom:24px;width:42px;height:42px;border-radius:50%;display:none}html.js #top.on{display:block}
+@media(max-width:560px){.turn{grid-template-columns:1fr;gap:6px}.label{padding-top:0}.wrap{padding:20px 12px 60px}header.hero{padding:20px 16px}}
+
+
+/* two-layer: summaries → body */
+.summaries{margin:0 0 28px}
+.sum-head{margin:0 0 14px}
+.sum-head h2{font-size:1.15rem;margin:0 0 4px;font-weight:700}
+.sum-hint{margin:0;color:var(--text-muted);font-size:.88rem}
+.sum-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:none}
+.sum-item{margin:0}
+.sum-card{display:block;text-decoration:none;color:inherit;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow);transition:border-color .15s,box-shadow .15s}
+.sum-card:hover{border-color:var(--link);box-shadow:0 0 0 1px var(--link)}
+.sum-top{display:flex;align-items:baseline;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.sum-num{flex:0 0 auto;width:1.6em;height:1.6em;border-radius:50%;background:var(--link);color:#fff;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.sum-title{font-weight:700;font-size:1.02rem;flex:1;min-width:0}
+.sum-go{font-size:12px;color:var(--link);white-space:nowrap;font-weight:500}
+.sum-body{margin:0 0 .7em;color:var(--text);font-size:.95rem;line-height:1.75}
+.sum-body:last-child{margin-bottom:0}
+.body-div{margin:28px 0 12px;padding-top:18px;border-top:1px solid var(--border)}
+.body-h{font-size:1.15rem;margin:0;font-weight:700}
+.body-sec{margin:0 0 22px;scroll-margin-top:56px}
+.body-sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 10px;flex-wrap:wrap}
+.body-sec-head h3{font-size:1.05rem;margin:0;font-weight:700}
+.back-sum{font-size:12px;color:var(--link);text-decoration:none;white-space:nowrap}
+.back-sum:hover{text-decoration:underline}
+
+/* per-speaker colors */
+.spk-0{--c:#3b6ea5;--cbg:#25313f;--cbgl:#e7eef4}
+.spk-1{--c:#c0663a;--cbg:#4a2f21;--cbgl:#f7ede7}
+.spk-x{--c:#78716c;--cbg:#36322f;--cbgl:#efeeed}
+</style></head><body>
+<div id="prog"></div>
+<div id="bar"><input id="q" type="search" placeholder="搜索全文…" size="14"><button id="prev" type="button">↑</button><button id="next" type="button">↓</button><span id="cnt"></span>
+<select id="spk"><option value="">全部发言人</option><option value="harry">哈里·斯特宾斯（Harry Stebbings）</option><option value="steve">史蒂夫·约维特森（Steve Jurvetson）</option></select><span class="sp"></span><button id="theme" type="button" title="切换明暗">🌓</button></div>
+<div class="wrap">
+<header class="hero">
+<div class="eyebrow"><span class="pill accent">20VC with Harry Stebbings</span><span class="pill">2026-12-07</span></div>
+<h1>为什么好工程师不愿去Meta｜史蒂夫·约维特森（Steve Jurvetson）谈埃隆·马斯克、AI对齐与风投</h1>
+<p class="sub">嘉宾：史蒂夫·约维特森（Steve Jurvetson） · 约 91 分钟（5435 秒）</p>
+<p class="sub">链接：<a class="yt-link" href="https://www.youtube.com/watch?v=PJl4T1vZ-nI" target="_blank" rel="noopener">https://www.youtube.com/watch?v=PJl4T1vZ-nI</a></p>
+<details class="meta"><summary>元信息 / 字幕说明</summary><dl class="meta-grid"><div class="meta-row"><dt>节目</dt><dd>20VC with Harry Stebbings</dd></div><div class="meta-row"><dt>发布时间</dt><dd>2026-12-07</dd></div><div class="meta-row"><dt>时长</dt><dd>约 91 分钟（5435 秒）</dd></div><div class="meta-row"><dt>字幕来源</dt><dd>yt-dlp-auto / auto-en-orig</dd></div><div class="meta-row"><dt>视频 ID</dt><dd>PJl4T1vZ-nI</dd></div></dl></details></header>
+<section class="card intro">
+<h3>一句话概述</h3><p>20VC的哈里·斯特宾斯请来未来创投联合创始人、SpaceX长期董事与特斯拉前董事史蒂夫·约维特森。对话从「前沿AI无法真正控制与对齐」展开：训练网络像管教青少年，过度对齐会削弱推理；Anthropic以可解释性立命却进展有限，完美对齐反而可能助长威权AI。瓶颈在能源与审批，出路指向太空/深海数据中心、地热与蕾丝光刻。史蒂夫解释为何坚持约2亿美元小基金、拒软银式毁赛道；谈英伟达可用收购与生态卡位、专用芯片同质化与Frontier自研。他从不怀疑SpaceX回收与星链，认为时间线误差远小于押错可能性；太空数据中心多头看2030成本主导，空头看地面聚变翻转邻避。OpenAI因进步斜率与领导者品格不进其幸存者短名单；Meta因Instagram儿童安全与元宇宙方向抢不到好工程师；谷歌凭执行斜率与DeepMind进前三。特斯拉视觉数据飞轮对比Waymo传感器累赘。网络安全上他更忧AI宣传撕裂社会。快问覆盖霍夫曼静修、格温·肖特威尔双人组与十年丰饶（通用疫苗、人形机器人、无界算力）。</p>
+<h3>核心要点</h3><ul><li>AI对齐不可能论：复杂训练造物内部不可理解，像管教青少年；过度RLHF/对齐会削弱推理，学习应在「如何更好训练」的过程上。Anthropic把约100人调去对齐、以可解释性立命，但进展多是「闪烁图案」；完美对齐若可行，威权人口更多，可能更可怕。</li><li>责任与监管：模型作恶应追责（类狗拴绳/父母责任），而非坐等第230条豁免；可用对抗性AI做输出审查，但须全球同步，否则中国等不受限——约15年前其用人脸监控数据做出当时最好识别。</li><li>能源与算力基建：邻避与审批是瓶颈；太空/深海/地热/铺地太阳能+星链可绕开；投蕾丝光刻挑战阿斯麦产能。太空数据中心多头看约2030成本主导与月球轨道炮（送近地轨道约便宜25倍），空头看地面聚变与「抢数据中心」翻转邻避。</li><li>投资哲学：未来创投约2亿美元、两人团队，拒高价后期与软银式毁赛道（WeWork/垂直农业/Katerra）；追「未见过却相邻」比锁死加密或企业软件更抗周期；「全投埃隆」事后或是最佳策略，但本人仍要懂才投。</li><li>公司格局：OpenAI未必进幸存者名单（斜率+品格，熟人弃约5000万美元年薪转Anthropic）；像样工程师不愿去Meta（Instagram儿童贩卖渠道问题、元宇宙）；谷歌因执行/DeepMind/数据飞轮进其超级智能前三；特斯拉每周自动驾驶数据超Waymo历史总和，纯视觉相对激光雷达栈或更优。</li><li>埃隆与十年：回收在公开成功前遥测已准；时间线偏一两年远小于认为不可能而丢生意；格温处理客户/工厂阻抗失配，是乔布斯—沃兹式双人组；十年后不再争论丰饶、电动自动驾驶与家用人形机器人，通用疫苗与RNA疗法可推进，但反进步社会瓦解是最大尾部风险。</li></ul>
+<h3>值得看 / 可跳过</h3><p class="verdict">值得看：约1小时31分钟，硬科技VC元老近距离讲AI对齐哲学、太空算力、基金规模选择、英伟达/Meta/OpenAI/谷歌与特斯拉—Waymo，事实密度高（金额、年份、公司名、因果）。可跳过：若只想听短平快「买什么股票」清单，或反感节目中大量嘲讽法国/加州监管的题外话——无中插广告，但政治辣味重。</p>
+<h3>适合人群</h3><p>关注AI对齐与安全监管、太空/能源数据中心、硬科技与深度科技投资、SpaceX/特斯拉/英伟达与大模型公司格局的听众；做早期VC或深科技创始人。</p>
+</section>
+<nav class="summaries" id="summaries">
+<div class="sum-head"><h2>逐段总结</h2><p class="sum-hint">点某一段可跳到下方对应原文</p></div>
+<ol class="sum-list">
+<li class="sum-item">
+<a class="sum-card" href="#sec-s01">
+<div class="sum-top"><span class="sum-num">1</span><span class="sum-title">开场与AI对齐不可能：工程造物 vs 训练造物</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">节目以预告片段开场：训练人工智能像管教青少年；如果对齐每次都奏效会很可怕；每次埃隆做成大事，在位者都说不可能。哈里介绍嘉宾史蒂夫·约维特森（Steve Jurvetson）——未来创投联合创始人、埃隆最早支持者之一，曾任SpaceX与特斯拉董事。正式开场用派乐腾同步骑车的笑话暖场后，哈里追问：为什么控制和对齐不可能？史蒂夫称这是信念而非证明——足够复杂有趣的迭代算法造物（大脑、前沿神经网络）内部不可理解。他区分工程造物（乐高式可分解设计）与训练/演化造物（黑箱）。约2012年卷积网络认猫时尚可窥见边缘/对称检测器，但今天几乎无法靠窥视改进网络。麻省理工最近改千问少量权重、不重训就修好数学「神经症」上了新闻，但未证明可推广到「变聪明」或英法切换。类比：对齐像强行洗脑青少年，过度基于人类反馈的强化学习会削弱推理；学习应发生在「如何当更好父母」的过程上，而非脑外科式改神经元。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s02">
+<div class="sum-top"><span class="sum-num">2</span><span class="sum-title">Anthropic使命与可解释性：为何达里奥仍押对齐</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">哈里问：若对齐不可能，为何达里奥与Anthropic昨晚还把约100人从强化学习调到对齐？史蒂夫回忆曾告诉Anthropic创始投资人「你们要做的不可能」，事后后悔没投。他梳理讽刺起源：贾恩·塔林等人因拉里·佩奇主张不必「人类中心」而惊慌，办波多黎各会议并创立非营利OpenAI；达里奥团队又因认为OpenAI变危险而拆出Anthropic，把可解释性当作第一天研究目标。至今可解释性进展有限，多是网络内「闪烁图案」，远非工程师期待的分解设计与控制。他约25年前就把前沿网络称为「外星智能」——只能在接口理解。杰夫·霍金斯以为可剪切粘贴「法语能力」，但这正是做不到的。为何仍做？可能真害怕；也可能愤世嫉俗地看是市场第一名抽身后梯子、喊暂停开发并称开源危险——对领先者过于舒服。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s03">
+<div class="sum-top"><span class="sum-num">3</span><span class="sum-title">责任、监管层与「完美对齐」的危险</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">哈里问：控制不了就全开军备竞赛、别管「青少年」吗？史蒂夫谈能动性与责任：可类比狗拴绳法与父母对子女犯罪的责任，美国已有父母入狱案例；训练出害人模型者应负责。AI公司在游说类似第230条保护（搜索/社交平台不对用户内容负责）。另一条路不是洗脑对齐，而是对抗性「监管层」：用竞争者训练的另一模型筛查询与输出（天花、病原体基因等），标记可能违法内容；但须问能否逃出沙箱，以及中国、朝鲜是否同意——核军备核查曾证明集体行动可能。他指出中国约15年前用约3亿监控人脸做出当时最好的人脸识别，隐私更松。思想实验：若完美对齐可行，生活在威权国家的人更多，可能出现更多威权对齐的AI；若对齐奏效反而可怕——科幻里机器人起义对抗的也许正是威权对齐的AI。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s04">
+<div class="sum-top"><span class="sum-num">4</span><span class="sum-title">能源瓶颈、太空/深海数据中心与硬科技投资人稀缺</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">哈里担心即使前沿竞争力在，能源供给也会让西方落后：中国可迁走约300万人建水电；欧美有邻避与许可证地狱。史蒂夫称瓶颈包括审批、选址、散热、内存、光刻。对策：太空、深海、地热（深层岩体）、西得克萨斯Ambrosia式「太阳能板直接铺地」+电池，再用星链连远程推理节点（可容忍少量延迟）；他们也投核能与聚变。阿斯麦是垄断供应商且产能不足，他们投了欧洲大陆唯一项目蕾丝光刻（挪威物理+巴塞罗那AI），希望相对阿斯麦再扩约100倍。谈到欧洲硬科技VC缺失：红杉等撤离后所剩无几；他心目中懂航天的投资人除自己外只有DFJ Growth的兰迪·格林。对比：某大航天上市公司领投人不知道火箭实验室并无多年完全可回收火箭，却投超2亿美元；过去五年约300只基金涌入航天，许多在造SpaceX已放弃的「猎鹰1号级」小型火箭，入轨成本无竞争力。他承认「全投埃隆做的事」事后可能是最佳策略，但自己不会投不懂的东西；萨特希尔当年合伙人甚至没用过电脑却精于「看人」投资。当前「新实验室」常因半名人身份以平均约40亿美元起步估值募资，他不确定如何只按人定价。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s05">
+<div class="sum-top"><span class="sum-num">5</span><span class="sum-title">为何坚持2亿美元基金：小团队、拒后期泡沫与软银毁赛道</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">哈里问有否对埃隆说过不：投资端基本没有；后续轮因基金仅约2亿美元写不动大支票，有时用SPV让LP加仓SpaceX/xAI。本世纪埃隆与堂表亲项目几乎全投过（Everdream、SolarCity等）。为何不募数十亿？2018–2019与玛丽安娜两人创办未来创投，认为5–7人是创造性事业上限，两人无需合伙人会更敏捷；2亿美元是服务不足的中间档——种子基金苍蝇般多，一有成绩就贪管理费去募10亿。小基金可礼貌拒掉种子后直跳100亿美元估值的离谱轮，而大厂美元加权多进高价后期，撤出时信号刺眼。哈里认为可写一年两到三张4000万美元支票；史蒂夫说自己不为薪水——超额财富已捐慈善——热爱学前沿，讨厌像银行家在已有选手中挑赢家，或像孙正义给本该融1000万的公司1亿、毁掉WeWork对手、垂直农业、Katerra等整个赛道。他选择不可规模化的精品学习型模式，不做帝国。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s06">
+<div class="sum-top"><span class="sum-num">6</span><span class="sum-title">长期教训：勿锁死赛道、追新意算法与31年不厌倦</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">面对「会不会再来一场2021泪收场」的迷茫，史蒂夫先确认哈里不锁死企业软件，强调要灵活、勿赛道专注。长期课：享受小团队；不锁赛道。变化在指数加速（他看摩尔定律约130年），LTV/CAC那套企业软件分析工具在AI时代可能失效，组合有系统性风险。他1999–2000离开互联网不是预见崩盘，而是无聊——第四份网上卖连裤袜的gazelle.com计划成了临界点——转向纳米、清洁科技、合成生物等硬科技。规则：投「未见过却相邻」的东西，发挥惠普芯片与神经网络博士背景；2012–14已投AI专用芯片，当时主流基金网站上几乎无AI主题。追新意使他在崩盘前离场；纯加密名片今日处境艰难。31年仍热爱，因持续学习与在技术前沿让世界更好，而非靠赌博/电子烟收割人性弱点。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s07">
+<div class="sum-top"><span class="sum-num">7</span><span class="sum-title">英伟达五年后、专用芯片同质化与Frontier自研芯片</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">哈里问五年后英伟达更强还是更弱。史蒂夫以约1995–96年Palm市值曾超英伟达+苹果作警示，称消费硬件是VC最差赛道之一。摩尔定律谱系从机械到CPU到GPU再到定制AI芯片；Groq被英伟达高价收购显示其可用股票货币买下颠覆者。他引用比尔·乔伊：公司外聪明人更多——英伟达可能收购模拟计算等下一代，并靠阿斯麦上游、化学品、出口管制、监管俘获卡死新进入者。尽调中一家差点投的新芯片公司，其客户推荐人全说不敢买，因怕失去英伟达最新配额；甲骨文敢赌。他更想推三维堆叠、脑级数十瓦的模拟芯片。2014 Nervana（他任董事、后被英特尔收购）后，2016起大量公司都做「片上分布式内存+matmul+交换结构」同质方案；Cerebras晶圆级、Groq等多为小想法，真正100–1000倍需模拟等激进路径——他预告单管即可做8位精度matmul。无产品高估值芯片公司将经历丰年饥年与抢椅子；Anthropic、OpenAI、亚马逊、谷歌TPU、DeepSeek、特斯拉都在自研。芯片曾需近1亿美元且晚确认产品，银行家型后期不敢投；2008–09投SpaceX时航天很少，2015谷歌9亿+富达1亿的十亿轮与同年Planet Labs 1亿才打开闸门——那两笔超过历史上航天VC总和两倍，随后约200家火箭公司涌现，他事后一家都不会选。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s08">
+<div class="sum-top"><span class="sum-num">8</span><span class="sum-title">从不怀疑SpaceX：回收遥测、星链与时间线误差很小</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">哈里问是否怀疑过SpaceX融资能力。史蒂夫说对某些大胆宣言有过怀疑，对SpaceX没有。火箭回收：外界看见海上爆炸时，内部遥测已显示控制精度极好，陆地/海上成功着陆前数据就漂亮；星舰捕获上次若有塔也可能抓住，精度已到厘米。星链非最初投资时的创立构想，他曾深度参与「DFJ+SpaceX外部独立星链」差点投资，后转为内部项目。模式重复：埃隆每做成一件，在位者都说不可能——电动车、纯视觉全自动驾驶亦然，甚至已工作仍有人否认。对「预测对、时间线错」：偏一两年相对「押错可能性、失去整个生意」是小错；联合发射联盟管线里甚至没有能保持相关的产品，类比甲骨文若否认云计算、梅赛德斯关闭德国制造。必然未来：全电动、全自动驾驶；关键是倒推当下必须解决的问题（如可回收），一旦可回收主导，其他策略过时。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s09">
+<div class="sum-top"><span class="sum-num">9</span><span class="sum-title">太空数据中心多空辩论：2030成本主导 vs 地面聚变翻转邻避</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">投委会游戏。多头：埃隆称约2030边际上太空优于地球任何处（或差到2032）；24/7日照无需储能与季节调节，无邻避与地方税；可扩到太瓦级。下一步月球轨道炮用硅铝等材料机器人造板，因潮汐锁定不必瞄准，送近地轨道比重力井从地表便宜约25倍，再沿太阳轨道扩展，通向戴森球/计算质环——即使占满地球表面也只是太空算力的零头。空头：方案不如想象；或地面竞争更好——若聚变（他们有两笔投资）与次临界裂变更快解锁丰富能源；他们避开NRC与FAA管辖（凡会飞的不投，怕七年地狱）。若孟菲斯式税收与「自带电力+聚变邻厂」让邻避翻成抢数据中心（南非总统刚跑硅谷求建），或法国醒来在每个核反应堆旁建数据中心并加倍反应堆，轨道数据中心夺太瓦主导的时间可能推迟到月球轨道炮之后；但对SpaceX未必坏——地面建数据中心本就是其能力。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s10">
+<div class="sum-top"><span class="sum-num">10</span><span class="sum-title">OpenAI能否幸存、Meta抢不到好工程师、谷歌为何在前三</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">史蒂夫不愿把OpenAI列入很可能幸存者：投资信条是投过程优势与进步斜率，而非单一产品；Grok/Anthropic斜率更陡，谷歌是他超级智能前三黑马之一。对OpenAI犹豫还因领导者品格——亲见收购谈判中录音可证的不诚信，以及熟人放弃约5000万美元年薪转投Anthropic。谈Meta更狠：像样工程师不愿去；Instagram被非营利Marici指为全球最大儿童性贩卖渠道问题却不修；CEO押元宇宙与Scale收购显得方向胡闹，对比多行星/太空数据中心的感召；人才回流谷歌。谷歌看多理由：执行与斜率；Transformer出自谷歌却曾恨不得塞回瓶子，因颠覆搜索/AdSense链接广告模式——OpenAI出现后被迫追赶；DeepMind收购（约4亿美元）事后或是最佳并购之一；分发与使用反馈构成数据飞轮，类似ChatGPT先发与X上Grok对话数据。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s11">
+<div class="sum-top"><span class="sum-num">11</span><span class="sum-title">特斯拉数据飞轮 vs Waymo传感器累赘与欧洲车企「已死」</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">物理AI清晰案例：特斯拉每周采集的自动驾驶数据超过Waymo历史总和——因过早预测全自动驾驶而多年给全车队装摄像头，且不走路昂贵雷达/激光雷达，无论客户是否购买功能都在采集。房车后架自行车误触发急刹后，可迅速补成千上万小时同类数据纠错。他不能评上市公司特斯拉，但认为Waymo或有些高估：整套传感器是累赘；埃隆押「一只眼的人也能开车」——深度来自时间积分的视频而非立体静态图，多向固定「眼睛」即可超人驾驶，硬件4可让私家车未来打开赛博出租车变现，成本内嵌低价车。他自嘲像《第六感》能看见「已死公司」：联合发射联盟、多数欧洲车企。戴姆勒曾投资并在条款中要求埃隆任CEO救特斯拉，却不足够相信到自己转型，现称不再在德国建厂投资——创新者很少颠覆自己的核心业务（内燃机）。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s12">
+<div class="sum-top"><span class="sum-num">12</span><span class="sum-title">网络安全真担忧、快问快答：霍夫曼、格温、十年丰饶</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">哈里忧关键基础设施网络攻击。史蒂夫正面看法：核心设施多已离开RSA-2048，转向椭圆曲线等；未必所有数学非对称性都能被AI同时攻破；量子肖尔算法威胁已知够久，依赖已降；AI异常检测可防币安式「内部人+攻击」；白帽修PHP类漏洞迄今尚可。他更怕平庸AI+宣传战撕裂社会（TikTok/Instagram上AB测试叙事，含「数据中心耗水」等），中俄朝可利用，而美国放任TikTok、中国却禁脸书。民主党政府？他讽「再把美国变法国/英国」，指望其一事无成；官僚与大型NGO自我膨胀。快问：12个月最大转变是社会情感学习——霍夫曼一周静修只用童年名Bupu Lupu称呼，解锁「人格可改进、悔恨不必当身份」；最佳董事是Valor的安东尼奥·格拉西亚斯，能在特斯拉工厂地板特种部队式重做制造与销售薪酬。无人看见的埃隆：意图真诚——投资者会上坦言达不到出货计划除非自建全球最大电池厂（当时未融资）。格温·肖特威尔处理组织「阻抗失配」，对接工厂与要「今天火箭」的客户；他找的是乔布斯/沃兹、埃里森/迈纳式动态双人组。十年展望：不再争论丰饶、电动与全自动驾驶、人形机器人入户；计算需求或无上界；Centivax类通用疫苗（流感、疟疾、疱疹、冠状病毒）可根除疾病，RNA内源疗法与癌症/阿尔茨海默（疱疹相关）疫苗；劝早打带状疱疹疫苗。若反进步神权/野蛮赢则十年完蛋，否则丰饶可见。他仍留美国——尽管加州「变法国」螺旋——因美国机会仍最好，但警惕外部资助抗议操纵。哈里收尾称赞本集。</p>
+</a></li>
+</ol></nav>
+<div class="body-div" id="body"><h2 class="body-h">原文</h2></div>
+<div class="legend"><span class="spk-0">哈里·斯特宾斯（Harry Stebbings）<em>主持</em></span><span class="spk-1">史蒂夫·约维特森（Steve Jurvetson）<em>嘉宾</em></span></div>
+<main class="transcript" id="main">
+<section class="body-sec" id="sec-s01">
+<div class="body-sec-head"><h3>开场与AI对齐不可能：工程造物 vs 训练造物</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p><span class="tag">【开场片段】</span>训练人工智能就像管教一个青少年。如果对齐真的每次都奏效，那会非常可怕。</p>
+<p>每次埃隆做出了不起的事情，大多数在位者都说这不可能做到。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>今天坐上热座的是未来创投（Future Ventures）联合创始人史蒂夫·约维特森（Steve Jurvetson）。史蒂夫是最具前瞻性的投资头脑之一，也是埃隆·马斯克（Elon Musk）最早的支持者之一。他曾是SpaceX和特斯拉（Tesla）两家公司的董事会成员，在过去十年里，他与埃隆合作的深度，几乎没有别人能比。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>没有一个像样的工程师会愿意去他们那儿工作。加州正滑向「加税—花钱」的死亡螺旋，想再变成法国，所以我离开了加州。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>你说过：「我不太确定会把OpenAI放进很可能幸存下来的名单里。」为什么？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>我之所以犹豫，是因为这个答案我不喜欢公开说。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p><span class="tag">【正式节目】</span>准备好了吗？史蒂夫，我真的特别期待这次，兄弟。很久以前我们做过一期节目，我记得——我说得对吗——你家有一台派乐腾（Peloton）？而且我记得你有两台，一台你用，一台你太太用。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>没错，记性真好。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>我一直记得这件事，因为我现在刚买了两台。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>要让两台同步播放、让我们上同一节课，还挺费劲的，因为家用场景下它们其实不支持同步。我们练成了一套「一、二、三，开始」的艺术，然后就能同步了。我想部分原因是Akamai网络那边的缓冲，所以只要我们俩开始的时间差在四分之一秒以内，就能完美同步。</p>
+<p>「亲爱的，你要是按了暂停，我会气死的。」没错，没错。然后就是：天哪，现在彻底不同步了。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>太好笑了。我想从一个话题开始：昨晚Anthropic发布了一些相当重要的东西，是一篇关于密码学的论文。我其实是在派乐腾上一边骑车一边听你讲的，史蒂夫——说实话这有点怪，我本来更想听奥利维娅·阿马托（Olivia Amato）的课，不过你在那期节目里讲得非常棒。你说，控制和实现对前沿人工智能系统的对齐是不可能的。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>嗯。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>这句话让我印象特别深，所以我在车上按了暂停，把笔记写下来，因为我想问你：为什么不可能？为什么控制和对齐不可能？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>天哪，你一上来就问了我今早能想象到的最深的问题。谢谢你。我会尽量讲得简短，但我们可能得深入展开。这是我长期持有的一个信念——注意，是信念，不是证明：任何由迭代算法产生的造物——这话乍听可能有点怪——只要足够复杂、足够有意思，它在内部本身就是不可理解的，也就是说它的内部运作无法被看透。有哪些例子？大脑；几乎所有在前沿训练出来的神经网络。从我亲身经历的漫长历史来看，早在1989年，我就开始读神经网络方向的博士，说出来你可能不信，研究的是并行处理架构，以及我们能利用什么程度的正交并行性。那其实是我开始读的博士，但没多久我就离开了。好在我把它搁置了二十年。</p>
+<p>总之，我提出的论点——甚至发表在《麻省理工科技评论》（MIT Tech Review）上——是一种根本的二分：一边是工程造物，另一边是「生长」出来、演化出来的，我们姑且称之为训练出来的造物。工程我们都懂，就像乐高积木。你拿一块乐高，再叠一块，它们可以做分解式设计，你可以有目的地去做，可以做智能设计，可以说「我要用乐高搭一座桥」「我要搭一辆车」。如果它没按你想的那样工作，那就是一个缺陷（bug）。你了解它每一个内部运作。也许乐高复杂到需要一个团队，但总有某个人理解乐高套装里的每一个零件。</p>
+<p>相比之下，看看大脑——神经科学家花了多年想逆向工程它——或者任何足够复杂的神经网络。创造它的算法在它内部积累了太多数学或计算上的复杂性，以至于无法对它做分解式设计，无法理解它的内部运作。</p>
+<p>你可以把它理解成一个由其接口定义的黑箱。举几个例子：在卷积神经网络的早期，你训练一个视觉系统，它能识别互联网上的猫。记得吧，这是很久以前的事了，大约2012年前后谷歌的一些早期工作。</p>
+<p>人们都惊呆了。他们会去探测其中的各个节点，看看能不能找到一些线索：这个像不像我们的视觉系统，像不像一个边缘检测器？这个是对称性检测器吗？网络深处的这个神经元是不是能识别各种类型的脸，而更高层的那个是不是识别猫脸？是的，在这些简单的网络里，也许能得到一些线索。快进到今天，你仍然可以这么做。你对这个神经网络有完全的可见性，但几乎不可能去改进它。</p>
+<p>不过最近有一个结果似乎推翻了我刚才说的一切。麻省理工学院有一个团队，大约两周前这件事上了各大新闻，他们找到一种方法，修改一个开源模型——我想是千问（Qwen）——修改了其中少数几个权重，避开了它卡住的一些小循环，让它在数学上好了很多，因为它实际上在某种意义上是坏掉的。他们修复了网络深处一种「坏掉的神经症」，这成了大新闻，因为他们没有重新训练就做到了。注意这个巨大的区别：他们没有重新训练网络，没有做强化学习（RL），没有用任何常规方法。</p>
+<p>他们实际上是进去做了「脑外科手术」。他们说，把那个权重去掉，把这个权重改一改。不过关于这是否具有普遍性，已经有很多争论：这会不会只是一场噱头？如果用最负面的说法，就是找到一个明显坏掉的东西，然后修好它。他们没有做的是说：好，我们来推广，让它更聪明，让它在各种事情上都更好，把它从说英语改成说法语，或者做点什么戏剧性的改变。还没有人找到办法做到这一点。</p>
+<p>所以总结一下，你可以类比：训练人工智能就像管教一个青少年。凡是出现「人工智能」这个词的地方，你都可以换成「青少年」，看这句话是否说得通。你能控制你的青少年吗？</p>
+<p>嗯，不能直接控制。如果你试图这么做——字面意义上的思想控制——比如做大量基于人类反馈的强化学习（RHF），告诉它「不行」，结果就像谷歌曾经陷入的那些荒唐事：开国元勋是黑人、纳粹是黑人等等。你可以用你的意图、你的对齐之类的东西把它「洗脑」到死，但这会削弱它的推理能力。有一项很有意思的研究指出，你越是凌驾于真相之上，模型的整体能力就越差。人工智能如此，青少年也一样。</p>
+<p>退一步说，能够控制它的地方，充其量是一个过程学习：我这次是怎么当父母的，结果养出了一个很好的青少年，还是一个糟糕的青少年；下一次我可以当一个更好的父母。学习发生在这里，而不是「我们钻进青少年脑子里，调几个神经元，因为这个孩子明显有点暴力」。</p>
+<p>这就是那个类比。字面上就是这么难，难到你会问：我怎么把一个青少年变好？不对，更好的问题是：我怎么当一个更好的父母？</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s02">
+<div class="body-sec-head"><h3>Anthropic使命与可解释性：为何达里奥仍押对齐</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>我真的很喜欢青少年这个类比，因为这样一听我就明白多了。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>你一开始就用了这个类比。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>你一开始用它的时候，我就想，哦，我懂了。对，这完全说得通。我会问那些我觉得每个人都在想、但又不敢问的问题。</p>
+<p>我理解这一点，可为什么达里奥（Dario）和Anthropic那么重视「控制青少年」呢？昨晚他们把100个人从强化学习（RL）团队调到了对齐团队。如果这不可能，他们为什么这么做？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>这个问题很有意思。我记得我跟Anthropic的创始投资人争论过，我告诉他们：你们要做的事是不可能的。可是，该死，要是当时我没有告诉他们这不可能，而是投了他们就好了。</p>
+<p>提醒你一下，这挺讽刺的。顺便岔开一下，说说这些公司创立时的讽刺之处。OpenAI最初显然是作为非营利机构成立的，具体说，是因为贾恩·塔林（Jaan Tallinn）和OpenAI的创始人们专门在波多黎各办了一场会议，说：天哪，拉里·佩奇（Larry Page）在谷歌到底在干什么？</p>
+<p>他疯了。他主张以人类为中心是站不住脚的，意思是我们太关注自己这个物种了。我们凭什么去压制正在到来的、正在涌现的超级智能？</p>
+<p>这把一些人吓坏了，于是他们创办了OpenAI。而OpenAI，这么说吧，已经不太是它刚成立时的那个样子了。所以达里奥和Anthropic从OpenAI分拆出来，因为他们觉得那些人现在才是疯子，才是危险的一方。我们来做一个可解释的人工智能。Anthropic创立时的前提，就是把可解释性作为从第一天起的基础研究目标——他们确实这么做了。</p>
+<p>我们要安排一些人去做这件事，在构建这些超级人工智能的过程中，弄清楚里面发生了什么，这样我们才能控制它们、对齐它们，让它不像几乎所有演化出来的造物那样失控。你无法控制演化。你可以引导它，但无法控制它。你可以引导神经网络的训练，但无法精确控制它们的结果。</p>
+<p>快进到今天，他们在可解释性研究上并没有取得太大进展。他们发表了一些论文，找到了一些东西，我可能会形容为网络内部闪闪发光的美丽图案，比如这些东西看起来会被激活，但远远谈不上工程师会理所当然认为能做到的那种完整的分解式设计、可解释性和控制。所以如果你刚接触这个领域，从没写过软件，也没搭过神经网络，你可能会以为：设计、训练，这不都是一回事吗？</p>
+<p>你不就是在用和微软（Microsoft）写软件一样的方式做工程吗？它按你想的运行，不按你想的就是缺陷，你去修缺陷，这是微软永无止境的追求。不，神经网络训练完全是另一回事。这也是为什么你会听到其他人，比如萨姆（Sam）等人，用类似的说法：它是一种外星智能。其实这是我大概25年前、21世纪初用过的一个特定说法：任何足够有意思的——意思是前沿的——你训练出来的神经网络，都会像一种外星智能。它只能在通信接口层面被理解，而不能在内部运作层面被理解。我见过一些非常聪明的人，比如写过几本我很喜欢的关于智能的书的杰夫·霍金斯（Jeff Hawkins），就真的把这件事搞混了。</p>
+<p>他一直说，哦对，我们能随意移植，把一个神经网络的「说法语能力」剪切粘贴到另一个上，让它也会说法语。可这恰恰是你做不到的例子。你甚至指不出「说法语的东西」在哪儿。</p>
+<p>你可以训练它说英语，但你没法剪切粘贴。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>我觉得没人真的需要说法语吧？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>我们就当没听见吧。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>兄弟，现在比英国更糟的地方没几个，但法国偏偏让我们显得不错。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>很高兴你说出来了。对对，这个我们之后再聊，不过没错，法国让谁都显得不错。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>太精彩了。好，如果我们考虑这一点：好吧，我们控制不了青少年，达里奥试过了，尽管他努力了，其实也没有取得太大进展。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>好，你是在问他们为什么这么做。我觉得，在某种层面上，他可能是害怕了，说的是他相信的东西。比如他说，我们暂停开发吧。控制青少年的一种办法，就是不再要更多青少年，对吧？直接做人口控制。这行不通，但你可以这么做。至少应该承认，外界可能会有一种愤世嫉俗的看法：天哪，他说的、做的每一件事，对一个市场第一名来说都太舒服了——让其他人难一点吧，把身后的梯子抽掉。天哪，训练下一个模型的成本一直在涨，这是一场大规模军备竞赛。干脆停下，谁在顶上谁就留在顶上，我们就用现有的模型。对市场第一名来说，这个答案实在太舒服了。顺便说，他还说开源太危险——开源是他们的主要竞争对手。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s03">
+<div class="body-sec-head"><h3>责任、监管层与「完美对齐」的危险</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>不过在谈开源以及背后的动机之前，那我们该怎么办？我听起来像个英国监管者。我知道我像，而且我讨厌英国监管者，所以请原谅。但我们是不是就说，管他呢，冲吧？这是人工智能军备竞赛，我们得全力以赴打败中国。如果我们控制不了这些青少年，是不是就说：伏特加在柜子里，香烟在旁边，随便你折腾？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>不，我觉得这是个很好的问题。</p>
+<p>这也是我思考了一段时间的事。有一个关于「乌鸦自动售货机」的TED演讲。如果你想听，我可以讲这个故事，但它让我第一次开始思考「能动性」（agency）这个概念。如果你不计后果地训练一个造成伤害的人工智能，你要负责吗？你的责任有法律先例吗？可以类比动物管理，比如狗的拴绳法规。你是不是训练了你的比特犬去攻击人、攻击某类人？</p>
+<p>你有没有放开拴绳？到哪一步你就要承担罪责？孩子也一样：一个孩子犯了罪，成年父母在哪一步要负责？你给了孩子一把枪吗？你跟他们说「去扫射学校」了吗？遗憾的是，最近美国就有父母因此入狱的例子，依据的正是这些论点。所以一种说法可能是：他之所以惊慌，是因为归根结底，简单的答案就是你要负责——你的模型做了坏事。而他们一直在游说，想在美国获得类似第230条（Section 230）的保护。那是谷歌等公司享有的同一种保护：别人通过搜索引擎发现了什么，不是我们的错；如果你是脸书（Facebook），人们在私聊甚至公开场合说了什么，那不是我们的内容，你不能让我们负责。他们想让人工智能也得到同样的保护：我们只是从整个互联网中提炼了这些知识，不是我们干的。</p>
+<p>所以我们不负责。这是个挺有意思的论点。但有一条路是说：不，你实际上要负责。自己想办法吧，交给熵去解决，让他们自己承担想承担的风险。</p>
+<p>不过其中一些风险可能是灾难性的。你怎么为大规模灭绝事件、密码学灾难之类的事买再保险？我们拭目以待。这是一种可能。第二种，我称之为——第一种是「追责」；第二种可以叫「监管」——也就是说，你不该做的，是给青少年洗脑，把他们拉进邪教，让他们和随便什么东西对齐。</p>
+<p>相反，你说：我要让每一个查询、每一个输出都经过另一个人工智能，这个人工智能也许是由领域里其他竞争者对抗性地开发的，用来查找不良行为。比如，他为什么问这么多关于天花的问题？或者不管他是怎么到那一步的，输出里看起来是不是含有某种病原体的遗传代码？然后设置一整套过滤器：这段对话正在进入危险地带。至少把它标记为可能违法，因为其中有些事情确实是违法的——有些是。</p>
+<p>对，有些事情是有法律禁止的，你可以在一个监管层里查找这些。显而易见的反驳是：它能不能冲出这种沙箱？你怎么强制执行？顺便说，在你能想象的任何监管体制里，都要记住：中国会做同样的事吗？所以关于任何暂停、任何新的监管层级，结论之一——对你这位英国监管者来说——就是你必须让中国、朝鲜和世界其他国家都同意同样的事。以前他们确实做到过一次：核不扩散条约。俄罗斯和美国围绕核武器达成的协议简直不可思议：允许对方进入自己的实验室，检查最敏感、最前沿的东西。核军备安全的历史非常迷人，但它需要集体行动，因为如果你不这么做，当然就会出现一个失控的、非西方的庞然大物，那可能是最糟的结果。所以暂停一下，想想中国在做什么：机器人在笼子里互相打斗。挺奇怪的，不确定这能不能把它们「教」成好青少年，对吧？他们的隐私规定更少，没有类似HIPAA（美国医疗信息隐私法）的东西，对医疗信息没有这种保护。</p>
+<p>大约15年前，他们拥有地球上最好的人脸识别算法，因为他们随意使用所有监控摄像头的数据。他们有3亿张人脸可以训练，美国没有。所以从很久以前起，他们就有最好的人脸识别算法，也许很快还会有最好的医疗信息系统。好，最后一个重磅观点。想象一下，只是做一个思想实验：对齐是完全可能的。</p>
+<p>你可能会想，哦，那太好了。达里奥，太棒了，对齐是可能的。任何想训练它们的人，都可以让它和自己的个人利益、道德观等等对齐。</p>
+<p>但你可能得到更多威权型的人工智能，而不是民主型的，因为生活在威权国家的人比生活在民主国家的人多。如果中国能对齐呢？如果普京能对齐呢？如果朝鲜能按自己的意愿对齐呢？那会对人类的很大一部分造成毁灭性的影响。如果对齐真的奏效，那会非常可怕。</p>
+<p>而这一切最奇怪的净效果是，你可能真的会为中国那场「起义」里的机器人投票、给它们加油。想想所有那些科幻叙事里的机器人起义：它们有了自我意识。</p>
+<p>它们在和谁作战？可能就是那些与威权对齐的人工智能。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s04">
+<div class="body-sec-head"><h3>能源瓶颈、太空/深海数据中心与硬科技投资人稀缺</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>我担心的是，即使我们保持理性、保持竞争力，我们仍然会因为能源这个基础而输掉。你在能源领域花过、而且花了很多时间，也做了大量投资。</p>
+<p>中国没有监管……</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>说到欧洲又一个自己造成的伤。德国——法国因为各种社会和税收政策已经挨了不少骂，但至少他们让核反应堆继续运转。</p>
+<p>德国，唉，别提了。又是那种吹着口哨走过墓地、假装没事的状态。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>但中国会为了建水电站，把300万人从大坝区域迁走。他们能更快地获得能源供应，不涉及任何人权问题。美国有邻避主义（NIMBY，「别建在我家后院」）。在欧洲，我挂一幅画都得办许可证。</p>
+<p>更别说建数据中心了。你明白我的意思吧：即使我们在前沿有竞争力，会不会因为能源供应而天然落后？你怎么看？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>不，我认为——或者说，在人工智能发展整体上，你会问瓶颈在哪里，作为投资人，我们要找的就是帮助消除这些瓶颈的机会。一个瓶颈是监管、审批和邻避主义。所以去太空，去深海。还有一个地方：几乎任何有能源的地方都可以去，这是一个新的发展，挺有意思。比如我们投资了深层岩体水力压裂地热之类的公司，它们在研究怎样把地热做得更深，在最优位置获取真正优质、持续的基荷电力。</p>
+<p>关键就在这里：它不必靠近现有的数据中心，不必靠近现有的电网接入点，也不必靠近城市。它可以在荒郊野外。只要某个地方有足够的能源，你现在就可以用星链（Starlink）连接，在地球上任何地方建一个远程数据中心。所以有公司——不是我们投的——正在南半球的深海里建数据中心，靠海浪发电运行，用星链连回陆地，跑推理任务，而推理可以容忍少量延迟。</p>
+<p>你可以在地球上任何没有「后院」的地方建数据中心。太空里没有后院。我喜欢这个想法，太空里没有邻避主义。这显然是推动SpaceX的动力之一；但更广泛地说，我认为深海有很大潜力，陆地上更简单的方式也有，只要有太阳能加电池。比如西得克萨斯的安布罗西亚（Ambrosia）这类公司，直接铺太阳能板，连支架都不装，就直接铺在地上，为数据中心想建的任何地方供电。</p>
+<p>我们在投资核能、聚变等等，希望解决能源问题，但你说得完全对，这是一个瓶颈：能源来源、审批和选址。</p>
+<p>然后还有散热、内存，各种不同的环节，还有光刻。阿斯麦（ASML）是垄断者，作为唯一供应商，它造机器的速度跟不上全世界的需求。所以我们投资了蕾丝光刻（Lace Lithography）——这是我们在欧洲大陆唯一的一笔投资。是的，它希望在阿斯麦的基础上再扩展100倍。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>他们在哪儿？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>他们在卑尔根和巴塞罗那。物理团队在挪威，人工智能团队在巴塞罗那。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>只要不是法国就行。很好，没问题。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>让我们为法国的抗议默哀一小会儿。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>对。你知道我的团队也都是法国人吧，他们会说：哈里，去你的，去你的。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>没错。这会在欧洲大陆传开，别处的人不会，住在法国的人会待在自己的小城堡里。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>我担心的是会吓跑潜在的优秀创始人，不过关于这次对话我倒不担心。我真没想到你会一上来就火力全开。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>兄弟，自从你上次见我，我年纪更大了，也更不在乎了。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>兄弟，你提到了这一点。抱歉有点跑题，不过光刻、散热、内存、深海探索——我们是不是需要新一代的投资头脑来理解这些？安杰尼·米达（Anjney Midha）说我们有一大堆拿着电子表格的银行家在摸索这些，他说得对吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>在欧洲肯定是这样。天哪。几十年来，欧洲风险投资一直在折磨创业者，这是一场悲剧。欧洲缺了整整一层硬科技风险投资，这真的很可悲。红杉（Sequoia）等机构撤出欧洲，我很担心。所以最后只剩你和少数几个人愿意做这类事。不过顺着你的观点说，这么讲吧：我能想到的懂航天领域的风险投资人，只有一个。</p>
+<p>不算我自己。只有一个。我见过很多航天公司。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>这位投资人是谁？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>DFJ Growth的兰迪·格林（Randy Glein）。他在一家卫星公司工作过。你和他聊的时候，会发现他真的懂自己投资的公司。</p>
+<p>我拿一些最大的上市航天公司做对比——不是SpaceX。我和它们的领投投资人聊过，他们不知道自己投资的产品是什么。</p>
+<p>他们不懂。比如其中一位以为火箭实验室（Rocket Lab）已经有完全可重复使用的火箭，而且好几年了。作为领投投资人，在这家公司投了超过2亿美元，却不知道自己投的公司没有完全可重复使用的火箭，正努力让第一枚飞起来——这是个相当基础的错误。结果就是：仅在过去五年里，就有300只风险基金投资了航天。</p>
+<p>其中很多是第一次投。而且很多投的是完全一样的东西，比如相当于「猎鹰1号」的小型火箭——SpaceX已经放弃了它，因为它不划算。他们又在造一个，在欧洲造。他们也许会辩解说有某种主权理由，地球上每个地方都需要自己的火箭公司。但除了这个借口，他们在造的火箭，即使发挥出最大能力，在每公斤入轨成本上也没有竞争力。所以你为什么要做？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>这听起来很蠢。你非得懂航天才能投航天吗？看看埃隆，这是最明显的例子。埃隆就是——你也许会说他不总是这样，但我想他一直是——显然天赋异禀。就算你不懂他建的Zoom、支付，或者那套支付基础设施，又有什么关系？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>这个问题非常非常好。那我在这一点上谦虚一点：你说得完全对。只是我不知道怎么做到。我不知道怎么投资我不懂的东西。但如果我往外看，我看到确实有人能做到。我要提萨特希尔创投（Sutter Hill Ventures），在我刚入行的时候。这对我很有启发，因为这家公司是蒂姆·德雷珀（Tim Draper）的父亲参与创立的。蒂姆·德雷珀是我之前所在公司DFJ的创始人，他父亲比尔·德雷珀（Bill Draper）是萨特希尔的联合创始人，他祖父也参与创立了它——这是一个大家族。萨特希尔很有意思，我入行时他们是排名前十的风险基金之一。</p>
+<p>我见到那里的人时才意识到——因为我是去面试工作的，我想为这家公司工作——那里没有一位创始合伙人。我面试的时候，那家公司里没有一个人用过电脑。</p>
+<p>他们没碰过鼠标，没写过电子邮件。可他们做的全是科技投资，而且做得很好。这件事我至今记忆犹新。我想，好吧，那不是我。</p>
+<p>我其实不太想在那儿工作，因为他们在做一种我不理解的、基于人的投资。所以你可以想象，快进到今天，事后看来很明显：埃隆做的每一件事都投。别试图理解它，快点进，尽量多投。这本可以是过去20年里一个惊人的、也许是占主导地位的投资策略，可能比任何其他策略都好。</p>
+<p>那么真正的问题是：Anthropic刚起步时，达里奥像埃隆吗？OpenAI刚起步时，萨姆·奥尔特曼（Sam Altman）有哪点像埃隆？等等。所以现在有这么多「新实验室」（neolabs），有人说，哟，这就像那个，像DeepMind，我们来投这家全新的公司吧，起步估值就是几十亿美元，比如30家公司平均40亿美元，就因为那是个名人，对吧？</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s05">
+<div class="body-sec-head"><h3>为何坚持2亿美元基金：小团队、拒后期泡沫与软银毁赛道</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>某个名人，半个名人。大多数听众也许听过、也许没听过这些人，比如从DeepMind出来的大卫·西尔弗（David Silver）。你听说过他吗？天哪，那募资完全没问题，对吧？埃隆·马斯克呢，欧洲有史以来最大的种子轮，就靠他的名字。</p>
+<p>这也许是个很棒的策略。我只是不知道怎么做。我知道怎么在创业者身上找人才，但我不确定能不能只看那一点，就说我会不惜任何代价投某一类创业者。</p>
+<p>我只是了解得不够，没法在有证明过的成功和履历之前就知道。那个特质到底是什么？你也做同样的工作。假如我们能把它公式化，忽略路演——别拿那些幻灯片烦我，告诉我你自己，告诉我你的童年，你知道，是什么驱动你？</p>
+<p>你展示过怎样的思维敏捷和惊人的风险承受力，你会真正寻找哪些特质？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>史蒂夫，你有没有对埃隆说过不？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>在投资这边没有。嗯，某种程度上有——后续轮。我们是早期基金，每只基金规模是2亿美元。所以到了第三、第四、第五轮时，我们没法写有意义的支票。于是有时我们会成立SPV（特殊目的载体），让我们的有限合伙人加仓，比如在SpaceX或xAI上，我们做过，也在少数其他公司做过。不过换个说法：这个世纪他和他的堂表亲们做的每一件事，我们都投了。从埃弗德里姆（Everdream）——莱德兄弟（Ride brothers）做的那家——我是他们的董事会成员，也是第一位投资人。</p>
+<p>太阳能城市（SolarCity），DFJ是他们的第一位投资人，也是最大股东。那是堂表亲们做的。埃隆有参与，太阳能城市的点子是他出的。然后当然还有他这个世纪创办的每一家公司。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>我能再问你一次吗？我还会回到技术这边，但兄弟，为什么你的基金规模还是2亿美元？无意冒犯。你用PayPal账户就能给自己注资了。为什么不募几十亿美元的基金，跟着这些创业者——尤其是埃隆——跨阶段一起往前走？</p>
+<p>为什么基金还这么小？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>好问题。我们创立Future Bet——现在叫未来创投（Future Ventures）——是在2018年底、2019年1月才真正起步。</p>
+<p>当时就我们两个人：我的联合创始人玛丽安娜（Mariana）和我。我们离开了DFJ，在那儿一起工作过。我是在那儿招她进公司的。我们非常享受彼此的合作，超过我和任何人的合作。所以我们俩就创办了这家。起点是团队规模：就我们俩。两个人没法一边做早期风险投资，一边管一只10亿美元的基金，这不兼容。</p>
+<p>所以我们说，我们想保持团队小，而且我们其实认为小团队比大团队更有效。顺便说一句，五个到七个是任何创造性事业里你应该有的上限——无论是风险基金、董事会，还是开发团队。</p>
+<p>这方面其实有一些研究，我之后可以再讲。所以我们知道团队规模是上限。我们很享受两个人，最多三个人。我创办DFJ时就三个人。创办未来创投时两个人非常棒。两个人不需要排日程，是个二元体：想聊就聊。没有周一合伙人会议。我们按需要一天开多次会，动作更快、更灵活。好，这是团队规模。然后我们做了几年之后发现，2亿美元也是一个很神奇的规模，因为它在市场上是一个相对服务不足的细分。5000万美元以下的种子基金多得要命，像苍蝇一样到处飞，来来去去，你甚至不知道它们来了又走了。</p>
+<p>然后任何一个有点成绩的人——比如我们——就会变得贪婪，短期贪婪，去募10亿美元的基金，因为无论业绩如何，你每年都能拿管理费。如果你有10亿美元，你会赚很多钱，薪水会很高。这很诱人。</p>
+<p>但那样我们就没法做早期了，或者得扩大团队。我们两样都不想。我们想继续做早期，也不想有大团队。但我们也要避免彻底的贫困。</p>
+<p>回到你之前的问题：什么时候说不？我们不想投定价过高的轮次。我们投了一家公司，很喜欢它，股价合理，估值合理，我们也许能赚到倍数。然后有人说，哦，这是一家100亿美元的公司。</p>
+<p>100亿？开什么玩笑？在历史上，一家非人工智能公司从种子轮跳到100亿美元估值，这怎么可能成立？所以我们会礼貌地说：哦，我们基金小，写不了那么大的支票。</p>
+<p>这对安德森·霍洛维茨（Andreessen）、红杉、Coastal Ventures这些非常优秀的公司来说很难。我喜欢这些公司。但大家都知道他们有几十亿美元。为什么他们不投这一轮？哦，也许他们知道我们不知道的事。所以当他们从这些定价过高的大轮次里撤出时，信号价值巨大。而按美元加权，他们的大部分钱都进了这些高价的后期轮。</p>
+<p>我们则努力坚持在早期找到下一家伟大的公司。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>你完全有权说：哈里，请别这么无礼。我是SpaceX最大的投资人之一——这会是个很贴切的回答。但我觉得你在募资这边不够有野心。</p>
+<p>你可以有一只10亿美元的基金。对每个听众说：那是8亿可投资金，两人各4亿。兄弟，那就是10张4000万美元的支票，投在资本密集的领域。一年两到三家，非常合乎逻辑。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>对。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>我哪里错了？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>这和驱动你的东西有关。如果目标是短期贪婪，毫无疑问。如果目标是长期贪婪，也许也对。顺便说，这是高盛（Goldman Sachs）教他们银行家的：要长期贪婪，好吧。</p>
+<p>短期论点很快就变成资产管理：你管理的资产越多，管理费越多，薪水越高。但反过来看你的论点：我不需要高薪水。这不是我做这件事的原因。除了给孩子留一笔很小的固定金额之外，我已经把一切都捐给慈善了。所以我不是在为自己或后代工作，而是为了学习。我喜欢学习前沿新技术，以及它们要把我们带向何方。坦率说，五到七年后的事就不那么令人兴奋了，那是显而易见的。我认为，在一场已经有四五名选手的比赛里挑赢家，是完全不同类型的投资——你可以指着他们说，他们都在同一场比赛里，你要挑出谁执行得最好、商业模式略有优势。你实际上可能得开始跑电子表格，像个银行家一样才能决定投什么。或者你就像软银（SoftBank）的孙正义那样，挥舞着大刀乱砍，给其实不需要的公司开大支票。想象一下他们的商业模式：一家本来该融1000万的公司，我们给它1亿。字面意思就是这样。很多情况下最终毁掉了他们投的公司，有时还毁掉了整个赛道。做一个思想实验：想象你是一个财政上负责任的WeWork竞争对手。</p>
+<p>天啊，你的日子会很难过——而且这样的公司确实存在。有人商业模式完全一样，却靠内部现金流增长，而不是孙正义的一张大支票。整个赛道都被毁掉了，对吧？垂直农业也是，软银投了。还有一堆，比如Katerra，各种建筑新方法。我的观点是：如果软银投了，哇，那个赛道就完蛋了。你最好赶紧挪到别处去，因为他们不只会毁掉自己投的公司，还会毁掉整个赛道。</p>
+<p>我不想变成那样。那不好玩。再说一遍，我不认为两个人募几十亿再去投是一个真正可行的策略，除非我们彻底改变做法，变得几乎像公开市场的投资者，在私募的二级市场里选股票。为什么不买二级份额，在你喜欢的名字上加仓？那都不是我热爱的风险投资。所以是的，我坚持做精品、细分、不可规模化的——我本质上就是在说，这是不可规模化的商业模式：我个人会一直学习，但我永远不会建立一个帝国。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>好。我们不一样，所以我喜欢人性的多样性。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>你从英国起步，兄弟，你想要城堡和护城河。你想要一条该死的大护城河，还想要投石机。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>如果我是你的孩子，我会说：爸，把钱给我。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>那是英国式的做法。很多年里，土地贵族、贵族和领主就是那种常态，把钱捐出去反而像怪人。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>对对，我们坐在哈特福德街5号，我们就是混蛋。是的，绝对是。那就是会发生的事。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>很幸运，我在90年代互联网泡沫的繁荣期开始做风险投资。</p>
+<p>想象不到有更好的时机了。但最重要的是，我的同学——那些雅虎（Yahoo）的早期员工、雅虎和eBay的创始人等等——在几个月而不是几年里赚到离谱金额的人，通常不会把成功归因于自己的努力和聪明才智。这种说法很难成立。相反，他们在很大程度上意识到自己运气好。当然，他们也承担了风险。</p>
+<p>但他们不会出来说：我最好把这笔钱囤起来，不让下一代拿到，这样我的孩子就不必做我做过的事。我不必在采掘业垄断三十年、做一些灰色生意才走到今天。那种人想囤钱。这些人把钱捐出去。我认为这对人类的社会结构不至于瓦解至关重要。这是对抗不断加速的贫富差距的唯一制衡。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s06">
+<div class="body-sec-head"><h3>长期教训：勿锁死赛道、追新意算法与31年不厌倦</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>看看今天的格局，比以往任何时候都更疯狂。我不知道该怎么理解它，该不该按场上的规则玩，还是不玩。我不知道这一切会不会以眼泪收场，会不会又是一次2021。你能不能凭着三十年的智慧，帮我理解一下？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>好。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>这会怎么发展？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>我先问：你是专注企业软件吗？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>不，我专注找了不起的创业者，在做法上超级灵活。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>好答案，因为我本来可以问不同的问题。我可以问几年前的清洁技术，或者企业软件的几波浪潮。我刚入行时可以谈半导体投资，因为当时有芯片领域的专家。然后有一二十年那不是好的投资赛道。所以第一个答案，我认为是要灵活，不要专注单一赛道。</p>
+<p>这是一个很长很长的波浪教训。我说长波的意思是，换一种有趣的方式重述你的问题，让像我这种老家伙有东西可答：好，你在几十年里学到了什么，而不是一个季度一个季度学到的？季度之间也许我们在学同样的课。在这个前所未有的增长时代，也许有新课要学，或者回到历史。但这些长期教训是什么？</p>
+<p>到目前为止，一些长期教训是：团队规模的乐趣，以及长期来看不专注赛道的高明之处。我想讲的就是这个。</p>
+<p>事情会变。如果我们相信自己卖的那套——无论正在发生什么——变化的速度会不断加速，对吧？摩尔定律一直在加速，按我喜欢的看法，它已经在指数曲线上走了130年。即使你自己就站在变化的前沿，也总会觉得像「未来冲击」。感觉会一直是：事情在变。那你能做什么？别锁死在一个赛道上，因为它可能直接过时。我们曾经熟悉的企业软件，人们在LTV对CAC比率上的所有技能，以及他们以为「我有一个分析工具来分析这些业务并做决策」的那套垃圾，在人工智能的未来里可能统统出局。你整个投资组合可能直接完蛋。</p>
+<p>那是系统性风险。所以我在1999、2000年前后意外发现的是——退出互联网投资，但不是因为我预见到崩盘。我向你保证，我没有预见到崩盘。我以为它会一直涨下去。</p>
+<p>亚马逊会更大，eBay会更大，谷歌会更大。好吧，但那很无聊。也极其无聊。我看到的每一份商业计划都是我已经见过的某种变体。好吧，谁在改变世界？</p>
+<p>谁在乎这个？我记得gazelle.com是让我开窍的那件事：一个在网上卖连裤袜的网站，还拿到了风险投资。</p>
+<p>对，gazelle.com拿到了风险投资，而且是我见过的第四个。我见过四份只卖连裤袜的商业计划。第一，我不喜欢地球上有更多连裤袜。</p>
+<p>第二，我们到底在得什么？这是一个创投赛道？所以我转向了纳米技术。那不是一个好赛道，做的过程中学到了一些东西，但它和互联网、企业软件几乎是能想到的最不同的东西。我想，干脆做硬科技吧。然后它演变成清洁技术，再到今天的合成生物学等等。好，今天是硬科技。</p>
+<p>但我用的算法、简单规则，是尽量投那些我以前从没见过、却又和我做过的事相邻的东西。所以我试图同时利用我的教育——我提到的那个博士学位——以及我在惠普（Hewlett Packard）做的芯片设计。我有一些技术背景。所以和萨特希尔不同，我想的是：怎么利用我的技术独特性？我做过的、当时也许没有别的风险投资人做过的事，去投新东西。这就是为什么我是最早投人工智能的人之一，具体说是投为人工智能定制的芯片，在2012到2014年那段时间，当时大多数风险基金根本没有人工智能作为投资主题，任何风险投资基金网站上都找不到。</p>
+<p>我不该说任何——至少我所知道的主要机构都没有。所以这个规则——我一会儿再回到赛道选择——为什么这一切相关？是因为我开始这样做之后，自然就在一个赛道崩盘之前退出了。这就是我离开互联网的原因：它们看起来都一样了。我在找新意。所以这种寻求新意的算法让我不断转向新赛道，拓展我学习和寻找新投资的边界，而不是舒适地待在「我就做芯片投资」「我就做人工智能，因为人工智能现在很热」里。那看起来像是显而易见的策略。不久前还有风险投资人说「我只做加密，因为加密很热，而且加密项目很多，我就做加密」。</p>
+<p>他们今天在哪儿？把那当作你的名片、你的品牌，是一个很艰难的位置。所有人对你的印象就只是一个加密的人。那祝你好运。所以那是中层学习。现在我把最好的留到最后，长期学习。</p>
+<p>我爱它。我可以做31年风险投资而不感到无聊。因为如果我是一个只投加密的人，那能持续多久？你就会想，该死，我要退休了，这无聊透了。世界不需要另一家加密公司。或者你投的东西不帮人——你投赌博、掠夺性市场，或者社交媒体，或者电子烟工具。你可以在电子烟、赌博、利用人性弱点上赚钱，但你不会对自己感觉良好。</p>
+<p>所以有一种东西叫终身持续学习，让世界变得更好，而且是在技术前沿这样做。作为一个极客，那正是我爱的。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s07">
+<div class="body-sec-head"><h3>英伟达五年后、专用芯片同质化与Frontier自研芯片</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>我喜欢这一点，也喜欢你做了31年仍然比以往更爱它。你提到了芯片设计的背景，以及2012、2013、2014年的早期投资。我们显然有英伟达（NVIDIA）这座金矿，最近又比以往更抖了一下。</p>
+<p>史蒂夫，五年后，英伟达会比今天更强，还是更弱？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>大约1995年，我想是96年前后，有一段时间Palm——Palm Pilot——的市值比英伟达加苹果（Apple）还高。</p>
+<p>那会是我会告诉你的一个：天啊，RIM（黑莓）、Palm，以及过去40年里每一家消费硬件公司，我会说：一有机会就卖、卖、卖。</p>
+<p>每一家都是。因为我认为这是风险投资涉足过的最差投资赛道。有成千上万家消费硬件公司拿过风险投资，但这是题外话。你问的是英伟达。所以我认为挑战在这里：未来显然在走向不同的架构。当我看这130年版的摩尔定律时，我看到了从机械到继电器、到分立晶体管、到我们熟悉的半导体或集成电路的转变。然后在其中，从英特尔（Intel）那样的CPU，到英伟达那样的GPU，再到比其他任何芯片都更擅长做人工智能的定制芯片——Groq被收购就是一个很好的例子。英伟达没有自己原生开发那个产品，但他们收购了一个，付了一笔离谱的钱，不过他们的股票也是一笔离谱的货币。</p>
+<p>他们会不会直接收购下一代——我认为会是模拟计算？那可能会改变一切。如果他们够聪明——一般来说你应该赌他们够聪明——就像我学到的，我想是太阳微系统（Sun）的比尔·乔伊（Bill Joy）说的：假设你公司外面的聪明人比里面的多。</p>
+<p>你的策略是什么？别假设你最聪明，别假设我能智胜这些人。如果愿意，我们可以回头讲这对风险投资怎么适用。但对英伟达来说，他们也许很聪明。他们也许会收购那些本来会颠覆他们的东西。他们也许会锁定专有的东西。想想上游的阿斯麦，有各种各样的方式可以竞争，让新进入者很难进来，他们在整个生态系统里都这么做，比如光刻胶用的化学品。</p>
+<p>有一大堆东西，他们可以让新进入者很难进来。每个成熟企业都这么做。所以作为山丘之王，我没法精确指出他们会做什么：监管俘获、在华盛顿的花招、关于谁知道什么的新规定、让中国难以造出这些芯片来竞争的出口管制。因为你可能会问，竞争会从哪儿来？</p>
+<p>比如我在做尽职调查时——我不说是哪家公司，是一家新的芯片公司，我们最终没投，但差点投了——我跟他们提供的所有客户推荐人聊过，每一个客户推荐人都说：我们不会买这家芯片公司的产品。我觉得这挺不寻常。</p>
+<p>这些是他们给我的名字。因为有一个例子是：我们是一家新云厂商，如果我们买了、甚至试用了那些芯片，我很确定我们就拿不到最新英伟达芯片的配额了。</p>
+<p>这没写下来，也没人明确跟我们说，但我们不会冒险去试新芯片，因为，哎哟，我们可能拿不到我们急需的英伟达芯片。</p>
+<p>他们可能会看不起不忠诚、还在外面敲锣打鼓的人。所以，天哪。甲骨文（Oracle）倒是冒了这个险，在这类新公司上下了注。我们看看他们会不会拿到配额，看看会怎么发展。但这只是成熟公司竞争的众多方式之一，我就是不想卷进去。</p>
+<p>我想看下一个东西。比如，怎么做出一种可以在三维垂直堆叠的模拟芯片，功耗低到像大脑一样，几十瓦，而不是数据中心那种兆瓦级，从而彻底改变计算的基底。是的，也许英伟达最后会买下它，但推动这个球往前滚，比决定我投不投英伟达有趣多了。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>如果我们看这一点并往前推，我们看到了Etched，看到了Fracta，还有已经上市的Cerebras。我们会不会看到芯片的专业化，就像风险投资和上市的Cerebras所暗示的那样？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>哦，有一大把。自2014年Nervana以来——我在它的董事会，后来被英特尔收购——在之后一两年里，大约2016年起，我们看到了几十家有同样想法的公司。他们的想法很简单：做一个专门跑神经网络的定制芯片。结果他们核心都有同一个基础数学运算，叫矩阵乘加，也就是matmul。你基本上在内存里有一个矩阵，比如一个2×2的数字网格，你需要把它们全部相乘，再把结果加起来。乘加，乘加。这有多难，对吧？有些人在算法上有一点小洞见：哦，一定要是32位浮点数吗？能不能是8位整数？</p>
+<p>能不能一直做到单个比特，像苹果买的那家XNOR公司？芯片内部的数值表示有一个谱系。好吧。但他们都有下面这些想法：我们要做什么？片上大量内存，这很重要。要分布式内存，不是去找一块大内存芯片，而是到处都有。有矩阵乘加，内存到处都是，然后大量互连，因为就像大脑一样，它受限于内存和互连。所以我们从数据通信行业借鉴，在芯片上做交换结构。于是有本地内存、分布式内存、大量相同的计算——那占了所有人工智能的99%。砰，他们都有同样的想法。</p>
+<p>他们都……所以Cerebras有点走了稍微不同的岔路，说我们来做有史以来最大的芯片——原谅我的脏话，说到法国又来了——做成晶圆级。这在过去已经被证明是个坏主意，但他们有一些想法：也许我们能让它行得通。</p>
+<p>但那是个小想法。这些都是小想法。Groq做的，也是小想法。最近有一些更让人想到的，你会觉得他们真的在努力从根本上解决内存瓶颈或互连瓶颈。但坦率说，要做根本性的改变，要说怎么拿到100倍、1000倍的提升，我认为你得做很激进的事，比如转向模拟计算。或者作为预告：你可以在单个晶体管里完成8位精度——8位分辨率——的矩阵乘加。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>那所有这些芯片公司会怎样，比如我提到的那些，很多情况下还没有产品，就以离谱的价格融资？感觉我们有点失控了。那种情况下会怎样？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>大量痛苦和煎熬。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>是吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>所以他们会经历——我们已经看到了，我认为这个模式会继续——丰年和饥年。有人走运，谁知道怎么走运的。</p>
+<p>你看其中一些收购，比如Scale AI，或者也许还有英伟达收购Groq，你会想：那家公司是怎么说服收购方付那么多钱的？</p>
+<p>很多钱。我不知道。说实话，在那些具体例子里我不知道他们是怎么做到的。但你会看到这种情况。然后剩下的所有人，音乐停了，又是那种抢椅子游戏——我想叫音乐椅——突然你没地方坐了。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>是不是每家公司都会自己造芯片？你看到Anthropic在自研，看到OpenAI的——你看到亚马逊、谷歌显然有TPU。中国的DeepSeek也在自研。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>特斯拉也是。对。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>特斯拉也是。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>对。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>是不是人人都自己造？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>大公司也是，因为就像我说的，这有点像商品化的想法。以前确实有、而且合理的，是资本密集度的门槛。如果你有妄想，你可能会以为3000万美元就能推向市场。我第一次投Nervana时，我就是妄想的。</p>
+<p>然后你学到，更接近1亿美元。顺便说，我妄想过很多次，包括特斯拉——以为推向市场的成本会比实际少一个数量级。如果我完全知道建一家汽车公司实际要花多少钱，我也许就不会投了。但谢天谢地我不知道。总之，以前1亿美元可不是轻易能拿到的。</p>
+<p>尤其大多数风险投资人不懂这个赛道。所以在人工智能 boom 之前，你怎么说服某人投1亿美元到一个东西上，而你投进去之前不知道会不会有爆款产品？那是最糟的：你对这是不是好主意，有滞后的确认。</p>
+<p>抱歉，是晚绑定。这就是为什么电子游戏是糟糕的生意。你不知道你做出来的游戏好不好。历史上一直是糟糕的生意。</p>
+<p>在21世纪初和90年代末，给半导体公司融资非常难。作为早期投资人我很热情，投了少数几家。拿不到C轮，拿不到增长轮，因为他们还没规模化，还没有收入，而那些银行家型的后期投资人不够技术，连想都不会想：人工智能？你在说什么？不行。挺可悲的。所以我历史上回避资本密集的生意，因为我不认为任何后期投资人会投我看到潜力的那类东西。</p>
+<p>谢天谢地，特斯拉和SpaceX突破了。顺便给你一个你也许会觉得有意思的小清单。SpaceX事后看来也许显而易见，我不太确定。2008、2009年，创始人基金（Founders Fund）和DFJ第一次投资、我加入董事会时，航天投资并不多。</p>
+<p>即使猎鹰1号和猎鹰9号成功了，也直到2015年，才有一家企业投资人——谷歌——投了9亿美元，然后一个奇怪的银行家型机构富达（Fidelity）投了1亿美元。所以SpaceX在2015年融的那10亿美元轮，是遥遥领先的最大一笔。第二大是同一年的Planet Labs。</p>
+<p>我当时在Planet Labs董事会，融1亿美元。航天领域从没人见过那个。事实上，那两笔融资加起来，超过了历史上整个航天赛道全部风险投资的两倍。</p>
+<p>之前几乎没有，然后每年都有几十亿美元进航天。回到我之前说的大约300只新风险基金，闸门打开了。但奇怪的是，我认为要等到那笔后期投资——富达和谷歌——早期投资人才会说：该死，整个投资栈，一直到公开市场，富达代表公开市场投资人，都认为航天是个赛道？好，太好了。</p>
+<p>我们涌进去做点什么：火箭。我们也造火箭。于是200家火箭公司成立了。顺便说，如果有完美的事后诸葛亮，我一家都不会选择投资。这又回到我之前关于消费电子的观点：如果有完美事后信息，说我想要那一家的A轮，我一家都不会选。</p>
+<p>一家都没有。这挺疯狂的。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s08">
+<div class="body-sec-head"><h3>从不怀疑SpaceX：回收遥测、星链与时间线误差很小</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>你有没有怀疑过SpaceX？你现在可以说了。我不是说怀疑埃隆，而是有没有一个时候你想：我就是不知道他能不能融到钱。你可以相信他，但……</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>没有。</p>
+<p>没有。我对埃隆做过的一些未来的大胆说法有过怀疑，但对SpaceX没有。不同的公司。所以我并不是完全没有批判性思维。但没有过——我回想一下，确保对自己诚实——没有过「该死，我们完蛋了」或者「这行不通」的时刻。那么有哪些重大大胆的事？火箭可回收是巨大的一个。别人都不认为行得通。我绝对相信行得通。</p>
+<p>事实上，在任何人相信之前，我们就有数据表明它运行得非常好。因为你把火箭从海上带回来时，它一次次爆炸，但你有很好的遥测，知道你的控制算法有多精确。你在摆动发动机，你在降落。</p>
+<p>外界没人知道，但在他们真正可证明地在陆地和船上着陆之前，它已经运行得非常好。然后你会想：该死，成了，就在那儿。布丁的证明在于吃。或者最近这次让所有人超级兴奋的星舰（Starship）捕获：天哪，他们抓住了上面级。是的。</p>
+<p>但上次他们说，如果海上那里有一座塔，我们上次也会抓住它时，没人相信。我们只是从海上带回来并测量结果，精度已经到了我们需要的厘米级。</p>
+<p>好。星链不是我们最初投资时的创立想法，那是后来的事。我深度参与了它的起源。我们差点投了一家初创公司，打算由DFJ和SpaceX一起投资这个「把星链作为SpaceX之外独立业务」的概念。</p>
+<p>然后它变成了内部项目。相反，我绝对相信它。那又是另一场巨大的信仰之跃。人们可能会说，什么？从太空来的互联网？哦，就像今天的轨道数据中心。这是最近的例子。每次埃隆做出了不起的事情，大多数在位者都说这不可能做到。</p>
+<p>顺便说，特斯拉也一样。没人会想要电动车。只用摄像头的完全自动驾驶永远行不通。永远行不通——所有其他公司都在喊。可你看，即使它已经行得通了，他们还在说永远行不通。挺疯狂的。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>对于「埃隆在预测上是对的，但在时间线上是错的」这句话，你会怎么回应？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>他在时间线上可能偏了，但和押错注相比，那是一个小错误。</p>
+<p>大得多的错误是认为某件事不可能，并因此彻底丢掉你的生意。想想SpaceX在美国和欧洲的竞争对手，他们连一个相关的产品都没有——联合发射联盟（United Launch Alliance）的产品管线里甚至没有能让他们保持相关性的东西。</p>
+<p>那是个糟糕的位置。你能想象吗？用软件类比：想象甲骨文面对一个新的云端新贵，比如salesforce.com，说：哦，该死，云计算？啊，我们真不认为那行得通。如果行得通，我们就得倒闭。政府得给我们几十亿美元，否则我们就倒闭，因为云计算永远行不通，但如果它……那就像，哇。汽车行业对电动车和自动驾驶也一样：哇，我们就要倒闭了。我们要关掉德国的制造，像梅赛德斯（Mercedes）那样。挺可悲的。好，这里面有一些原因，但我认为埃隆在时间上——当你是第一个做某件事的人时，很难预测一切何时会到位。</p>
+<p>对于会改写历史的事情——字面意义上历史书会记载这些成就——相差一两年已经很了不起了。和「可能还是不可能」相比，那有多无关紧要？更相关的是：如果可能，那是不是不可避免的未来，每个人都必须走的路？</p>
+<p>比如，所有车辆都会是电动的。所有车辆都会完全自动驾驶。在我看来，这句话不可能不是真的。那么多久？我没法告诉你是10年还是100年。100年会很疯狂，但想想100年后。你怎么可能还有足够多的人类在高速驾驶车辆？不，不会的。道路上不会允许那样。</p>
+<p>而抓住那个不可避免的未来，再倒推回现在，说：要让那个未来发生，我们必须解决X、Y、Z问题。我们把所有精力放在那上面，比如可回收火箭。如果每次发射都把火箭扔掉，发射永远不会便宜。现在这很明显。</p>
+<p>如果有可能做出完全可重复使用的火箭，它会主导所有其他策略，并让它们全部过时。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s09">
+<div class="body-sec-head"><h3>太空数据中心多空辩论：2030成本主导 vs 地面聚变翻转邻避</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>我们来玩个游戏好吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>好。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>就是太空数据中心。</p>
+<p>好游戏。多头、空头。这是这个项目的投委会。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>好。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>多头。我喜欢乐观。给我多头观点。如果它成了，会是什么样？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>嗯，在这一点上很难比埃隆更多头：大约2030年前后它会在成本上占主导，意思是在边际上，这么做比地球上任何地方都更好。在那个时间框架内，这是巨大的一跃。</p>
+<p>他会不会差一两年？也许是2032年。但如果那是最终终点——因为用水、审批，以及太空的优势：顺便说，24小时日照，你不需要储能，不需要季节调整。在地球上，你相信太阳能加储能是各地的终极方案，但储能目前是成本难题。</p>
+<p>那会突然扩展到——你说的是每年部署太瓦级，规模大到你能想象。你没有监管问题，也没有同样的地方税收体制——它不是地方的。回到那句：太空里没有邻避。这真的是一个辉煌的架构。</p>
+<p>那只是第一步，然后是月球上的轨道炮，利用那里丰富的二氧化硅、氧化铝以及制造太阳能电池的材料。月球上有很多。顺便说，月球上没有多少碳，没法靠那里的碳养活一百万人。</p>
+<p>碳含量是百万分之几的量级。不过，制造太阳能电池的材料很多。所以用机器人造太阳能板，再用轨道炮发射。轨道炮不必瞄准，因为月球和地球是潮汐锁定的，你直接把它发射到近地轨道。顺便说，那比从地球表面送上去便宜25倍。想象你有一块太阳能板，想把它送到靠近地球的近地轨道。</p>
+<p>你可以从地球发射，也可以从月球发射。从月球发射便宜25倍。是的，因为重力和大气。于是你开始建造巨大的数据中心，然后沿着太阳轨道平面向外扩展。这就是可能成为戴森球的开端。你会有一个环绕太阳的「计算质」球。一开始可以是一个环。</p>
+<p>它如此占主导。就像埃隆一直指出的——我觉得有些听众可能没听进去——木星占了太阳系绝大部分物质，太阳更是以某个巨大的百分比压倒一切。天哪，我们在地球上多渺小。即使我们把地球全部表面都用来计算，也只是我们在太空能做到的一小部分。人们会说，我不明白，那把我的脑子搞炸了。但大想法是：你不会被地球上的能源约束卡住——你问过这个——也不会被监管俘获卡住——我们谈过。太空里没有法国。</p>
+<p>我不知道为什么我觉得这这么好笑。我想这期节目会被禁。字面和比喻都是。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>你知道有些内容在某些国家会被禁，因为冒犯了那个国家。这期会被全国禁。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>被马克龙（Macron）禁。别担心，他待不长，没事的。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>值得骄傲。你会在欧洲其他地方获得更多收视。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>好吧，没人在乎。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>对。对不知道的人说，你人在欧洲，所以你说法国没有像样的创业者之类的话，就特别淘气，因为理论上那是你投资潜力的游乐场。</p>
+<p>好，多头讲完了。我很喜欢，很开阔思维。你真的得退后一步说，哇。那空头呢？为什么这行不通？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>可能有这样的情况：它没有按想象的那样工作。也可能是「它在经济上更好」这个假设没有实现。那可能来自地球上的竞争性活动。想象一下，丰富的核聚变比目前估计更快地可用。我们有两笔聚变投资，所以我们也在押那个角度，还有次临界裂变。</p>
+<p>任何不涉及核管理委员会（NRC）作为监管机构的东西，因为那对创新和创业是死亡之吻，有点像在法国。联邦航空管理局（FAA）也一样。任何会飞的东西我们都不投。如果会飞——无人机、载人，任何——我们都不投，因为FAA会介入。那就是七年地狱。</p>
+<p>好，回到主题。想象某种东西解锁了地球上丰富的能源。也许有一段时间——我不知道多久——那会变得更容易。对SpaceX来说，这有点像一种奇怪的对冲：如果潮流反过来，本地社区开始竞标数据中心、求它们来镇上，因为数据表明——强调一下——孟菲斯（Memphis）的税收收入创了历史新高呢？其他社区基于新的本地发电合同、自带电力等等，在数据中心旁边建一座聚变电站，实际上增加了地区能源供应，降低了消费者电价，一切都更好——想象这被人知道了。然后你可能会说，邻避主义翻转为激励，这在工业发展里通常你会预期看到：嘿，把你的数据中心建在这儿。我注意到南非总统就在两周前跑遍硅谷，求人们在南非建数据中心。</p>
+<p>嗯。这可能是一种趋势的开始。然后也许有一段时间——想象它是有补贴的。想象有人像法国那样醒来，说：该死，我们有核反应堆。</p>
+<p>我们在每个反应堆旁边建数据中心，再多建一倍核反应堆，因为德国不干，我们要把这做成差异化。如果他们有一天醒来决定成为建设者，那可能创造出有意思的公司。现在说对冲。</p>
+<p>SpaceX尤其会说：好，太好了，我们再建一些数据中心。我们很擅长这个，这是我们在地球上的核心能力。所以这并不明显对SpaceX不好，但可能对轨道数据中心接管到我们说的太瓦级的时间不利。</p>
+<p>会不会一直等到月球上有了轨道炮？</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s10">
+<div class="body-sec-head"><h3>OpenAI能否幸存、Meta抢不到好工程师、谷歌为何在前三</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>我昨晚在派乐腾上听了那期节目，开头提过。你说了另一件让我印象深刻的事。你说：「我不太确定会把OpenAI放进很可能幸存下来的名单里。」</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>对，好吧。为什么？我犹豫的原因是，这个答案我不喜欢公开说，但它回到人，而不是产品。我们很喜欢的一个投资论点——我先泛化一点，再试着回答你——是：与其投某项技术、某项专利、某项成就、某个「东西」，我们尽量投一家看起来有过程优势的公司：他们随着时间更创新，动作更快。所以部分背景是，你看Grok相对其他模型的进步斜率，或者当然Anthropic相对OpenAI，你会说，任何一场具体战役里他们在哪儿并不重要，重要的是他们改进得有多快。这也是我认为谷歌是一匹黑马的原因之一。我会把他们放进未来在超级智能上重要的公司前三名名单里——也许不在每个人的前三短名单上。</p>
+<p>如果我必须把谁踢出名单——那些是背景。好，如果有人掉出名单，因为我认为是Grok加上Space、谷歌——我们一会儿可以讲为什么——Anthropic，目前的当红炸子鸡，按某些指标。那么OpenAI呢？为什么不会？所以我们看进步的履历。他们做得最久，你本会预期他们最先，如果不是，就有别人以这种斜率超过他们。</p>
+<p>但还有领导者的品格。这也是为什么有日期，我不喜欢背后议论，但我就是不想为这样的人工作。我碰巧知道几家初创公司，一家几乎谈成了收购，另一家确实被收购了——我亲眼看到了不诚实的行为。音频是录下来的，毫无疑问，我可以回去再听。</p>
+<p>对，你说了X，然后没做到。还有我认识的真正聪明的人离开OpenAI，放弃每年5000万美元的薪酬，去加入Anthropic。</p>
+<p>我想，这不是好兆头。但你能理解我为什么犹豫：是的，我们是股东，因为他们收购了我们的一家公司，但我们不是投资人。直到刚才，我大体上有一条经验法则：绝不说我没投过的公司的坏话。我真的不喜欢别人这么做，我也真的不想自己这么做。</p>
+<p>所以这就是为什么我不……</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>不不不，我完全理解，你知道我们不是那种施压的传统机构。但告诉我你为什么讨厌萨姆。开玩笑的。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>不不不。让我说，我认识很多人在道德层面有过糟糕的经历。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>我完全理解，我们不必再深挖。但你提到的那些——Grok、谷歌、Anthropic——我也想：哇，史蒂夫，扎克呢？扎克的算力采购很猛，新闻也很猛。</p>
+<p>哇，你为什么把扎克和Meta排除在名单外？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>对，因为他们更糟。简而言之，没有一个像样的工程师会想去Meta工作。因为你知道，至少在SpaceX，如果你不在人工智能团队，你也在做很酷的事。你对自己做的事感觉良好，你父母也因为你在那家公司工作而高兴。</p>
+<p>你说我在Instagram／Meta工作。哦，对，我在做别的人工智能的事，但我在为那家可悲地是地球上最大的儿童贩卖渠道的公司工作——Instagram。他们知道，却不修。很简单，他们允许成年人溜进和年轻人的私信通道，把他们招募到国际上。所以Marici——一家帮助营救世界各地性奴隶的非营利组织——毫不犹豫地指出Meta是他们面临的最大问题。那不是我永远想为之工作的公司，而他们不修这件事，说明了很多。</p>
+<p>他们有一位CEO以为元宇宙是个东西。什么？谁雇了、谁收购了Scale AI。什么？在技术未来的方向上，顶层显然是胡闹。</p>
+<p>对比一下：人类将走向多行星，令人振奋。我们会有太空数据中心，非常开阔思维。我们会探索最终的边疆。哇，我能支持那个。而不是向内转，创造一个反乌托邦元宇宙，我们都戴着头显视频会议——硬件显然还没准备好进入黄金时段，人人都知道硬件还没准备好。谁想为一家老板刚把公司改名成VR世界的公司工作？不。所以他们疯狂流失人才。谷歌一直在往回挖人。那些去了Meta的人，很多又回到了谷歌。</p>
+<p>再一次：你会为Meta工作吗？他们开百万美元年薪，假设Anthropic给你每年75万美元，两边都有一些期权。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>你知道吗？</p>
+<p>抱歉，抱歉，史蒂夫。我会心动。我不是故意抬杠。要看情况。如果是埃隆，当然——每个创业者都知道埃隆就是埃隆。但如果是达里奥，而且我是在跟某个中层经理说话……</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>你选错对比了。好，那说基础的：假设是SpaceX或Meta。你不去太空工作，你去做人工智能。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>但除了埃隆以及SpaceX和Grok做的那些酷事，我对加入OpenAI的金融科技团队或医疗团队有那么兴奋吗？也许医疗团队因为影响会，但也不太。像马特和扎克也许。再说，我喜欢讨论。你可以争辩说，Scale的收购其实极有远见，因为他买来了一个第二联合创始人——亚历克斯·汪（Alex Wang），他现在非常高效地领导Muse，作为美国消费者的主要人工智能伙伴。</p>
+<p>我觉得那笔买卖看起来很……</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>那是解释他为什么付那么多的一个论点。你可以争辩：那是你想要的联合创始人吗？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>我不知道。我没问那个。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>对。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>对，我懂你。好。所以这就是为什么……</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>这些非技术创始人有时很难识别人才。杨立昆（Yann LeCun）是不是公司里不该放走的宝贝？有争议。</p>
+<p>但这些是他身边围绕的人，然后结果并不好。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>为什么看多谷歌？因为很多人说，哦，人才离开谷歌。现在谁想在谷歌工作？他们想去Anthropic和OpenAI。为什么看多谷歌？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>他们执行得非常出色。还有那个斜率。所以他们起步晚了，我认为是因为不可避免的困境——创新者困境之类，或者更好的说法是在位者困境：一家在市场占主导的大公司，从来不会是催化颠覆其核心业务的那一方。我指的是搜索。</p>
+<p>Transformer论文出自谷歌。发表之后，他们最大的愿望是能把那个精灵塞回瓶子里，让没人见过它。那其实是他们的头号希望，但显然不可能。</p>
+<p>原因是他们必须在商业模式上做重大转变：我们不再像以前那样用谷歌了，对吧？我们得到的是答案，不是链接。</p>
+<p>他们作为全球领导者的整个AdSense基础商业模式正在转变。他们不想比必须更早地催化那个转变，而当OpenAI出来时，他们不得不这么做。所以他们在追赶。但天哪，他们追得真猛。他们有一些惊人的人才，其中也有个性因素。</p>
+<p>聪明人招其他聪明人。DeepMind的收购对他们来说很棒。所以和Scale AI不同，我认为DeepMind是一次出色的、也许是有史以来最好的收购之一，当时普遍被认为价格很高，但事后看来非常值。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>当时是不是4亿美元，那笔乱局？哇，我记得那次被收购。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>正是。所以我看进步的速度，他们有一个有趣的飞轮——分发的数据飞轮：很多人在用，并给出反馈。所以你想OpenAI在哪儿？是的，因为他们很早有了ChatGPT，人们在用，那本身就是自我实现的。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s11">
+<div class="body-sec-head"><h3>特斯拉数据飞轮 vs Waymo传感器累赘与欧洲车企「已死」</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>SpaceX有推特（Twitter），Grok在那个场景里有大量使用，能拿到数据和人们写的内容。所以你不必去爬Reddit，X上就有全球对话在发生。</p>
+<p>Meta没有社交媒体——他们没有多少。而那个数据飞轮可能非常有价值。作为一个例子，我特别喜欢这个例子，它是外面为数不多清晰的例子之一，而且是在物理人工智能领域：由于特斯拉一些幸运加出色的举动，但起初是幸运的。</p>
+<p>他们每周收集的自动驾驶数据，比Waymo整个历史加起来还多。是的，差距巨大。在那个出色的处理器决策上，也许是埃隆过早预测完全自动驾驶何时到来的副产品。</p>
+<p>多年来，所有特斯拉都已经装上了自动驾驶所需的摄像头，而且无论是不是自动驾驶汽车、无论客户有没有买那个功能，它们都在收集数据。</p>
+<p>然后他一直说快来了、快来了、快来了。所以那是第一：给所有车装上设备。第二：没有走雷达和激光雷达的路，所以装起来并不贵得离谱，只是摄像头。因此给所有车装上非常便宜。所有那些车都在收集数据。</p>
+<p>我记得有个例子：有一段时间，房车后面自行车架上的一辆自行车突然把系统吓到了，猛踩刹车，因为不知从哪儿冒出一辆显然横在我面前的自行车。</p>
+<p>但它是在房车后面。所以他们说，好，我们去收集成千上万小时「车辆后面挂着自行车」的数据，确保不再犯这个错。砰，搞定。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>史蒂夫，哪一句更对：鉴于你刚才说的，特斯拉被严重低估，还是Waymo被严重高估？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>我没法谈特斯拉，尽管我知道我会往哪边答。我回答另一个，你可以猜我对特斯拉会怎么说，因为我不能谈一家上市公司。但我认为Waymo也许有点被高估了，因为他们迟早会意识到，整套传感器栈是一个累赘。那是一场巨大的赌注。顺便再说一次，又是特斯拉对上所有人。</p>
+<p>仅摄像头就足够了。埃隆的信仰之跃是：一只眼睛的人也能开车。而「一只眼睛」挺有意思，因为你其实不需要立体视觉。你需要对时间的积分。所以他们实际上做的是视频分析，不是静态图像分析。一只眼睛的人通过运动来判断深度。</p>
+<p>车也可以。好，那就多装些「眼睛」。人会看后视镜；与其让一只眼睛转来转去，不如简单点，在各个方向都装上眼睛。</p>
+<p>砰，好。所以靠这么简单的一套，我们已经在驾驶上超人了。没有雷达，没有激光雷达。你看看那些Waymo，会想：每辆车的成本真高。</p>
+<p>而且是定制的，对比你的车队。如果任何装了硬件4.0那套的客户，突然想要赛博出租车体验、把自己的车拿去变现，他们将来可以打开那个功能。这不贵。</p>
+<p>它内置在低成本汽车里。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>对。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>所以这就是为什么——我敢说，我有时觉得自己像电影《第六感》（The Sixth Sense）：我能看见死去的公司。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>对。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>而他们还不知道自己已经死了。</p>
+<p>对。所以美国的联合发射联盟，欧洲大多数汽车公司，哎哟。欧洲的汽车行业是……</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>拜托，史蒂夫。我不想连德国市场也丢了，好吗？我们干掉了法国，不能再干掉德国市场。欧洲就没人了。听我说。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>顺便说，那种反应是——所有公司都这样，苹果、谷歌：创新型公司不会在自己的核心业务里引领颠覆性变革。如果你的核心业务是内燃机汽车和卡车，像戴姆勒（Daimler），你就不会引领——尽管他们有前排座位。他们足够相信，投资了特斯拉，在黑暗时刻救了特斯拉，而且要求埃隆担任CEO，这是他们条款清单里一个迷人的小脚注。</p>
+<p>尽管如此，他们还是没有相信到自己去做。现在他们说，我们不会在德国造车了，不会再投资德国的工厂了。什么？</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s12">
+<div class="body-sec-head"><h3>网络安全真担忧、快问快答：霍夫曼、格温、十年丰饶</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>说到看见「尸体」，在进入快问快答之前，我想谈一件让我非常紧张的事，史蒂夫，我想听听你的智慧。</p>
+<p>我非常紧张我们一些最关键基础设施里看到的漏洞，以及那些如此显眼的网络攻击。我这么紧张对吗？这会怎么发展？你怎么看？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>正面情况是，仍然依赖RSA 2048的核心基础设施元素并不多。军方、金融机构等早就转向了椭圆曲线和其他技术。所以一个相关问题是：他们会不会同时破解支撑公钥密码学的所有数学非对称性——也就是存在数学单向函数的想法：乘数字比分解质因数容易。</p>
+<p>椭圆曲线解释起来复杂得多，但数学往一个方向比往另一个方向更容易。首先，并不显然存在解。换句话说，密码学社区一直有一个信仰之跃：没人会找到办法让那些变成对称的。</p>
+<p>也许那是对的，即使最聪明的聪明人加上人工智能，也弄不明白，也许吧。但也许椭圆曲线是不可破解的。他们过去以为威胁是量子计算，不是人工智能：量子计算机能用所谓肖尔算法（Shor&#x27;s algorithm）非常快地分解整数。那是对我们以为经典计算机能做什么的算法扭曲，但那些还没来。不过我们知道它们会来。我们知道它们会来得够久，所以我们已经在降低依赖。这是一个小的关键论点。第二，也许更容易理解的是，有很多防御手段正在快速出现：检测那些试图钻人类漏洞空子的模式。很多出问题的地方都有人掺和，比如那次大规模的币安（Binance）崩盘。</p>
+<p>如果没有内部员工掺和，那会难得多。所以你怎么用人工智能更好、更快地检测异常来解决这些问题？那实际上可能成为一种快速出现的防御手段。当然，在白帽——也就是好人——测试历史系统、发现PHP的问题并在被利用之前修好的程度上，到目前为止，吹着口哨假装没事，我不知道该怎么说，到目前为止还好。我现在在另一边真正担心的，是用平庸的人工智能加上人的合谋、宣传战所能造成的纯粹伤害。</p>
+<p>无论渠道是TikTok，还是回到Meta和Instagram，操纵大众舆论的能力——「数据中心不好，它们用水」——这是中共资助的行动：有什么比让美国人自己从内部拆掉美国经济更好的办法？太容易了。他们用人工智能测试什么更有效，做AB测试，用所有现代技术，做出丰富的视觉内容和其他吸引年轻一代的东西，传播服务他们需要的信息。朝鲜和俄罗斯也在做同样的事。所以我担心我们会有很多政治撕裂和动荡，社区凝聚的社会结构瓦解，以及某种政治社会灾难。比起「公用事业宕机了」或者「某家银行被黑了」，我更担心这个。</p>
+<p>我担心这个，是因为做这件事的人更少。这不像是任何一个实体的管辖范围，去对抗它、关掉它。而我们不关掉TikTok——我的意思是，在中国他们很聪明：脸书不会在中国运行，我们不会让你们把那种宣传带进我们国家。</p>
+<p>开什么玩笑？可我们却让他们对我们这么做。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>对。快问快答前最后一个：民主党政府会怎样最有意义地改变我们的工作和科技？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>他们会试图改变，试图让美国再变成法国，或者再变成英国。对，他们看着那边，我不知道他们在滑向社会主义和开放边境的榜样里看到了什么，但他们会试图那么做。所以作为投资人，我们能指望的最好情况是，希望他们什么都做不成，因为他们大概不会做什么正面的事。这是我对政府整体、以及遗憾地对许多变大的NGO的愤世嫉俗看法：他们实际上并不推动自己成立时要推动的事。他们变成自我延续的实体，只想扩大权力和控制范围。</p>
+<p>他们不喜欢——他们的选民是谁？无论你谈的是教师工会对教师和学生：他们是在帮教师，还是在帮工会？无论是政府说我想多征税多花钱：那是因为我关心我们花钱的人和那些社会项目，还是只是因为我喜欢有大预算？</p>
+<p>可悲的现实是，官僚机构自我繁殖、变得僵化，你得离开这个世界才能把事情做成——字面意义上，当然是离开法国。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>对。在我们因为法国评论被逮捕之前，我们来做快问快答。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>那会是……</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>兄弟，我会收到很多美国……</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>你能追踪法国的听众，几个月后告诉我，我们在法国相对世界其他地方表现如何吗？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>亲爱的朋友，你会在评论区看到。你不用去查。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>我不只要法国最大声的抱怨者。我想知道，法国人听了这期吗？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>哦，百分之百。顺便说，我觉得他们会听，因为他们那么爱抱怨，反而会同意这些。好，快问快答。过去12个月里，你改变主意最多的是什么？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>大概是关于我自己的社会情感学习的事。顺便快速说一下：我一直记得我说我喜欢终身学习。有一天我太太真的把我叫醒了：如果那是真的，为什么不像对待别的事一样对待你自己的个人发展？于是我去了霍夫曼项目（Hoffman Process），某个时候还做过迷幻药辅助治疗，意识到可以发生一次非常大的解锁——这也许是过去大概24个月里的事——如果你接受你可以改善一切：你的道德，你可以改善作为一个人的自己，你可以改善如何与他人互动，你可以改善你的社会情感一切，你的共情。如果那是可以改善的，你可以在那个领域学习，那么一个含义是：不要把「你此刻还不够好」当成侮辱，因为他们不是在说你是坏人，而是说你有功课要做，你可以成为更好的人。</p>
+<p>当你回看过去后悔的一些事，你不必把那当作你的身份——我过去在个人生活里犯的错。那不是我今天是谁。我和那个人是连续的。</p>
+<p>我看到自己怎么从那里走到今天，我希望还能更好。这对我个人是一次非常大的解锁，我希望它能波及到业务里。有业务上的人说，哇，我现在能以以前从没过的方式和你产生共鸣，和我每天一起工作的人。你似乎变好了很多，但这对外界不可见。</p>
+<p>你得在对话里才能看到。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>霍夫曼棒吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>对，强烈推荐。对不知道的人说，那是一周的静修。没有手机。你回到孩童状态，整个星期只被用童年名字称呼。比如你三岁时父母用的小名是什么？整个星期我都是Bupu Lupu。没人知道我叫史蒂夫，没人知道我是风险投资人。</p>
+<p>他们知道我是Bupu Lupu。天哪，这太治愈了。他们喜欢的是我是谁，不是我投射出来的东西——真正的我。他们想和我说话，不是我的成就。那正是我当时在挣扎的核心问题。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>很多人跟我说它如何改变人生。你坐过的董事会里，最好的董事会成员是谁，为什么？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>安东尼奥·格拉西亚斯（Antonio Gracias）。注意我没犹豫。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>嗯。为什么？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>对。来自Valor，他是后期投资人，曾在特斯拉董事会。有点像从萨特希尔学到的：这是一个把商业艺术做得如此完美、而我做不到的人。</p>
+<p>我怀着敬畏和钦佩看着他们撸起袖子，作为运营管理者钻进战壕——因为他们的出身是投资工业企业，比如金属加工厂、弹药制造商之类，造东西的人，对吧？和正常风险投资正好相反。然后再把那套带到特斯拉这类核心是软件的公司——SpaceX也一样——但他们在造东西。</p>
+<p>当他们在那些东西上遇到麻烦，比如机器人全挤在一起，太近了之类的，他们字面意义上会在工厂地板上和管理层一起待几周，特种部队式地重新设计制造，重新设计特斯拉销售团队的销售队伍和薪酬体系。这已经是够久以前的事了，不是内幕信息。太厉害了。在我投过的任何硬科技公司上，我都更想有他们在身边，超过任何其他团队。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>关于埃隆，有什么是没人看见、而你觉得他们应该知道的？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>我想说的是他意图的真诚。他把心放在袖口上，当事情真实且重要时，公开说出大多数领导者大概不会说的话。我记得有一次特斯拉投资者电话会，当时我在董事会，他基本上就这么走了一遍：「对，如果我们达到自己的汽车出货计划，我们就需要比目前地球上制造的还多的电池。」显然那不可能。所以我们得自己建这个东西——我们自己的电池。</p>
+<p>我们需要建有史以来构想过的最大电池厂。那还没融资。没有资本来源去建那样的东西，而你基本上是在向世界承认：如果我们不建这个东西，我们就达不到自己的汽车计划。谁会在筹到钱之前就这么说？然后他们就像悄悄地建工厂：好，我们去建工厂吧。所以有过一堆这样的声明。当人们以为他要么口是心非，要么有不可告人的动机或议程时——不。绝对没有。他深深关心人、使命，以及每家公司要去实现的成就，那是真诚的。</p>
+<p>那是我想补充到人们对他了解中的东西。我认为他是美国梦最伟大的一击。史蒂夫·乔布斯（Steve Jobs）很伟大，但看看他彻底重组的行业有多少、有多多元——有些行业几百年没出现过新进入者，比如隧道掘进设备。四大公司的领导者都来自19世纪。</p>
+<p>那是一个几乎没见过什么创新的行业。汽车行业在特斯拉之前的50年回想起来真的很无聊。航天在SpaceX之前二三十年也没什么动静。</p>
+<p>最优秀、最聪明的人没有进入那个领域。航天飞机时代，天哪，对航天爱好者来说太糟了。而他是美国移民，并没有带着什么进入王国的特殊钥匙来。他基本上挑战了军工复合体，挑战了一些最大、最根深蒂固的行业——能源、汽车、高度监管的行业。这太疯狂了。想象我们去俄罗斯说：我们要在俄罗斯建一家军事公司，作为非俄罗斯人挑战俄罗斯所有在位者。什么？</p>
+<p>那绝无可能发生。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>我能问你吗——我希望我被允许问这个——但我一直对格温·肖特威尔（Gwynne Shotwell）很着迷，她是一位了不起的运营者，在幕后非常受尊敬。</p>
+<p>她是什么样的人，关于这位对如此多成功负有责任、却也许没那么广为人知的人，我们应该知道什么？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>对对，这是个很好的问题。她太棒了。她有能力处理组织里的阻抗失配。换句话说，有人非常聪明、技术很强，而另一组运营者只需要把工作做完；或者有人很擅长谈未来，而客户依赖的是现在：我要今天的火箭，不要明天的火箭。</p>
+<p>那你怎么办？所以和工厂、和客户的所有互动都是格温。从一开始就是她。她从一开始就在。更广泛地说，我注意到初创公司里的一个模式：核心往往有一对动态双人组，要么字面就在创始团队里，要么之后很快出现。想想乔布斯和沃兹尼亚克（Wozniak）。</p>
+<p>想想人人都听说过的拉里·埃里森（Larry Ellison），但鲍勃·迈纳（Bob Miner）从第一天就在。安静的内向者把事做成。显然还有谢尔盖（Sergey）和拉里。通常就是一对。不是那种「一人崇拜」——整个公司都要像那个CEO，因为公司全是这个CEO。而是认知功能上的某种疯狂多样性，却有相互尊重。那是关键。</p>
+<p>你必须尊重认知能力的多样性，这样这对搭档才能做任何单个大概做不到的事。想想乔布斯和沃兹尼亚克，标志性的例子，很简单的例子。这位有远见的营销人和产品设计师乔布斯，用书法去思考字体。然后你有钉子和螺栓：我从设计里拿掉了四个电阻，我设计了有史以来最优雅的磁盘驱动控制器，把它塞进这个小包装——沃兹尼亚克。很出色，但不是你想让他去对客户说话的人，不是你想让他描绘公司未来方向的人。</p>
+<p>但他们彼此尊重对方的技能。那种动态双人组，是我在大多数公司里寻找的，而格温对埃隆来说就是那样。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>她做了那么多，而关于她说得那么少，所以我想提这一点。最后一个给你。</p>
+<p>展望10年，你最兴奋的是什么？很多人提到生物医学，那是一个显而易见的。你最兴奋什么？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>每当我想短期预测——比如10年——这有点好笑。我能做的最好的事，是想那时会显而易见、而现在还不显而易见的事，因为重大转变需要时间。比如2012年我说，五到十年后，电动车是不是未来就不会再被争论了；完全自动驾驶是不是未来也不会再被争论。所以我认为10年后，我们不会再争论丰饶的可能性。你有深海关键金属资源，来自像那家矿业公司等等。</p>
+<p>你有需求可能无界的计算——顺便说，这在经济史上真的前所未有：有一种产品或服务，你认为需求没有有限上限。食物这类消费品有明显的上限：世界最多能吃多少。</p>
+<p>不会从那个上限再涨10倍。没人会多吃10倍。计算可能无界。它可能是给经济的每个部分、每个商业赛道、每个移动物体加上神经系统的东西。人形机器人浪潮会在10年内展开。人们要么会看到那是未来，要么不会，但不会再争论了。不会再是「我不觉得那些人形机器人会出现在我家」之类。不再争论。所以后稀缺社会的可能性——在医疗一侧，那时已经走过了大流行病。Centivax是一家开发通用疫苗的公司，先做流感，接下来是疟疾、所有八种疱疹病毒、所有冠状病毒，一针搞定。如此有效，以至于你实际上可以根除这些疾病。</p>
+<p>想象像根除天花一样根除流感。也许人工智能终于会破解生物学和毒性副作用这些极其复杂的信息系统，让个性化癌症疫苗成为常规——它们已经开始发生了。还有某种意义上的数字疗法：你不再有「哪个小分子能和某个受体位点结合来制造疗法」的试错，而是有RNA，用身体作为制造系统，内源性制造疗法——就像我们已经在做的更好的农药、更好的作物健康产品，已经在作物上喷洒，字面意义上是植物和种子的RNA疗法，杀虫、让植物更健康。对人也这样做，疫苗是第一个产品，再扩展到癌症疫苗、阿尔茨海默病疫苗——那大概会是一种预防当今大部分神经退行的疱疹病毒疫苗。于是我们活得更久，心智更好、更完整地变老。</p>
+<p>我期待那个。同时每个人都应该尽早打带状疱疹疫苗。能找到办法就尽早打，必要时自费也要打带状疱疹疫苗。这是个小提示，以避免以后的阿尔茨海默病。然后我想，如果我们没有被我告诉你的那种社会瓦解毁掉——</p>
+<p>那些恨进步的人，他们想通过神权政治或其他倒退的野蛮状态让人类倒退。如果那赢了，那我们接下来10年就完蛋了。但如果那没赢，这个未来能产生的丰饶，希望对所有人都显而易见。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>你会不会搬出美国？什么情况会让你离开？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>好问题。我爱加州——尽管它正滑向「加税—花钱」、想再变成法国的死亡螺旋——但我相信美国仍然是地球上任何国家里机会最好的，尽管它容易受外部影响。如果你能想到过去五年美国的任何抗议运动，它很可能是中国资助的。</p>
+<p>任何被抗议的事。嗯，那有多容易？但我们有那么容易被操纵吗？挺吓人的。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="harry"><div class="label"><span class="badge" title="哈里·斯特宾斯（Harry Stebbings）">哈里</span></div><div class="content">
+<p>听着，兄弟，我超爱做这期。太好玩了。比你其他那次对话好多了。</p>
+<p>你太厉害了。非常感谢你来做这期，兄弟。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="steve"><div class="label"><span class="badge" title="史蒂夫·约维特森（Steve Jurvetson）">史蒂夫</span></div><div class="content">
+<p>谢谢你。</p>
+</div></div>
+</section>
+</main><footer class="note">字幕整理稿 · 仅供阅读参考</footer>
+</div>
+<button id="top" type="button" title="回到顶部">↑</button>
+<script id="data" type="application/json">{"channel": "20VC with Harry Stebbings", "title": "为什么好工程师不愿去Meta｜史蒂夫·约维特森（Steve Jurvetson）谈埃隆·马斯克、AI对齐与风投", "url": "https://www.youtube.com/watch?v=PJl4T1vZ-nI", "videoId": "PJl4T1vZ-nI", "published_at": "2026-12-07", "duration": 5435, "caption_source": "yt-dlp-auto / auto-en-orig", "guests": ["史蒂夫·约维特森（Steve Jurvetson）"], "speakers": [{"id": "harry", "name": "哈里·斯特宾斯（Harry Stebbings）", "role": "host", "short": "哈里"}, {"id": "steve", "name": "史蒂夫·约维特森（Steve Jurvetson）", "role": "guest", "short": "史蒂夫"}], "intro": {"summary": "20VC的哈里·斯特宾斯请来未来创投联合创始人、SpaceX长期董事与特斯拉前董事史蒂夫·约维特森。对话从「前沿AI无法真正控制与对齐」展开：训练网络像管教青少年，过度对齐会削弱推理；Anthropic以可解释性立命却进展有限，完美对齐反而可能助长威权AI。瓶颈在能源与审批，出路指向太空/深海数据中心、地热与蕾丝光刻。史蒂夫解释为何坚持约2亿美元小基金、拒软银式毁赛道；谈英伟达可用收购与生态卡位、专用芯片同质化与Frontier自研。他从不怀疑SpaceX回收与星链，认为时间线误差远小于押错可能性；太空数据中心多头看2030成本主导，空头看地面聚变翻转邻避。OpenAI因进步斜率与领导者品格不进其幸存者短名单；Meta因Instagram儿童安全与元宇宙方向抢不到好工程师；谷歌凭执行斜率与DeepMind进前三。特斯拉视觉数据飞轮对比Waymo传感器累赘。网络安全上他更忧AI宣传撕裂社会。快问覆盖霍夫曼静修、格温·肖特威尔双人组与十年丰饶（通用疫苗、人形机器人、无界算力）。", "points": ["AI对齐不可能论：复杂训练造物内部不可理解，像管教青少年；过度RLHF/对齐会削弱推理，学习应在「如何更好训练」的过程上。Anthropic把约100人调去对齐、以可解释性立命，但进展多是「闪烁图案」；完美对齐若可行，威权人口更多，可能更可怕。", "责任与监管：模型作恶应追责（类狗拴绳/父母责任），而非坐等第230条豁免；可用对抗性AI做输出审查，但须全球同步，否则中国等不受限——约15年前其用人脸监控数据做出当时最好识别。", "能源与算力基建：邻避与审批是瓶颈；太空/深海/地热/铺地太阳能+星链可绕开；投蕾丝光刻挑战阿斯麦产能。太空数据中心多头看约2030成本主导与月球轨道炮（送近地轨道约便宜25倍），空头看地面聚变与「抢数据中心」翻转邻避。", "投资哲学：未来创投约2亿美元、两人团队，拒高价后期与软银式毁赛道（WeWork/垂直农业/Katerra）；追「未见过却相邻」比锁死加密或企业软件更抗周期；「全投埃隆」事后或是最佳策略，但本人仍要懂才投。", "公司格局：OpenAI未必进幸存者名单（斜率+品格，熟人弃约5000万美元年薪转Anthropic）；像样工程师不愿去Meta（Instagram儿童贩卖渠道问题、元宇宙）；谷歌因执行/DeepMind/数据飞轮进其超级智能前三；特斯拉每周自动驾驶数据超Waymo历史总和，纯视觉相对激光雷达栈或更优。", "埃隆与十年：回收在公开成功前遥测已准；时间线偏一两年远小于认为不可能而丢生意；格温处理客户/工厂阻抗失配，是乔布斯—沃兹式双人组；十年后不再争论丰饶、电动自动驾驶与家用人形机器人，通用疫苗与RNA疗法可推进，但反进步社会瓦解是最大尾部风险。"], "verdict": "值得看：约1小时31分钟，硬科技VC元老近距离讲AI对齐哲学、太空算力、基金规模选择、英伟达/Meta/OpenAI/谷歌与特斯拉—Waymo，事实密度高（金额、年份、公司名、因果）。可跳过：若只想听短平快「买什么股票」清单，或反感节目中大量嘲讽法国/加州监管的题外话——无中插广告，但政治辣味重。", "audience": "关注AI对齐与安全监管、太空/能源数据中心、硬科技与深度科技投资、SpaceX/特斯拉/英伟达与大模型公司格局的听众；做早期VC或深科技创始人。"}, "sections": [{"id": "s01", "title": "开场与AI对齐不可能：工程造物 vs 训练造物", "start_sec": 0, "summary": "节目以预告片段开场：训练人工智能像管教青少年；如果对齐每次都奏效会很可怕；每次埃隆做成大事，在位者都说不可能。哈里介绍嘉宾史蒂夫·约维特森（Steve Jurvetson）——未来创投联合创始人、埃隆最早支持者之一，曾任SpaceX与特斯拉董事。正式开场用派乐腾同步骑车的笑话暖场后，哈里追问：为什么控制和对齐不可能？史蒂夫称这是信念而非证明——足够复杂有趣的迭代算法造物（大脑、前沿神经网络）内部不可理解。他区分工程造物（乐高式可分解设计）与训练/演化造物（黑箱）。约2012年卷积网络认猫时尚可窥见边缘/对称检测器，但今天几乎无法靠窥视改进网络。麻省理工最近改千问少量权重、不重训就修好数学「神经症」上了新闻，但未证明可推广到「变聪明」或英法切换。类比：对齐像强行洗脑青少年，过度基于人类反馈的强化学习会削弱推理；学习应发生在「如何当更好父母」的过程上，而非脑外科式改神经元。"}, {"id": "s02", "title": "Anthropic使命与可解释性：为何达里奥仍押对齐", "start_sec": 423, "summary": "哈里问：若对齐不可能，为何达里奥与Anthropic昨晚还把约100人从强化学习调到对齐？史蒂夫回忆曾告诉Anthropic创始投资人「你们要做的不可能」，事后后悔没投。他梳理讽刺起源：贾恩·塔林等人因拉里·佩奇主张不必「人类中心」而惊慌，办波多黎各会议并创立非营利OpenAI；达里奥团队又因认为OpenAI变危险而拆出Anthropic，把可解释性当作第一天研究目标。至今可解释性进展有限，多是网络内「闪烁图案」，远非工程师期待的分解设计与控制。他约25年前就把前沿网络称为「外星智能」——只能在接口理解。杰夫·霍金斯以为可剪切粘贴「法语能力」，但这正是做不到的。为何仍做？可能真害怕；也可能愤世嫉俗地看是市场第一名抽身后梯子、喊暂停开发并称开源危险——对领先者过于舒服。"}, {"id": "s03", "title": "责任、监管层与「完美对齐」的危险", "start_sec": 707, "summary": "哈里问：控制不了就全开军备竞赛、别管「青少年」吗？史蒂夫谈能动性与责任：可类比狗拴绳法与父母对子女犯罪的责任，美国已有父母入狱案例；训练出害人模型者应负责。AI公司在游说类似第230条保护（搜索/社交平台不对用户内容负责）。另一条路不是洗脑对齐，而是对抗性「监管层」：用竞争者训练的另一模型筛查询与输出（天花、病原体基因等），标记可能违法内容；但须问能否逃出沙箱，以及中国、朝鲜是否同意——核军备核查曾证明集体行动可能。他指出中国约15年前用约3亿监控人脸做出当时最好的人脸识别，隐私更松。思想实验：若完美对齐可行，生活在威权国家的人更多，可能出现更多威权对齐的AI；若对齐奏效反而可怕——科幻里机器人起义对抗的也许正是威权对齐的AI。"}, {"id": "s04", "title": "能源瓶颈、太空/深海数据中心与硬科技投资人稀缺", "start_sec": 998, "summary": "哈里担心即使前沿竞争力在，能源供给也会让西方落后：中国可迁走约300万人建水电；欧美有邻避与许可证地狱。史蒂夫称瓶颈包括审批、选址、散热、内存、光刻。对策：太空、深海、地热（深层岩体）、西得克萨斯Ambrosia式「太阳能板直接铺地」+电池，再用星链连远程推理节点（可容忍少量延迟）；他们也投核能与聚变。阿斯麦是垄断供应商且产能不足，他们投了欧洲大陆唯一项目蕾丝光刻（挪威物理+巴塞罗那AI），希望相对阿斯麦再扩约100倍。谈到欧洲硬科技VC缺失：红杉等撤离后所剩无几；他心目中懂航天的投资人除自己外只有DFJ Growth的兰迪·格林。对比：某大航天上市公司领投人不知道火箭实验室并无多年完全可回收火箭，却投超2亿美元；过去五年约300只基金涌入航天，许多在造SpaceX已放弃的「猎鹰1号级」小型火箭，入轨成本无竞争力。他承认「全投埃隆做的事」事后可能是最佳策略，但自己不会投不懂的东西；萨特希尔当年合伙人甚至没用过电脑却精于「看人」投资。当前「新实验室」常因半名人身份以平均约40亿美元起步估值募资，他不确定如何只按人定价。"}, {"id": "s05", "title": "为何坚持2亿美元基金：小团队、拒后期泡沫与软银毁赛道", "start_sec": 1459, "summary": "哈里问有否对埃隆说过不：投资端基本没有；后续轮因基金仅约2亿美元写不动大支票，有时用SPV让LP加仓SpaceX/xAI。本世纪埃隆与堂表亲项目几乎全投过（Everdream、SolarCity等）。为何不募数十亿？2018–2019与玛丽安娜两人创办未来创投，认为5–7人是创造性事业上限，两人无需合伙人会更敏捷；2亿美元是服务不足的中间档——种子基金苍蝇般多，一有成绩就贪管理费去募10亿。小基金可礼貌拒掉种子后直跳100亿美元估值的离谱轮，而大厂美元加权多进高价后期，撤出时信号刺眼。哈里认为可写一年两到三张4000万美元支票；史蒂夫说自己不为薪水——超额财富已捐慈善——热爱学前沿，讨厌像银行家在已有选手中挑赢家，或像孙正义给本该融1000万的公司1亿、毁掉WeWork对手、垂直农业、Katerra等整个赛道。他选择不可规模化的精品学习型模式，不做帝国。"}, {"id": "s06", "title": "长期教训：勿锁死赛道、追新意算法与31年不厌倦", "start_sec": 2023, "summary": "面对「会不会再来一场2021泪收场」的迷茫，史蒂夫先确认哈里不锁死企业软件，强调要灵活、勿赛道专注。长期课：享受小团队；不锁赛道。变化在指数加速（他看摩尔定律约130年），LTV/CAC那套企业软件分析工具在AI时代可能失效，组合有系统性风险。他1999–2000离开互联网不是预见崩盘，而是无聊——第四份网上卖连裤袜的gazelle.com计划成了临界点——转向纳米、清洁科技、合成生物等硬科技。规则：投「未见过却相邻」的东西，发挥惠普芯片与神经网络博士背景；2012–14已投AI专用芯片，当时主流基金网站上几乎无AI主题。追新意使他在崩盘前离场；纯加密名片今日处境艰难。31年仍热爱，因持续学习与在技术前沿让世界更好，而非靠赌博/电子烟收割人性弱点。"}, {"id": "s07", "title": "英伟达五年后、专用芯片同质化与Frontier自研芯片", "start_sec": 2350, "summary": "哈里问五年后英伟达更强还是更弱。史蒂夫以约1995–96年Palm市值曾超英伟达+苹果作警示，称消费硬件是VC最差赛道之一。摩尔定律谱系从机械到CPU到GPU再到定制AI芯片；Groq被英伟达高价收购显示其可用股票货币买下颠覆者。他引用比尔·乔伊：公司外聪明人更多——英伟达可能收购模拟计算等下一代，并靠阿斯麦上游、化学品、出口管制、监管俘获卡死新进入者。尽调中一家差点投的新芯片公司，其客户推荐人全说不敢买，因怕失去英伟达最新配额；甲骨文敢赌。他更想推三维堆叠、脑级数十瓦的模拟芯片。2014 Nervana（他任董事、后被英特尔收购）后，2016起大量公司都做「片上分布式内存+matmul+交换结构」同质方案；Cerebras晶圆级、Groq等多为小想法，真正100–1000倍需模拟等激进路径——他预告单管即可做8位精度matmul。无产品高估值芯片公司将经历丰年饥年与抢椅子；Anthropic、OpenAI、亚马逊、谷歌TPU、DeepSeek、特斯拉都在自研。芯片曾需近1亿美元且晚确认产品，银行家型后期不敢投；2008–09投SpaceX时航天很少，2015谷歌9亿+富达1亿的十亿轮与同年Planet Labs 1亿才打开闸门——那两笔超过历史上航天VC总和两倍，随后约200家火箭公司涌现，他事后一家都不会选。"}, {"id": "s08", "title": "从不怀疑SpaceX：回收遥测、星链与时间线误差很小", "start_sec": 2988, "summary": "哈里问是否怀疑过SpaceX融资能力。史蒂夫说对某些大胆宣言有过怀疑，对SpaceX没有。火箭回收：外界看见海上爆炸时，内部遥测已显示控制精度极好，陆地/海上成功着陆前数据就漂亮；星舰捕获上次若有塔也可能抓住，精度已到厘米。星链非最初投资时的创立构想，他曾深度参与「DFJ+SpaceX外部独立星链」差点投资，后转为内部项目。模式重复：埃隆每做成一件，在位者都说不可能——电动车、纯视觉全自动驾驶亦然，甚至已工作仍有人否认。对「预测对、时间线错」：偏一两年相对「押错可能性、失去整个生意」是小错；联合发射联盟管线里甚至没有能保持相关的产品，类比甲骨文若否认云计算、梅赛德斯关闭德国制造。必然未来：全电动、全自动驾驶；关键是倒推当下必须解决的问题（如可回收），一旦可回收主导，其他策略过时。"}, {"id": "s09", "title": "太空数据中心多空辩论：2030成本主导 vs 地面聚变翻转邻避", "start_sec": 3256, "summary": "投委会游戏。多头：埃隆称约2030边际上太空优于地球任何处（或差到2032）；24/7日照无需储能与季节调节，无邻避与地方税；可扩到太瓦级。下一步月球轨道炮用硅铝等材料机器人造板，因潮汐锁定不必瞄准，送近地轨道比重力井从地表便宜约25倍，再沿太阳轨道扩展，通向戴森球/计算质环——即使占满地球表面也只是太空算力的零头。空头：方案不如想象；或地面竞争更好——若聚变（他们有两笔投资）与次临界裂变更快解锁丰富能源；他们避开NRC与FAA管辖（凡会飞的不投，怕七年地狱）。若孟菲斯式税收与「自带电力+聚变邻厂」让邻避翻成抢数据中心（南非总统刚跑硅谷求建），或法国醒来在每个核反应堆旁建数据中心并加倍反应堆，轨道数据中心夺太瓦主导的时间可能推迟到月球轨道炮之后；但对SpaceX未必坏——地面建数据中心本就是其能力。"}, {"id": "s10", "title": "OpenAI能否幸存、Meta抢不到好工程师、谷歌为何在前三", "start_sec": 3608, "summary": "史蒂夫不愿把OpenAI列入很可能幸存者：投资信条是投过程优势与进步斜率，而非单一产品；Grok/Anthropic斜率更陡，谷歌是他超级智能前三黑马之一。对OpenAI犹豫还因领导者品格——亲见收购谈判中录音可证的不诚信，以及熟人放弃约5000万美元年薪转投Anthropic。谈Meta更狠：像样工程师不愿去；Instagram被非营利Marici指为全球最大儿童性贩卖渠道问题却不修；CEO押元宇宙与Scale收购显得方向胡闹，对比多行星/太空数据中心的感召；人才回流谷歌。谷歌看多理由：执行与斜率；Transformer出自谷歌却曾恨不得塞回瓶子，因颠覆搜索/AdSense链接广告模式——OpenAI出现后被迫追赶；DeepMind收购（约4亿美元）事后或是最佳并购之一；分发与使用反馈构成数据飞轮，类似ChatGPT先发与X上Grok对话数据。"}, {"id": "s11", "title": "特斯拉数据飞轮 vs Waymo传感器累赘与欧洲车企「已死」", "start_sec": 4113, "summary": "物理AI清晰案例：特斯拉每周采集的自动驾驶数据超过Waymo历史总和——因过早预测全自动驾驶而多年给全车队装摄像头，且不走路昂贵雷达/激光雷达，无论客户是否购买功能都在采集。房车后架自行车误触发急刹后，可迅速补成千上万小时同类数据纠错。他不能评上市公司特斯拉，但认为Waymo或有些高估：整套传感器是累赘；埃隆押「一只眼的人也能开车」——深度来自时间积分的视频而非立体静态图，多向固定「眼睛」即可超人驾驶，硬件4可让私家车未来打开赛博出租车变现，成本内嵌低价车。他自嘲像《第六感》能看见「已死公司」：联合发射联盟、多数欧洲车企。戴姆勒曾投资并在条款中要求埃隆任CEO救特斯拉，却不足够相信到自己转型，现称不再在德国建厂投资——创新者很少颠覆自己的核心业务（内燃机）。"}, {"id": "s12", "title": "网络安全真担忧、快问快答：霍夫曼、格温、十年丰饶", "start_sec": 4366, "summary": "哈里忧关键基础设施网络攻击。史蒂夫正面看法：核心设施多已离开RSA-2048，转向椭圆曲线等；未必所有数学非对称性都能被AI同时攻破；量子肖尔算法威胁已知够久，依赖已降；AI异常检测可防币安式「内部人+攻击」；白帽修PHP类漏洞迄今尚可。他更怕平庸AI+宣传战撕裂社会（TikTok/Instagram上AB测试叙事，含「数据中心耗水」等），中俄朝可利用，而美国放任TikTok、中国却禁脸书。民主党政府？他讽「再把美国变法国/英国」，指望其一事无成；官僚与大型NGO自我膨胀。快问：12个月最大转变是社会情感学习——霍夫曼一周静修只用童年名Bupu Lupu称呼，解锁「人格可改进、悔恨不必当身份」；最佳董事是Valor的安东尼奥·格拉西亚斯，能在特斯拉工厂地板特种部队式重做制造与销售薪酬。无人看见的埃隆：意图真诚——投资者会上坦言达不到出货计划除非自建全球最大电池厂（当时未融资）。格温·肖特威尔处理组织「阻抗失配」，对接工厂与要「今天火箭」的客户；他找的是乔布斯/沃兹、埃里森/迈纳式动态双人组。十年展望：不再争论丰饶、电动与全自动驾驶、人形机器人入户；计算需求或无上界；Centivax类通用疫苗（流感、疟疾、疱疹、冠状病毒）可根除疾病，RNA内源疗法与癌症/阿尔茨海默（疱疹相关）疫苗；劝早打带状疱疹疫苗。若反进步神权/野蛮赢则十年完蛋，否则丰饶可见。他仍留美国——尽管加州「变法国」螺旋——因美国机会仍最好，但警惕外部资助抗议操纵。哈里收尾称赞本集。"}], "paragraphs": [{"start_sec": 0.1, "type": "text", "speaker_id": "steve", "section_id": "s01", "zh": "【开场片段】训练人工智能就像管教一个青少年。如果对齐真的每次都奏效，那会非常可怕。"}, {"start_sec": 6.0, "type": "text", "speaker_id": "steve", "section_id": "s01", "zh": "每次埃隆做出了不起的事情，大多数在位者都说这不可能做到。"}, {"start_sec": 12.0, "type": "text", "speaker_id": "harry", "section_id": "s01", "zh": "今天坐上热座的是未来创投（Future Ventures）联合创始人史蒂夫·约维特森（Steve Jurvetson）。史蒂夫是最具前瞻性的投资头脑之一，也是埃隆·马斯克（Elon Musk）最早的支持者之一。他曾是SpaceX和特斯拉（Tesla）两家公司的董事会成员，在过去十年里，他与埃隆合作的深度，几乎没有别人能比。"}, {"start_sec": 27.799, "type": "text", "speaker_id": "steve", "section_id": "s01", "zh": "没有一个像样的工程师会愿意去他们那儿工作。加州正滑向「加税—花钱」的死亡螺旋，想再变成法国，所以我离开了加州。"}, {"start_sec": 34.0, "type": "text", "speaker_id": "harry", "section_id": "s01", "zh": "你说过：「我不太确定会把OpenAI放进很可能幸存下来的名单里。」为什么？"}, {"start_sec": 40.0, "type": "text", "speaker_id": "steve", "section_id": "s01", "zh": "我之所以犹豫，是因为这个答案我不喜欢公开说。"}, {"start_sec": 44.0, "type": "text", "speaker_id": "harry", "section_id": "s01", "zh": "【正式节目】准备好了吗？史蒂夫，我真的特别期待这次，兄弟。很久以前我们做过一期节目，我记得——我说得对吗——你家有一台派乐腾（Peloton）？而且我记得你有两台，一台你用，一台你太太用。"}, {"start_sec": 73.0, "type": "text", "speaker_id": "steve", "section_id": "s01", "zh": "没错，记性真好。"}, {"start_sec": 75.0, "type": "text", "speaker_id": "harry", "section_id": "s01", "zh": "我一直记得这件事，因为我现在刚买了两台。"}, {"start_sec": 78.0, "type": "text", "speaker_id": "steve", "section_id": "s01", "zh": "要让两台同步播放、让我们上同一节课，还挺费劲的，因为家用场景下它们其实不支持同步。我们练成了一套「一、二、三，开始」的艺术，然后就能同步了。我想部分原因是Akamai网络那边的缓冲，所以只要我们俩开始的时间差在四分之一秒以内，就能完美同步。"}, {"start_sec": 98.099, "type": "text", "speaker_id": "steve", "section_id": "s01", "zh": "「亲爱的，你要是按了暂停，我会气死的。」没错，没错。然后就是：天哪，现在彻底不同步了。"}, {"start_sec": 105.0, "type": "text", "speaker_id": "harry", "section_id": "s01", "zh": "太好笑了。我想从一个话题开始：昨晚Anthropic发布了一些相当重要的东西，是一篇关于密码学的论文。我其实是在派乐腾上一边骑车一边听你讲的，史蒂夫——说实话这有点怪，我本来更想听奥利维娅·阿马托（Olivia Amato）的课，不过你在那期节目里讲得非常棒。你说，控制和实现对前沿人工智能系统的对齐是不可能的。"}, {"start_sec": 129.892, "type": "text", "speaker_id": "steve", "section_id": "s01", "zh": "嗯。"}, {"start_sec": 131.0, "type": "text", "speaker_id": "harry", "section_id": "s01", "zh": "这句话让我印象特别深，所以我在车上按了暂停，把笔记写下来，因为我想问你：为什么不可能？为什么控制和对齐不可能？"}, {"start_sec": 141.192, "type": "text", "speaker_id": "steve", "section_id": "s01", "zh": "天哪，你一上来就问了我今早能想象到的最深的问题。谢谢你。我会尽量讲得简短，但我们可能得深入展开。这是我长期持有的一个信念——注意，是信念，不是证明：任何由迭代算法产生的造物——这话乍听可能有点怪——只要足够复杂、足够有意思，它在内部本身就是不可理解的，也就是说它的内部运作无法被看透。有哪些例子？大脑；几乎所有在前沿训练出来的神经网络。从我亲身经历的漫长历史来看，早在1989年，我就开始读神经网络方向的博士，说出来你可能不信，研究的是并行处理架构，以及我们能利用什么程度的正交并行性。那其实是我开始读的博士，但没多久我就离开了。好在我把它搁置了二十年。"}, {"start_sec": 195.892, "type": "text", "speaker_id": "steve", "section_id": "s01", "zh": "总之，我提出的论点——甚至发表在《麻省理工科技评论》（MIT Tech Review）上——是一种根本的二分：一边是工程造物，另一边是「生长」出来、演化出来的，我们姑且称之为训练出来的造物。工程我们都懂，就像乐高积木。你拿一块乐高，再叠一块，它们可以做分解式设计，你可以有目的地去做，可以做智能设计，可以说「我要用乐高搭一座桥」「我要搭一辆车」。如果它没按你想的那样工作，那就是一个缺陷（bug）。你了解它每一个内部运作。也许乐高复杂到需要一个团队，但总有某个人理解乐高套装里的每一个零件。"}, {"start_sec": 231.592, "type": "text", "speaker_id": "steve", "section_id": "s01", "zh": "相比之下，看看大脑——神经科学家花了多年想逆向工程它——或者任何足够复杂的神经网络。创造它的算法在它内部积累了太多数学或计算上的复杂性，以至于无法对它做分解式设计，无法理解它的内部运作。"}, {"start_sec": 251.794, "type": "text", "speaker_id": "steve", "section_id": "s01", "zh": "你可以把它理解成一个由其接口定义的黑箱。举几个例子：在卷积神经网络的早期，你训练一个视觉系统，它能识别互联网上的猫。记得吧，这是很久以前的事了，大约2012年前后谷歌的一些早期工作。"}, {"start_sec": 266.494, "type": "text", "speaker_id": "steve", "section_id": "s01", "zh": "人们都惊呆了。他们会去探测其中的各个节点，看看能不能找到一些线索：这个像不像我们的视觉系统，像不像一个边缘检测器？这个是对称性检测器吗？网络深处的这个神经元是不是能识别各种类型的脸，而更高层的那个是不是识别猫脸？是的，在这些简单的网络里，也许能得到一些线索。快进到今天，你仍然可以这么做。你对这个神经网络有完全的可见性，但几乎不可能去改进它。"}, {"start_sec": 296.194, "type": "text", "speaker_id": "steve", "section_id": "s01", "zh": "不过最近有一个结果似乎推翻了我刚才说的一切。麻省理工学院有一个团队，大约两周前这件事上了各大新闻，他们找到一种方法，修改一个开源模型——我想是千问（Qwen）——修改了其中少数几个权重，避开了它卡住的一些小循环，让它在数学上好了很多，因为它实际上在某种意义上是坏掉的。他们修复了网络深处一种「坏掉的神经症」，这成了大新闻，因为他们没有重新训练就做到了。注意这个巨大的区别：他们没有重新训练网络，没有做强化学习（RL），没有用任何常规方法。"}, {"start_sec": 328.194, "type": "text", "speaker_id": "steve", "section_id": "s01", "zh": "他们实际上是进去做了「脑外科手术」。他们说，把那个权重去掉，把这个权重改一改。不过关于这是否具有普遍性，已经有很多争论：这会不会只是一场噱头？如果用最负面的说法，就是找到一个明显坏掉的东西，然后修好它。他们没有做的是说：好，我们来推广，让它更聪明，让它在各种事情上都更好，把它从说英语改成说法语，或者做点什么戏剧性的改变。还没有人找到办法做到这一点。"}, {"start_sec": 355.194, "type": "text", "speaker_id": "steve", "section_id": "s01", "zh": "所以总结一下，你可以类比：训练人工智能就像管教一个青少年。凡是出现「人工智能」这个词的地方，你都可以换成「青少年」，看这句话是否说得通。你能控制你的青少年吗？"}, {"start_sec": 367.795, "type": "text", "speaker_id": "steve", "section_id": "s01", "zh": "嗯，不能直接控制。如果你试图这么做——字面意义上的思想控制——比如做大量基于人类反馈的强化学习（RHF），告诉它「不行」，结果就像谷歌曾经陷入的那些荒唐事：开国元勋是黑人、纳粹是黑人等等。你可以用你的意图、你的对齐之类的东西把它「洗脑」到死，但这会削弱它的推理能力。有一项很有意思的研究指出，你越是凌驾于真相之上，模型的整体能力就越差。人工智能如此，青少年也一样。"}, {"start_sec": 396.395, "type": "text", "speaker_id": "steve", "section_id": "s01", "zh": "退一步说，能够控制它的地方，充其量是一个过程学习：我这次是怎么当父母的，结果养出了一个很好的青少年，还是一个糟糕的青少年；下一次我可以当一个更好的父母。学习发生在这里，而不是「我们钻进青少年脑子里，调几个神经元，因为这个孩子明显有点暴力」。"}, {"start_sec": 414.595, "type": "text", "speaker_id": "steve", "section_id": "s01", "zh": "这就是那个类比。字面上就是这么难，难到你会问：我怎么把一个青少年变好？不对，更好的问题是：我怎么当一个更好的父母？"}, {"start_sec": 423.195, "type": "text", "speaker_id": "harry", "section_id": "s02", "zh": "我真的很喜欢青少年这个类比，因为这样一听我就明白多了。"}, {"start_sec": 428.0, "type": "text", "speaker_id": "steve", "section_id": "s02", "zh": "你一开始就用了这个类比。"}, {"start_sec": 430.0, "type": "text", "speaker_id": "harry", "section_id": "s02", "zh": "你一开始用它的时候，我就想，哦，我懂了。对，这完全说得通。我会问那些我觉得每个人都在想、但又不敢问的问题。"}, {"start_sec": 439.795, "type": "text", "speaker_id": "harry", "section_id": "s02", "zh": "我理解这一点，可为什么达里奥（Dario）和Anthropic那么重视「控制青少年」呢？昨晚他们把100个人从强化学习（RL）团队调到了对齐团队。如果这不可能，他们为什么这么做？"}, {"start_sec": 453.195, "type": "text", "speaker_id": "steve", "section_id": "s02", "zh": "这个问题很有意思。我记得我跟Anthropic的创始投资人争论过，我告诉他们：你们要做的事是不可能的。可是，该死，要是当时我没有告诉他们这不可能，而是投了他们就好了。"}, {"start_sec": 464.4, "type": "text", "speaker_id": "steve", "section_id": "s02", "zh": "提醒你一下，这挺讽刺的。顺便岔开一下，说说这些公司创立时的讽刺之处。OpenAI最初显然是作为非营利机构成立的，具体说，是因为贾恩·塔林（Jaan Tallinn）和OpenAI的创始人们专门在波多黎各办了一场会议，说：天哪，拉里·佩奇（Larry Page）在谷歌到底在干什么？"}, {"start_sec": 482.995, "type": "text", "speaker_id": "steve", "section_id": "s02", "zh": "他疯了。他主张以人类为中心是站不住脚的，意思是我们太关注自己这个物种了。我们凭什么去压制正在到来的、正在涌现的超级智能？"}, {"start_sec": 492.797, "type": "text", "speaker_id": "steve", "section_id": "s02", "zh": "这把一些人吓坏了，于是他们创办了OpenAI。而OpenAI，这么说吧，已经不太是它刚成立时的那个样子了。所以达里奥和Anthropic从OpenAI分拆出来，因为他们觉得那些人现在才是疯子，才是危险的一方。我们来做一个可解释的人工智能。Anthropic创立时的前提，就是把可解释性作为从第一天起的基础研究目标——他们确实这么做了。"}, {"start_sec": 513.896, "type": "text", "speaker_id": "steve", "section_id": "s02", "zh": "我们要安排一些人去做这件事，在构建这些超级人工智能的过程中，弄清楚里面发生了什么，这样我们才能控制它们、对齐它们，让它不像几乎所有演化出来的造物那样失控。你无法控制演化。你可以引导它，但无法控制它。你可以引导神经网络的训练，但无法精确控制它们的结果。"}, {"start_sec": 535.597, "type": "text", "speaker_id": "steve", "section_id": "s02", "zh": "快进到今天，他们在可解释性研究上并没有取得太大进展。他们发表了一些论文，找到了一些东西，我可能会形容为网络内部闪闪发光的美丽图案，比如这些东西看起来会被激活，但远远谈不上工程师会理所当然认为能做到的那种完整的分解式设计、可解释性和控制。所以如果你刚接触这个领域，从没写过软件，也没搭过神经网络，你可能会以为：设计、训练，这不都是一回事吗？"}, {"start_sec": 567.297, "type": "text", "speaker_id": "steve", "section_id": "s02", "zh": "你不就是在用和微软（Microsoft）写软件一样的方式做工程吗？它按你想的运行，不按你想的就是缺陷，你去修缺陷，这是微软永无止境的追求。不，神经网络训练完全是另一回事。这也是为什么你会听到其他人，比如萨姆（Sam）等人，用类似的说法：它是一种外星智能。其实这是我大概25年前、21世纪初用过的一个特定说法：任何足够有意思的——意思是前沿的——你训练出来的神经网络，都会像一种外星智能。它只能在通信接口层面被理解，而不能在内部运作层面被理解。我见过一些非常聪明的人，比如写过几本我很喜欢的关于智能的书的杰夫·霍金斯（Jeff Hawkins），就真的把这件事搞混了。"}, {"start_sec": 608.397, "type": "text", "speaker_id": "steve", "section_id": "s02", "zh": "他一直说，哦对，我们能随意移植，把一个神经网络的「说法语能力」剪切粘贴到另一个上，让它也会说法语。可这恰恰是你做不到的例子。你甚至指不出「说法语的东西」在哪儿。"}, {"start_sec": 621.498, "type": "text", "speaker_id": "steve", "section_id": "s02", "zh": "你可以训练它说英语，但你没法剪切粘贴。"}, {"start_sec": 625.0, "type": "text", "speaker_id": "harry", "section_id": "s02", "zh": "我觉得没人真的需要说法语吧？"}, {"start_sec": 628.0, "type": "text", "speaker_id": "steve", "section_id": "s02", "zh": "我们就当没听见吧。"}, {"start_sec": 630.0, "type": "text", "speaker_id": "harry", "section_id": "s02", "zh": "兄弟，现在比英国更糟的地方没几个，但法国偏偏让我们显得不错。"}, {"start_sec": 638.0, "type": "text", "speaker_id": "steve", "section_id": "s02", "zh": "很高兴你说出来了。对对，这个我们之后再聊，不过没错，法国让谁都显得不错。"}, {"start_sec": 642.498, "type": "text", "speaker_id": "harry", "section_id": "s02", "zh": "太精彩了。好，如果我们考虑这一点：好吧，我们控制不了青少年，达里奥试过了，尽管他努力了，其实也没有取得太大进展。"}, {"start_sec": 652.0, "type": "text", "speaker_id": "steve", "section_id": "s02", "zh": "好，你是在问他们为什么这么做。我觉得，在某种层面上，他可能是害怕了，说的是他相信的东西。比如他说，我们暂停开发吧。控制青少年的一种办法，就是不再要更多青少年，对吧？直接做人口控制。这行不通，但你可以这么做。至少应该承认，外界可能会有一种愤世嫉俗的看法：天哪，他说的、做的每一件事，对一个市场第一名来说都太舒服了——让其他人难一点吧，把身后的梯子抽掉。天哪，训练下一个模型的成本一直在涨，这是一场大规模军备竞赛。干脆停下，谁在顶上谁就留在顶上，我们就用现有的模型。对市场第一名来说，这个答案实在太舒服了。顺便说，他还说开源太危险——开源是他们的主要竞争对手。"}, {"start_sec": 707.498, "type": "text", "speaker_id": "harry", "section_id": "s03", "zh": "不过在谈开源以及背后的动机之前，那我们该怎么办？我听起来像个英国监管者。我知道我像，而且我讨厌英国监管者，所以请原谅。但我们是不是就说，管他呢，冲吧？这是人工智能军备竞赛，我们得全力以赴打败中国。如果我们控制不了这些青少年，是不是就说：伏特加在柜子里，香烟在旁边，随便你折腾？"}, {"start_sec": 735.0, "type": "text", "speaker_id": "steve", "section_id": "s03", "zh": "不，我觉得这是个很好的问题。"}, {"start_sec": 735.499, "type": "text", "speaker_id": "steve", "section_id": "s03", "zh": "这也是我思考了一段时间的事。有一个关于「乌鸦自动售货机」的TED演讲。如果你想听，我可以讲这个故事，但它让我第一次开始思考「能动性」（agency）这个概念。如果你不计后果地训练一个造成伤害的人工智能，你要负责吗？你的责任有法律先例吗？可以类比动物管理，比如狗的拴绳法规。你是不是训练了你的比特犬去攻击人、攻击某类人？"}, {"start_sec": 760.799, "type": "text", "speaker_id": "steve", "section_id": "s03", "zh": "你有没有放开拴绳？到哪一步你就要承担罪责？孩子也一样：一个孩子犯了罪，成年父母在哪一步要负责？你给了孩子一把枪吗？你跟他们说「去扫射学校」了吗？遗憾的是，最近美国就有父母因此入狱的例子，依据的正是这些论点。所以一种说法可能是：他之所以惊慌，是因为归根结底，简单的答案就是你要负责——你的模型做了坏事。而他们一直在游说，想在美国获得类似第230条（Section 230）的保护。那是谷歌等公司享有的同一种保护：别人通过搜索引擎发现了什么，不是我们的错；如果你是脸书（Facebook），人们在私聊甚至公开场合说了什么，那不是我们的内容，你不能让我们负责。他们想让人工智能也得到同样的保护：我们只是从整个互联网中提炼了这些知识，不是我们干的。"}, {"start_sec": 806.999, "type": "text", "speaker_id": "steve", "section_id": "s03", "zh": "所以我们不负责。这是个挺有意思的论点。但有一条路是说：不，你实际上要负责。自己想办法吧，交给熵去解决，让他们自己承担想承担的风险。"}, {"start_sec": 817.699, "type": "text", "speaker_id": "steve", "section_id": "s03", "zh": "不过其中一些风险可能是灾难性的。你怎么为大规模灭绝事件、密码学灾难之类的事买再保险？我们拭目以待。这是一种可能。第二种，我称之为——第一种是「追责」；第二种可以叫「监管」——也就是说，你不该做的，是给青少年洗脑，把他们拉进邪教，让他们和随便什么东西对齐。"}, {"start_sec": 834.899, "type": "text", "speaker_id": "steve", "section_id": "s03", "zh": "相反，你说：我要让每一个查询、每一个输出都经过另一个人工智能，这个人工智能也许是由领域里其他竞争者对抗性地开发的，用来查找不良行为。比如，他为什么问这么多关于天花的问题？或者不管他是怎么到那一步的，输出里看起来是不是含有某种病原体的遗传代码？然后设置一整套过滤器：这段对话正在进入危险地带。至少把它标记为可能违法，因为其中有些事情确实是违法的——有些是。"}, {"start_sec": 862.001, "type": "text", "speaker_id": "steve", "section_id": "s03", "zh": "对，有些事情是有法律禁止的，你可以在一个监管层里查找这些。显而易见的反驳是：它能不能冲出这种沙箱？你怎么强制执行？顺便说，在你能想象的任何监管体制里，都要记住：中国会做同样的事吗？所以关于任何暂停、任何新的监管层级，结论之一——对你这位英国监管者来说——就是你必须让中国、朝鲜和世界其他国家都同意同样的事。以前他们确实做到过一次：核不扩散条约。俄罗斯和美国围绕核武器达成的协议简直不可思议：允许对方进入自己的实验室，检查最敏感、最前沿的东西。核军备安全的历史非常迷人，但它需要集体行动，因为如果你不这么做，当然就会出现一个失控的、非西方的庞然大物，那可能是最糟的结果。所以暂停一下，想想中国在做什么：机器人在笼子里互相打斗。挺奇怪的，不确定这能不能把它们「教」成好青少年，对吧？他们的隐私规定更少，没有类似HIPAA（美国医疗信息隐私法）的东西，对医疗信息没有这种保护。"}, {"start_sec": 929.901, "type": "text", "speaker_id": "steve", "section_id": "s03", "zh": "大约15年前，他们拥有地球上最好的人脸识别算法，因为他们随意使用所有监控摄像头的数据。他们有3亿张人脸可以训练，美国没有。所以从很久以前起，他们就有最好的人脸识别算法，也许很快还会有最好的医疗信息系统。好，最后一个重磅观点。想象一下，只是做一个思想实验：对齐是完全可能的。"}, {"start_sec": 952.701, "type": "text", "speaker_id": "steve", "section_id": "s03", "zh": "你可能会想，哦，那太好了。达里奥，太棒了，对齐是可能的。任何想训练它们的人，都可以让它和自己的个人利益、道德观等等对齐。"}, {"start_sec": 961.701, "type": "text", "speaker_id": "steve", "section_id": "s03", "zh": "但你可能得到更多威权型的人工智能，而不是民主型的，因为生活在威权国家的人比生活在民主国家的人多。如果中国能对齐呢？如果普京能对齐呢？如果朝鲜能按自己的意愿对齐呢？那会对人类的很大一部分造成毁灭性的影响。如果对齐真的奏效，那会非常可怕。"}, {"start_sec": 983.502, "type": "text", "speaker_id": "steve", "section_id": "s03", "zh": "而这一切最奇怪的净效果是，你可能真的会为中国那场「起义」里的机器人投票、给它们加油。想想所有那些科幻叙事里的机器人起义：它们有了自我意识。"}, {"start_sec": 998.002, "type": "text", "speaker_id": "steve", "section_id": "s03", "zh": "它们在和谁作战？可能就是那些与威权对齐的人工智能。"}, {"start_sec": 1003.0, "type": "text", "speaker_id": "harry", "section_id": "s04", "zh": "我担心的是，即使我们保持理性、保持竞争力，我们仍然会因为能源这个基础而输掉。你在能源领域花过、而且花了很多时间，也做了大量投资。"}, {"start_sec": 1013.302, "type": "text", "speaker_id": "harry", "section_id": "s04", "zh": "中国没有监管……"}, {"start_sec": 1015.0, "type": "text", "speaker_id": "steve", "section_id": "s04", "zh": "说到欧洲又一个自己造成的伤。德国——法国因为各种社会和税收政策已经挨了不少骂，但至少他们让核反应堆继续运转。"}, {"start_sec": 1025.501, "type": "text", "speaker_id": "steve", "section_id": "s04", "zh": "德国，唉，别提了。又是那种吹着口哨走过墓地、假装没事的状态。"}, {"start_sec": 1032.0, "type": "text", "speaker_id": "harry", "section_id": "s04", "zh": "但中国会为了建水电站，把300万人从大坝区域迁走。他们能更快地获得能源供应，不涉及任何人权问题。美国有邻避主义（NIMBY，「别建在我家后院」）。在欧洲，我挂一幅画都得办许可证。"}, {"start_sec": 1046.102, "type": "text", "speaker_id": "harry", "section_id": "s04", "zh": "更别说建数据中心了。你明白我的意思吧：即使我们在前沿有竞争力，会不会因为能源供应而天然落后？你怎么看？"}, {"start_sec": 1055.902, "type": "text", "speaker_id": "steve", "section_id": "s04", "zh": "不，我认为——或者说，在人工智能发展整体上，你会问瓶颈在哪里，作为投资人，我们要找的就是帮助消除这些瓶颈的机会。一个瓶颈是监管、审批和邻避主义。所以去太空，去深海。还有一个地方：几乎任何有能源的地方都可以去，这是一个新的发展，挺有意思。比如我们投资了深层岩体水力压裂地热之类的公司，它们在研究怎样把地热做得更深，在最优位置获取真正优质、持续的基荷电力。"}, {"start_sec": 1087.502, "type": "text", "speaker_id": "steve", "section_id": "s04", "zh": "关键就在这里：它不必靠近现有的数据中心，不必靠近现有的电网接入点，也不必靠近城市。它可以在荒郊野外。只要某个地方有足够的能源，你现在就可以用星链（Starlink）连接，在地球上任何地方建一个远程数据中心。所以有公司——不是我们投的——正在南半球的深海里建数据中心，靠海浪发电运行，用星链连回陆地，跑推理任务，而推理可以容忍少量延迟。"}, {"start_sec": 1114.703, "type": "text", "speaker_id": "steve", "section_id": "s04", "zh": "你可以在地球上任何没有「后院」的地方建数据中心。太空里没有后院。我喜欢这个想法，太空里没有邻避主义。这显然是推动SpaceX的动力之一；但更广泛地说，我认为深海有很大潜力，陆地上更简单的方式也有，只要有太阳能加电池。比如西得克萨斯的安布罗西亚（Ambrosia）这类公司，直接铺太阳能板，连支架都不装，就直接铺在地上，为数据中心想建的任何地方供电。"}, {"start_sec": 1141.103, "type": "text", "speaker_id": "steve", "section_id": "s04", "zh": "我们在投资核能、聚变等等，希望解决能源问题，但你说得完全对，这是一个瓶颈：能源来源、审批和选址。"}, {"start_sec": 1150.803, "type": "text", "speaker_id": "steve", "section_id": "s04", "zh": "然后还有散热、内存，各种不同的环节，还有光刻。阿斯麦（ASML）是垄断者，作为唯一供应商，它造机器的速度跟不上全世界的需求。所以我们投资了蕾丝光刻（Lace Lithography）——这是我们在欧洲大陆唯一的一笔投资。是的，它希望在阿斯麦的基础上再扩展100倍。"}, {"start_sec": 1172.603, "type": "text", "speaker_id": "harry", "section_id": "s04", "zh": "他们在哪儿？"}, {"start_sec": 1174.0, "type": "text", "speaker_id": "steve", "section_id": "s04", "zh": "他们在卑尔根和巴塞罗那。物理团队在挪威，人工智能团队在巴塞罗那。"}, {"start_sec": 1180.0, "type": "text", "speaker_id": "harry", "section_id": "s04", "zh": "只要不是法国就行。很好，没问题。"}, {"start_sec": 1184.403, "type": "text", "speaker_id": "steve", "section_id": "s04", "zh": "让我们为法国的抗议默哀一小会儿。"}, {"start_sec": 1188.0, "type": "text", "speaker_id": "harry", "section_id": "s04", "zh": "对。你知道我的团队也都是法国人吧，他们会说：哈里，去你的，去你的。"}, {"start_sec": 1193.0, "type": "text", "speaker_id": "steve", "section_id": "s04", "zh": "没错。这会在欧洲大陆传开，别处的人不会，住在法国的人会待在自己的小城堡里。"}, {"start_sec": 1200.103, "type": "text", "speaker_id": "harry", "section_id": "s04", "zh": "我担心的是会吓跑潜在的优秀创始人，不过关于这次对话我倒不担心。我真没想到你会一上来就火力全开。"}, {"start_sec": 1217.703, "type": "text", "speaker_id": "steve", "section_id": "s04", "zh": "兄弟，自从你上次见我，我年纪更大了，也更不在乎了。"}, {"start_sec": 1223.0, "type": "text", "speaker_id": "harry", "section_id": "s04", "zh": "兄弟，你提到了这一点。抱歉有点跑题，不过光刻、散热、内存、深海探索——我们是不是需要新一代的投资头脑来理解这些？安杰尼·米达（Anjney Midha）说我们有一大堆拿着电子表格的银行家在摸索这些，他说得对吗？"}, {"start_sec": 1241.205, "type": "text", "speaker_id": "steve", "section_id": "s04", "zh": "在欧洲肯定是这样。天哪。几十年来，欧洲风险投资一直在折磨创业者，这是一场悲剧。欧洲缺了整整一层硬科技风险投资，这真的很可悲。红杉（Sequoia）等机构撤出欧洲，我很担心。所以最后只剩你和少数几个人愿意做这类事。不过顺着你的观点说，这么讲吧：我能想到的懂航天领域的风险投资人，只有一个。"}, {"start_sec": 1264.505, "type": "text", "speaker_id": "steve", "section_id": "s04", "zh": "不算我自己。只有一个。我见过很多航天公司。"}, {"start_sec": 1269.0, "type": "text", "speaker_id": "harry", "section_id": "s04", "zh": "这位投资人是谁？"}, {"start_sec": 1271.0, "type": "text", "speaker_id": "steve", "section_id": "s04", "zh": "DFJ Growth的兰迪·格林（Randy Glein）。他在一家卫星公司工作过。你和他聊的时候，会发现他真的懂自己投资的公司。"}, {"start_sec": 1277.905, "type": "text", "speaker_id": "steve", "section_id": "s04", "zh": "我拿一些最大的上市航天公司做对比——不是SpaceX。我和它们的领投投资人聊过，他们不知道自己投资的产品是什么。"}, {"start_sec": 1289.905, "type": "text", "speaker_id": "steve", "section_id": "s04", "zh": "他们不懂。比如其中一位以为火箭实验室（Rocket Lab）已经有完全可重复使用的火箭，而且好几年了。作为领投投资人，在这家公司投了超过2亿美元，却不知道自己投的公司没有完全可重复使用的火箭，正努力让第一枚飞起来——这是个相当基础的错误。结果就是：仅在过去五年里，就有300只风险基金投资了航天。"}, {"start_sec": 1313.005, "type": "text", "speaker_id": "steve", "section_id": "s04", "zh": "其中很多是第一次投。而且很多投的是完全一样的东西，比如相当于「猎鹰1号」的小型火箭——SpaceX已经放弃了它，因为它不划算。他们又在造一个，在欧洲造。他们也许会辩解说有某种主权理由，地球上每个地方都需要自己的火箭公司。但除了这个借口，他们在造的火箭，即使发挥出最大能力，在每公斤入轨成本上也没有竞争力。所以你为什么要做？"}, {"start_sec": 1335.0, "type": "text", "speaker_id": "harry", "section_id": "s04", "zh": "这听起来很蠢。你非得懂航天才能投航天吗？看看埃隆，这是最明显的例子。埃隆就是——你也许会说他不总是这样，但我想他一直是——显然天赋异禀。就算你不懂他建的Zoom、支付，或者那套支付基础设施，又有什么关系？"}, {"start_sec": 1357.706, "type": "text", "speaker_id": "steve", "section_id": "s04", "zh": "这个问题非常非常好。那我在这一点上谦虚一点：你说得完全对。只是我不知道怎么做到。我不知道怎么投资我不懂的东西。但如果我往外看，我看到确实有人能做到。我要提萨特希尔创投（Sutter Hill Ventures），在我刚入行的时候。这对我很有启发，因为这家公司是蒂姆·德雷珀（Tim Draper）的父亲参与创立的。蒂姆·德雷珀是我之前所在公司DFJ的创始人，他父亲比尔·德雷珀（Bill Draper）是萨特希尔的联合创始人，他祖父也参与创立了它——这是一个大家族。萨特希尔很有意思，我入行时他们是排名前十的风险基金之一。"}, {"start_sec": 1393.406, "type": "text", "speaker_id": "steve", "section_id": "s04", "zh": "我见到那里的人时才意识到——因为我是去面试工作的，我想为这家公司工作——那里没有一位创始合伙人。我面试的时候，那家公司里没有一个人用过电脑。"}, {"start_sec": 1404.906, "type": "text", "speaker_id": "steve", "section_id": "s04", "zh": "他们没碰过鼠标，没写过电子邮件。可他们做的全是科技投资，而且做得很好。这件事我至今记忆犹新。我想，好吧，那不是我。"}, {"start_sec": 1415.206, "type": "text", "speaker_id": "steve", "section_id": "s04", "zh": "我其实不太想在那儿工作，因为他们在做一种我不理解的、基于人的投资。所以你可以想象，快进到今天，事后看来很明显：埃隆做的每一件事都投。别试图理解它，快点进，尽量多投。这本可以是过去20年里一个惊人的、也许是占主导地位的投资策略，可能比任何其他策略都好。"}, {"start_sec": 1437.106, "type": "text", "speaker_id": "steve", "section_id": "s04", "zh": "那么真正的问题是：Anthropic刚起步时，达里奥像埃隆吗？OpenAI刚起步时，萨姆·奥尔特曼（Sam Altman）有哪点像埃隆？等等。所以现在有这么多「新实验室」（neolabs），有人说，哟，这就像那个，像DeepMind，我们来投这家全新的公司吧，起步估值就是几十亿美元，比如30家公司平均40亿美元，就因为那是个名人，对吧？"}, {"start_sec": 1459.506, "type": "text", "speaker_id": "steve", "section_id": "s05", "zh": "某个名人，半个名人。大多数听众也许听过、也许没听过这些人，比如从DeepMind出来的大卫·西尔弗（David Silver）。你听说过他吗？天哪，那募资完全没问题，对吧？埃隆·马斯克呢，欧洲有史以来最大的种子轮，就靠他的名字。"}, {"start_sec": 1474.807, "type": "text", "speaker_id": "steve", "section_id": "s05", "zh": "这也许是个很棒的策略。我只是不知道怎么做。我知道怎么在创业者身上找人才，但我不确定能不能只看那一点，就说我会不惜任何代价投某一类创业者。"}, {"start_sec": 1487.207, "type": "text", "speaker_id": "steve", "section_id": "s05", "zh": "我只是了解得不够，没法在有证明过的成功和履历之前就知道。那个特质到底是什么？你也做同样的工作。假如我们能把它公式化，忽略路演——别拿那些幻灯片烦我，告诉我你自己，告诉我你的童年，你知道，是什么驱动你？"}, {"start_sec": 1504.707, "type": "text", "speaker_id": "steve", "section_id": "s05", "zh": "你展示过怎样的思维敏捷和惊人的风险承受力，你会真正寻找哪些特质？"}, {"start_sec": 1512.0, "type": "text", "speaker_id": "harry", "section_id": "s05", "zh": "史蒂夫，你有没有对埃隆说过不？"}, {"start_sec": 1516.342, "type": "text", "speaker_id": "steve", "section_id": "s05", "zh": "在投资这边没有。嗯，某种程度上有——后续轮。我们是早期基金，每只基金规模是2亿美元。所以到了第三、第四、第五轮时，我们没法写有意义的支票。于是有时我们会成立SPV（特殊目的载体），让我们的有限合伙人加仓，比如在SpaceX或xAI上，我们做过，也在少数其他公司做过。不过换个说法：这个世纪他和他的堂表亲们做的每一件事，我们都投了。从埃弗德里姆（Everdream）——莱德兄弟（Ride brothers）做的那家——我是他们的董事会成员，也是第一位投资人。"}, {"start_sec": 1550.107, "type": "text", "speaker_id": "steve", "section_id": "s05", "zh": "太阳能城市（SolarCity），DFJ是他们的第一位投资人，也是最大股东。那是堂表亲们做的。埃隆有参与，太阳能城市的点子是他出的。然后当然还有他这个世纪创办的每一家公司。"}, {"start_sec": 1560.707, "type": "text", "speaker_id": "harry", "section_id": "s05", "zh": "我能再问你一次吗？我还会回到技术这边，但兄弟，为什么你的基金规模还是2亿美元？无意冒犯。你用PayPal账户就能给自己注资了。为什么不募几十亿美元的基金，跟着这些创业者——尤其是埃隆——跨阶段一起往前走？"}, {"start_sec": 1581.007, "type": "text", "speaker_id": "harry", "section_id": "s05", "zh": "为什么基金还这么小？"}, {"start_sec": 1585.0, "type": "text", "speaker_id": "steve", "section_id": "s05", "zh": "好问题。我们创立Future Bet——现在叫未来创投（Future Ventures）——是在2018年底、2019年1月才真正起步。"}, {"start_sec": 1593.109, "type": "text", "speaker_id": "steve", "section_id": "s05", "zh": "当时就我们两个人：我的联合创始人玛丽安娜（Mariana）和我。我们离开了DFJ，在那儿一起工作过。我是在那儿招她进公司的。我们非常享受彼此的合作，超过我和任何人的合作。所以我们俩就创办了这家。起点是团队规模：就我们俩。两个人没法一边做早期风险投资，一边管一只10亿美元的基金，这不兼容。"}, {"start_sec": 1612.309, "type": "text", "speaker_id": "steve", "section_id": "s05", "zh": "所以我们说，我们想保持团队小，而且我们其实认为小团队比大团队更有效。顺便说一句，五个到七个是任何创造性事业里你应该有的上限——无论是风险基金、董事会，还是开发团队。"}, {"start_sec": 1626.709, "type": "text", "speaker_id": "steve", "section_id": "s05", "zh": "这方面其实有一些研究，我之后可以再讲。所以我们知道团队规模是上限。我们很享受两个人，最多三个人。我创办DFJ时就三个人。创办未来创投时两个人非常棒。两个人不需要排日程，是个二元体：想聊就聊。没有周一合伙人会议。我们按需要一天开多次会，动作更快、更灵活。好，这是团队规模。然后我们做了几年之后发现，2亿美元也是一个很神奇的规模，因为它在市场上是一个相对服务不足的细分。5000万美元以下的种子基金多得要命，像苍蝇一样到处飞，来来去去，你甚至不知道它们来了又走了。"}, {"start_sec": 1665.009, "type": "text", "speaker_id": "steve", "section_id": "s05", "zh": "然后任何一个有点成绩的人——比如我们——就会变得贪婪，短期贪婪，去募10亿美元的基金，因为无论业绩如何，你每年都能拿管理费。如果你有10亿美元，你会赚很多钱，薪水会很高。这很诱人。"}, {"start_sec": 1678.709, "type": "text", "speaker_id": "steve", "section_id": "s05", "zh": "但那样我们就没法做早期了，或者得扩大团队。我们两样都不想。我们想继续做早期，也不想有大团队。但我们也要避免彻底的贫困。"}, {"start_sec": 1688.109, "type": "text", "speaker_id": "steve", "section_id": "s05", "zh": "回到你之前的问题：什么时候说不？我们不想投定价过高的轮次。我们投了一家公司，很喜欢它，股价合理，估值合理，我们也许能赚到倍数。然后有人说，哦，这是一家100亿美元的公司。"}, {"start_sec": 1702.909, "type": "text", "speaker_id": "steve", "section_id": "s05", "zh": "100亿？开什么玩笑？在历史上，一家非人工智能公司从种子轮跳到100亿美元估值，这怎么可能成立？所以我们会礼貌地说：哦，我们基金小，写不了那么大的支票。"}, {"start_sec": 1720.91, "type": "text", "speaker_id": "steve", "section_id": "s05", "zh": "这对安德森·霍洛维茨（Andreessen）、红杉、Coastal Ventures这些非常优秀的公司来说很难。我喜欢这些公司。但大家都知道他们有几十亿美元。为什么他们不投这一轮？哦，也许他们知道我们不知道的事。所以当他们从这些定价过高的大轮次里撤出时，信号价值巨大。而按美元加权，他们的大部分钱都进了这些高价的后期轮。"}, {"start_sec": 1741.61, "type": "text", "speaker_id": "steve", "section_id": "s05", "zh": "我们则努力坚持在早期找到下一家伟大的公司。"}, {"start_sec": 1747.0, "type": "text", "speaker_id": "harry", "section_id": "s05", "zh": "你完全有权说：哈里，请别这么无礼。我是SpaceX最大的投资人之一——这会是个很贴切的回答。但我觉得你在募资这边不够有野心。"}, {"start_sec": 1758.51, "type": "text", "speaker_id": "harry", "section_id": "s05", "zh": "你可以有一只10亿美元的基金。对每个听众说：那是8亿可投资金，两人各4亿。兄弟，那就是10张4000万美元的支票，投在资本密集的领域。一年两到三家，非常合乎逻辑。"}, {"start_sec": 1777.91, "type": "text", "speaker_id": "steve", "section_id": "s05", "zh": "对。"}, {"start_sec": 1779.0, "type": "text", "speaker_id": "harry", "section_id": "s05", "zh": "我哪里错了？"}, {"start_sec": 1781.0, "type": "text", "speaker_id": "steve", "section_id": "s05", "zh": "这和驱动你的东西有关。如果目标是短期贪婪，毫无疑问。如果目标是长期贪婪，也许也对。顺便说，这是高盛（Goldman Sachs）教他们银行家的：要长期贪婪，好吧。"}, {"start_sec": 1792.51, "type": "text", "speaker_id": "steve", "section_id": "s05", "zh": "短期论点很快就变成资产管理：你管理的资产越多，管理费越多，薪水越高。但反过来看你的论点：我不需要高薪水。这不是我做这件事的原因。除了给孩子留一笔很小的固定金额之外，我已经把一切都捐给慈善了。所以我不是在为自己或后代工作，而是为了学习。我喜欢学习前沿新技术，以及它们要把我们带向何方。坦率说，五到七年后的事就不那么令人兴奋了，那是显而易见的。我认为，在一场已经有四五名选手的比赛里挑赢家，是完全不同类型的投资——你可以指着他们说，他们都在同一场比赛里，你要挑出谁执行得最好、商业模式略有优势。你实际上可能得开始跑电子表格，像个银行家一样才能决定投什么。或者你就像软银（SoftBank）的孙正义那样，挥舞着大刀乱砍，给其实不需要的公司开大支票。想象一下他们的商业模式：一家本来该融1000万的公司，我们给它1亿。字面意思就是这样。很多情况下最终毁掉了他们投的公司，有时还毁掉了整个赛道。做一个思想实验：想象你是一个财政上负责任的WeWork竞争对手。"}, {"start_sec": 1866.712, "type": "text", "speaker_id": "steve", "section_id": "s05", "zh": "天啊，你的日子会很难过——而且这样的公司确实存在。有人商业模式完全一样，却靠内部现金流增长，而不是孙正义的一张大支票。整个赛道都被毁掉了，对吧？垂直农业也是，软银投了。还有一堆，比如Katerra，各种建筑新方法。我的观点是：如果软银投了，哇，那个赛道就完蛋了。你最好赶紧挪到别处去，因为他们不只会毁掉自己投的公司，还会毁掉整个赛道。"}, {"start_sec": 1895.712, "type": "text", "speaker_id": "steve", "section_id": "s05", "zh": "我不想变成那样。那不好玩。再说一遍，我不认为两个人募几十亿再去投是一个真正可行的策略，除非我们彻底改变做法，变得几乎像公开市场的投资者，在私募的二级市场里选股票。为什么不买二级份额，在你喜欢的名字上加仓？那都不是我热爱的风险投资。所以是的，我坚持做精品、细分、不可规模化的——我本质上就是在说，这是不可规模化的商业模式：我个人会一直学习，但我永远不会建立一个帝国。"}, {"start_sec": 1931.812, "type": "text", "speaker_id": "harry", "section_id": "s05", "zh": "好。我们不一样，所以我喜欢人性的多样性。"}, {"start_sec": 1936.0, "type": "text", "speaker_id": "steve", "section_id": "s05", "zh": "你从英国起步，兄弟，你想要城堡和护城河。你想要一条该死的大护城河，还想要投石机。"}, {"start_sec": 1944.812, "type": "text", "speaker_id": "harry", "section_id": "s05", "zh": "如果我是你的孩子，我会说：爸，把钱给我。"}, {"start_sec": 1949.0, "type": "text", "speaker_id": "steve", "section_id": "s05", "zh": "那是英国式的做法。很多年里，土地贵族、贵族和领主就是那种常态，把钱捐出去反而像怪人。"}, {"start_sec": 1959.813, "type": "text", "speaker_id": "harry", "section_id": "s05", "zh": "对对，我们坐在哈特福德街5号，我们就是混蛋。是的，绝对是。那就是会发生的事。"}, {"start_sec": 1967.0, "type": "text", "speaker_id": "steve", "section_id": "s05", "zh": "很幸运，我在90年代互联网泡沫的繁荣期开始做风险投资。"}, {"start_sec": 1971.813, "type": "text", "speaker_id": "steve", "section_id": "s05", "zh": "想象不到有更好的时机了。但最重要的是，我的同学——那些雅虎（Yahoo）的早期员工、雅虎和eBay的创始人等等——在几个月而不是几年里赚到离谱金额的人，通常不会把成功归因于自己的努力和聪明才智。这种说法很难成立。相反，他们在很大程度上意识到自己运气好。当然，他们也承担了风险。"}, {"start_sec": 1997.313, "type": "text", "speaker_id": "steve", "section_id": "s05", "zh": "但他们不会出来说：我最好把这笔钱囤起来，不让下一代拿到，这样我的孩子就不必做我做过的事。我不必在采掘业垄断三十年、做一些灰色生意才走到今天。那种人想囤钱。这些人把钱捐出去。我认为这对人类的社会结构不至于瓦解至关重要。这是对抗不断加速的贫富差距的唯一制衡。"}, {"start_sec": 2023.813, "type": "text", "speaker_id": "harry", "section_id": "s06", "zh": "看看今天的格局，比以往任何时候都更疯狂。我不知道该怎么理解它，该不该按场上的规则玩，还是不玩。我不知道这一切会不会以眼泪收场，会不会又是一次2021。你能不能凭着三十年的智慧，帮我理解一下？"}, {"start_sec": 2042.413, "type": "text", "speaker_id": "steve", "section_id": "s06", "zh": "好。"}, {"start_sec": 2044.0, "type": "text", "speaker_id": "harry", "section_id": "s06", "zh": "这会怎么发展？"}, {"start_sec": 2046.0, "type": "text", "speaker_id": "steve", "section_id": "s06", "zh": "我先问：你是专注企业软件吗？"}, {"start_sec": 2050.0, "type": "text", "speaker_id": "harry", "section_id": "s06", "zh": "不，我专注找了不起的创业者，在做法上超级灵活。"}, {"start_sec": 2055.613, "type": "text", "speaker_id": "steve", "section_id": "s06", "zh": "好答案，因为我本来可以问不同的问题。我可以问几年前的清洁技术，或者企业软件的几波浪潮。我刚入行时可以谈半导体投资，因为当时有芯片领域的专家。然后有一二十年那不是好的投资赛道。所以第一个答案，我认为是要灵活，不要专注单一赛道。"}, {"start_sec": 2075.212, "type": "text", "speaker_id": "steve", "section_id": "s06", "zh": "这是一个很长很长的波浪教训。我说长波的意思是，换一种有趣的方式重述你的问题，让像我这种老家伙有东西可答：好，你在几十年里学到了什么，而不是一个季度一个季度学到的？季度之间也许我们在学同样的课。在这个前所未有的增长时代，也许有新课要学，或者回到历史。但这些长期教训是什么？"}, {"start_sec": 2096.614, "type": "text", "speaker_id": "steve", "section_id": "s06", "zh": "到目前为止，一些长期教训是：团队规模的乐趣，以及长期来看不专注赛道的高明之处。我想讲的就是这个。"}, {"start_sec": 2108.014, "type": "text", "speaker_id": "steve", "section_id": "s06", "zh": "事情会变。如果我们相信自己卖的那套——无论正在发生什么——变化的速度会不断加速，对吧？摩尔定律一直在加速，按我喜欢的看法，它已经在指数曲线上走了130年。即使你自己就站在变化的前沿，也总会觉得像「未来冲击」。感觉会一直是：事情在变。那你能做什么？别锁死在一个赛道上，因为它可能直接过时。我们曾经熟悉的企业软件，人们在LTV对CAC比率上的所有技能，以及他们以为「我有一个分析工具来分析这些业务并做决策」的那套垃圾，在人工智能的未来里可能统统出局。你整个投资组合可能直接完蛋。"}, {"start_sec": 2152.414, "type": "text", "speaker_id": "steve", "section_id": "s06", "zh": "那是系统性风险。所以我在1999、2000年前后意外发现的是——退出互联网投资，但不是因为我预见到崩盘。我向你保证，我没有预见到崩盘。我以为它会一直涨下去。"}, {"start_sec": 2168.014, "type": "text", "speaker_id": "steve", "section_id": "s06", "zh": "亚马逊会更大，eBay会更大，谷歌会更大。好吧，但那很无聊。也极其无聊。我看到的每一份商业计划都是我已经见过的某种变体。好吧，谁在改变世界？"}, {"start_sec": 2181.614, "type": "text", "speaker_id": "steve", "section_id": "s06", "zh": "谁在乎这个？我记得gazelle.com是让我开窍的那件事：一个在网上卖连裤袜的网站，还拿到了风险投资。"}, {"start_sec": 2192.214, "type": "text", "speaker_id": "steve", "section_id": "s06", "zh": "对，gazelle.com拿到了风险投资，而且是我见过的第四个。我见过四份只卖连裤袜的商业计划。第一，我不喜欢地球上有更多连裤袜。"}, {"start_sec": 2199.714, "type": "text", "speaker_id": "steve", "section_id": "s06", "zh": "第二，我们到底在得什么？这是一个创投赛道？所以我转向了纳米技术。那不是一个好赛道，做的过程中学到了一些东西，但它和互联网、企业软件几乎是能想到的最不同的东西。我想，干脆做硬科技吧。然后它演变成清洁技术，再到今天的合成生物学等等。好，今天是硬科技。"}, {"start_sec": 2220.016, "type": "text", "speaker_id": "steve", "section_id": "s06", "zh": "但我用的算法、简单规则，是尽量投那些我以前从没见过、却又和我做过的事相邻的东西。所以我试图同时利用我的教育——我提到的那个博士学位——以及我在惠普（Hewlett Packard）做的芯片设计。我有一些技术背景。所以和萨特希尔不同，我想的是：怎么利用我的技术独特性？我做过的、当时也许没有别的风险投资人做过的事，去投新东西。这就是为什么我是最早投人工智能的人之一，具体说是投为人工智能定制的芯片，在2012到2014年那段时间，当时大多数风险基金根本没有人工智能作为投资主题，任何风险投资基金网站上都找不到。"}, {"start_sec": 2256.316, "type": "text", "speaker_id": "steve", "section_id": "s06", "zh": "我不该说任何——至少我所知道的主要机构都没有。所以这个规则——我一会儿再回到赛道选择——为什么这一切相关？是因为我开始这样做之后，自然就在一个赛道崩盘之前退出了。这就是我离开互联网的原因：它们看起来都一样了。我在找新意。所以这种寻求新意的算法让我不断转向新赛道，拓展我学习和寻找新投资的边界，而不是舒适地待在「我就做芯片投资」「我就做人工智能，因为人工智能现在很热」里。那看起来像是显而易见的策略。不久前还有风险投资人说「我只做加密，因为加密很热，而且加密项目很多，我就做加密」。"}, {"start_sec": 2297.216, "type": "text", "speaker_id": "steve", "section_id": "s06", "zh": "他们今天在哪儿？把那当作你的名片、你的品牌，是一个很艰难的位置。所有人对你的印象就只是一个加密的人。那祝你好运。所以那是中层学习。现在我把最好的留到最后，长期学习。"}, {"start_sec": 2311.216, "type": "text", "speaker_id": "steve", "section_id": "s06", "zh": "我爱它。我可以做31年风险投资而不感到无聊。因为如果我是一个只投加密的人，那能持续多久？你就会想，该死，我要退休了，这无聊透了。世界不需要另一家加密公司。或者你投的东西不帮人——你投赌博、掠夺性市场，或者社交媒体，或者电子烟工具。你可以在电子烟、赌博、利用人性弱点上赚钱，但你不会对自己感觉良好。"}, {"start_sec": 2341.517, "type": "text", "speaker_id": "steve", "section_id": "s06", "zh": "所以有一种东西叫终身持续学习，让世界变得更好，而且是在技术前沿这样做。作为一个极客，那正是我爱的。"}, {"start_sec": 2350.0, "type": "text", "speaker_id": "harry", "section_id": "s07", "zh": "我喜欢这一点，也喜欢你做了31年仍然比以往更爱它。你提到了芯片设计的背景，以及2012、2013、2014年的早期投资。我们显然有英伟达（NVIDIA）这座金矿，最近又比以往更抖了一下。"}, {"start_sec": 2366.917, "type": "text", "speaker_id": "harry", "section_id": "s07", "zh": "史蒂夫，五年后，英伟达会比今天更强，还是更弱？"}, {"start_sec": 2370.0, "type": "text", "speaker_id": "steve", "section_id": "s07", "zh": "大约1995年，我想是96年前后，有一段时间Palm——Palm Pilot——的市值比英伟达加苹果（Apple）还高。"}, {"start_sec": 2379.817, "type": "text", "speaker_id": "steve", "section_id": "s07", "zh": "那会是我会告诉你的一个：天啊，RIM（黑莓）、Palm，以及过去40年里每一家消费硬件公司，我会说：一有机会就卖、卖、卖。"}, {"start_sec": 2390.317, "type": "text", "speaker_id": "steve", "section_id": "s07", "zh": "每一家都是。因为我认为这是风险投资涉足过的最差投资赛道。有成千上万家消费硬件公司拿过风险投资，但这是题外话。你问的是英伟达。所以我认为挑战在这里：未来显然在走向不同的架构。当我看这130年版的摩尔定律时，我看到了从机械到继电器、到分立晶体管、到我们熟悉的半导体或集成电路的转变。然后在其中，从英特尔（Intel）那样的CPU，到英伟达那样的GPU，再到比其他任何芯片都更擅长做人工智能的定制芯片——Groq被收购就是一个很好的例子。英伟达没有自己原生开发那个产品，但他们收购了一个，付了一笔离谱的钱，不过他们的股票也是一笔离谱的货币。"}, {"start_sec": 2437.817, "type": "text", "speaker_id": "steve", "section_id": "s07", "zh": "他们会不会直接收购下一代——我认为会是模拟计算？那可能会改变一切。如果他们够聪明——一般来说你应该赌他们够聪明——就像我学到的，我想是太阳微系统（Sun）的比尔·乔伊（Bill Joy）说的：假设你公司外面的聪明人比里面的多。"}, {"start_sec": 2455.818, "type": "text", "speaker_id": "steve", "section_id": "s07", "zh": "你的策略是什么？别假设你最聪明，别假设我能智胜这些人。如果愿意，我们可以回头讲这对风险投资怎么适用。但对英伟达来说，他们也许很聪明。他们也许会收购那些本来会颠覆他们的东西。他们也许会锁定专有的东西。想想上游的阿斯麦，有各种各样的方式可以竞争，让新进入者很难进来，他们在整个生态系统里都这么做，比如光刻胶用的化学品。"}, {"start_sec": 2481.518, "type": "text", "speaker_id": "steve", "section_id": "s07", "zh": "有一大堆东西，他们可以让新进入者很难进来。每个成熟企业都这么做。所以作为山丘之王，我没法精确指出他们会做什么：监管俘获、在华盛顿的花招、关于谁知道什么的新规定、让中国难以造出这些芯片来竞争的出口管制。因为你可能会问，竞争会从哪儿来？"}, {"start_sec": 2505.218, "type": "text", "speaker_id": "steve", "section_id": "s07", "zh": "比如我在做尽职调查时——我不说是哪家公司，是一家新的芯片公司，我们最终没投，但差点投了——我跟他们提供的所有客户推荐人聊过，每一个客户推荐人都说：我们不会买这家芯片公司的产品。我觉得这挺不寻常。"}, {"start_sec": 2520.818, "type": "text", "speaker_id": "steve", "section_id": "s07", "zh": "这些是他们给我的名字。因为有一个例子是：我们是一家新云厂商，如果我们买了、甚至试用了那些芯片，我很确定我们就拿不到最新英伟达芯片的配额了。"}, {"start_sec": 2532.918, "type": "text", "speaker_id": "steve", "section_id": "s07", "zh": "这没写下来，也没人明确跟我们说，但我们不会冒险去试新芯片，因为，哎哟，我们可能拿不到我们急需的英伟达芯片。"}, {"start_sec": 2541.218, "type": "text", "speaker_id": "steve", "section_id": "s07", "zh": "他们可能会看不起不忠诚、还在外面敲锣打鼓的人。所以，天哪。甲骨文（Oracle）倒是冒了这个险，在这类新公司上下了注。我们看看他们会不会拿到配额，看看会怎么发展。但这只是成熟公司竞争的众多方式之一，我就是不想卷进去。"}, {"start_sec": 2557.018, "type": "text", "speaker_id": "steve", "section_id": "s07", "zh": "我想看下一个东西。比如，怎么做出一种可以在三维垂直堆叠的模拟芯片，功耗低到像大脑一样，几十瓦，而不是数据中心那种兆瓦级，从而彻底改变计算的基底。是的，也许英伟达最后会买下它，但推动这个球往前滚，比决定我投不投英伟达有趣多了。"}, {"start_sec": 2580.92, "type": "text", "speaker_id": "harry", "section_id": "s07", "zh": "如果我们看这一点并往前推，我们看到了Etched，看到了Fracta，还有已经上市的Cerebras。我们会不会看到芯片的专业化，就像风险投资和上市的Cerebras所暗示的那样？"}, {"start_sec": 2594.22, "type": "text", "speaker_id": "steve", "section_id": "s07", "zh": "哦，有一大把。自2014年Nervana以来——我在它的董事会，后来被英特尔收购——在之后一两年里，大约2016年起，我们看到了几十家有同样想法的公司。他们的想法很简单：做一个专门跑神经网络的定制芯片。结果他们核心都有同一个基础数学运算，叫矩阵乘加，也就是matmul。你基本上在内存里有一个矩阵，比如一个2×2的数字网格，你需要把它们全部相乘，再把结果加起来。乘加，乘加。这有多难，对吧？有些人在算法上有一点小洞见：哦，一定要是32位浮点数吗？能不能是8位整数？"}, {"start_sec": 2637.42, "type": "text", "speaker_id": "steve", "section_id": "s07", "zh": "能不能一直做到单个比特，像苹果买的那家XNOR公司？芯片内部的数值表示有一个谱系。好吧。但他们都有下面这些想法：我们要做什么？片上大量内存，这很重要。要分布式内存，不是去找一块大内存芯片，而是到处都有。有矩阵乘加，内存到处都是，然后大量互连，因为就像大脑一样，它受限于内存和互连。所以我们从数据通信行业借鉴，在芯片上做交换结构。于是有本地内存、分布式内存、大量相同的计算——那占了所有人工智能的99%。砰，他们都有同样的想法。"}, {"start_sec": 2675.82, "type": "text", "speaker_id": "steve", "section_id": "s07", "zh": "他们都……所以Cerebras有点走了稍微不同的岔路，说我们来做有史以来最大的芯片——原谅我的脏话，说到法国又来了——做成晶圆级。这在过去已经被证明是个坏主意，但他们有一些想法：也许我们能让它行得通。"}, {"start_sec": 2691.22, "type": "text", "speaker_id": "steve", "section_id": "s07", "zh": "但那是个小想法。这些都是小想法。Groq做的，也是小想法。最近有一些更让人想到的，你会觉得他们真的在努力从根本上解决内存瓶颈或互连瓶颈。但坦率说，要做根本性的改变，要说怎么拿到100倍、1000倍的提升，我认为你得做很激进的事，比如转向模拟计算。或者作为预告：你可以在单个晶体管里完成8位精度——8位分辨率——的矩阵乘加。"}, {"start_sec": 2720.221, "type": "text", "speaker_id": "harry", "section_id": "s07", "zh": "那所有这些芯片公司会怎样，比如我提到的那些，很多情况下还没有产品，就以离谱的价格融资？感觉我们有点失控了。那种情况下会怎样？"}, {"start_sec": 2733.321, "type": "text", "speaker_id": "steve", "section_id": "s07", "zh": "大量痛苦和煎熬。"}, {"start_sec": 2736.0, "type": "text", "speaker_id": "harry", "section_id": "s07", "zh": "是吗？"}, {"start_sec": 2738.0, "type": "text", "speaker_id": "steve", "section_id": "s07", "zh": "所以他们会经历——我们已经看到了，我认为这个模式会继续——丰年和饥年。有人走运，谁知道怎么走运的。"}, {"start_sec": 2745.621, "type": "text", "speaker_id": "steve", "section_id": "s07", "zh": "你看其中一些收购，比如Scale AI，或者也许还有英伟达收购Groq，你会想：那家公司是怎么说服收购方付那么多钱的？"}, {"start_sec": 2754.321, "type": "text", "speaker_id": "steve", "section_id": "s07", "zh": "很多钱。我不知道。说实话，在那些具体例子里我不知道他们是怎么做到的。但你会看到这种情况。然后剩下的所有人，音乐停了，又是那种抢椅子游戏——我想叫音乐椅——突然你没地方坐了。"}, {"start_sec": 2771.421, "type": "text", "speaker_id": "harry", "section_id": "s07", "zh": "是不是每家公司都会自己造芯片？你看到Anthropic在自研，看到OpenAI的——你看到亚马逊、谷歌显然有TPU。中国的DeepSeek也在自研。"}, {"start_sec": 2782.0, "type": "text", "speaker_id": "steve", "section_id": "s07", "zh": "特斯拉也是。对。"}, {"start_sec": 2784.321, "type": "text", "speaker_id": "harry", "section_id": "s07", "zh": "特斯拉也是。"}, {"start_sec": 2786.0, "type": "text", "speaker_id": "steve", "section_id": "s07", "zh": "对。"}, {"start_sec": 2787.0, "type": "text", "speaker_id": "harry", "section_id": "s07", "zh": "是不是人人都自己造？"}, {"start_sec": 2790.0, "type": "text", "speaker_id": "steve", "section_id": "s07", "zh": "大公司也是，因为就像我说的，这有点像商品化的想法。以前确实有、而且合理的，是资本密集度的门槛。如果你有妄想，你可能会以为3000万美元就能推向市场。我第一次投Nervana时，我就是妄想的。"}, {"start_sec": 2803.721, "type": "text", "speaker_id": "steve", "section_id": "s07", "zh": "然后你学到，更接近1亿美元。顺便说，我妄想过很多次，包括特斯拉——以为推向市场的成本会比实际少一个数量级。如果我完全知道建一家汽车公司实际要花多少钱，我也许就不会投了。但谢天谢地我不知道。总之，以前1亿美元可不是轻易能拿到的。"}, {"start_sec": 2825.322, "type": "text", "speaker_id": "steve", "section_id": "s07", "zh": "尤其大多数风险投资人不懂这个赛道。所以在人工智能 boom 之前，你怎么说服某人投1亿美元到一个东西上，而你投进去之前不知道会不会有爆款产品？那是最糟的：你对这是不是好主意，有滞后的确认。"}, {"start_sec": 2840.022, "type": "text", "speaker_id": "steve", "section_id": "s07", "zh": "抱歉，是晚绑定。这就是为什么电子游戏是糟糕的生意。你不知道你做出来的游戏好不好。历史上一直是糟糕的生意。"}, {"start_sec": 2848.222, "type": "text", "speaker_id": "steve", "section_id": "s07", "zh": "在21世纪初和90年代末，给半导体公司融资非常难。作为早期投资人我很热情，投了少数几家。拿不到C轮，拿不到增长轮，因为他们还没规模化，还没有收入，而那些银行家型的后期投资人不够技术，连想都不会想：人工智能？你在说什么？不行。挺可悲的。所以我历史上回避资本密集的生意，因为我不认为任何后期投资人会投我看到潜力的那类东西。"}, {"start_sec": 2884.622, "type": "text", "speaker_id": "steve", "section_id": "s07", "zh": "谢天谢地，特斯拉和SpaceX突破了。顺便给你一个你也许会觉得有意思的小清单。SpaceX事后看来也许显而易见，我不太确定。2008、2009年，创始人基金（Founders Fund）和DFJ第一次投资、我加入董事会时，航天投资并不多。"}, {"start_sec": 2903.122, "type": "text", "speaker_id": "steve", "section_id": "s07", "zh": "即使猎鹰1号和猎鹰9号成功了，也直到2015年，才有一家企业投资人——谷歌——投了9亿美元，然后一个奇怪的银行家型机构富达（Fidelity）投了1亿美元。所以SpaceX在2015年融的那10亿美元轮，是遥遥领先的最大一笔。第二大是同一年的Planet Labs。"}, {"start_sec": 2925.922, "type": "text", "speaker_id": "steve", "section_id": "s07", "zh": "我当时在Planet Labs董事会，融1亿美元。航天领域从没人见过那个。事实上，那两笔融资加起来，超过了历史上整个航天赛道全部风险投资的两倍。"}, {"start_sec": 2940.824, "type": "text", "speaker_id": "steve", "section_id": "s07", "zh": "之前几乎没有，然后每年都有几十亿美元进航天。回到我之前说的大约300只新风险基金，闸门打开了。但奇怪的是，我认为要等到那笔后期投资——富达和谷歌——早期投资人才会说：该死，整个投资栈，一直到公开市场，富达代表公开市场投资人，都认为航天是个赛道？好，太好了。"}, {"start_sec": 2966.224, "type": "text", "speaker_id": "steve", "section_id": "s07", "zh": "我们涌进去做点什么：火箭。我们也造火箭。于是200家火箭公司成立了。顺便说，如果有完美的事后诸葛亮，我一家都不会选择投资。这又回到我之前关于消费电子的观点：如果有完美事后信息，说我想要那一家的A轮，我一家都不会选。"}, {"start_sec": 2984.524, "type": "text", "speaker_id": "steve", "section_id": "s07", "zh": "一家都没有。这挺疯狂的。"}, {"start_sec": 2988.0, "type": "text", "speaker_id": "harry", "section_id": "s08", "zh": "你有没有怀疑过SpaceX？你现在可以说了。我不是说怀疑埃隆，而是有没有一个时候你想：我就是不知道他能不能融到钱。你可以相信他，但……"}, {"start_sec": 2996.0, "type": "text", "speaker_id": "steve", "section_id": "s08", "zh": "没有。"}, {"start_sec": 2999.724, "type": "text", "speaker_id": "steve", "section_id": "s08", "zh": "没有。我对埃隆做过的一些未来的大胆说法有过怀疑，但对SpaceX没有。不同的公司。所以我并不是完全没有批判性思维。但没有过——我回想一下，确保对自己诚实——没有过「该死，我们完蛋了」或者「这行不通」的时刻。那么有哪些重大大胆的事？火箭可回收是巨大的一个。别人都不认为行得通。我绝对相信行得通。"}, {"start_sec": 3032.724, "type": "text", "speaker_id": "steve", "section_id": "s08", "zh": "事实上，在任何人相信之前，我们就有数据表明它运行得非常好。因为你把火箭从海上带回来时，它一次次爆炸，但你有很好的遥测，知道你的控制算法有多精确。你在摆动发动机，你在降落。"}, {"start_sec": 3045.824, "type": "text", "speaker_id": "steve", "section_id": "s08", "zh": "外界没人知道，但在他们真正可证明地在陆地和船上着陆之前，它已经运行得非常好。然后你会想：该死，成了，就在那儿。布丁的证明在于吃。或者最近这次让所有人超级兴奋的星舰（Starship）捕获：天哪，他们抓住了上面级。是的。"}, {"start_sec": 3061.724, "type": "text", "speaker_id": "steve", "section_id": "s08", "zh": "但上次他们说，如果海上那里有一座塔，我们上次也会抓住它时，没人相信。我们只是从海上带回来并测量结果，精度已经到了我们需要的厘米级。"}, {"start_sec": 3074.325, "type": "text", "speaker_id": "steve", "section_id": "s08", "zh": "好。星链不是我们最初投资时的创立想法，那是后来的事。我深度参与了它的起源。我们差点投了一家初创公司，打算由DFJ和SpaceX一起投资这个「把星链作为SpaceX之外独立业务」的概念。"}, {"start_sec": 3092.225, "type": "text", "speaker_id": "steve", "section_id": "s08", "zh": "然后它变成了内部项目。相反，我绝对相信它。那又是另一场巨大的信仰之跃。人们可能会说，什么？从太空来的互联网？哦，就像今天的轨道数据中心。这是最近的例子。每次埃隆做出了不起的事情，大多数在位者都说这不可能做到。"}, {"start_sec": 3109.925, "type": "text", "speaker_id": "steve", "section_id": "s08", "zh": "顺便说，特斯拉也一样。没人会想要电动车。只用摄像头的完全自动驾驶永远行不通。永远行不通——所有其他公司都在喊。可你看，即使它已经行得通了，他们还在说永远行不通。挺疯狂的。"}, {"start_sec": 3123.425, "type": "text", "speaker_id": "harry", "section_id": "s08", "zh": "对于「埃隆在预测上是对的，但在时间线上是错的」这句话，你会怎么回应？"}, {"start_sec": 3129.0, "type": "text", "speaker_id": "steve", "section_id": "s08", "zh": "他在时间线上可能偏了，但和押错注相比，那是一个小错误。"}, {"start_sec": 3134.625, "type": "text", "speaker_id": "steve", "section_id": "s08", "zh": "大得多的错误是认为某件事不可能，并因此彻底丢掉你的生意。想想SpaceX在美国和欧洲的竞争对手，他们连一个相关的产品都没有——联合发射联盟（United Launch Alliance）的产品管线里甚至没有能让他们保持相关性的东西。"}, {"start_sec": 3152.225, "type": "text", "speaker_id": "steve", "section_id": "s08", "zh": "那是个糟糕的位置。你能想象吗？用软件类比：想象甲骨文面对一个新的云端新贵，比如salesforce.com，说：哦，该死，云计算？啊，我们真不认为那行得通。如果行得通，我们就得倒闭。政府得给我们几十亿美元，否则我们就倒闭，因为云计算永远行不通，但如果它……那就像，哇。汽车行业对电动车和自动驾驶也一样：哇，我们就要倒闭了。我们要关掉德国的制造，像梅赛德斯（Mercedes）那样。挺可悲的。好，这里面有一些原因，但我认为埃隆在时间上——当你是第一个做某件事的人时，很难预测一切何时会到位。"}, {"start_sec": 3193.527, "type": "text", "speaker_id": "steve", "section_id": "s08", "zh": "对于会改写历史的事情——字面意义上历史书会记载这些成就——相差一两年已经很了不起了。和「可能还是不可能」相比，那有多无关紧要？更相关的是：如果可能，那是不是不可避免的未来，每个人都必须走的路？"}, {"start_sec": 3215.427, "type": "text", "speaker_id": "steve", "section_id": "s08", "zh": "比如，所有车辆都会是电动的。所有车辆都会完全自动驾驶。在我看来，这句话不可能不是真的。那么多久？我没法告诉你是10年还是100年。100年会很疯狂，但想想100年后。你怎么可能还有足够多的人类在高速驾驶车辆？不，不会的。道路上不会允许那样。"}, {"start_sec": 3236.027, "type": "text", "speaker_id": "steve", "section_id": "s08", "zh": "而抓住那个不可避免的未来，再倒推回现在，说：要让那个未来发生，我们必须解决X、Y、Z问题。我们把所有精力放在那上面，比如可回收火箭。如果每次发射都把火箭扔掉，发射永远不会便宜。现在这很明显。"}, {"start_sec": 3251.327, "type": "text", "speaker_id": "steve", "section_id": "s08", "zh": "如果有可能做出完全可重复使用的火箭，它会主导所有其他策略，并让它们全部过时。"}, {"start_sec": 3258.0, "type": "text", "speaker_id": "harry", "section_id": "s09", "zh": "我们来玩个游戏好吗？"}, {"start_sec": 3260.0, "type": "text", "speaker_id": "steve", "section_id": "s09", "zh": "好。"}, {"start_sec": 3260.5, "type": "text", "speaker_id": "harry", "section_id": "s09", "zh": "就是太空数据中心。"}, {"start_sec": 3261.5, "type": "text", "speaker_id": "harry", "section_id": "s09", "zh": "好游戏。多头、空头。这是这个项目的投委会。"}, {"start_sec": 3268.0, "type": "text", "speaker_id": "steve", "section_id": "s09", "zh": "好。"}, {"start_sec": 3269.0, "type": "text", "speaker_id": "harry", "section_id": "s09", "zh": "多头。我喜欢乐观。给我多头观点。如果它成了，会是什么样？"}, {"start_sec": 3271.627, "type": "text", "speaker_id": "steve", "section_id": "s09", "zh": "嗯，在这一点上很难比埃隆更多头：大约2030年前后它会在成本上占主导，意思是在边际上，这么做比地球上任何地方都更好。在那个时间框架内，这是巨大的一跃。"}, {"start_sec": 3286.027, "type": "text", "speaker_id": "steve", "section_id": "s09", "zh": "他会不会差一两年？也许是2032年。但如果那是最终终点——因为用水、审批，以及太空的优势：顺便说，24小时日照，你不需要储能，不需要季节调整。在地球上，你相信太阳能加储能是各地的终极方案，但储能目前是成本难题。"}, {"start_sec": 3306.327, "type": "text", "speaker_id": "steve", "section_id": "s09", "zh": "那会突然扩展到——你说的是每年部署太瓦级，规模大到你能想象。你没有监管问题，也没有同样的地方税收体制——它不是地方的。回到那句：太空里没有邻避。这真的是一个辉煌的架构。"}, {"start_sec": 3324.528, "type": "text", "speaker_id": "steve", "section_id": "s09", "zh": "那只是第一步，然后是月球上的轨道炮，利用那里丰富的二氧化硅、氧化铝以及制造太阳能电池的材料。月球上有很多。顺便说，月球上没有多少碳，没法靠那里的碳养活一百万人。"}, {"start_sec": 3338.728, "type": "text", "speaker_id": "steve", "section_id": "s09", "zh": "碳含量是百万分之几的量级。不过，制造太阳能电池的材料很多。所以用机器人造太阳能板，再用轨道炮发射。轨道炮不必瞄准，因为月球和地球是潮汐锁定的，你直接把它发射到近地轨道。顺便说，那比从地球表面送上去便宜25倍。想象你有一块太阳能板，想把它送到靠近地球的近地轨道。"}, {"start_sec": 3361.228, "type": "text", "speaker_id": "steve", "section_id": "s09", "zh": "你可以从地球发射，也可以从月球发射。从月球发射便宜25倍。是的，因为重力和大气。于是你开始建造巨大的数据中心，然后沿着太阳轨道平面向外扩展。这就是可能成为戴森球的开端。你会有一个环绕太阳的「计算质」球。一开始可以是一个环。"}, {"start_sec": 3382.028, "type": "text", "speaker_id": "steve", "section_id": "s09", "zh": "它如此占主导。就像埃隆一直指出的——我觉得有些听众可能没听进去——木星占了太阳系绝大部分物质，太阳更是以某个巨大的百分比压倒一切。天哪，我们在地球上多渺小。即使我们把地球全部表面都用来计算，也只是我们在太空能做到的一小部分。人们会说，我不明白，那把我的脑子搞炸了。但大想法是：你不会被地球上的能源约束卡住——你问过这个——也不会被监管俘获卡住——我们谈过。太空里没有法国。"}, {"start_sec": 3418.928, "type": "text", "speaker_id": "steve", "section_id": "s09", "zh": "我不知道为什么我觉得这这么好笑。我想这期节目会被禁。字面和比喻都是。"}, {"start_sec": 3425.0, "type": "text", "speaker_id": "harry", "section_id": "s09", "zh": "你知道有些内容在某些国家会被禁，因为冒犯了那个国家。这期会被全国禁。"}, {"start_sec": 3434.729, "type": "text", "speaker_id": "steve", "section_id": "s09", "zh": "被马克龙（Macron）禁。别担心，他待不长，没事的。"}, {"start_sec": 3438.0, "type": "text", "speaker_id": "harry", "section_id": "s09", "zh": "值得骄傲。你会在欧洲其他地方获得更多收视。"}, {"start_sec": 3440.629, "type": "text", "speaker_id": "steve", "section_id": "s09", "zh": "好吧，没人在乎。"}, {"start_sec": 3443.0, "type": "text", "speaker_id": "harry", "section_id": "s09", "zh": "对。对不知道的人说，你人在欧洲，所以你说法国没有像样的创业者之类的话，就特别淘气，因为理论上那是你投资潜力的游乐场。"}, {"start_sec": 3452.929, "type": "text", "speaker_id": "harry", "section_id": "s09", "zh": "好，多头讲完了。我很喜欢，很开阔思维。你真的得退后一步说，哇。那空头呢？为什么这行不通？"}, {"start_sec": 3464.529, "type": "text", "speaker_id": "steve", "section_id": "s09", "zh": "可能有这样的情况：它没有按想象的那样工作。也可能是「它在经济上更好」这个假设没有实现。那可能来自地球上的竞争性活动。想象一下，丰富的核聚变比目前估计更快地可用。我们有两笔聚变投资，所以我们也在押那个角度，还有次临界裂变。"}, {"start_sec": 3487.729, "type": "text", "speaker_id": "steve", "section_id": "s09", "zh": "任何不涉及核管理委员会（NRC）作为监管机构的东西，因为那对创新和创业是死亡之吻，有点像在法国。联邦航空管理局（FAA）也一样。任何会飞的东西我们都不投。如果会飞——无人机、载人，任何——我们都不投，因为FAA会介入。那就是七年地狱。"}, {"start_sec": 3505.029, "type": "text", "speaker_id": "steve", "section_id": "s09", "zh": "好，回到主题。想象某种东西解锁了地球上丰富的能源。也许有一段时间——我不知道多久——那会变得更容易。对SpaceX来说，这有点像一种奇怪的对冲：如果潮流反过来，本地社区开始竞标数据中心、求它们来镇上，因为数据表明——强调一下——孟菲斯（Memphis）的税收收入创了历史新高呢？其他社区基于新的本地发电合同、自带电力等等，在数据中心旁边建一座聚变电站，实际上增加了地区能源供应，降低了消费者电价，一切都更好——想象这被人知道了。然后你可能会说，邻避主义翻转为激励，这在工业发展里通常你会预期看到：嘿，把你的数据中心建在这儿。我注意到南非总统就在两周前跑遍硅谷，求人们在南非建数据中心。"}, {"start_sec": 3567.031, "type": "text", "speaker_id": "steve", "section_id": "s09", "zh": "嗯。这可能是一种趋势的开始。然后也许有一段时间——想象它是有补贴的。想象有人像法国那样醒来，说：该死，我们有核反应堆。"}, {"start_sec": 3577.931, "type": "text", "speaker_id": "steve", "section_id": "s09", "zh": "我们在每个反应堆旁边建数据中心，再多建一倍核反应堆，因为德国不干，我们要把这做成差异化。如果他们有一天醒来决定成为建设者，那可能创造出有意思的公司。现在说对冲。"}, {"start_sec": 3590.631, "type": "text", "speaker_id": "steve", "section_id": "s09", "zh": "SpaceX尤其会说：好，太好了，我们再建一些数据中心。我们很擅长这个，这是我们在地球上的核心能力。所以这并不明显对SpaceX不好，但可能对轨道数据中心接管到我们说的太瓦级的时间不利。"}, {"start_sec": 3606.131, "type": "text", "speaker_id": "steve", "section_id": "s09", "zh": "会不会一直等到月球上有了轨道炮？"}, {"start_sec": 3610.0, "type": "text", "speaker_id": "harry", "section_id": "s10", "zh": "我昨晚在派乐腾上听了那期节目，开头提过。你说了另一件让我印象深刻的事。你说：「我不太确定会把OpenAI放进很可能幸存下来的名单里。」"}, {"start_sec": 3620.131, "type": "text", "speaker_id": "steve", "section_id": "s10", "zh": "对，好吧。为什么？我犹豫的原因是，这个答案我不喜欢公开说，但它回到人，而不是产品。我们很喜欢的一个投资论点——我先泛化一点，再试着回答你——是：与其投某项技术、某项专利、某项成就、某个「东西」，我们尽量投一家看起来有过程优势的公司：他们随着时间更创新，动作更快。所以部分背景是，你看Grok相对其他模型的进步斜率，或者当然Anthropic相对OpenAI，你会说，任何一场具体战役里他们在哪儿并不重要，重要的是他们改进得有多快。这也是我认为谷歌是一匹黑马的原因之一。我会把他们放进未来在超级智能上重要的公司前三名名单里——也许不在每个人的前三短名单上。"}, {"start_sec": 3674.331, "type": "text", "speaker_id": "steve", "section_id": "s10", "zh": "如果我必须把谁踢出名单——那些是背景。好，如果有人掉出名单，因为我认为是Grok加上Space、谷歌——我们一会儿可以讲为什么——Anthropic，目前的当红炸子鸡，按某些指标。那么OpenAI呢？为什么不会？所以我们看进步的履历。他们做得最久，你本会预期他们最先，如果不是，就有别人以这种斜率超过他们。"}, {"start_sec": 3700.632, "type": "text", "speaker_id": "steve", "section_id": "s10", "zh": "但还有领导者的品格。这也是为什么有日期，我不喜欢背后议论，但我就是不想为这样的人工作。我碰巧知道几家初创公司，一家几乎谈成了收购，另一家确实被收购了——我亲眼看到了不诚实的行为。音频是录下来的，毫无疑问，我可以回去再听。"}, {"start_sec": 3725.432, "type": "text", "speaker_id": "steve", "section_id": "s10", "zh": "对，你说了X，然后没做到。还有我认识的真正聪明的人离开OpenAI，放弃每年5000万美元的薪酬，去加入Anthropic。"}, {"start_sec": 3737.632, "type": "text", "speaker_id": "steve", "section_id": "s10", "zh": "我想，这不是好兆头。但你能理解我为什么犹豫：是的，我们是股东，因为他们收购了我们的一家公司，但我们不是投资人。直到刚才，我大体上有一条经验法则：绝不说我没投过的公司的坏话。我真的不喜欢别人这么做，我也真的不想自己这么做。"}, {"start_sec": 3759.332, "type": "text", "speaker_id": "steve", "section_id": "s10", "zh": "所以这就是为什么我不……"}, {"start_sec": 3761.0, "type": "text", "speaker_id": "harry", "section_id": "s10", "zh": "不不不，我完全理解，你知道我们不是那种施压的传统机构。但告诉我你为什么讨厌萨姆。开玩笑的。"}, {"start_sec": 3768.0, "type": "text", "speaker_id": "steve", "section_id": "s10", "zh": "不不不。让我说，我认识很多人在道德层面有过糟糕的经历。"}, {"start_sec": 3774.332, "type": "text", "speaker_id": "harry", "section_id": "s10", "zh": "我完全理解，我们不必再深挖。但你提到的那些——Grok、谷歌、Anthropic——我也想：哇，史蒂夫，扎克呢？扎克的算力采购很猛，新闻也很猛。"}, {"start_sec": 3791.332, "type": "text", "speaker_id": "harry", "section_id": "s10", "zh": "哇，你为什么把扎克和Meta排除在名单外？"}, {"start_sec": 3796.0, "type": "text", "speaker_id": "steve", "section_id": "s10", "zh": "对，因为他们更糟。简而言之，没有一个像样的工程师会想去Meta工作。因为你知道，至少在SpaceX，如果你不在人工智能团队，你也在做很酷的事。你对自己做的事感觉良好，你父母也因为你在那家公司工作而高兴。"}, {"start_sec": 3813.533, "type": "text", "speaker_id": "steve", "section_id": "s10", "zh": "你说我在Instagram／Meta工作。哦，对，我在做别的人工智能的事，但我在为那家可悲地是地球上最大的儿童贩卖渠道的公司工作——Instagram。他们知道，却不修。很简单，他们允许成年人溜进和年轻人的私信通道，把他们招募到国际上。所以Marici——一家帮助营救世界各地性奴隶的非营利组织——毫不犹豫地指出Meta是他们面临的最大问题。那不是我永远想为之工作的公司，而他们不修这件事，说明了很多。"}, {"start_sec": 3847.233, "type": "text", "speaker_id": "steve", "section_id": "s10", "zh": "他们有一位CEO以为元宇宙是个东西。什么？谁雇了、谁收购了Scale AI。什么？在技术未来的方向上，顶层显然是胡闹。"}, {"start_sec": 3860.933, "type": "text", "speaker_id": "steve", "section_id": "s10", "zh": "对比一下：人类将走向多行星，令人振奋。我们会有太空数据中心，非常开阔思维。我们会探索最终的边疆。哇，我能支持那个。而不是向内转，创造一个反乌托邦元宇宙，我们都戴着头显视频会议——硬件显然还没准备好进入黄金时段，人人都知道硬件还没准备好。谁想为一家老板刚把公司改名成VR世界的公司工作？不。所以他们疯狂流失人才。谷歌一直在往回挖人。那些去了Meta的人，很多又回到了谷歌。"}, {"start_sec": 3894.933, "type": "text", "speaker_id": "steve", "section_id": "s10", "zh": "再一次：你会为Meta工作吗？他们开百万美元年薪，假设Anthropic给你每年75万美元，两边都有一些期权。"}, {"start_sec": 3904.0, "type": "text", "speaker_id": "harry", "section_id": "s10", "zh": "你知道吗？"}, {"start_sec": 3906.033, "type": "text", "speaker_id": "harry", "section_id": "s10", "zh": "抱歉，抱歉，史蒂夫。我会心动。我不是故意抬杠。要看情况。如果是埃隆，当然——每个创业者都知道埃隆就是埃隆。但如果是达里奥，而且我是在跟某个中层经理说话……"}, {"start_sec": 3922.0, "type": "text", "speaker_id": "steve", "section_id": "s10", "zh": "你选错对比了。好，那说基础的：假设是SpaceX或Meta。你不去太空工作，你去做人工智能。"}, {"start_sec": 3930.035, "type": "text", "speaker_id": "harry", "section_id": "s10", "zh": "但除了埃隆以及SpaceX和Grok做的那些酷事，我对加入OpenAI的金融科技团队或医疗团队有那么兴奋吗？也许医疗团队因为影响会，但也不太。像马特和扎克也许。再说，我喜欢讨论。你可以争辩说，Scale的收购其实极有远见，因为他买来了一个第二联合创始人——亚历克斯·汪（Alex Wang），他现在非常高效地领导Muse，作为美国消费者的主要人工智能伙伴。"}, {"start_sec": 3966.435, "type": "text", "speaker_id": "harry", "section_id": "s10", "zh": "我觉得那笔买卖看起来很……"}, {"start_sec": 3968.0, "type": "text", "speaker_id": "steve", "section_id": "s10", "zh": "那是解释他为什么付那么多的一个论点。你可以争辩：那是你想要的联合创始人吗？"}, {"start_sec": 3975.0, "type": "text", "speaker_id": "harry", "section_id": "s10", "zh": "我不知道。我没问那个。"}, {"start_sec": 3979.035, "type": "text", "speaker_id": "steve", "section_id": "s10", "zh": "对。"}, {"start_sec": 3980.0, "type": "text", "speaker_id": "harry", "section_id": "s10", "zh": "对，我懂你。好。所以这就是为什么……"}, {"start_sec": 3983.0, "type": "text", "speaker_id": "steve", "section_id": "s10", "zh": "这些非技术创始人有时很难识别人才。杨立昆（Yann LeCun）是不是公司里不该放走的宝贝？有争议。"}, {"start_sec": 3993.735, "type": "text", "speaker_id": "steve", "section_id": "s10", "zh": "但这些是他身边围绕的人，然后结果并不好。"}, {"start_sec": 3998.0, "type": "text", "speaker_id": "harry", "section_id": "s10", "zh": "为什么看多谷歌？因为很多人说，哦，人才离开谷歌。现在谁想在谷歌工作？他们想去Anthropic和OpenAI。为什么看多谷歌？"}, {"start_sec": 4007.135, "type": "text", "speaker_id": "steve", "section_id": "s10", "zh": "他们执行得非常出色。还有那个斜率。所以他们起步晚了，我认为是因为不可避免的困境——创新者困境之类，或者更好的说法是在位者困境：一家在市场占主导的大公司，从来不会是催化颠覆其核心业务的那一方。我指的是搜索。"}, {"start_sec": 4030.135, "type": "text", "speaker_id": "steve", "section_id": "s10", "zh": "Transformer论文出自谷歌。发表之后，他们最大的愿望是能把那个精灵塞回瓶子里，让没人见过它。那其实是他们的头号希望，但显然不可能。"}, {"start_sec": 4042.135, "type": "text", "speaker_id": "steve", "section_id": "s10", "zh": "原因是他们必须在商业模式上做重大转变：我们不再像以前那样用谷歌了，对吧？我们得到的是答案，不是链接。"}, {"start_sec": 4052.736, "type": "text", "speaker_id": "steve", "section_id": "s10", "zh": "他们作为全球领导者的整个AdSense基础商业模式正在转变。他们不想比必须更早地催化那个转变，而当OpenAI出来时，他们不得不这么做。所以他们在追赶。但天哪，他们追得真猛。他们有一些惊人的人才，其中也有个性因素。"}, {"start_sec": 4073.836, "type": "text", "speaker_id": "steve", "section_id": "s10", "zh": "聪明人招其他聪明人。DeepMind的收购对他们来说很棒。所以和Scale AI不同，我认为DeepMind是一次出色的、也许是有史以来最好的收购之一，当时普遍被认为价格很高，但事后看来非常值。"}, {"start_sec": 4087.436, "type": "text", "speaker_id": "harry", "section_id": "s10", "zh": "当时是不是4亿美元，那笔乱局？哇，我记得那次被收购。"}, {"start_sec": 4093.0, "type": "text", "speaker_id": "steve", "section_id": "s10", "zh": "正是。所以我看进步的速度，他们有一个有趣的飞轮——分发的数据飞轮：很多人在用，并给出反馈。所以你想OpenAI在哪儿？是的，因为他们很早有了ChatGPT，人们在用，那本身就是自我实现的。"}, {"start_sec": 4113.336, "type": "text", "speaker_id": "steve", "section_id": "s11", "zh": "SpaceX有推特（Twitter），Grok在那个场景里有大量使用，能拿到数据和人们写的内容。所以你不必去爬Reddit，X上就有全球对话在发生。"}, {"start_sec": 4123.636, "type": "text", "speaker_id": "steve", "section_id": "s11", "zh": "Meta没有社交媒体——他们没有多少。而那个数据飞轮可能非常有价值。作为一个例子，我特别喜欢这个例子，它是外面为数不多清晰的例子之一，而且是在物理人工智能领域：由于特斯拉一些幸运加出色的举动，但起初是幸运的。"}, {"start_sec": 4143.336, "type": "text", "speaker_id": "steve", "section_id": "s11", "zh": "他们每周收集的自动驾驶数据，比Waymo整个历史加起来还多。是的，差距巨大。在那个出色的处理器决策上，也许是埃隆过早预测完全自动驾驶何时到来的副产品。"}, {"start_sec": 4161.735, "type": "text", "speaker_id": "steve", "section_id": "s11", "zh": "多年来，所有特斯拉都已经装上了自动驾驶所需的摄像头，而且无论是不是自动驾驶汽车、无论客户有没有买那个功能，它们都在收集数据。"}, {"start_sec": 4174.538, "type": "text", "speaker_id": "steve", "section_id": "s11", "zh": "然后他一直说快来了、快来了、快来了。所以那是第一：给所有车装上设备。第二：没有走雷达和激光雷达的路，所以装起来并不贵得离谱，只是摄像头。因此给所有车装上非常便宜。所有那些车都在收集数据。"}, {"start_sec": 4190.137, "type": "text", "speaker_id": "steve", "section_id": "s11", "zh": "我记得有个例子：有一段时间，房车后面自行车架上的一辆自行车突然把系统吓到了，猛踩刹车，因为不知从哪儿冒出一辆显然横在我面前的自行车。"}, {"start_sec": 4202.137, "type": "text", "speaker_id": "steve", "section_id": "s11", "zh": "但它是在房车后面。所以他们说，好，我们去收集成千上万小时「车辆后面挂着自行车」的数据，确保不再犯这个错。砰，搞定。"}, {"start_sec": 4211.038, "type": "text", "speaker_id": "harry", "section_id": "s11", "zh": "史蒂夫，哪一句更对：鉴于你刚才说的，特斯拉被严重低估，还是Waymo被严重高估？"}, {"start_sec": 4220.0, "type": "text", "speaker_id": "steve", "section_id": "s11", "zh": "我没法谈特斯拉，尽管我知道我会往哪边答。我回答另一个，你可以猜我对特斯拉会怎么说，因为我不能谈一家上市公司。但我认为Waymo也许有点被高估了，因为他们迟早会意识到，整套传感器栈是一个累赘。那是一场巨大的赌注。顺便再说一次，又是特斯拉对上所有人。"}, {"start_sec": 4242.437, "type": "text", "speaker_id": "steve", "section_id": "s11", "zh": "仅摄像头就足够了。埃隆的信仰之跃是：一只眼睛的人也能开车。而「一只眼睛」挺有意思，因为你其实不需要立体视觉。你需要对时间的积分。所以他们实际上做的是视频分析，不是静态图像分析。一只眼睛的人通过运动来判断深度。"}, {"start_sec": 4259.837, "type": "text", "speaker_id": "steve", "section_id": "s11", "zh": "车也可以。好，那就多装些「眼睛」。人会看后视镜；与其让一只眼睛转来转去，不如简单点，在各个方向都装上眼睛。"}, {"start_sec": 4268.437, "type": "text", "speaker_id": "steve", "section_id": "s11", "zh": "砰，好。所以靠这么简单的一套，我们已经在驾驶上超人了。没有雷达，没有激光雷达。你看看那些Waymo，会想：每辆车的成本真高。"}, {"start_sec": 4278.137, "type": "text", "speaker_id": "steve", "section_id": "s11", "zh": "而且是定制的，对比你的车队。如果任何装了硬件4.0那套的客户，突然想要赛博出租车体验、把自己的车拿去变现，他们将来可以打开那个功能。这不贵。"}, {"start_sec": 4293.339, "type": "text", "speaker_id": "steve", "section_id": "s11", "zh": "它内置在低成本汽车里。"}, {"start_sec": 4295.0, "type": "text", "speaker_id": "harry", "section_id": "s11", "zh": "对。"}, {"start_sec": 4296.0, "type": "text", "speaker_id": "steve", "section_id": "s11", "zh": "所以这就是为什么——我敢说，我有时觉得自己像电影《第六感》（The Sixth Sense）：我能看见死去的公司。"}, {"start_sec": 4303.0, "type": "text", "speaker_id": "harry", "section_id": "s11", "zh": "对。"}, {"start_sec": 4304.0, "type": "text", "speaker_id": "steve", "section_id": "s11", "zh": "而他们还不知道自己已经死了。"}, {"start_sec": 4307.439, "type": "text", "speaker_id": "steve", "section_id": "s11", "zh": "对。所以美国的联合发射联盟，欧洲大多数汽车公司，哎哟。欧洲的汽车行业是……"}, {"start_sec": 4316.0, "type": "text", "speaker_id": "harry", "section_id": "s11", "zh": "拜托，史蒂夫。我不想连德国市场也丢了，好吗？我们干掉了法国，不能再干掉德国市场。欧洲就没人了。听我说。"}, {"start_sec": 4326.979, "type": "text", "speaker_id": "steve", "section_id": "s11", "zh": "顺便说，那种反应是——所有公司都这样，苹果、谷歌：创新型公司不会在自己的核心业务里引领颠覆性变革。如果你的核心业务是内燃机汽车和卡车，像戴姆勒（Daimler），你就不会引领——尽管他们有前排座位。他们足够相信，投资了特斯拉，在黑暗时刻救了特斯拉，而且要求埃隆担任CEO，这是他们条款清单里一个迷人的小脚注。"}, {"start_sec": 4356.639, "type": "text", "speaker_id": "steve", "section_id": "s11", "zh": "尽管如此，他们还是没有相信到自己去做。现在他们说，我们不会在德国造车了，不会再投资德国的工厂了。什么？"}, {"start_sec": 4366.28, "type": "text", "speaker_id": "harry", "section_id": "s12", "zh": "说到看见「尸体」，在进入快问快答之前，我想谈一件让我非常紧张的事，史蒂夫，我想听听你的智慧。"}, {"start_sec": 4375.339, "type": "text", "speaker_id": "harry", "section_id": "s12", "zh": "我非常紧张我们一些最关键基础设施里看到的漏洞，以及那些如此显眼的网络攻击。我这么紧张对吗？这会怎么发展？你怎么看？"}, {"start_sec": 4389.239, "type": "text", "speaker_id": "steve", "section_id": "s12", "zh": "正面情况是，仍然依赖RSA 2048的核心基础设施元素并不多。军方、金融机构等早就转向了椭圆曲线和其他技术。所以一个相关问题是：他们会不会同时破解支撑公钥密码学的所有数学非对称性——也就是存在数学单向函数的想法：乘数字比分解质因数容易。"}, {"start_sec": 4417.44, "type": "text", "speaker_id": "steve", "section_id": "s12", "zh": "椭圆曲线解释起来复杂得多，但数学往一个方向比往另一个方向更容易。首先，并不显然存在解。换句话说，密码学社区一直有一个信仰之跃：没人会找到办法让那些变成对称的。"}, {"start_sec": 4432.34, "type": "text", "speaker_id": "steve", "section_id": "s12", "zh": "也许那是对的，即使最聪明的聪明人加上人工智能，也弄不明白，也许吧。但也许椭圆曲线是不可破解的。他们过去以为威胁是量子计算，不是人工智能：量子计算机能用所谓肖尔算法（Shor's algorithm）非常快地分解整数。那是对我们以为经典计算机能做什么的算法扭曲，但那些还没来。不过我们知道它们会来。我们知道它们会来得够久，所以我们已经在降低依赖。这是一个小的关键论点。第二，也许更容易理解的是，有很多防御手段正在快速出现：检测那些试图钻人类漏洞空子的模式。很多出问题的地方都有人掺和，比如那次大规模的币安（Binance）崩盘。"}, {"start_sec": 4477.64, "type": "text", "speaker_id": "steve", "section_id": "s12", "zh": "如果没有内部员工掺和，那会难得多。所以你怎么用人工智能更好、更快地检测异常来解决这些问题？那实际上可能成为一种快速出现的防御手段。当然，在白帽——也就是好人——测试历史系统、发现PHP的问题并在被利用之前修好的程度上，到目前为止，吹着口哨假装没事，我不知道该怎么说，到目前为止还好。我现在在另一边真正担心的，是用平庸的人工智能加上人的合谋、宣传战所能造成的纯粹伤害。"}, {"start_sec": 4516.84, "type": "text", "speaker_id": "steve", "section_id": "s12", "zh": "无论渠道是TikTok，还是回到Meta和Instagram，操纵大众舆论的能力——「数据中心不好，它们用水」——这是中共资助的行动：有什么比让美国人自己从内部拆掉美国经济更好的办法？太容易了。他们用人工智能测试什么更有效，做AB测试，用所有现代技术，做出丰富的视觉内容和其他吸引年轻一代的东西，传播服务他们需要的信息。朝鲜和俄罗斯也在做同样的事。所以我担心我们会有很多政治撕裂和动荡，社区凝聚的社会结构瓦解，以及某种政治社会灾难。比起「公用事业宕机了」或者「某家银行被黑了」，我更担心这个。"}, {"start_sec": 4572.742, "type": "text", "speaker_id": "steve", "section_id": "s12", "zh": "我担心这个，是因为做这件事的人更少。这不像是任何一个实体的管辖范围，去对抗它、关掉它。而我们不关掉TikTok——我的意思是，在中国他们很聪明：脸书不会在中国运行，我们不会让你们把那种宣传带进我们国家。"}, {"start_sec": 4591.342, "type": "text", "speaker_id": "steve", "section_id": "s12", "zh": "开什么玩笑？可我们却让他们对我们这么做。"}, {"start_sec": 4595.0, "type": "text", "speaker_id": "harry", "section_id": "s12", "zh": "对。快问快答前最后一个：民主党政府会怎样最有意义地改变我们的工作和科技？"}, {"start_sec": 4601.941, "type": "text", "speaker_id": "steve", "section_id": "s12", "zh": "他们会试图改变，试图让美国再变成法国，或者再变成英国。对，他们看着那边，我不知道他们在滑向社会主义和开放边境的榜样里看到了什么，但他们会试图那么做。所以作为投资人，我们能指望的最好情况是，希望他们什么都做不成，因为他们大概不会做什么正面的事。这是我对政府整体、以及遗憾地对许多变大的NGO的愤世嫉俗看法：他们实际上并不推动自己成立时要推动的事。他们变成自我延续的实体，只想扩大权力和控制范围。"}, {"start_sec": 4643.441, "type": "text", "speaker_id": "steve", "section_id": "s12", "zh": "他们不喜欢——他们的选民是谁？无论你谈的是教师工会对教师和学生：他们是在帮教师，还是在帮工会？无论是政府说我想多征税多花钱：那是因为我关心我们花钱的人和那些社会项目，还是只是因为我喜欢有大预算？"}, {"start_sec": 4660.143, "type": "text", "speaker_id": "steve", "section_id": "s12", "zh": "可悲的现实是，官僚机构自我繁殖、变得僵化，你得离开这个世界才能把事情做成——字面意义上，当然是离开法国。"}, {"start_sec": 4674.134, "type": "text", "speaker_id": "harry", "section_id": "s12", "zh": "对。在我们因为法国评论被逮捕之前，我们来做快问快答。"}, {"start_sec": 4680.0, "type": "text", "speaker_id": "steve", "section_id": "s12", "zh": "那会是……"}, {"start_sec": 4682.0, "type": "text", "speaker_id": "harry", "section_id": "s12", "zh": "兄弟，我会收到很多美国……"}, {"start_sec": 4685.0, "type": "text", "speaker_id": "steve", "section_id": "s12", "zh": "你能追踪法国的听众，几个月后告诉我，我们在法国相对世界其他地方表现如何吗？"}, {"start_sec": 4690.643, "type": "text", "speaker_id": "harry", "section_id": "s12", "zh": "亲爱的朋友，你会在评论区看到。你不用去查。"}, {"start_sec": 4695.0, "type": "text", "speaker_id": "steve", "section_id": "s12", "zh": "我不只要法国最大声的抱怨者。我想知道，法国人听了这期吗？"}, {"start_sec": 4700.042, "type": "text", "speaker_id": "harry", "section_id": "s12", "zh": "哦，百分之百。顺便说，我觉得他们会听，因为他们那么爱抱怨，反而会同意这些。好，快问快答。过去12个月里，你改变主意最多的是什么？"}, {"start_sec": 4710.843, "type": "text", "speaker_id": "steve", "section_id": "s12", "zh": "大概是关于我自己的社会情感学习的事。顺便快速说一下：我一直记得我说我喜欢终身学习。有一天我太太真的把我叫醒了：如果那是真的，为什么不像对待别的事一样对待你自己的个人发展？于是我去了霍夫曼项目（Hoffman Process），某个时候还做过迷幻药辅助治疗，意识到可以发生一次非常大的解锁——这也许是过去大概24个月里的事——如果你接受你可以改善一切：你的道德，你可以改善作为一个人的自己，你可以改善如何与他人互动，你可以改善你的社会情感一切，你的共情。如果那是可以改善的，你可以在那个领域学习，那么一个含义是：不要把「你此刻还不够好」当成侮辱，因为他们不是在说你是坏人，而是说你有功课要做，你可以成为更好的人。"}, {"start_sec": 4763.143, "type": "text", "speaker_id": "steve", "section_id": "s12", "zh": "当你回看过去后悔的一些事，你不必把那当作你的身份——我过去在个人生活里犯的错。那不是我今天是谁。我和那个人是连续的。"}, {"start_sec": 4775.143, "type": "text", "speaker_id": "steve", "section_id": "s12", "zh": "我看到自己怎么从那里走到今天，我希望还能更好。这对我个人是一次非常大的解锁，我希望它能波及到业务里。有业务上的人说，哇，我现在能以以前从没过的方式和你产生共鸣，和我每天一起工作的人。你似乎变好了很多，但这对外界不可见。"}, {"start_sec": 4795.644, "type": "text", "speaker_id": "steve", "section_id": "s12", "zh": "你得在对话里才能看到。"}, {"start_sec": 4798.0, "type": "text", "speaker_id": "harry", "section_id": "s12", "zh": "霍夫曼棒吗？"}, {"start_sec": 4800.0, "type": "text", "speaker_id": "steve", "section_id": "s12", "zh": "对，强烈推荐。对不知道的人说，那是一周的静修。没有手机。你回到孩童状态，整个星期只被用童年名字称呼。比如你三岁时父母用的小名是什么？整个星期我都是Bupu Lupu。没人知道我叫史蒂夫，没人知道我是风险投资人。"}, {"start_sec": 4817.144, "type": "text", "speaker_id": "steve", "section_id": "s12", "zh": "他们知道我是Bupu Lupu。天哪，这太治愈了。他们喜欢的是我是谁，不是我投射出来的东西——真正的我。他们想和我说话，不是我的成就。那正是我当时在挣扎的核心问题。"}, {"start_sec": 4830.644, "type": "text", "speaker_id": "harry", "section_id": "s12", "zh": "很多人跟我说它如何改变人生。你坐过的董事会里，最好的董事会成员是谁，为什么？"}, {"start_sec": 4837.0, "type": "text", "speaker_id": "steve", "section_id": "s12", "zh": "安东尼奥·格拉西亚斯（Antonio Gracias）。注意我没犹豫。"}, {"start_sec": 4841.244, "type": "text", "speaker_id": "harry", "section_id": "s12", "zh": "嗯。为什么？"}, {"start_sec": 4843.0, "type": "text", "speaker_id": "steve", "section_id": "s12", "zh": "对。来自Valor，他是后期投资人，曾在特斯拉董事会。有点像从萨特希尔学到的：这是一个把商业艺术做得如此完美、而我做不到的人。"}, {"start_sec": 4855.544, "type": "text", "speaker_id": "steve", "section_id": "s12", "zh": "我怀着敬畏和钦佩看着他们撸起袖子，作为运营管理者钻进战壕——因为他们的出身是投资工业企业，比如金属加工厂、弹药制造商之类，造东西的人，对吧？和正常风险投资正好相反。然后再把那套带到特斯拉这类核心是软件的公司——SpaceX也一样——但他们在造东西。"}, {"start_sec": 4879.344, "type": "text", "speaker_id": "steve", "section_id": "s12", "zh": "当他们在那些东西上遇到麻烦，比如机器人全挤在一起，太近了之类的，他们字面意义上会在工厂地板上和管理层一起待几周，特种部队式地重新设计制造，重新设计特斯拉销售团队的销售队伍和薪酬体系。这已经是够久以前的事了，不是内幕信息。太厉害了。在我投过的任何硬科技公司上，我都更想有他们在身边，超过任何其他团队。"}, {"start_sec": 4906.545, "type": "text", "speaker_id": "harry", "section_id": "s12", "zh": "关于埃隆，有什么是没人看见、而你觉得他们应该知道的？"}, {"start_sec": 4912.0, "type": "text", "speaker_id": "steve", "section_id": "s12", "zh": "我想说的是他意图的真诚。他把心放在袖口上，当事情真实且重要时，公开说出大多数领导者大概不会说的话。我记得有一次特斯拉投资者电话会，当时我在董事会，他基本上就这么走了一遍：「对，如果我们达到自己的汽车出货计划，我们就需要比目前地球上制造的还多的电池。」显然那不可能。所以我们得自己建这个东西——我们自己的电池。"}, {"start_sec": 4941.545, "type": "text", "speaker_id": "steve", "section_id": "s12", "zh": "我们需要建有史以来构想过的最大电池厂。那还没融资。没有资本来源去建那样的东西，而你基本上是在向世界承认：如果我们不建这个东西，我们就达不到自己的汽车计划。谁会在筹到钱之前就这么说？然后他们就像悄悄地建工厂：好，我们去建工厂吧。所以有过一堆这样的声明。当人们以为他要么口是心非，要么有不可告人的动机或议程时——不。绝对没有。他深深关心人、使命，以及每家公司要去实现的成就，那是真诚的。"}, {"start_sec": 4976.245, "type": "text", "speaker_id": "steve", "section_id": "s12", "zh": "那是我想补充到人们对他了解中的东西。我认为他是美国梦最伟大的一击。史蒂夫·乔布斯（Steve Jobs）很伟大，但看看他彻底重组的行业有多少、有多多元——有些行业几百年没出现过新进入者，比如隧道掘进设备。四大公司的领导者都来自19世纪。"}, {"start_sec": 4995.745, "type": "text", "speaker_id": "steve", "section_id": "s12", "zh": "那是一个几乎没见过什么创新的行业。汽车行业在特斯拉之前的50年回想起来真的很无聊。航天在SpaceX之前二三十年也没什么动静。"}, {"start_sec": 5004.945, "type": "text", "speaker_id": "steve", "section_id": "s12", "zh": "最优秀、最聪明的人没有进入那个领域。航天飞机时代，天哪，对航天爱好者来说太糟了。而他是美国移民，并没有带着什么进入王国的特殊钥匙来。他基本上挑战了军工复合体，挑战了一些最大、最根深蒂固的行业——能源、汽车、高度监管的行业。这太疯狂了。想象我们去俄罗斯说：我们要在俄罗斯建一家军事公司，作为非俄罗斯人挑战俄罗斯所有在位者。什么？"}, {"start_sec": 5038.247, "type": "text", "speaker_id": "steve", "section_id": "s12", "zh": "那绝无可能发生。"}, {"start_sec": 5040.0, "type": "text", "speaker_id": "harry", "section_id": "s12", "zh": "我能问你吗——我希望我被允许问这个——但我一直对格温·肖特威尔（Gwynne Shotwell）很着迷，她是一位了不起的运营者，在幕后非常受尊敬。"}, {"start_sec": 5050.447, "type": "text", "speaker_id": "harry", "section_id": "s12", "zh": "她是什么样的人，关于这位对如此多成功负有责任、却也许没那么广为人知的人，我们应该知道什么？"}, {"start_sec": 5058.0, "type": "text", "speaker_id": "steve", "section_id": "s12", "zh": "对对，这是个很好的问题。她太棒了。她有能力处理组织里的阻抗失配。换句话说，有人非常聪明、技术很强，而另一组运营者只需要把工作做完；或者有人很擅长谈未来，而客户依赖的是现在：我要今天的火箭，不要明天的火箭。"}, {"start_sec": 5075.547, "type": "text", "speaker_id": "steve", "section_id": "s12", "zh": "那你怎么办？所以和工厂、和客户的所有互动都是格温。从一开始就是她。她从一开始就在。更广泛地说，我注意到初创公司里的一个模式：核心往往有一对动态双人组，要么字面就在创始团队里，要么之后很快出现。想想乔布斯和沃兹尼亚克（Wozniak）。"}, {"start_sec": 5095.647, "type": "text", "speaker_id": "steve", "section_id": "s12", "zh": "想想人人都听说过的拉里·埃里森（Larry Ellison），但鲍勃·迈纳（Bob Miner）从第一天就在。安静的内向者把事做成。显然还有谢尔盖（Sergey）和拉里。通常就是一对。不是那种「一人崇拜」——整个公司都要像那个CEO，因为公司全是这个CEO。而是认知功能上的某种疯狂多样性，却有相互尊重。那是关键。"}, {"start_sec": 5118.347, "type": "text", "speaker_id": "steve", "section_id": "s12", "zh": "你必须尊重认知能力的多样性，这样这对搭档才能做任何单个大概做不到的事。想想乔布斯和沃兹尼亚克，标志性的例子，很简单的例子。这位有远见的营销人和产品设计师乔布斯，用书法去思考字体。然后你有钉子和螺栓：我从设计里拿掉了四个电阻，我设计了有史以来最优雅的磁盘驱动控制器，把它塞进这个小包装——沃兹尼亚克。很出色，但不是你想让他去对客户说话的人，不是你想让他描绘公司未来方向的人。"}, {"start_sec": 5155.548, "type": "text", "speaker_id": "steve", "section_id": "s12", "zh": "但他们彼此尊重对方的技能。那种动态双人组，是我在大多数公司里寻找的，而格温对埃隆来说就是那样。"}, {"start_sec": 5162.0, "type": "text", "speaker_id": "harry", "section_id": "s12", "zh": "她做了那么多，而关于她说得那么少，所以我想提这一点。最后一个给你。"}, {"start_sec": 5169.349, "type": "text", "speaker_id": "harry", "section_id": "s12", "zh": "展望10年，你最兴奋的是什么？很多人提到生物医学，那是一个显而易见的。你最兴奋什么？"}, {"start_sec": 5176.0, "type": "text", "speaker_id": "steve", "section_id": "s12", "zh": "每当我想短期预测——比如10年——这有点好笑。我能做的最好的事，是想那时会显而易见、而现在还不显而易见的事，因为重大转变需要时间。比如2012年我说，五到十年后，电动车是不是未来就不会再被争论了；完全自动驾驶是不是未来也不会再被争论。所以我认为10年后，我们不会再争论丰饶的可能性。你有深海关键金属资源，来自像那家矿业公司等等。"}, {"start_sec": 5212.448, "type": "text", "speaker_id": "steve", "section_id": "s12", "zh": "你有需求可能无界的计算——顺便说，这在经济史上真的前所未有：有一种产品或服务，你认为需求没有有限上限。食物这类消费品有明显的上限：世界最多能吃多少。"}, {"start_sec": 5232.148, "type": "text", "speaker_id": "steve", "section_id": "s12", "zh": "不会从那个上限再涨10倍。没人会多吃10倍。计算可能无界。它可能是给经济的每个部分、每个商业赛道、每个移动物体加上神经系统的东西。人形机器人浪潮会在10年内展开。人们要么会看到那是未来，要么不会，但不会再争论了。不会再是「我不觉得那些人形机器人会出现在我家」之类。不再争论。所以后稀缺社会的可能性——在医疗一侧，那时已经走过了大流行病。Centivax是一家开发通用疫苗的公司，先做流感，接下来是疟疾、所有八种疱疹病毒、所有冠状病毒，一针搞定。如此有效，以至于你实际上可以根除这些疾病。"}, {"start_sec": 5279.45, "type": "text", "speaker_id": "steve", "section_id": "s12", "zh": "想象像根除天花一样根除流感。也许人工智能终于会破解生物学和毒性副作用这些极其复杂的信息系统，让个性化癌症疫苗成为常规——它们已经开始发生了。还有某种意义上的数字疗法：你不再有「哪个小分子能和某个受体位点结合来制造疗法」的试错，而是有RNA，用身体作为制造系统，内源性制造疗法——就像我们已经在做的更好的农药、更好的作物健康产品，已经在作物上喷洒，字面意义上是植物和种子的RNA疗法，杀虫、让植物更健康。对人也这样做，疫苗是第一个产品，再扩展到癌症疫苗、阿尔茨海默病疫苗——那大概会是一种预防当今大部分神经退行的疱疹病毒疫苗。于是我们活得更久，心智更好、更完整地变老。"}, {"start_sec": 5341.95, "type": "text", "speaker_id": "steve", "section_id": "s12", "zh": "我期待那个。同时每个人都应该尽早打带状疱疹疫苗。能找到办法就尽早打，必要时自费也要打带状疱疹疫苗。这是个小提示，以避免以后的阿尔茨海默病。然后我想，如果我们没有被我告诉你的那种社会瓦解毁掉——"}, {"start_sec": 5361.85, "type": "text", "speaker_id": "steve", "section_id": "s12", "zh": "那些恨进步的人，他们想通过神权政治或其他倒退的野蛮状态让人类倒退。如果那赢了，那我们接下来10年就完蛋了。但如果那没赢，这个未来能产生的丰饶，希望对所有人都显而易见。"}, {"start_sec": 5378.45, "type": "text", "speaker_id": "harry", "section_id": "s12", "zh": "你会不会搬出美国？什么情况会让你离开？"}, {"start_sec": 5382.0, "type": "text", "speaker_id": "steve", "section_id": "s12", "zh": "好问题。我爱加州——尽管它正滑向「加税—花钱」、想再变成法国的死亡螺旋——但我相信美国仍然是地球上任何国家里机会最好的，尽管它容易受外部影响。如果你能想到过去五年美国的任何抗议运动，它很可能是中国资助的。"}, {"start_sec": 5403.551, "type": "text", "speaker_id": "steve", "section_id": "s12", "zh": "任何被抗议的事。嗯，那有多容易？但我们有那么容易被操纵吗？挺吓人的。"}, {"start_sec": 5410.0, "type": "text", "speaker_id": "harry", "section_id": "s12", "zh": "听着，兄弟，我超爱做这期。太好玩了。比你其他那次对话好多了。"}, {"start_sec": 5419.532, "type": "text", "speaker_id": "harry", "section_id": "s12", "zh": "你太厉害了。非常感谢你来做这期，兄弟。"}, {"start_sec": 5425.0, "type": "text", "speaker_id": "steve", "section_id": "s12", "zh": "谢谢你。"}]}</script>
+<script>
+(function(){
+// Progressive enhancement only. Content is static HTML; every feature is isolated so one failure can't affect others.
+function safe(f){try{f()}catch(e){}}
+var doc=document,root=doc.documentElement,$=function(s){return doc.querySelector(s)},all=function(s){return Array.prototype.slice.call(doc.querySelectorAll(s))};
+function mq(q){try{return !!(window.matchMedia&&window.matchMedia(q).matches)}catch(e){return false}}
+var store={get:function(k){try{return window.localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{window.localStorage.setItem(k,v)}catch(e){}}};
+safe(function(){root.classList.add('js')});
+// theme
+safe(function(){
+ if(store.get('tp-theme')==='light')root.classList.add('light');
+ $('#theme').onclick=function(){var l=root.classList.toggle('light');store.set('tp-theme',l?'light':'dark')}});
+safe(function(){$('#spk').onchange=function(e){var v=e.target.value;
+ all('.turn').forEach(function(t){t.classList.toggle('hide',!!v&&t.getAttribute('data-spk')!==v)});all('.marker-line').forEach(function(a){a.classList.toggle('hide',!!v)})}});
+// progress, back-to-top
+safe(function(){p=$('#prog'),top=$('#top');
+ function onS(){safe(function(){var st=window.pageYOffset||root.scrollTop,mh=root.scrollHeight-window.innerHeight;p.style.width=(mh>0?st/mh*100:0)+'%';top.classList.toggle('on',st>600);})}
+ window.addEventListener('scroll',onS);onS();top.onclick=function(){try{window.scrollTo(0,0)}catch(e){}}});
+// search
+safe(function(){var M=doc.querySelector('.wrap'),marks=[],cur=-1,cnt=$('#cnt'),q=$('#q'),tm;
+ function clear(){marks.forEach(function(m){var t=doc.createTextNode(m.textContent),pa=m.parentNode;pa.replaceChild(t,m);pa.normalize()});marks=[];cur=-1}
+ function go(d){if(!marks.length)return;if(cur>=0)marks[cur].classList.remove('cur');cur=(cur+d+marks.length)%marks.length;var m=marks[cur];m.classList.add('cur');
+  try{m.scrollIntoView({block:'center'})}catch(e){m.scrollIntoView()}cnt.textContent=(cur+1)+'/'+marks.length}
+ function run(){safe(function(){clear();var s=q.value.trim();if(!s){cnt.textContent='';return}
+  var sl=s.toLowerCase(),w=doc.createTreeWalker(M,NodeFilter.SHOW_TEXT,null,false),ns=[];while(w.nextNode())ns.push(w.currentNode);
+  ns.forEach(function(n){var t=n.nodeValue,tl=t.toLowerCase(),i=tl.indexOf(sl);if(i<0)return;var fr=doc.createDocumentFragment(),j=0;
+   while(i>=0){fr.appendChild(doc.createTextNode(t.slice(j,i)));var m=doc.createElement('mark');m.textContent=t.slice(i,i+s.length);fr.appendChild(m);marks.push(m);j=i+s.length;i=tl.indexOf(sl,j)}
+   fr.appendChild(doc.createTextNode(t.slice(j)));n.parentNode.replaceChild(fr,n)});
+  cnt.textContent=marks.length?'':'无结果';go(1)})}
+ q.oninput=function(){clearTimeout(tm);tm=setTimeout(run,200)};
+ q.onkeydown=function(e){if(e.key==='Enter')go(e.shiftKey?-1:1)};$('#next').onclick=function(){go(1)};$('#prev').onclick=function(){go(-1)}});
+})();
+</script></body></html>

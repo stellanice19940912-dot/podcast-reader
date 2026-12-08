@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>如何为一位患者建造一座工厂｜弗雷德·帕里耶蒂（Fred Parietti），Multiply Labs</title>
+<style>
+:root{--bg:#0c0a09;--bg-card:#1c1917;--text:#f5f5f4;--text-muted:#a8a29e;--border:#292524;--link:#60a5fa;--tag-bg:#44403c;--tag-text:#d6d3d1;--hl:#854d0e;--shadow:0 1px 2px rgba(0,0,0,.35);--radius:12px;--max:760px}
+html.light{--bg:#f7f5f2;--bg-card:#fff;--text:#1c1917;--text-muted:#78716c;--border:#e7e5e4;--link:#2563eb;--tag-bg:#e7e5e4;--tag-text:#57534e;--hl:#fde68a;--shadow:0 1px 2px rgba(28,25,23,.04)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.8;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:var(--link)}
+.wrap{max-width:var(--max);margin:0 auto;padding:28px 20px 80px}
+header.hero,.card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:28px 24px 22px;box-shadow:var(--shadow);margin-bottom:22px}
+.card{padding:18px 24px}
+.eyebrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.pill{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--tag-bg);color:var(--tag-text);font-weight:500}
+.pill.accent{background:#172554;color:#93c5fd}html.light .pill.accent{background:#eff6ff;color:#2563eb}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 14px;font-weight:700}
+.sub{color:var(--text-muted);font-size:.95rem;margin:0 0 8px}
+.yt-link{word-break:break-all;text-decoration:none;border-bottom:1px solid var(--link)}
+details.meta{margin-top:16px;border-top:1px solid var(--border);padding-top:12px}
+details summary{cursor:pointer;color:var(--text-muted);font-size:.9rem;user-select:none;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▸ ";display:inline-block;transition:transform .15s}
+details[open]>summary::before{transform:rotate(90deg)}
+.meta-grid{display:grid;gap:8px;margin:12px 0 0}
+.meta-row{display:grid;grid-template-columns:88px 1fr;gap:8px;font-size:.88rem}.meta-row dt{color:var(--text-muted)}.meta-row dd{margin:0}
+.intro h3{font-size:.85rem;color:var(--text-muted);margin:14px 0 4px;font-weight:600}.intro h3:first-child{margin-top:0}.intro p{margin:0}.intro ul{margin:0;padding-left:1.2em}
+.verdict{border-left:3px solid var(--link);padding-left:12px}
+.t{color:var(--text-muted);font-variant-numeric:tabular-nums;font-weight:400;font-size:.85em;margin-right:8px}
+.legend{display:flex;flex-wrap:wrap;gap:10px 16px;margin:0 0 22px;padding:0 4px;font-size:13px;color:var(--text-muted)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.legend em{font-style:normal;font-size:11px;margin-left:4px;opacity:.7}
+main.transcript{display:flex;flex-direction:column;gap:14px}
+.turn{display:grid;grid-template-columns:116px 1fr;gap:12px;align-items:start}
+.transcript.plain .turn,.turn.plain{display:block;grid-template-columns:none}
+.transcript.plain .label,.turn.plain .label{display:none}
+.transcript.plain .content,.turn.plain .content{padding:14px 18px;border-radius:12px;background:var(--cbg,rgba(255,255,255,.04));border-left:3px solid var(--c,#3b6ea5)}
+.transcript.plain .content p{margin:0 0 .85em}.transcript.plain .content p:last-child{margin-bottom:0}
+.label{padding-top:10px}
+.badge{display:inline-block;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:8px;white-space:nowrap;max-width:112px;overflow:hidden;text-overflow:ellipsis;background:var(--cbg);color:var(--c)}
+html.light .badge{background:var(--cbgl)}
+.content{background:var(--bg-card);border:1px solid var(--border);border-left:4px solid var(--c);border-radius:var(--radius);padding:14px 18px;box-shadow:var(--shadow);min-width:0}
+.content p{margin:0 0 .85em}.content p:last-child{margin-bottom:0}
+.tag{display:inline-block;font-size:11.5px;line-height:1.4;padding:1px 7px;margin:0 2px;border-radius:6px;background:var(--tag-bg);color:var(--tag-text);font-weight:500;vertical-align:1px}
+.marker-line{text-align:center;padding:4px 0}.marker-line .tag{font-size:12px;opacity:.85}
+footer.note{margin-top:36px;padding-top:16px;border-top:1px solid var(--border);color:var(--text-muted);font-size:.85rem;text-align:center}
+#prog{position:fixed;top:0;left:0;height:3px;background:var(--link);width:0;z-index:50}
+#bar{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--border);display:none;gap:8px;align-items:center;padding:8px 16px;flex-wrap:wrap}html.js #bar{display:flex}
+#bar input,#bar select,button{font:inherit;font-size:13px;padding:4px 10px;border:1px solid var(--border);border-radius:6px;background:var(--bg-card);color:var(--text)}
+button{cursor:pointer}#bar .sp{flex:1}#cnt{font-size:12px;color:var(--text-muted)}
+mark{background:var(--hl);color:inherit;border-radius:2px}mark.cur{outline:2px solid var(--link)}
+.hide{display:none!important}
+#top{position:fixed;right:20px;bottom:24px;width:42px;height:42px;border-radius:50%;display:none}html.js #top.on{display:block}
+@media(max-width:560px){.turn{grid-template-columns:1fr;gap:6px}.label{padding-top:0}.wrap{padding:20px 12px 60px}header.hero{padding:20px 16px}}
+
+
+/* two-layer: summaries → body */
+.summaries{margin:0 0 28px}
+.sum-head{margin:0 0 14px}
+.sum-head h2{font-size:1.15rem;margin:0 0 4px;font-weight:700}
+.sum-hint{margin:0;color:var(--text-muted);font-size:.88rem}
+.sum-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:none}
+.sum-item{margin:0}
+.sum-card{display:block;text-decoration:none;color:inherit;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow);transition:border-color .15s,box-shadow .15s}
+.sum-card:hover{border-color:var(--link);box-shadow:0 0 0 1px var(--link)}
+.sum-top{display:flex;align-items:baseline;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.sum-num{flex:0 0 auto;width:1.6em;height:1.6em;border-radius:50%;background:var(--link);color:#fff;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.sum-title{font-weight:700;font-size:1.02rem;flex:1;min-width:0}
+.sum-go{font-size:12px;color:var(--link);white-space:nowrap;font-weight:500}
+.sum-body{margin:0 0 .7em;color:var(--text);font-size:.95rem;line-height:1.75}
+.sum-body:last-child{margin-bottom:0}
+.body-div{margin:28px 0 12px;padding-top:18px;border-top:1px solid var(--border)}
+.body-h{font-size:1.15rem;margin:0;font-weight:700}
+.body-sec{margin:0 0 22px;scroll-margin-top:56px}
+.body-sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 10px;flex-wrap:wrap}
+.body-sec-head h3{font-size:1.05rem;margin:0;font-weight:700}
+.back-sum{font-size:12px;color:var(--link);text-decoration:none;white-space:nowrap}
+.back-sum:hover{text-decoration:underline}
+
+/* per-speaker colors */
+.spk-0{--c:#3b6ea5;--cbg:#25313f;--cbgl:#e7eef4}
+.spk-1{--c:#c0663a;--cbg:#4a2f21;--cbgl:#f7ede7}
+.spk-x{--c:#78716c;--cbg:#36322f;--cbgl:#efeeed}
+</style></head><body>
+<div id="prog"></div>
+<div id="bar"><input id="q" type="search" placeholder="搜索全文…" size="14"><button id="prev" type="button">↑</button><button id="next" type="button">↓</button><span id="cnt"></span>
+<select id="spk"><option value="">全部发言人</option><option value="host">主持人（Latent Space）</option><option value="fred">弗雷德·帕里耶蒂（Fred Parietti）</option></select><span class="sp"></span><button id="theme" type="button" title="切换明暗">🌓</button></div>
+<div class="wrap">
+<header class="hero">
+<div class="eyebrow"><span class="pill accent">Latent Space</span><span class="pill">2026-12-07</span></div>
+<h1>如何为一位患者建造一座工厂｜弗雷德·帕里耶蒂（Fred Parietti），Multiply Labs</h1>
+<p class="sub">嘉宾：弗雷德·帕里耶蒂（Fred Parietti） · 约 91 分钟（5434 秒）</p>
+<p class="sub">链接：<a class="yt-link" href="https://www.youtube.com/watch?v=Ra9R_egIXLQ" target="_blank" rel="noopener">https://www.youtube.com/watch?v=Ra9R_egIXLQ</a></p>
+<details class="meta"><summary>元信息 / 字幕说明</summary><dl class="meta-grid"><div class="meta-row"><dt>节目</dt><dd>Latent Space</dd></div><div class="meta-row"><dt>发布时间</dt><dd>2026-12-07</dd></div><div class="meta-row"><dt>时长</dt><dd>约 91 分钟（5434 秒）</dd></div><div class="meta-row"><dt>字幕来源</dt><dd>yt-dlp-auto / auto-en-orig</dd></div><div class="meta-row"><dt>视频 ID</dt><dd>Ra9R_egIXLQ</dd></div></dl></details></header>
+<section class="card intro">
+<h3>一句话概述</h3><p>Latent Space 团队走进 Multiply Labs，采访联合创始人兼首席执行官弗雷德·帕里耶蒂（Fred Parietti）。他展示专为先进生物疗法制造打造的第四代机器人系统——不是实验室「数字科学家」，而是满足 FDA／GMP 的工厂级「物理人工智能」：电解抛光不锈钢洁净室、可互换模块跑完 CAR-T 等流程，并用轮式人形上下料。核心信条是「永不扰动生物学」与「人不该待在洁净室」；长尾灵巧任务靠视频示范学习，样本已从数百次降到约五到十次。谈话还覆盖一批一位患者的经济学（患者端约 40–50 万美元、全球年产不到约两万剂 CAR-T）、遥操作为何「很 2025」、欧洲／Almond 供应链、约 7500 万美元 B 轮，以及他为何拒绝药企独家、要把细胞疗法做成「Model Y」而非「房子」。</p>
+<h3>核心要点</h3><ul><li>制造与发现是两套机器人：发现阶段可不在乎污染；给人用药必须从第一天无菌，一个细菌即可毁掉整批，灭菌又会杀死好细胞。GMP 洁净室把人变成最大污染源，故需要工厂级专用机器人。</li><li>座右铭「永不扰动生物学」：制造就绪工艺凝聚数年实验，换试剂／容器结果不可预测；他们把复杂度堆到工程侧，用示范学习复现科学家的 5%–10% 怪异手工长尾（如自适应挤袋排气泡）。</li><li>示范学习跃进：遥操作信息丰富但贵且会扭曲动作、手套进不了洁净室；可穿戴视频最不打扰。样本需求从约一百至一千次降到一到十次（约五到十），六个月前还以为要一百到两百次。</li><li>一批一位患者：CAR-T／自体细胞疗法、个性化疫苗与抗体；患者端约 40–50 万美元、制造约 10–30 万。全球年产不到约两万剂，一台机器满负荷年约两千到五千份（约全球四分之一），效率靠并行培养箱（每箱约 12–18 患者）而非缩短生物学时间。</li><li>硬件地缘：集群内要高精专用臂，集群外用轮式人形；主张约 75% 专用／25% 通用。硬件在欧洲造；宇树因禁令难部署药厂，紧急换美国制造的 Almond Robotics。B 轮约 7500 万美元主投供应链与稀缺物理 AI 人才；英伟达是合作伙伴而非投资人。</li><li>商业与伦理：按批次收费、不签药企独家，靠竞争把成本下降变成降价；与 UCSF／斯坦福发表节省数据。FDA 亲自动化，「因监管不能上机器人」多是借口；真正阻力是设施惯性。目标是两到三年而非十到二十年让先进疗法像约 5 万美元的 Model Y。</li></ul>
+<h3>值得看 / 可跳过</h3><p class="verdict">值得看：关注细胞／基因治疗制造、物理人工智能与工业人形落地的人，会听到大量可核对的数字（示范次数、培养箱并行、CAR-T 价格与全球产量、机器年产能、融资与供应链约束）以及「永不扰动生物学」这条清晰产品哲学；可跳过：完全不关心生物制造或机器人硬件的听众（约 1 小时 30 分现场参观访谈）。</p>
+<h3>适合人群</h3><p>生物制造与细胞治疗从业者、机器人／物理人工智能工程师与投资人、关注个性化医疗与药价的产品与政策读者，以及 Latent Space 常听的 AI 工程听众</p>
+</section>
+<nav class="summaries" id="summaries">
+<div class="sum-head"><h2>逐段总结</h2><p class="sum-hint">点某一段可跳到下方对应原文</p></div>
+<ol class="sum-list">
+<li class="sum-item">
+<a class="sum-card" href="#sec-s1">
+<div class="sum-top"><span class="sum-num">1</span><span class="sum-title">冷开场：视频示范为何压过遥操作</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">节目用弗雷德后文会展开的观点起势：大约去年，机器人从示范学习的主流还是遥操作，许多公司融巨资建「遥操作农场」，用摇杆或手柄操控旁边的机器人；它信息丰富（接触力、力矩、相机），但极其昂贵，难以拿到互联网规模数据。相比之下，视频信息量最少，却不打扰操作者、更容易规模化采集，因此最先进方案正转向从视频示范学习。另一大跃进是样本需求骤降：过去学会一项任务常要一百甚至一千次示范，现在降到一到十次；科学家戴上可穿戴摄像头照常做五遍，机器人就能复现同样动作。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s2">
+<div class="sum-top"><span class="sum-num">2</span><span class="sum-title">走进 Multiply Labs：工厂级物理人工智能与 GMP 鸿沟</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">主持人到场参观后请弗雷德介绍业务。弗雷德自称 Multiply Labs 联合创始人兼首席执行官，公司专做先进生物疗法制造用机器人，而非药物发现或实验室实验：药物发现后必须无菌制造并满足 FDA 要求，需要与实验室完全不同的硬件，他称之为「面向工厂的物理人工智能」。市场空白在于：数百亿美元投入「数字科学家」自动化发现阶段，实验室不在乎交叉污染；一旦要给人用药，哪怕一个细菌也会繁殖，灭菌又会杀死好细胞，因此必须从第一天起无菌。工业流程受 FDA 强制与检查，即 GMP／良好生产规范，现场全是电解抛光不锈钢与密封洁净室。把人派进洁净室是最大污染源，导致良率低、成本极高、人员流失；制造阶段流程不能改动，软件必须从科学家示范学习，硬件也必须远强于实验室设备。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s3">
+<div class="sum-top"><span class="sum-num">3</span><span class="sum-title">「永不扰动生物学」、轮式人形上下料与洁净室传递舱</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">主持人把制造端的严格一致性解读成优势：不必自动化一切，只要自动化一个固定问题。弗雷德同意：制造流程固定，通常只需自动化细胞治疗、基因治疗、抗体等领域最常用的十到二十台仪器；发现阶段仪器需求不可预见。Multiply 按批次收费，只承担可控工程风险。他拒绝「魔法盒子重写手工流程」：制造就绪工艺往往凝聚五年、十年或数万次实验；座右铭是「永不扰动生物学」，另一条是人不该待在洁净室。他们发现留下的人工步骤会变成产能／成本瓶颈或污染源，于是用轮式人形上下料。洁净室物流方面：从仓库到洁净室有两道门的传递舱，外门装料后释放汽化过氧化氢等气体灭菌，内侧由机器人取出；机器人可用酒精擦拭，人做不到。扛不住去污染的耗材预先灭菌袋装入，洁净室人形负责拆袋（debagging）并把料盒送进大机器人。主持人称这是他见过最有说服力的人形应用之一。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s4">
+<div class="sum-top"><span class="sum-num">4</span><span class="sum-title">不要腿要轮子、五指手只服务长尾，以及「先部署后展示」</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">弗雷德明确反对给工业人形装腿：洁净室无楼梯，腿只会增加成本、复杂度和断电风险，轮式加升降轴即可；上料用夹爪，机内偶尔才需可自动更换的拟人关节手，甚至双臂并排。约 5%–10% 的任务是「从未见过、也不会再见」的怪异手工步骤，像米其林厨师为某一道菜的特殊动作，必须从示范学习；挤压袋子排气泡等无法前馈轨迹跟踪，需要视觉自适应。物理人工智能／模仿学习几乎全砸在这条长尾上，其余用手写确定性代码。网站提到阿斯利康等伙伴：最新一代系统约一周前启用，现场是最早观众之一，但多处伙伴场地已有部署却不能谈；与行业「先渲染后部署」相反，他们是「先部署后展示」。这是约第四代制造机器人；效果越好药企越保密，所以他们自建演示系统——学到的策略运动起来「像人」，视频因人工智能造假也不再可信。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s5">
+<div class="sum-top"><span class="sum-num">5</span><span class="sum-title">端到端 CAR-T、并行培养箱、失败清理与自动去污染</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">弗雷德用公开可知的一般流程走完 CAR-T：取患者血→离心→磁珠筛选 T 细胞→生物反应器加培养基→病毒载体导入嵌合抗原受体「传感器」→激活扩增→离心收获、冷冻、运医院解冻回输。两周内可有五六千个任务，一个细菌即可毁掉整批。患者端价格约 40–50 万美元，制造成本约 10–30 万美元。效率靠并行：系统可并行约一百个流程；培养箱是瓶颈，每个约 12–18 个生物反应器／患者，10 个培养箱约 120 人并行。失败模式上，FDA 合规多为封闭流程，单瓶破裂不应串扰其他批次；相机减影可检漏，失败批次经进出料模块送出。大泄漏目前仍可能需穿防护服的人进场；他们开发明年或可上线的气体自清洁——抽吸后用灭菌气体在机内停留约两小时。硬件追求约 99.9999% 可靠性，污染须是上报例外。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s6">
+<div class="sum-top"><span class="sum-num">6</span><span class="sum-title">一批一位患者：个性化、小批量与「扔一百万剂」风险</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">适用场景包括基因改造自体细胞疗法、个性化癌症疫苗／mRNA、以及人工智能发现的个性化抗体——起点都是「一位患者一种药」。化疗像地毯式轰炸，抗体／细胞疗法像精修剪草的园丁，但园丁很贵。生物技术「小批量」指少于约一千剂，仍值得上这些机器人；阿司匹林一批约五百万片、或巨型生物反应器摊掉人工的新冠 mRNA 疫苗则通常不需要。但超大批量手工制造一旦污染就要扔掉约一百万剂，损失数百万美元，此时机器人的价值在于降污染而非单纯降人工。两类案例：前沿个性化医学，以及厌倦低良率的传统生物制药。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s7">
+<div class="sum-top"><span class="sum-num">7</span><span class="sum-title">遥操作「很 2025」：可穿戴视频与一到十次示范</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">弗雷德称没有最新物理人工智能就无法复现手工工艺。遥操作农场信息丰富却昂贵，还会「污染」示范：科学家用摇杆／传感手套做的动作与真做不同，手套也进不了洁净室；特斯拉擎天柱剪辑失误曾暴露遥操作。视频——尤其胸戴或眼镜可穿戴——最不打扰、最纯粹，虽信息量最少却成为前沿；固定相机仍像「表演」。示范需求从约一百至一千次降到一到十次（合理约五到十），已有刷新基准的预印本／概念验证，六个月前还以为要一百到两百次。对珍稀患者细胞，说服科学家「戴摄像头照常做五遍」远比收集一千次或遥操作可行。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s8">
+<div class="sum-top"><span class="sum-num">8</span><span class="sum-title">75／25 专用与通用、欧洲供应链与 Almond 替代宇树</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">集群内机械臂已近「最终形态」，可加到六七条；双手任务可并排滑臂。集群外用较低精度的轮式人形做上下料，他主张工业大约 75% 专用、25% 通用。美国近三十年外包硬件，垂直整合工厂要数十亿美元与数年，他们采用欧洲分布式制造（意大利北部、瑞士、德国、丹麦、荷兰）；中国制造面临进出口地缘禁令，日韩台另有风险。一个月前收到的宇树人形仍作研发，但无法部署进药厂且基本被禁；紧急换成美国制造的 Almond Robotics（伯克利种子轮），九天可交付，他愿付最多约宇树（约 3 万美元）的两三倍（约 5–7.5 万），不要花哨软件与「对话界面」。一台大机器人需五到十台人形上下料，短期要几百台，美国／欧洲目前只能供个位数，Almond 也尚难接 200 台大单。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s9">
+<div class="sum-top"><span class="sum-num">9</span><span class="sum-title">硅谷被软件惯坏：F1 供应链、7500 万美元 B 轮与创业时机</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">弗雷德批评硅谷投资人把机器人当「打了激素的软件」，几乎没人见过真硬件；他们供应链团队 100% 来自一级方程式，成本帽与全球周末交付的经验在硅谷为零。「设计一台就能轻松造一万台」对硬件人是亵渎。美国建厂培训要数十亿、三到八年（特斯拉约 12 年）；制造会靠机器人回流美国，但机器人本身可能仍需海外「台积电」。公司刚完成约 7500 万美元 B 轮，英伟达是密切合作伙伴而非投资人；资金用于供应链冗余（产能已较去年提升三到五倍，明年再想两到三倍）以及争夺每年仅数十名顶尖物理人工智能博士。九年前创办「太早」，唯一办法是领先并活得够久。新冠让制药制造成为国家优先事项；联合创始人艾丽西亚（制药背景，现为教授）让他意识到药物并非「像芯片一样已自动化」，个性化医疗在 2016–2017 年仍有争议。时机在 2020–2021 才「变对」；示范学习从两三年前不可做到去年约 500 次、今年五到十次。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s10">
+<div class="sum-top"><span class="sum-num">10</span><span class="sum-title">救人的机器人、药价与行业惯性：两三年还是二十年</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">弗雷德要造「最好、且做好事」的机器人：军用市场更小，摧毁容易、创造生命最难；他们是「单一用途」。从不与药企独家合作，以免技术被用来抬价；竞争才能把成本下降传导为降价。他们不是药企，只能让现有药更高效更多；若多家成本已低仍不降价即卡特尔。与 UCSF、斯坦福发表节省数据。类比特斯拉：细胞疗法应像约 5 万美元的 Model Y，而非约 50 万美元的房子。逻辑上看到效率／质量／零污染后应「明天 100% 机器人化」，行业却说要十到二十年；他要两到三年。FDA 历来偏数据、喜欢只读日志与全轨迹，「因 FDA 不能自动化」是谎言。阻力是「以前这样做→已批准→才安全」的传统。全球 CAR-T 年产不到约两万剂，稀有如法拉利年产约一万三千辆；一台机器满负荷年约两千到五千份（约全球四分之一）；仅约五分之一符合条件患者能拿到 CAR-T。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s11">
+<div class="sum-top"><span class="sum-num">11</span><span class="sum-title">最小赌注、三人监一台、想拆掉的保守矛盾与行动号召</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">因为不改生物学工艺，引入机器人是药企能下的最小赌注，甚至可向 FDA 说明机器人按科学家示范跑已批准流程。科学阻力少，设施惯性多。现实人力：洁净室外每班一人，三班即每机器人三人，可监管约全球四分之一产能。升级路径类似汽车产线：新设施爬坡机器人，产量超过后再改造人工线。若能一纸移除瓶颈，他会移除「极度保守却自称最利患者」的矛盾。经济性与等效性已有公开与保密数据；机器与单一疗法解耦。行动号召：用人工智能发现更多疗法并以更大产量、更低成本制造，是摆在眼前的选择；若变成二十年而非三年，责任在「我们」。他推荐学机器人并招人——这些机器人设计来救人。双方致谢结束。</p>
+</a></li>
+</ol></nav>
+<div class="body-div" id="body"><h2 class="body-h">原文</h2></div>
+<div class="legend"><span class="spk-0">主持人（Latent Space）<em>主持</em></span><span class="spk-1">弗雷德·帕里耶蒂（Fred Parietti）<em>嘉宾</em></span></div>
+<main class="transcript" id="main">
+<section class="body-sec" id="sec-s1">
+<div class="body-sec-head"><h3>冷开场：视频示范为何压过遥操作</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>大概在去年，训练机器人通过示范去复现或学会一项任务，主流的做法还是遥操作。当时有很多公司融了很多钱，去建所谓的「遥操作农场」：一群人拿着摇杆或手柄，远程操控旁边的机器人去操作物体。首先，这种方式极其昂贵。可以说，靠这么贵的方式，很难拿到互联网规模的数据。</p>
+<p>这曾经是一个很大的技术限制。遥操作的信息量非常丰富：你能拿到接触数据、力矩数据，还有摄像头画面。而从视频数据里，你能得到的信息量几乎是最少的。但因为视频不会打扰到人，而且采集视频比遥操作更容易规模化，所以现在我会说，所有最先进的机器人方案，都在专注于从视频示范中学习。<span class="tag">【音乐】</span></p>
+<p><span class="tag">【音乐】</span>还有一次新的跃进，让视频变得如此有吸引力。以前，学会一项任务可能需要一百次、有时甚至一千次示范。现在我们已经降到了，我想说，一到十次。于是这件事变得可行：你不用再去对科学家说「给我一千个样本」了；我给你这个摄像头，<span class="tag">【音乐】</span>你戴上就行。</p>
+<p>你照常把自己本来就要做的事做上五遍，机器人就能做同样的事了。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s2">
+<div class="body-sec-head"><h3>走进 Multiply Labs：工厂级物理人工智能与 GMP 鸿沟</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>弗雷德，谢谢你邀请我们来看你们这些很棒的设备。我想，即便是生物领域的人，对生物自动化和制造流程的这一环也常常不太熟悉——很多人即便在做药物发现，也不了解制造。所以能不能先跟我们讲讲：我们眼前看到的是什么？Multiply 的商业逻辑是什么？你们为什么要造这台了不起的机器？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>太好了，谢谢。首先非常感谢你们来，欢迎你们。很高兴向你们展示我们下一代的机器人系统。我是弗雷德（Fred），Multiply Labs 的联合创始人兼首席执行官。在 Multiply Labs，我们开发的是专门用于先进生物疗法制造的机器人系统。</p>
+<p>你们看到的显然是一台机器人，希望也能一眼看出它在做生命科学相关的事情，但它不是在做药物发现，也不是在做实验室实验。这是药物被发现之后的阶段：需要把它制造出来，并交给患者，所以它必须是无菌的。</p>
+<p>它还必须满足美国食品药品监督管理局（FDA）的法规要求。要完成这一环——不幸常常被忽视的一环——你需要的机器人，和实验室里用的完全不同。所以你们在这里看到的，与其说是实验室自动化，不如说是我们所说的「面向工厂的物理人工智能」（physical AI for the factory）。我们相信，像这样的机器人，未来基本上会承担所有下一代疗法的制造，因为它们更快、成本更低，而且更无菌。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>市面上已经有很多机器人，甚至有一些也用于制药。你们当时为什么看到了这个市场空白？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>我们看到，市场基本上都集中在自动化药物生命周期的前半段。前半段是做实验、尝试很多东西，但你不在乎无菌，因为那些东西永远不会用到人或动物身上。其实动物用药的制造标准和人用的是一样的，并不存在另一套动物药品标准。简单说，在实验室里做一件事，你只是想知道它在测试细胞上是否可能有效，然后就把所有东西扔掉，所以你不在乎交叉污染。</p>
+<p>你也不在乎里面混进了几个错误的细胞。你要找的只是它有没有效的迹象。人们已经投入了巨资——数百亿美元——去打造所谓的「数字科学家」：本质上就是一套能跑实验、获取数据，再把数据交给模型、由模型提出新药建议的机器人系统。</p>
+<p>问题在于，一旦那边有了好结果，如果它真的有效，你就必须为人类把它制造出来。你不能用实验室机器人去制造给人用的药，因为一旦开始制造受监管的药物，哪怕只有一个错误的细胞——比如说只有一个错误的细菌——那个细菌也会繁殖。</p>
+<p>几天之后，整批东西都会被污染。你又没法把它灭菌，因为灭菌会把好细胞和坏细胞一起杀死。</p>
+<p>所以，要得到一套真正能产出可输注给患者的药物的流程，唯一的办法就是从第一天起就保持无菌。而实验室流程做不到这一点。</p>
+<p>工业流程是 FDA 强制要求无菌的，事实上还会受到 FDA 的检查。这就是所谓的 GMP 合规，也就是良好生产规范（Good Manufacturing Practices）。所以你们在这里看到的，全都是电解抛光的不锈钢，整个是一个密封的洁净室，到处都是过滤器。对实验室来说，这完全是过度配置。</p>
+<p>你没法把这套东西用在实验室里，老实说完全是过度配置。但从制造的角度看，这是强制要求。这也是制造成本暴涨的原因：你得把人送进洁净室。可人恰恰是最大的污染风险。</p>
+<p>于是你把对细胞最大的威胁——人——送进了洁净室，送到细胞旁边，因为这是唯一能把这些细胞做出来的办法。结果就是：良率低、成本极高、人员流动极大，因为没人想干这份工作。没人想在洁净室里干活，那是一份很糟糕的工作：不能喝咖啡，不能上厕所，没有自然光。这真的是一份「该交给机器人的工作」。出于所有这些原因，你需要专门的机器人来做这件事。</p>
+<p>显然，在发现阶段，你可以自由地对系统和流程做些小改动，因为你可以选择对自己更方便的做法。可一旦要制造它，你什么都不能改。哪怕只是换掉流程里的一种试剂、改掉一个任务，那就是一个需要重新审批的新流程。顺便说一句，细胞多半还会死掉，因为生物学就是这样对你的，它非常像「黑魔法」。所以，制造阶段不只是硬件必须好得多，软件也必须真正从科学家那里通过示范来学习；你什么都不能改，否则就会遇到监管或质量问题。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s3">
+<div class="body-sec-head"><h3>「永不扰动生物学」、轮式人形上下料与洁净室传递舱</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>好，我想把这个问题反过来看，因为听起来你描述的东西，对机器人自动化来说其实是加分项，而不是减分项。我们之前请过好几位做机器人自动化相关工作的嘉宾。其中一个反复出现的主题，就是某种「二八定律」：科学自动化里有很多东西其实很容易自动化，但存在一条长尾。我倾向于把科学自动化看成几乎是一个自动驾驶问题：做出一个「勉强能用」的东西很容易，但真正走到完全自动化，就要解决一条非常长的尾巴。可你刚才说，你们有一个严格的标准，要求每一次都完全一致，这其实几乎是一个加分项——你不需要自动化所有问题，只需要自动化一个特定的问题。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>对，完全正确。当人们进入制造阶段，流程就是固定的。这意味着我们不需要自动化一万台仪器。我们通常只自动化某个领域——比如细胞治疗、基因治疗、抗体——里最常用的十到二十台仪器。这不是一个无限的自动化空间。而在药物发现里，你永远不知道当天需要哪台仪器。你永远不知道。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>对。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>对吧？你也不知道那台仪器最后会带来一个新药，还是只是一次失败的测试。但自动化一台新仪器的成本永远很高。所以我会说，在制造阶段，自动化一台仪器的成本完全可以由规模来证明：一旦你把一台仪器自动化了，你再教机器人去使用它，它会被用于几万、几十万剂药物。这完全能证明那笔工程投入是值得的。而在发现阶段——我们自己不做发现，但我个人认为——在发现领域，要有一个成立的商业模式，你通常必须拥有那个药物。如果你只是在发现阶段把自动化当服务来卖，你基本上就被排除在价值创造之外了：如果那个药碰巧有效，你没法从中赚钱，因为你一开始只收了一笔固定费用。而从我们的角度看，如果一个药在市场上成功了，我们的商业模式是按批次收费的。所以机器人被用得越多，我们就越能分享这种药物的价值。因为我们的成本也会随着使用量增加。所以我们不需要成为一家制药公司，商业模式也能成立。而如果你卖的是「药物发现即服务」，有人让你去自动化一万台仪器，这对你来说超级昂贵。</p>
+<p>而且他们从中发现了一个药还是十个药，你都不再关心了，因为除非你本身就是制药公司，否则你分享不到那份价值。所以你拥有自己的机器人所发现的一切。但如果你成了制药公司，你就得为临床试验买单。所以 Anthropic 可以这么做，因为对他们来说钱是无限的。但对一家初创公司来说，同时承担自动化的技术风险和监管审批的风险，要难得多。所以作为战略，我们只承担技术工程风险——那是我们作为工程师能够很好掌控的。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>所以你们是在自动化这个制造流程。可我为什么需要这么复杂的东西？我为什么不直接拿实验室里那些人做出来的东西，重新配置成一个很容易自动化的版本？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>生物学家和工程师是非常不同的，而我们几乎全都是工程师。我们团队里也有生物学家，但我们必须非常谦逊。看一个生物学流程时，很容易说：「天哪，这太乱了，太依赖手工了。我可以做出一台仪器，把我认为重要的所有步骤都做得更紧凑、更精简。」于是我可以造一个「魔法盒子」，把所有步骤都做得比你的手工流程更好。问题是，生物学不是这样运作的。在生物学里，当一个流程已经准备好进入制造时，科学家通常已经在上面工作了五年、十年；即便你在发现阶段用了机器人，它也需要几万次实验，因为没有人真正了解生物学。</p>
+<p>没有人知道，把一种试剂换成另一种会发生什么。如果你把细胞从袋子里移到烧瓶里，其他什么都不改，也没有人能告诉你会发生什么。</p>
+<p>所以，生物学基本上是「黑魔法」。如果我——我是一名机械工程师——走进房间，对生物学家说：「各位，我看了你们的流程，我有一台机器能做得更好」，我绝对会被赶出房间，因为他们会说：「弗雷德，你根本不明白你做了什么。」</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>我们最近和伊恩·奎格利（Ian Quigley）聊过，他谈到了实验室里的「手感」。在做实验的人当中有一个很有名的概念：你改变移液的角度，就可能——没人说得准——改变实验的结果，因为它会影响试剂的用量；如果那一步恰好是限速环节，你就彻底改变了你在做的事情。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>完全正确，完全正确。所以我们的思路是：我们会不惜一切代价，把复杂性和风险转移到工程这一侧。因为我可能需要设计一个复杂而灵活的东西，比如能从示范中学习的不锈钢机器人——但这仍然比去折腾生物学要容易。所以我们的座右铭是：永远不要扰动生物学（never mess with biology）。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>那你们的模式里，是不是也包括「永远不要让人待在洁净室里」、不要有「人在回路中」？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>哦，是的。另一条原则就是：人不应该待在洁净室里。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>好的。所以<span class="tag">【笑声】</span>它是完全百分之百自动化的。那我想知道的是：你们能保证吗？客户带来的每一个流程，你们都能完全自动化，而且不会留下瓶颈？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>嗯，我想说，我们一开始并不是这样想的，这是我们逐渐发现的。起初，有些合作方要求我们自动化整个端到端流程；另一些合作方则说：「好吧，这是流程里效率最低的部分，只自动化这一段就行。」</p>
+<p>然后我们发现，凡是留给人工去做的部分，要么成了产能瓶颈，要么成了成本瓶颈，更糟的是，成了污染的主要来源。典型的例子是：这些机器人通常能完成整个端到端流程，但它们没法给自己上料和下料。</p>
+<p>所以现在我们开始用轮式人形机器人给它们上料和下料，因为我们发现，剩下的唯一污染来源就是上料和下料。我们逐渐发现，只要存在人工步骤，它就会成为大多数问题的源头。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>那你们……我有点不太能理解人形机器人的逻辑，因为它碰到的东西，在某个环节，比如从装卸区的托盘上卸下来时，总有人经手过吧？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>嗯，你可以在装卸区放人形机器人，但它们不能进入洁净室。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>对，对。不，我的意思是——</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>洁净室里的人形机器人。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>那它是怎么……如果是洁净室，进去的东西就必须是无菌的。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>嗯。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>可它在洁净室外面并不是无菌的。它从装卸区下来、被人经手，然后到某个环节人形机器人介入，那你们怎么确保它是无菌的？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>幸运的是，这方面有标准技术。失败的模式往往是：洁净室里面又有一个人。你把进去的东西灭了菌，然后一个会呼吸的人碰了它，好，又回到原点。但思路是：从仓库到洁净室之间，应该有一个所谓的「去污染室」。</p>
+<p>它基本上是一个有两道门的传递舱。你打开外门，从「脏区」把东西放进去，</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>嗯。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>关上外门，释放某种气体，比如汽化过氧化氢。可以用的气体有很多种。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>这就是你在科幻电影里看到的那种……</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>对，没错。不过你看到的是对非人的东西这么做——对人其实也能这么做。是的，是的。所以是对这些物品……</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>然后洁净室里面的某个人或某个机器人，在去污染之后过来把它取出来。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>然后内侧的门打开。理想情况下是这样；现在里面还有人，这本身就是一个矛盾。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>嗯。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>理想的情况是里面都是机器人。而且里面的机器人其实不需要「扛过」去污染循环。你可以直接用酒精擦拭它们，这已经比你对人能做的要多了。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>对。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>对，你总不能拿酒精去擦人吧？到了那一步，还有人形机器人的「拆袋」环节——叫 debagging。有些耗材扛不住去污染，所以它们需要装在预先灭菌的袋子里进来。然后洁净室里的人形机器人会把袋子打开，把料盒放进那些更大的机器人里。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>这是我见过的最酷、最有说服力的人形机器人应用场景之一。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s4">
+<div class="body-sec-head"><h3>不要腿要轮子、五指手只服务长尾，以及「先部署后展示」</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>哦，顺便说一句，没有腿。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>嗯。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>我反对给人形机器人装人腿，因为腿是成本、复杂度和风险的巨大来源。断电了怎么办？出任何故障怎么办？所以是轮式人形机器人。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>嗯，好的。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>我需要的是轮子。你只需要在平地上移动。而且洁净室里也没有楼梯。开什么玩笑？在一个正常的工厂里，如果你看到楼梯，那一定是有人犯了很大的错误。所以在工业任务里，腿几乎是没用的——而工业任务据说正是人形机器人最好的应用场景。我确实需要两条手臂，因为要适应各种不同的料盒之类的东西，你需要双手操作。我不认为你真的需要有完整手指的手。我们用的是夹爪，到目前为止够用了。不过这不是指里面这些东西：在这台机器里面，有时我们确实需要有完整手指的手，好让机器人能更换末端执行器。但用于上料和下料，那就很简单了。你还需要一个 Z 轴，也就是升降机构、伸缩关节，把手臂定位到合适的高度。但这也很简单。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>为什么需要五指手？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>只有在需要的时候才用五指手——科学家有时会做一些很疯狂的操作，比如处理袋子、软管，把什么东西卡进去。我会说，在任何一个生物制造流程里，有 5% 到 10% 的任务对我们来说是全新的。我们从来没见过，而且在别的流程里也不会再见到。它非常奇怪，而且非常依赖手工。这有点像看一位米其林星级厨师在厨房里做菜：他做的事情可能 90% 都是标准的，但只有为了这一道特定的菜，他会做一些很奇怪的动作。而因为「永远不要扰动生物学」，我们只能学会它。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>嗯。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>所以只要可能，我们都尽量用标准的末端执行器，它们更可靠、更简单。但在极端情况下，你可能需要一只完全拟人的关节手。更极端的情况下，你需要两只。所以我们其实可以把两条这样的手臂并排放在一起，并分别为它们自动更换一只完全拟人的关节手。</p>
+<p>这就是<span class="tag">【笑声】</span>最极端的情况。基本上我们会尽一切可能不去走到那一步，但有时候我们不得不这么做。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>对。我在想象医院里配输液之类的场景，他们经常把东西装进袋子里，然后揉一揉、挤一挤，这是不是……</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>「挤压」这个动作非常难。如果你只是需要一个袋子、往袋子里加一些体积，我们可以用标准的末端执行器来做：抓起注射器，接到袋子上，推动注射器，注入比如说 1 毫升，然后按设定的轨迹摇晃。</p>
+<p>这些用标准末端执行器都能做到。但是，如果你需要挤压袋子，或者把袋子里可能存在的气泡挤出去呢？这显然不能用前馈式的轨迹跟踪来完成。气泡可能有、也可能没有，而且每次形状都不一样。所以你需要以自适应的方式去挤袋子，同时不能把它弄破，通常要依靠视觉反馈。所以，问题就在这里。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>所以看起来，你们做的机器学习工作里，有相当大比例是专门针对这些长尾问题的。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>哦，是的，是的。当我们需要用到物理人工智能、模仿学习之类的东西时，总是为了那些任务，因为其他所有事情我们都可以手写代码来完成。它是确定性的，而且有效。为什么不用呢？我们当然会用。但这条长尾——那 5% 到 10% 非常奇怪的任务——唯一能规模化的办法就是从示范中学习。然后你还需要能支撑哪怕最极端、最复杂的灵巧手工任务的硬件。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>你们网站上说阿斯利康（AstraZeneca）是你们的客户或合作伙伴。我知道你们有这些东西——某个版本，可能每个都略有不同——的某种版本已经在生产中制造东西了。你们大概不能讲太多，但我们现在聊到的这些东西里，哪些已经部署在真实的实验室或真实的工厂里，哪些还在路线图上？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>是的，是的。我们是一家有点特别的公司，因为这台——这是我们最新一代的机器人系统，大约一周前才启用，所以你们是最早看到它的一批人。</p>
+<p>但这并不是我们第一次部署这套新一代技术。在我们合作方的场地里，已经有多个这样的部署，可惜我们不能谈论。所以我们非常期待终于能有自己的产品，可以拿出来展示。</p>
+<p>这和机器人行业的惯例很不一样：大家通常在部署之前很久，就开始谈论机器人、展示渲染图。而在我们这里，反而是先部署、后展示，中间有一段滞后。</p>
+<p>而且我认为这已经是我们第四代用于生物疗法制造的机器人了。所以你们在这里看到的几乎所有东西，都已经在之前的部署中经过测试和改进。我们还有上一代的机器人，有些仍在部署中，有些曾经部署过，我们从中学到了能学到的一切，然后基本上把它们收回来，再部署新一代。简单说，是的，这套系统经过了广泛测试，但不幸的是——</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>嗯。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>制药公司从来不……效果越好，你就越不能谈论它，因为他们会想：「天哪，这真管用」，于是想保密，不让竞争对手知道。所以，是的，有点让人沮丧。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>你之前跟我说过，这就是你们建造这套演示系统的原因，因为没人允许你展示你的设备。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>没错，而且当我告诉别人它能做什么时，没人相信我。但他们来到这里，我们展示给他们看：有人形机器人在给它上料和下料；有机械臂在执行它们那些奇特的模仿学习策略。当它按学到的策略运动时，你会看到：哦，它不再像机器人那样动了，它像人一样在动。直觉上，它仿佛活了过来，然后停下来，又继续像机器人一样动作。所以当人们看到这一幕，看到周围的这些——它现在就在背景里运行着。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>我们大概在某个时候也看到过。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>对，然后他们就信了。但在亲眼看到之前，无论说多少话，都没法让他们相信。视频也不行。人们不再相信视频了，因为有人工智能。所以这是最好的办法，但我们没法在合作方的场地里这么做。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s5">
+<div class="body-sec-head"><h3>端到端 CAR-T、并行培养箱、失败清理与自动去污染</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>那这台设备——它相当大，有很多不同的装置和组件——现在已经能从头到尾跑完一个流程了吗？比如说，现在跑的是什么流程？你能讲讲吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>可以，可以。我可以说是从一般意义上讲。我不能透露任何具体流程的细节，但生物制造流程的一般情况是广为人知、公开发表过的。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>但这台机器能端到端地做一件事，比如<span class="tag">【笑声】</span>它能制造多肽吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>可以，可以。多肽其实非常简单。我会说，这类机器人可以用来做多肽，那会比我接下来要描述的东西简单得多——我要讲的是 CAR-T。它也可以用于病毒载体，也可以用于抗体。那么以 CAR-T 为例，基本上你是从患者的一袋血液开始的。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>为了给听众一点背景：CAR-T 是……CAR 是什么来着？嵌合抗原……</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>受体（receptor）。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>受体，然后 T 是 T 细胞，对吧？它的意思是：「嵌合」意味着你加入了一些本来不属于 T 细胞、不是 T 细胞天然具有的生物学部分，然后用它去结合一种非常特定的蛋白质。它们极其特异，所以能让 T 细胞通常只攻击你的癌症——也许还有别的用途。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>对，基本上你取出患者免疫系统的一部分——T 细胞——然后对它进行基因工程改造，让它长出……你给它加了一个「传感器」，因为这个受体本质上就是一个传感器。用机器人的术语来说，你是在给细胞装一个传感器，而这个传感器让它们能找到比如肿瘤，并把它杀死。目前它在血液肿瘤上效果特别好。它们直接过去把它杀死。事实上效果好到你可能会出现强烈的免疫反应，所以你反而需要让免疫系统冷静下来，因为它同时、过快地杀死所有癌细胞。首先你需要做什么？你需要拿到患者的细胞，而 T 细胞在血液里。所以你先取血，但血液里还有很多别的成分。所以第一步是离心——这里面有一台离心机——把红细胞分离出去。抱歉，不是靠重力，是靠离心，准确说是按密度分离。</p>
+<p>好，现在你得到了白细胞，但其中只有一小部分是 T 细胞，尤其是你真正想要的那几种 T 细胞亚型。所以接下来你要用另一台机器把它们筛选出来，那台机器使用细胞会吸附上去的磁珠。这是另一台机器，另一个单元操作，也就是这里面的另一个模块。你们看到机器人周围的那些底座，全都是模块。它们是可互换的，每一个里面都装着一台这样的仪器。好，现在你有了正确的细胞。它们通常装在瓶子里。你们可能看到了机械臂在摇晃瓶子，那些瓶子叫生物反应器。基本上就是装细胞的瓶子，只是给一个简单的东西起了个花哨的名字。现在这些细胞里有了正确的细胞群体，你需要给它们加「食物」。</p>
+<p>这叫培养基，基本上就是细胞的食物。所以你给细胞加入液态的食物。好，现在这些细胞很「开心」了。但接下来你需要对它们进行基因工程改造。这通常是通过加入病毒载体来完成的，病毒载体本质上是一种病毒，但不是坏病毒。它是一种把正确指令注入细胞、让细胞长出新传感器的病毒。所以你给它们的是「好病毒」。这种病毒不具有传染性之类的问题，它唯一的目的就是告诉细胞去长出新的传感器。</p>
+<p>现在你有了这些细胞，然后激活它们。你告诉它们：「嘿，生长吧，繁殖吧。」所以你需要加入更多食物，然后把它们放进培养箱——基本上是一个保持体温的小烤箱——放上几天。有时你还要再加食物。</p>
+<p>它们基本上是生活在自己的食物里，所以你需要不断添加。于是你从几百万个细胞，增长到几亿个，有时是几十亿个细胞。但现在细胞被稀释在这些已经用过的食物里，所以你需要收获它们。你基本上通过离心把所有用过的食物分离出去，又回到只剩细胞。然后你加入冷冻保护剂，把它们冷冻起来，运送到医院。</p>
+<p>到医院后解冻，再回输给患者。所以这是一个漫长而复杂的流程，但基本上就是：取出细胞，改造它们，让它们在数量上增长——这叫「扩增」。</p>
+<p>然后把它们送回医院，给到患者。在整个过程中，两周时间里可能有五六千个任务。如果其中一个任务失败，有一个小小的细菌混了进来，那就完了，这一批就报废了。顺便说一句，细菌在这里长得比细胞快得多，因为人类细胞本来就不太适合在生物反应器里生长，而细菌更「顽强」，所以它们会占据主导。这就是为什么如果你在做制造，就必须认真对待所有的不锈钢、过滤、无菌机器人——非常可靠、最高质量——以及大量的传感器层和去污染措施。而在实验室里，不需要这样。你只是在做发现，谁在乎呢？反正最后都要扔掉。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>那如果有了自动化，这些都会完成，或者大部分会完成？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>嗯，如果没有自动化，是的。你需要一大批科学家，而且是合格的科学家。这可不像组装麦当劳汉堡，训练 30 分钟谁都能做。不，不，不，你需要合格的、受过洁净室培训的科学家。这些极其昂贵的人员，当初读书可不是为了在洁净室里干活的。显然，如果你懂得怎么制造细胞疗法，你会想去发现新的疗法，或者去改进流程。你不会想一遍又一遍地重复同一个流程。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>而且那很可能就是当初设计这个流程的同一个人。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>对，对，对，顺便说一句，没错。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>嗯，我听说有些疗法一针要 10 万美元，我想还有……</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>这些是大概……50 万。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>50 万。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>40 万到 50 万。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>给一个人做一次 CAR-T 治疗。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>那是面向客户、也就是患者的价格。通常制造成本在 10 万到 30 万美元之间。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>嗯，好的。所以一个人、一份给一个人的疗法，需要一整支在洁净室里的队伍来完成所有这些任务。让我震惊的是，这里面涉及的步骤居然这么多。这是一种原则上可以做成流水线的事情吗？你们真的能一个接一个地规模化地做，不断送进一袋袋血液，不断产出 CAR-T 吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>可以，可以，当然可以。<span class="tag">【笑声】</span></p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>不会是整台机器一次只能跑一份疗法吧。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>嗯，不会，因为——因为我们「永远不扰动生物学」——</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>嗯，嗯。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>你永远不能说：「哦，我们不用两周了，用一周吧。」那是工程上的考虑，生物学家会说：不可能，祝你好运。同样，我们也不能随意去掉某一个单元操作。如果顺序就是那样，那就是那样。所以唯一的希望在于并行。像这样的一套系统，可以并行运行大约一百个这样的流程。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>所以你们在各个环节都有存放的隔间，这套系统里内置了放置生物反应器的位置，它就在那里放一周，然后等它准备好……</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>你说对了。培养箱——生物反应器在里面放一周的地方——就是细胞治疗的瓶颈。所以，比如你们有时会看到下面那里有很多门打开，那些灰白色的门就是培养箱。我们有很多个。所以当出现一个慢的模块、一个瓶颈模块时，我们就把它「克隆」出来。你让很多个并行，这样如果有 10 个培养箱……每个培养箱大约能放 12 到 18 个生物反应器，也就是 12 到 18 位患者。</p>
+<p>所以如果你有 10 个培养箱，那就是 120 位患者并行。但对每一位患者来说，流程是一样的。只是你通过并行获得了效率。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>这里有没有这样的失败模式：如果是人出错了，恢复时也许就毁掉这一个样本、从头再来，但不会从根本上影响其他东西；而如果是机器人，你们又没有训练它去做任意的、通用的清理？这种问题会发生吗？你们怎么处理？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>首先，符合 FDA 要求的流程通常是封闭流程，意思是任何一位患者的细胞，都绝不会暴露在外部空气中，也不会彼此接触。这意味着，即使你同时有一百位患者的细胞瓶，假设其中一个出于某种原因爆裂了——这种情况不会发生，但为了举例，假设有一批没通过质检的试剂出了问题，产生了比如说二氧化碳，细胞瓶裂开了。</p>
+<p>这不会影响其他 99 个，因为它们都在各自密封的容器里。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>但你现在有了污染。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>你现在有了污染。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>如果没有……你们怎么清理污染？我的意思是，我觉得我们离用机器学习来清理污染可能还很远，或者这也许根本不是问题？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>首先，和自动驾驶汽车相比，像这样的机器人系统有一个好处：它不会暴露在随机的外部世界那无限的变化之中。光照是恒定的。有些洁净室有窗户，但那也永远是同一扇窗户。</p>
+<p>所以，仅靠摄像头监控、通过「减影」——你发现「哦，这和我平时看到的不一样」——来检测泄漏，是相对直接的。所以我们知道可以检测到泄漏或污染，也知道它不会自动扩散到其他批次。那么现在的问题是：我怎么清除失败的那一批，又怎么去污染？</p>
+<p>要清除失败的批次，可以给机器人下指令：一切暂停。你关闭所有培养箱。这样其他所有东西都有双重屏障——培养箱的门和瓶子的瓶壁。</p>
+<p>然后机器人会拿起失败的那一个，通过进出料模块把它送出去。现在你面对的是泄漏。如果地上有一滩液体，机器人目前还不能，比如说，把它擦掉。所以现在——再说一次，我们从来没遇到过这种情况，但为了举例——最糟糕的情况就是一次大泄漏。</p>
+<p>在这种情况下，你就需要暂停，让一名穿好防护服的维修人员进去，把它擦干净。我们目前正在实现、我想明年大概就能作为可用功能推出的，是自动清洁，这有点像一个「圣杯」。不管是去污染还是日常清洁，我都不想派人进去打扫。</p>
+<p>但你怎么做到呢？让你的机器人去擦东西。我想，为了无菌恢复，你可以这么做。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>你们是不是可以直接用那种……派机器人到你家帮你打扫的服务？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>嗯。</p>
+<p>哦，是的，是的，是的。我是说……</p>
+<p>但问题是它甚至都不无菌。所以我会做的是……</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>我的意思是，你们能不能让一个人远程操控机器人来做清洁？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>我想可以，但老实说，如果你能远程操作它，你就能教会它，因为在第一次无菌操作之后，你就有了数据来训练它。所以基本上，我们想做的是：对于泼洒出来的大部分液体，是的，可以用一种比较初级的方式清理，比如用抽吸——抽吸大概是最直接的办法——然后把它当作生物危害废弃物处理掉。</p>
+<p>但之后你仍然需要灭菌。而教机器人擦东西其实效率极低。技术上做得到，但非常低效。所以我们正在开发的，本质上是一种去污染方案：把之前从仓库到洁净室用的同一种气体，现在用到机器人内部。</p>
+<p>它在里面停留大约两个小时。现在每一面墙都重新灭菌了。好，可以继续。现在你可以打开培养箱，继续往下走。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>那残留的薄膜呢？会不会一层层积累在上面，最终不得不清除？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>嗯，有时人们想用紫外线。问题永远在于验证。你需要向 FDA 证明，每次运行流程时，它确实保证是无菌的。</p>
+<p>如果你用的是灭菌蒸汽，这一点很容易做到：你故意先去「污染」它。你放进去最糟糕的细菌，或者真菌、孢子，随便什么。</p>
+<p>然后你通入你的气体，再去检查同一个位置：「哦，无菌了。」所以你可以保证，无论发生什么，只要把大部分液体清除掉，一切都会被杀死。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>哦，我想我的问题是……是的，我相信灭菌程序相当有效。我更担心的是：你灭了一次菌，然后有几滴残留，然后你又灭菌，然后就有一些积累下来的……</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>嗯，嗯，但是……</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>……薄膜或化合物。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>在这一点上，目标是……这是非常非常工业级的硬件。它全是不锈钢、电解抛光。内部还有一个焊接的不锈钢结构，用来尽量减少振动或尺寸误差。这里的整体目标是达到比如 99.9999% 的可靠性，让默认状态就是极其可靠、任务不会失败。</p>
+<p>如果失败了，在出现一滴液体之前，我们还有多层软件恢复机制。然后，当这种液滴足够罕见时，你就可以用去污染来处理。但如果你每天都有污染，那基本上你就有别的问题了。污染和偏差是监管机构非常不乐见的。你必须上报，必须记录。所以它只能是一个例外。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s6">
+<div class="body-sec-head"><h3>一批一位患者：个性化、小批量与「扔一百万剂」风险</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>我们谈到了 CAR-T，它的特点是高度个性化。这看起来是一个很好的应用场景。还有哪些其他应用场景？我想大概还有莫德纳（Moderna）刚刚宣布的癌症疫苗。还有哪些类型的东西？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>是的。CAR-T，以及广义上的基因改造自体细胞疗法——「自体」意味着患者自己的细胞成为了药物。所以你不能把这些细胞给另一位患者，那会被排斥。就是这样。它在定义上就是个性化的，</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>嗯。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>因为起始材料就是你自己的细胞。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>嗯。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>那就是个性化。个性化癌症疫苗同样在定义上就是个性化的，因为起点是你自己癌症的突变。我们现在开始看到一些用人工智能做药物发现的初创公司，它们开始让「个性化抗体」的发现成为可能。莫德纳的例子当然是个性化的 mRNA 癌症疫苗。人们在用理念上类似的方法——当然是借助更现代的药物发现模型——如果你知道某位患者的特征或突变，你实际上就能为他一个人发现一种抗体。这是另一个个性化发现的例子。</p>
+<p>任何时候，只要你需要为一位患者做一种药，这通常会带来惊人的疗效和安全性，因为这是为你一个人做的，真的非常有针对性。化疗是你能做的最粗糙的事情，就像地毯式轰炸。而抗体或细胞疗法，简直就像一位走进去修剪杂草的园丁。一种情况是把凝固汽油弹……</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>橙剂（Agent Orange）。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>……倒在你的高尔夫球场上。另一种情况是一位非常细心的园丁。你想要的是园丁，但园丁非常贵，因为你需要为每位患者做一个。这些机器人，出于我们前面讨论过的所有原因——无菌、产能、更低的成本、并行——我们相信，它们基本上是让个性化成为现实的唯一途径。还有一种中间情况：有一些新的疗法类别，不是为一位患者制造，而是为一个小批量制造。在生物技术里，小批量是指少于大约一千。</p>
+<p>就算不到一千放在一起，也仍然微不足道。这就像说：一种情况是制造一千万辆丰田普锐斯（Toyota Prius），另一种情况是制造一百辆法拉利（Ferrari）。对于那些小批量，这些机器人仍然完全值得。</p>
+<p>当然，你通常不会用这些机器人去生产阿司匹林——那种药一批就是大约五百万片——或者去生产 mRNA 新冠疫苗，那种你可以把它直接丢进一个巨大的生物反应器，把人工成本摊到大约一百万剂上，谁在乎呢？不过，大批量的人工方式存在一种失败情况：如果发生污染怎么办？</p>
+<p>那你就要扔掉一百万剂。那非常昂贵，是几百万、几千万美元。所以我们的机器人，要么用于个性化或小批量的情况；要么用于超大批量的情况——在那里你想做的并不是特别要降低人工成本或提高产能，你想做的是减少污染，因为你真的、真的不想扔掉一百万剂。</p>
+<p>所以这大致就是两类案例：前沿医学、个性化医学；以及厌倦了低良率的传统生物制药。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s7">
+<div class="body-sec-head"><h3>遥操作「很 2025」：可穿戴视频与一到十次示范</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>这是一档人工智能工程播客。这次是科学，但还是人工智能工程。我能想象，要把人做的事情复制到机器人内部需要发生的动作上，让这些流程足够可复现、足够准确、能正常工作，同时还要让训练在成本和时间上都划算，背后一定有很多非常复杂的物理人工智能算法和工作。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>是的，是的。确实，如果不使用最新的物理人工智能技术和思路，我们不可能复现一个手工流程。看到这个领域哪怕只是在过去几个月里进步得这么快，真的很惊人。作为一名机器人专家，看到这些真的很了不起。</p>
+<p>比如，大概在去年，训练机器人通过示范去复现或学会一项任务，主流做法还是遥操作。于是有很多公司融了很多钱，去建所谓的「遥操作农场」。</p>
+<p>在那里，一群人拿着摇杆或手柄，远程操控旁边的机器人去操作物体。有一个著名的特斯拉（Tesla）擎天柱（Optimus）视频，他们剪辑没剪干净，所以你能看出来它是遥操作的，而不是自主的。我想很多人融到很多钱，依据的前提就是：遥操作是唯一能规模化的方式。嗯，我会说，遥操作已经是非常「2025 年」的东西了。<span class="tag">【笑声】</span>所以——</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>是「从前」的事了。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>首先，它极其昂贵。可以说，靠这么贵的东西，很难拿到互联网规模的数据。现在，即便你的算法变得更先进、需要的数据更少，我们也基本上永远没法真正使用遥操作，因为如果你强迫一位科学家通过遥操作来完成一项任务——比如说他在操作一个袋子，但现在他没法亲手去做，他得用摇杆去告诉机器人怎么做——</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>嗯。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>那他做出来的东西就会不一样。即便你给他戴上带传感器的手套，手套的手感也会非常不同。哦，顺便说一句，这种手套永远不会被批准进入洁净室。这种给工程师用的手套，想都别想。所以对我们来说，遥操作从来不是一条可行的路，因为示范数据会被「污染」。而且因为它太难规模化、太笨拙，我会说它从来算不上一个真正的方案。最好的、理想的方式，是使用视频示范数据。</p>
+<p>所以我会说，这是现在的「圣杯」。我认为现在所有最先进的方案，本质上都在使用视频示范数据，要么是固定摄像头，要么是可穿戴摄像头。为什么？因为如果你有一段视频示范，实际上你没有打扰那个人，没有干扰那个人。本质上，这是在完全不打扰操作者的情况下，收集任务示范数据最自然的方式。所以视频数据是最纯粹的示范形式。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>嗯。那你们能这么做吗，比如说对制药实验室的人说：嘿，把视频这样架好，录下你自己做这件事的过程？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>我个人认为，架设一台摄像机其实还是太麻烦了。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>好的。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>因为那样他们就得记得摄像机在那里，于是就得有点像在它面前「表演」。所以最好的方式是可穿戴的东西，比如戴在胸前的，或者更好的是眼镜。你只戴一次，接下来的八个小时都不用再操心它。不过这里有个问题。这曾经是一个很大的技术限制。遥操作的信息量非常丰富：你能拿到接触数据、力矩数据，还有摄像头。</p>
+<p>而从视频数据里，你能得到的信息量几乎是最少的。但因为视频不会打扰人，而且采集视频比遥操作更容易规模化，所以现在我会说，所有最先进的机器人方案，都在专注于从视频示范中学习。所以我会说，这是一个很好的试金石。当有人告诉你「我们打算靠遥操作来规模化」，我会想：哦，是吗，好吧。而现在我会说，从视频示范中学习算是前沿。</p>
+<p>我们知道我们在这方面看到了很多进展。现在又有了一次新的跃进，让视频变得如此有吸引力。以前，学会一项任务可能需要一百次、有时一千次示范。</p>
+<p>现在我们已经降到了，我想说，一到十次，合理地说是五到十次。而且我们在这个领域其实已经有了刷新基准的论文。目前我会说还是预印本，但概念验证、数据和算法都已经出来了。</p>
+<p>这在六个月前还是不可能的。六个月前我们还以为需要一百到两百个样本。而现在我们已经降到了一到十次。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>所以你们之前需要很多视频素材才能做到这一点，或者需要拿到很多视频素材。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>现在这件事变得可行了，因为你不用再去对科学家说：「嘿，给我这一千个来自患者的、非常昂贵又稀有的细胞样本。」它们太宝贵、太娇贵、太昂贵了，没法去大量采集，也没法用遥操作去折腾。而现在，这是一个非常有说服力的提议：我给你这个摄像头，你戴上就行。你照常把自己本来就要做的事做上五遍，机器人就能做同样的事了。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s8">
+<div class="body-sec-head"><h3>75／25 专用与通用、欧洲供应链与 Almond 替代宇树</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>那还要多久，这里面会换成到处走动的人形机器人，而不是这些定制的机器人？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>我认为，就机械臂而言，这已经差不多是最终形态了。问题只在于：我们最多能往里面塞进多少条机械臂？如果机械臂是瓶颈，我们就加更多。这一台是四条。我们已经有六条或七条的设计了。而人形机器人放在这里面效率不会很高，因为我们没法把它们固定在天花板上。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>哦，也不是不可以吧？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>也许吧。它们会互相碰撞。如果我们需要双手操作，我们就把两条手臂并排滑到一起，它们在那个任务上就表现得像一个人形机器人。</p>
+<p>而在这套机器人系统之外——我们把它叫作一个「集群」——才是我们需要大量轮式人形机器人的地方，因为那里不需要同样的精度。这里面是性能非常非常高的硬件。在外面，人形机器人就够了。人形机器人的硬件质量通常比这套低，但它只是在做抓取和放置，所以够用了。</p>
+<p>所以我认为，这也是现代机器人领域的另一场大争论：你用专用机器人，还是通用机器人？专用的更高效，通用的更灵活。我认为在一般的工业流程里，合适的配比大概是：75% 专用，追求效率；25% 通用，追求灵活性。所以对于端到端流程，专用机器人给我们带来基本上无可匹敌的产能和效率；但对于上料和下料，我不想为了去某个随机的仓库位置而专门修一条轨道。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>而且每家的仓库、每家的设施都……</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>都不一样，对吧？所以对于上料和下料，在这些简单任务上，我会用轮式人形机器人，以牺牲效率来换取灵活性。这和交通是一样的：你可以让人形机器人去推一辆车。作为一种「汽车」的技术方案，这是可行的。</p>
+<p>但在那种情况下，在轮子上装四个电机要合理得多，效率高得多。所以我认为这永远是一种平衡。我会说，要怀疑那些告诉你「一切都应该是专用的」的人，因为显然有一些明显的失败情况，那样做会超级昂贵；但也要警惕那些告诉你「一切都应该是人形机器人」的人，因为在另一个极端情况下，那会极其低效。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>这件事的另一面是，人形机器人现在因为供应链而有问题，对吧？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>糟糕透了。是的，是的。这是一个很大的地缘政治问题：实际上，尤其是在美国，过去 30 年硬件一直被外包，因为软件的投资回报率更高；而现在物理人工智能这么火，人人都想做硬件。可惜我现在没法在美国制造这样的硬件。我们是在欧洲制造这套硬件的。为什么是欧洲？先说为什么不是美国：那里基本上没有制造业生态系统。如果你想在美国制造，你得像特斯拉或 SpaceX 那样，或者也许 Anduril 正在尝试，他们还没做到，但在尝试。</p>
+<p>你需要建立自己垂直整合的工厂。那要花几十亿美元、耗时好几年，而我下个季度就得交付这些设备——或者说这个季度、上个季度就得交。所以我们采用的基本上是分布式制造模式，</p>
+<p>更快、更轻。但你需要找到一个制造业生态系统，而我在美国找不到。当然，从技术上讲，我可以在中国制造它们。这是可能的。</p>
+<p>但从地缘政治上讲是不可能的。现在，如果你在中国制造机器人，你不能指望它们能顺利进口到美国。而且我会说，如果你在美国制造机器人，它们大概也会被禁止出口到中国。所以那是它自己的一个环境。</p>
+<p>所以你基本上需要找到一个国家或一组国家，它没有把硬件外包出去，同时又是你的盟友——或者「还算」盟友，如今谁也说不准——但你可以合理地预期不会被禁止。所以答案基本上是欧洲的一些地方：意大利北部、瑞士、德国、丹麦、荷兰，那基本上是欧洲的制造业心脏地带。我们就在那里，我们的供应商也在那里。</p>
+<p>你也可以在日本做，可以在韩国做，可以在台湾做，但那样你就把自己暴露在另一种地缘政治风险之下。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>说说你们换用的人形机器人平台吧。给我们讲讲这个故事，因为我大概一个月前来这里的时候，你们刚收到一台宇树（Unitree）机器人，后来你们不再用了，是什么原因？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>嗯，我们其实还在用它们。它是一个很好的研发平台。我们只是知道，我们不能把它们部署到任何制药工厂里，而且现在我们甚至没法再买了，因为它们基本上已经被禁了。所以过去一两个月里，我们不得不紧急寻找一家轮式人形机器人的美国供应商，要求它们的机器人在美国或盟国制造，最后我们找到了一家美国制造的。这非常难。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>那个平台叫什么？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>Almond Robotics。这是一家来自伯克利的不错的初创公司，他们九天内就能给你一台人形机器人。我真的推荐——如果正在听的人里有做人形机器人的：我不在乎你明年卖给我一台 40 万美元的人形机器人。我现在就需要一个能替代宇树的方案。所以请以合理的价格交付给我，比如说 5 万美元，最多 7.5 万美元。但宇树是 3 万美元。所以我不会付超过两倍半、三倍的价格。你不能告诉我：「哦，这个在地缘政治上是安全的，但它要 20 万美元。」我看到美国这些大人形机器人公司融到了这么多疯狂的钱。</p>
+<p>我的人形机器人在哪里？我不在乎它好不好看。我也不要软件——就像我们之前讨论的，我们自己做软件，而且它进步得太快了，你能给我的任何东西都已经过时了。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>……反正也是。嗯。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>对吧？只要给我硬件就好，最好是「可持续采购」的。我想要「从农场到餐桌」的人形机器人。<span class="tag">【笑声】</span>而且价格合理，还必须有合理的规模预期。意思是：像这样一台大机器人，光是给它上料和下料，就需要五到十台人形机器人。所以如果我短期内需要几百台人形机器人，我去哪里买？现在除了宇树，我没法从任何其他公司买到。我可以从美国或欧洲的公司采购个位数的人形机器人，但今天没有哪家能承接大订单。我不知道他们在等什么。我觉得他们在等完美，在优化用户界面——谁在乎呢？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>但 Almond 他们能跟得上你们的规模吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>他们还是种子轮阶段的初创公司。但他们懂行：硬件性能是对的，做起来也快。它很「朴素」，意思是只有我们需要的功能，没有花架子。工业设计，谁在乎？没有代码的界面，我不在乎。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>你可以搞点云端的，在那里写你的代码。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>是的。我不在乎「哦，你可以跟它对话，它就像 ChatGPT」。我不在乎，因为 ChatGPT 就能做到。问题在于他们是种子轮初创公司，所以我很喜欢他们，但如果我从他们那里买 200 台机器人，他们做不出来。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>嗯。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>至少今天做不出来。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s9">
+<div class="body-sec-head"><h3>硅谷被软件惯坏：F1 供应链、7500 万美元 B 轮与创业时机</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>那这是不是一种市场失灵——是愿景的问题，是风投的钱配置错了？看起来这里有一个巨大的失灵，那补救办法是什么？我是说……如果有一个……</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>我要开炮了。我会在公开记录上说一些本该私下说的话。<span class="tag">【笑声】</span>硅谷有一个问题。硅谷在规模化软件方面极其成功。人人都知道「哦，人工智能和软件不一样」。随便吧，从规模化的角度看，它仍然像是打了激素的软件。你做一次，不需要考虑制造。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>不过你还是得建一个算力集群。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>嗯，</p>
+<p>除了那个之外……所以事实上，现在这些人都在为数据中心抓狂，因为那是他们唯一需要打交道的硬件。但那是简单的硬件，各位。它只是服务器，它们永远是一样的。而这套是难的硬件。所以硅谷的问题在于，投资人和大多数工程师基本上都被软件惯坏了。现在我看到很多投资人声称：「哦，我们现在投资机器人了。」可这些人这辈子从没见过一件硬件。当然，他们有 SaaS 的经验，也许过去三四年有大语言模型的经验。但他们从没见过硬件。所以今天几乎没有哪家机器人公司有一套认真的硬件规模化方案。我们在欧洲做这件事。我们在欧洲有一个制造团队。我们供应链团队 100% 来自一级方程式赛车（Formula One）。你猜硅谷有多少一级方程式的人？零。</p>
+<p>而那些人是在成本上限约束下工作的。赛车每个周末都要在世界各地某个随机的地方以正确的性能跑起来。那种技能——在极端硬件技术上的丰富经验——在硅谷是不存在的。在硅谷，你会听到投资人或软件工程师告诉你：「我们设计了一台机器人，造一万台会很容易。」对硬件出身的人来说，这简直是亵渎，基本上是一种「大不敬」。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>我最喜欢的一句老话是：每一个数量级都会彻底改变你的问题。所以你有三个数量级，就有三个问题。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>是的，而在硬件里，哪怕只是从一到十，</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>嗯，嗯。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>都是一团糟，而这对软件来说是轻而易举的。所以每当你看到这些公司，就问问他们：「嘿，你们的制造方案是什么？」如果他们告诉你：「我们要在美国制造，插上我们的大旗」，那要知道：在美国建一座工厂并培训工人，每座工厂要花几十亿美元，耗时三到八年。特斯拉花了大约 12 年。你会比特斯拉做得更好吗？我不这么认为。但所有这些人似乎都觉得这是个好主意。这种论调太多了。你知道，我是意大利人，所以我可以这么说：我不喜欢这种民族主义论调。我认为，从手工制造的角度看，美国制造业这趟列车已经错过了。我确实相信制造业会回到美国，但它会由机器人来完成。所以这里最大的问号是：谁来制造这些机器人？这些机器人将在美国制造东西。<span class="tag">【笑声】</span>我们也是一样：我们的机器人今天就能在美国制药，没问题。但谁来制造这些机器人？我们没法在美国制造它们。如果你的答案是垂直整合，那在资本上极其低效，也极其缓慢。如果你的答案是外包，那么就像英伟达（Nvidia）一样，你需要找到你的台积电（TSMC）。而你的台积电，就像英伟达的那样，很可能不在美国。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>说到英伟达，你们刚刚完成了一轮 7500 万美元的融资，对吧？是 B 轮？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>B 轮。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>恭喜。给我们讲讲吧。我想英伟达是投资方，或者……</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>他们不是投资方，但他们是密切的合作伙伴。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>好的。那给我们讲讲这轮融资吧。钱用在什么地方？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>供应链。我们需要制造大量这样的硬件。我们需要一个非常强大的供应链，在所有环节都有冗余的供应。这是精密的机电装配制造。所以需要非常特殊的地区，我们才能拿到这些东西。而且我们已经做到过很多次了。我们的产能相比去年已经提升了三倍多，大概是三到五倍。明年我们想再提升两到三倍。它需要持续指数级增长，而这是一个非常难的制造和供应链问题。幸运的是，我们的制造商已经有正在运转的工厂可以做这些。所以如果你今天去参观我们的制造商，你会看到一个巨大的场地，里面有几百名训练有素的焊工和技术人员。那不是一张幻灯片，也不是一个要在某个不确定时间才会建好的空仓库。那是今天就在制造这些东西的人。比如，我们和很多汽车供应商合作，因为他们往往具备合适的技能。而现在汽车行业有点处于危机之中，所以有大量可用的产能。第二部分是模仿学习。今天站在物理人工智能的最前沿是极其昂贵的，人们会说是因为词元（token）的成本。嗯，是的，我们需要很多计算机，非常多的算力。但其实并不完全是这样。真正的原因是：每年从顶尖大学毕业、真正懂得怎么做这件事的博士，只有几十个。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>大家注意了。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>所以，如果你在听，而且感兴趣的话……你会看到对这些人的激烈竞争，就像新一代的大语言模型工程师一样，如今最热门的工程师是物理人工智能和机器人工程师。我见过一些报价，简直是「天哪」。幸好我大约九年前毕业时没看到这些，所以我创办了一家公司。<span class="tag">【笑声】</span>那时我没法当一名机器人工程师，唯一的办法就是创办一家机器人公司。现在那些报价已经不合常理了，因为人才太稀缺了。所以这非常重要。我们处在最前沿。我们在运动控制和操作方面的论文刷新了基准。这对我们非常重要，而要站在物理人工智能研究的前沿，显然需要大量投入。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>你刚才说，九年前你只能通过创办公司来做机器人工程师。你为什么选择这个课题？九年前是太早了还是太晚了？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>太早了。绝对太早了。但你永远不可能正好踩在时间点上。如果你试图踩准时间，你就已经晚了。所以唯一能「准时」的办法……因为现在人们会说：「弗雷德，这很显然嘛，这是最适合你的模式。」嗯，是的，但我们不是昨天才开始的。我认为唯一能把握时机的办法，就是走在时间前面，然后活得足够久、别死掉。<span class="tag">【笑声】</span></p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>你是在什么时候意识到自己找对了方向？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>嗯。有两个时刻。第一个时刻是新冠疫情，它让所有人看到了制药生产在战略上有多重要。疫情之前，人们经常问我：制药生产为什么重要？我为什么要关心？现在没有人再质疑一个国家在境内制造先进药物的重要性了。现在这实际上是全世界各地的国家优先事项。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>因为在那之前，他们不理解先进制造如何催生一类新药之类的事情？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>对。我敢说，疫情之前，人们甚至不理解芯片制造有多具战略意义，所以他们任由它集中在一个小小的、正处在炮火威胁下的岛屿上。<span class="tag">【笑声】</span>从战略上讲，这对台湾很好，但对世界的供应链来说，把你的决定性技术放在一个地缘政治热点上，是一个糟糕的选择。但当时没人在意，因为人们没有意识到它有多重要。生物制造也非常类似：疫情之前没人知道，疫情之后人人都说：「天哪，这显然很重要。」</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>所以你们是预见到了……</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>……即将到来的事情，你们比别人更早认识到先进生物制造和自动化的重要性。是什么让你们走到这一步的？</p>
+<p>嗯，基本上，我当时是一无所知的，因为我是一名机械工程师，在麻省理工学院（MIT）读博期间做可穿戴机器人的研究。但我遇到了我们的联合创始人。她当时是制药技术领域的访问学生，现在是教授了。她告诉我制造药物有多难。而我天真地以为，药物是像芯片一样制造的。所以我以为这个问题已经解决了，显然早就自动化了。然后我们看到了个性化医疗的趋势——在 2016、2017 年，「个性化医疗」还是个不太好听的词，当时还是有争议的。而现在大家都说：「哦，这是显然的。」所以我们看到了这个趋势，并意识到这个领域没有机器人，而机器人就是答案。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>是的，当然，因为个性化医疗，你必须自动化才能做到……</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>是的，没有机器人，你根本无法想象怎么便宜地做到这些——给每位患者制造一种或多种个性化药物，甚至一百万种个性化药物。开什么玩笑？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>嗯。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>所以我们在这两件事上是对的：机器人的重要性和生物制造的需求。但我们在时机上错得非常离谱。大概到 2020、2021 年，它才开始变得非常「对」。那已经是我们起步之后三四年了。所以这需要很大的毅力。从技术角度看，即便我们在 2020、2021 年就已经明确是对的，那也是人工智能和物理人工智能出现之前。我们的机器人今天做的很多事情，实际上在两三年前是绝对做不到的。比如学习：两三年前你甚至没法从示范中学习。去年你需要 500 次重复才能学会。今年我们已经降到了五到十次重复。物理人工智能领域有很多「空头支票」，很多虚假的说法，但如果你有一个清晰、有意义、高价值的应用，进步确实非常快。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s10">
+<div class="body-sec-head"><h3>救人的机器人、药价与行业惯性：两三年还是二十年</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>这似乎是一个独特的应用，因为制造业让你非常贴近价值链。这看起来是一个很好的经济位置。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>是的，这也是另一件事：我一直想造很酷的机器人，而酷的机器人很贵，造它们的工程师也很贵。我不想去当教授，而且我也不够有耐心。所以我想：好，我想创办一家机器人公司。于是当我遇到我的联合创始人艾丽西亚（Alicia），她告诉我制造药物有多难时，我想：好，我能看到这里有很大的价值。这能证明去打造最好的技术是值得的，不用担心「哦，这个传感器我买得起吗」。我不想那样。我要最好的东西，只要它管用。而制药生产就是这样的领域。第三个要求是，我真的希望这些机器人能做一些好事。也许可以想象去做军用机器人，然后说：「哦，好吧，我会赚很多钱。」但首先，军事市场比制药市场小，因为事实证明，拯救生命比……更有价值得多。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>而且更难。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>对，<span class="tag">【笑声】</span>而且比摧毁更难。摧毁任何东西我都能做到，一个小孩都能摧毁东西。但创造生命是极其困难的。「军民两用技术」对我来说是个不好的词。我们是「单一用途」的，而且是最有价值的用途，也是最难的用途。这些是最好的机器人。你没法说服我，造一枚导弹比造这些机器人更好，或者更先进。我们都承认拯救生命……我是说，拯救生命要好得多。显然，我们也想拯救更多美国人的生命，所以我不是说美国应该陷入困境。我们就达成共识：拯救生命比夺取生命更好。这样会有更多美国人得救，也会有更多其他人得救，因为我们是好人，我们也想救其他人。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>这个立场大概是没有争议的。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>我还想说，靠治疗赚钱让我感觉很好，但话说回来，我们非常担心我们的机器人被用来抬高药价，或者让药价维持不变，而不是降低药价。所以我们从来不和任何一家制药公司独家合作。再说一次，也许我不该说这个，但如果有制药公司在听：别想着独家了。因为我们能保证我们的技术被用于善——也就是用来降低……的唯一办法是什么？产能这块我们负责。我们知道机器人本身就能让更多药物被生产出来。但你怎么保证成本会下降？在现代市场经济里，唯一能保证这一点的就是竞争。所以如果一家制药公司和它的竞争对手都有这些机器人，机器人拉低了成本，那么市场竞争就会拉低价格。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>但不管怎样，这也会创造需求。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>对吧？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>嗯。</p>
+<p>嗯，我本来想说的是，还有另一个方面：你们瞄准的是那些药物制造成本不低的特定领域，但对很多药物来说，它们仍然可能极其昂贵，而制造成本只有几美分。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>嗯，嗯，嗯。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>嗯，我是说，所以……</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>所以，确实如此：不幸的是，我们不是制药公司，我们也不能成为制药公司，因为我们是工程师。所以我们的结构并不适合承担生物学或监管方面的风险。我们没有能力去审批我们自己的药物。我们只能让现有的药物制造得更高效、产量更大。好吧。所以确实，从技术上讲，我们没法强迫任何制药公司降价。但是，如果多家制药公司在成本已经很低的情况下仍然不降价，那就是卡特尔。而卡特尔是违法的，对吧？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>而且这应该是没有争议的。<span class="tag">【笑声】</span></p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>对吧？对吧？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>我觉得整个制药行业在某种意义上就是一系列的……</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>但这也是我们发表论文的原因，关于这些机器人的论文。我们永远不能谈论我们和制药公司一起做的事情，但我们和加州大学旧金山分校（UCSF）合作发表过论文，和斯坦福大学（Stanford）合作发表过论文。我们还在和几家非营利机构洽谈。所以这里的思路始终是：公开发表机器人能节省多少成本。我们没法真正强迫任何人，但我们可以说：看，机器人把成本降低了多少多少。这样就会有公众压力。再说一次，我们也需要赚钱，我们不是非营利组织。哦，我们都需要赚钱。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>嗯，整个……</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>但这里的想法是，我们相信：造几百万辆每辆 6 万美元的特斯拉 Model Y，比造两万辆每辆 20 万美元的 Roadster 能赚多得多的钱——我说的是最初那款 Roadster，不是那个「空头支票」。（新款）现在终于展示了一辆，希望是 2028 年吧。但就目前而言，重点是：你造 Roadster 不是因为你想赚钱，它是一种技术宣言。当你想赚钱时，你造的是人人买得起的 Model Y。所以我认为制药公司应该意识到，细胞疗法和先进疗法应该像 Model Y 一样。它们应该像一辆车一样，大约 5 万美元；而不应该像一栋房子一样，50 万美元。那样的话，第一，更难规模化；第二，患者得不到它们；第三，是一个更差的商业模式。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>我还有最后一个小问题：之前我们稍微绕了一下，谈到了你的出身。我很好奇，你的愿景下一步是什么？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>基本上，我的问题是这样的：你们能看到这些机器人在这里工作，它们工作得非常好，我们从已发表的数据和我们能谈论的内容中都知道这一点——当你看到效率、产能、质量、零污染这些数字时，如果你是一个需要制造这种药的人，比如一家制药公司、一个非营利组织，甚至一个政府，唯一合乎逻辑的结论就是：「好，从明天起，我 100% 的生物制造都应该是机器人化的。」切换到机器人。这只是一个冷静的逻辑推算。它效率高得多、成本低得多、质量高得多。问题在于，如果你现在去问这个行业，制药行业甚至政府等等都有巨大的惯性，他们会说：「哦，是的，那会发生的，但要在未来十到二十年。」我不想等到十到二十年后，疗法才变得充足、便宜、高质量。这可以在两到三年内做到。这意味着我需要制造大量这样的硬件。所以，供应链，还有学习能力必须很强。我只想要每项任务几段视频，然后就够了。而且我需要一种能在我们合作方——通常是制药公司——的设施里，可重复地大规模部署的方式。所以我们需要一种高效的合作方式，让他们内部巨大的惯性不会阻碍这种效率。因为他们很多人有各自的激励——也许不是最高层，而是他们团队内部——不愿意改变一直以来的做法。我要说，FDA 不是障碍。FDA 历来是美国政府中最以数据为导向的机构，而且他们喜欢机器人，因为机器人是可控的。你可以有只读的日志，没有人能涂改日志，也没法隐藏一个错误，你可以追踪所有的运动轨迹。所以 FDA 历来非常支持自动化。因此，每当有人告诉你「因为 FDA，我们没法采用自动化」，那是谎言。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>那内部的反对意见是什么？为什么会有阻力？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>制药行业是一个极其传统的行业。这是我能给出的最好的解释。他们总是按以前的方式做事，对改变的阻力巨大。在某些事情上，这是有正当理由的。比如，你永远不改流程。我们也不改，因为那意味着和生物学冲突，而「永远不要扰动生物学」——还是那条原则。但在其他方面，比如在制造流程或者你如何运营一个设施上，按老办法做事实际上是一个巨大的瓶颈，因为机器人显然能做得更好、更干净、更快。但他们仍然有这种惯性：「我们只会按以前的方式做。」这原本是出于好意，因为他们最初的想法是：我们以前就是这么做的，所以它被批准了，所以它是安全的。这种思路的问题在于，它让他们对那些甚至更安全、能让更多药物得以供应的东西视而不见。但他们看不到。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>那审批流程，FDA 那边，是不是这样的：有人摸索出了一个流程，然后你们复制这个流程？他们接受这是同一个流程吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>是的，你通常需要做一项可比性研究，来证明统计上的等效性。每一次我们都要证明机器人流程和人工流程在统计上等效，现在我们已经习惯这么做了。监管申报需要多一点数据，但这是很简单的事。所以每当有人说「因为 FDA 我们做不了」，那其实是一个借口。他们真正在告诉你的是：我们做不了，是因为我们不想做，因为我们通常的运作方式就是永远做同样的事情。有很多出于好意的人，所以我不是说 100% 的制药行业都是这样。但老实说，很多情况是为了规避风险而规避风险：你可能以为自己没有承担风险，但你其实忽略了大量患者得不到合适价格的药物，</p>
+<p>而这正是因为你的风险规避，我认为这是一种伤害。所以很多时候，制药公司的人跟我说：「哦，我们是为了患者。」「哦，弗雷德，我们都记住，我们是为了患者。」我很讨厌听到这种话，因为它听起来太虚伪了。所以我从来不说这种话。<span class="tag">【笑声】</span>……我们不是来赚钱的，我们这样做是为了……因为我们运营着这些设施，而且我们一直都是这么做的。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>我要稍微站在另一边说说。我并不一定不同意，但我觉得，如果你看这个过程中的任何一个个体：我是负责一项临床试验的人，也许是转化阶段。我其实不在乎你的机器人。我有 15 个病人之类的，要把它推过一期临床。我就用实验室里那些人做出来的东西，这对实验室里的那些人来说会很痛苦，不管要花多长时间，然后就结束了。我为什么要在乎？然后到了二期临床的人会说：「嗯，我们已经这样做了，我最不想考虑的就是该死的制造问题。我在二期。」然后三期也许是类似的论点，然后你就……</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>然后你到了商业化阶段。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>然后你会说：「哦，糟了，我们需要扩大规模，但我们已经在这个人工流程上验证了整整三次。我最不想做的，就是往机器里塞一个该死的机器人。」</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>嗯，问题在于，这基本上会把你带进死胡同，</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>嗯。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>对吧？因为现在你到了商业化阶段，你知道今天全球每年生产多少份 CAR-T 吗？每年不到两万剂。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>嗯。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>所以全球不到两万名患者能得到 CAR-T。它稀有到……法拉利一年生产大约一万三千辆。我热爱法拉利，因为我是意大利人，这很显然。所以你可以想象我们的供应链团队是从哪支车队招的人。当然。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>其实顺便说一句，我女儿在一个实验室，艾略特·劳森（Elliot Rousen），密歇根大学（University of Michigan），他也来自一级方程式。他做的是……</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>是的，是的，是的。我读博那几年就认识一级方程式的人。哦，超级酷，顺便说一句，超级酷的研究。是的。所以，法拉利一年生产大约一万三千辆车。所以现在，你在全球范围内拿到一辆法拉利的可能性，和你拿到……差不多一样。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>就像……</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>……拿到一份救命的疗法。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>而且它们的价格也差不多。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>是的。<span class="tag">【笑声】</span>我是说，法拉利甚至更贵，对吧？所以它们的价格差不多相当于一辆入门级法拉利，这么说吧。但是，你知道，法拉利本来就应该稀有。细胞疗法不应该稀有。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>嗯。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>对吧？这是错的。这是错的。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>那一台这样的机器，满负荷一年能生产多少？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>一台这样的机器一年能生产——取决于流程以及流程有多长，也就是我们能并行堆叠多少——两千到五千份。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>好的，那……</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>所以基本上，一台这样的机器就能达到全球产量的四分之一，如果你卖出 100 台，那你就……对吧？这是唯一能做到规模化的办法。所以，如果你想在一期、二期、三期临床上节省成本，我会说你其实已经需要这个了；但对于商业化来说，现在只有五分之一符合条件的患者能得到 CAR-T，这是不可接受的。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s11">
+<div class="body-sec-head"><h3>最小赌注、三人监一台、想拆掉的保守矛盾与行动号召</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>回到制药业的经济学：你们是在优化一个组合，对吧？你有一系列越来越危险的赌注，投入的钱越来越多，而这条链上没有人有动力去下一个大赌注。那你们怎么说服人们去下这个注？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>嗯，思路是：因为我们不改变流程，所以这是他们能下的最小的赌注。对吧？因为我们不是在说：「嘿，为了规模化，你得改变你的生物学，做一些对机器人更容易的事情。」我们做的是一样的。我们会通过组合不同的模块、通过学习算法、通过从你们科学家的示范中学习，做到极致，</p>
+<p>尽可能少地改变，理想情况下什么都不改。你们甚至可以告诉 FDA——因为这是事实——机器人是根据你们科学家的示范训练出来的，我们运行的就是已获批的流程。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>嗯。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>对吧？所以基本上就是这样。所以我们遇到的阻力，几乎从来不是对科学的质疑，因为科学已经有效，他们已经批准了，而且他们知道、他们能看到数据：我们能非常快地证明生物学上的等效性。阻力总是：「哦，我们的设施就是这么运营的，要建一个新设施需要两三年，然后再花一年去验证。我们一直是这么做事的，我们这个设施需要大约 500 个人。」而我会想：为什么？机器人在做所有的事情。而且人本来就不应该待在洁净室里。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>现实中，运行这套系统需要多少人？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>现实地说，最坏的情况是，你需要一个人在洁净室外面监控它——你不希望人在洁净室里。所以每台机器人每个班次一个人，24 小时全天候运行，三个班次，也就是每台机器人三个人。所以现在三个人就能监管一套机器人系统——一台能完成全球产量四分之一的机器人系统。这太疯狂了，这是现在需要几百到一千多人才能做的事情。当然，到目前为止，机器人还有一些部分我们没有自动化，比如实验室检测，那仍然需要人工。但对于我们已经自动化的部分，它就是高效得多，再去尝试继续做人工流程已经毫无意义。你只需要在一个新的设施里把这些机器人逐步投产，</p>
+<p>理想情况下是现有的设施，这样你就不用去建。所以你在一个新的空置设施里逐步投产机器人，这样你就不需要关掉正在做人工生产的旧设施，因为关掉一个旧设施会让你损失很多钱。所以你基本上让低效的人工流程继续运转，同时逐步提升机器人流程，直到它的产量超过人工流程，到那时再关掉人工流程，把它从头改造成机器人化。这样你就有了数量级更高的产量，而且效率高得多。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>汽车产线的升级也是这样做的。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>是的，没错。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>嗯。你们还有别的问题吗？我们……每期播客的结尾我们都喜欢问两个问题。第一个：如果你能一纸命令移除一个瓶颈——虽然我们已经谈了很多——你会移除哪个瓶颈？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>基本上，我想移除的瓶颈是……制药行业很多人——不是所有人——那种保守态度带来的矛盾。我们往往和其中好的那些合作。但他们需要和自己作斗争。所以，矛盾在于：一边是如此保守，一边又想真正有所作为，把疗法带给需要它们的人。</p>
+<p>这里存在一个矛盾。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>嗯。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>你不能一边极度保守、拒绝任何新事物或拖慢任何新事物的采用，一边还认为自己在做最好的事。这里没有人主张降低质量标准。这些标准要高得多，高得多。所以问题只是：你能不能看到一种新方法可能比老方法更好，而不是认定老方法就是最好的？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>我是说，但我要反驳一下我之前唱反调的观点。当我在赌一个新药时，除非你做的是仿制药之类的，否则你本质上总是在赌某种不同的、新的东西。几乎从定义上就是这样：一个新平台、一个新靶点之类的，你在做判断，而这归根结底取决于经济学。所以如果……我想……</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>但经济学在这方面是一个很好的变量。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>嗯。所以重点是，如果把这件事看作只是一个新平台，</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>嗯。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>对吧？那它就是你应该熟悉的那类赌注，你应该会下这种赌注。你应该这样去想，而不是「我不会去碰我按老办法做的任何事情」。它和一种新类型的疗法是一样的。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>嗯，甚至比这还要夸张，因为经济学我们已经证明了。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>嗯。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>我们有数据。我们在多份公开发布的数据以及保密数据中都证明了。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>……研究。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>所以这就像是：药是有效的。而且你知道经济学上非常划算。所以只是你不想改变你的老办法。但商业论证就摆在你面前，它有效的数据也摆在你面前。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>那如果我在早期就和你们合作，我说：「哦，这太棒了。一期临床。」然后一期临床做完了，我们开始……</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>嗯。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>……用一台这样的机器。然后比如说你在三期临床出现了不良反应之类的，不得不砍掉这个项目，那现在……</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>哦，但那其实是一个纯粹的治疗层面的问题，对吧？你的意思是，那是疗法在安全性或有效性上的问题。我们没法改善那个。那是你的生物学。但这里的思路是：如果你有相当标准的……比如，从机器人的角度看，所有细胞疗法在制造上都很相似。所以你有一条管线。如果你从一开始就和我们合作，或者哪怕晚一些，你也会积累很多经验。所以即便是你的其他细胞疗法，也都使用同样的机器人。所以你不会把这台机器绑定在某一种疗法上。这台机器只是一座更好的工厂，能制造你的任何药物。所以它实际上和治疗风险是脱钩的。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>但这个决定必须由最高管理层来做，因为任何负责某一个项目的人，想的都只是「我的项目」。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>我认为对最高管理层来说，做这些决定其实非常容易，因为最高管理层看得到经济效益和数据。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>嗯。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>问题在于，比如你在运营一个设施，你已经用同样的方式做了大约 20 年，那就是你做事的方式。我会说，除非最高管理层强制你去采用物理人工智能，否则你的默认状态会是：我想避免问题，我想继续做我知道有效的事情——即便你内心深处知道，如果你改变了，你就能制造多得多的药物，而且便宜得多。但我认为在某些情况下，他们一定是在对自己否认这一点。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>我们还喜欢问的另一个问题是行动号召：你希望人们从这期节目中带走的一件事是什么？我们已经聊了很多，但你们在招人吗？你刚才有力地论证了人们应该买这些机器。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>嗯，我认为制药行业有一个巨大的机会：一方面借助人工智能发现多得多的疗法（这不是我们活跃的领域），另一方面以更大的数量、更低的成本把它们制造出来。所以我觉得我们有这个机会，而且我觉得我们应该去执行。我觉得，如果这要花 20 年而不是三年，那是我们的责任。让它发生是我们的责任。但从技术和工艺上讲，我们是有选择的。我们有机会发现更多，而且我们确实能把它们做得更便宜、更快。我希望人们感到有责任，感到他们有发言权。这不是我们任何一个人能单独解决的事情。</p>
+<p>我还想说的另一件事是，这对机器人专家来说有点像梦想成真，因为这就是我们一直想要的世界：人形机器人给机械臂上料，外形像宇宙飞船的机器人在操作基因编辑的细胞，太美了。而且它增长得太快了。变化的速度简直疯狂。现在你每周都得关注最新动态，因为你不知道下周什么会成为可能。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>嗯。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>所以我认为，这是一个非常非常酷的领域，适合做一名机器人工程师。所以如果有人在考虑学什么，我绝对推荐机器人。现在我们是最酷的。当然我们也在招人，所以如果你想成为不制造武器的机器人工程师……如果你担心「对齐」问题，比如说机器人把我们都杀了——不是这些机器人。<span class="tag">【笑声】</span>这些机器人就是为了救人而设计的。用这些机器人去杀人会极其低效。<span class="tag">【笑声】</span></p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>嗯。</p>
+<p>太棒了。哇。非常感谢你，能看到这个设施真是太有意思了。非常感谢你的见解。我们非常期待看到这些事情如何发展。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>是的，很高兴你们喜欢看这些。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>很好。谢谢。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="fred"><div class="label"><span class="badge" title="弗雷德·帕里耶蒂（Fred Parietti）">弗雷德</span></div><div class="content">
+<p>谢谢你。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="host"><div class="label"><span class="badge" title="主持人（Latent Space）">主持</span></div><div class="content">
+<p>谢谢。</p>
+</div></div>
+</section>
+</main><footer class="note">字幕整理稿 · 仅供阅读参考</footer>
+</div>
+<button id="top" type="button" title="回到顶部">↑</button>
+<script id="data" type="application/json">{"channel": "Latent Space", "title": "如何为一位患者建造一座工厂｜弗雷德·帕里耶蒂（Fred Parietti），Multiply Labs", "url": "https://www.youtube.com/watch?v=Ra9R_egIXLQ", "videoId": "Ra9R_egIXLQ", "published_at": "2026-12-07", "duration": 5434, "caption_source": "yt-dlp-auto / auto-en-orig", "guests": ["弗雷德·帕里耶蒂（Fred Parietti）"], "speakers": [{"id": "host", "name": "主持人（Latent Space）", "role": "host", "short": "主持"}, {"id": "fred", "name": "弗雷德·帕里耶蒂（Fred Parietti）", "role": "guest", "short": "弗雷德"}], "intro": {"summary": "Latent Space 团队走进 Multiply Labs，采访联合创始人兼首席执行官弗雷德·帕里耶蒂（Fred Parietti）。他展示专为先进生物疗法制造打造的第四代机器人系统——不是实验室「数字科学家」，而是满足 FDA／GMP 的工厂级「物理人工智能」：电解抛光不锈钢洁净室、可互换模块跑完 CAR-T 等流程，并用轮式人形上下料。核心信条是「永不扰动生物学」与「人不该待在洁净室」；长尾灵巧任务靠视频示范学习，样本已从数百次降到约五到十次。谈话还覆盖一批一位患者的经济学（患者端约 40–50 万美元、全球年产不到约两万剂 CAR-T）、遥操作为何「很 2025」、欧洲／Almond 供应链、约 7500 万美元 B 轮，以及他为何拒绝药企独家、要把细胞疗法做成「Model Y」而非「房子」。", "points": ["制造与发现是两套机器人：发现阶段可不在乎污染；给人用药必须从第一天无菌，一个细菌即可毁掉整批，灭菌又会杀死好细胞。GMP 洁净室把人变成最大污染源，故需要工厂级专用机器人。", "座右铭「永不扰动生物学」：制造就绪工艺凝聚数年实验，换试剂／容器结果不可预测；他们把复杂度堆到工程侧，用示范学习复现科学家的 5%–10% 怪异手工长尾（如自适应挤袋排气泡）。", "示范学习跃进：遥操作信息丰富但贵且会扭曲动作、手套进不了洁净室；可穿戴视频最不打扰。样本需求从约一百至一千次降到一到十次（约五到十），六个月前还以为要一百到两百次。", "一批一位患者：CAR-T／自体细胞疗法、个性化疫苗与抗体；患者端约 40–50 万美元、制造约 10–30 万。全球年产不到约两万剂，一台机器满负荷年约两千到五千份（约全球四分之一），效率靠并行培养箱（每箱约 12–18 患者）而非缩短生物学时间。", "硬件地缘：集群内要高精专用臂，集群外用轮式人形；主张约 75% 专用／25% 通用。硬件在欧洲造；宇树因禁令难部署药厂，紧急换美国制造的 Almond Robotics。B 轮约 7500 万美元主投供应链与稀缺物理 AI 人才；英伟达是合作伙伴而非投资人。", "商业与伦理：按批次收费、不签药企独家，靠竞争把成本下降变成降价；与 UCSF／斯坦福发表节省数据。FDA 亲自动化，「因监管不能上机器人」多是借口；真正阻力是设施惯性。目标是两到三年而非十到二十年让先进疗法像约 5 万美元的 Model Y。"], "verdict": "值得看：关注细胞／基因治疗制造、物理人工智能与工业人形落地的人，会听到大量可核对的数字（示范次数、培养箱并行、CAR-T 价格与全球产量、机器年产能、融资与供应链约束）以及「永不扰动生物学」这条清晰产品哲学；可跳过：完全不关心生物制造或机器人硬件的听众（约 1 小时 30 分现场参观访谈）。", "audience": "生物制造与细胞治疗从业者、机器人／物理人工智能工程师与投资人、关注个性化医疗与药价的产品与政策读者，以及 Latent Space 常听的 AI 工程听众"}, "sections": [{"id": "s1", "title": "冷开场：视频示范为何压过遥操作", "start_sec": 0, "summary": "节目用弗雷德后文会展开的观点起势：大约去年，机器人从示范学习的主流还是遥操作，许多公司融巨资建「遥操作农场」，用摇杆或手柄操控旁边的机器人；它信息丰富（接触力、力矩、相机），但极其昂贵，难以拿到互联网规模数据。相比之下，视频信息量最少，却不打扰操作者、更容易规模化采集，因此最先进方案正转向从视频示范学习。另一大跃进是样本需求骤降：过去学会一项任务常要一百甚至一千次示范，现在降到一到十次；科学家戴上可穿戴摄像头照常做五遍，机器人就能复现同样动作。"}, {"id": "s2", "title": "走进 Multiply Labs：工厂级物理人工智能与 GMP 鸿沟", "start_sec": 89, "summary": "主持人到场参观后请弗雷德介绍业务。弗雷德自称 Multiply Labs 联合创始人兼首席执行官，公司专做先进生物疗法制造用机器人，而非药物发现或实验室实验：药物发现后必须无菌制造并满足 FDA 要求，需要与实验室完全不同的硬件，他称之为「面向工厂的物理人工智能」。市场空白在于：数百亿美元投入「数字科学家」自动化发现阶段，实验室不在乎交叉污染；一旦要给人用药，哪怕一个细菌也会繁殖，灭菌又会杀死好细胞，因此必须从第一天起无菌。工业流程受 FDA 强制与检查，即 GMP／良好生产规范，现场全是电解抛光不锈钢与密封洁净室。把人派进洁净室是最大污染源，导致良率低、成本极高、人员流失；制造阶段流程不能改动，软件必须从科学家示范学习，硬件也必须远强于实验室设备。"}, {"id": "s3", "title": "「永不扰动生物学」、轮式人形上下料与洁净室传递舱", "start_sec": 417, "summary": "主持人把制造端的严格一致性解读成优势：不必自动化一切，只要自动化一个固定问题。弗雷德同意：制造流程固定，通常只需自动化细胞治疗、基因治疗、抗体等领域最常用的十到二十台仪器；发现阶段仪器需求不可预见。Multiply 按批次收费，只承担可控工程风险。他拒绝「魔法盒子重写手工流程」：制造就绪工艺往往凝聚五年、十年或数万次实验；座右铭是「永不扰动生物学」，另一条是人不该待在洁净室。他们发现留下的人工步骤会变成产能／成本瓶颈或污染源，于是用轮式人形上下料。洁净室物流方面：从仓库到洁净室有两道门的传递舱，外门装料后释放汽化过氧化氢等气体灭菌，内侧由机器人取出；机器人可用酒精擦拭，人做不到。扛不住去污染的耗材预先灭菌袋装入，洁净室人形负责拆袋（debagging）并把料盒送进大机器人。主持人称这是他见过最有说服力的人形应用之一。"}, {"id": "s4", "title": "不要腿要轮子、五指手只服务长尾，以及「先部署后展示」", "start_sec": 980, "summary": "弗雷德明确反对给工业人形装腿：洁净室无楼梯，腿只会增加成本、复杂度和断电风险，轮式加升降轴即可；上料用夹爪，机内偶尔才需可自动更换的拟人关节手，甚至双臂并排。约 5%–10% 的任务是「从未见过、也不会再见」的怪异手工步骤，像米其林厨师为某一道菜的特殊动作，必须从示范学习；挤压袋子排气泡等无法前馈轨迹跟踪，需要视觉自适应。物理人工智能／模仿学习几乎全砸在这条长尾上，其余用手写确定性代码。网站提到阿斯利康等伙伴：最新一代系统约一周前启用，现场是最早观众之一，但多处伙伴场地已有部署却不能谈；与行业「先渲染后部署」相反，他们是「先部署后展示」。这是约第四代制造机器人；效果越好药企越保密，所以他们自建演示系统——学到的策略运动起来「像人」，视频因人工智能造假也不再可信。"}, {"id": "s5", "title": "端到端 CAR-T、并行培养箱、失败清理与自动去污染", "start_sec": 1396, "summary": "弗雷德用公开可知的一般流程走完 CAR-T：取患者血→离心→磁珠筛选 T 细胞→生物反应器加培养基→病毒载体导入嵌合抗原受体「传感器」→激活扩增→离心收获、冷冻、运医院解冻回输。两周内可有五六千个任务，一个细菌即可毁掉整批。患者端价格约 40–50 万美元，制造成本约 10–30 万美元。效率靠并行：系统可并行约一百个流程；培养箱是瓶颈，每个约 12–18 个生物反应器／患者，10 个培养箱约 120 人并行。失败模式上，FDA 合规多为封闭流程，单瓶破裂不应串扰其他批次；相机减影可检漏，失败批次经进出料模块送出。大泄漏目前仍可能需穿防护服的人进场；他们开发明年或可上线的气体自清洁——抽吸后用灭菌气体在机内停留约两小时。硬件追求约 99.9999% 可靠性，污染须是上报例外。"}, {"id": "s6", "title": "一批一位患者：个性化、小批量与「扔一百万剂」风险", "start_sec": 2302, "summary": "适用场景包括基因改造自体细胞疗法、个性化癌症疫苗／mRNA、以及人工智能发现的个性化抗体——起点都是「一位患者一种药」。化疗像地毯式轰炸，抗体／细胞疗法像精修剪草的园丁，但园丁很贵。生物技术「小批量」指少于约一千剂，仍值得上这些机器人；阿司匹林一批约五百万片、或巨型生物反应器摊掉人工的新冠 mRNA 疫苗则通常不需要。但超大批量手工制造一旦污染就要扔掉约一百万剂，损失数百万美元，此时机器人的价值在于降污染而非单纯降人工。两类案例：前沿个性化医学，以及厌倦低良率的传统生物制药。"}, {"id": "s7", "title": "遥操作「很 2025」：可穿戴视频与一到十次示范", "start_sec": 2544, "summary": "弗雷德称没有最新物理人工智能就无法复现手工工艺。遥操作农场信息丰富却昂贵，还会「污染」示范：科学家用摇杆／传感手套做的动作与真做不同，手套也进不了洁净室；特斯拉擎天柱剪辑失误曾暴露遥操作。视频——尤其胸戴或眼镜可穿戴——最不打扰、最纯粹，虽信息量最少却成为前沿；固定相机仍像「表演」。示范需求从约一百至一千次降到一到十次（合理约五到十），已有刷新基准的预印本／概念验证，六个月前还以为要一百到两百次。对珍稀患者细胞，说服科学家「戴摄像头照常做五遍」远比收集一千次或遥操作可行。"}, {"id": "s8", "title": "75／25 专用与通用、欧洲供应链与 Almond 替代宇树", "start_sec": 2909, "summary": "集群内机械臂已近「最终形态」，可加到六七条；双手任务可并排滑臂。集群外用较低精度的轮式人形做上下料，他主张工业大约 75% 专用、25% 通用。美国近三十年外包硬件，垂直整合工厂要数十亿美元与数年，他们采用欧洲分布式制造（意大利北部、瑞士、德国、丹麦、荷兰）；中国制造面临进出口地缘禁令，日韩台另有风险。一个月前收到的宇树人形仍作研发，但无法部署进药厂且基本被禁；紧急换成美国制造的 Almond Robotics（伯克利种子轮），九天可交付，他愿付最多约宇树（约 3 万美元）的两三倍（约 5–7.5 万），不要花哨软件与「对话界面」。一台大机器人需五到十台人形上下料，短期要几百台，美国／欧洲目前只能供个位数，Almond 也尚难接 200 台大单。"}, {"id": "s9", "title": "硅谷被软件惯坏：F1 供应链、7500 万美元 B 轮与创业时机", "start_sec": 3407, "summary": "弗雷德批评硅谷投资人把机器人当「打了激素的软件」，几乎没人见过真硬件；他们供应链团队 100% 来自一级方程式，成本帽与全球周末交付的经验在硅谷为零。「设计一台就能轻松造一万台」对硬件人是亵渎。美国建厂培训要数十亿、三到八年（特斯拉约 12 年）；制造会靠机器人回流美国，但机器人本身可能仍需海外「台积电」。公司刚完成约 7500 万美元 B 轮，英伟达是密切合作伙伴而非投资人；资金用于供应链冗余（产能已较去年提升三到五倍，明年再想两到三倍）以及争夺每年仅数十名顶尖物理人工智能博士。九年前创办「太早」，唯一办法是领先并活得够久。新冠让制药制造成为国家优先事项；联合创始人艾丽西亚（制药背景，现为教授）让他意识到药物并非「像芯片一样已自动化」，个性化医疗在 2016–2017 年仍有争议。时机在 2020–2021 才「变对」；示范学习从两三年前不可做到去年约 500 次、今年五到十次。"}, {"id": "s10", "title": "救人的机器人、药价与行业惯性：两三年还是二十年", "start_sec": 4044, "summary": "弗雷德要造「最好、且做好事」的机器人：军用市场更小，摧毁容易、创造生命最难；他们是「单一用途」。从不与药企独家合作，以免技术被用来抬价；竞争才能把成本下降传导为降价。他们不是药企，只能让现有药更高效更多；若多家成本已低仍不降价即卡特尔。与 UCSF、斯坦福发表节省数据。类比特斯拉：细胞疗法应像约 5 万美元的 Model Y，而非约 50 万美元的房子。逻辑上看到效率／质量／零污染后应「明天 100% 机器人化」，行业却说要十到二十年；他要两到三年。FDA 历来偏数据、喜欢只读日志与全轨迹，「因 FDA 不能自动化」是谎言。阻力是「以前这样做→已批准→才安全」的传统。全球 CAR-T 年产不到约两万剂，稀有如法拉利年产约一万三千辆；一台机器满负荷年约两千到五千份（约全球四分之一）；仅约五分之一符合条件患者能拿到 CAR-T。"}, {"id": "s11", "title": "最小赌注、三人监一台、想拆掉的保守矛盾与行动号召", "start_sec": 4833, "summary": "因为不改生物学工艺，引入机器人是药企能下的最小赌注，甚至可向 FDA 说明机器人按科学家示范跑已批准流程。科学阻力少，设施惯性多。现实人力：洁净室外每班一人，三班即每机器人三人，可监管约全球四分之一产能。升级路径类似汽车产线：新设施爬坡机器人，产量超过后再改造人工线。若能一纸移除瓶颈，他会移除「极度保守却自称最利患者」的矛盾。经济性与等效性已有公开与保密数据；机器与单一疗法解耦。行动号召：用人工智能发现更多疗法并以更大产量、更低成本制造，是摆在眼前的选择；若变成二十年而非三年，责任在「我们」。他推荐学机器人并招人——这些机器人设计来救人。双方致谢结束。"}], "paragraphs": [{"start_sec": 0, "type": "text", "speaker_id": "fred", "section_id": "s1", "zh": "大概在去年，训练机器人通过示范去复现或学会一项任务，主流的做法还是遥操作。当时有很多公司融了很多钱，去建所谓的「遥操作农场」：一群人拿着摇杆或手柄，远程操控旁边的机器人去操作物体。首先，这种方式极其昂贵。可以说，靠这么贵的方式，很难拿到互联网规模的数据。"}, {"start_sec": 34, "type": "text", "speaker_id": "fred", "section_id": "s1", "zh": "这曾经是一个很大的技术限制。遥操作的信息量非常丰富：你能拿到接触数据、力矩数据，还有摄像头画面。而从视频数据里，你能得到的信息量几乎是最少的。但因为视频不会打扰到人，而且采集视频比遥操作更容易规模化，所以现在我会说，所有最先进的机器人方案，都在专注于从视频示范中学习。【音乐】"}, {"start_sec": 59, "type": "text", "speaker_id": "fred", "section_id": "s1", "zh": "【音乐】还有一次新的跃进，让视频变得如此有吸引力。以前，学会一项任务可能需要一百次、有时甚至一千次示范。现在我们已经降到了，我想说，一到十次。于是这件事变得可行：你不用再去对科学家说「给我一千个样本」了；我给你这个摄像头，【音乐】你戴上就行。"}, {"start_sec": 82, "type": "text", "speaker_id": "fred", "section_id": "s1", "zh": "你照常把自己本来就要做的事做上五遍，机器人就能做同样的事了。"}, {"start_sec": 89, "type": "text", "speaker_id": "host", "section_id": "s2", "zh": "弗雷德，谢谢你邀请我们来看你们这些很棒的设备。我想，即便是生物领域的人，对生物自动化和制造流程的这一环也常常不太熟悉——很多人即便在做药物发现，也不了解制造。所以能不能先跟我们讲讲：我们眼前看到的是什么？Multiply 的商业逻辑是什么？你们为什么要造这台了不起的机器？"}, {"start_sec": 115, "type": "text", "speaker_id": "fred", "section_id": "s2", "zh": "太好了，谢谢。首先非常感谢你们来，欢迎你们。很高兴向你们展示我们下一代的机器人系统。我是弗雷德（Fred），Multiply Labs 的联合创始人兼首席执行官。在 Multiply Labs，我们开发的是专门用于先进生物疗法制造的机器人系统。"}, {"start_sec": 137, "type": "text", "speaker_id": "fred", "section_id": "s2", "zh": "你们看到的显然是一台机器人，希望也能一眼看出它在做生命科学相关的事情，但它不是在做药物发现，也不是在做实验室实验。这是药物被发现之后的阶段：需要把它制造出来，并交给患者，所以它必须是无菌的。"}, {"start_sec": 158, "type": "text", "speaker_id": "fred", "section_id": "s2", "zh": "它还必须满足美国食品药品监督管理局（FDA）的法规要求。要完成这一环——不幸常常被忽视的一环——你需要的机器人，和实验室里用的完全不同。所以你们在这里看到的，与其说是实验室自动化，不如说是我们所说的「面向工厂的物理人工智能」（physical AI for the factory）。我们相信，像这样的机器人，未来基本上会承担所有下一代疗法的制造，因为它们更快、成本更低，而且更无菌。"}, {"start_sec": 194, "type": "text", "speaker_id": "host", "section_id": "s2", "zh": "市面上已经有很多机器人，甚至有一些也用于制药。你们当时为什么看到了这个市场空白？"}, {"start_sec": 203, "type": "text", "speaker_id": "fred", "section_id": "s2", "zh": "我们看到，市场基本上都集中在自动化药物生命周期的前半段。前半段是做实验、尝试很多东西，但你不在乎无菌，因为那些东西永远不会用到人或动物身上。其实动物用药的制造标准和人用的是一样的，并不存在另一套动物药品标准。简单说，在实验室里做一件事，你只是想知道它在测试细胞上是否可能有效，然后就把所有东西扔掉，所以你不在乎交叉污染。"}, {"start_sec": 240, "type": "text", "speaker_id": "fred", "section_id": "s2", "zh": "你也不在乎里面混进了几个错误的细胞。你要找的只是它有没有效的迹象。人们已经投入了巨资——数百亿美元——去打造所谓的「数字科学家」：本质上就是一套能跑实验、获取数据，再把数据交给模型、由模型提出新药建议的机器人系统。"}, {"start_sec": 264, "type": "text", "speaker_id": "fred", "section_id": "s2", "zh": "问题在于，一旦那边有了好结果，如果它真的有效，你就必须为人类把它制造出来。你不能用实验室机器人去制造给人用的药，因为一旦开始制造受监管的药物，哪怕只有一个错误的细胞——比如说只有一个错误的细菌——那个细菌也会繁殖。"}, {"start_sec": 284, "type": "text", "speaker_id": "fred", "section_id": "s2", "zh": "几天之后，整批东西都会被污染。你又没法把它灭菌，因为灭菌会把好细胞和坏细胞一起杀死。"}, {"start_sec": 293, "type": "text", "speaker_id": "fred", "section_id": "s2", "zh": "所以，要得到一套真正能产出可输注给患者的药物的流程，唯一的办法就是从第一天起就保持无菌。而实验室流程做不到这一点。"}, {"start_sec": 306, "type": "text", "speaker_id": "fred", "section_id": "s2", "zh": "工业流程是 FDA 强制要求无菌的，事实上还会受到 FDA 的检查。这就是所谓的 GMP 合规，也就是良好生产规范（Good Manufacturing Practices）。所以你们在这里看到的，全都是电解抛光的不锈钢，整个是一个密封的洁净室，到处都是过滤器。对实验室来说，这完全是过度配置。"}, {"start_sec": 328, "type": "text", "speaker_id": "fred", "section_id": "s2", "zh": "你没法把这套东西用在实验室里，老实说完全是过度配置。但从制造的角度看，这是强制要求。这也是制造成本暴涨的原因：你得把人送进洁净室。可人恰恰是最大的污染风险。"}, {"start_sec": 345, "type": "text", "speaker_id": "fred", "section_id": "s2", "zh": "于是你把对细胞最大的威胁——人——送进了洁净室，送到细胞旁边，因为这是唯一能把这些细胞做出来的办法。结果就是：良率低、成本极高、人员流动极大，因为没人想干这份工作。没人想在洁净室里干活，那是一份很糟糕的工作：不能喝咖啡，不能上厕所，没有自然光。这真的是一份「该交给机器人的工作」。出于所有这些原因，你需要专门的机器人来做这件事。"}, {"start_sec": 371, "type": "text", "speaker_id": "fred", "section_id": "s2", "zh": "显然，在发现阶段，你可以自由地对系统和流程做些小改动，因为你可以选择对自己更方便的做法。可一旦要制造它，你什么都不能改。哪怕只是换掉流程里的一种试剂、改掉一个任务，那就是一个需要重新审批的新流程。顺便说一句，细胞多半还会死掉，因为生物学就是这样对你的，它非常像「黑魔法」。所以，制造阶段不只是硬件必须好得多，软件也必须真正从科学家那里通过示范来学习；你什么都不能改，否则就会遇到监管或质量问题。"}, {"start_sec": 417, "type": "text", "speaker_id": "host", "section_id": "s3", "zh": "好，我想把这个问题反过来看，因为听起来你描述的东西，对机器人自动化来说其实是加分项，而不是减分项。我们之前请过好几位做机器人自动化相关工作的嘉宾。其中一个反复出现的主题，就是某种「二八定律」：科学自动化里有很多东西其实很容易自动化，但存在一条长尾。我倾向于把科学自动化看成几乎是一个自动驾驶问题：做出一个「勉强能用」的东西很容易，但真正走到完全自动化，就要解决一条非常长的尾巴。可你刚才说，你们有一个严格的标准，要求每一次都完全一致，这其实几乎是一个加分项——你不需要自动化所有问题，只需要自动化一个特定的问题。"}, {"start_sec": 462, "type": "text", "speaker_id": "fred", "section_id": "s3", "zh": "对，完全正确。当人们进入制造阶段，流程就是固定的。这意味着我们不需要自动化一万台仪器。我们通常只自动化某个领域——比如细胞治疗、基因治疗、抗体——里最常用的十到二十台仪器。这不是一个无限的自动化空间。而在药物发现里，你永远不知道当天需要哪台仪器。你永远不知道。"}, {"start_sec": 490, "type": "text", "speaker_id": "host", "section_id": "s3", "zh": "对。"}, {"start_sec": 491, "type": "text", "speaker_id": "fred", "section_id": "s3", "zh": "对吧？你也不知道那台仪器最后会带来一个新药，还是只是一次失败的测试。但自动化一台新仪器的成本永远很高。所以我会说，在制造阶段，自动化一台仪器的成本完全可以由规模来证明：一旦你把一台仪器自动化了，你再教机器人去使用它，它会被用于几万、几十万剂药物。这完全能证明那笔工程投入是值得的。而在发现阶段——我们自己不做发现，但我个人认为——在发现领域，要有一个成立的商业模式，你通常必须拥有那个药物。如果你只是在发现阶段把自动化当服务来卖，你基本上就被排除在价值创造之外了：如果那个药碰巧有效，你没法从中赚钱，因为你一开始只收了一笔固定费用。而从我们的角度看，如果一个药在市场上成功了，我们的商业模式是按批次收费的。所以机器人被用得越多，我们就越能分享这种药物的价值。因为我们的成本也会随着使用量增加。所以我们不需要成为一家制药公司，商业模式也能成立。而如果你卖的是「药物发现即服务」，有人让你去自动化一万台仪器，这对你来说超级昂贵。"}, {"start_sec": 579, "type": "text", "speaker_id": "fred", "section_id": "s3", "zh": "而且他们从中发现了一个药还是十个药，你都不再关心了，因为除非你本身就是制药公司，否则你分享不到那份价值。所以你拥有自己的机器人所发现的一切。但如果你成了制药公司，你就得为临床试验买单。所以 Anthropic 可以这么做，因为对他们来说钱是无限的。但对一家初创公司来说，同时承担自动化的技术风险和监管审批的风险，要难得多。所以作为战略，我们只承担技术工程风险——那是我们作为工程师能够很好掌控的。"}, {"start_sec": 617, "type": "text", "speaker_id": "host", "section_id": "s3", "zh": "所以你们是在自动化这个制造流程。可我为什么需要这么复杂的东西？我为什么不直接拿实验室里那些人做出来的东西，重新配置成一个很容易自动化的版本？"}, {"start_sec": 634, "type": "text", "speaker_id": "fred", "section_id": "s3", "zh": "生物学家和工程师是非常不同的，而我们几乎全都是工程师。我们团队里也有生物学家，但我们必须非常谦逊。看一个生物学流程时，很容易说：「天哪，这太乱了，太依赖手工了。我可以做出一台仪器，把我认为重要的所有步骤都做得更紧凑、更精简。」于是我可以造一个「魔法盒子」，把所有步骤都做得比你的手工流程更好。问题是，生物学不是这样运作的。在生物学里，当一个流程已经准备好进入制造时，科学家通常已经在上面工作了五年、十年；即便你在发现阶段用了机器人，它也需要几万次实验，因为没有人真正了解生物学。"}, {"start_sec": 687, "type": "text", "speaker_id": "fred", "section_id": "s3", "zh": "没有人知道，把一种试剂换成另一种会发生什么。如果你把细胞从袋子里移到烧瓶里，其他什么都不改，也没有人能告诉你会发生什么。"}, {"start_sec": 698, "type": "text", "speaker_id": "fred", "section_id": "s3", "zh": "所以，生物学基本上是「黑魔法」。如果我——我是一名机械工程师——走进房间，对生物学家说：「各位，我看了你们的流程，我有一台机器能做得更好」，我绝对会被赶出房间，因为他们会说：「弗雷德，你根本不明白你做了什么。」"}, {"start_sec": 718, "type": "text", "speaker_id": "host", "section_id": "s3", "zh": "我们最近和伊恩·奎格利（Ian Quigley）聊过，他谈到了实验室里的「手感」。在做实验的人当中有一个很有名的概念：你改变移液的角度，就可能——没人说得准——改变实验的结果，因为它会影响试剂的用量；如果那一步恰好是限速环节，你就彻底改变了你在做的事情。"}, {"start_sec": 745, "type": "text", "speaker_id": "fred", "section_id": "s3", "zh": "完全正确，完全正确。所以我们的思路是：我们会不惜一切代价，把复杂性和风险转移到工程这一侧。因为我可能需要设计一个复杂而灵活的东西，比如能从示范中学习的不锈钢机器人——但这仍然比去折腾生物学要容易。所以我们的座右铭是：永远不要扰动生物学（never mess with biology）。"}, {"start_sec": 770, "type": "text", "speaker_id": "host", "section_id": "s3", "zh": "那你们的模式里，是不是也包括「永远不要让人待在洁净室里」、不要有「人在回路中」？"}, {"start_sec": 776, "type": "text", "speaker_id": "fred", "section_id": "s3", "zh": "哦，是的。另一条原则就是：人不应该待在洁净室里。"}, {"start_sec": 779, "type": "text", "speaker_id": "host", "section_id": "s3", "zh": "好的。所以【笑声】它是完全百分之百自动化的。那我想知道的是：你们能保证吗？客户带来的每一个流程，你们都能完全自动化，而且不会留下瓶颈？"}, {"start_sec": 794, "type": "text", "speaker_id": "fred", "section_id": "s3", "zh": "嗯，我想说，我们一开始并不是这样想的，这是我们逐渐发现的。起初，有些合作方要求我们自动化整个端到端流程；另一些合作方则说：「好吧，这是流程里效率最低的部分，只自动化这一段就行。」"}, {"start_sec": 809, "type": "text", "speaker_id": "fred", "section_id": "s3", "zh": "然后我们发现，凡是留给人工去做的部分，要么成了产能瓶颈，要么成了成本瓶颈，更糟的是，成了污染的主要来源。典型的例子是：这些机器人通常能完成整个端到端流程，但它们没法给自己上料和下料。"}, {"start_sec": 829, "type": "text", "speaker_id": "fred", "section_id": "s3", "zh": "所以现在我们开始用轮式人形机器人给它们上料和下料，因为我们发现，剩下的唯一污染来源就是上料和下料。我们逐渐发现，只要存在人工步骤，它就会成为大多数问题的源头。"}, {"start_sec": 845, "type": "text", "speaker_id": "host", "section_id": "s3", "zh": "那你们……我有点不太能理解人形机器人的逻辑，因为它碰到的东西，在某个环节，比如从装卸区的托盘上卸下来时，总有人经手过吧？"}, {"start_sec": 861, "type": "text", "speaker_id": "fred", "section_id": "s3", "zh": "嗯，你可以在装卸区放人形机器人，但它们不能进入洁净室。"}, {"start_sec": 865, "type": "text", "speaker_id": "host", "section_id": "s3", "zh": "对，对。不，我的意思是——"}, {"start_sec": 867, "type": "text", "speaker_id": "fred", "section_id": "s3", "zh": "洁净室里的人形机器人。"}, {"start_sec": 867, "type": "text", "speaker_id": "host", "section_id": "s3", "zh": "那它是怎么……如果是洁净室，进去的东西就必须是无菌的。"}, {"start_sec": 872, "type": "text", "speaker_id": "fred", "section_id": "s3", "zh": "嗯。"}, {"start_sec": 873, "type": "text", "speaker_id": "host", "section_id": "s3", "zh": "可它在洁净室外面并不是无菌的。它从装卸区下来、被人经手，然后到某个环节人形机器人介入，那你们怎么确保它是无菌的？"}, {"start_sec": 886, "type": "text", "speaker_id": "fred", "section_id": "s3", "zh": "幸运的是，这方面有标准技术。失败的模式往往是：洁净室里面又有一个人。你把进去的东西灭了菌，然后一个会呼吸的人碰了它，好，又回到原点。但思路是：从仓库到洁净室之间，应该有一个所谓的「去污染室」。"}, {"start_sec": 905, "type": "text", "speaker_id": "fred", "section_id": "s3", "zh": "它基本上是一个有两道门的传递舱。你打开外门，从「脏区」把东西放进去，"}, {"start_sec": 909, "type": "text", "speaker_id": "host", "section_id": "s3", "zh": "嗯。"}, {"start_sec": 910, "type": "text", "speaker_id": "fred", "section_id": "s3", "zh": "关上外门，释放某种气体，比如汽化过氧化氢。可以用的气体有很多种。"}, {"start_sec": 917, "type": "text", "speaker_id": "host", "section_id": "s3", "zh": "这就是你在科幻电影里看到的那种……"}, {"start_sec": 920, "type": "text", "speaker_id": "fred", "section_id": "s3", "zh": "对，没错。不过你看到的是对非人的东西这么做——对人其实也能这么做。是的，是的。所以是对这些物品……"}, {"start_sec": 927, "type": "text", "speaker_id": "host", "section_id": "s3", "zh": "然后洁净室里面的某个人或某个机器人，在去污染之后过来把它取出来。"}, {"start_sec": 932, "type": "text", "speaker_id": "fred", "section_id": "s3", "zh": "然后内侧的门打开。理想情况下是这样；现在里面还有人，这本身就是一个矛盾。"}, {"start_sec": 937, "type": "text", "speaker_id": "host", "section_id": "s3", "zh": "嗯。"}, {"start_sec": 937, "type": "text", "speaker_id": "fred", "section_id": "s3", "zh": "理想的情况是里面都是机器人。而且里面的机器人其实不需要「扛过」去污染循环。你可以直接用酒精擦拭它们，这已经比你对人能做的要多了。"}, {"start_sec": 950, "type": "text", "speaker_id": "host", "section_id": "s3", "zh": "对。"}, {"start_sec": 950, "type": "text", "speaker_id": "fred", "section_id": "s3", "zh": "对，你总不能拿酒精去擦人吧？到了那一步，还有人形机器人的「拆袋」环节——叫 debagging。有些耗材扛不住去污染，所以它们需要装在预先灭菌的袋子里进来。然后洁净室里的人形机器人会把袋子打开，把料盒放进那些更大的机器人里。"}, {"start_sec": 974, "type": "text", "speaker_id": "host", "section_id": "s3", "zh": "这是我见过的最酷、最有说服力的人形机器人应用场景之一。"}, {"start_sec": 980, "type": "text", "speaker_id": "fred", "section_id": "s4", "zh": "哦，顺便说一句，没有腿。"}, {"start_sec": 981, "type": "text", "speaker_id": "host", "section_id": "s4", "zh": "嗯。"}, {"start_sec": 982, "type": "text", "speaker_id": "fred", "section_id": "s4", "zh": "我反对给人形机器人装人腿，因为腿是成本、复杂度和风险的巨大来源。断电了怎么办？出任何故障怎么办？所以是轮式人形机器人。"}, {"start_sec": 993, "type": "text", "speaker_id": "host", "section_id": "s4", "zh": "嗯，好的。"}, {"start_sec": 994, "type": "text", "speaker_id": "fred", "section_id": "s4", "zh": "我需要的是轮子。你只需要在平地上移动。而且洁净室里也没有楼梯。开什么玩笑？在一个正常的工厂里，如果你看到楼梯，那一定是有人犯了很大的错误。所以在工业任务里，腿几乎是没用的——而工业任务据说正是人形机器人最好的应用场景。我确实需要两条手臂，因为要适应各种不同的料盒之类的东西，你需要双手操作。我不认为你真的需要有完整手指的手。我们用的是夹爪，到目前为止够用了。不过这不是指里面这些东西：在这台机器里面，有时我们确实需要有完整手指的手，好让机器人能更换末端执行器。但用于上料和下料，那就很简单了。你还需要一个 Z 轴，也就是升降机构、伸缩关节，把手臂定位到合适的高度。但这也很简单。"}, {"start_sec": 1047, "type": "text", "speaker_id": "host", "section_id": "s4", "zh": "为什么需要五指手？"}, {"start_sec": 1050, "type": "text", "speaker_id": "fred", "section_id": "s4", "zh": "只有在需要的时候才用五指手——科学家有时会做一些很疯狂的操作，比如处理袋子、软管，把什么东西卡进去。我会说，在任何一个生物制造流程里，有 5% 到 10% 的任务对我们来说是全新的。我们从来没见过，而且在别的流程里也不会再见到。它非常奇怪，而且非常依赖手工。这有点像看一位米其林星级厨师在厨房里做菜：他做的事情可能 90% 都是标准的，但只有为了这一道特定的菜，他会做一些很奇怪的动作。而因为「永远不要扰动生物学」，我们只能学会它。"}, {"start_sec": 1091, "type": "text", "speaker_id": "host", "section_id": "s4", "zh": "嗯。"}, {"start_sec": 1092, "type": "text", "speaker_id": "fred", "section_id": "s4", "zh": "所以只要可能，我们都尽量用标准的末端执行器，它们更可靠、更简单。但在极端情况下，你可能需要一只完全拟人的关节手。更极端的情况下，你需要两只。所以我们其实可以把两条这样的手臂并排放在一起，并分别为它们自动更换一只完全拟人的关节手。"}, {"start_sec": 1113, "type": "text", "speaker_id": "fred", "section_id": "s4", "zh": "这就是【笑声】最极端的情况。基本上我们会尽一切可能不去走到那一步，但有时候我们不得不这么做。"}, {"start_sec": 1122, "type": "text", "speaker_id": "host", "section_id": "s4", "zh": "对。我在想象医院里配输液之类的场景，他们经常把东西装进袋子里，然后揉一揉、挤一挤，这是不是……"}, {"start_sec": 1132, "type": "text", "speaker_id": "fred", "section_id": "s4", "zh": "「挤压」这个动作非常难。如果你只是需要一个袋子、往袋子里加一些体积，我们可以用标准的末端执行器来做：抓起注射器，接到袋子上，推动注射器，注入比如说 1 毫升，然后按设定的轨迹摇晃。"}, {"start_sec": 1151, "type": "text", "speaker_id": "fred", "section_id": "s4", "zh": "这些用标准末端执行器都能做到。但是，如果你需要挤压袋子，或者把袋子里可能存在的气泡挤出去呢？这显然不能用前馈式的轨迹跟踪来完成。气泡可能有、也可能没有，而且每次形状都不一样。所以你需要以自适应的方式去挤袋子，同时不能把它弄破，通常要依靠视觉反馈。所以，问题就在这里。"}, {"start_sec": 1179, "type": "text", "speaker_id": "host", "section_id": "s4", "zh": "所以看起来，你们做的机器学习工作里，有相当大比例是专门针对这些长尾问题的。"}, {"start_sec": 1187, "type": "text", "speaker_id": "fred", "section_id": "s4", "zh": "哦，是的，是的。当我们需要用到物理人工智能、模仿学习之类的东西时，总是为了那些任务，因为其他所有事情我们都可以手写代码来完成。它是确定性的，而且有效。为什么不用呢？我们当然会用。但这条长尾——那 5% 到 10% 非常奇怪的任务——唯一能规模化的办法就是从示范中学习。然后你还需要能支撑哪怕最极端、最复杂的灵巧手工任务的硬件。"}, {"start_sec": 1216, "type": "text", "speaker_id": "host", "section_id": "s4", "zh": "你们网站上说阿斯利康（AstraZeneca）是你们的客户或合作伙伴。我知道你们有这些东西——某个版本，可能每个都略有不同——的某种版本已经在生产中制造东西了。你们大概不能讲太多，但我们现在聊到的这些东西里，哪些已经部署在真实的实验室或真实的工厂里，哪些还在路线图上？"}, {"start_sec": 1242, "type": "text", "speaker_id": "fred", "section_id": "s4", "zh": "是的，是的。我们是一家有点特别的公司，因为这台——这是我们最新一代的机器人系统，大约一周前才启用，所以你们是最早看到它的一批人。"}, {"start_sec": 1253, "type": "text", "speaker_id": "fred", "section_id": "s4", "zh": "但这并不是我们第一次部署这套新一代技术。在我们合作方的场地里，已经有多个这样的部署，可惜我们不能谈论。所以我们非常期待终于能有自己的产品，可以拿出来展示。"}, {"start_sec": 1273, "type": "text", "speaker_id": "fred", "section_id": "s4", "zh": "这和机器人行业的惯例很不一样：大家通常在部署之前很久，就开始谈论机器人、展示渲染图。而在我们这里，反而是先部署、后展示，中间有一段滞后。"}, {"start_sec": 1288, "type": "text", "speaker_id": "fred", "section_id": "s4", "zh": "而且我认为这已经是我们第四代用于生物疗法制造的机器人了。所以你们在这里看到的几乎所有东西，都已经在之前的部署中经过测试和改进。我们还有上一代的机器人，有些仍在部署中，有些曾经部署过，我们从中学到了能学到的一切，然后基本上把它们收回来，再部署新一代。简单说，是的，这套系统经过了广泛测试，但不幸的是——"}, {"start_sec": 1320, "type": "text", "speaker_id": "host", "section_id": "s4", "zh": "嗯。"}, {"start_sec": 1320, "type": "text", "speaker_id": "fred", "section_id": "s4", "zh": "制药公司从来不……效果越好，你就越不能谈论它，因为他们会想：「天哪，这真管用」，于是想保密，不让竞争对手知道。所以，是的，有点让人沮丧。"}, {"start_sec": 1334, "type": "text", "speaker_id": "host", "section_id": "s4", "zh": "你之前跟我说过，这就是你们建造这套演示系统的原因，因为没人允许你展示你的设备。"}, {"start_sec": 1342, "type": "text", "speaker_id": "fred", "section_id": "s4", "zh": "没错，而且当我告诉别人它能做什么时，没人相信我。但他们来到这里，我们展示给他们看：有人形机器人在给它上料和下料；有机械臂在执行它们那些奇特的模仿学习策略。当它按学到的策略运动时，你会看到：哦，它不再像机器人那样动了，它像人一样在动。直觉上，它仿佛活了过来，然后停下来，又继续像机器人一样动作。所以当人们看到这一幕，看到周围的这些——它现在就在背景里运行着。"}, {"start_sec": 1377, "type": "text", "speaker_id": "host", "section_id": "s4", "zh": "我们大概在某个时候也看到过。"}, {"start_sec": 1379, "type": "text", "speaker_id": "fred", "section_id": "s4", "zh": "对，然后他们就信了。但在亲眼看到之前，无论说多少话，都没法让他们相信。视频也不行。人们不再相信视频了，因为有人工智能。所以这是最好的办法，但我们没法在合作方的场地里这么做。"}, {"start_sec": 1396, "type": "text", "speaker_id": "host", "section_id": "s5", "zh": "那这台设备——它相当大，有很多不同的装置和组件——现在已经能从头到尾跑完一个流程了吗？比如说，现在跑的是什么流程？你能讲讲吗？"}, {"start_sec": 1409, "type": "text", "speaker_id": "fred", "section_id": "s5", "zh": "可以，可以。我可以说是从一般意义上讲。我不能透露任何具体流程的细节，但生物制造流程的一般情况是广为人知、公开发表过的。"}, {"start_sec": 1420, "type": "text", "speaker_id": "host", "section_id": "s5", "zh": "但这台机器能端到端地做一件事，比如【笑声】它能制造多肽吗？"}, {"start_sec": 1425, "type": "text", "speaker_id": "fred", "section_id": "s5", "zh": "可以，可以。多肽其实非常简单。我会说，这类机器人可以用来做多肽，那会比我接下来要描述的东西简单得多——我要讲的是 CAR-T。它也可以用于病毒载体，也可以用于抗体。那么以 CAR-T 为例，基本上你是从患者的一袋血液开始的。"}, {"start_sec": 1451, "type": "text", "speaker_id": "host", "section_id": "s5", "zh": "为了给听众一点背景：CAR-T 是……CAR 是什么来着？嵌合抗原……"}, {"start_sec": 1459, "type": "text", "speaker_id": "fred", "section_id": "s5", "zh": "受体（receptor）。"}, {"start_sec": 1459, "type": "text", "speaker_id": "host", "section_id": "s5", "zh": "受体，然后 T 是 T 细胞，对吧？它的意思是：「嵌合」意味着你加入了一些本来不属于 T 细胞、不是 T 细胞天然具有的生物学部分，然后用它去结合一种非常特定的蛋白质。它们极其特异，所以能让 T 细胞通常只攻击你的癌症——也许还有别的用途。"}, {"start_sec": 1483, "type": "text", "speaker_id": "fred", "section_id": "s5", "zh": "对，基本上你取出患者免疫系统的一部分——T 细胞——然后对它进行基因工程改造，让它长出……你给它加了一个「传感器」，因为这个受体本质上就是一个传感器。用机器人的术语来说，你是在给细胞装一个传感器，而这个传感器让它们能找到比如肿瘤，并把它杀死。目前它在血液肿瘤上效果特别好。它们直接过去把它杀死。事实上效果好到你可能会出现强烈的免疫反应，所以你反而需要让免疫系统冷静下来，因为它同时、过快地杀死所有癌细胞。首先你需要做什么？你需要拿到患者的细胞，而 T 细胞在血液里。所以你先取血，但血液里还有很多别的成分。所以第一步是离心——这里面有一台离心机——把红细胞分离出去。抱歉，不是靠重力，是靠离心，准确说是按密度分离。"}, {"start_sec": 1543, "type": "text", "speaker_id": "fred", "section_id": "s5", "zh": "好，现在你得到了白细胞，但其中只有一小部分是 T 细胞，尤其是你真正想要的那几种 T 细胞亚型。所以接下来你要用另一台机器把它们筛选出来，那台机器使用细胞会吸附上去的磁珠。这是另一台机器，另一个单元操作，也就是这里面的另一个模块。你们看到机器人周围的那些底座，全都是模块。它们是可互换的，每一个里面都装着一台这样的仪器。好，现在你有了正确的细胞。它们通常装在瓶子里。你们可能看到了机械臂在摇晃瓶子，那些瓶子叫生物反应器。基本上就是装细胞的瓶子，只是给一个简单的东西起了个花哨的名字。现在这些细胞里有了正确的细胞群体，你需要给它们加「食物」。"}, {"start_sec": 1596, "type": "text", "speaker_id": "fred", "section_id": "s5", "zh": "这叫培养基，基本上就是细胞的食物。所以你给细胞加入液态的食物。好，现在这些细胞很「开心」了。但接下来你需要对它们进行基因工程改造。这通常是通过加入病毒载体来完成的，病毒载体本质上是一种病毒，但不是坏病毒。它是一种把正确指令注入细胞、让细胞长出新传感器的病毒。所以你给它们的是「好病毒」。这种病毒不具有传染性之类的问题，它唯一的目的就是告诉细胞去长出新的传感器。"}, {"start_sec": 1629, "type": "text", "speaker_id": "fred", "section_id": "s5", "zh": "现在你有了这些细胞，然后激活它们。你告诉它们：「嘿，生长吧，繁殖吧。」所以你需要加入更多食物，然后把它们放进培养箱——基本上是一个保持体温的小烤箱——放上几天。有时你还要再加食物。"}, {"start_sec": 1647, "type": "text", "speaker_id": "fred", "section_id": "s5", "zh": "它们基本上是生活在自己的食物里，所以你需要不断添加。于是你从几百万个细胞，增长到几亿个，有时是几十亿个细胞。但现在细胞被稀释在这些已经用过的食物里，所以你需要收获它们。你基本上通过离心把所有用过的食物分离出去，又回到只剩细胞。然后你加入冷冻保护剂，把它们冷冻起来，运送到医院。"}, {"start_sec": 1676, "type": "text", "speaker_id": "fred", "section_id": "s5", "zh": "到医院后解冻，再回输给患者。所以这是一个漫长而复杂的流程，但基本上就是：取出细胞，改造它们，让它们在数量上增长——这叫「扩增」。"}, {"start_sec": 1687, "type": "text", "speaker_id": "fred", "section_id": "s5", "zh": "然后把它们送回医院，给到患者。在整个过程中，两周时间里可能有五六千个任务。如果其中一个任务失败，有一个小小的细菌混了进来，那就完了，这一批就报废了。顺便说一句，细菌在这里长得比细胞快得多，因为人类细胞本来就不太适合在生物反应器里生长，而细菌更「顽强」，所以它们会占据主导。这就是为什么如果你在做制造，就必须认真对待所有的不锈钢、过滤、无菌机器人——非常可靠、最高质量——以及大量的传感器层和去污染措施。而在实验室里，不需要这样。你只是在做发现，谁在乎呢？反正最后都要扔掉。"}, {"start_sec": 1738, "type": "text", "speaker_id": "host", "section_id": "s5", "zh": "那如果有了自动化，这些都会完成，或者大部分会完成？"}, {"start_sec": 1742, "type": "text", "speaker_id": "fred", "section_id": "s5", "zh": "嗯，如果没有自动化，是的。你需要一大批科学家，而且是合格的科学家。这可不像组装麦当劳汉堡，训练 30 分钟谁都能做。不，不，不，你需要合格的、受过洁净室培训的科学家。这些极其昂贵的人员，当初读书可不是为了在洁净室里干活的。显然，如果你懂得怎么制造细胞疗法，你会想去发现新的疗法，或者去改进流程。你不会想一遍又一遍地重复同一个流程。"}, {"start_sec": 1773, "type": "text", "speaker_id": "host", "section_id": "s5", "zh": "而且那很可能就是当初设计这个流程的同一个人。"}, {"start_sec": 1775, "type": "text", "speaker_id": "fred", "section_id": "s5", "zh": "对，对，对，顺便说一句，没错。"}, {"start_sec": 1777, "type": "text", "speaker_id": "host", "section_id": "s5", "zh": "嗯，我听说有些疗法一针要 10 万美元，我想还有……"}, {"start_sec": 1783, "type": "text", "speaker_id": "fred", "section_id": "s5", "zh": "这些是大概……50 万。"}, {"start_sec": 1784, "type": "text", "speaker_id": "host", "section_id": "s5", "zh": "50 万。"}, {"start_sec": 1785, "type": "text", "speaker_id": "fred", "section_id": "s5", "zh": "40 万到 50 万。"}, {"start_sec": 1786, "type": "text", "speaker_id": "host", "section_id": "s5", "zh": "给一个人做一次 CAR-T 治疗。"}, {"start_sec": 1788, "type": "text", "speaker_id": "fred", "section_id": "s5", "zh": "那是面向客户、也就是患者的价格。通常制造成本在 10 万到 30 万美元之间。"}, {"start_sec": 1795, "type": "text", "speaker_id": "host", "section_id": "s5", "zh": "嗯，好的。所以一个人、一份给一个人的疗法，需要一整支在洁净室里的队伍来完成所有这些任务。让我震惊的是，这里面涉及的步骤居然这么多。这是一种原则上可以做成流水线的事情吗？你们真的能一个接一个地规模化地做，不断送进一袋袋血液，不断产出 CAR-T 吗？"}, {"start_sec": 1823, "type": "text", "speaker_id": "fred", "section_id": "s5", "zh": "可以，可以，当然可以。【笑声】"}, {"start_sec": 1825, "type": "text", "speaker_id": "host", "section_id": "s5", "zh": "不会是整台机器一次只能跑一份疗法吧。"}, {"start_sec": 1829, "type": "text", "speaker_id": "fred", "section_id": "s5", "zh": "嗯，不会，因为——因为我们「永远不扰动生物学」——"}, {"start_sec": 1832, "type": "text", "speaker_id": "host", "section_id": "s5", "zh": "嗯，嗯。"}, {"start_sec": 1833, "type": "text", "speaker_id": "fred", "section_id": "s5", "zh": "你永远不能说：「哦，我们不用两周了，用一周吧。」那是工程上的考虑，生物学家会说：不可能，祝你好运。同样，我们也不能随意去掉某一个单元操作。如果顺序就是那样，那就是那样。所以唯一的希望在于并行。像这样的一套系统，可以并行运行大约一百个这样的流程。"}, {"start_sec": 1858, "type": "text", "speaker_id": "host", "section_id": "s5", "zh": "所以你们在各个环节都有存放的隔间，这套系统里内置了放置生物反应器的位置，它就在那里放一周，然后等它准备好……"}, {"start_sec": 1869, "type": "text", "speaker_id": "fred", "section_id": "s5", "zh": "你说对了。培养箱——生物反应器在里面放一周的地方——就是细胞治疗的瓶颈。所以，比如你们有时会看到下面那里有很多门打开，那些灰白色的门就是培养箱。我们有很多个。所以当出现一个慢的模块、一个瓶颈模块时，我们就把它「克隆」出来。你让很多个并行，这样如果有 10 个培养箱……每个培养箱大约能放 12 到 18 个生物反应器，也就是 12 到 18 位患者。"}, {"start_sec": 1906, "type": "text", "speaker_id": "fred", "section_id": "s5", "zh": "所以如果你有 10 个培养箱，那就是 120 位患者并行。但对每一位患者来说，流程是一样的。只是你通过并行获得了效率。"}, {"start_sec": 1919, "type": "text", "speaker_id": "host", "section_id": "s5", "zh": "这里有没有这样的失败模式：如果是人出错了，恢复时也许就毁掉这一个样本、从头再来，但不会从根本上影响其他东西；而如果是机器人，你们又没有训练它去做任意的、通用的清理？这种问题会发生吗？你们怎么处理？"}, {"start_sec": 1940, "type": "text", "speaker_id": "fred", "section_id": "s5", "zh": "首先，符合 FDA 要求的流程通常是封闭流程，意思是任何一位患者的细胞，都绝不会暴露在外部空气中，也不会彼此接触。这意味着，即使你同时有一百位患者的细胞瓶，假设其中一个出于某种原因爆裂了——这种情况不会发生，但为了举例，假设有一批没通过质检的试剂出了问题，产生了比如说二氧化碳，细胞瓶裂开了。"}, {"start_sec": 1983, "type": "text", "speaker_id": "fred", "section_id": "s5", "zh": "这不会影响其他 99 个，因为它们都在各自密封的容器里。"}, {"start_sec": 1989, "type": "text", "speaker_id": "host", "section_id": "s5", "zh": "但你现在有了污染。"}, {"start_sec": 1990, "type": "text", "speaker_id": "fred", "section_id": "s5", "zh": "你现在有了污染。"}, {"start_sec": 1991, "type": "text", "speaker_id": "host", "section_id": "s5", "zh": "如果没有……你们怎么清理污染？我的意思是，我觉得我们离用机器学习来清理污染可能还很远，或者这也许根本不是问题？"}, {"start_sec": 2001, "type": "text", "speaker_id": "fred", "section_id": "s5", "zh": "首先，和自动驾驶汽车相比，像这样的机器人系统有一个好处：它不会暴露在随机的外部世界那无限的变化之中。光照是恒定的。有些洁净室有窗户，但那也永远是同一扇窗户。"}, {"start_sec": 2019, "type": "text", "speaker_id": "fred", "section_id": "s5", "zh": "所以，仅靠摄像头监控、通过「减影」——你发现「哦，这和我平时看到的不一样」——来检测泄漏，是相对直接的。所以我们知道可以检测到泄漏或污染，也知道它不会自动扩散到其他批次。那么现在的问题是：我怎么清除失败的那一批，又怎么去污染？"}, {"start_sec": 2046, "type": "text", "speaker_id": "fred", "section_id": "s5", "zh": "要清除失败的批次，可以给机器人下指令：一切暂停。你关闭所有培养箱。这样其他所有东西都有双重屏障——培养箱的门和瓶子的瓶壁。"}, {"start_sec": 2060, "type": "text", "speaker_id": "fred", "section_id": "s5", "zh": "然后机器人会拿起失败的那一个，通过进出料模块把它送出去。现在你面对的是泄漏。如果地上有一滩液体，机器人目前还不能，比如说，把它擦掉。所以现在——再说一次，我们从来没遇到过这种情况，但为了举例——最糟糕的情况就是一次大泄漏。"}, {"start_sec": 2084, "type": "text", "speaker_id": "fred", "section_id": "s5", "zh": "在这种情况下，你就需要暂停，让一名穿好防护服的维修人员进去，把它擦干净。我们目前正在实现、我想明年大概就能作为可用功能推出的，是自动清洁，这有点像一个「圣杯」。不管是去污染还是日常清洁，我都不想派人进去打扫。"}, {"start_sec": 2108, "type": "text", "speaker_id": "fred", "section_id": "s5", "zh": "但你怎么做到呢？让你的机器人去擦东西。我想，为了无菌恢复，你可以这么做。"}, {"start_sec": 2116, "type": "text", "speaker_id": "host", "section_id": "s5", "zh": "你们是不是可以直接用那种……派机器人到你家帮你打扫的服务？"}, {"start_sec": 2120, "type": "text", "speaker_id": "fred", "section_id": "s5", "zh": "嗯。"}, {"start_sec": 2121, "type": "text", "speaker_id": "fred", "section_id": "s5", "zh": "哦，是的，是的，是的。我是说……"}, {"start_sec": 2125, "type": "text", "speaker_id": "fred", "section_id": "s5", "zh": "但问题是它甚至都不无菌。所以我会做的是……"}, {"start_sec": 2128, "type": "text", "speaker_id": "host", "section_id": "s5", "zh": "我的意思是，你们能不能让一个人远程操控机器人来做清洁？"}, {"start_sec": 2133, "type": "text", "speaker_id": "fred", "section_id": "s5", "zh": "我想可以，但老实说，如果你能远程操作它，你就能教会它，因为在第一次无菌操作之后，你就有了数据来训练它。所以基本上，我们想做的是：对于泼洒出来的大部分液体，是的，可以用一种比较初级的方式清理，比如用抽吸——抽吸大概是最直接的办法——然后把它当作生物危害废弃物处理掉。"}, {"start_sec": 2158, "type": "text", "speaker_id": "fred", "section_id": "s5", "zh": "但之后你仍然需要灭菌。而教机器人擦东西其实效率极低。技术上做得到，但非常低效。所以我们正在开发的，本质上是一种去污染方案：把之前从仓库到洁净室用的同一种气体，现在用到机器人内部。"}, {"start_sec": 2180, "type": "text", "speaker_id": "fred", "section_id": "s5", "zh": "它在里面停留大约两个小时。现在每一面墙都重新灭菌了。好，可以继续。现在你可以打开培养箱，继续往下走。"}, {"start_sec": 2189, "type": "text", "speaker_id": "host", "section_id": "s5", "zh": "那残留的薄膜呢？会不会一层层积累在上面，最终不得不清除？"}, {"start_sec": 2195, "type": "text", "speaker_id": "fred", "section_id": "s5", "zh": "嗯，有时人们想用紫外线。问题永远在于验证。你需要向 FDA 证明，每次运行流程时，它确实保证是无菌的。"}, {"start_sec": 2207, "type": "text", "speaker_id": "fred", "section_id": "s5", "zh": "如果你用的是灭菌蒸汽，这一点很容易做到：你故意先去「污染」它。你放进去最糟糕的细菌，或者真菌、孢子，随便什么。"}, {"start_sec": 2222, "type": "text", "speaker_id": "fred", "section_id": "s5", "zh": "然后你通入你的气体，再去检查同一个位置：「哦，无菌了。」所以你可以保证，无论发生什么，只要把大部分液体清除掉，一切都会被杀死。"}, {"start_sec": 2233, "type": "text", "speaker_id": "host", "section_id": "s5", "zh": "哦，我想我的问题是……是的，我相信灭菌程序相当有效。我更担心的是：你灭了一次菌，然后有几滴残留，然后你又灭菌，然后就有一些积累下来的……"}, {"start_sec": 2246, "type": "text", "speaker_id": "fred", "section_id": "s5", "zh": "嗯，嗯，但是……"}, {"start_sec": 2247, "type": "text", "speaker_id": "host", "section_id": "s5", "zh": "……薄膜或化合物。"}, {"start_sec": 2248, "type": "text", "speaker_id": "fred", "section_id": "s5", "zh": "在这一点上，目标是……这是非常非常工业级的硬件。它全是不锈钢、电解抛光。内部还有一个焊接的不锈钢结构，用来尽量减少振动或尺寸误差。这里的整体目标是达到比如 99.9999% 的可靠性，让默认状态就是极其可靠、任务不会失败。"}, {"start_sec": 2275, "type": "text", "speaker_id": "fred", "section_id": "s5", "zh": "如果失败了，在出现一滴液体之前，我们还有多层软件恢复机制。然后，当这种液滴足够罕见时，你就可以用去污染来处理。但如果你每天都有污染，那基本上你就有别的问题了。污染和偏差是监管机构非常不乐见的。你必须上报，必须记录。所以它只能是一个例外。"}, {"start_sec": 2302, "type": "text", "speaker_id": "host", "section_id": "s6", "zh": "我们谈到了 CAR-T，它的特点是高度个性化。这看起来是一个很好的应用场景。还有哪些其他应用场景？我想大概还有莫德纳（Moderna）刚刚宣布的癌症疫苗。还有哪些类型的东西？"}, {"start_sec": 2327, "type": "text", "speaker_id": "fred", "section_id": "s6", "zh": "是的。CAR-T，以及广义上的基因改造自体细胞疗法——「自体」意味着患者自己的细胞成为了药物。所以你不能把这些细胞给另一位患者，那会被排斥。就是这样。它在定义上就是个性化的，"}, {"start_sec": 2342, "type": "text", "speaker_id": "host", "section_id": "s6", "zh": "嗯。"}, {"start_sec": 2342, "type": "text", "speaker_id": "fred", "section_id": "s6", "zh": "因为起始材料就是你自己的细胞。"}, {"start_sec": 2344, "type": "text", "speaker_id": "host", "section_id": "s6", "zh": "嗯。"}, {"start_sec": 2345, "type": "text", "speaker_id": "fred", "section_id": "s6", "zh": "那就是个性化。个性化癌症疫苗同样在定义上就是个性化的，因为起点是你自己癌症的突变。我们现在开始看到一些用人工智能做药物发现的初创公司，它们开始让「个性化抗体」的发现成为可能。莫德纳的例子当然是个性化的 mRNA 癌症疫苗。人们在用理念上类似的方法——当然是借助更现代的药物发现模型——如果你知道某位患者的特征或突变，你实际上就能为他一个人发现一种抗体。这是另一个个性化发现的例子。"}, {"start_sec": 2392, "type": "text", "speaker_id": "fred", "section_id": "s6", "zh": "任何时候，只要你需要为一位患者做一种药，这通常会带来惊人的疗效和安全性，因为这是为你一个人做的，真的非常有针对性。化疗是你能做的最粗糙的事情，就像地毯式轰炸。而抗体或细胞疗法，简直就像一位走进去修剪杂草的园丁。一种情况是把凝固汽油弹……"}, {"start_sec": 2421, "type": "text", "speaker_id": "host", "section_id": "s6", "zh": "橙剂（Agent Orange）。"}, {"start_sec": 2422, "type": "text", "speaker_id": "fred", "section_id": "s6", "zh": "……倒在你的高尔夫球场上。另一种情况是一位非常细心的园丁。你想要的是园丁，但园丁非常贵，因为你需要为每位患者做一个。这些机器人，出于我们前面讨论过的所有原因——无菌、产能、更低的成本、并行——我们相信，它们基本上是让个性化成为现实的唯一途径。还有一种中间情况：有一些新的疗法类别，不是为一位患者制造，而是为一个小批量制造。在生物技术里，小批量是指少于大约一千。"}, {"start_sec": 2459, "type": "text", "speaker_id": "fred", "section_id": "s6", "zh": "就算不到一千放在一起，也仍然微不足道。这就像说：一种情况是制造一千万辆丰田普锐斯（Toyota Prius），另一种情况是制造一百辆法拉利（Ferrari）。对于那些小批量，这些机器人仍然完全值得。"}, {"start_sec": 2476, "type": "text", "speaker_id": "fred", "section_id": "s6", "zh": "当然，你通常不会用这些机器人去生产阿司匹林——那种药一批就是大约五百万片——或者去生产 mRNA 新冠疫苗，那种你可以把它直接丢进一个巨大的生物反应器，把人工成本摊到大约一百万剂上，谁在乎呢？不过，大批量的人工方式存在一种失败情况：如果发生污染怎么办？"}, {"start_sec": 2506, "type": "text", "speaker_id": "fred", "section_id": "s6", "zh": "那你就要扔掉一百万剂。那非常昂贵，是几百万、几千万美元。所以我们的机器人，要么用于个性化或小批量的情况；要么用于超大批量的情况——在那里你想做的并不是特别要降低人工成本或提高产能，你想做的是减少污染，因为你真的、真的不想扔掉一百万剂。"}, {"start_sec": 2534, "type": "text", "speaker_id": "fred", "section_id": "s6", "zh": "所以这大致就是两类案例：前沿医学、个性化医学；以及厌倦了低良率的传统生物制药。"}, {"start_sec": 2544, "type": "text", "speaker_id": "host", "section_id": "s7", "zh": "这是一档人工智能工程播客。这次是科学，但还是人工智能工程。我能想象，要把人做的事情复制到机器人内部需要发生的动作上，让这些流程足够可复现、足够准确、能正常工作，同时还要让训练在成本和时间上都划算，背后一定有很多非常复杂的物理人工智能算法和工作。"}, {"start_sec": 2576, "type": "text", "speaker_id": "fred", "section_id": "s7", "zh": "是的，是的。确实，如果不使用最新的物理人工智能技术和思路，我们不可能复现一个手工流程。看到这个领域哪怕只是在过去几个月里进步得这么快，真的很惊人。作为一名机器人专家，看到这些真的很了不起。"}, {"start_sec": 2600, "type": "text", "speaker_id": "fred", "section_id": "s7", "zh": "比如，大概在去年，训练机器人通过示范去复现或学会一项任务，主流做法还是遥操作。于是有很多公司融了很多钱，去建所谓的「遥操作农场」。"}, {"start_sec": 2621, "type": "text", "speaker_id": "fred", "section_id": "s7", "zh": "在那里，一群人拿着摇杆或手柄，远程操控旁边的机器人去操作物体。有一个著名的特斯拉（Tesla）擎天柱（Optimus）视频，他们剪辑没剪干净，所以你能看出来它是遥操作的，而不是自主的。我想很多人融到很多钱，依据的前提就是：遥操作是唯一能规模化的方式。嗯，我会说，遥操作已经是非常「2025 年」的东西了。【笑声】所以——"}, {"start_sec": 2651, "type": "text", "speaker_id": "host", "section_id": "s7", "zh": "是「从前」的事了。"}, {"start_sec": 2652, "type": "text", "speaker_id": "fred", "section_id": "s7", "zh": "首先，它极其昂贵。可以说，靠这么贵的东西，很难拿到互联网规模的数据。现在，即便你的算法变得更先进、需要的数据更少，我们也基本上永远没法真正使用遥操作，因为如果你强迫一位科学家通过遥操作来完成一项任务——比如说他在操作一个袋子，但现在他没法亲手去做，他得用摇杆去告诉机器人怎么做——"}, {"start_sec": 2685, "type": "text", "speaker_id": "host", "section_id": "s7", "zh": "嗯。"}, {"start_sec": 2685, "type": "text", "speaker_id": "fred", "section_id": "s7", "zh": "那他做出来的东西就会不一样。即便你给他戴上带传感器的手套，手套的手感也会非常不同。哦，顺便说一句，这种手套永远不会被批准进入洁净室。这种给工程师用的手套，想都别想。所以对我们来说，遥操作从来不是一条可行的路，因为示范数据会被「污染」。而且因为它太难规模化、太笨拙，我会说它从来算不上一个真正的方案。最好的、理想的方式，是使用视频示范数据。"}, {"start_sec": 2721, "type": "text", "speaker_id": "fred", "section_id": "s7", "zh": "所以我会说，这是现在的「圣杯」。我认为现在所有最先进的方案，本质上都在使用视频示范数据，要么是固定摄像头，要么是可穿戴摄像头。为什么？因为如果你有一段视频示范，实际上你没有打扰那个人，没有干扰那个人。本质上，这是在完全不打扰操作者的情况下，收集任务示范数据最自然的方式。所以视频数据是最纯粹的示范形式。"}, {"start_sec": 2755, "type": "text", "speaker_id": "host", "section_id": "s7", "zh": "嗯。那你们能这么做吗，比如说对制药实验室的人说：嘿，把视频这样架好，录下你自己做这件事的过程？"}, {"start_sec": 2764, "type": "text", "speaker_id": "fred", "section_id": "s7", "zh": "我个人认为，架设一台摄像机其实还是太麻烦了。"}, {"start_sec": 2769, "type": "text", "speaker_id": "host", "section_id": "s7", "zh": "好的。"}, {"start_sec": 2769, "type": "text", "speaker_id": "fred", "section_id": "s7", "zh": "因为那样他们就得记得摄像机在那里，于是就得有点像在它面前「表演」。所以最好的方式是可穿戴的东西，比如戴在胸前的，或者更好的是眼镜。你只戴一次，接下来的八个小时都不用再操心它。不过这里有个问题。这曾经是一个很大的技术限制。遥操作的信息量非常丰富：你能拿到接触数据、力矩数据，还有摄像头。"}, {"start_sec": 2800, "type": "text", "speaker_id": "fred", "section_id": "s7", "zh": "而从视频数据里，你能得到的信息量几乎是最少的。但因为视频不会打扰人，而且采集视频比遥操作更容易规模化，所以现在我会说，所有最先进的机器人方案，都在专注于从视频示范中学习。所以我会说，这是一个很好的试金石。当有人告诉你「我们打算靠遥操作来规模化」，我会想：哦，是吗，好吧。而现在我会说，从视频示范中学习算是前沿。"}, {"start_sec": 2829, "type": "text", "speaker_id": "fred", "section_id": "s7", "zh": "我们知道我们在这方面看到了很多进展。现在又有了一次新的跃进，让视频变得如此有吸引力。以前，学会一项任务可能需要一百次、有时一千次示范。"}, {"start_sec": 2845, "type": "text", "speaker_id": "fred", "section_id": "s7", "zh": "现在我们已经降到了，我想说，一到十次，合理地说是五到十次。而且我们在这个领域其实已经有了刷新基准的论文。目前我会说还是预印本，但概念验证、数据和算法都已经出来了。"}, {"start_sec": 2862, "type": "text", "speaker_id": "fred", "section_id": "s7", "zh": "这在六个月前还是不可能的。六个月前我们还以为需要一百到两百个样本。而现在我们已经降到了一到十次。"}, {"start_sec": 2873, "type": "text", "speaker_id": "host", "section_id": "s7", "zh": "所以你们之前需要很多视频素材才能做到这一点，或者需要拿到很多视频素材。"}, {"start_sec": 2879, "type": "text", "speaker_id": "fred", "section_id": "s7", "zh": "现在这件事变得可行了，因为你不用再去对科学家说：「嘿，给我这一千个来自患者的、非常昂贵又稀有的细胞样本。」它们太宝贵、太娇贵、太昂贵了，没法去大量采集，也没法用遥操作去折腾。而现在，这是一个非常有说服力的提议：我给你这个摄像头，你戴上就行。你照常把自己本来就要做的事做上五遍，机器人就能做同样的事了。"}, {"start_sec": 2909, "type": "text", "speaker_id": "host", "section_id": "s8", "zh": "那还要多久，这里面会换成到处走动的人形机器人，而不是这些定制的机器人？"}, {"start_sec": 2914, "type": "text", "speaker_id": "fred", "section_id": "s8", "zh": "我认为，就机械臂而言，这已经差不多是最终形态了。问题只在于：我们最多能往里面塞进多少条机械臂？如果机械臂是瓶颈，我们就加更多。这一台是四条。我们已经有六条或七条的设计了。而人形机器人放在这里面效率不会很高，因为我们没法把它们固定在天花板上。"}, {"start_sec": 2941, "type": "text", "speaker_id": "host", "section_id": "s8", "zh": "哦，也不是不可以吧？"}, {"start_sec": 2942, "type": "text", "speaker_id": "fred", "section_id": "s8", "zh": "也许吧。它们会互相碰撞。如果我们需要双手操作，我们就把两条手臂并排滑到一起，它们在那个任务上就表现得像一个人形机器人。"}, {"start_sec": 2952, "type": "text", "speaker_id": "fred", "section_id": "s8", "zh": "而在这套机器人系统之外——我们把它叫作一个「集群」——才是我们需要大量轮式人形机器人的地方，因为那里不需要同样的精度。这里面是性能非常非常高的硬件。在外面，人形机器人就够了。人形机器人的硬件质量通常比这套低，但它只是在做抓取和放置，所以够用了。"}, {"start_sec": 2972, "type": "text", "speaker_id": "fred", "section_id": "s8", "zh": "所以我认为，这也是现代机器人领域的另一场大争论：你用专用机器人，还是通用机器人？专用的更高效，通用的更灵活。我认为在一般的工业流程里，合适的配比大概是：75% 专用，追求效率；25% 通用，追求灵活性。所以对于端到端流程，专用机器人给我们带来基本上无可匹敌的产能和效率；但对于上料和下料，我不想为了去某个随机的仓库位置而专门修一条轨道。"}, {"start_sec": 3016, "type": "text", "speaker_id": "host", "section_id": "s8", "zh": "而且每家的仓库、每家的设施都……"}, {"start_sec": 3018, "type": "text", "speaker_id": "fred", "section_id": "s8", "zh": "都不一样，对吧？所以对于上料和下料，在这些简单任务上，我会用轮式人形机器人，以牺牲效率来换取灵活性。这和交通是一样的：你可以让人形机器人去推一辆车。作为一种「汽车」的技术方案，这是可行的。"}, {"start_sec": 3041, "type": "text", "speaker_id": "fred", "section_id": "s8", "zh": "但在那种情况下，在轮子上装四个电机要合理得多，效率高得多。所以我认为这永远是一种平衡。我会说，要怀疑那些告诉你「一切都应该是专用的」的人，因为显然有一些明显的失败情况，那样做会超级昂贵；但也要警惕那些告诉你「一切都应该是人形机器人」的人，因为在另一个极端情况下，那会极其低效。"}, {"start_sec": 3070, "type": "text", "speaker_id": "host", "section_id": "s8", "zh": "这件事的另一面是，人形机器人现在因为供应链而有问题，对吧？"}, {"start_sec": 3075, "type": "text", "speaker_id": "fred", "section_id": "s8", "zh": "糟糕透了。是的，是的。这是一个很大的地缘政治问题：实际上，尤其是在美国，过去 30 年硬件一直被外包，因为软件的投资回报率更高；而现在物理人工智能这么火，人人都想做硬件。可惜我现在没法在美国制造这样的硬件。我们是在欧洲制造这套硬件的。为什么是欧洲？先说为什么不是美国：那里基本上没有制造业生态系统。如果你想在美国制造，你得像特斯拉或 SpaceX 那样，或者也许 Anduril 正在尝试，他们还没做到，但在尝试。"}, {"start_sec": 3116, "type": "text", "speaker_id": "fred", "section_id": "s8", "zh": "你需要建立自己垂直整合的工厂。那要花几十亿美元、耗时好几年，而我下个季度就得交付这些设备——或者说这个季度、上个季度就得交。所以我们采用的基本上是分布式制造模式，"}, {"start_sec": 3134, "type": "text", "speaker_id": "fred", "section_id": "s8", "zh": "更快、更轻。但你需要找到一个制造业生态系统，而我在美国找不到。当然，从技术上讲，我可以在中国制造它们。这是可能的。"}, {"start_sec": 3147, "type": "text", "speaker_id": "fred", "section_id": "s8", "zh": "但从地缘政治上讲是不可能的。现在，如果你在中国制造机器人，你不能指望它们能顺利进口到美国。而且我会说，如果你在美国制造机器人，它们大概也会被禁止出口到中国。所以那是它自己的一个环境。"}, {"start_sec": 3164, "type": "text", "speaker_id": "fred", "section_id": "s8", "zh": "所以你基本上需要找到一个国家或一组国家，它没有把硬件外包出去，同时又是你的盟友——或者「还算」盟友，如今谁也说不准——但你可以合理地预期不会被禁止。所以答案基本上是欧洲的一些地方：意大利北部、瑞士、德国、丹麦、荷兰，那基本上是欧洲的制造业心脏地带。我们就在那里，我们的供应商也在那里。"}, {"start_sec": 3199, "type": "text", "speaker_id": "fred", "section_id": "s8", "zh": "你也可以在日本做，可以在韩国做，可以在台湾做，但那样你就把自己暴露在另一种地缘政治风险之下。"}, {"start_sec": 3207, "type": "text", "speaker_id": "host", "section_id": "s8", "zh": "说说你们换用的人形机器人平台吧。给我们讲讲这个故事，因为我大概一个月前来这里的时候，你们刚收到一台宇树（Unitree）机器人，后来你们不再用了，是什么原因？"}, {"start_sec": 3221, "type": "text", "speaker_id": "fred", "section_id": "s8", "zh": "嗯，我们其实还在用它们。它是一个很好的研发平台。我们只是知道，我们不能把它们部署到任何制药工厂里，而且现在我们甚至没法再买了，因为它们基本上已经被禁了。所以过去一两个月里，我们不得不紧急寻找一家轮式人形机器人的美国供应商，要求它们的机器人在美国或盟国制造，最后我们找到了一家美国制造的。这非常难。"}, {"start_sec": 3248, "type": "text", "speaker_id": "host", "section_id": "s8", "zh": "那个平台叫什么？"}, {"start_sec": 3252, "type": "text", "speaker_id": "fred", "section_id": "s8", "zh": "Almond Robotics。这是一家来自伯克利的不错的初创公司，他们九天内就能给你一台人形机器人。我真的推荐——如果正在听的人里有做人形机器人的：我不在乎你明年卖给我一台 40 万美元的人形机器人。我现在就需要一个能替代宇树的方案。所以请以合理的价格交付给我，比如说 5 万美元，最多 7.5 万美元。但宇树是 3 万美元。所以我不会付超过两倍半、三倍的价格。你不能告诉我：「哦，这个在地缘政治上是安全的，但它要 20 万美元。」我看到美国这些大人形机器人公司融到了这么多疯狂的钱。"}, {"start_sec": 3299, "type": "text", "speaker_id": "fred", "section_id": "s8", "zh": "我的人形机器人在哪里？我不在乎它好不好看。我也不要软件——就像我们之前讨论的，我们自己做软件，而且它进步得太快了，你能给我的任何东西都已经过时了。"}, {"start_sec": 3314, "type": "text", "speaker_id": "host", "section_id": "s8", "zh": "……反正也是。嗯。"}, {"start_sec": 3315, "type": "text", "speaker_id": "fred", "section_id": "s8", "zh": "对吧？只要给我硬件就好，最好是「可持续采购」的。我想要「从农场到餐桌」的人形机器人。【笑声】而且价格合理，还必须有合理的规模预期。意思是：像这样一台大机器人，光是给它上料和下料，就需要五到十台人形机器人。所以如果我短期内需要几百台人形机器人，我去哪里买？现在除了宇树，我没法从任何其他公司买到。我可以从美国或欧洲的公司采购个位数的人形机器人，但今天没有哪家能承接大订单。我不知道他们在等什么。我觉得他们在等完美，在优化用户界面——谁在乎呢？"}, {"start_sec": 3363, "type": "text", "speaker_id": "host", "section_id": "s8", "zh": "但 Almond 他们能跟得上你们的规模吗？"}, {"start_sec": 3366, "type": "text", "speaker_id": "fred", "section_id": "s8", "zh": "他们还是种子轮阶段的初创公司。但他们懂行：硬件性能是对的，做起来也快。它很「朴素」，意思是只有我们需要的功能，没有花架子。工业设计，谁在乎？没有代码的界面，我不在乎。"}, {"start_sec": 3387, "type": "text", "speaker_id": "host", "section_id": "s8", "zh": "你可以搞点云端的，在那里写你的代码。"}, {"start_sec": 3390, "type": "text", "speaker_id": "fred", "section_id": "s8", "zh": "是的。我不在乎「哦，你可以跟它对话，它就像 ChatGPT」。我不在乎，因为 ChatGPT 就能做到。问题在于他们是种子轮初创公司，所以我很喜欢他们，但如果我从他们那里买 200 台机器人，他们做不出来。"}, {"start_sec": 3406, "type": "text", "speaker_id": "host", "section_id": "s8", "zh": "嗯。"}, {"start_sec": 3407, "type": "text", "speaker_id": "fred", "section_id": "s8", "zh": "至少今天做不出来。"}, {"start_sec": 3407, "type": "text", "speaker_id": "host", "section_id": "s9", "zh": "那这是不是一种市场失灵——是愿景的问题，是风投的钱配置错了？看起来这里有一个巨大的失灵，那补救办法是什么？我是说……如果有一个……"}, {"start_sec": 3420, "type": "text", "speaker_id": "fred", "section_id": "s9", "zh": "我要开炮了。我会在公开记录上说一些本该私下说的话。【笑声】硅谷有一个问题。硅谷在规模化软件方面极其成功。人人都知道「哦，人工智能和软件不一样」。随便吧，从规模化的角度看，它仍然像是打了激素的软件。你做一次，不需要考虑制造。"}, {"start_sec": 3446, "type": "text", "speaker_id": "host", "section_id": "s9", "zh": "不过你还是得建一个算力集群。"}, {"start_sec": 3447, "type": "text", "speaker_id": "fred", "section_id": "s9", "zh": "嗯，"}, {"start_sec": 3447, "type": "text", "speaker_id": "fred", "section_id": "s9", "zh": "除了那个之外……所以事实上，现在这些人都在为数据中心抓狂，因为那是他们唯一需要打交道的硬件。但那是简单的硬件，各位。它只是服务器，它们永远是一样的。而这套是难的硬件。所以硅谷的问题在于，投资人和大多数工程师基本上都被软件惯坏了。现在我看到很多投资人声称：「哦，我们现在投资机器人了。」可这些人这辈子从没见过一件硬件。当然，他们有 SaaS 的经验，也许过去三四年有大语言模型的经验。但他们从没见过硬件。所以今天几乎没有哪家机器人公司有一套认真的硬件规模化方案。我们在欧洲做这件事。我们在欧洲有一个制造团队。我们供应链团队 100% 来自一级方程式赛车（Formula One）。你猜硅谷有多少一级方程式的人？零。"}, {"start_sec": 3514, "type": "text", "speaker_id": "fred", "section_id": "s9", "zh": "而那些人是在成本上限约束下工作的。赛车每个周末都要在世界各地某个随机的地方以正确的性能跑起来。那种技能——在极端硬件技术上的丰富经验——在硅谷是不存在的。在硅谷，你会听到投资人或软件工程师告诉你：「我们设计了一台机器人，造一万台会很容易。」对硬件出身的人来说，这简直是亵渎，基本上是一种「大不敬」。"}, {"start_sec": 3546, "type": "text", "speaker_id": "host", "section_id": "s9", "zh": "我最喜欢的一句老话是：每一个数量级都会彻底改变你的问题。所以你有三个数量级，就有三个问题。"}, {"start_sec": 3555, "type": "text", "speaker_id": "fred", "section_id": "s9", "zh": "是的，而在硬件里，哪怕只是从一到十，"}, {"start_sec": 3558, "type": "text", "speaker_id": "host", "section_id": "s9", "zh": "嗯，嗯。"}, {"start_sec": 3559, "type": "text", "speaker_id": "fred", "section_id": "s9", "zh": "都是一团糟，而这对软件来说是轻而易举的。所以每当你看到这些公司，就问问他们：「嘿，你们的制造方案是什么？」如果他们告诉你：「我们要在美国制造，插上我们的大旗」，那要知道：在美国建一座工厂并培训工人，每座工厂要花几十亿美元，耗时三到八年。特斯拉花了大约 12 年。你会比特斯拉做得更好吗？我不这么认为。但所有这些人似乎都觉得这是个好主意。这种论调太多了。你知道，我是意大利人，所以我可以这么说：我不喜欢这种民族主义论调。我认为，从手工制造的角度看，美国制造业这趟列车已经错过了。我确实相信制造业会回到美国，但它会由机器人来完成。所以这里最大的问号是：谁来制造这些机器人？这些机器人将在美国制造东西。【笑声】我们也是一样：我们的机器人今天就能在美国制药，没问题。但谁来制造这些机器人？我们没法在美国制造它们。如果你的答案是垂直整合，那在资本上极其低效，也极其缓慢。如果你的答案是外包，那么就像英伟达（Nvidia）一样，你需要找到你的台积电（TSMC）。而你的台积电，就像英伟达的那样，很可能不在美国。"}, {"start_sec": 3639, "type": "text", "speaker_id": "host", "section_id": "s9", "zh": "说到英伟达，你们刚刚完成了一轮 7500 万美元的融资，对吧？是 B 轮？"}, {"start_sec": 3645, "type": "text", "speaker_id": "fred", "section_id": "s9", "zh": "B 轮。"}, {"start_sec": 3646, "type": "text", "speaker_id": "host", "section_id": "s9", "zh": "恭喜。给我们讲讲吧。我想英伟达是投资方，或者……"}, {"start_sec": 3650, "type": "text", "speaker_id": "fred", "section_id": "s9", "zh": "他们不是投资方，但他们是密切的合作伙伴。"}, {"start_sec": 3652, "type": "text", "speaker_id": "host", "section_id": "s9", "zh": "好的。那给我们讲讲这轮融资吧。钱用在什么地方？"}, {"start_sec": 3656, "type": "text", "speaker_id": "fred", "section_id": "s9", "zh": "供应链。我们需要制造大量这样的硬件。我们需要一个非常强大的供应链，在所有环节都有冗余的供应。这是精密的机电装配制造。所以需要非常特殊的地区，我们才能拿到这些东西。而且我们已经做到过很多次了。我们的产能相比去年已经提升了三倍多，大概是三到五倍。明年我们想再提升两到三倍。它需要持续指数级增长，而这是一个非常难的制造和供应链问题。幸运的是，我们的制造商已经有正在运转的工厂可以做这些。所以如果你今天去参观我们的制造商，你会看到一个巨大的场地，里面有几百名训练有素的焊工和技术人员。那不是一张幻灯片，也不是一个要在某个不确定时间才会建好的空仓库。那是今天就在制造这些东西的人。比如，我们和很多汽车供应商合作，因为他们往往具备合适的技能。而现在汽车行业有点处于危机之中，所以有大量可用的产能。第二部分是模仿学习。今天站在物理人工智能的最前沿是极其昂贵的，人们会说是因为词元（token）的成本。嗯，是的，我们需要很多计算机，非常多的算力。但其实并不完全是这样。真正的原因是：每年从顶尖大学毕业、真正懂得怎么做这件事的博士，只有几十个。"}, {"start_sec": 3752, "type": "text", "speaker_id": "host", "section_id": "s9", "zh": "大家注意了。"}, {"start_sec": 3753, "type": "text", "speaker_id": "fred", "section_id": "s9", "zh": "所以，如果你在听，而且感兴趣的话……你会看到对这些人的激烈竞争，就像新一代的大语言模型工程师一样，如今最热门的工程师是物理人工智能和机器人工程师。我见过一些报价，简直是「天哪」。幸好我大约九年前毕业时没看到这些，所以我创办了一家公司。【笑声】那时我没法当一名机器人工程师，唯一的办法就是创办一家机器人公司。现在那些报价已经不合常理了，因为人才太稀缺了。所以这非常重要。我们处在最前沿。我们在运动控制和操作方面的论文刷新了基准。这对我们非常重要，而要站在物理人工智能研究的前沿，显然需要大量投入。"}, {"start_sec": 3802, "type": "text", "speaker_id": "host", "section_id": "s9", "zh": "你刚才说，九年前你只能通过创办公司来做机器人工程师。你为什么选择这个课题？九年前是太早了还是太晚了？"}, {"start_sec": 3816, "type": "text", "speaker_id": "fred", "section_id": "s9", "zh": "太早了。绝对太早了。但你永远不可能正好踩在时间点上。如果你试图踩准时间，你就已经晚了。所以唯一能「准时」的办法……因为现在人们会说：「弗雷德，这很显然嘛，这是最适合你的模式。」嗯，是的，但我们不是昨天才开始的。我认为唯一能把握时机的办法，就是走在时间前面，然后活得足够久、别死掉。【笑声】"}, {"start_sec": 3839, "type": "text", "speaker_id": "host", "section_id": "s9", "zh": "你是在什么时候意识到自己找对了方向？"}, {"start_sec": 3842, "type": "text", "speaker_id": "fred", "section_id": "s9", "zh": "嗯。有两个时刻。第一个时刻是新冠疫情，它让所有人看到了制药生产在战略上有多重要。疫情之前，人们经常问我：制药生产为什么重要？我为什么要关心？现在没有人再质疑一个国家在境内制造先进药物的重要性了。现在这实际上是全世界各地的国家优先事项。"}, {"start_sec": 3870, "type": "text", "speaker_id": "host", "section_id": "s9", "zh": "因为在那之前，他们不理解先进制造如何催生一类新药之类的事情？"}, {"start_sec": 3878, "type": "text", "speaker_id": "fred", "section_id": "s9", "zh": "对。我敢说，疫情之前，人们甚至不理解芯片制造有多具战略意义，所以他们任由它集中在一个小小的、正处在炮火威胁下的岛屿上。【笑声】从战略上讲，这对台湾很好，但对世界的供应链来说，把你的决定性技术放在一个地缘政治热点上，是一个糟糕的选择。但当时没人在意，因为人们没有意识到它有多重要。生物制造也非常类似：疫情之前没人知道，疫情之后人人都说：「天哪，这显然很重要。」"}, {"start_sec": 3919, "type": "text", "speaker_id": "host", "section_id": "s9", "zh": "所以你们是预见到了……"}, {"start_sec": 3920, "type": "text", "speaker_id": "fred", "section_id": "s9", "zh": "……即将到来的事情，你们比别人更早认识到先进生物制造和自动化的重要性。是什么让你们走到这一步的？"}, {"start_sec": 3930, "type": "text", "speaker_id": "fred", "section_id": "s9", "zh": "嗯，基本上，我当时是一无所知的，因为我是一名机械工程师，在麻省理工学院（MIT）读博期间做可穿戴机器人的研究。但我遇到了我们的联合创始人。她当时是制药技术领域的访问学生，现在是教授了。她告诉我制造药物有多难。而我天真地以为，药物是像芯片一样制造的。所以我以为这个问题已经解决了，显然早就自动化了。然后我们看到了个性化医疗的趋势——在 2016、2017 年，「个性化医疗」还是个不太好听的词，当时还是有争议的。而现在大家都说：「哦，这是显然的。」所以我们看到了这个趋势，并意识到这个领域没有机器人，而机器人就是答案。"}, {"start_sec": 3972, "type": "text", "speaker_id": "host", "section_id": "s9", "zh": "是的，当然，因为个性化医疗，你必须自动化才能做到……"}, {"start_sec": 3976, "type": "text", "speaker_id": "fred", "section_id": "s9", "zh": "是的，没有机器人，你根本无法想象怎么便宜地做到这些——给每位患者制造一种或多种个性化药物，甚至一百万种个性化药物。开什么玩笑？"}, {"start_sec": 3988, "type": "text", "speaker_id": "host", "section_id": "s9", "zh": "嗯。"}, {"start_sec": 3989, "type": "text", "speaker_id": "fred", "section_id": "s9", "zh": "所以我们在这两件事上是对的：机器人的重要性和生物制造的需求。但我们在时机上错得非常离谱。大概到 2020、2021 年，它才开始变得非常「对」。那已经是我们起步之后三四年了。所以这需要很大的毅力。从技术角度看，即便我们在 2020、2021 年就已经明确是对的，那也是人工智能和物理人工智能出现之前。我们的机器人今天做的很多事情，实际上在两三年前是绝对做不到的。比如学习：两三年前你甚至没法从示范中学习。去年你需要 500 次重复才能学会。今年我们已经降到了五到十次重复。物理人工智能领域有很多「空头支票」，很多虚假的说法，但如果你有一个清晰、有意义、高价值的应用，进步确实非常快。"}, {"start_sec": 4044, "type": "text", "speaker_id": "host", "section_id": "s10", "zh": "这似乎是一个独特的应用，因为制造业让你非常贴近价值链。这看起来是一个很好的经济位置。"}, {"start_sec": 4056, "type": "text", "speaker_id": "fred", "section_id": "s10", "zh": "是的，这也是另一件事：我一直想造很酷的机器人，而酷的机器人很贵，造它们的工程师也很贵。我不想去当教授，而且我也不够有耐心。所以我想：好，我想创办一家机器人公司。于是当我遇到我的联合创始人艾丽西亚（Alicia），她告诉我制造药物有多难时，我想：好，我能看到这里有很大的价值。这能证明去打造最好的技术是值得的，不用担心「哦，这个传感器我买得起吗」。我不想那样。我要最好的东西，只要它管用。而制药生产就是这样的领域。第三个要求是，我真的希望这些机器人能做一些好事。也许可以想象去做军用机器人，然后说：「哦，好吧，我会赚很多钱。」但首先，军事市场比制药市场小，因为事实证明，拯救生命比……更有价值得多。"}, {"start_sec": 4114, "type": "text", "speaker_id": "host", "section_id": "s10", "zh": "而且更难。"}, {"start_sec": 4114, "type": "text", "speaker_id": "fred", "section_id": "s10", "zh": "对，【笑声】而且比摧毁更难。摧毁任何东西我都能做到，一个小孩都能摧毁东西。但创造生命是极其困难的。「军民两用技术」对我来说是个不好的词。我们是「单一用途」的，而且是最有价值的用途，也是最难的用途。这些是最好的机器人。你没法说服我，造一枚导弹比造这些机器人更好，或者更先进。我们都承认拯救生命……我是说，拯救生命要好得多。显然，我们也想拯救更多美国人的生命，所以我不是说美国应该陷入困境。我们就达成共识：拯救生命比夺取生命更好。这样会有更多美国人得救，也会有更多其他人得救，因为我们是好人，我们也想救其他人。"}, {"start_sec": 4159, "type": "text", "speaker_id": "host", "section_id": "s10", "zh": "这个立场大概是没有争议的。"}, {"start_sec": 4163, "type": "text", "speaker_id": "fred", "section_id": "s10", "zh": "我还想说，靠治疗赚钱让我感觉很好，但话说回来，我们非常担心我们的机器人被用来抬高药价，或者让药价维持不变，而不是降低药价。所以我们从来不和任何一家制药公司独家合作。再说一次，也许我不该说这个，但如果有制药公司在听：别想着独家了。因为我们能保证我们的技术被用于善——也就是用来降低……的唯一办法是什么？产能这块我们负责。我们知道机器人本身就能让更多药物被生产出来。但你怎么保证成本会下降？在现代市场经济里，唯一能保证这一点的就是竞争。所以如果一家制药公司和它的竞争对手都有这些机器人，机器人拉低了成本，那么市场竞争就会拉低价格。"}, {"start_sec": 4220, "type": "text", "speaker_id": "host", "section_id": "s10", "zh": "但不管怎样，这也会创造需求。"}, {"start_sec": 4222, "type": "text", "speaker_id": "fred", "section_id": "s10", "zh": "对吧？"}, {"start_sec": 4222, "type": "text", "speaker_id": "host", "section_id": "s10", "zh": "嗯。"}, {"start_sec": 4223, "type": "text", "speaker_id": "host", "section_id": "s10", "zh": "嗯，我本来想说的是，还有另一个方面：你们瞄准的是那些药物制造成本不低的特定领域，但对很多药物来说，它们仍然可能极其昂贵，而制造成本只有几美分。"}, {"start_sec": 4236, "type": "text", "speaker_id": "fred", "section_id": "s10", "zh": "嗯，嗯，嗯。"}, {"start_sec": 4237, "type": "text", "speaker_id": "host", "section_id": "s10", "zh": "嗯，我是说，所以……"}, {"start_sec": 4238, "type": "text", "speaker_id": "fred", "section_id": "s10", "zh": "所以，确实如此：不幸的是，我们不是制药公司，我们也不能成为制药公司，因为我们是工程师。所以我们的结构并不适合承担生物学或监管方面的风险。我们没有能力去审批我们自己的药物。我们只能让现有的药物制造得更高效、产量更大。好吧。所以确实，从技术上讲，我们没法强迫任何制药公司降价。但是，如果多家制药公司在成本已经很低的情况下仍然不降价，那就是卡特尔。而卡特尔是违法的，对吧？"}, {"start_sec": 4273, "type": "text", "speaker_id": "host", "section_id": "s10", "zh": "而且这应该是没有争议的。【笑声】"}, {"start_sec": 4275, "type": "text", "speaker_id": "fred", "section_id": "s10", "zh": "对吧？对吧？"}, {"start_sec": 4276, "type": "text", "speaker_id": "host", "section_id": "s10", "zh": "我觉得整个制药行业在某种意义上就是一系列的……"}, {"start_sec": 4279, "type": "text", "speaker_id": "fred", "section_id": "s10", "zh": "但这也是我们发表论文的原因，关于这些机器人的论文。我们永远不能谈论我们和制药公司一起做的事情，但我们和加州大学旧金山分校（UCSF）合作发表过论文，和斯坦福大学（Stanford）合作发表过论文。我们还在和几家非营利机构洽谈。所以这里的思路始终是：公开发表机器人能节省多少成本。我们没法真正强迫任何人，但我们可以说：看，机器人把成本降低了多少多少。这样就会有公众压力。再说一次，我们也需要赚钱，我们不是非营利组织。哦，我们都需要赚钱。"}, {"start_sec": 4311, "type": "text", "speaker_id": "host", "section_id": "s10", "zh": "嗯，整个……"}, {"start_sec": 4311, "type": "text", "speaker_id": "fred", "section_id": "s10", "zh": "但这里的想法是，我们相信：造几百万辆每辆 6 万美元的特斯拉 Model Y，比造两万辆每辆 20 万美元的 Roadster 能赚多得多的钱——我说的是最初那款 Roadster，不是那个「空头支票」。（新款）现在终于展示了一辆，希望是 2028 年吧。但就目前而言，重点是：你造 Roadster 不是因为你想赚钱，它是一种技术宣言。当你想赚钱时，你造的是人人买得起的 Model Y。所以我认为制药公司应该意识到，细胞疗法和先进疗法应该像 Model Y 一样。它们应该像一辆车一样，大约 5 万美元；而不应该像一栋房子一样，50 万美元。那样的话，第一，更难规模化；第二，患者得不到它们；第三，是一个更差的商业模式。"}, {"start_sec": 4363, "type": "text", "speaker_id": "host", "section_id": "s10", "zh": "我还有最后一个小问题：之前我们稍微绕了一下，谈到了你的出身。我很好奇，你的愿景下一步是什么？"}, {"start_sec": 4374, "type": "text", "speaker_id": "fred", "section_id": "s10", "zh": "基本上，我的问题是这样的：你们能看到这些机器人在这里工作，它们工作得非常好，我们从已发表的数据和我们能谈论的内容中都知道这一点——当你看到效率、产能、质量、零污染这些数字时，如果你是一个需要制造这种药的人，比如一家制药公司、一个非营利组织，甚至一个政府，唯一合乎逻辑的结论就是：「好，从明天起，我 100% 的生物制造都应该是机器人化的。」切换到机器人。这只是一个冷静的逻辑推算。它效率高得多、成本低得多、质量高得多。问题在于，如果你现在去问这个行业，制药行业甚至政府等等都有巨大的惯性，他们会说：「哦，是的，那会发生的，但要在未来十到二十年。」我不想等到十到二十年后，疗法才变得充足、便宜、高质量。这可以在两到三年内做到。这意味着我需要制造大量这样的硬件。所以，供应链，还有学习能力必须很强。我只想要每项任务几段视频，然后就够了。而且我需要一种能在我们合作方——通常是制药公司——的设施里，可重复地大规模部署的方式。所以我们需要一种高效的合作方式，让他们内部巨大的惯性不会阻碍这种效率。因为他们很多人有各自的激励——也许不是最高层，而是他们团队内部——不愿意改变一直以来的做法。我要说，FDA 不是障碍。FDA 历来是美国政府中最以数据为导向的机构，而且他们喜欢机器人，因为机器人是可控的。你可以有只读的日志，没有人能涂改日志，也没法隐藏一个错误，你可以追踪所有的运动轨迹。所以 FDA 历来非常支持自动化。因此，每当有人告诉你「因为 FDA，我们没法采用自动化」，那是谎言。"}, {"start_sec": 4502, "type": "text", "speaker_id": "host", "section_id": "s10", "zh": "那内部的反对意见是什么？为什么会有阻力？"}, {"start_sec": 4508, "type": "text", "speaker_id": "fred", "section_id": "s10", "zh": "制药行业是一个极其传统的行业。这是我能给出的最好的解释。他们总是按以前的方式做事，对改变的阻力巨大。在某些事情上，这是有正当理由的。比如，你永远不改流程。我们也不改，因为那意味着和生物学冲突，而「永远不要扰动生物学」——还是那条原则。但在其他方面，比如在制造流程或者你如何运营一个设施上，按老办法做事实际上是一个巨大的瓶颈，因为机器人显然能做得更好、更干净、更快。但他们仍然有这种惯性：「我们只会按以前的方式做。」这原本是出于好意，因为他们最初的想法是：我们以前就是这么做的，所以它被批准了，所以它是安全的。这种思路的问题在于，它让他们对那些甚至更安全、能让更多药物得以供应的东西视而不见。但他们看不到。"}, {"start_sec": 4567, "type": "text", "speaker_id": "host", "section_id": "s10", "zh": "那审批流程，FDA 那边，是不是这样的：有人摸索出了一个流程，然后你们复制这个流程？他们接受这是同一个流程吗？"}, {"start_sec": 4580, "type": "text", "speaker_id": "fred", "section_id": "s10", "zh": "是的，你通常需要做一项可比性研究，来证明统计上的等效性。每一次我们都要证明机器人流程和人工流程在统计上等效，现在我们已经习惯这么做了。监管申报需要多一点数据，但这是很简单的事。所以每当有人说「因为 FDA 我们做不了」，那其实是一个借口。他们真正在告诉你的是：我们做不了，是因为我们不想做，因为我们通常的运作方式就是永远做同样的事情。有很多出于好意的人，所以我不是说 100% 的制药行业都是这样。但老实说，很多情况是为了规避风险而规避风险：你可能以为自己没有承担风险，但你其实忽略了大量患者得不到合适价格的药物，"}, {"start_sec": 4632, "type": "text", "speaker_id": "fred", "section_id": "s10", "zh": "而这正是因为你的风险规避，我认为这是一种伤害。所以很多时候，制药公司的人跟我说：「哦，我们是为了患者。」「哦，弗雷德，我们都记住，我们是为了患者。」我很讨厌听到这种话，因为它听起来太虚伪了。所以我从来不说这种话。【笑声】……我们不是来赚钱的，我们这样做是为了……因为我们运营着这些设施，而且我们一直都是这么做的。"}, {"start_sec": 4662, "type": "text", "speaker_id": "host", "section_id": "s10", "zh": "我要稍微站在另一边说说。我并不一定不同意，但我觉得，如果你看这个过程中的任何一个个体：我是负责一项临床试验的人，也许是转化阶段。我其实不在乎你的机器人。我有 15 个病人之类的，要把它推过一期临床。我就用实验室里那些人做出来的东西，这对实验室里的那些人来说会很痛苦，不管要花多长时间，然后就结束了。我为什么要在乎？然后到了二期临床的人会说：「嗯，我们已经这样做了，我最不想考虑的就是该死的制造问题。我在二期。」然后三期也许是类似的论点，然后你就……"}, {"start_sec": 4704, "type": "text", "speaker_id": "fred", "section_id": "s10", "zh": "然后你到了商业化阶段。"}, {"start_sec": 4705, "type": "text", "speaker_id": "host", "section_id": "s10", "zh": "然后你会说：「哦，糟了，我们需要扩大规模，但我们已经在这个人工流程上验证了整整三次。我最不想做的，就是往机器里塞一个该死的机器人。」"}, {"start_sec": 4717, "type": "text", "speaker_id": "fred", "section_id": "s10", "zh": "嗯，问题在于，这基本上会把你带进死胡同，"}, {"start_sec": 4721, "type": "text", "speaker_id": "host", "section_id": "s10", "zh": "嗯。"}, {"start_sec": 4721, "type": "text", "speaker_id": "fred", "section_id": "s10", "zh": "对吧？因为现在你到了商业化阶段，你知道今天全球每年生产多少份 CAR-T 吗？每年不到两万剂。"}, {"start_sec": 4729, "type": "text", "speaker_id": "host", "section_id": "s10", "zh": "嗯。"}, {"start_sec": 4730, "type": "text", "speaker_id": "fred", "section_id": "s10", "zh": "所以全球不到两万名患者能得到 CAR-T。它稀有到……法拉利一年生产大约一万三千辆。我热爱法拉利，因为我是意大利人，这很显然。所以你可以想象我们的供应链团队是从哪支车队招的人。当然。"}, {"start_sec": 4744, "type": "text", "speaker_id": "host", "section_id": "s10", "zh": "其实顺便说一句，我女儿在一个实验室，艾略特·劳森（Elliot Rousen），密歇根大学（University of Michigan），他也来自一级方程式。他做的是……"}, {"start_sec": 4752, "type": "text", "speaker_id": "fred", "section_id": "s10", "zh": "是的，是的，是的。我读博那几年就认识一级方程式的人。哦，超级酷，顺便说一句，超级酷的研究。是的。所以，法拉利一年生产大约一万三千辆车。所以现在，你在全球范围内拿到一辆法拉利的可能性，和你拿到……差不多一样。"}, {"start_sec": 4768, "type": "text", "speaker_id": "host", "section_id": "s10", "zh": "就像……"}, {"start_sec": 4769, "type": "text", "speaker_id": "fred", "section_id": "s10", "zh": "……拿到一份救命的疗法。"}, {"start_sec": 4771, "type": "text", "speaker_id": "host", "section_id": "s10", "zh": "而且它们的价格也差不多。"}, {"start_sec": 4772, "type": "text", "speaker_id": "fred", "section_id": "s10", "zh": "是的。【笑声】我是说，法拉利甚至更贵，对吧？所以它们的价格差不多相当于一辆入门级法拉利，这么说吧。但是，你知道，法拉利本来就应该稀有。细胞疗法不应该稀有。"}, {"start_sec": 4787, "type": "text", "speaker_id": "host", "section_id": "s10", "zh": "嗯。"}, {"start_sec": 4788, "type": "text", "speaker_id": "fred", "section_id": "s10", "zh": "对吧？这是错的。这是错的。"}, {"start_sec": 4790, "type": "text", "speaker_id": "host", "section_id": "s10", "zh": "那一台这样的机器，满负荷一年能生产多少？"}, {"start_sec": 4795, "type": "text", "speaker_id": "fred", "section_id": "s10", "zh": "一台这样的机器一年能生产——取决于流程以及流程有多长，也就是我们能并行堆叠多少——两千到五千份。"}, {"start_sec": 4802, "type": "text", "speaker_id": "host", "section_id": "s10", "zh": "好的，那……"}, {"start_sec": 4803, "type": "text", "speaker_id": "fred", "section_id": "s10", "zh": "所以基本上，一台这样的机器就能达到全球产量的四分之一，如果你卖出 100 台，那你就……对吧？这是唯一能做到规模化的办法。所以，如果你想在一期、二期、三期临床上节省成本，我会说你其实已经需要这个了；但对于商业化来说，现在只有五分之一符合条件的患者能得到 CAR-T，这是不可接受的。"}, {"start_sec": 4833, "type": "text", "speaker_id": "host", "section_id": "s11", "zh": "回到制药业的经济学：你们是在优化一个组合，对吧？你有一系列越来越危险的赌注，投入的钱越来越多，而这条链上没有人有动力去下一个大赌注。那你们怎么说服人们去下这个注？"}, {"start_sec": 4855, "type": "text", "speaker_id": "fred", "section_id": "s11", "zh": "嗯，思路是：因为我们不改变流程，所以这是他们能下的最小的赌注。对吧？因为我们不是在说：「嘿，为了规模化，你得改变你的生物学，做一些对机器人更容易的事情。」我们做的是一样的。我们会通过组合不同的模块、通过学习算法、通过从你们科学家的示范中学习，做到极致，"}, {"start_sec": 4868, "type": "text", "speaker_id": "fred", "section_id": "s11", "zh": "尽可能少地改变，理想情况下什么都不改。你们甚至可以告诉 FDA——因为这是事实——机器人是根据你们科学家的示范训练出来的，我们运行的就是已获批的流程。"}, {"start_sec": 4891, "type": "text", "speaker_id": "host", "section_id": "s11", "zh": "嗯。"}, {"start_sec": 4892, "type": "text", "speaker_id": "fred", "section_id": "s11", "zh": "对吧？所以基本上就是这样。所以我们遇到的阻力，几乎从来不是对科学的质疑，因为科学已经有效，他们已经批准了，而且他们知道、他们能看到数据：我们能非常快地证明生物学上的等效性。阻力总是：「哦，我们的设施就是这么运营的，要建一个新设施需要两三年，然后再花一年去验证。我们一直是这么做事的，我们这个设施需要大约 500 个人。」而我会想：为什么？机器人在做所有的事情。而且人本来就不应该待在洁净室里。"}, {"start_sec": 4929, "type": "text", "speaker_id": "host", "section_id": "s11", "zh": "现实中，运行这套系统需要多少人？"}, {"start_sec": 4932, "type": "text", "speaker_id": "fred", "section_id": "s11", "zh": "现实地说，最坏的情况是，你需要一个人在洁净室外面监控它——你不希望人在洁净室里。所以每台机器人每个班次一个人，24 小时全天候运行，三个班次，也就是每台机器人三个人。所以现在三个人就能监管一套机器人系统——一台能完成全球产量四分之一的机器人系统。这太疯狂了，这是现在需要几百到一千多人才能做的事情。当然，到目前为止，机器人还有一些部分我们没有自动化，比如实验室检测，那仍然需要人工。但对于我们已经自动化的部分，它就是高效得多，再去尝试继续做人工流程已经毫无意义。你只需要在一个新的设施里把这些机器人逐步投产，"}, {"start_sec": 4983, "type": "text", "speaker_id": "fred", "section_id": "s11", "zh": "理想情况下是现有的设施，这样你就不用去建。所以你在一个新的空置设施里逐步投产机器人，这样你就不需要关掉正在做人工生产的旧设施，因为关掉一个旧设施会让你损失很多钱。所以你基本上让低效的人工流程继续运转，同时逐步提升机器人流程，直到它的产量超过人工流程，到那时再关掉人工流程，把它从头改造成机器人化。这样你就有了数量级更高的产量，而且效率高得多。"}, {"start_sec": 5012, "type": "text", "speaker_id": "host", "section_id": "s11", "zh": "汽车产线的升级也是这样做的。"}, {"start_sec": 5016, "type": "text", "speaker_id": "fred", "section_id": "s11", "zh": "是的，没错。"}, {"start_sec": 5016, "type": "text", "speaker_id": "host", "section_id": "s11", "zh": "嗯。你们还有别的问题吗？我们……每期播客的结尾我们都喜欢问两个问题。第一个：如果你能一纸命令移除一个瓶颈——虽然我们已经谈了很多——你会移除哪个瓶颈？"}, {"start_sec": 5033, "type": "text", "speaker_id": "fred", "section_id": "s11", "zh": "基本上，我想移除的瓶颈是……制药行业很多人——不是所有人——那种保守态度带来的矛盾。我们往往和其中好的那些合作。但他们需要和自己作斗争。所以，矛盾在于：一边是如此保守，一边又想真正有所作为，把疗法带给需要它们的人。"}, {"start_sec": 5050, "type": "text", "speaker_id": "fred", "section_id": "s11", "zh": "这里存在一个矛盾。"}, {"start_sec": 5053, "type": "text", "speaker_id": "host", "section_id": "s11", "zh": "嗯。"}, {"start_sec": 5054, "type": "text", "speaker_id": "fred", "section_id": "s11", "zh": "你不能一边极度保守、拒绝任何新事物或拖慢任何新事物的采用，一边还认为自己在做最好的事。这里没有人主张降低质量标准。这些标准要高得多，高得多。所以问题只是：你能不能看到一种新方法可能比老方法更好，而不是认定老方法就是最好的？"}, {"start_sec": 5086, "type": "text", "speaker_id": "host", "section_id": "s11", "zh": "我是说，但我要反驳一下我之前唱反调的观点。当我在赌一个新药时，除非你做的是仿制药之类的，否则你本质上总是在赌某种不同的、新的东西。几乎从定义上就是这样：一个新平台、一个新靶点之类的，你在做判断，而这归根结底取决于经济学。所以如果……我想……"}, {"start_sec": 5115, "type": "text", "speaker_id": "fred", "section_id": "s11", "zh": "但经济学在这方面是一个很好的变量。"}, {"start_sec": 5116, "type": "text", "speaker_id": "host", "section_id": "s11", "zh": "嗯。所以重点是，如果把这件事看作只是一个新平台，"}, {"start_sec": 5123, "type": "text", "speaker_id": "fred", "section_id": "s11", "zh": "嗯。"}, {"start_sec": 5124, "type": "text", "speaker_id": "host", "section_id": "s11", "zh": "对吧？那它就是你应该熟悉的那类赌注，你应该会下这种赌注。你应该这样去想，而不是「我不会去碰我按老办法做的任何事情」。它和一种新类型的疗法是一样的。"}, {"start_sec": 5141, "type": "text", "speaker_id": "fred", "section_id": "s11", "zh": "嗯，甚至比这还要夸张，因为经济学我们已经证明了。"}, {"start_sec": 5146, "type": "text", "speaker_id": "host", "section_id": "s11", "zh": "嗯。"}, {"start_sec": 5146, "type": "text", "speaker_id": "fred", "section_id": "s11", "zh": "我们有数据。我们在多份公开发布的数据以及保密数据中都证明了。"}, {"start_sec": 5153, "type": "text", "speaker_id": "host", "section_id": "s11", "zh": "……研究。"}, {"start_sec": 5153, "type": "text", "speaker_id": "fred", "section_id": "s11", "zh": "所以这就像是：药是有效的。而且你知道经济学上非常划算。所以只是你不想改变你的老办法。但商业论证就摆在你面前，它有效的数据也摆在你面前。"}, {"start_sec": 5168, "type": "text", "speaker_id": "host", "section_id": "s11", "zh": "那如果我在早期就和你们合作，我说：「哦，这太棒了。一期临床。」然后一期临床做完了，我们开始……"}, {"start_sec": 5178, "type": "text", "speaker_id": "fred", "section_id": "s11", "zh": "嗯。"}, {"start_sec": 5179, "type": "text", "speaker_id": "host", "section_id": "s11", "zh": "……用一台这样的机器。然后比如说你在三期临床出现了不良反应之类的，不得不砍掉这个项目，那现在……"}, {"start_sec": 5187, "type": "text", "speaker_id": "fred", "section_id": "s11", "zh": "哦，但那其实是一个纯粹的治疗层面的问题，对吧？你的意思是，那是疗法在安全性或有效性上的问题。我们没法改善那个。那是你的生物学。但这里的思路是：如果你有相当标准的……比如，从机器人的角度看，所有细胞疗法在制造上都很相似。所以你有一条管线。如果你从一开始就和我们合作，或者哪怕晚一些，你也会积累很多经验。所以即便是你的其他细胞疗法，也都使用同样的机器人。所以你不会把这台机器绑定在某一种疗法上。这台机器只是一座更好的工厂，能制造你的任何药物。所以它实际上和治疗风险是脱钩的。"}, {"start_sec": 5228, "type": "text", "speaker_id": "host", "section_id": "s11", "zh": "但这个决定必须由最高管理层来做，因为任何负责某一个项目的人，想的都只是「我的项目」。"}, {"start_sec": 5236, "type": "text", "speaker_id": "fred", "section_id": "s11", "zh": "我认为对最高管理层来说，做这些决定其实非常容易，因为最高管理层看得到经济效益和数据。"}, {"start_sec": 5243, "type": "text", "speaker_id": "host", "section_id": "s11", "zh": "嗯。"}, {"start_sec": 5243, "type": "text", "speaker_id": "fred", "section_id": "s11", "zh": "问题在于，比如你在运营一个设施，你已经用同样的方式做了大约 20 年，那就是你做事的方式。我会说，除非最高管理层强制你去采用物理人工智能，否则你的默认状态会是：我想避免问题，我想继续做我知道有效的事情——即便你内心深处知道，如果你改变了，你就能制造多得多的药物，而且便宜得多。但我认为在某些情况下，他们一定是在对自己否认这一点。"}, {"start_sec": 5275, "type": "text", "speaker_id": "host", "section_id": "s11", "zh": "我们还喜欢问的另一个问题是行动号召：你希望人们从这期节目中带走的一件事是什么？我们已经聊了很多，但你们在招人吗？你刚才有力地论证了人们应该买这些机器。"}, {"start_sec": 5294, "type": "text", "speaker_id": "fred", "section_id": "s11", "zh": "嗯，我认为制药行业有一个巨大的机会：一方面借助人工智能发现多得多的疗法（这不是我们活跃的领域），另一方面以更大的数量、更低的成本把它们制造出来。所以我觉得我们有这个机会，而且我觉得我们应该去执行。我觉得，如果这要花 20 年而不是三年，那是我们的责任。让它发生是我们的责任。但从技术和工艺上讲，我们是有选择的。我们有机会发现更多，而且我们确实能把它们做得更便宜、更快。我希望人们感到有责任，感到他们有发言权。这不是我们任何一个人能单独解决的事情。"}, {"start_sec": 5337, "type": "text", "speaker_id": "fred", "section_id": "s11", "zh": "我还想说的另一件事是，这对机器人专家来说有点像梦想成真，因为这就是我们一直想要的世界：人形机器人给机械臂上料，外形像宇宙飞船的机器人在操作基因编辑的细胞，太美了。而且它增长得太快了。变化的速度简直疯狂。现在你每周都得关注最新动态，因为你不知道下周什么会成为可能。"}, {"start_sec": 5369, "type": "text", "speaker_id": "host", "section_id": "s11", "zh": "嗯。"}, {"start_sec": 5370, "type": "text", "speaker_id": "fred", "section_id": "s11", "zh": "所以我认为，这是一个非常非常酷的领域，适合做一名机器人工程师。所以如果有人在考虑学什么，我绝对推荐机器人。现在我们是最酷的。当然我们也在招人，所以如果你想成为不制造武器的机器人工程师……如果你担心「对齐」问题，比如说机器人把我们都杀了——不是这些机器人。【笑声】这些机器人就是为了救人而设计的。用这些机器人去杀人会极其低效。【笑声】"}, {"start_sec": 5407, "type": "text", "speaker_id": "host", "section_id": "s11", "zh": "嗯。"}, {"start_sec": 5408, "type": "text", "speaker_id": "host", "section_id": "s11", "zh": "太棒了。哇。非常感谢你，能看到这个设施真是太有意思了。非常感谢你的见解。我们非常期待看到这些事情如何发展。"}, {"start_sec": 5421, "type": "text", "speaker_id": "fred", "section_id": "s11", "zh": "是的，很高兴你们喜欢看这些。"}, {"start_sec": 5424, "type": "text", "speaker_id": "host", "section_id": "s11", "zh": "很好。谢谢。"}, {"start_sec": 5425, "type": "text", "speaker_id": "fred", "section_id": "s11", "zh": "谢谢你。"}, {"start_sec": 5425, "type": "text", "speaker_id": "host", "section_id": "s11", "zh": "谢谢。"}]}</script>
+<script>
+(function(){
+// Progressive enhancement only. Content is static HTML; every feature is isolated so one failure can't affect others.
+function safe(f){try{f()}catch(e){}}
+var doc=document,root=doc.documentElement,$=function(s){return doc.querySelector(s)},all=function(s){return Array.prototype.slice.call(doc.querySelectorAll(s))};
+function mq(q){try{return !!(window.matchMedia&&window.matchMedia(q).matches)}catch(e){return false}}
+var store={get:function(k){try{return window.localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{window.localStorage.setItem(k,v)}catch(e){}}};
+safe(function(){root.classList.add('js')});
+// theme
+safe(function(){
+ if(store.get('tp-theme')==='light')root.classList.add('light');
+ $('#theme').onclick=function(){var l=root.classList.toggle('light');store.set('tp-theme',l?'light':'dark')}});
+safe(function(){$('#spk').onchange=function(e){var v=e.target.value;
+ all('.turn').forEach(function(t){t.classList.toggle('hide',!!v&&t.getAttribute('data-spk')!==v)});all('.marker-line').forEach(function(a){a.classList.toggle('hide',!!v)})}});
+// progress, back-to-top
+safe(function(){p=$('#prog'),top=$('#top');
+ function onS(){safe(function(){var st=window.pageYOffset||root.scrollTop,mh=root.scrollHeight-window.innerHeight;p.style.width=(mh>0?st/mh*100:0)+'%';top.classList.toggle('on',st>600);})}
+ window.addEventListener('scroll',onS);onS();top.onclick=function(){try{window.scrollTo(0,0)}catch(e){}}});
+// search
+safe(function(){var M=doc.querySelector('.wrap'),marks=[],cur=-1,cnt=$('#cnt'),q=$('#q'),tm;
+ function clear(){marks.forEach(function(m){var t=doc.createTextNode(m.textContent),pa=m.parentNode;pa.replaceChild(t,m);pa.normalize()});marks=[];cur=-1}
+ function go(d){if(!marks.length)return;if(cur>=0)marks[cur].classList.remove('cur');cur=(cur+d+marks.length)%marks.length;var m=marks[cur];m.classList.add('cur');
+  try{m.scrollIntoView({block:'center'})}catch(e){m.scrollIntoView()}cnt.textContent=(cur+1)+'/'+marks.length}
+ function run(){safe(function(){clear();var s=q.value.trim();if(!s){cnt.textContent='';return}
+  var sl=s.toLowerCase(),w=doc.createTreeWalker(M,NodeFilter.SHOW_TEXT,null,false),ns=[];while(w.nextNode())ns.push(w.currentNode);
+  ns.forEach(function(n){var t=n.nodeValue,tl=t.toLowerCase(),i=tl.indexOf(sl);if(i<0)return;var fr=doc.createDocumentFragment(),j=0;
+   while(i>=0){fr.appendChild(doc.createTextNode(t.slice(j,i)));var m=doc.createElement('mark');m.textContent=t.slice(i,i+s.length);fr.appendChild(m);marks.push(m);j=i+s.length;i=tl.indexOf(sl,j)}
+   fr.appendChild(doc.createTextNode(t.slice(j)));n.parentNode.replaceChild(fr,n)});
+  cnt.textContent=marks.length?'':'无结果';go(1)})}
+ q.oninput=function(){clearTimeout(tm);tm=setTimeout(run,200)};
+ q.onkeydown=function(e){if(e.key==='Enter')go(e.shiftKey?-1:1)};$('#next').onclick=function(){go(1)};$('#prev').onclick=function(){go(-1)}});
+})();
+</script></body></html>
