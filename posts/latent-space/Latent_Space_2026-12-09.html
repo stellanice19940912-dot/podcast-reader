@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>智能体商务的现状｜Apify CEO 扬·丘恩（Jan Čurn）</title>
+<style>
+:root{--bg:#0c0a09;--bg-card:#1c1917;--text:#f5f5f4;--text-muted:#a8a29e;--border:#292524;--link:#60a5fa;--tag-bg:#44403c;--tag-text:#d6d3d1;--hl:#854d0e;--shadow:0 1px 2px rgba(0,0,0,.35);--radius:12px;--max:760px}
+html.light{--bg:#f7f5f2;--bg-card:#fff;--text:#1c1917;--text-muted:#78716c;--border:#e7e5e4;--link:#2563eb;--tag-bg:#e7e5e4;--tag-text:#57534e;--hl:#fde68a;--shadow:0 1px 2px rgba(28,25,23,.04)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.8;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:var(--link)}
+.wrap{max-width:var(--max);margin:0 auto;padding:28px 20px 80px}
+header.hero,.card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:28px 24px 22px;box-shadow:var(--shadow);margin-bottom:22px}
+.card{padding:18px 24px}
+.eyebrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.pill{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--tag-bg);color:var(--tag-text);font-weight:500}
+.pill.accent{background:#172554;color:#93c5fd}html.light .pill.accent{background:#eff6ff;color:#2563eb}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 14px;font-weight:700}
+.sub{color:var(--text-muted);font-size:.95rem;margin:0 0 8px}
+.yt-link{word-break:break-all;text-decoration:none;border-bottom:1px solid var(--link)}
+details.meta{margin-top:16px;border-top:1px solid var(--border);padding-top:12px}
+details summary{cursor:pointer;color:var(--text-muted);font-size:.9rem;user-select:none;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▸ ";display:inline-block;transition:transform .15s}
+details[open]>summary::before{transform:rotate(90deg)}
+.meta-grid{display:grid;gap:8px;margin:12px 0 0}
+.meta-row{display:grid;grid-template-columns:88px 1fr;gap:8px;font-size:.88rem}.meta-row dt{color:var(--text-muted)}.meta-row dd{margin:0}
+.intro h3{font-size:.85rem;color:var(--text-muted);margin:14px 0 4px;font-weight:600}.intro h3:first-child{margin-top:0}.intro p{margin:0}.intro ul{margin:0;padding-left:1.2em}
+.verdict{border-left:3px solid var(--link);padding-left:12px}
+.t{color:var(--text-muted);font-variant-numeric:tabular-nums;font-weight:400;font-size:.85em;margin-right:8px}
+.legend{display:flex;flex-wrap:wrap;gap:10px 16px;margin:0 0 22px;padding:0 4px;font-size:13px;color:var(--text-muted)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.legend em{font-style:normal;font-size:11px;margin-left:4px;opacity:.7}
+main.transcript{display:flex;flex-direction:column;gap:14px}
+.turn{display:grid;grid-template-columns:116px 1fr;gap:12px;align-items:start}
+.transcript.plain .turn,.turn.plain{display:block;grid-template-columns:none}
+.transcript.plain .label,.turn.plain .label{display:none}
+.transcript.plain .content,.turn.plain .content{padding:14px 18px;border-radius:12px;background:var(--cbg,rgba(255,255,255,.04));border-left:3px solid var(--c,#3b6ea5)}
+.transcript.plain .content p{margin:0 0 .85em}.transcript.plain .content p:last-child{margin-bottom:0}
+.label{padding-top:10px}
+.badge{display:inline-block;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:8px;white-space:nowrap;max-width:112px;overflow:hidden;text-overflow:ellipsis;background:var(--cbg);color:var(--c)}
+html.light .badge{background:var(--cbgl)}
+.content{background:var(--bg-card);border:1px solid var(--border);border-left:4px solid var(--c);border-radius:var(--radius);padding:14px 18px;box-shadow:var(--shadow);min-width:0}
+.content p{margin:0 0 .85em}.content p:last-child{margin-bottom:0}
+.tag{display:inline-block;font-size:11.5px;line-height:1.4;padding:1px 7px;margin:0 2px;border-radius:6px;background:var(--tag-bg);color:var(--tag-text);font-weight:500;vertical-align:1px}
+.marker-line{text-align:center;padding:4px 0}.marker-line .tag{font-size:12px;opacity:.85}
+footer.note{margin-top:36px;padding-top:16px;border-top:1px solid var(--border);color:var(--text-muted);font-size:.85rem;text-align:center}
+#prog{position:fixed;top:0;left:0;height:3px;background:var(--link);width:0;z-index:50}
+#bar{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--border);display:none;gap:8px;align-items:center;padding:8px 16px;flex-wrap:wrap}html.js #bar{display:flex}
+#bar input,#bar select,button{font:inherit;font-size:13px;padding:4px 10px;border:1px solid var(--border);border-radius:6px;background:var(--bg-card);color:var(--text)}
+button{cursor:pointer}#bar .sp{flex:1}#cnt{font-size:12px;color:var(--text-muted)}
+mark{background:var(--hl);color:inherit;border-radius:2px}mark.cur{outline:2px solid var(--link)}
+.hide{display:none!important}
+#top{position:fixed;right:20px;bottom:24px;width:42px;height:42px;border-radius:50%;display:none}html.js #top.on{display:block}
+@media(max-width:560px){.turn{grid-template-columns:1fr;gap:6px}.label{padding-top:0}.wrap{padding:20px 12px 60px}header.hero{padding:20px 16px}}
+
+
+/* two-layer: summaries → body */
+.summaries{margin:0 0 28px}
+.sum-head{margin:0 0 14px}
+.sum-head h2{font-size:1.15rem;margin:0 0 4px;font-weight:700}
+.sum-hint{margin:0;color:var(--text-muted);font-size:.88rem}
+.sum-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:none}
+.sum-item{margin:0}
+.sum-card{display:block;text-decoration:none;color:inherit;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow);transition:border-color .15s,box-shadow .15s}
+.sum-card:hover{border-color:var(--link);box-shadow:0 0 0 1px var(--link)}
+.sum-top{display:flex;align-items:baseline;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.sum-num{flex:0 0 auto;width:1.6em;height:1.6em;border-radius:50%;background:var(--link);color:#fff;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.sum-title{font-weight:700;font-size:1.02rem;flex:1;min-width:0}
+.sum-go{font-size:12px;color:var(--link);white-space:nowrap;font-weight:500}
+.sum-body{margin:0 0 .7em;color:var(--text);font-size:.95rem;line-height:1.75}
+.sum-body:last-child{margin-bottom:0}
+.body-div{margin:28px 0 12px;padding-top:18px;border-top:1px solid var(--border)}
+.body-h{font-size:1.15rem;margin:0;font-weight:700}
+.body-sec{margin:0 0 22px;scroll-margin-top:56px}
+.body-sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 10px;flex-wrap:wrap}
+.body-sec-head h3{font-size:1.05rem;margin:0;font-weight:700}
+.back-sum{font-size:12px;color:var(--link);text-decoration:none;white-space:nowrap}
+.back-sum:hover{text-decoration:underline}
+
+/* per-speaker colors */
+.spk-0{--c:#3b6ea5;--cbg:#25313f;--cbgl:#e7eef4}
+.spk-1{--c:#c0663a;--cbg:#4a2f21;--cbgl:#f7ede7}
+.spk-x{--c:#78716c;--cbg:#36322f;--cbgl:#efeeed}
+</style></head><body>
+<div id="prog"></div>
+<div id="bar"><input id="q" type="search" placeholder="搜索全文…" size="14"><button id="prev" type="button">↑</button><button id="next" type="button">↓</button><span id="cnt"></span>
+<select id="spk"><option value="">全部发言人</option><option value="swyx">肖恩·王（Shawn Wang / swyx）</option><option value="jan">扬·丘恩（Jan Čurn）</option></select><span class="sp"></span><button id="theme" type="button" title="切换明暗">🌓</button></div>
+<div class="wrap">
+<header class="hero">
+<div class="eyebrow"><span class="pill accent">Latent Space</span><span class="pill">2026-12-08</span></div>
+<h1>智能体商务的现状｜Apify CEO 扬·丘恩（Jan Čurn）</h1>
+<p class="sub">嘉宾：扬·丘恩（Jan Čurn） · 约 24 分钟（1453 秒）</p>
+<p class="sub">链接：<a class="yt-link" href="https://www.youtube.com/watch?v=RgKcyG61-3Y" target="_blank" rel="noopener">https://www.youtube.com/watch?v=RgKcyG61-3Y</a></p>
+<details class="meta"><summary>元信息 / 字幕说明</summary><dl class="meta-grid"><div class="meta-row"><dt>节目</dt><dd>Latent Space</dd></div><div class="meta-row"><dt>发布时间</dt><dd>2026-12-08</dd></div><div class="meta-row"><dt>时长</dt><dd>约 24 分钟（1453 秒）</dd></div><div class="meta-row"><dt>字幕来源</dt><dd>yt-dlp-auto / auto-en-orig</dd></div><div class="meta-row"><dt>视频 ID</dt><dd>RgKcyG61-3Y</dd></div></dl></details></header>
+<section class="card intro">
+<h3>一句话概述</h3><p>Latent Space 在 AI 工程师大会（AIE）现场的一期访谈，主持人肖恩·王（swyx）对话 Apify 联合创始人兼 CEO 扬·丘恩（Jan Čurn），主题是智能体商务。Apify 是一个面向 AI 的工具市场，约 10 万个工具（Actor），约 5000 名社区开发者，约 10 万客户，ARR 约 8000 万美元、正接近 1 亿美元，同比增长约三倍，每月付给创作者约 200 万美元（约为去年四倍）。扬认为智能体支付终将到来，但现在交易量很小：x402 全球月交易量约 150 万美元，Stripe 与 Tempo 的 MPP 约 1500 美元；现实中用户仍是订阅加固定 API 密钥。Apify 前天宣布支持 MPP 并与 Stripe 合作，扬称之为战略押注，因为 Apify 的可变计费（按事件、按算力）难以直接套进智能体支付标准。他还把 Apify 定位为“工具界的 OpenRouter”，认为写软件成本趋零后，护城河是网络效应。节目还谈到 Apify 两天前的安全事件、面向智能体的产品与集成，以及智能体支付的触发点可能是 Claude 或 ChatGPT 原生支持。</p>
+<h3>核心要点</h3><ul><li>规模：Apify 市场上约 10 万个工具（Actor），约 5000 名社区开发者，约 10 万客户；ARR 约 8000 万美元、接近 1 亿美元，同比增长约三倍；每月付给创作者约 200 万美元，约为去年四倍，很多人以此为主要收入。</li><li>需求侧瓶颈：过了双边市场的冷启动后，Apify 当前主要约束在需求；长尾工具哪怕只有约 20 个客户、每人几百美元，也能成为开发者的可观收入。</li><li>智能体支付仍小：x402 全球月交易量约 150 万美元，MPP 约 1500 美元；用户现实中订阅如每月 20 美元套餐，拿一次 API 密钥粘进 Claude 就不再回来。Apify 前天宣布支持 MPP 并与 Stripe 合作。</li><li>可变计费的难点：固定按次收费的 API 容易接入智能体支付，但 Apify 按事件、按算力等可变计费，难以对应智能体支付标准，所以提前支持是为了避免将来花半年重建计费系统。计费系统是扬自己开发的；今年早些时候发票编号只留三位当天序号，一天上限 1000 张被撞上，修复后可到 1 万张。</li><li>护城河与安全：扬认为 OpenRouter 像 Airbnb 一样成为推理市场的默认主导者，这是 Stripe 付高溢价的原因；Apify 想成为面向 AI 的最大工具市场，护城河是网络效应。安全方面，Apify 两天前发生安全事件仍在调查，扬称攻入系统的成本已变得非常低。</li></ul>
+<h3>值得看 / 可跳过</h3><p class="verdict">值得看：关注智能体支付、API/工具市场、开发者平台商业模式的人。可跳过：只想看具体工具演示的人，本期以商业模式和行业判断为主。</p>
+<h3>适合人群</h3><p>AI 工程、开发者工具、智能体基础设施与支付方向的从业者、创业者和投资人。</p>
+</section>
+<nav class="summaries" id="summaries">
+<div class="sum-head"><h2>逐段总结</h2><p class="sum-hint">点某一段可跳到下方对应原文</p></div>
+<ol class="sum-list">
+<li class="sum-item">
+<a class="sum-card" href="#sec-s1">
+<div class="sum-top"><span class="sum-num">1</span><span class="sum-title">开场：智能体买的第一样东西，会不会是一次 API 调用？</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">片头剪辑先放出扬·丘恩（Jan Čurn）的一句话：如果希望智能体完成越来越长、越来越复杂的任务，迟早要给它们钱和一定的经济自主权。主持人肖恩·王（swyx）介绍说，他最近在 Twitter 上参与争论“智能体支付会不会成为现实”，并认为这是展望 2027、2028 年时分歧最大的押注之一。红杉资本的阿尔弗雷德·林（Alfred Lin）提醒过，嘲笑“黑色星期五”智能体商务数据的人，忘了人们当年有多不愿意把信用卡放到网上；swyx 认同这个提醒，但提出换个角度看：智能体买的第一样东西也许不是一双鞋，而是一次 API 调用。本期是 Latent Space 的 AIE 现场报道，嘉宾是 Apify 联合创始人兼 CEO 扬·丘恩。swyx 介绍 Apify 用一个 API 密钥就能提供约 10 万个工具；今年 Stripe 收购 OpenRouter 后，大家都在找“工具界的 OpenRouter”，Apify 是候选之一。本期话题包括为智能体做工具的经济账、是否需要新的支付通道，以及给智能体自己的钱包会怎样。中间是一段 Jira by Atlassian 的赞助口播，已省略。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s2">
+<div class="sum-top"><span class="sum-num">2</span><span class="sum-title">Apify 是什么：10 万个工具、5000 名开发者的 AI 工具市场</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">扬回忆，他是 AIE 的 MCP 专题第一个被录取的演讲者，而且是用 MCP 提交的申请；他承认这有点像噱头，因为大家也可以通过普通网站、API 或命令行申请，但当时第一届 AI 工程师世界博览会正赶上 MCP 最火的时候。他介绍 Apify 是一个面向 AI 的工具市场，约有 10 万个工具，他们称之为 Actor（行动器），主要围绕网页数据——社交媒体、电商、酒店旅游、搜索引擎等，同时也在引入自动化工具和智能体。绝大多数 Actor 由社区开发，全球约 5000 名开发者，收入还在增加；客户约 10 万个。扬说公司年经常性收入（ARR）快到 1 亿美元，目前约 8000 万美元，同比增长约三倍。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s3">
+<div class="sum-top"><span class="sum-num">3</span><span class="sum-title">双边市场：冷启动之后，瓶颈在需求；每月 200 万美元付给创作者</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">swyx 说自己以前在做集成业务的 Airbyte 工作过，认为维持双边市场很难：依赖贡献者但质量参差，同时还要维护自家的第一方工具。扬同意双边市场很难，起步时是“先有鸡还是先有蛋”的冷启动问题——没有供给就没有需求，反之亦然。过了冷启动之后，Apify 当前的主要约束在需求侧。原因是只要有需求，就比较容易找到愿意开发、发布工具赚钱的人：Apify 现在每月大约付给创作者 200 万美元，约为去年的四倍。对很多创作者来说，Apify 已是主要收入来源。扬还说，有了 AI，开发新东西越来越简单，一些创作者已经围绕自己的 Actor 搭起“软件工厂”，有个想法一天就能做完。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s4">
+<div class="sum-top"><span class="sum-num">4</span><span class="sum-title">网页抓取、长尾工具，以及从数据走向工作流和数据集</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">扬说 Apify 从网页数据起家，网页抓取至今仍是主要驱动力，热门目标就是全球最热门的网站：主流社交媒体、视频网站、地图、搜索引擎。同时存在很长的长尾——一些冷门网站或数据源，哪怕只有约 20 个客户、每人付几百美元，对开发和维护这个连接器的人来说也是可观收入。工具超过 10 万个，Apify 自己不可能全部开发维护；有了 AI 也许能做，但不知道该做哪些。网页数据通常是工作流的输入，比如营销外联自动化、销售线索生成，但很多工作流仍跑在 Apify 之外，公司想把它们接进来，因为过去 10 年建设的基础设施足够稳健。扬还提出：AI 让写软件的成本下降后，价值越来越多地落在数据集上；很多“数据即服务”公司可以把 API 发布到 Apify，多一条分发渠道，竞争对手也几乎每周都推出新的数据集。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s5">
+<div class="sum-top"><span class="sum-num">5</span><span class="sum-title">智能体支付的现状：仍是订阅加 API 密钥，x402 月交易量约 150 万美元</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">swyx 问 AI 工程如何影响 Apify，是否大多数客户已是智能体。扬说客户其实还是人，只是通过自己的智能体来使用 Apify（字幕此处误识别为 Zapier）。他表示自己看好智能体支付，去年在 AI 工程师世界博览会上他可能是唯一讲这个话题的人，但交易量还没起来：人们让智能体办事时给的是固定的 API 密钥和服务清单，而不是信用卡。他认为还会有两三个关键解锁点，之后大部分交易会由智能体自己完成。关于协议，扬说 x402 全球月交易量约 150 万美元，“放到全球看几乎不算什么”；Stripe 和 Tempo 的开放协议 MPP 大约只有 1500 美元，swyx 评价为“基本等于不存在，还是原型阶段”。现实中用户是订阅制：刷信用卡订比如每月 20 美元的套餐，按月汇总计费；很多人只来 Apify 界面一次拿 API 密钥，粘贴进 Claude 后就不再回来。扬认为 MCP 已成为 Apify 很好的分发渠道，目标是成为接入 Claude、ChatGPT 等产品时最有价值的 MCP 连接器。他透露，前天 Apify 宣布支持 MPP，并与 Stripe 合作。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s6">
+<div class="sum-top"><span class="sum-num">6</span><span class="sum-title">钱包与可变计费：为什么要提前支持智能体支付</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">swyx 复述现状：信用卡、订阅、API 密钥、按用量或月底账单；而扬设想的转变是智能体拥有预存额度的钱包，自己决定怎么花，并用最终胜出的协议完成支付。扬同意，理由是智能体要完成更长、更复杂的任务，迟早需要钱和经济自主权。swyx 反问：如果有足够多的 API 密钥是不是就够了？扬说前提是能弄到一万个；swyx 指出，成为“一把钥匙打开其他所有密钥”的那个 API 密钥对 Apify 有利，扬回应“一个 API 密钥，10 万个服务”。swyx 追问为何这么在意智能体商务。扬解释：简单的按次固定收费 API 很容易接入智能体支付，但 Apify 的工具是可变、开放式计费——有时按事件收费，有时按算力收费——要把它对应到智能体支付标准并不简单，目前还没完全做到。所以尽早支持是战略押注，免得将来再花半年重建计费系统。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s7">
+<div class="sum-top"><span class="sum-num">7</span><span class="sum-title">自建计费系统，以及一天 1000 张发票的上限</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">swyx 问 Apify 的计费是自建还是用 Metronome、Amberflo 这类服务。扬说公司已有 10 年历史，早于这些公司：最初用 PayPal 旗下的 Braintree，但对方投入不多，后来支付换成 Stripe；当时 Stripe Billing 还在内测，不支持他们需要的场景，而他们不想为迁就计费系统改变商业模式，于是扬自己开发了计费系统。他说那段日子至今会做噩梦，但系统能用，所以现在虽然考虑迁移，最后还是“能用就这样吧”。swyx 说计费是最难替换的系统，坏了就亏钱或惹恼客户；他以前在 Temporal 的经历也是大家对计费特别谨慎，却没工程师愿意做。扬举例：今年早些时候计费系统突然开不出账单，因为发票编号中当天序号只留了三位，一天最多 1000 张，几年前定下时以为永远到不了，结果真的撞上了；修复后现在一天可开 1 万张。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s8">
+<div class="sum-top"><span class="sum-num">8</span><span class="sum-title">“工具界的 OpenRouter”：专注、飞轮与网络效应护城河</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">swyx 说今年的大主题之一是路由器（如 OpenRouter），并称 Apify 像一个“除了大语言模型以外什么都路由”的路由器；扬认可“工具界的 OpenRouter”这个说法。被问为什么没做大语言模型路由器时，扬说公司已有不小的业务，很难突然开新方向，得专门拆新团队；同理他们有算力基础设施，也许该做沙箱生意，运行的工作负载比一些知名沙箱公司还多，但没有往那边走。swyx 总结通常的答案就是专注。扬认为 OpenRouter 是例外：这类市场的关键是像 Airbnb 在短租领域那样成为第一个主导者；有人买了数据中心或 200 台 Mac mini 想卖推理，会去 OpenRouter，开发者也默认接入它，于是供给越多需求越多，飞轮转起来——这也是 Stripe 愿意付高溢价收购它的原因，因为这种地位生成不出来。扬说 Apify 的押注是成为面向 AI 的最大工具市场；在写软件成本趋向零的时代，护城河是网络效应、分发能力，或物理世界的算力等，对 Apify 来说就是网络。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s9">
+<div class="sum-top"><span class="sum-num">9</span><span class="sum-title">安全：Apify 两天前的安全事件，以及“系统已经很难保护”</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">swyx 问扬现在最关注的 AI 主题。扬回答是安全，并说大约两天前 Apify 自己发生了一次安全事件，仍在处理，消息已经上了 Twitter。他认为现在的系统总体上很难保护，几乎每天都有重大漏洞公布，甚至要重新审视整个技术栈，思考让服务器在线运行是否还有办法保护。扬说公司在做渗透测试，也有 SOC 2 认证，但大型平台攻击面大：攻击者若进入某一名员工的电脑（公司有几百名员工），就可能从一个系统渗透到另一个。团队昼夜不停地调查，相信已堵住所有入口，并在改造大部分基础设施防止再发。处理上他们尽量透明，一知道情况就联系客户，告知可能暴露的数据类型；看起来影响有限，但调查未结束。swyx 提到 Fireworks 和 Notion 相关的事件，说 Notion 称只有 1.5% 的客户受影响，但他收到了大约四封相关邮件，说法有点前后不一。扬说这就是新现实：攻入系统的成本已变得非常低。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s10">
+<div class="sum-top"><span class="sum-num">10</span><span class="sum-title">押注 2027：面向智能体的体验、集成合作与分发瓶颈</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">swyx 问 Apify 押注 2027 年的方向。扬说他们打造智能体体验（AX）已有约两年，并且有效：确保所有功能可通过 MCP、以纯文本方式访问，提供智能体技能，并接入各种连接器。他们在和不同平台建立集成合作，最近上线了与 Laravel 的集成，目标是无处不在，让外部平台用户轻松把 Apify 接入工作流。扬强调，创作者在 Apify 发布新工具后，可以确信它马上在各处可用；现在软件产出太多，分发成了真正的瓶颈，Apify 帮创作者解决分发。另一侧是扩大需求，他们在做大量营销，鼓励大家把 Apify 接入 Claude，强调开箱即用。swyx 总结：还是市场两边的问题。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s11">
+<div class="sum-top"><span class="sum-num">11</span><span class="sum-title">小型活动的价值，以及智能体支付的触发点</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">谈到这次 AIE，扬说他喜欢规模小一点的形式：大型会议约 5000 人，几乎见不到人，场次之间走动要一个小时；世界博览会他还会去，但更喜欢能真正交流的小场。swyx 说他在调整世界博览会，想让它保持规模又有亲近感；今年是第一次在莫斯科尼中心（Moscone）举办，熟悉场地后会用得更好，他的迭代周期是一年。扬说 Apify 已在关注伦敦那场活动，并乐意再次赞助；swyx 说伦敦场地在宝可梦世界锦标赛旁边，会有交换卡牌等联动和周边机会。收尾时 swyx 认为世界和智能体需要这样一层集成，ChatGPT 插件商店并没有真正做到，他也在等智能体率先带动这件事，但不知道触发点是什么。扬认为触发点是 Claude 或 ChatGPT 原生支持，比如出现“每次对话 5 美元”的选项。swyx 提到（字幕开头缺失）有钱包、Grok 有钱包，只是没被用起来，基本只用来发创作者奖励。</p>
+</a></li>
+</ol></nav>
+<div class="body-div" id="body"><h2 class="body-h">原文</h2></div>
+<div class="legend"><span class="spk-0">肖恩·王（Shawn Wang / swyx）<em>主持</em></span><span class="spk-1">扬·丘恩（Jan Čurn）<em>嘉宾</em></span></div>
+<main class="transcript" id="main">
+<section class="body-sec" id="sec-s1">
+<div class="body-sec-head"><h3>开场：智能体买的第一样东西，会不会是一次 API 调用？</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-1 guest" data-spk="jan"><div class="label"><span class="badge" title="扬·丘恩（Jan Čurn）">扬</span></div><div class="content">
+<p><span class="tag">【片头剪辑】</span>如果我们希望智能体去完成越来越长、越来越复杂的任务，那么到某个时候，我们就得给它们钱，给它们一定的经济自主权。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>大家好，我是 swyx。最近我在 Twitter 上一直在参与一场争论：智能体支付（agentic payments）到底会不会成为现实。我觉得，放眼 2027、2028 年，这是分歧最大的押注之一。红杉资本（Sequoia）的阿尔弗雷德·林（Alfred Lin）最近说，那些嘲笑“黑色星期五”智能体商务数据的人，忘了我们当年自己有多不愿意把信用卡放到互联网上。他当然最有资格说这话，出自他之口的这个提醒值得认真对待。但我在想，我们是不是看错了地方。如果你的智能体买的第一样东西不是一双鞋，而是一次 API 调用呢？</p>
+<p>今天我们继续 AI 工程师大会（AI Engineer，简称 AIE）的报道，嘉宾是 Apify 联合创始人兼首席执行官扬·丘恩（Jan Čurn），他已经多次在 AIE 上演讲。他的公司做得非常好，好得出人意料，本质上就是在为智能体提供这类服务：用一个 API 密钥，就能调用大约 10 万个工具。今年 Stripe 收购 OpenRouter 之后，大家都在找“工具界的 OpenRouter”，Apify 显然是候选之一。这场讨论会聊到为智能体做工具的经济账、我们是不是真的需要新的支付通道，以及给智能体一个自己的钱包之后会发生什么。</p>
+</div></div>
+<div class="marker-line"><span class="tag">[已省略广告：Jira by Atlassian]</span></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>我们现在就在 AIE 现场。欢迎扬再次来到节目。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s2">
+<div class="body-sec-head"><h3>Apify 是什么：10 万个工具、5000 名开发者的 AI 工具市场</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-1 guest" data-spk="jan"><div class="label"><span class="badge" title="扬·丘恩（Jan Čurn）">扬</span></div><div class="content">
+<p>嘿，很高兴又来了。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>我记得，你是我们 MCP 专题第一个被录取的演讲者，而且你是用 MCP 提交申请的。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jan"><div class="label"><span class="badge" title="扬·丘恩（Jan Čurn）">扬</span></div><div class="content">
+<p>对，那次……</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>我记得那次，挺好玩的。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jan"><div class="label"><span class="badge" title="扬·丘恩（Jan Čurn）">扬</span></div><div class="content">
+<p>其实有点像个噱头。当然，大家完全可以通过普通网站，或者用 API、命令行来申请。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>那我们来讲讲 Apify 吧。你们也有一些不错的里程碑可以分享，先给听众简单介绍一下。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jan"><div class="label"><span class="badge" title="扬·丘恩（Jan Čurn）">扬</span></div><div class="content">
+<p>当然。其实第一届 AI 工程师世界博览会（AI Engineer World&#x27;s Fair）正好赶上 MCP 最火的时候，所以用 MCP 来申请、吸引注意，完全说得通。简单说，Apify 在做一个面向 AI 的工具市场。市场上大约有 10 万个工具，我们管它们叫 Actor（行动器），覆盖各种各样的用途，主要还是围绕网页数据：帮你从社交媒体、电商、酒店旅游、搜索引擎等网站获取数据。不过我们也在越来越多地引入自动化工具、智能体这类东西。</p>
+<p>这些工具，也就是这些 Actor，绝大多数是社区开发的。全球大约有 5000 名开发者，而且他们从中赚到的钱越来越多。所以这是一个市场：供给来自我们的创作者，需求来自客户——我们现在全球大概有 10 万个客户。业务一直不错，对网页数据和工具的需求在增长，越来越多的智能体在购买。我们的年经常性收入（ARR）快到 1 亿美元了，现在大概是 8000 万美元，但涨得很快，同比增长大约三倍。所以没什么可抱怨的。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s3">
+<div class="body-sec-head"><h3>双边市场：冷启动之后，瓶颈在需求；每月 200 万美元付给创作者</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>对，对。有一点挺有意思。我自己以前在做集成业务的 Airbyte 工作过，不知道你……</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jan"><div class="label"><span class="badge" title="扬·丘恩（Jan Čurn）">扬</span></div><div class="content">
+<p>哦，当然，我知道他们。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>我觉得维持双边市场的形态挺难的：你依赖贡献者，但他们做出来的东西有时质量不行；同时你自己做的第一方工具也得维护。这是件很磨人的事。对你们来说，最大的难题是什么？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jan"><div class="label"><span class="badge" title="扬·丘恩（Jan Čurn）">扬</span></div><div class="content">
+<p>嗯，双边市场确实很难。刚起步的时候没有供给；没有供给就没有需求，没有需求也就没有供给。这就是市场的“先有鸡还是先有蛋”问题，也就是冷启动问题。过了这一关之后，我觉得我们现在的主要约束在需求这一侧，我们更想把需求做大。因为只要有需求，要找到愿意开发、发布工具并靠它赚钱的人，其实相对容易。我们现在每个月大约付给创作者 200 万美元，差不多是去年的四倍，所以这套模式是成立的。</p>
+<p>对很多创作者来说，Apify 已经成了他们的主要收入来源。能支持世界各地的这些人，我们特别自豪。这些创作者一直在寻找新点子，对 Apify 和这个市场投入很深。所以只要我们能为他们做出来的东西找到用户，他们就很乐意去做。而且有了 AI，开发新东西越来越简单。有些创作者已经围绕自己的 Actor 搭起了“软件工厂”，只要有个想法丢进去，一天就能做完。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s4">
+<div class="body-sec-head"><h3>网页抓取、长尾工具，以及从数据走向工作流和数据集</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>你们最受欢迎的连接器是哪些？最流行的是什么，最重要的又是什么？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jan"><div class="label"><span class="badge" title="扬·丘恩（Jan Čurn）">扬</span></div><div class="content">
+<p>我们公司是从网页数据领域起家的，所以网页抓取现在仍然是主要的驱动力。想想世界上最热门的网站，那些基本就是最热门的抓取目标，因为这些数据有价值：主流社交媒体、视频频道和视频网站、地图、搜索引擎，都是这一类。但我们也有一条很长的长尾，比如一些冷门网站或数据源，在亚洲你可能听都没听说过。哪怕只能找到大约 20 个客户，每个客户付几百美元，对开发并维护这个连接器的人来说，也已经是一笔可观的收入。</p>
+<p>所以我们的一个特点就是长尾真的很长：工具超过 10 万个，我们自己无论如何也做不出、维护不了这么多。现在有了 AI，也许做得出来，但我们不会知道该做哪些、点子从哪里来。我们从网页数据起步，所以大多数用途仍然围绕网页数据，它相当于你工作流的输入。比如你在做营销外联自动化，或者销售线索生成流程，都需要数据作为输入。但很多这类工作流仍然跑在 Apify 之外，我们现在想把更多这类工作流接进来，因为事实证明，Apify 也是一个挺适合运行工作流的地方。过去 10 年我们一直在建设基础设施，已经相当稳健了。所以我们想引入越来越多的自动化场景，从网页数据扩展到自动化、智能体等等。</p>
+<p>我们相信市场模式在网页数据上是行得通的，那在相邻领域为什么不行呢？举个有意思的例子：在 AI 写代码、AI 能比较轻松地生成各种软件的时代，价值越来越落在数据集上。你做一个数据集，然后出售访问权限。外面有很多“数据即服务”（data as a service）公司，我们在分发上能帮到它们：它们可以把 API 发布到 Apify 上，为自己的数据多争取一条分发渠道，覆盖各种用途。我们看到行业正在往这个方向走，很多竞争对手现在也在提供这类数据集，几乎每周都有新东西。这是个令人兴奋的领域。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s5">
+<div class="body-sec-head"><h3>智能体支付的现状：仍是订阅加 API 密钥，x402 月交易量约 150 万美元</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>是啊，是啊。在 AI 时代，AI 工程对你们的业务有什么影响？我猜你们现在的客户大多数已经是智能体了，对吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jan"><div class="label"><span class="badge" title="扬·丘恩（Jan Čurn）">扬</span></div><div class="content">
+<p>其实还是人在用，只不过他们是通过自己的智能体来使用【字幕原文为 Zapier，按上下文应为 Apify】。我们非常看好智能体支付。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>是智能体商务（Agentic Commerce）专题吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jan"><div class="label"><span class="badge" title="扬·丘恩（Jan Čurn）">扬</span></div><div class="content">
+<p>哦，对，那是今年的事。但就算是去年，我想我也是 AI 工程师世界博览会上唯一一个讲智能体支付的人。我也希望它能发展起来。不过交易量还没有起来。人们确实在用智能体替自己办事，但用的仍然是固定的 API 密钥：他们给智能体一份固定的服务清单，而不是给它一张信用卡让它自己去买东西。但我觉得这会改变。我觉得还会出现两三个关键的解锁点，到那时智能体经济才会真正启动，大部分交易会由智能体自己完成。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>这些支付都走 x402 吗？还是说……</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jan"><div class="label"><span class="badge" title="扬·丘恩（Jan Čurn）">扬</span></div><div class="content">
+<p>我想 x402 现在全球的月交易量大约是 150 万美元，放到全球范围看几乎不算什么。MPP，也就是 Stripe 和 Tempo 推出的那个开放协议，我想大约只有 1500 美元。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>基本等于不存在，我觉得还只是原型阶段。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jan"><div class="label"><span class="badge" title="扬·丘恩（Jan Čurn）">扬</span></div><div class="content">
+<p>那么，好，好，那么……</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>所以人们就是用信用卡购买，有些就是……</p>
+<p>而且每次还要收 30 美分的手续费？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jan"><div class="label"><span class="badge" title="扬·丘恩（Jan Čurn）">扬</span></div><div class="content">
+<p>哦，不，不，不。他们就是订阅。我们按月汇总计费。他们输入信用卡，订阅比如我们每月 20 美元的套餐。我们经常听到的情况是：他们只来我们的界面一次，拿到 API 密钥，复制粘贴到 Claude 里，之后就再也没来过我们这里。这种说法我们听得越来越多。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>但这对你们是好事吧？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jan"><div class="label"><span class="badge" title="扬·丘恩（Jan Čurn）">扬</span></div><div class="content">
+<p>是的，MCP 对我们来说已经成了一个很好的分发渠道。作为一家公司，我们的目标是让 Apify 成为你能接入 Claude、ChatGPT 等产品的、最有价值的那个 MCP 连接器，让你从网络上获得比现在多得多的价值。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>对，对。好，这块先聊到这。继续之前，关于智能体商务还有别的要补充吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jan"><div class="label"><span class="badge" title="扬·丘恩（Jan Čurn）">扬</span></div><div class="content">
+<p>我们是支持者，我们已经准备好了。就在昨天——抱歉，是前天——我们宣布支持 MPP，并和 Stripe 在这件事上合作。所以我们已经准备好了，等它真正起飞的时候——我相信它会起飞，我们相信它会增长。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s6">
+<div class="body-sec-head"><h3>钱包与可变计费：为什么要提前支持智能体支付</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>好，我想具体确认一下我的理解。现在的现状是：有人输入信用卡，有某种订阅，拿到一个 API 密钥，按用量付费，或者月底收到一张账单，差不多就是这样。</p>
+<p>而你设想的转变是：智能体有一个钱包，里面预存了一些额度，由智能体自己决定怎么花，并用这些协议中最终胜出的那一个，自己去完成支付。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jan"><div class="label"><span class="badge" title="扬·丘恩（Jan Čurn）">扬</span></div><div class="content">
+<p>对，完全是这样。因为如果我们希望智能体去完成越来越长、越来越复杂的任务，那么到某个时候，我们就得给它们钱，给它们一定的经济自主权。这个世界上，不花钱能做成的事毕竟有限。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>但如果我手里有足够多的 API 密钥，也许就够了。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jan"><div class="label"><span class="badge" title="扬·丘恩（Jan Čurn）">扬</span></div><div class="content">
+<p>嗯，前提是你能弄到一万个。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>所以其实我想说，成为那个“一把钥匙打开其他所有 API 密钥”的 API 密钥，对你们的业务是有利的。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jan"><div class="label"><span class="badge" title="扬·丘恩（Jan Čurn）">扬</span></div><div class="content">
+<p>哦，对，这也是另一个优势：一个 API 密钥，10 万个服务。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>那你们为什么这么在意智能体商务？我有点不明白。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jan"><div class="label"><span class="badge" title="扬·丘恩（Jan Čurn）">扬</span></div><div class="content">
+<p>因为等它起飞的时候——我相信它会起飞——我们希望已经准备好了。如果你卖的是一个简单的 API，每次调用收固定费用，接入智能体支付相对容易。但对我们来说，我们的工具是可变计费的，是开放式的，你事先并不知道成本：有时按事件收费，有时只按算力收费，等等。要把我们的商业模式、用户为我们的工具付费的方式，对应到这些智能体支付标准上，并不是一件简单的事，而且我觉得我们还没有完全做到。所以对我们来说，尽早支持它是战略性的：等它真正起飞时我们已经准备好，不用再花半年时间重建计费系统去适配。对我们来说，这更像是一个战略押注。当然，做点新东西本身也很酷。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s7">
+<div class="body-sec-head"><h3>自建计费系统，以及一天 1000 张发票的上限</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>是啊，是啊。说到计费系统，只要有人提起计费系统，我都会问这个问题：你们是自己做了一套类似 Metronome 的系统，还是用 Amberflo？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jan"><div class="label"><span class="badge" title="扬·丘恩（Jan Čurn）">扬</span></div><div class="content">
+<p>我们都成立 10 年了，所以……</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>所以你们比这些公司都早。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jan"><div class="label"><span class="badge" title="扬·丘恩（Jan Čurn）">扬</span></div><div class="content">
+<p>对。一开始我们用的是 PayPal 旗下的 Braintree 作为计费服务商，但可以说他们在这块投入不多，所以后来我们把支付换成了 Stripe。可当时 Stripe Billing 我想还只是内测阶段，不支持我们需要的那些场景。我们又不想为了迁就计费系统去改变自己的计费模式和商业模式。于是我们可能有点天真，计费系统其实是我自己开发的。那段日子我到现在还会做噩梦，但它能用，我们想支持的场景都支持了。所以现在我们会想：要不要迁移？然后又想：它能用啊，那就这样吧。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>对，这是最难替换的系统，因为一旦出问题，你要么亏钱，要么让客户不满。我以前在 Temporal 做过相关的工作，大家对计费系统总是特别谨慎，因为这是你赚钱的途径。而出人意料的是，没有工程师愿意做这个。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jan"><div class="label"><span class="badge" title="扬·丘恩（Jan Čurn）">扬</span></div><div class="content">
+<p>我理解，没人喜欢干这个。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>它又非常关键。一旦出了问题，责任就是你的。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jan"><div class="label"><span class="badge" title="扬·丘恩（Jan Čurn）">扬</span></div><div class="content">
+<p>对，挺有意思的。比如今年早些时候我们遇到一个 bug：计费系统突然开不出账单了。原因是发票编号里，用来表示当天序号的那一段我们只留了三位数字，所以一天最多只能开 1000 张发票。当初我们想，我们不可能达到这个数量——那是几年前定的。结果现在真的撞上了。我们说，这倒是个挺“幸福”的 bug。当然已经修好了，现在一天能开 1 万张发票。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s8">
+<div class="body-sec-head"><h3>“工具界的 OpenRouter”：专注、飞轮与网络效应护城河</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>对，对。好，回到 API 密钥这门生意，先把智能体商务放一边。今年另一个大主题是路由器，比如 OpenRouter。你们有点像一个“除了大语言模型以外，什么都路由”的路由器。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jan"><div class="label"><span class="badge" title="扬·丘恩（Jan Čurn）">扬</span></div><div class="content">
+<p>我会说，有点像工具界的 OpenRouter。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>这个说法挺好。那你们为什么没有去做大语言模型的路由器？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jan"><div class="label"><span class="badge" title="扬·丘恩（Jan Čurn）">扬</span></div><div class="content">
+<p>问得好。我想，一旦你经营一家公司有了一段时间，上面已经跑着不小的业务，就会遇到这种“路由器困境”：很难突然去做一件全新的事情，你得专门拆出一个新团队来做。同样，我们也可以说：我们有这套算力基础设施，当初也许该去做沙箱（sandbox）生意。我们运行的工作负载很多，比一些知名的沙箱公司还多。但我们……我也不知道，就是没有往那个方向多走。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>对，通常的答案就是专注。某种意义上，你们是除了大语言模型之外什么都路由的路由器，看起来好像很容易再加一块业务。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jan"><div class="label"><span class="badge" title="扬·丘恩（Jan Čurn）">扬</span></div><div class="content">
+<p>从这个意义上说，OpenRouter 是个例外。在这类市场里，关键是成为第一个占据整个市场的主导者，就像 Airbnb 在短租领域做到的那样。OpenRouter 在推理（inference）上做到了这一点。现在，如果你买了一个数据中心，或者买了 200 台 Mac mini，想把算力卖出去，你会去哪里？你可以在 OpenRouter 上卖推理服务。如果你是开发者，你会接入 OpenRouter，因为那是默认选择，所有模型都在上面。于是供给越多，需求越多。他们算是把这个飞轮转起来了。我觉得这也是 Stripe 愿意为此支付那么高溢价的原因：这种东西是生成不出来、创造不出来的。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>对，对，对，完全同意。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jan"><div class="label"><span class="badge" title="扬·丘恩（Jan Čurn）">扬</span></div><div class="content">
+<p>所以这就是我们的押注：我们想成为面向 AI 的最大工具市场。这种东西没法被轻易替代，也没法被生成出来。在编写软件的成本趋向于零的时代，护城河还剩下什么？我觉得网络效应是其中之一，还有比如分发能力，或者物理世界里的算力、物理世界里的某些东西。对我们来说，护城河就是网络。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s9">
+<div class="body-sec-head"><h3>安全：Apify 两天前的安全事件，以及“系统已经很难保护”</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>好，我们把话题放宽一点。你参加过很多次 AIE，现在你最关注的 AI 主题是什么？泛指 AI 工程，不一定是这次大会。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jan"><div class="label"><span class="badge" title="扬·丘恩（Jan Čurn）">扬</span></div><div class="content">
+<p>我会说是安全，我想对所有人来说都是。这件事已经上了 Twitter。大概两天前，我们自己发生了一次安全事件，现在还在处理中。现实是，我觉得现在的系统总体上已经很难保护了。几乎每天都有重大漏洞被公布。我觉得现在真的不可能把每一个系统都保护好。所以我们得重新审视整个技术栈：如果我们想让一台服务器在线运行，到底还有没有办法保护它？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>你们做过安全审计吗？不管是请第三方，还是用大量 AI 去检查？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jan"><div class="label"><span class="badge" title="扬·丘恩（Jan Čurn）">扬</span></div><div class="content">
+<p>哦，当然，我们在做渗透测试，也有 SOC 2 认证等等。但归根结底，大型平台的攻击面很大。比如攻击者如果能进入某一名员工的电脑——我们有几百名员工——就可能从一个系统渗透到另一个系统。调查还在进行，团队现在几乎昼夜不停地在处理。我们相信已经堵住了所有入口，同时也在改造基础设施的很大部分，确保这种事不再发生。但这当然很不幸，很糟糕，我还能说什么呢。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>是啊，很遗憾听到这个。你们在处理安全事件时，有没有遵循什么最佳实践？比如立即披露？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jan"><div class="label"><span class="badge" title="扬·丘恩（Jan Čurn）">扬</span></div><div class="content">
+<p>哦，有，我们尽量做到透明，所以一知道情况就立即联系了客户。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>对，不过……</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jan"><div class="label"><span class="badge" title="扬·丘恩（Jan Čurn）">扬</span></div><div class="content">
+<p>只要我们知道了后续步骤，就会告诉他们可能暴露了哪类数据等等。看起来影响是有限的，但调查仍在进行。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>对，现在 Fireworks 那边也有一起。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jan"><div class="label"><span class="badge" title="扬·丘恩（Jan Čurn）">扬</span></div><div class="content">
+<p>哦，对，我听说了。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>他们那边基本上是 Notion 被攻破了，我觉得 Notion 对此不太高兴。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jan"><div class="label"><span class="badge" title="扬·丘恩（Jan Čurn）">扬</span></div><div class="content">
+<p>对，我们也收到了 Notion 发来的邮件。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>好多封 Notion 的邮件。我觉得他们的说法有点前后不一：Notion 说只有 1.5% 的客户受到影响，但我收到了大概四封相关邮件。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jan"><div class="label"><span class="badge" title="扬·丘恩（Jan Čurn）">扬</span></div><div class="content">
+<p>这就是新的现实吧，现在攻入系统的成本已经变得非常非常低了。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s10">
+<div class="body-sec-head"><h3>押注 2027：面向智能体的体验、集成合作与分发瓶颈</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>对，对，对。好，回到 Apify。接下来呢？你们押注 2027 年的方向是什么？是继续做各种集成，继续打造智能体体验吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jan"><div class="label"><span class="badge" title="扬·丘恩（Jan Čurn）">扬</span></div><div class="content">
+<p>当然，这一直是其中一部分。我们打造智能体体验（AX）我想已经有两年了，而且确实有效。基本上该做的都在做：确保所有功能都能通过 MCP、以纯文本的方式访问，提供智能体技能，并集成到所有可能的连接器里。所以我们在和不同平台建立很多集成合作，比如最近上线了与 Laravel 的集成。我们就是想无处不在，让这些外部平台的用户能轻松把 Apify 接入自己的工作流，因为这会给整个生态增加价值。每当有创作者在 Apify 上发布一个新工具，他可以确信这个工具马上就能在各个地方被使用。这也是我们帮助创作者分发软件的原因。现在被创造出来的软件太多了，分发反而成了真正的瓶颈：你做了一个应用，然后呢？如果你想获得用户，接下来该怎么办？我们帮的就是这件事。</p>
+<p>另一方面，我们还得扩大需求。所以我们在做很多营销活动，努力告诉大家：把 Apify 接入你的 Claude 试试看，它开箱即用，你能做到以前做不到的事情。所以基本上，就是同时扩大供给和需求。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>对，还是市场两边的问题。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s11">
+<div class="body-sec-head"><h3>小型活动的价值，以及智能体支付的触发点</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>好，关于这次 AIE 还有别的想法吗？希望你这次过得不错。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jan"><div class="label"><span class="badge" title="扬·丘恩（Jan Čurn）">扬</span></div><div class="content">
+<p>哦，很好。我挺喜欢这种规模小一点的形式。大型会议大概有 5000 人，你几乎见不到什么人，在不同场次之间走动都要一个小时。世界博览会我以后还会再来，但我喜欢小一点的形式，能真正和人见面交流。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>我正在调整世界博览会。我们有一些想法，想让世界博览会保持规模，同时又有亲近感。我觉得整个体验应该围绕这一点来设计，我们可以做得更好。今年是第一次在莫斯科尼中心（Moscone）举办，现在我们已经熟悉这个场地了，会把它用得更好。第一年总是要交学费，我的迭代周期是一年。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jan"><div class="label"><span class="badge" title="扬·丘恩（Jan Čurn）">扬</span></div><div class="content">
+<p>这就是一个标准的年度周期。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>对。总之，非常感谢你们一直支持我们、来参加这些活动，希望你们玩得开心。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jan"><div class="label"><span class="badge" title="扬·丘恩（Jan Čurn）">扬</span></div><div class="content">
+<p>非常感谢，谢谢你们邀请我们。我们已经在关注伦敦那场活动了，我想我们会很乐意再次赞助你们。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>对，欧洲那场会很精彩。有一个吸引点——我不知道这算不算吸引点：我们的场地就在宝可梦世界锦标赛（Pokémon World Championships）旁边。所以会有很多联动，比如交换宝可梦卡牌，我觉得还能开发出很多有趣的周边。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jan"><div class="label"><span class="badge" title="扬·丘恩（Jan Čurn）">扬</span></div><div class="content">
+<p>听起来很棒，期待那场活动。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>非常感谢，很高兴又聊了一回。恭喜你们取得的成绩。我觉得这个世界和智能体确实需要这样一层集成。我不认为 ChatGPT 的插件商店真正做到了这一点，所以这方面还需要大量打磨和商业化。我也在等智能体率先把这件事带动起来。作为一个关注这门生意的人【字幕原文为 “as a finance person”，原意不太确定】，我很想看到这种事情发生，只是我不知道触发点是什么，和你一样。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jan"><div class="label"><span class="badge" title="扬·丘恩（Jan Čurn）">扬</span></div><div class="content">
+<p>我会说，等到 Claude 或 ChatGPT 原生支持它的时候，比如界面上有个选项：每次对话 5 美元。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p><span class="tag">【字幕开头缺失】</span>……是有钱包的。Grok 有钱包，只是没有被用起来。基本上就是用来发创作者奖励，在 Grok 里大概就是这些。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jan"><div class="label"><span class="badge" title="扬·丘恩（Jan Čurn）">扬</span></div><div class="content">
+<p>我们拭目以待，拭目以待。好，非常感谢。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="肖恩·王（Shawn Wang / swyx）">肖恩</span></div><div class="content">
+<p>非常感谢。</p>
+</div></div>
+</section>
+</main><footer class="note">字幕整理稿 · 仅供阅读参考</footer>
+</div>
+<button id="top" type="button" title="回到顶部">↑</button>
+<script id="data" type="application/json">{"channel": "Latent Space", "title": "智能体商务的现状｜Apify CEO 扬·丘恩（Jan Čurn）", "url": "https://www.youtube.com/watch?v=RgKcyG61-3Y", "videoId": "RgKcyG61-3Y", "published_at": "2026-12-08", "duration": 1453, "caption_source": "yt-dlp-auto / auto-en-orig", "guests": ["扬·丘恩（Jan Čurn）"], "speakers": [{"id": "swyx", "name": "肖恩·王（Shawn Wang / swyx）", "role": "host", "short": "肖恩"}, {"id": "jan", "name": "扬·丘恩（Jan Čurn）", "role": "guest", "short": "扬"}], "intro": {"summary": "Latent Space 在 AI 工程师大会（AIE）现场的一期访谈，主持人肖恩·王（swyx）对话 Apify 联合创始人兼 CEO 扬·丘恩（Jan Čurn），主题是智能体商务。Apify 是一个面向 AI 的工具市场，约 10 万个工具（Actor），约 5000 名社区开发者，约 10 万客户，ARR 约 8000 万美元、正接近 1 亿美元，同比增长约三倍，每月付给创作者约 200 万美元（约为去年四倍）。扬认为智能体支付终将到来，但现在交易量很小：x402 全球月交易量约 150 万美元，Stripe 与 Tempo 的 MPP 约 1500 美元；现实中用户仍是订阅加固定 API 密钥。Apify 前天宣布支持 MPP 并与 Stripe 合作，扬称之为战略押注，因为 Apify 的可变计费（按事件、按算力）难以直接套进智能体支付标准。他还把 Apify 定位为“工具界的 OpenRouter”，认为写软件成本趋零后，护城河是网络效应。节目还谈到 Apify 两天前的安全事件、面向智能体的产品与集成，以及智能体支付的触发点可能是 Claude 或 ChatGPT 原生支持。", "points": ["规模：Apify 市场上约 10 万个工具（Actor），约 5000 名社区开发者，约 10 万客户；ARR 约 8000 万美元、接近 1 亿美元，同比增长约三倍；每月付给创作者约 200 万美元，约为去年四倍，很多人以此为主要收入。", "需求侧瓶颈：过了双边市场的冷启动后，Apify 当前主要约束在需求；长尾工具哪怕只有约 20 个客户、每人几百美元，也能成为开发者的可观收入。", "智能体支付仍小：x402 全球月交易量约 150 万美元，MPP 约 1500 美元；用户现实中订阅如每月 20 美元套餐，拿一次 API 密钥粘进 Claude 就不再回来。Apify 前天宣布支持 MPP 并与 Stripe 合作。", "可变计费的难点：固定按次收费的 API 容易接入智能体支付，但 Apify 按事件、按算力等可变计费，难以对应智能体支付标准，所以提前支持是为了避免将来花半年重建计费系统。计费系统是扬自己开发的；今年早些时候发票编号只留三位当天序号，一天上限 1000 张被撞上，修复后可到 1 万张。", "护城河与安全：扬认为 OpenRouter 像 Airbnb 一样成为推理市场的默认主导者，这是 Stripe 付高溢价的原因；Apify 想成为面向 AI 的最大工具市场，护城河是网络效应。安全方面，Apify 两天前发生安全事件仍在调查，扬称攻入系统的成本已变得非常低。"], "verdict": "值得看：关注智能体支付、API/工具市场、开发者平台商业模式的人。可跳过：只想看具体工具演示的人，本期以商业模式和行业判断为主。", "audience": "AI 工程、开发者工具、智能体基础设施与支付方向的从业者、创业者和投资人。"}, "sections": [{"id": "s1", "title": "开场：智能体买的第一样东西，会不会是一次 API 调用？", "start_sec": 0, "summary": "片头剪辑先放出扬·丘恩（Jan Čurn）的一句话：如果希望智能体完成越来越长、越来越复杂的任务，迟早要给它们钱和一定的经济自主权。主持人肖恩·王（swyx）介绍说，他最近在 Twitter 上参与争论“智能体支付会不会成为现实”，并认为这是展望 2027、2028 年时分歧最大的押注之一。红杉资本的阿尔弗雷德·林（Alfred Lin）提醒过，嘲笑“黑色星期五”智能体商务数据的人，忘了人们当年有多不愿意把信用卡放到网上；swyx 认同这个提醒，但提出换个角度看：智能体买的第一样东西也许不是一双鞋，而是一次 API 调用。本期是 Latent Space 的 AIE 现场报道，嘉宾是 Apify 联合创始人兼 CEO 扬·丘恩。swyx 介绍 Apify 用一个 API 密钥就能提供约 10 万个工具；今年 Stripe 收购 OpenRouter 后，大家都在找“工具界的 OpenRouter”，Apify 是候选之一。本期话题包括为智能体做工具的经济账、是否需要新的支付通道，以及给智能体自己的钱包会怎样。中间是一段 Jira by Atlassian 的赞助口播，已省略。"}, {"id": "s2", "title": "Apify 是什么：10 万个工具、5000 名开发者的 AI 工具市场", "start_sec": 111, "summary": "扬回忆，他是 AIE 的 MCP 专题第一个被录取的演讲者，而且是用 MCP 提交的申请；他承认这有点像噱头，因为大家也可以通过普通网站、API 或命令行申请，但当时第一届 AI 工程师世界博览会正赶上 MCP 最火的时候。他介绍 Apify 是一个面向 AI 的工具市场，约有 10 万个工具，他们称之为 Actor（行动器），主要围绕网页数据——社交媒体、电商、酒店旅游、搜索引擎等，同时也在引入自动化工具和智能体。绝大多数 Actor 由社区开发，全球约 5000 名开发者，收入还在增加；客户约 10 万个。扬说公司年经常性收入（ARR）快到 1 亿美元，目前约 8000 万美元，同比增长约三倍。"}, {"id": "s3", "title": "双边市场：冷启动之后，瓶颈在需求；每月 200 万美元付给创作者", "start_sec": 213, "summary": "swyx 说自己以前在做集成业务的 Airbyte 工作过，认为维持双边市场很难：依赖贡献者但质量参差，同时还要维护自家的第一方工具。扬同意双边市场很难，起步时是“先有鸡还是先有蛋”的冷启动问题——没有供给就没有需求，反之亦然。过了冷启动之后，Apify 当前的主要约束在需求侧。原因是只要有需求，就比较容易找到愿意开发、发布工具赚钱的人：Apify 现在每月大约付给创作者 200 万美元，约为去年的四倍。对很多创作者来说，Apify 已是主要收入来源。扬还说，有了 AI，开发新东西越来越简单，一些创作者已经围绕自己的 Actor 搭起“软件工厂”，有个想法一天就能做完。"}, {"id": "s4", "title": "网页抓取、长尾工具，以及从数据走向工作流和数据集", "start_sec": 321, "summary": "扬说 Apify 从网页数据起家，网页抓取至今仍是主要驱动力，热门目标就是全球最热门的网站：主流社交媒体、视频网站、地图、搜索引擎。同时存在很长的长尾——一些冷门网站或数据源，哪怕只有约 20 个客户、每人付几百美元，对开发和维护这个连接器的人来说也是可观收入。工具超过 10 万个，Apify 自己不可能全部开发维护；有了 AI 也许能做，但不知道该做哪些。网页数据通常是工作流的输入，比如营销外联自动化、销售线索生成，但很多工作流仍跑在 Apify 之外，公司想把它们接进来，因为过去 10 年建设的基础设施足够稳健。扬还提出：AI 让写软件的成本下降后，价值越来越多地落在数据集上；很多“数据即服务”公司可以把 API 发布到 Apify，多一条分发渠道，竞争对手也几乎每周都推出新的数据集。"}, {"id": "s5", "title": "智能体支付的现状：仍是订阅加 API 密钥，x402 月交易量约 150 万美元", "start_sec": 496, "summary": "swyx 问 AI 工程如何影响 Apify，是否大多数客户已是智能体。扬说客户其实还是人，只是通过自己的智能体来使用 Apify（字幕此处误识别为 Zapier）。他表示自己看好智能体支付，去年在 AI 工程师世界博览会上他可能是唯一讲这个话题的人，但交易量还没起来：人们让智能体办事时给的是固定的 API 密钥和服务清单，而不是信用卡。他认为还会有两三个关键解锁点，之后大部分交易会由智能体自己完成。关于协议，扬说 x402 全球月交易量约 150 万美元，“放到全球看几乎不算什么”；Stripe 和 Tempo 的开放协议 MPP 大约只有 1500 美元，swyx 评价为“基本等于不存在，还是原型阶段”。现实中用户是订阅制：刷信用卡订比如每月 20 美元的套餐，按月汇总计费；很多人只来 Apify 界面一次拿 API 密钥，粘贴进 Claude 后就不再回来。扬认为 MCP 已成为 Apify 很好的分发渠道，目标是成为接入 Claude、ChatGPT 等产品时最有价值的 MCP 连接器。他透露，前天 Apify 宣布支持 MPP，并与 Stripe 合作。"}, {"id": "s6", "title": "钱包与可变计费：为什么要提前支持智能体支付", "start_sec": 662, "summary": "swyx 复述现状：信用卡、订阅、API 密钥、按用量或月底账单；而扬设想的转变是智能体拥有预存额度的钱包，自己决定怎么花，并用最终胜出的协议完成支付。扬同意，理由是智能体要完成更长、更复杂的任务，迟早需要钱和经济自主权。swyx 反问：如果有足够多的 API 密钥是不是就够了？扬说前提是能弄到一万个；swyx 指出，成为“一把钥匙打开其他所有密钥”的那个 API 密钥对 Apify 有利，扬回应“一个 API 密钥，10 万个服务”。swyx 追问为何这么在意智能体商务。扬解释：简单的按次固定收费 API 很容易接入智能体支付，但 Apify 的工具是可变、开放式计费——有时按事件收费，有时按算力收费——要把它对应到智能体支付标准并不简单，目前还没完全做到。所以尽早支持是战略押注，免得将来再花半年重建计费系统。"}, {"id": "s7", "title": "自建计费系统，以及一天 1000 张发票的上限", "start_sec": 789, "summary": "swyx 问 Apify 的计费是自建还是用 Metronome、Amberflo 这类服务。扬说公司已有 10 年历史，早于这些公司：最初用 PayPal 旗下的 Braintree，但对方投入不多，后来支付换成 Stripe；当时 Stripe Billing 还在内测，不支持他们需要的场景，而他们不想为迁就计费系统改变商业模式，于是扬自己开发了计费系统。他说那段日子至今会做噩梦，但系统能用，所以现在虽然考虑迁移，最后还是“能用就这样吧”。swyx 说计费是最难替换的系统，坏了就亏钱或惹恼客户；他以前在 Temporal 的经历也是大家对计费特别谨慎，却没工程师愿意做。扬举例：今年早些时候计费系统突然开不出账单，因为发票编号中当天序号只留了三位，一天最多 1000 张，几年前定下时以为永远到不了，结果真的撞上了；修复后现在一天可开 1 万张。"}, {"id": "s8", "title": "“工具界的 OpenRouter”：专注、飞轮与网络效应护城河", "start_sec": 916, "summary": "swyx 说今年的大主题之一是路由器（如 OpenRouter），并称 Apify 像一个“除了大语言模型以外什么都路由”的路由器；扬认可“工具界的 OpenRouter”这个说法。被问为什么没做大语言模型路由器时，扬说公司已有不小的业务，很难突然开新方向，得专门拆新团队；同理他们有算力基础设施，也许该做沙箱生意，运行的工作负载比一些知名沙箱公司还多，但没有往那边走。swyx 总结通常的答案就是专注。扬认为 OpenRouter 是例外：这类市场的关键是像 Airbnb 在短租领域那样成为第一个主导者；有人买了数据中心或 200 台 Mac mini 想卖推理，会去 OpenRouter，开发者也默认接入它，于是供给越多需求越多，飞轮转起来——这也是 Stripe 愿意付高溢价收购它的原因，因为这种地位生成不出来。扬说 Apify 的押注是成为面向 AI 的最大工具市场；在写软件成本趋向零的时代，护城河是网络效应、分发能力，或物理世界的算力等，对 Apify 来说就是网络。"}, {"id": "s9", "title": "安全：Apify 两天前的安全事件，以及“系统已经很难保护”", "start_sec": 1054, "summary": "swyx 问扬现在最关注的 AI 主题。扬回答是安全，并说大约两天前 Apify 自己发生了一次安全事件，仍在处理，消息已经上了 Twitter。他认为现在的系统总体上很难保护，几乎每天都有重大漏洞公布，甚至要重新审视整个技术栈，思考让服务器在线运行是否还有办法保护。扬说公司在做渗透测试，也有 SOC 2 认证，但大型平台攻击面大：攻击者若进入某一名员工的电脑（公司有几百名员工），就可能从一个系统渗透到另一个。团队昼夜不停地调查，相信已堵住所有入口，并在改造大部分基础设施防止再发。处理上他们尽量透明，一知道情况就联系客户，告知可能暴露的数据类型；看起来影响有限，但调查未结束。swyx 提到 Fireworks 和 Notion 相关的事件，说 Notion 称只有 1.5% 的客户受影响，但他收到了大约四封相关邮件，说法有点前后不一。扬说这就是新现实：攻入系统的成本已变得非常低。"}, {"id": "s10", "title": "押注 2027：面向智能体的体验、集成合作与分发瓶颈", "start_sec": 1216, "summary": "swyx 问 Apify 押注 2027 年的方向。扬说他们打造智能体体验（AX）已有约两年，并且有效：确保所有功能可通过 MCP、以纯文本方式访问，提供智能体技能，并接入各种连接器。他们在和不同平台建立集成合作，最近上线了与 Laravel 的集成，目标是无处不在，让外部平台用户轻松把 Apify 接入工作流。扬强调，创作者在 Apify 发布新工具后，可以确信它马上在各处可用；现在软件产出太多，分发成了真正的瓶颈，Apify 帮创作者解决分发。另一侧是扩大需求，他们在做大量营销，鼓励大家把 Apify 接入 Claude，强调开箱即用。swyx 总结：还是市场两边的问题。"}, {"id": "s11", "title": "小型活动的价值，以及智能体支付的触发点", "start_sec": 1320, "summary": "谈到这次 AIE，扬说他喜欢规模小一点的形式：大型会议约 5000 人，几乎见不到人，场次之间走动要一个小时；世界博览会他还会去，但更喜欢能真正交流的小场。swyx 说他在调整世界博览会，想让它保持规模又有亲近感；今年是第一次在莫斯科尼中心（Moscone）举办，熟悉场地后会用得更好，他的迭代周期是一年。扬说 Apify 已在关注伦敦那场活动，并乐意再次赞助；swyx 说伦敦场地在宝可梦世界锦标赛旁边，会有交换卡牌等联动和周边机会。收尾时 swyx 认为世界和智能体需要这样一层集成，ChatGPT 插件商店并没有真正做到，他也在等智能体率先带动这件事，但不知道触发点是什么。扬认为触发点是 Claude 或 ChatGPT 原生支持，比如出现“每次对话 5 美元”的选项。swyx 提到（字幕开头缺失）有钱包、Grok 有钱包，只是没被用起来，基本只用来发创作者奖励。"}], "paragraphs": [{"start_sec": 11, "type": "text", "section_id": "s1", "speaker_id": "jan", "zh": "【片头剪辑】如果我们希望智能体去完成越来越长、越来越复杂的任务，那么到某个时候，我们就得给它们钱，给它们一定的经济自主权。"}, {"start_sec": 20, "type": "text", "section_id": "s1", "speaker_id": "swyx", "zh": "大家好，我是 swyx。最近我在 Twitter 上一直在参与一场争论：智能体支付（agentic payments）到底会不会成为现实。我觉得，放眼 2027、2028 年，这是分歧最大的押注之一。红杉资本（Sequoia）的阿尔弗雷德·林（Alfred Lin）最近说，那些嘲笑“黑色星期五”智能体商务数据的人，忘了我们当年自己有多不愿意把信用卡放到互联网上。他当然最有资格说这话，出自他之口的这个提醒值得认真对待。但我在想，我们是不是看错了地方。如果你的智能体买的第一样东西不是一双鞋，而是一次 API 调用呢？"}, {"start_sec": 52, "type": "text", "section_id": "s1", "speaker_id": "swyx", "zh": "今天我们继续 AI 工程师大会（AI Engineer，简称 AIE）的报道，嘉宾是 Apify 联合创始人兼首席执行官扬·丘恩（Jan Čurn），他已经多次在 AIE 上演讲。他的公司做得非常好，好得出人意料，本质上就是在为智能体提供这类服务：用一个 API 密钥，就能调用大约 10 万个工具。今年 Stripe 收购 OpenRouter 之后，大家都在找“工具界的 OpenRouter”，Apify 显然是候选之一。这场讨论会聊到为智能体做工具的经济账、我们是不是真的需要新的支付通道，以及给智能体一个自己的钱包之后会发生什么。"}, {"start_sec": 88, "type": "ad_omitted", "section_id": "s1", "zh": "", "ad_brand": "Jira by Atlassian"}, {"start_sec": 108, "type": "text", "section_id": "s1", "speaker_id": "swyx", "zh": "我们现在就在 AIE 现场。欢迎扬再次来到节目。"}, {"start_sec": 111, "type": "text", "section_id": "s2", "speaker_id": "jan", "zh": "嘿，很高兴又来了。"}, {"start_sec": 114, "type": "text", "section_id": "s2", "speaker_id": "swyx", "zh": "我记得，你是我们 MCP 专题第一个被录取的演讲者，而且你是用 MCP 提交申请的。"}, {"start_sec": 120, "type": "text", "section_id": "s2", "speaker_id": "jan", "zh": "对，那次……"}, {"start_sec": 121, "type": "text", "section_id": "s2", "speaker_id": "swyx", "zh": "我记得那次，挺好玩的。"}, {"start_sec": 123, "type": "text", "section_id": "s2", "speaker_id": "jan", "zh": "其实有点像个噱头。当然，大家完全可以通过普通网站，或者用 API、命令行来申请。"}, {"start_sec": 130, "type": "text", "section_id": "s2", "speaker_id": "swyx", "zh": "那我们来讲讲 Apify 吧。你们也有一些不错的里程碑可以分享，先给听众简单介绍一下。"}, {"start_sec": 138, "type": "text", "section_id": "s2", "speaker_id": "jan", "zh": "当然。其实第一届 AI 工程师世界博览会（AI Engineer World's Fair）正好赶上 MCP 最火的时候，所以用 MCP 来申请、吸引注意，完全说得通。简单说，Apify 在做一个面向 AI 的工具市场。市场上大约有 10 万个工具，我们管它们叫 Actor（行动器），覆盖各种各样的用途，主要还是围绕网页数据：帮你从社交媒体、电商、酒店旅游、搜索引擎等网站获取数据。不过我们也在越来越多地引入自动化工具、智能体这类东西。"}, {"start_sec": 175, "type": "text", "section_id": "s2", "speaker_id": "jan", "zh": "这些工具，也就是这些 Actor，绝大多数是社区开发的。全球大约有 5000 名开发者，而且他们从中赚到的钱越来越多。所以这是一个市场：供给来自我们的创作者，需求来自客户——我们现在全球大概有 10 万个客户。业务一直不错，对网页数据和工具的需求在增长，越来越多的智能体在购买。我们的年经常性收入（ARR）快到 1 亿美元了，现在大概是 8000 万美元，但涨得很快，同比增长大约三倍。所以没什么可抱怨的。"}, {"start_sec": 213, "type": "text", "section_id": "s3", "speaker_id": "swyx", "zh": "对，对。有一点挺有意思。我自己以前在做集成业务的 Airbyte 工作过，不知道你……"}, {"start_sec": 219, "type": "text", "section_id": "s3", "speaker_id": "jan", "zh": "哦，当然，我知道他们。"}, {"start_sec": 221, "type": "text", "section_id": "s3", "speaker_id": "swyx", "zh": "我觉得维持双边市场的形态挺难的：你依赖贡献者，但他们做出来的东西有时质量不行；同时你自己做的第一方工具也得维护。这是件很磨人的事。对你们来说，最大的难题是什么？"}, {"start_sec": 241, "type": "text", "section_id": "s3", "speaker_id": "jan", "zh": "嗯，双边市场确实很难。刚起步的时候没有供给；没有供给就没有需求，没有需求也就没有供给。这就是市场的“先有鸡还是先有蛋”问题，也就是冷启动问题。过了这一关之后，我觉得我们现在的主要约束在需求这一侧，我们更想把需求做大。因为只要有需求，要找到愿意开发、发布工具并靠它赚钱的人，其实相对容易。我们现在每个月大约付给创作者 200 万美元，差不多是去年的四倍，所以这套模式是成立的。"}, {"start_sec": 285, "type": "text", "section_id": "s3", "speaker_id": "jan", "zh": "对很多创作者来说，Apify 已经成了他们的主要收入来源。能支持世界各地的这些人，我们特别自豪。这些创作者一直在寻找新点子，对 Apify 和这个市场投入很深。所以只要我们能为他们做出来的东西找到用户，他们就很乐意去做。而且有了 AI，开发新东西越来越简单。有些创作者已经围绕自己的 Actor 搭起了“软件工厂”，只要有个想法丢进去，一天就能做完。"}, {"start_sec": 321, "type": "text", "section_id": "s4", "speaker_id": "swyx", "zh": "你们最受欢迎的连接器是哪些？最流行的是什么，最重要的又是什么？"}, {"start_sec": 328, "type": "text", "section_id": "s4", "speaker_id": "jan", "zh": "我们公司是从网页数据领域起家的，所以网页抓取现在仍然是主要的驱动力。想想世界上最热门的网站，那些基本就是最热门的抓取目标，因为这些数据有价值：主流社交媒体、视频频道和视频网站、地图、搜索引擎，都是这一类。但我们也有一条很长的长尾，比如一些冷门网站或数据源，在亚洲你可能听都没听说过。哪怕只能找到大约 20 个客户，每个客户付几百美元，对开发并维护这个连接器的人来说，也已经是一笔可观的收入。"}, {"start_sec": 390, "type": "text", "section_id": "s4", "speaker_id": "jan", "zh": "所以我们的一个特点就是长尾真的很长：工具超过 10 万个，我们自己无论如何也做不出、维护不了这么多。现在有了 AI，也许做得出来，但我们不会知道该做哪些、点子从哪里来。我们从网页数据起步，所以大多数用途仍然围绕网页数据，它相当于你工作流的输入。比如你在做营销外联自动化，或者销售线索生成流程，都需要数据作为输入。但很多这类工作流仍然跑在 Apify 之外，我们现在想把更多这类工作流接进来，因为事实证明，Apify 也是一个挺适合运行工作流的地方。过去 10 年我们一直在建设基础设施，已经相当稳健了。所以我们想引入越来越多的自动化场景，从网页数据扩展到自动化、智能体等等。"}, {"start_sec": 450, "type": "text", "section_id": "s4", "speaker_id": "jan", "zh": "我们相信市场模式在网页数据上是行得通的，那在相邻领域为什么不行呢？举个有意思的例子：在 AI 写代码、AI 能比较轻松地生成各种软件的时代，价值越来越落在数据集上。你做一个数据集，然后出售访问权限。外面有很多“数据即服务”（data as a service）公司，我们在分发上能帮到它们：它们可以把 API 发布到 Apify 上，为自己的数据多争取一条分发渠道，覆盖各种用途。我们看到行业正在往这个方向走，很多竞争对手现在也在提供这类数据集，几乎每周都有新东西。这是个令人兴奋的领域。"}, {"start_sec": 496, "type": "text", "section_id": "s5", "speaker_id": "swyx", "zh": "是啊，是啊。在 AI 时代，AI 工程对你们的业务有什么影响？我猜你们现在的客户大多数已经是智能体了，对吗？"}, {"start_sec": 510, "type": "text", "section_id": "s5", "speaker_id": "jan", "zh": "其实还是人在用，只不过他们是通过自己的智能体来使用【字幕原文为 Zapier，按上下文应为 Apify】。我们非常看好智能体支付。"}, {"start_sec": 523, "type": "text", "section_id": "s5", "speaker_id": "swyx", "zh": "是智能体商务（Agentic Commerce）专题吗？"}, {"start_sec": 525, "type": "text", "section_id": "s5", "speaker_id": "jan", "zh": "哦，对，那是今年的事。但就算是去年，我想我也是 AI 工程师世界博览会上唯一一个讲智能体支付的人。我也希望它能发展起来。不过交易量还没有起来。人们确实在用智能体替自己办事，但用的仍然是固定的 API 密钥：他们给智能体一份固定的服务清单，而不是给它一张信用卡让它自己去买东西。但我觉得这会改变。我觉得还会出现两三个关键的解锁点，到那时智能体经济才会真正启动，大部分交易会由智能体自己完成。"}, {"start_sec": 564, "type": "text", "section_id": "s5", "speaker_id": "swyx", "zh": "这些支付都走 x402 吗？还是说……"}, {"start_sec": 566, "type": "text", "section_id": "s5", "speaker_id": "jan", "zh": "我想 x402 现在全球的月交易量大约是 150 万美元，放到全球范围看几乎不算什么。MPP，也就是 Stripe 和 Tempo 推出的那个开放协议，我想大约只有 1500 美元。"}, {"start_sec": 581, "type": "text", "section_id": "s5", "speaker_id": "swyx", "zh": "基本等于不存在，我觉得还只是原型阶段。"}, {"start_sec": 585, "type": "text", "section_id": "s5", "speaker_id": "jan", "zh": "那么，好，好，那么……"}, {"start_sec": 587, "type": "text", "section_id": "s5", "speaker_id": "swyx", "zh": "所以人们就是用信用卡购买，有些就是……"}, {"start_sec": 590, "type": "text", "section_id": "s5", "speaker_id": "swyx", "zh": "而且每次还要收 30 美分的手续费？"}, {"start_sec": 593, "type": "text", "section_id": "s5", "speaker_id": "jan", "zh": "哦，不，不，不。他们就是订阅。我们按月汇总计费。他们输入信用卡，订阅比如我们每月 20 美元的套餐。我们经常听到的情况是：他们只来我们的界面一次，拿到 API 密钥，复制粘贴到 Claude 里，之后就再也没来过我们这里。这种说法我们听得越来越多。"}, {"start_sec": 616, "type": "text", "section_id": "s5", "speaker_id": "swyx", "zh": "但这对你们是好事吧？"}, {"start_sec": 617, "type": "text", "section_id": "s5", "speaker_id": "jan", "zh": "是的，MCP 对我们来说已经成了一个很好的分发渠道。作为一家公司，我们的目标是让 Apify 成为你能接入 Claude、ChatGPT 等产品的、最有价值的那个 MCP 连接器，让你从网络上获得比现在多得多的价值。"}, {"start_sec": 635, "type": "text", "section_id": "s5", "speaker_id": "swyx", "zh": "对，对。好，这块先聊到这。继续之前，关于智能体商务还有别的要补充吗？"}, {"start_sec": 643, "type": "text", "section_id": "s5", "speaker_id": "jan", "zh": "我们是支持者，我们已经准备好了。就在昨天——抱歉，是前天——我们宣布支持 MPP，并和 Stripe 在这件事上合作。所以我们已经准备好了，等它真正起飞的时候——我相信它会起飞，我们相信它会增长。"}, {"start_sec": 662, "type": "text", "section_id": "s6", "speaker_id": "swyx", "zh": "好，我想具体确认一下我的理解。现在的现状是：有人输入信用卡，有某种订阅，拿到一个 API 密钥，按用量付费，或者月底收到一张账单，差不多就是这样。"}, {"start_sec": 679, "type": "text", "section_id": "s6", "speaker_id": "swyx", "zh": "而你设想的转变是：智能体有一个钱包，里面预存了一些额度，由智能体自己决定怎么花，并用这些协议中最终胜出的那一个，自己去完成支付。"}, {"start_sec": 694, "type": "text", "section_id": "s6", "speaker_id": "jan", "zh": "对，完全是这样。因为如果我们希望智能体去完成越来越长、越来越复杂的任务，那么到某个时候，我们就得给它们钱，给它们一定的经济自主权。这个世界上，不花钱能做成的事毕竟有限。"}, {"start_sec": 711, "type": "text", "section_id": "s6", "speaker_id": "swyx", "zh": "但如果我手里有足够多的 API 密钥，也许就够了。"}, {"start_sec": 713, "type": "text", "section_id": "s6", "speaker_id": "jan", "zh": "嗯，前提是你能弄到一万个。"}, {"start_sec": 717, "type": "text", "section_id": "s6", "speaker_id": "swyx", "zh": "所以其实我想说，成为那个“一把钥匙打开其他所有 API 密钥”的 API 密钥，对你们的业务是有利的。"}, {"start_sec": 726, "type": "text", "section_id": "s6", "speaker_id": "jan", "zh": "哦，对，这也是另一个优势：一个 API 密钥，10 万个服务。"}, {"start_sec": 734, "type": "text", "section_id": "s6", "speaker_id": "swyx", "zh": "那你们为什么这么在意智能体商务？我有点不明白。"}, {"start_sec": 736, "type": "text", "section_id": "s6", "speaker_id": "jan", "zh": "因为等它起飞的时候——我相信它会起飞——我们希望已经准备好了。如果你卖的是一个简单的 API，每次调用收固定费用，接入智能体支付相对容易。但对我们来说，我们的工具是可变计费的，是开放式的，你事先并不知道成本：有时按事件收费，有时只按算力收费，等等。要把我们的商业模式、用户为我们的工具付费的方式，对应到这些智能体支付标准上，并不是一件简单的事，而且我觉得我们还没有完全做到。所以对我们来说，尽早支持它是战略性的：等它真正起飞时我们已经准备好，不用再花半年时间重建计费系统去适配。对我们来说，这更像是一个战略押注。当然，做点新东西本身也很酷。"}, {"start_sec": 789, "type": "text", "section_id": "s7", "speaker_id": "swyx", "zh": "是啊，是啊。说到计费系统，只要有人提起计费系统，我都会问这个问题：你们是自己做了一套类似 Metronome 的系统，还是用 Amberflo？"}, {"start_sec": 798, "type": "text", "section_id": "s7", "speaker_id": "jan", "zh": "我们都成立 10 年了，所以……"}, {"start_sec": 802, "type": "text", "section_id": "s7", "speaker_id": "swyx", "zh": "所以你们比这些公司都早。"}, {"start_sec": 804, "type": "text", "section_id": "s7", "speaker_id": "jan", "zh": "对。一开始我们用的是 PayPal 旗下的 Braintree 作为计费服务商，但可以说他们在这块投入不多，所以后来我们把支付换成了 Stripe。可当时 Stripe Billing 我想还只是内测阶段，不支持我们需要的那些场景。我们又不想为了迁就计费系统去改变自己的计费模式和商业模式。于是我们可能有点天真，计费系统其实是我自己开发的。那段日子我到现在还会做噩梦，但它能用，我们想支持的场景都支持了。所以现在我们会想：要不要迁移？然后又想：它能用啊，那就这样吧。"}, {"start_sec": 854, "type": "text", "section_id": "s7", "speaker_id": "swyx", "zh": "对，这是最难替换的系统，因为一旦出问题，你要么亏钱，要么让客户不满。我以前在 Temporal 做过相关的工作，大家对计费系统总是特别谨慎，因为这是你赚钱的途径。而出人意料的是，没有工程师愿意做这个。"}, {"start_sec": 876, "type": "text", "section_id": "s7", "speaker_id": "jan", "zh": "我理解，没人喜欢干这个。"}, {"start_sec": 878, "type": "text", "section_id": "s7", "speaker_id": "swyx", "zh": "它又非常关键。一旦出了问题，责任就是你的。"}, {"start_sec": 883, "type": "text", "section_id": "s7", "speaker_id": "jan", "zh": "对，挺有意思的。比如今年早些时候我们遇到一个 bug：计费系统突然开不出账单了。原因是发票编号里，用来表示当天序号的那一段我们只留了三位数字，所以一天最多只能开 1000 张发票。当初我们想，我们不可能达到这个数量——那是几年前定的。结果现在真的撞上了。我们说，这倒是个挺“幸福”的 bug。当然已经修好了，现在一天能开 1 万张发票。"}, {"start_sec": 916, "type": "text", "section_id": "s8", "speaker_id": "swyx", "zh": "对，对。好，回到 API 密钥这门生意，先把智能体商务放一边。今年另一个大主题是路由器，比如 OpenRouter。你们有点像一个“除了大语言模型以外，什么都路由”的路由器。"}, {"start_sec": 933, "type": "text", "section_id": "s8", "speaker_id": "jan", "zh": "我会说，有点像工具界的 OpenRouter。"}, {"start_sec": 936, "type": "text", "section_id": "s8", "speaker_id": "swyx", "zh": "这个说法挺好。那你们为什么没有去做大语言模型的路由器？"}, {"start_sec": 940, "type": "text", "section_id": "s8", "speaker_id": "jan", "zh": "问得好。我想，一旦你经营一家公司有了一段时间，上面已经跑着不小的业务，就会遇到这种“路由器困境”：很难突然去做一件全新的事情，你得专门拆出一个新团队来做。同样，我们也可以说：我们有这套算力基础设施，当初也许该去做沙箱（sandbox）生意。我们运行的工作负载很多，比一些知名的沙箱公司还多。但我们……我也不知道，就是没有往那个方向多走。"}, {"start_sec": 979, "type": "text", "section_id": "s8", "speaker_id": "swyx", "zh": "对，通常的答案就是专注。某种意义上，你们是除了大语言模型之外什么都路由的路由器，看起来好像很容易再加一块业务。"}, {"start_sec": 990, "type": "text", "section_id": "s8", "speaker_id": "jan", "zh": "从这个意义上说，OpenRouter 是个例外。在这类市场里，关键是成为第一个占据整个市场的主导者，就像 Airbnb 在短租领域做到的那样。OpenRouter 在推理（inference）上做到了这一点。现在，如果你买了一个数据中心，或者买了 200 台 Mac mini，想把算力卖出去，你会去哪里？你可以在 OpenRouter 上卖推理服务。如果你是开发者，你会接入 OpenRouter，因为那是默认选择，所有模型都在上面。于是供给越多，需求越多。他们算是把这个飞轮转起来了。我觉得这也是 Stripe 愿意为此支付那么高溢价的原因：这种东西是生成不出来、创造不出来的。"}, {"start_sec": 1030, "type": "text", "section_id": "s8", "speaker_id": "swyx", "zh": "对，对，对，完全同意。"}, {"start_sec": 1031, "type": "text", "section_id": "s8", "speaker_id": "jan", "zh": "所以这就是我们的押注：我们想成为面向 AI 的最大工具市场。这种东西没法被轻易替代，也没法被生成出来。在编写软件的成本趋向于零的时代，护城河还剩下什么？我觉得网络效应是其中之一，还有比如分发能力，或者物理世界里的算力、物理世界里的某些东西。对我们来说，护城河就是网络。"}, {"start_sec": 1054, "type": "text", "section_id": "s9", "speaker_id": "swyx", "zh": "好，我们把话题放宽一点。你参加过很多次 AIE，现在你最关注的 AI 主题是什么？泛指 AI 工程，不一定是这次大会。"}, {"start_sec": 1066, "type": "text", "section_id": "s9", "speaker_id": "jan", "zh": "我会说是安全，我想对所有人来说都是。这件事已经上了 Twitter。大概两天前，我们自己发生了一次安全事件，现在还在处理中。现实是，我觉得现在的系统总体上已经很难保护了。几乎每天都有重大漏洞被公布。我觉得现在真的不可能把每一个系统都保护好。所以我们得重新审视整个技术栈：如果我们想让一台服务器在线运行，到底还有没有办法保护它？"}, {"start_sec": 1106, "type": "text", "section_id": "s9", "speaker_id": "swyx", "zh": "你们做过安全审计吗？不管是请第三方，还是用大量 AI 去检查？"}, {"start_sec": 1113, "type": "text", "section_id": "s9", "speaker_id": "jan", "zh": "哦，当然，我们在做渗透测试，也有 SOC 2 认证等等。但归根结底，大型平台的攻击面很大。比如攻击者如果能进入某一名员工的电脑——我们有几百名员工——就可能从一个系统渗透到另一个系统。调查还在进行，团队现在几乎昼夜不停地在处理。我们相信已经堵住了所有入口，同时也在改造基础设施的很大部分，确保这种事不再发生。但这当然很不幸，很糟糕，我还能说什么呢。"}, {"start_sec": 1158, "type": "text", "section_id": "s9", "speaker_id": "swyx", "zh": "是啊，很遗憾听到这个。你们在处理安全事件时，有没有遵循什么最佳实践？比如立即披露？"}, {"start_sec": 1167, "type": "text", "section_id": "s9", "speaker_id": "jan", "zh": "哦，有，我们尽量做到透明，所以一知道情况就立即联系了客户。"}, {"start_sec": 1170, "type": "text", "section_id": "s9", "speaker_id": "swyx", "zh": "对，不过……"}, {"start_sec": 1171, "type": "text", "section_id": "s9", "speaker_id": "jan", "zh": "只要我们知道了后续步骤，就会告诉他们可能暴露了哪类数据等等。看起来影响是有限的，但调查仍在进行。"}, {"start_sec": 1184, "type": "text", "section_id": "s9", "speaker_id": "swyx", "zh": "对，现在 Fireworks 那边也有一起。"}, {"start_sec": 1187, "type": "text", "section_id": "s9", "speaker_id": "jan", "zh": "哦，对，我听说了。"}, {"start_sec": 1189, "type": "text", "section_id": "s9", "speaker_id": "swyx", "zh": "他们那边基本上是 Notion 被攻破了，我觉得 Notion 对此不太高兴。"}, {"start_sec": 1194, "type": "text", "section_id": "s9", "speaker_id": "jan", "zh": "对，我们也收到了 Notion 发来的邮件。"}, {"start_sec": 1196, "type": "text", "section_id": "s9", "speaker_id": "swyx", "zh": "好多封 Notion 的邮件。我觉得他们的说法有点前后不一：Notion 说只有 1.5% 的客户受到影响，但我收到了大概四封相关邮件。"}, {"start_sec": 1208, "type": "text", "section_id": "s9", "speaker_id": "jan", "zh": "这就是新的现实吧，现在攻入系统的成本已经变得非常非常低了。"}, {"start_sec": 1216, "type": "text", "section_id": "s10", "speaker_id": "swyx", "zh": "对，对，对。好，回到 Apify。接下来呢？你们押注 2027 年的方向是什么？是继续做各种集成，继续打造智能体体验吗？"}, {"start_sec": 1230, "type": "text", "section_id": "s10", "speaker_id": "jan", "zh": "当然，这一直是其中一部分。我们打造智能体体验（AX）我想已经有两年了，而且确实有效。基本上该做的都在做：确保所有功能都能通过 MCP、以纯文本的方式访问，提供智能体技能，并集成到所有可能的连接器里。所以我们在和不同平台建立很多集成合作，比如最近上线了与 Laravel 的集成。我们就是想无处不在，让这些外部平台的用户能轻松把 Apify 接入自己的工作流，因为这会给整个生态增加价值。每当有创作者在 Apify 上发布一个新工具，他可以确信这个工具马上就能在各个地方被使用。这也是我们帮助创作者分发软件的原因。现在被创造出来的软件太多了，分发反而成了真正的瓶颈：你做了一个应用，然后呢？如果你想获得用户，接下来该怎么办？我们帮的就是这件事。"}, {"start_sec": 1290, "type": "text", "section_id": "s10", "speaker_id": "jan", "zh": "另一方面，我们还得扩大需求。所以我们在做很多营销活动，努力告诉大家：把 Apify 接入你的 Claude 试试看，它开箱即用，你能做到以前做不到的事情。所以基本上，就是同时扩大供给和需求。"}, {"start_sec": 1316, "type": "text", "section_id": "s10", "speaker_id": "swyx", "zh": "对，还是市场两边的问题。"}, {"start_sec": 1320, "type": "text", "section_id": "s11", "speaker_id": "swyx", "zh": "好，关于这次 AIE 还有别的想法吗？希望你这次过得不错。"}, {"start_sec": 1324, "type": "text", "section_id": "s11", "speaker_id": "jan", "zh": "哦，很好。我挺喜欢这种规模小一点的形式。大型会议大概有 5000 人，你几乎见不到什么人，在不同场次之间走动都要一个小时。世界博览会我以后还会再来，但我喜欢小一点的形式，能真正和人见面交流。"}, {"start_sec": 1345, "type": "text", "section_id": "s11", "speaker_id": "swyx", "zh": "我正在调整世界博览会。我们有一些想法，想让世界博览会保持规模，同时又有亲近感。我觉得整个体验应该围绕这一点来设计，我们可以做得更好。今年是第一次在莫斯科尼中心（Moscone）举办，现在我们已经熟悉这个场地了，会把它用得更好。第一年总是要交学费，我的迭代周期是一年。"}, {"start_sec": 1369, "type": "text", "section_id": "s11", "speaker_id": "jan", "zh": "这就是一个标准的年度周期。"}, {"start_sec": 1372, "type": "text", "section_id": "s11", "speaker_id": "swyx", "zh": "对。总之，非常感谢你们一直支持我们、来参加这些活动，希望你们玩得开心。"}, {"start_sec": 1378, "type": "text", "section_id": "s11", "speaker_id": "jan", "zh": "非常感谢，谢谢你们邀请我们。我们已经在关注伦敦那场活动了，我想我们会很乐意再次赞助你们。"}, {"start_sec": 1385, "type": "text", "section_id": "s11", "speaker_id": "swyx", "zh": "对，欧洲那场会很精彩。有一个吸引点——我不知道这算不算吸引点：我们的场地就在宝可梦世界锦标赛（Pokémon World Championships）旁边。所以会有很多联动，比如交换宝可梦卡牌，我觉得还能开发出很多有趣的周边。"}, {"start_sec": 1405, "type": "text", "section_id": "s11", "speaker_id": "jan", "zh": "听起来很棒，期待那场活动。"}, {"start_sec": 1408, "type": "text", "section_id": "s11", "speaker_id": "swyx", "zh": "非常感谢，很高兴又聊了一回。恭喜你们取得的成绩。我觉得这个世界和智能体确实需要这样一层集成。我不认为 ChatGPT 的插件商店真正做到了这一点，所以这方面还需要大量打磨和商业化。我也在等智能体率先把这件事带动起来。作为一个关注这门生意的人【字幕原文为 “as a finance person”，原意不太确定】，我很想看到这种事情发生，只是我不知道触发点是什么，和你一样。"}, {"start_sec": 1434, "type": "text", "section_id": "s11", "speaker_id": "jan", "zh": "我会说，等到 Claude 或 ChatGPT 原生支持它的时候，比如界面上有个选项：每次对话 5 美元。"}, {"start_sec": 1441, "type": "text", "section_id": "s11", "speaker_id": "swyx", "zh": "【字幕开头缺失】……是有钱包的。Grok 有钱包，只是没有被用起来。基本上就是用来发创作者奖励，在 Grok 里大概就是这些。"}, {"start_sec": 1450, "type": "text", "section_id": "s11", "speaker_id": "jan", "zh": "我们拭目以待，拭目以待。好，非常感谢。"}, {"start_sec": 1452, "type": "text", "section_id": "s11", "speaker_id": "swyx", "zh": "非常感谢。"}]}</script>
+<script>
+(function(){
+// Progressive enhancement only. Content is static HTML; every feature is isolated so one failure can't affect others.
+function safe(f){try{f()}catch(e){}}
+var doc=document,root=doc.documentElement,$=function(s){return doc.querySelector(s)},all=function(s){return Array.prototype.slice.call(doc.querySelectorAll(s))};
+function mq(q){try{return !!(window.matchMedia&&window.matchMedia(q).matches)}catch(e){return false}}
+var store={get:function(k){try{return window.localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{window.localStorage.setItem(k,v)}catch(e){}}};
+safe(function(){root.classList.add('js')});
+// theme
+safe(function(){
+ if(store.get('tp-theme')==='light')root.classList.add('light');
+ $('#theme').onclick=function(){var l=root.classList.toggle('light');store.set('tp-theme',l?'light':'dark')}});
+safe(function(){$('#spk').onchange=function(e){var v=e.target.value;
+ all('.turn').forEach(function(t){t.classList.toggle('hide',!!v&&t.getAttribute('data-spk')!==v)});all('.marker-line').forEach(function(a){a.classList.toggle('hide',!!v)})}});
+// progress, back-to-top
+safe(function(){p=$('#prog'),top=$('#top');
+ function onS(){safe(function(){var st=window.pageYOffset||root.scrollTop,mh=root.scrollHeight-window.innerHeight;p.style.width=(mh>0?st/mh*100:0)+'%';top.classList.toggle('on',st>600);})}
+ window.addEventListener('scroll',onS);onS();top.onclick=function(){try{window.scrollTo(0,0)}catch(e){}}});
+// search
+safe(function(){var M=doc.querySelector('.wrap'),marks=[],cur=-1,cnt=$('#cnt'),q=$('#q'),tm;
+ function clear(){marks.forEach(function(m){var t=doc.createTextNode(m.textContent),pa=m.parentNode;pa.replaceChild(t,m);pa.normalize()});marks=[];cur=-1}
+ function go(d){if(!marks.length)return;if(cur>=0)marks[cur].classList.remove('cur');cur=(cur+d+marks.length)%marks.length;var m=marks[cur];m.classList.add('cur');
+  try{m.scrollIntoView({block:'center'})}catch(e){m.scrollIntoView()}cnt.textContent=(cur+1)+'/'+marks.length}
+ function run(){safe(function(){clear();var s=q.value.trim();if(!s){cnt.textContent='';return}
+  var sl=s.toLowerCase(),w=doc.createTreeWalker(M,NodeFilter.SHOW_TEXT,null,false),ns=[];while(w.nextNode())ns.push(w.currentNode);
+  ns.forEach(function(n){var t=n.nodeValue,tl=t.toLowerCase(),i=tl.indexOf(sl);if(i<0)return;var fr=doc.createDocumentFragment(),j=0;
+   while(i>=0){fr.appendChild(doc.createTextNode(t.slice(j,i)));var m=doc.createElement('mark');m.textContent=t.slice(i,i+s.length);fr.appendChild(m);marks.push(m);j=i+s.length;i=tl.indexOf(sl,j)}
+   fr.appendChild(doc.createTextNode(t.slice(j)));n.parentNode.replaceChild(fr,n)});
+  cnt.textContent=marks.length?'':'无结果';go(1)})}
+ q.oninput=function(){clearTimeout(tm);tm=setTimeout(run,200)};
+ q.onkeydown=function(e){if(e.key==='Enter')go(e.shiftKey?-1:1)};$('#next').onclick=function(){go(1)};$('#prev').onclick=function(){go(-1)}});
+})();
+</script></body></html>
