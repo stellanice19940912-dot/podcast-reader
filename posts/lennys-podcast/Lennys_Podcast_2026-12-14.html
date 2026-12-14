@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>一场关于 AI 没有改变什么的清醒对话｜杰夫·帕顿（Jeff Patton）</title>
+<style>
+:root{--bg:#0c0a09;--bg-card:#1c1917;--text:#f5f5f4;--text-muted:#a8a29e;--border:#292524;--link:#60a5fa;--tag-bg:#44403c;--tag-text:#d6d3d1;--hl:#854d0e;--shadow:0 1px 2px rgba(0,0,0,.35);--radius:12px;--max:760px}
+html.light{--bg:#f7f5f2;--bg-card:#fff;--text:#1c1917;--text-muted:#78716c;--border:#e7e5e4;--link:#2563eb;--tag-bg:#e7e5e4;--tag-text:#57534e;--hl:#fde68a;--shadow:0 1px 2px rgba(28,25,23,.04)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.8;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:var(--link)}
+.wrap{max-width:var(--max);margin:0 auto;padding:28px 20px 80px}
+header.hero,.card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:28px 24px 22px;box-shadow:var(--shadow);margin-bottom:22px}
+.card{padding:18px 24px}
+.eyebrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.pill{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--tag-bg);color:var(--tag-text);font-weight:500}
+.pill.accent{background:#172554;color:#93c5fd}html.light .pill.accent{background:#eff6ff;color:#2563eb}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 14px;font-weight:700}
+.sub{color:var(--text-muted);font-size:.95rem;margin:0 0 8px}
+.yt-link{word-break:break-all;text-decoration:none;border-bottom:1px solid var(--link)}
+details.meta{margin-top:16px;border-top:1px solid var(--border);padding-top:12px}
+details summary{cursor:pointer;color:var(--text-muted);font-size:.9rem;user-select:none;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▸ ";display:inline-block;transition:transform .15s}
+details[open]>summary::before{transform:rotate(90deg)}
+.meta-grid{display:grid;gap:8px;margin:12px 0 0}
+.meta-row{display:grid;grid-template-columns:88px 1fr;gap:8px;font-size:.88rem}.meta-row dt{color:var(--text-muted)}.meta-row dd{margin:0}
+.intro h3{font-size:.85rem;color:var(--text-muted);margin:14px 0 4px;font-weight:600}.intro h3:first-child{margin-top:0}.intro p{margin:0}.intro ul{margin:0;padding-left:1.2em}
+.verdict{border-left:3px solid var(--link);padding-left:12px}
+.t{color:var(--text-muted);font-variant-numeric:tabular-nums;font-weight:400;font-size:.85em;margin-right:8px}
+.legend{display:flex;flex-wrap:wrap;gap:10px 16px;margin:0 0 22px;padding:0 4px;font-size:13px;color:var(--text-muted)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.legend em{font-style:normal;font-size:11px;margin-left:4px;opacity:.7}
+main.transcript{display:flex;flex-direction:column;gap:14px}
+.turn{display:grid;grid-template-columns:116px 1fr;gap:12px;align-items:start}
+.transcript.plain .turn,.turn.plain{display:block;grid-template-columns:none}
+.transcript.plain .label,.turn.plain .label{display:none}
+.transcript.plain .content,.turn.plain .content{padding:14px 18px;border-radius:12px;background:var(--cbg,rgba(255,255,255,.04));border-left:3px solid var(--c,#3b6ea5)}
+.transcript.plain .content p{margin:0 0 .85em}.transcript.plain .content p:last-child{margin-bottom:0}
+.label{padding-top:10px}
+.badge{display:inline-block;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:8px;white-space:nowrap;max-width:112px;overflow:hidden;text-overflow:ellipsis;background:var(--cbg);color:var(--c)}
+html.light .badge{background:var(--cbgl)}
+.content{background:var(--bg-card);border:1px solid var(--border);border-left:4px solid var(--c);border-radius:var(--radius);padding:14px 18px;box-shadow:var(--shadow);min-width:0}
+.content p{margin:0 0 .85em}.content p:last-child{margin-bottom:0}
+.tag{display:inline-block;font-size:11.5px;line-height:1.4;padding:1px 7px;margin:0 2px;border-radius:6px;background:var(--tag-bg);color:var(--tag-text);font-weight:500;vertical-align:1px}
+.marker-line{text-align:center;padding:4px 0}.marker-line .tag{font-size:12px;opacity:.85}
+footer.note{margin-top:36px;padding-top:16px;border-top:1px solid var(--border);color:var(--text-muted);font-size:.85rem;text-align:center}
+#prog{position:fixed;top:0;left:0;height:3px;background:var(--link);width:0;z-index:50}
+#bar{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--border);display:none;gap:8px;align-items:center;padding:8px 16px;flex-wrap:wrap}html.js #bar{display:flex}
+#bar input,#bar select,button{font:inherit;font-size:13px;padding:4px 10px;border:1px solid var(--border);border-radius:6px;background:var(--bg-card);color:var(--text)}
+button{cursor:pointer}#bar .sp{flex:1}#cnt{font-size:12px;color:var(--text-muted)}
+mark{background:var(--hl);color:inherit;border-radius:2px}mark.cur{outline:2px solid var(--link)}
+.hide{display:none!important}
+#top{position:fixed;right:20px;bottom:24px;width:42px;height:42px;border-radius:50%;display:none}html.js #top.on{display:block}
+@media(max-width:560px){.turn{grid-template-columns:1fr;gap:6px}.label{padding-top:0}.wrap{padding:20px 12px 60px}header.hero{padding:20px 16px}}
+
+
+/* two-layer: summaries → body */
+.summaries{margin:0 0 28px}
+.sum-head{margin:0 0 14px}
+.sum-head h2{font-size:1.15rem;margin:0 0 4px;font-weight:700}
+.sum-hint{margin:0;color:var(--text-muted);font-size:.88rem}
+.sum-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:none}
+.sum-item{margin:0}
+.sum-card{display:block;text-decoration:none;color:inherit;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow);transition:border-color .15s,box-shadow .15s}
+.sum-card:hover{border-color:var(--link);box-shadow:0 0 0 1px var(--link)}
+.sum-top{display:flex;align-items:baseline;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.sum-num{flex:0 0 auto;width:1.6em;height:1.6em;border-radius:50%;background:var(--link);color:#fff;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.sum-title{font-weight:700;font-size:1.02rem;flex:1;min-width:0}
+.sum-go{font-size:12px;color:var(--link);white-space:nowrap;font-weight:500}
+.sum-body{margin:0 0 .7em;color:var(--text);font-size:.95rem;line-height:1.75}
+.sum-body:last-child{margin-bottom:0}
+.body-div{margin:28px 0 12px;padding-top:18px;border-top:1px solid var(--border)}
+.body-h{font-size:1.15rem;margin:0;font-weight:700}
+.body-sec{margin:0 0 22px;scroll-margin-top:56px}
+.body-sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 10px;flex-wrap:wrap}
+.body-sec-head h3{font-size:1.05rem;margin:0;font-weight:700}
+.back-sum{font-size:12px;color:var(--link);text-decoration:none;white-space:nowrap}
+.back-sum:hover{text-decoration:underline}
+
+/* per-speaker colors */
+.spk-0{--c:#3b6ea5;--cbg:#25313f;--cbgl:#e7eef4}
+.spk-1{--c:#c0663a;--cbg:#4a2f21;--cbgl:#f7ede7}
+.spk-x{--c:#78716c;--cbg:#36322f;--cbgl:#efeeed}
+</style></head><body>
+<div id="prog"></div>
+<div id="bar"><input id="q" type="search" placeholder="搜索全文…" size="14"><button id="prev" type="button">↑</button><button id="next" type="button">↓</button><span id="cnt"></span>
+<select id="spk"><option value="">全部发言人</option><option value="h">兰尼·拉奇茨基（Lenny Rachitsky）</option><option value="j">杰夫·帕顿（Jeff Patton）</option></select><span class="sp"></span><button id="theme" type="button" title="切换明暗">🌓</button></div>
+<div class="wrap">
+<header class="hero">
+<div class="eyebrow"><span class="pill accent">Lenny&#x27;s Podcast</span><span class="pill">2026-12-13</span></div>
+<h1>一场关于 AI 没有改变什么的清醒对话｜杰夫·帕顿（Jeff Patton）</h1>
+<p class="sub">嘉宾：杰夫·帕顿（Jeff Patton，《用户故事地图》作者） · 约 77 分钟（4648 秒）</p>
+<p class="sub">链接：<a class="yt-link" href="https://www.youtube.com/watch?v=asPA1ke_c8c" target="_blank" rel="noopener">https://www.youtube.com/watch?v=asPA1ke_c8c</a></p>
+<details class="meta"><summary>元信息 / 字幕说明</summary><dl class="meta-grid"><div class="meta-row"><dt>节目</dt><dd>Lenny&#x27;s Podcast</dd></div><div class="meta-row"><dt>发布时间</dt><dd>2026-12-13</dd></div><div class="meta-row"><dt>时长</dt><dd>约 77 分钟（4648 秒）</dd></div><div class="meta-row"><dt>字幕来源</dt><dd>YouTube 自动生成英文字幕（en-orig），非官方字幕：info.json 中 subtitles 为空。普通 yt-dlp 字幕下载失败（“Sign in to confirm you&#x27;re not a bot”）；Chrome cookies 补拉失败（“The page needs to be reloaded.”）；随后通过成功的普通 yt-dlp 元数据（meta_asPA1ke_c8c.json）中列出的 en-orig json3 timedtext 链接取得自动字幕。未使用 browser-cdp。中文为全文通顺改写；赞助口播已省略并标记（WorkOS、DX）。</dd></div><div class="meta-row"><dt>视频 ID</dt><dd>asPA1ke_c8c</dd></div></dl></details></header>
+<section class="card intro">
+<h3>一句话概述</h3><p>兰尼·拉奇茨基对话《用户故事地图》作者杰夫·帕顿，主题不是 AI 改变了什么，而是打造优秀产品中什么没有改变。杰夫认为基础依旧是理解用户、解决真实问题并衡量是否帮上了忙，而 AI 让团队能更快地做蠢事；他还回顾了敏捷与瀑布的本意，讲解用户故事地图，并回答社群关于智能体时代用户故事的提问。</p>
+<h3>核心要点</h3><ul><li>产品基础没变：产品是价值交换，顾客不关心你的 EBITDA、市场份额或净推荐值；要区分产出、成果（用户得到的收益）和影响（组织得到的滞后收益）。</li><li>很多产品经理处在「第三世界产品文化」和功能工厂中，只能做别人要求的东西；杰夫主张更像医生、少像服务员，而文化改变离不开领导层支持。</li><li>判断好产品团队看两点：是否真正花时间理解用户（至少每周交流，能在问题进入客服工单前预测），以及是否衡量交付后有没有带来改变。</li><li>AI 风险：纯粹依赖「客户之声」类智能体研究如同只看主观或只看客观的医疗过失；氛围编程常产出「跳舞熊软件」。案例中一家有 265 万用户的公司用 AI 赶工发布后用户很讨厌。</li><li>敏捷宣言 2001 年在犹他州写成，17 位作者中约 15 位是顾问，关注快速构建而非价值；罗伊斯的瀑布论文本身就强调反馈，瀑布从来行不通；回到瀑布的答案是「不」。</li><li>用户故事地图从左到右讲故事、从上到下拆解；故事的价值在对话和共同理解，杰夫建议丢掉「作为用户，我想要」格式，并把个人 AI 智能体当作一类用户。</li></ul>
+<h3>值得看 / 可跳过</h3><p class="verdict">值得看：约 77 分钟，观点扎实、案例具体，适合反思 AI 时代产品基本功的产品经理、产品负责人和创始人；熟悉故事地图的人可重点看敏捷与瀑布、AI 构建误区和社区问答部分。</p>
+<h3>适合人群</h3><p>产品经理与产品负责人、创始人、敏捷与产品团队教练、正在用 AI 构建产品的人</p>
+</section>
+<nav class="summaries" id="summaries">
+<div class="sum-head"><h2>逐段总结</h2><p class="sum-hint">点某一段可跳到下方对应原文</p></div>
+<ol class="sum-list">
+<li class="sum-item">
+<a class="sum-card" href="#sec-s01">
+<div class="sum-top"><span class="sum-num">1</span><span class="sum-title">片头预告与开场：为什么聊「什么没有改变」</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">片头剪辑了本期的几段核心观点。杰夫·帕顿认为，AI 让我们能更快地做蠢事：它能按你想要的速度把很酷的点子做出来，却不会确保你真的在为某个人解决问题；克劳德（Claude）看到客户为产品挣扎时，感受不会像你那么强烈。谈到用 AI 构建时最常见的错误，他说人们只是在「快速行动，打破常规」，做氛围编程（vibe coding）时的兴奋不是因为软件好，而是因为那是「跳舞熊软件」——你知道熊跳得不好，只是震惊它居然会跳。兰尼指出 AI 正在加速许多本来就有问题的构建方式。杰夫举例：今年早些时候他合作的一家有 265 万用户的公司，内部团队长期说做不完，领导层坚持说能做到，后来借助 AI 做出来了，发布后用户很讨厌。杰夫还说，很多产品经理夹在利益相关方和开发团队之间，只能做别人要求的东西，这是他们的「第三世界问题」；而产品成功靠的是解决其他产品没解决的问题，真正难的不是构建。兰尼欢迎《用户故事地图》（User Story Mapping）作者杰夫·帕顿，称这本书是产品管理史上最有影响力的书之一，杰夫几十年来一直在辅导产品团队。兰尼说明这次对话的出发点：播客平时花很多时间讨论什么在变、人们要做什么不一样的事，但实际上很多事情并没有变，人们的运作方式仍有很多地方很糟，AI 只是在加速这些有问题的构建方式。杰夫说他有一些故事可以分享，也见过很多出问题的地方。兰尼提出本期的核心问题，与他通常问嘉宾的相反：什么没有改变？打造优秀产品所需的东西里，有哪些并不新鲜、却仍被很多人忽视？</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s03">
+<div class="sum-top"><span class="sum-num">2</span><span class="sum-title">什么没有改变：产品的基础与价值交换</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">杰夫认为基础没有改变：很多人仍不理解产品是什么。产品是一种价值交换，要为有需求或问题的人而做；他教学时的口诀是「看到它、试用它、使用它、持续使用它、说好话」，也就是获取、激活、留存、推荐，之后公司才赚钱。顾客不想要你的 EBITDA、市场份额或净推荐值上升，公司想要这些，所以要找到想要别的东西的人。他常遇到组织和产品人只说要增加用户、使用时长或收入，却忘了基本功。在克劳德或 AI 的世界里，AI 会很快实现你的点子，但不确保你解决了某人的问题，也不确保你去衡量是否有人真正使用。中间插入 WorkOS 赞助口播（已省略）。随后兰尼提到，杰夫把播客里讨论的很多话题称为产品团队的「第一世界问题」或「香槟烦恼」。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s04">
+<div class="sum-top"><span class="sum-num">3</span><span class="sum-title">「第三世界产品文化」与功能工厂的现实</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">杰夫说，他合作的很多组织里，产品经理夹在利益相关方和开发团队之间，工作就是做出别人要求的东西，不照做会限制职业发展；他们还在努力理解产品经理究竟意味着什么，这是他们的「第三世界问题」。兰尼指出这本质上是产品经理没有自主权、只是接单，很多团队的现实就是「功能工厂」，杰夫提到一听这个词就想到朋友马蒂，并说很多领导者确实认为产品经理就该照要求做。杰夫反问兰尼这是否普遍，兰尼说 YouTube 上常有观众评论，说 Anthropic、OpenAI 嘉宾讲的和他们的工作方式完全不同，所以请杰夫来会让很多人觉得被看见。杰夫用「服务员与医生」比喻：服务员把你点的东西端上来，医生则有责任关注结果，结果好的医生不是开处方最快最多的，产品经理要更像医生、少像服务员。谈到如何改变文化，杰夫坦言不知道；他讲了早年参与塔吉特（Target）产品转型的经历：CTO 带头、高管支持，股价和市场份额改善，但 CTO 退休后开始倒退，因为这是文化变革而非流程变革。他认为领导层非常重要，而董事会是唯一能吓到 CEO 的群体，增长或收入不达标时很多事情会倒退；不增长时很难专注产品本质。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s05">
+<div class="sum-top"><span class="sum-num">4</span><span class="sum-title">真正的产品思维：产出、成果与影响</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">兰尼提到杰夫最希望听众带走的，是理解产品思维真正的基础。杰夫说《用户故事地图》写于 12 年前，他庆幸没出新版，否则现在就得写 AI 版。他强调要区分产出（output）、成果（outcome）和影响（impact）：他这样讲了接近 20 年，但会和马蒂·凯根（Marty Cagan）、特蕾莎·托里斯（Teresa Torres）有争论，因为他们把成果分成用户成果和业务成果。杰夫把成果界定为使用产品的人得到的收益，影响是组织因此得到的收益。两者之间有张力：组织靠做出帮助别人成功的东西而成功，但只盯着组织成功会让人忘记基础。业务收益是滞后指标，是帮助别人之后的结果。他担心听众觉得这显而易见，但它确实是很多组织的大问题。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s06">
+<div class="sum-top"><span class="sum-num">5</span><span class="sum-title">判断好产品团队的两件事</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">杰夫判断一个好产品团队看两点：他们真的理解并花时间陪伴使用产品的人；交付改动后真的关注发生了什么、是否帮上了忙。问题在于很多产品经理不为此预留时间，大组织里甚至禁止产品经理接触用户，理由是那是销售的事、需要许可或用户太忙。他常遇到团队为刚发布的东西自豪，却回答不出有没有人用、喜不喜欢；他们衡量市场份额、收入、留存，却不衡量上次做的东西有没有带来改变。判断是否「够」的经验法则：问上一次和用户交谈是什么时候，如果要翻日历就是问题，他期望至少每周聊一次；能在问题出现在客服工单前预测到；从用户那里学到的东西能影响公司选择做什么、为战略提供依据。他见过很多公司因为比竞争对手更早察觉问题而成功，那并不在路线图里。兰尼承认自己在爱彼迎（Airbnb）时也以为偶尔和房东聊聊、读客服工单就够了。杰夫自曝刚发布的故事地图克劳德插件也是按自己的想法做的，没先和使用者交流，之后才发现很多没想到的地方。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s07">
+<div class="sum-top"><span class="sum-num">6</span><span class="sum-title">综合客户数据的 AI 工具：有用还是危险？</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">兰尼问，如今很多 AI 工具承诺综合所有数据、告诉你用户在做什么想什么，并给出排好优先级的路线图，是否有效。杰夫提到今年早些时候一位客户的「客户之声」智能体，会浏览所有评论和公开提及，每次有新点子就跑一遍获得主观反馈。他借用医生的 SOAP 记录流程：收集主观数据（和人交谈、观察、理解感受）和客观数据（检查结果、可观察的事实），结合两者做出评估，再制定治疗计划并回头检验。只依赖其中一种会被视为医疗过失。他认为纯粹依赖智能体研究来判断点子好坏，听起来主观，但克劳德看到客户挣扎时的感受不会像你那么强烈；可以利用客观信息，但判断必须有人参与，否则可能因「产品过失」被起诉。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s08">
+<div class="sum-top"><span class="sum-num">7</span><span class="sum-title">用 AI 构建时最常见的错误与「跳舞熊软件」</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">杰夫讲了今年早些时候一家公司请他重思愿景和战略的案例：公司有 265 万日活用户，想把一项大型新服务整合进产品，内部团队长期说年底做不完，领导层坚持说能做到并裁掉了很多人，找外部公司用克劳德做出来，发布后人们很讨厌。他引出艾伦·库珀（Alan Cooper），交互设计之父、「人物画像」（persona）概念的引入者、《软件创新之路》（The Inmates Are Running the Asylum）作者，以及他的「跳舞熊软件」比喻：马戏团里的熊跳舞让人震惊，但熊跳得并不好。杰夫认为人们做氛围编程时兴奋的正是这种「居然能做出来」，于是在没有证据表明它好用、解决问题或有人想要的情况下就准备发布，很多人做的是自己不会用的东西，或只是回应客户要求加上功能。他的结论是：AI 让我们能更快地做蠢事。兰尼提到最近一位嘉宾所说的「AI 狂热」，杰夫承认自己做故事地图插件时也陷入了不停迭代。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s09">
+<div class="sum-top"><span class="sum-num">8</span><span class="sum-title">优秀产品人的特质：看动力，不看技术技能</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">杰夫先用滑雪教练作比，说自己只能教初级道。他坦言自己招人时做过很多错误判断。他看重的是：真正在乎所做的事、在乎做出有价值的东西；关心组织和组织的成功，并理解不可能让所有人满意的取舍；能激励他人。他认为产品经理是没有下属的领导者，必须鼓舞和团结团队，也是出色的协作者；他回忆自己在 20 世纪 90 年代以为能独自搞定一切，进入敏捷之后才学会依靠团队。如果一个人有这些动力，就会自己搞懂技术和工具、保持与时俱进。所以他不看技术技能，而看促使人掌握技能的动力，以及过去主动学习提升的证据，因为没有人能长久保持与时俱进。兰尼总结为：关心产品、全身心投入、能领导协作激励、关心业务成功。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s10">
+<div class="sum-top"><span class="sum-num">9</span><span class="sum-title">《创造者宣言》与使命和收入之间的张力</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">兰尼问杰夫是否听说过《创造者宣言》（Makers Manifesto）。杰夫说这是一位叫费思（Faith）的女士召集很多人写成的，在某种程度上回应《敏捷宣言》（Agile Manifesto），马丁·埃里克森（Martin Eriksson，Mind the Product）也参与其中，重点是关注构建有意义的东西。他的第一反应是它漏掉了真正的产品张力，并提到埃里克·莱斯（Eric Ries）关于使命的新书（兰尼身后那本紫色的书）。杰夫认为没有组织的使命是比对手赚更多钱，使命是帮助世界；但难处在于既要做有用的东西，又要赚到足够的钱维持组织。即使非营利组织也要证明自己带来改变，才能获得捐助。兰尼用「又是取舍」回应。之后插入 DX 赞助口播（已省略）。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s11">
+<div class="sum-top"><span class="sum-num">10</span><span class="sum-title">敏捷与瀑布：人们误解了什么</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">兰尼转述一位叫 Gerge 的人的推特观点：过去构建很贵，产品团队的工作是降低构建风险；现在构建变得容易，人们很快做出错误的东西并在其上迭代，那么瀑布与敏捷的权衡是否改变，是否该在前期多花时间规划和思考。杰夫说自己住在盐湖城，敏捷宣言 2001 年就是在附近滑雪度假村的轻量级流程研讨会上写成的，他见过当时在场的全部 17 人；他认为今天所谓的敏捷不是当年的本意。他指出 17 人中约 15 人是顾问，工作是让客户满意而非做成功产品，宣言围绕快速构建而非价值，这正是《创造者宣言》要纠正的。他回忆 2000 年在一家尝试极限编程（XP）的创业公司任产品经理，公司倒闭后回到盐湖城。他认为敏捷的基础原则仍好，但 Scrum 的两周冲刺、故事卡、故事点、评审都不是敏捷本身；敏捷从一开始就没把「构建的东西是否有意义」写进去。对「是否该回到瀑布」，他回答「不」。他提到自己的旧文《发起慢软件运动》，并讲温斯顿·罗伊斯（Winston Royce）的论文：瀑布图下方就写着这种做法有风险、容易失败，后面的图加入了阶段间反馈、发布与需求之间的反馈，最后是一张复杂的真实流程图，还有「至少把系统构建两次」的说法；罗伊斯的儿子至今仍在说父亲不是那个意思，所以瀑布从来行不通。杰夫总结：敏捷和瀑布都是给聪明人长期在做的事情命名，先命名者获胜；人们是在和人性对抗，瀑布图看起来对其实不对。期间两人聊到本·霍洛维茨（Ben Horowitz）的《创业维艰》是播客被提及第二多的书。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s12">
+<div class="sum-top"><span class="sum-num">11</span><span class="sum-title">用户故事地图详解</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">杰夫解释，「故事」一词来自敏捷开发。一个功能或能力往往太大，要几个月才能做完，需要拆成几天能完成的小故事；故事地图就是把大东西变成很多小东西的工具。做法是讲故事：说清谁在用、从头到尾一步步做了什么，从左到右讲故事，从上到下分解细节，得到待办列表（backlog）；再用「够用、更好、最好」比较方案，制定发布策略，找到最小的成功发布，这也引出 MVP 一词的本意与演变。名字来自他和朋友的对话「这只是一张故事的地图」，后来有人指出这是作家术语；他举例文斯·吉利根（Vince Gilligan）在编剧室里展示《绝命毒师》第三季的情节卡，以及大卫·林奇（David Lynch）说写长片只需 60 张索引卡。对于「有了克劳德为什么还需要故事地图」，杰夫说他写克劳德插件时只能通过讲使用故事来告诉克劳德怎么做，朋友用后发现了很多遗漏和更好的做法；想清楚只需几分钟，不必六到九个月，本质是理顺思路、在脑中形成图景，也可以让克劳德、ChatGPT 或谷歌双子座（Gemini）把想法转成故事地图。他提到书里有来自 Atlassian 的谢里夫（Sharif）的照片。给初学者的下一步：理解要点就是一步步讲故事；书第四章的练习是回忆早上从醒来到开始工作做的事，从左到右排列并拆解，再评价好坏，这就是旅程地图（journey map），它描述今天的旅程和问题，而故事地图是想象未来；然后想象并重新构想你最美好的早晨。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s13">
+<div class="sum-top"><span class="sum-num">12</span><span class="sum-title">社区问答：智能体时代的故事、故事格式与个人 AI 智能体</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">兰尼朗读 newsletter 社群的四个问题。乔希·赫齐格-马克斯（Josh Herzig-Marx）问智能体时代谁该参与故事对话、受众是工程师还是克劳德：杰夫说核心是共同理解（shared understanding），Atlassian 称之为「共享大脑」，他的克劳德插件的任务就是和你建立共同理解；智能体、工程师、利益相关方都需要它，工具可以换，但别忘了共同理解；他看到有文章指出多个智能体共享同一概念却各自定义不同，AI 有和人一样的问题。伊恩（Ian）问精心写故事是否像在拖慢进度：杰夫认为他说得对，肯特·贝克（Kent Beck）提出故事正是为了放弃精心写需求、转向协作和共同理解；他用「度假照片效应」说明，文档像照片一样帮助人回想协作中的内容，不必追求写得完美，也可以让克劳德来写。詹姆斯·康威（James Conway）问「作为某某，我想要某某，以便某某」是否仍有用：杰夫说永远别用这种措辞，它出自英国 Connextra 公司，创造者几年前就不用了；它像学滑雪的犁式刹车，是好的教学工具，但一直这样写说明没学会写故事，故事的重点是对话、共同理解和为什么做；他建议学日本人，用「谁、什么、为什么」。蒂姆·鲍尔斯（Tim Powers）问如何考虑个人 AI 智能体：杰夫说他的插件会把智能体当作行动者或一类用户，用人脸表示普通人、用机器人图标表示智能体或系统，它们也有步骤和顾虑；故事地图并不完美，但应把它们当作使用者。最后杰夫请已经成功采用产品模式、完成文化转变的组织联系他分享故事，因为被问到组织如何改变时他没有好答案；联系方式是他的网站、邮箱或领英。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s14">
+<div class="sum-top"><span class="sum-num">13</span><span class="sum-title">快问快答与结尾</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">快问快答中，杰夫说他现在只推荐读起来有趣的书：建议读《挽救计划》（Project Hail Mary）原著，称比电影好 47%；推荐爱德华·阿什顿（Edward Ashton）的《马尔参战》（Mal Goes to War）和《米奇7号》（Mickey7，电影《米奇17号》）；还有《地下城卡尔》（Dungeon Crawler Carl）系列，他在 Audible 上听完觉得非常好。影视方面，他推荐《寡妇湾》（Widow&#x27;s Bay）和《歪小子斯科特》（Scott Pilgrim vs. the World）；兰尼推荐亚马逊 Prime 上一部英国喜剧演员忍笑的节目。最有意思的 AI 产品，杰夫说他多年来主动回避 AI，两个上大学的孩子也反对 AI，他喜欢看带 AI 追踪的安防摄像头，并喜欢看到克劳德和 ChatGPT 在他要求模仿语气、讲笑话后浮现出个性。人生座右铭是一位朋克乐队吉他手朋友说的「不要给别人添麻烦」，以及「这本该是好玩的」，两人还聊到一本关于呼吸的书。最喜欢的地方是俄勒冈州阿斯托里亚（Astoria），也就是《七宝奇谋》的背景地，不像帕克城那样被游客占领。结尾杰夫再次请听众发送成功转型的故事。最后是兰尼的节目订阅与评分提示。</p>
+</a></li>
+</ol></nav>
+<div class="body-div" id="body"><h2 class="body-h">原文</h2></div>
+<div class="legend"><span class="spk-0">兰尼·拉奇茨基（Lenny Rachitsky）<em>主持</em></span><span class="spk-1">杰夫·帕顿（Jeff Patton）<em>嘉宾</em></span></div>
+<main class="transcript" id="main">
+<section class="body-sec" id="sec-s01">
+<div class="body-sec-head"><h3>片头预告与开场：为什么聊「什么没有改变」</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p><span class="tag">【片头预告】</span>人工智能（AI）让我们能更快地做蠢事。AI 会按你想要的速度，把你那些很酷的点子做出来，但它不会确保你真的在为某个人解决问题。我可以保证，克劳德（Claude）在看到客户为你的产品苦苦挣扎时，感受不会像你那么强烈。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p><span class="tag">【片头预告】</span>你看到人们在用 AI 构建产品时，最常犯的错误有哪些？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p><span class="tag">【片头预告】</span>他们只是在「快速行动，打破常规」。我看到人们做「氛围编程」（vibe coding）时，并不觉得他们是因为那真是好软件而兴奋，而是因为那是「跳舞熊软件」（dancing bearware）。你知道那头熊跳得并不好，你只是震惊于它居然能跳、而且真的在跳。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p><span class="tag">【片头预告】</span>AI 正在加速许多本来就有问题的构建方式。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p><span class="tag">【片头预告】</span>今年早些时候我和一家公司合作过。他们有 265 万用户。内部团队很长时间以来一直跟他们说：这些东西我们做不完。领导层反驳说：不，你们能做到。后来这些东西确实借助 AI 做出来了。他们发布之后，用户很讨厌。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p><span class="tag">【片头预告】</span>你提到，我们这档播客里讨论的很多事情，你称之为产品团队的「第一世界问题」。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p><span class="tag">【片头预告】</span>我和很多人合作过，对他们来说，当产品经理就意味着夹在利益相关方和开发团队之间，左右为难。他们的工作就是做出别人要求他们做的东西。这是他们的「第三世界问题」。但产品要成功，靠的是解决其他产品都没解决的问题。真正难的不是构建，而我觉得市场还需要一段时间才能明白这一点。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>杰夫，非常感谢你来参加节目，欢迎来到播客。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>我非常高兴能来这里。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>能请到你，我更高兴。你是《用户故事地图》（User Story Mapping）的知名作者，这本书是产品管理史上最有影响力的书之一。几十年来你一直在辅导产品团队，在这一行做了很久。</p>
+<p>我之所以特别期待这次对话，是因为我在这档播客里花了很多时间讨论：什么在变？人们需要做哪些不一样的事？事情会往哪里发展？但实际上，很多事情并没有在变，人们的运作方式里仍有很多地方非常糟糕。AI 只是在加速许多本来就有问题的构建方式。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>是的，我有一些故事可以分享。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>好，太好了。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>我见过很多出问题的地方。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>好，这正是这次对话的目标：把时间都花在讨论什么没有改变上，讨论人们还没掌握、却必须理解的那些基础。所以我想从一个问题开始，它和我问大多数人的问题正好相反：什么没有改变？打造一款优秀产品所需要的东西里，有哪些并不新鲜？</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s03">
+<div class="body-sec-head"><h3>什么没有改变：产品的基础与价值交换</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>基础没有改变。产品究竟是什么，对很多人来说似乎仍是个奇怪、没搞明白的概念。我们构建或制造产品，其中有一种奇特的价值交换。要做出成功的产品，我们得为某个有需求或有问题需要解决的人来做。而产品要成功，他们必须做到——我教学时用的口诀是：看到它、试用它、使用它、持续使用它、说好话。也就是大家常说的获取、激活、留存、推荐。</p>
+<p>当他们这样做时，你的公司才赚到钱。如果你帮不到他们，他们就不付钱，你也赚不到钱。当然，如果你欺骗他们，他们也会付钱。这是很多组织似乎都会忘记的根本。顾客并不想要你想要的东西。他们不想让你的息税折旧摊销前利润（EBITDA）上升，不想看到你的市场份额增加，也不想看到你的净推荐值上升。你的公司想要这些，但他们不想要。要让公司得到它想要的，你必须找到想要别的东西的人。</p>
+<p>我和一些组织、甚至一些产品人合作时常常很头疼，他们说：我们想增加用户，想增加用户在应用上花的时间，想增加收入。我说，这很好，但如果不记住这些基本功，你根本做不到。我不断碰到的就是忘记基本功的问题。</p>
+<p>而现在，在克劳德或 AI 的世界里，它会按你想要的速度把你那些很酷的点子做出来，但它不会确保你真的在为某个人解决问题，甚至不会确保你会部署埋点或去衡量，是否真的有人用了你做出来的东西。</p>
+</div></div>
+<div class="marker-line"><span class="tag">[已省略广告：WorkOS]</span></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>我们在这次对话之前聊天时，你提到你听了好几期节目，还指出我们这档播客里讨论的很多事情，你称之为「第一世界问题」，算是产品团队的「香槟烦恼」。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s04">
+<div class="body-sec-head"><h3>「第三世界产品文化」与功能工厂的现实</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>对，是的。我和很多组织里的很多人合作过，对他们来说，当产品经理——首先，他们夹在利益相关方和开发团队之间，左右为难；他们的工作就是做出别人要求他们做的东西，而不去做别人要求做的东西，对他们来说是会限制职业发展的举动。他们只是在努力理解、也帮助组织里的人理解，当一名产品经理究竟意味着什么。这就是他们的「第三世界问题」。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>你描述的情况，本质上是很多产品经理没有任何自主权，只是被告知「把这个东西做出来」。基本上，你合作的很多产品团队的现实就是「功能工厂」（feature factory）。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>是的。我一听到功能团队、功能工厂，就会想起我的朋友马蒂（Marty）。确实有很多组织是这样，也有很多领导者相信，产品经理就应该做这件事：做出我们要求他们做的东西。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>我想很多听众可能就处在这种环境里，他们在挣扎，觉得……</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>哦，是的。让我在这里打断一下。真是这样吗？兰尼，你和很多产品专家聊过。我希望弄清楚的是，我所经历的那个世界——我称之为「第三世界产品文化」，这是我昨晚准备这期节目时刚想出来的说法——我错了吗？人们看到的是这样吗？我看到你访谈的那些非常有才华的人，他们在深入钻研、不断提升；但我合作的很多人并不是这样。这是不是像我们想的那么大的问题？或者说，像我想的那么大？不是「我们」，是「我」。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>我认为是的。因为我请了很多来自 Anthropic（Anthropic）、OpenAI（OpenAI）这类公司的人上播客，YouTube（YouTube）上有很多评论说：这和我们的工作方式完全不一样，别再请这些人了。我们的工作方式我什么也改变不了，我没法这样工作。（笑声）所以我觉得请你这样的人上节目，对很多人来说会很耳目一新。他们会想：好，我明白了，我终于感到被听见、被看见了。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>我有一个很早就开始用、也因此被人记住的比喻：你总是处在一个不断有人向你要东西的位置。我会画一条连续的线，左边写「服务员」，右边写「医生」，然后说：你需要更像医生，少像服务员。</p>
+<p>成功的服务员会把你想要的、你点的东西端给你，确保你吃得开心。但在医生办公室试试这样：你走进去，告诉医生你想让他开什么处方，告诉他你想安排什么手术，他会说：好的，先告诉我哪里不舒服。因为医生有责任关注结果。对医生来说，所谓医疗结果，结果最好的医生并不是出货最快、最多的，也不是开处方最快、最多的。</p>
+<p>对我最终合作的很多产品经理和产品团队来说，这只是开始帮助他们理解自己真正要为哪些事负责，以及如何开始练好这种「床边态度」。在某些情况下，这已经是他们能做到的最好程度了。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>要真正改变一种文化、改变一个处在这种状态的产品团队，需要什么？是引入新领导？是自下而上？还是请你进来，让他们明白事情有多糟？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>这是一个意味深长的停顿。（笑声）我不知道。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>做不到吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>如果我知道，我就不会……我们这次通话时，我大概会坐在地中海海滩的躺椅上，说：给我一分钟，我先把烟斗重新点上，再给你解释这是怎么回事。我不知道。</p>
+<p>我很幸运，很早就参与了美国塔吉特（Target）公司一个大型的产品转型项目。他们接受了产品思维——这也是我们之后要回来谈的，什么是产品思维。它只关乎你卖给顾客的东西吗？不是，它会一直延伸到组织内部，延伸到文化。他们抓住了这一点，做得很好，也得到了高管的有力支持。公司的首席技术官（CTO）带头推动这种工作方式。塔吉特的股价、市场份额等都有所改善。后来那位 CTO 体面地退休了，事情就开始倒退。</p>
+<p>这不是流程变革，而是文化变革。（叹气）所以第一点，我真的认为领导层非常重要。我在帮助组织时常常很吃力——又是那个有点傻的比喻，更像医生、少像服务员。没错，你可以改善自己的「床边态度」，但如果没有领导层支持，要改变组织文化真的很难。所以，是的，这需要领导者。</p>
+<p>而即便是我见过的最好的领导者也会退步。唯一能让一家公司 CEO 害怕的人或群体，是董事会。当组织没有达到增长目标、没有达到收入目标时，他们就会害怕，很多事情因此倒退。如果不在增长，就很难专注于产品的本质；如果在增长、一切顺利，做正确的事就会容易一些。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s05">
+<div class="body-sec-head"><h3>真正的产品思维：产出、成果与影响</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>你提到了一点，我想深入聊聊，就是产品思维。这和我之前问你的一个问题有关：你最希望人们从这次对话中得到什么？你说，是帮助人们理解产品思维真正的基础，理解它实际是怎么运作的。我们在这里多花点时间。什么是真正的产品思维？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>你看，我写那本故事地图的书已经是 12 年前的事了，按理说早该出第二版、第三版。我在这方面太糟糕了。不过我很庆幸没出新版，因为如果之前出过，我现在大概就得写一个 AI 版本了。</p>
+<p>那本书开头讲的就是基础，我一遍又一遍地重画那个模型，这套说法也流行开了。我这样讲已经有十五六年、接近 20 年了，但我需要人们理解产出（output）、成果（outcome）和影响（impact）之间的区别。现在人人都在说「成果」，但我和朋友马蒂·凯根（Marty Cagan）、特蕾莎·托里斯（Teresa Torres）会有些争论，因为他们说成果，却又把成果分成用户成果和业务成果。</p>
+<p>而我用产出、成果和影响，是因为成果指的是收益，我把它明确界定为：使用你产品的人得到的收益；影响则是你的组织因此得到的收益。人们有时不理解的，是这两者之间的张力。我们前面说过，你的组织要成功，靠的是做出能帮助别人成功的东西。但如果只盯着让组织成功，反而会让人忘记基础，忘记除非我们找到某个人的问题去解决、或某个需求去满足，否则我们没法帮助组织成功。</p>
+<p>除非我们做出真正满足那个需求的东西，否则公司不会成功；由此带来的后果就是影响，或者说业务收益是一个滞后指标，它是帮助了别人之后的结果。我刚才说的话旁边还有一个很大的星号，但这是我不得不一再提醒人们的基础，而我很惊讶自己还得一直提醒。我担心听众会说：杰夫，这不是显而易见吗？你为什么一直提？为什么要讲这个？但它最终确实是很多组织里的大问题。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>回到产品思维这个概念，它是什么样子、人们哪里做错了。你最希望人们听到的是什么？他们最主要错在哪里？</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s06">
+<div class="body-sec-head"><h3>判断好产品团队的两件事</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>我想你在我们准备这期节目前问过一个问题：你怎么判断自己在和一个好的产品团队交流？我写下了我看的两个基础点：第一，他们真的理解并花时间陪伴使用产品的人，他们了解这些人，知道产品是怎么被使用的；第二，当他们做出改动、交付产品时，他们真的会关注发生了什么，关注自己是否帮上了忙。</p>
+<p>人们在基础上做错的，是完全不为这件事预留时间。我见过很多产品经理，从来不花时间和使用自己产品的人在一起。我还见过很多大组织里的产品经理，不仅不花时间和用户在一起，还被禁止和用户接触：那是销售的事，或者你需要先获得许可，或者用户太忙没空理你。</p>
+<p>我都数不清有多少次走进一家组织，他们为自己刚发布的版本、刚交付的东西非常自豪。我问他们：结果怎么样？得到的是有点茫然的眼神。我说：有人用了吗？他们喜欢吗？还是茫然。他们不知道。他们其实没有衡量最基本的东西。他们当然会衡量对业务重要的东西，会衡量市场份额、收入和留存，但不会衡量上一次做的东西有没有带来改变。</p>
+<p>所以这些就是基础，就是基本功，就是我看的两件事：你自己理解那些问题吗？你能不能真正衡量你做的东西有没有带来改变？如果我能让组织做到这些基本功，就已经很有帮助了，之后它还会带动很多其他好的行为。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>太棒了，我喜欢它这么简单。所以第一类基本上是花时间……它确实很简单，就两件事，这个我们能做到。……不过关键在于，这两件事都是看似简单、实则很难。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>对，没错。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>第一点是花时间和你为之构建产品的人在一起，理解他们的问题、痛点，以及为他们解决问题的机会。我自己也曾犯过这个错。我一直觉得自己做到了，我在爱彼迎（Airbnb）待了很长时间，心想：我偶尔会和房东聊聊，我了解他们需要的一切，我在读他们所有的客服工单。但我觉得问题在于，人们做得还不够多。有没有什么经验法则，能告诉你做得够不够？你和足够多的客户聊过、看到了足够多的一线信息吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>我可能会用的经验法则是，我会问：你上一次和使用这个产品的人交谈是什么时候？如果他们要翻日历才想得起来，那就有问题。我期望人们至少每周和某个人聊一次。</p>
+<p>另一个判断「够不够」的标准是：你能不能在问题出现在客服工单之前就预测到它。当你足够了解使用产品的人，就能说：这件事开始成为问题了，我们需要关注它。</p>
+<p>也许还有一个标准：你从和使用产品的人交谈中学到的东西，对你们公司选择做什么有很大影响，它会为你们的战略提供依据。你的战略不是靠大量市场调研来决定的。我见过很多公司大获成功，是因为他们比竞争对手更早察觉到一个问题并着手解决，而我可以保证，那件事原本不在他们的路线图或战略规划里。靠的是留心观察。我不知道自己能不能清楚简洁地回答这个问题。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>不，讲得很好，非常有帮助。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>……够不够，并不是看你每天投入多少小时。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>但问题是，每个人都觉得自己做得够了。每个产品人都觉得：我懂这个，我在做，打勾。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>哦，当然，我也一样。（笑声）我是……你看，我刚发布了一个用来做故事地图的克劳德插件。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>哇，看看这个。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>……就是我做的那个插件。然后我栽了跟头。我犯了「照我说的做，别照我做的做」的错误。我是按自己认为人们应该怎么做来做这个插件的，没有和使用它的人聊过。之后我确实马上开始和使用它的人一起用、一起工作，我才意识到有很多东西我没想到，因为我当时不了解、现在也仍然不够了解会使用它的那些人。我们或多或少都有一点自负，都有点相信自己已经掌握了。我自己也经常这样。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>我喜欢这个故事。你教这个教了 20 多年，连你都没有花足够的时间和使用产品的人交流。（笑声）</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>是啊，是啊。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>我喜欢这一点，因为这让大家都稍微好受一些，会想：好吧，我没做到也没关系。回到这个清单，我很喜欢。做得好的一个迹象是：你花很多时间和使用产品的人交流，并且关注他们使用产品时发生了什么。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s07">
+<div class="body-sec-head"><h3>综合客户数据的 AI 工具：有用还是危险？</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>现在有很多工具，我想你应该见过，它们承诺告诉你人们在做什么、看到什么、在想什么，然后告诉你该做什么。它们基本上会综合你所有的数据，然后说：就是这个，这是按优先级排好的路线图。你怎么看？你觉得这有效吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>哦，我想起今年早些时候和一位客户的一次通话，他跟我讲他们那个很棒的「客户之声」智能体：它会浏览所有评论、所有公开提及和大量信息。每次他们有新点子，就会让「客户之声」跑一遍，得到一些关于这个点子好坏的主观反馈。今天我们确实有很多工具可以很好地综合信息，发现趋势并告诉我们。</p>
+<p>但我不断被提醒想起医生的老流程。如果听节目的人认识医生或临床工作者，哪怕是兽医，或者在急诊、重症监护室工作的人——所有医生都会学一种叫 SOAP 记录（SOAP note）的流程。兰尼，你听说过吗？这是每个医生都会学的基础流程。我的伴侣希瑟（Heather）是一名治疗师，她也写 SOAP 记录。大型动物兽医和治疗师也都用这个流程。</p>
+<p>他们收集主观数据，收集客观数据，把两者结合起来做出评估，然后根据掌握的情况制定治疗计划；这有一个周期，之后再回头看发生了什么。收集主观信息——和人交谈、观察人、理解他们的感受、花时间陪伴他们——这是主观的。客观的则是所有那些检查结果和你能清楚观察到的东西。只依赖其中一种，会被视为医疗过失。</p>
+<p>如果纯粹依赖智能体式的研究来判断某件事是不是好主意——它听起来可能很主观，但我可以保证，克劳德在看到客户为你的产品苦苦挣扎时，感受不会像你那么强烈。它有时给出的洞察让我挺惊讶，但它未必能感受到你身临其境时会感受到的那种需求。可以利用这类客观信息，或从别处获得的数据，但你的判断必须在其中发挥作用。否则，你可能会因为「产品过失」被起诉。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s08">
+<div class="body-sec-head"><h3>用 AI 构建时最常见的错误与「跳舞熊软件」</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>顺着这个话题，我想你现在看到很多人用 AI 来做东西。你看到人们在用 AI 构建时，最常犯的错误有哪些？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>今年早些时候，有家公司请我去帮他们重新思考愿景和战略，因为他们刚发布的东西让他们出了大问题。他们曾非常努力地改进产品，要把一项大型新服务整合进产品里。他们有 265 万用户，这些人每天都在用这个产品，结果产品发布后，人们很讨厌它。</p>
+<p>他们内部团队很长时间以来一直说：到年底我们做不完这些东西。领导层反驳说：不，你们能做到，还裁掉了组织里很多人。他们找到一家咨询公司或外部公司，对方说可以用克劳德来做，于是这些东西确实借助 AI 做出来了。</p>
+<p>你听说过一位叫艾伦·库珀的老先生吗？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>可能听说过吧。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>也许？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>艾伦·库珀（Alan Cooper）。（笑声）</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>我刚才问，你听说过一位叫艾伦·库珀的老先生吗？抱歉，不是有意让你难堪，这算是个玩笑。我的一位老朋友为他写过一篇序。我们用「人物画像」（persona）这个词，就是因为艾伦引入了这个概念。艾伦写了《软件创新之路》（The Inmates Are Running the Asylum），他是交互设计之父，年纪比较大，现在已经退休了。我开车经过佩塔卢马（Petaluma）时，会去艾伦家拜访，他管那处牧场叫「猴子牧场」（Monkey Ranch）。艾伦人很好。</p>
+<p>艾伦·库珀有个老比喻，叫「跳舞熊软件」。我们做了很多属于跳舞熊软件的东西。这个说法来自跳舞熊的老故事：你去马戏团看到一头跳舞的熊，会非常震惊，觉得看到熊跳舞太不可思议了。但你知道那头熊跳得并不好，你不会说「我喜欢那头熊跳舞的样子」，你只是震惊于它居然能跳、而且真的在跳。</p>
+<p>我看到人们做氛围编程时，并不觉得他们是因为那真是好软件而兴奋，而是因为那是跳舞熊软件：我只给了一点点指令、一点点引导，它就出来了，而且能跑，这让我很震惊。然后他们就准备马上发布，却没有任何证据表明它是好的、解决了问题，或者人们想要它，有时甚至他们自己都没怎么用过。</p>
+<p>而且我看到的大多数产品人，或者说大多数用 AI 做东西的人，做的是他们自己不会用的东西——这里我要打个星号，我们得回来谈这一点。他们是在回应客户提出的要求，把那个功能加上去，但他们并不真正理解客户的问题，并没有真正解决问题，或者做出来的东西并不好用。我担心的是：AI 让我们能更快地做蠢事。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>跳舞熊这个比喻真是一针见血。我经常看到这种情况。每个人都特别兴奋地给你看：瞧我做了这个东西。然后你会想：谁需要这个？（笑声）</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>我知道。我有个好朋友给我演示了他用 AI 氛围编程做出来的各种很酷的应用。我看着这些，心里想：好吧。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>是啊。还有一种情况，我最近的一位嘉宾称之为「AI 狂热」（AI mania）：因为你能做的事情太多，你就沉迷于不停地构建和迭代，永远不想停下来。你总有更多能让它变得更好的点子，但其实没人真正需要这个东西，你就这样陷进去了。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>我做那个故事地图插件时就是这样。我不停地想：我还能做这个，还能做那个。我一直在做，一直在用、在调试。我会和某个人坐在一起，一起过一遍，然后说：哦，那里得改，那里也得改。而且说「改这个小地方、改那个小地方」，然后切一个新版本发出去，实在太快了。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>杰夫·帕顿也得了 AI 狂热，谁能想到？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>可不是嘛。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s09">
+<div class="body-sec-head"><h3>优秀产品人的特质：看动力，不看技术技能</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>回到产品话题：一个优秀的产品人有哪些特质？当你帮助团队寻找能取得成功的人时，你会看重什么？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>我现在住在犹他州，窗外南边有很多山，这里有很多滑雪场。如果我是滑雪教练，对所有会滑雪的人来说，我能教的是犁式刹车、在初级道上滑下来。我能帮人滑绿色圆圈的初级道，但等他们升到蓝色方块和黑色钻石的高级道，我就不知道自己还能帮上多少了。</p>
+<p>所以你问的是，我在优秀的产品人身上看重什么。我在招人方面一直很糟糕，做过很多错误判断。我帮一些组织招聘产品负责人或新的产品经理，现实中我对那个人的判断完全错了。所以我接下来讲的看重什么，你听听就好，因为我自己都不确定信不信。</p>
+<p>我会找一个很有干劲、真正在乎自己在做的事、真正在乎做出对自己有价值的东西的人。他真正关心自己的组织和组织的成功，并且理解其中的取舍：你不可能让所有人都满意，你得让那些最终会让组织受益的人满意。还有能激励他人的人。</p>
+<p>产品经理是没有下属的领导者。产品团队里没有人向产品经理汇报，但他们仍然要去领导这些人，要让大家受到鼓舞、达成一致。产品经理也是出色的协作者。我在敏捷之前的年代学到的一件事是——那时我以为自己特别聪明，什么都能自己做；到了敏捷之后的年代，我才真正学会依靠团队，认识到团队能为我做什么。我意识到自己在 20 世纪 90 年代很差劲，现在变好了，因为我知道如何借助别人、与别人协作。</p>
+<p>所以我会找真正能领导的人，真正能协作、能激励他人、能和别人良好合作的人，真正在乎自己所做之事的人，以及真正关心业务能否成功的人。</p>
+<p>如果他们具备这些动力，他们会自己搞懂技术，会自己搞懂工具。如果他们真有这些动力，真的在乎自己是否做得好，他们会想办法保持领先或跟上时代，因为他们会发现，如果不紧跟技术，就会落后，帮不了任何人。所以，不，我不会看重技术技能，我会看重那些促使他们去掌握这些技术技能的动力。也许还会看一点证据，证明他们过去有动力真正提升技能、真正去学习。但没有人能长久保持与时俱进，事情变得太快了。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>这个回答很棒。你讲的时候我记了些笔记：他们真正关心产品，全身心投入所做的事；他们能领导、能协作、能激励他人；他们真正关心业务的成功。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>对。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>很好。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>因为如果他们具备这些特质，就能自己把事情弄明白。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s10">
+<div class="body-sec-head"><h3>《创造者宣言》与使命和收入之间的张力</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>有件事，让我岔开一下。你听说过一个叫《创造者宣言》（Makers Manifesto）的东西吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>好像听说过，但具体内容我忘了。</p>
+<p>有一位叫费思（Faith）的女士把很多人聚在一起，这在某种程度上是对《敏捷宣言》（Agile Manifesto）的回应。你去查一下，会看到里面写了很多很好的东西。那位很酷的马丁·埃里克森（Martin Eriksson）也是参与撰写的人之一，还有很多其他人；我想你可能通过 Mind the Product（Mind the Product）认识马丁。参与其中的有很多重要人物。他们想让人们持续关注构建有意义的东西所带来的结果。</p>
+<p>但我稍微了解之后，第一反应是：这些都很好，但你们漏掉了这里真正的产品张力。没错，我们在乎自己构建的东西，在乎构建有意义的东西，在乎事物背后的基本原则。埃里克·莱斯（Eric Ries）有本新书，讲的是使命，以及偏离使命的组织。你正在往后看。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>对，就在我身后，那本紫色的书。（笑声）</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>对。那些偏离使命、忘记初心的组织。没有任何组织的使命是比所有竞争对手赚更多钱，它们的使命是真正帮助世界、做这些事。没错，《创造者宣言》讲的就是这个，但我们面临的大问题，是这种追求与仍然要赚到足够的钱来维持组织、继续做下去之间的张力。</p>
+<p>还要理解，我们帮不了所有人，也不总能给人们带来改变。即使是非营利组织，也必须证明自己在为人们带来改变，这样人们才会支持它们、捐钱捐物。但如果你所在的公司不是靠顾客捐钱来支持你，你就得赚钱，就得挣到钱。</p>
+<p>所以难的是理解这种平衡。我想我是在重复自己，但难的是理解这种平衡：既要做出真正有用的东西，又要做出能维持组织运转的东西。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>又是取舍，谁能想到呢？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>是的。</p>
+</div></div>
+<div class="marker-line"><span class="tag">[已省略广告：DX]</span></div>
+</section>
+<section class="body-sec" id="sec-s11">
+<div class="body-sec-head"><h3>敏捷与瀑布：人们误解了什么</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>好，我想聊点不太一样的。你长期以来一直在推崇敏捷，从一开始就是。看起来很明确：敏捷好，瀑布坏。有意思的是……</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>是吗？好，我们来聊聊。你说，问吧，你提问的时候我不打断你。（笑声）</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>不，是这样，有个叫 Gerge（Gerge）的人在推特上发了一段很有意思的想法，我想听听你的看法。历史上，构建和写代码一直非常昂贵，产品团队的工作就是为构建降低风险，因为构建很贵。我们会花很多时间，确保尽可能少地去做那些行不通的东西。</p>
+<p>有意思的是，现在构建变得如此容易，人们很快就做出错误的东西，然后在错误的东西上迭代，做出上千个原型。那么，瀑布和敏捷之间的权衡是不是已经变了？因为写代码现在成了最容易的部分，而不是最昂贵的部分。有一种说法是，我们也许应该在前期花更多时间思考和规划，确保方向正确，也就是瀑布式的做法。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>首先，我现在就坐在犹他州盐湖城。你知道敏捷开发的诞生地就是犹他州吗？那份宣言是在离这里 20 分钟车程的一个滑雪度假村写出来的，因为当年，也就是 2001 年，举办轻量级流程研讨会的那些人选择在盐湖城郊外的一个滑雪度假村开会。</p>
+<p>我住在这里，认识那些人。当时在场的 17 个人我全都见过，和其中很多人合作过。我知道人们今天所说的敏捷，并不是那些人在 2001 年的本意。他们谈的是做事的那些基础价值观和原则。</p>
+<p>关于写《敏捷宣言》的那些人，你还应该知道一点：这 17 个人里，我记得——谁帮我核对一下——有 15 个是顾问，这意味着他们的工作是让客户满意，而不是做出成功的产品。他们的产品就是咨询服务。《敏捷宣言》围绕的是快速构建，而不是构建有价值的东西。《创造者宣言》要纠正的正是这一点，把焦点放在所构建之物的价值上。</p>
+<p>在 20 世纪 90 年代和 21 世纪初，要又快又好地做出东西，需要庞大的团队，所以《敏捷宣言》里有很多关于协作的内容。但敏捷的基本理念是：不要去做耗时很久的庞大东西，而是做一点，然后开始从做出来的东西中学习。Scrum（Scrum）有冲刺（sprint），极限编程（XP）有迭代，我们寻求持续的反馈。</p>
+<p>我是 2000 年开始接触的。我辞掉工作，加入了一家创业公司，那家公司正在尝试一种叫极限编程的新流程。我在那里的时候，「敏捷」这个词被提出来了，我才发现自己因为做极限编程而在用一种敏捷流程。我在那家公司的职位是产品经理，所以我是从产品的角度进入敏捷的。好耶。那家创业公司后来倒闭了，我离开后回到了盐湖城原来工作的公司。所以我很早就接触了这些。</p>
+<p>21 世纪的敏捷——好吧，它从一开始就算 21 世纪了——人们今天所说的敏捷，是遵循一套流程、聚焦于开发，但背后的基础原则仍然是好的。敏捷开发的基础原则很大程度上关乎协作，关乎从所做的事情中学习，改进工作方式，改进正在做的产品，但对成果、对所构建之物的价值讲得并不多。</p>
+<p>《创造者宣言》背后的那些人正在做的——我可能会对他们说错些什么，因为我才刚开始了解他们——是把焦点转向价值。我们仍然需要那些基础原则，但你不需要两周一个冲刺、故事卡、故事点，以及每两周结束时的展示或评审。不，这些都不是敏捷。敏捷的部分是那些基础。所以，是的，你仍然需要这个基础。</p>
+<p>而且《敏捷宣言》之所以被写出来，并不是因为它是新东西，而是为了概括聪明人已经在做、并且在此前二三十年甚至更久里一直在做的事情。但敏捷从一开始就没有关注的是——我从一开始就既是敏捷的支持者，也是它的反对者——这些东西都是基础，都很重要，但真正重要的是我们构建的东西确实带来改变，确实有意义。这一点并没有写进敏捷里。</p>
+<p>好了，那个人问的问题是什么来着？我们还需要这个吗？我们更敏捷了，还是更不敏捷了？我真正的回答是，这感觉有点像问错了问题：你真的理解敏捷是什么意思吗？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>不是，是这样……</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>而且说来遗憾，我年纪大到在它被创造出来的时候就在现场。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>我觉得这个问题简单来说有两个版本。一个是：既然构建变容易了，权衡是否已经改变，我们是不是应该在前期规划上花更多时间？另一个极端版本是：既然构建成了便宜的部分，我们是不是应该回到瀑布？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>不。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>你在摇头。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>不，是这样。首先，你应该找一篇我很久以前写的很老的文章，叫《发起慢软件运动》（kicking off the slow software movement）。它很久以前发表在一本好像叫《更好的软件》（Better Software）的杂志上。我想我还留着，也许得找一份出来。</p>
+<p>我和那家公司——我写这篇文章，是因为当时的 CEO，就是那位后来把公司卖给赛富时（Salesforce）、现在身家好几亿美元的 CEO，他至今仍是我的好朋友——他说：杰夫，我喜欢你做事的方式。你很慢。你会先专注于理解要解决的问题。其他人呢，你给他们一堆需求，他们就直接敲键盘开始猛干。而你在理解之前不会动手。所以我一直都很慢。但瀑布并不意味着花六到九个月去理解问题。</p>
+<p>「瀑布」这个词来自一位叫温斯顿·罗伊斯（Winston Royce）的人写的一篇老论文。你应该把那篇论文找出来。我本来想把它调出来举到镜头前给你看。里面有那张瀑布图：一个方框，箭头向下，再一个方框、一个方框、一个方框。它看起来像瀑布，从左到右，或者按我的镜头怎么拍，是往这边。</p>
+<p>首先，那篇论文年代久远，当时没法直接生成那张瀑布图，只能把一个个方框画出来。那还是「剪切粘贴」真的意味着用剪刀剪、用胶水粘的年代，人们把它们贴在板上。把所有步骤合在一起的方框太宽，一页纸放不下，所以只能错开排列，把后面的放下去。你见过瀑布图，我想在座各位都见过。</p>
+<p>紧接着那张图的下面——它在论文第二页——写着，我相信这个概念，但上面这种应用方式——我大概会转述得不太准确——是有风险的，容易导致失败。然后翻过一页，下一张图显示了每个阶段之间的反馈循环。再翻一页，下一张图显示了发布和需求之间的反馈循环：你发布之后，再回头质疑需求，这里面内置了一个循环。然后在需求那部分，它又进入一些循环，我们必须回去理解客户的情况。</p>
+<p>等你读到这篇温斯顿·罗伊斯老论文的最后，会出现一张又大又复杂的图，意思是：事情真正的运作方式是这样的。他早在那时就在说：我们需要反馈，我们需要更好地理解我们在做什么、为什么做；在真正看到它运行之前，你不知道自己做出来的东西是否可行。我想其中有一节的标题是说，你至少要把系统构建两次，或者说要把系统构建两遍。</p>
+<p>所以，是的。我刚才说人们不太理解敏捷的基础。我以前花很多时间解释，人们甚至连瀑布的基础都不理解。被认定为瀑布创造者的罗伊斯——不是因为他说了「瀑布」这个词，而是因为他画了一个像瀑布的东西——他职业生涯的大部分时间都在试图驳斥这种理解；罗伊斯本人已经去世，但他的儿子还在世，至今仍在花时间说：我父亲不是这个意思。所以瀑布从来就行不通。而那位画出导致这个名称的图的人，当时就是想说明它行不通。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>我听到的意思是：瀑布就是敏捷。这简直颠覆我们的认知，原来都是一回事。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>有句老话：如果你告诉别人一个好主意，对方说「哇，这真是个好主意」，那它可能真是。但如果你告诉别人一个好主意，对方说「哦，对，我们好像也在做类似的事，我们管它叫这个」，那它就不是一个主意，而是一个模式。我们一直在做的，就是重新发掘这些模式。</p>
+<p>但这里的诀窍是：最先发现它、识别它并给它命名的人获胜。事情就是这样。所以，是的，敏捷只是给聪明人长期以来一直在做的事情命了个名，它只是需要一个能让我们抓住的把手。在某种程度上，瀑布也是给人们长期以来一直在做的事情命的名，我们也只是需要一个能抓住它的把手。</p>
+<p>也许我们再回到其他一些事情上。我们一直在做的，并不是安装一套新流程或帮助人们正确地思考，我们是在和人性对抗。人们看到瀑布图，看到先做这个、再做那个、再做那个，大脑就会被它吸引，觉得这样看起来是对的。但就连那篇论文的作者也在试图解释，为什么它看起来对，其实并不对。这就是「创业维艰」（hard things）。对了，你也把那本书……</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>那本书我也放在身后。本·霍洛维茨（Ben Horowitz），他上过这档播客。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>对，是的。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>它其实是这档播客里被提到次数第二多的书，这些书我们都有。这会算作又一次提及。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>哦，真的吗？太好了。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>排名还在往上爬。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>天哪。是啊，会有某个 AI 来翻这段文字，找出被提到的东西。不过我想，这应该是第一次有人在你的播客里提到温斯顿·罗伊斯。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>绝对是第一次有人提到温斯顿·罗伊斯，现在他也要开始往上爬了。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>（笑声）我可能是你聊过的最老的人了。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s12">
+<div class="body-sec-head"><h3>用户故事地图详解</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>好，说到书，说到发现模式、创造术语，就像我在开头说的，你因为写了《用户故事地图》这本书、提出这套构建软件的方法而非常有名，很多人在用、很喜欢，它帮助了很多人。很多人听说过，也有很多人没听说过，有些听众可能完全不知道你在说什么。给我们讲讲这套方法的概况，高层次的概述。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>首先，「故事」这个词来自敏捷开发。我可以告诉你这个词从哪来、为什么会有，但先看看我能不能快点回答你的问题。如果你想让软件里做出某个东西，并且要和一个团队合作来做，你会说：我想要这个功能，或者我想要这个能力。问题在于，你的这个想法、这个功能、这个能力太大了，一个团队可能要花几个月才能做完。它需要被拆开，也需要被理解。</p>
+<p>敏捷的人会告诉你，你得把那个大故事——现在叫「史诗」（epic）——拆成很多小故事，每个小到几天就能做完。但你怎么从那个大东西走到这些小东西？故事地图的作用，就是把一个大东西变成很多小东西，而且这样做会带来很多好处。</p>
+<p>故事地图很妙的一点是，你只要讲故事，就能把大东西拆成很多小东西。如果你有一个功能的点子，告诉我谁会用这个功能，然后给我讲一个故事。我们来弄清楚开头是什么、结尾是什么，再告诉我他们一步一步、一步一步做了什么。从左到右，讲的就是这个故事。大故事铺好之后，你就可以开始拆解其中的每一步，这一步我们纵向来做。所以故事地图是个简单的想法：从左到右讲故事，从上到下开始分解，拆成小块。</p>
+<p>等你有了所有这些小块，就得到了敏捷的人所谓的待办列表（backlog）。有了很多小的选项和替代方案之后，我会请大家玩「够用、更好、最好」的游戏：做到什么程度算够用？怎样算更好？怎样算最好？然后我们就能开始制定发布策略。哦，这里我们还得谈谈 MVP（最小可行产品）这个词，它原本应该是什么、后来又演变成了什么。你可以借此找到最小的成功发布。这就是这个工具的超能力。</p>
+<p>至于为什么叫故事地图：多年前我和一位老朋友聊天，他问我：这是什么？我说：这是一个故事。他说：那故事是什么？我说：这些全都是故事。他说：可我以为这个大东西才是故事。我说：对，那也是一个故事，它被拆成了所有这些故事。这只是一张故事的地图。他说：那你为什么不这么叫呢？我说：好吧。所以这个名字甚至不是我起的，我就开始叫它故事地图。</p>
+<p>后来有一天我在说故事地图，有人指出：嘿，你用「故事地图」这个词真不错，因为它已经存在一段时间了，你把它用到软件开发上很好。我说：什么意思？他们说：这是作家的术语。你去亚马逊搜「故事地图」，会找到关于剧本创作的书，以及编剧室里作家们做的事。</p>
+<p>我以前教学时会放一个视频，是文斯·吉利根（Vince Gilligan）讲解编剧室怎么运作：他身后是《绝命毒师》（Breaking Bad）第三季从左到右的流程，下面挂着各个情节点；再往他右边，是其中一集从左到右的展开，以及进一步的拆分。用卡片和协作，是编剧团队理解一个故事必须做的事。我以前还会引用大卫·林奇（David Lynch）的一句老话：你想写一部长片？你只需要一沓索引卡，写 60 张索引卡，你就有了一部长片。</p>
+<p>就是这样。故事地图同样不是我发明的，很多其他人也在这么做。但我让这个词流行起来了，所以我赢了，事情就是这样。（笑声）不过它是个老概念。你看，如果你想讲一个故事，就把它可视化，这样你才能和别人一起协作。这又是作家们用了很久的概念。而且它有一些超能力，这些都写在书里，还有一些做法能在软件开发中帮你很多忙。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>好，这里我有几个问题。第一，听节目的人可能会觉得：我现在有克劳德了，我可以让它去把这个东西做出来，给我做一个客户关系管理系统（CRM）。我们为什么还需要用户故事地图？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>我写了这个克劳德插件，没法只写成一个技能（skill），因为内容太多了。在克劳德里，插件是一组技能的集合。结果呢，我居然就是通过告诉它「这套方法是这样运作的」来写出这个插件的。但其实，我能告诉克劳德怎么写这个插件，唯一的办法就是讲一个人们会如何使用它的故事。</p>
+<p>后来我一位好朋友——我们一起写过代码、做过好几个产品——回头用了那个故事地图技能，然后说：天哪，我一画地图，就发现有些东西我忘了，有些东西我没想到，这里还有一些连带影响，还有一些我没想到的更好的做法，有些地方其实有更好的做法。</p>
+<p>那么为什么还需要？因为克劳德不会……这又回到了慢软件运动，回到了在直接动手做之前，你应该把事情想清楚到什么程度。把事情想清楚不需要六到九个月，只需要几分钟。这也是我当初开始用索引卡、便利贴之类的东西画故事地图的原因：你所做的，只是把自己的思路理顺。</p>
+<p>所以我认为原来的问题是：为什么需要故事地图，或者为什么 到底 需要故事？想象一下，在动手之前，先在脑子里对要做的东西形成一个小小的图景。它的作用就这么多。而且可以和克劳德一起做，真的。克劳德知道怎么画故事地图，它经常把我说过的话原样引回给我。ChatGPT（ChatGPT）也是，谷歌的双子座（Gemini）也是，它们都会画故事地图。你只要告诉它们：这是我想做的东西，你能把它以故事地图的形式给我吗？它就会给你。也许不是特别好的一张，但它会给。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>好，我们本来可以把整期播客都用来讲这套方法，讲怎么和大家一起实施、一起画出来。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>是啊，我都讲到那里去了。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>你写了一整本书，一步一步讲这套流程。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>哦，那已经是本很老的书了，需要更新，但基础仍然是好的，仍然在那里。它需要稍微更新一下，跟上工具的发展。哦，对了，我最近看到你和我朋友、来自 Atlassian（Atlassian）的谢里夫（Sharif）那期播客。你会在我的故事地图书里看到好几张谢里夫的照片。12 多年前他就在为这本书提供案例。所以去书里找找谢里夫的那些老照片吧。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>哦，哇，天哪，太棒了。不过让我问这个问题。假设有人说：等等，这听起来很有意思，我应该这么做。我做的所有东西都失败了，没人想要。我需要一个解决方案，这也许能帮我做出人们真正想要的东西。那下一步可以做什么，来学会把这套方法用好？是买书？是试试你在克劳德里的技能？还是别的？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>他们可以采取的下一步，就是先理解它的要点：一步一步地讲故事。就这么简单。当然，买书吧，因为那本书的一点收入能帮我供孩子上大学，我用得上。（笑）很好。是的，也许找一个演示它的视频。是的，当然可以用克劳德来做。</p>
+<p>但去看书的第四章。那里有个快速练习，是我在一次课上教不下去、走投无路时想出来的：就画一个你已经理解的东西。书里的练习是让大家回想今天早上醒来的时候，写下从醒来那一刻到坐下来开始工作那一刻你做的所有事情，然后把它们从左到右排好。也许重新排一排，也许把其中一件事拆开，比如把「洗澡」拆成打开水、调水温之类，再从左到右排好。就是这样，这就是一张故事地图。</p>
+<p>现在回头看看，告诉我哪里很糟，或者哪里很好。这就是我们现在所说的旅程地图（journey map）。现在你已经学会画地图了。旅程地图常被用户体验（UX）人员用来展示人们今天的旅程，以及我们要解决的问题在哪里；而故事地图是我们想象未来的方式。</p>
+<p>所以既然这些片段都在那里了，就想象一下你最美好的早晨，给我讲讲你最美好早晨的故事，用那些卡片来回挪动，进入大卫·林奇的状态——因为大卫·林奇写《蓝丝绒》（Blue Velvet）就是在桌上挪动索引卡。重新构想你的早晨。你需要的训练就这么多，不过我还是希望你买书，因为我想我每本能拿 3 美元左右吧。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s13">
+<div class="body-sec-head"><h3>社区问答：智能体时代的故事、故事格式与个人 AI 智能体</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>好，太棒了。我在 newsletter（newsletter）社群里告诉大家你要来上播客时，他们非常兴奋。他们是你这套方法的深度使用者，所以有很多问题。作为最后一个环节，我会问你几个来自我的读者社群的问题。一共四个，这将是这次对话的最后一部分。</p>
+<p>首先是乔希·赫齐格-马克斯（Josh Herzig-Marx），他是我们社群里最活跃的成员之一。他问：《用户故事地图》让我明白，我们写下来的文档，只是为了更早促成更好对话的一种载体。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>对，对。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p><span class="tag">【朗读听众提问】</span>但在智能体时代，谁应该参与这些对话？我们要把智能体纳入这些对话吗？如今用户故事的受众应该是谁？是工程师？还是克劳德？我知道没有标准答案，但我很好奇杰夫从实践者那里听到、看到了什么，以及他看到日常中什么做法是有效的。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>《用户故事地图》「请先读这里」那一节里有个概念，叫共同理解（shared understanding），也就是 Atlassian 的人现在常说的「共享大脑」（shared brain）。我越来越多地遇到这样的情况……我用的那个克劳德插件的一个核心特点，就是克劳德的任务是和你建立共同理解。除非它理解了、你也理解了，否则克劳德画不出这张地图。插件里生成的可视化，就是为了建立共同理解。</p>
+<p>所以，是的，智能体需要共同理解，工程师需要共同理解，你也需要利益相关方或其他人，比如出资支持的人，拥有共同理解。我们要一直聚焦于此，是的，这些东西就是为此服务的。但别管索引卡和便利贴，别管你在用的其他工具。工具可以不断调整，但不要忘记共同理解这个问题。</p>
+<p>结果不久前居然有人发给我一篇文章，讲他们在做大量智能体式开发，有很多智能体在跑，但这些智能体彼此之间没有共同理解。智能体共享同一个概念，但各自对这个概念的定义却不一样。所以我们开始遇到问题，这也是 AI 特别有意思的地方：它有和人一样的问题。一大群智能体围着同样的东西打转、操作同样的东西，却对这些东西没有共同理解。</p>
+<p>所以那个人说得完全对，这就是基础。他理解了我们为什么用故事、为什么故事地图有帮助的根本原则。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>太好了。所以我听到的是，用户故事、用户故事地图的受众既包括你的智能体，也包括人，而且原来智能体有和人一样的问题。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>对，对，完全正确。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>很好。另一位社群成员伊恩（Ian），我不知道他的姓，问：<span class="tag">【朗读听众提问】</span>用 AI 构建让整个过程变得很紧迫，有时甚至手忙脚乱。要说服别人去精心写好故事有时很难，因为这感觉像是在拖慢进度，像是在关注流程而不是成果。你有反驳的理由吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>没有，我认为他说得对。我讲故事时会提到的一点是，故事原本要解决的是需求问题：人们曾经花好几年精心写出措辞严谨的需求，以免被误解。而提出这个想法的肯特·贝克（Kent Beck）说：放弃吧，这行不通，我们需要的是协作和共同理解。精心写好故事，有点像 1987 年精心写好需求文档，那时就行不通，写得再好的故事今天也一样不怎么管用。</p>
+<p>我有个为人熟知的概念，叫「度假照片效应」（vacation photo effect）。你刚从日本旅行回来。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>日本，没错。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>如果你给我看一张你在日本拍的照片，我可能会说：这照片挺有意思。但当你看到这张照片时，你会想起自己当时在哪里、做了什么、之前发生了什么、之后又发生了什么，还有那里的气味、样子，以及你吃的食物是什么味道。那张照片会触发很多东西。文档对我们来说也是这样。</p>
+<p>不存在一份写得足够好的文档，能传达出你和别人协作之后回想起来的那么多内容。所以，好，去做那张故事地图，好，去建那个 Jira（Jira）工单，好，去写那个写得很好的故事，但不要太纠结于写得好不好，就像你不会纠结于拍一张完美的度假照片一样。去和人交谈，给他们讲故事，那张图和你写下的东西，不管写得多差，都会帮助他们回想起来。这就是故事的基础。</p>
+<p>所以，别在写一个写得很好的故事上浪费太多时间。或者干脆让克劳德去写一个写得很好的故事，反正它会比你写得更好。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>这个回答太棒了。所以我听到的是：少追求完美的故事，多去讲故事、多对话，价值就在那里。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>对，对。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>好，这和下一个问题有关联，根据你刚才说的，我感觉我知道你会怎么回答。詹姆斯·康威（James Conway）问：<span class="tag">【朗读听众提问】</span>用户故事还是一个有用的工作单元吗？我试着写规范的用户故事，也就是「作为某某，我想要某某，以便某某」，效果好坏参半。话虽如此，我很喜欢用故事地图来传达不同能力会如何随时间交付。只是我不用那种规范的措辞。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>那就别用那种规范的措辞。永远别用那种规范的措辞，那是愚蠢的措辞。我可以找个出处来证明。我们以前管那叫 Connextra 格式，因为它出自英国一家叫 Connextra（Connextra）的公司。而创造这种格式的人——我可以给你看一条很久以前的推文，大意是：我提出了这种格式，但几年前就不用了，它没用。</p>
+<p>我在前面的讨论中举过一个例子：如果我是滑雪教练，我会教大家犁式刹车。如果你会滑雪，你是这样学会的吗？要把雪板前端并拢。我也一样。其实我肩膀有伤，还断过好几根肋骨，不过是在几次很精彩的单板摔跤里弄的。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>不错。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>你摔过几次？好吧。我们回到犁式刹车。那个故事模板有点像学犁式刹车。你用它来记住或思考：这是给谁的？他们想做什么？他们能得到什么好处？里面融入了一点产品思维，这很好。但很多东西套不进这个格式，因为你得把故事拆得非常小，然后你要为一个下拉框的默认值写一个故事。把这种东西塞进那个格式，感觉很蠢。</p>
+<p>再说一遍，是的，这种格式是很好的教学工具。但当你看到有人用犁式刹车滑下山，你会想：不错，他在学滑雪。可如果你两年后还看到他这样滑，你会想：糟了，他从来没学会滑雪。奥运会没有犁式刹车项目，也没有犁式刹车大回转。用那种格式写故事也一样，它很好，但某种程度上意味着你从来没学会写故事。</p>
+<p>故事重要的部分不在于你写了什么，而在于对话、共同理解的建立，以及对我们为什么要做这件事、你能从中得到什么好处的关注。最早提出这个概念的肯特·贝克说：我叫它们故事，是因为我希望看到人们讲述他们使用的产品能做什么的故事。我引用一下他的话，因为书里有：为了在听者心中激发热情、兴趣和愿景。我向你保证，「作为一名用户，我想要」不会在任何人心中激发热情、兴趣和愿景。这里面的门道比那个格式多得多。</p>
+<p>我们今天早些时候聊到日本。我特别喜欢在日本教学，因为如果你了解日语，就知道他们的语法和我们完全不同，他们不用那种愚蠢的格式。他们只是有一个简洁的小模板，写着「谁、什么、为什么」，然后填进去。学日本人吧，我只能这么说。丢掉那个格式。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>太让人耳目一新了。天哪，我没想到会是这样。（笑声）好，完美。</p>
+<p>最后一个问题。这是一种正在出现的趋势：智能体在使用你的产品。这个问题来自蒂姆·鲍尔斯（Tim Powers）：<span class="tag">【朗读听众提问】</span>用户故事地图应该如何考虑像 Rockbot、Muse、Instinct、Dots（均为字幕原名）这类个人 AI 智能体？它只是另一种用户吗？还是一种特定的特征？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>是的，它是。这其实是克劳德发现并很好地处理的事情之一。最后大家会做的一件事是：我们来框定这个大故事，找出其中有哪些角色。我告诉过它——我做了很多训练，确保这个智能体用我的语气和我的思路——所以它是……不是我的智能体，抱歉，是那个插件和里面的技能。它会立刻把这些智能体作为行动者、作为用户、作为一类用户提取出来。对于普通的用户画像，你会用一张人脸；但对于智能体或系统，它会用一个很酷的机器人作为图片。</p>
+<p>是的，它们也有自己的步骤、顾虑和要做的事，它们是旅程的一部分。我很惊讶，也非常高兴，克劳德居然能那么好地展示它们的步骤、担忧或顾虑。所以，是的，它们算用户。当然，故事地图和所有可视化一样并不完美，当事情同时发生时，要弄清楚怎么把它们融合进去是有难度的，但没错，要把它们当作使用者来考虑。想了解更多的话可以联系我。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>太棒了。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>去试试那个插件吧，它会做得不错。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>好，顺便说一下，我们会附上这个插件的链接。（笑声）我想它已经公开发布了，大家可以下载，对吧？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>对，已经发布了。去看看吧。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>我们会放链接，会放在节目简介里。杰夫，这次太精彩了。我们聊了好多内容，感觉还能再聊一个小时。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>聊得天马行空啊。我一下子回到了那些老头子的话题，差点就要说：你们这些小孩，离我的草坪远点。（笑声）</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>离我的敏捷草坪远点。在进入我们激动人心的快问快答之前，你还有什么想分享的吗？有什么想再次强调的？有什么想留给听众、确保他们记住的？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>有件事我希望大家能帮我。我真的认为，我们在这个世界上面临的最大问题，不是遵循正确的流程或用正确的方式做事，最大的问题是如何组织或对齐我们的价值观，让我们能正确地思考和工作。如果你所在的组织已经开始成功采用产品模式、开始以合理的方式做事，拜托，我很想听听你的故事。</p>
+<p>因为我想你在前面问过一个问题，或者说我经常被问到：我们的组织怎么才能改变？我们怎么在这件事上向前推进？而我就是没有好的答案。我很想和那些正在做这件事、已经做成、完成了这种转变的人聊聊，而且看到的不只是他们自己脑子里的转变，还有组织内部文化上的转变。请联系我，我很想和你聊聊。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>大家最好通过什么方式联系你？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>哦，找到我的网站，找到我的邮箱就行，很容易。当然也可以给我发领英（LinkedIn）消息，不过我回复那些有时会慢一点。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>好，就这样。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>不过，从我塞满垃圾邮件的收件箱来看，我还是挺好找的。（笑声）</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>不知怎么的，那些人总能找到我的邮箱。好像偏偏是那些我不想收到消息的人，特别容易找到它。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>是啊，是啊。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s14">
+<div class="body-sec-head"><h3>快问快答与结尾</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>总之，杰夫，我们来到了激动人心的快问快答环节。我有五个问题要问你，准备好了吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>准备好了。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>好，第一个问题：你最常向别人推荐的两三本书是什么？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>我一直想推荐好的产品书之类的。我这里有好几摞书，好几摞别人留给我的书。我可以每本都拿出来，说说这本书重要在哪里。但没有哪一本书是完美的。所以说来有点不好意思，我唯一会推荐给别人的书，是读起来纯粹有趣的书，因为最近让我开心的，不是再读更多产品书——那里面有些很好的想法，也有些糟糕的想法。</p>
+<p>大家都喜欢《挽救计划》（Project Hail Mary）这部电影。去读原著吧，它比电影好 47%，真的很好。再找一位叫爱德华·阿什顿（Edward Ashton）的作者，他写了一本关于 AI 的书《马尔参战》（Mal Goes to War），不过他写过《米奇7号》（Mickey7），后来拍成了电影《米奇17号》（Mickey 17）。不知道你看过那部电影没有，那是部好电影。去找《米奇》，也看看《米奇17号》，那是部好电影。</p>
+<p>然后是我一本有点不好意思推荐给别人的「罪恶快感」之书——不过既然已经有几百万人发现了它——去读《地下城卡尔》（Dungeon Crawler Carl）系列吧。我抵制这个系列好多年，一直没读，最后是在有声书平台 Audible（Audible）上听的，天哪，太好看了。过几年它还会拍成电视剧。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>太棒了。你最近很喜欢的电影或电视剧是什么？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>最近的？一定要是最近的吗？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>不一定，不一定。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>我看电视剧最大的挑战，是找到一部我喜欢看、希瑟也喜欢看的。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>是啊。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>或者说我的伴侣喜欢看的，这就是难处。我喜欢的东西她会讨厌，她喜欢的东西……</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>是啊。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>我可看不了又一部 BBC（BBC）古装剧之类的东西。不过《寡妇湾》（Widow&#x27;s Bay）挺不错的。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>我看过，我看过。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>对，那部很好。还有我一直会看的老电影，我有点不好意思承认自己爱看：但导演太厉害了，里面有很多很酷的技术细节，场景之间的转换也很棒。不过很多人讨厌这部电影。回去看看《歪小子斯科特》（Scott Pilgrim vs. the World）吧，数一数里面有多少演员后来去演了超级英雄，从美国队长开始算。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>我很快跟你分享一个小推荐，是我昨晚在看的……</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>哦。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>……我和我妻子都觉得很有意思的节目。在亚马逊 Prime（Amazon Prime）上，是一部英国的类似真人秀的节目，叫《放声大笑》（Laugh Out Loud）之类的名字，是一群喜剧演员。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>我记下来。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>好。我得找到准确的名字，我们会把它放在我照片下面，这样大家才知道是哪部。（笑声）设定是一群喜剧演员被关在一个房间里，必须忍住不笑，谁笑了就出局。所以他们都在……</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>听起来超好笑。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>而且他们都是英国的搞笑喜剧演员。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>听起来有点像《醉酒历史》（Drunk History）那种。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>对。（笑声）他们会被出示黄牌、红牌。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>但没人喝醉，对吧。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>没人喝醉。对，特别好看。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>我想看看，听起来很有趣。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>看着他们忍住不笑都替他们难受，天哪，他们看起来好痛苦，因为他们太爱笑了。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>是啊。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>好。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>完美。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>继续。你最近发现或使用过的、最喜欢或最有意思的 AI 产品是什么？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>我知道这个问题会来，但我没有答案。我多年来一直在主动回避 AI。我有二十出头、正在上大学的孩子——不对，是两个二十多岁、在上大学的孩子，他们都很反对 AI。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>二十多个在上大学的孩子？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>不，不是 20 个，是二十多岁的孩子。好吧，我能理解你怎么会听错。不是那样，我是犹他州人，但不是那种意思。（笑声）我有两个在上大学的孩子，但他们非常反对 AI，所以我有点忽略了很多产品里的 AI 功能。不过我开始注意到其中一些了。</p>
+<p>我本来想不出任何 AI 的东西，但我的安防摄像头有 AI 追踪功能，会自动转动。我特别喜欢看安防录像，因为摄像头开始转动、跟踪人，人们注意到了，就看过来、动一动，开始表演、做各种动作。我喜欢看安防摄像头里的人，挺好玩的。</p>
+<p>但随着我更多地使用克劳德和 ChatGPT，我真正在推动它做的、真正让我开始折腾的是：我开始折腾克劳德，开始折腾 ChatGPT，我开始讲好笑的笑话、教它——在做那个插件时，我开始让它模仿我的语气，时不时讲个笑话，带点讽刺。我开始喜欢看到的，是克劳德和 ChatGPT 身上开始浮现出一种个性。不知道为什么，这让我很开心，尽管按照大多数科幻小说的说法，这最终可能会变得非常吓人。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>但在那之前，我们会玩得很开心。（笑声）听起来你被 AI「洗脑」了，杰夫·帕顿，真是个转折。（笑声）好，还有两个问题。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>是啊，我吃了红色药丸。好吧。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>AI 迟早会找上我们所有人。好，还有两个问题。你有没有一句喜欢的人生座右铭，在工作或生活中经常会想起？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>我有一位老朋友，是我从小长大的地方一支朋克乐队的主音吉他手。他经常……我也找不到他引用的出处或来源。他版本的黄金法则是：不要给别人添麻烦。我常常回到这句话上。就是想想你身边的人，你是不是让他们的生活变得更糟？不要让别人的生活变得更糟。</p>
+<p>不过我为此写下了好几条，第一条就是我在和别人、和团队合作时经常对他们说的：这不好玩。这本该是好玩的。如果我们做这件事时没有乐趣，那我们一定哪里做错了。所以，不要给别人添麻烦，并且要有乐趣。我就这些。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>我们想到一块去了。我面前有块牌子，在 YouTube 上可以给大家看看，在我们聊天时提醒我：要有乐趣。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>哦，我喜欢那个「记得呼吸」的提醒。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>呼吸，也很重要。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>顺便问一下，你读过那本书吗？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>读过，我刚读完，就在这里。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>我很喜欢。我知道，挺吓人的。天哪。后来我再骑山地车时，试着整趟只用鼻子呼吸。（笑声）</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>那会过度换气的。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>而且太难了。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>是啊，是啊。天哪，那本书太好了。最近有个上门服务的师傅过来，我推荐给他了。有那么几本书……</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>是啊。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>……会重塑……</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>是啊，是本好书。那是本好书。回头把它加到我的好书清单里。那是本好书。像这样的好书还有不少，不过……</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>太棒了。是啊，有几本书会真正重塑你日常的运作方式，而那本书确实……</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>我也是，是啊，我也喜欢那本。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>太棒了。好，最后一个问题。你经常旅行……这个问题不可怕。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>可怕。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>问题是：你经常旅行，去世界各地拜访很多不同的公司。你有最喜欢的城市吗？除了你现在住的地方，你最喜欢待在哪里？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>这个问题很难回答。我在世界各地旅行过太多次了。我可能在东京的一家希尔顿酒店或瑞士的一家希尔顿酒店醒来，然后想：我不知道自己在哪，因为这间酒店的房间看起来一模一样。我作为游客出门逛的时候不够多。我有很多有趣的故事，但唯一让我期待再去、而且我现在在那里有房子、住在那里的地方，是俄勒冈州的阿斯托里亚（Astoria）。</p>
+<p>如果你不知道俄勒冈州的阿斯托里亚在哪，你应该马上去把电影《七宝奇谋》（The Goonies）重新租来看。那部电影讲的就是孩子们想拯救阿斯托里亚。它是一个不起眼的小渔镇，或者说曾经是个港口小镇，位于俄勒冈州最北、最西的地方，在那里你总能吃到新鲜海鲜。</p>
+<p>我以前在犹他州的帕克城（Park City）住了很久，那里原本有种很酷的小镇文化，但在圣丹斯电影节（Sundance）和大型滑雪场兴起之后，就完全被游客占领了。阿斯托里亚没有。每次在那里我都很开心，而且总能吃到刚捞上来几个小时的牡蛎，总是很棒。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>我被说服了，这就出发。杰夫，这次太棒了，你太厉害了。非常感谢你来参加节目。我通常会问：听众能为你做点什么？你前面已经回答了：给你发送成功转型的故事。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>对，拜托了。我已经从亲自动手转向辅导和咨询，我是靠别人故事的「余味」活着的。我需要你们的经验，你们的故事对我帮助很大。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>我们都从你故事的「余味」中受益了，不过「余味」听起来不太好听。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>不好听。（笑声）我们重新措辞一下。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>我们再打磨一下。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>我们再迭代一次。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p>我们都从你的用户故事中受益了。总之，杰夫，非常感谢你来参加节目，这次太棒了。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="j"><div class="label"><span class="badge" title="杰夫·帕顿（Jeff Patton）">杰夫</span></div><div class="content">
+<p>不客气。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="h"><div class="label"><span class="badge" title="兰尼·拉奇茨基（Lenny Rachitsky）">兰尼</span></div><div class="content">
+<p><span class="tag">【节目结尾】</span>各位再见，非常感谢收听。如果你觉得这期节目有价值，可以在苹果播客（Apple Podcasts）、Spotify（Spotify）或你常用的播客应用上订阅本节目。也请考虑给我们评分或留下评论，这能帮助其他听众找到这档播客。你可以在节目官网 lennyspodcast.com 找到所有往期节目或了解更多。我们下期再见。</p>
+</div></div>
+</section>
+</main><footer class="note">字幕整理稿 · 仅供阅读参考</footer>
+</div>
+<button id="top" type="button" title="回到顶部">↑</button>
+<script id="data" type="application/json">{"channel": "Lenny's Podcast", "title": "一场关于 AI 没有改变什么的清醒对话｜杰夫·帕顿（Jeff Patton）", "url": "https://www.youtube.com/watch?v=asPA1ke_c8c", "videoId": "asPA1ke_c8c", "published_at": "2026-12-13", "duration": 4648, "caption_source": "YouTube 自动生成英文字幕（en-orig），非官方字幕：info.json 中 subtitles 为空。普通 yt-dlp 字幕下载失败（“Sign in to confirm you're not a bot”）；Chrome cookies 补拉失败（“The page needs to be reloaded.”）；随后通过成功的普通 yt-dlp 元数据（meta_asPA1ke_c8c.json）中列出的 en-orig json3 timedtext 链接取得自动字幕。未使用 browser-cdp。中文为全文通顺改写；赞助口播已省略并标记（WorkOS、DX）。", "guests": ["杰夫·帕顿（Jeff Patton，《用户故事地图》作者）"], "speakers": [{"id": "h", "name": "兰尼·拉奇茨基（Lenny Rachitsky）", "role": "host", "short": "兰尼"}, {"id": "j", "name": "杰夫·帕顿（Jeff Patton）", "role": "guest", "short": "杰夫"}], "intro": {"summary": "兰尼·拉奇茨基对话《用户故事地图》作者杰夫·帕顿，主题不是 AI 改变了什么，而是打造优秀产品中什么没有改变。杰夫认为基础依旧是理解用户、解决真实问题并衡量是否帮上了忙，而 AI 让团队能更快地做蠢事；他还回顾了敏捷与瀑布的本意，讲解用户故事地图，并回答社群关于智能体时代用户故事的提问。", "points": ["产品基础没变：产品是价值交换，顾客不关心你的 EBITDA、市场份额或净推荐值；要区分产出、成果（用户得到的收益）和影响（组织得到的滞后收益）。", "很多产品经理处在「第三世界产品文化」和功能工厂中，只能做别人要求的东西；杰夫主张更像医生、少像服务员，而文化改变离不开领导层支持。", "判断好产品团队看两点：是否真正花时间理解用户（至少每周交流，能在问题进入客服工单前预测），以及是否衡量交付后有没有带来改变。", "AI 风险：纯粹依赖「客户之声」类智能体研究如同只看主观或只看客观的医疗过失；氛围编程常产出「跳舞熊软件」。案例中一家有 265 万用户的公司用 AI 赶工发布后用户很讨厌。", "敏捷宣言 2001 年在犹他州写成，17 位作者中约 15 位是顾问，关注快速构建而非价值；罗伊斯的瀑布论文本身就强调反馈，瀑布从来行不通；回到瀑布的答案是「不」。", "用户故事地图从左到右讲故事、从上到下拆解；故事的价值在对话和共同理解，杰夫建议丢掉「作为用户，我想要」格式，并把个人 AI 智能体当作一类用户。"], "verdict": "值得看：约 77 分钟，观点扎实、案例具体，适合反思 AI 时代产品基本功的产品经理、产品负责人和创始人；熟悉故事地图的人可重点看敏捷与瀑布、AI 构建误区和社区问答部分。", "audience": "产品经理与产品负责人、创始人、敏捷与产品团队教练、正在用 AI 构建产品的人"}, "sections": [{"id": "s01", "title": "片头预告与开场：为什么聊「什么没有改变」", "start_sec": 0, "summary": "片头剪辑了本期的几段核心观点。杰夫·帕顿认为，AI 让我们能更快地做蠢事：它能按你想要的速度把很酷的点子做出来，却不会确保你真的在为某个人解决问题；克劳德（Claude）看到客户为产品挣扎时，感受不会像你那么强烈。谈到用 AI 构建时最常见的错误，他说人们只是在「快速行动，打破常规」，做氛围编程（vibe coding）时的兴奋不是因为软件好，而是因为那是「跳舞熊软件」——你知道熊跳得不好，只是震惊它居然会跳。兰尼指出 AI 正在加速许多本来就有问题的构建方式。杰夫举例：今年早些时候他合作的一家有 265 万用户的公司，内部团队长期说做不完，领导层坚持说能做到，后来借助 AI 做出来了，发布后用户很讨厌。杰夫还说，很多产品经理夹在利益相关方和开发团队之间，只能做别人要求的东西，这是他们的「第三世界问题」；而产品成功靠的是解决其他产品没解决的问题，真正难的不是构建。兰尼欢迎《用户故事地图》（User Story Mapping）作者杰夫·帕顿，称这本书是产品管理史上最有影响力的书之一，杰夫几十年来一直在辅导产品团队。兰尼说明这次对话的出发点：播客平时花很多时间讨论什么在变、人们要做什么不一样的事，但实际上很多事情并没有变，人们的运作方式仍有很多地方很糟，AI 只是在加速这些有问题的构建方式。杰夫说他有一些故事可以分享，也见过很多出问题的地方。兰尼提出本期的核心问题，与他通常问嘉宾的相反：什么没有改变？打造优秀产品所需的东西里，有哪些并不新鲜、却仍被很多人忽视？"}, {"id": "s03", "title": "什么没有改变：产品的基础与价值交换", "start_sec": 160, "summary": "杰夫认为基础没有改变：很多人仍不理解产品是什么。产品是一种价值交换，要为有需求或问题的人而做；他教学时的口诀是「看到它、试用它、使用它、持续使用它、说好话」，也就是获取、激活、留存、推荐，之后公司才赚钱。顾客不想要你的 EBITDA、市场份额或净推荐值上升，公司想要这些，所以要找到想要别的东西的人。他常遇到组织和产品人只说要增加用户、使用时长或收入，却忘了基本功。在克劳德或 AI 的世界里，AI 会很快实现你的点子，但不确保你解决了某人的问题，也不确保你去衡量是否有人真正使用。中间插入 WorkOS 赞助口播（已省略）。随后兰尼提到，杰夫把播客里讨论的很多话题称为产品团队的「第一世界问题」或「香槟烦恼」。"}, {"id": "s04", "title": "「第三世界产品文化」与功能工厂的现实", "start_sec": 350, "summary": "杰夫说，他合作的很多组织里，产品经理夹在利益相关方和开发团队之间，工作就是做出别人要求的东西，不照做会限制职业发展；他们还在努力理解产品经理究竟意味着什么，这是他们的「第三世界问题」。兰尼指出这本质上是产品经理没有自主权、只是接单，很多团队的现实就是「功能工厂」，杰夫提到一听这个词就想到朋友马蒂，并说很多领导者确实认为产品经理就该照要求做。杰夫反问兰尼这是否普遍，兰尼说 YouTube 上常有观众评论，说 Anthropic、OpenAI 嘉宾讲的和他们的工作方式完全不同，所以请杰夫来会让很多人觉得被看见。杰夫用「服务员与医生」比喻：服务员把你点的东西端上来，医生则有责任关注结果，结果好的医生不是开处方最快最多的，产品经理要更像医生、少像服务员。谈到如何改变文化，杰夫坦言不知道；他讲了早年参与塔吉特（Target）产品转型的经历：CTO 带头、高管支持，股价和市场份额改善，但 CTO 退休后开始倒退，因为这是文化变革而非流程变革。他认为领导层非常重要，而董事会是唯一能吓到 CEO 的群体，增长或收入不达标时很多事情会倒退；不增长时很难专注产品本质。"}, {"id": "s05", "title": "真正的产品思维：产出、成果与影响", "start_sec": 717, "summary": "兰尼提到杰夫最希望听众带走的，是理解产品思维真正的基础。杰夫说《用户故事地图》写于 12 年前，他庆幸没出新版，否则现在就得写 AI 版。他强调要区分产出（output）、成果（outcome）和影响（impact）：他这样讲了接近 20 年，但会和马蒂·凯根（Marty Cagan）、特蕾莎·托里斯（Teresa Torres）有争论，因为他们把成果分成用户成果和业务成果。杰夫把成果界定为使用产品的人得到的收益，影响是组织因此得到的收益。两者之间有张力：组织靠做出帮助别人成功的东西而成功，但只盯着组织成功会让人忘记基础。业务收益是滞后指标，是帮助别人之后的结果。他担心听众觉得这显而易见，但它确实是很多组织的大问题。"}, {"id": "s06", "title": "判断好产品团队的两件事", "start_sec": 881, "summary": "杰夫判断一个好产品团队看两点：他们真的理解并花时间陪伴使用产品的人；交付改动后真的关注发生了什么、是否帮上了忙。问题在于很多产品经理不为此预留时间，大组织里甚至禁止产品经理接触用户，理由是那是销售的事、需要许可或用户太忙。他常遇到团队为刚发布的东西自豪，却回答不出有没有人用、喜不喜欢；他们衡量市场份额、收入、留存，却不衡量上次做的东西有没有带来改变。判断是否「够」的经验法则：问上一次和用户交谈是什么时候，如果要翻日历就是问题，他期望至少每周聊一次；能在问题出现在客服工单前预测到；从用户那里学到的东西能影响公司选择做什么、为战略提供依据。他见过很多公司因为比竞争对手更早察觉问题而成功，那并不在路线图里。兰尼承认自己在爱彼迎（Airbnb）时也以为偶尔和房东聊聊、读客服工单就够了。杰夫自曝刚发布的故事地图克劳德插件也是按自己的想法做的，没先和使用者交流，之后才发现很多没想到的地方。"}, {"id": "s07", "title": "综合客户数据的 AI 工具：有用还是危险？", "start_sec": 1206, "summary": "兰尼问，如今很多 AI 工具承诺综合所有数据、告诉你用户在做什么想什么，并给出排好优先级的路线图，是否有效。杰夫提到今年早些时候一位客户的「客户之声」智能体，会浏览所有评论和公开提及，每次有新点子就跑一遍获得主观反馈。他借用医生的 SOAP 记录流程：收集主观数据（和人交谈、观察、理解感受）和客观数据（检查结果、可观察的事实），结合两者做出评估，再制定治疗计划并回头检验。只依赖其中一种会被视为医疗过失。他认为纯粹依赖智能体研究来判断点子好坏，听起来主观，但克劳德看到客户挣扎时的感受不会像你那么强烈；可以利用客观信息，但判断必须有人参与，否则可能因「产品过失」被起诉。"}, {"id": "s08", "title": "用 AI 构建时最常见的错误与「跳舞熊软件」", "start_sec": 1385, "summary": "杰夫讲了今年早些时候一家公司请他重思愿景和战略的案例：公司有 265 万日活用户，想把一项大型新服务整合进产品，内部团队长期说年底做不完，领导层坚持说能做到并裁掉了很多人，找外部公司用克劳德做出来，发布后人们很讨厌。他引出艾伦·库珀（Alan Cooper），交互设计之父、「人物画像」（persona）概念的引入者、《软件创新之路》（The Inmates Are Running the Asylum）作者，以及他的「跳舞熊软件」比喻：马戏团里的熊跳舞让人震惊，但熊跳得并不好。杰夫认为人们做氛围编程时兴奋的正是这种「居然能做出来」，于是在没有证据表明它好用、解决问题或有人想要的情况下就准备发布，很多人做的是自己不会用的东西，或只是回应客户要求加上功能。他的结论是：AI 让我们能更快地做蠢事。兰尼提到最近一位嘉宾所说的「AI 狂热」，杰夫承认自己做故事地图插件时也陷入了不停迭代。"}, {"id": "s09", "title": "优秀产品人的特质：看动力，不看技术技能", "start_sec": 1628, "summary": "杰夫先用滑雪教练作比，说自己只能教初级道。他坦言自己招人时做过很多错误判断。他看重的是：真正在乎所做的事、在乎做出有价值的东西；关心组织和组织的成功，并理解不可能让所有人满意的取舍；能激励他人。他认为产品经理是没有下属的领导者，必须鼓舞和团结团队，也是出色的协作者；他回忆自己在 20 世纪 90 年代以为能独自搞定一切，进入敏捷之后才学会依靠团队。如果一个人有这些动力，就会自己搞懂技术和工具、保持与时俱进。所以他不看技术技能，而看促使人掌握技能的动力，以及过去主动学习提升的证据，因为没有人能长久保持与时俱进。兰尼总结为：关心产品、全身心投入、能领导协作激励、关心业务成功。"}, {"id": "s10", "title": "《创造者宣言》与使命和收入之间的张力", "start_sec": 1844, "summary": "兰尼问杰夫是否听说过《创造者宣言》（Makers Manifesto）。杰夫说这是一位叫费思（Faith）的女士召集很多人写成的，在某种程度上回应《敏捷宣言》（Agile Manifesto），马丁·埃里克森（Martin Eriksson，Mind the Product）也参与其中，重点是关注构建有意义的东西。他的第一反应是它漏掉了真正的产品张力，并提到埃里克·莱斯（Eric Ries）关于使命的新书（兰尼身后那本紫色的书）。杰夫认为没有组织的使命是比对手赚更多钱，使命是帮助世界；但难处在于既要做有用的东西，又要赚到足够的钱维持组织。即使非营利组织也要证明自己带来改变，才能获得捐助。兰尼用「又是取舍」回应。之后插入 DX 赞助口播（已省略）。"}, {"id": "s11", "title": "敏捷与瀑布：人们误解了什么", "start_sec": 2037, "summary": "兰尼转述一位叫 Gerge 的人的推特观点：过去构建很贵，产品团队的工作是降低构建风险；现在构建变得容易，人们很快做出错误的东西并在其上迭代，那么瀑布与敏捷的权衡是否改变，是否该在前期多花时间规划和思考。杰夫说自己住在盐湖城，敏捷宣言 2001 年就是在附近滑雪度假村的轻量级流程研讨会上写成的，他见过当时在场的全部 17 人；他认为今天所谓的敏捷不是当年的本意。他指出 17 人中约 15 人是顾问，工作是让客户满意而非做成功产品，宣言围绕快速构建而非价值，这正是《创造者宣言》要纠正的。他回忆 2000 年在一家尝试极限编程（XP）的创业公司任产品经理，公司倒闭后回到盐湖城。他认为敏捷的基础原则仍好，但 Scrum 的两周冲刺、故事卡、故事点、评审都不是敏捷本身；敏捷从一开始就没把「构建的东西是否有意义」写进去。对「是否该回到瀑布」，他回答「不」。他提到自己的旧文《发起慢软件运动》，并讲温斯顿·罗伊斯（Winston Royce）的论文：瀑布图下方就写着这种做法有风险、容易失败，后面的图加入了阶段间反馈、发布与需求之间的反馈，最后是一张复杂的真实流程图，还有「至少把系统构建两次」的说法；罗伊斯的儿子至今仍在说父亲不是那个意思，所以瀑布从来行不通。杰夫总结：敏捷和瀑布都是给聪明人长期在做的事情命名，先命名者获胜；人们是在和人性对抗，瀑布图看起来对其实不对。期间两人聊到本·霍洛维茨（Ben Horowitz）的《创业维艰》是播客被提及第二多的书。"}, {"id": "s12", "title": "用户故事地图详解", "start_sec": 2746, "summary": "杰夫解释，「故事」一词来自敏捷开发。一个功能或能力往往太大，要几个月才能做完，需要拆成几天能完成的小故事；故事地图就是把大东西变成很多小东西的工具。做法是讲故事：说清谁在用、从头到尾一步步做了什么，从左到右讲故事，从上到下分解细节，得到待办列表（backlog）；再用「够用、更好、最好」比较方案，制定发布策略，找到最小的成功发布，这也引出 MVP 一词的本意与演变。名字来自他和朋友的对话「这只是一张故事的地图」，后来有人指出这是作家术语；他举例文斯·吉利根（Vince Gilligan）在编剧室里展示《绝命毒师》第三季的情节卡，以及大卫·林奇（David Lynch）说写长片只需 60 张索引卡。对于「有了克劳德为什么还需要故事地图」，杰夫说他写克劳德插件时只能通过讲使用故事来告诉克劳德怎么做，朋友用后发现了很多遗漏和更好的做法；想清楚只需几分钟，不必六到九个月，本质是理顺思路、在脑中形成图景，也可以让克劳德、ChatGPT 或谷歌双子座（Gemini）把想法转成故事地图。他提到书里有来自 Atlassian 的谢里夫（Sharif）的照片。给初学者的下一步：理解要点就是一步步讲故事；书第四章的练习是回忆早上从醒来到开始工作做的事，从左到右排列并拆解，再评价好坏，这就是旅程地图（journey map），它描述今天的旅程和问题，而故事地图是想象未来；然后想象并重新构想你最美好的早晨。"}, {"id": "s13", "title": "社区问答：智能体时代的故事、故事格式与个人 AI 智能体", "start_sec": 3318, "summary": "兰尼朗读 newsletter 社群的四个问题。乔希·赫齐格-马克斯（Josh Herzig-Marx）问智能体时代谁该参与故事对话、受众是工程师还是克劳德：杰夫说核心是共同理解（shared understanding），Atlassian 称之为「共享大脑」，他的克劳德插件的任务就是和你建立共同理解；智能体、工程师、利益相关方都需要它，工具可以换，但别忘了共同理解；他看到有文章指出多个智能体共享同一概念却各自定义不同，AI 有和人一样的问题。伊恩（Ian）问精心写故事是否像在拖慢进度：杰夫认为他说得对，肯特·贝克（Kent Beck）提出故事正是为了放弃精心写需求、转向协作和共同理解；他用「度假照片效应」说明，文档像照片一样帮助人回想协作中的内容，不必追求写得完美，也可以让克劳德来写。詹姆斯·康威（James Conway）问「作为某某，我想要某某，以便某某」是否仍有用：杰夫说永远别用这种措辞，它出自英国 Connextra 公司，创造者几年前就不用了；它像学滑雪的犁式刹车，是好的教学工具，但一直这样写说明没学会写故事，故事的重点是对话、共同理解和为什么做；他建议学日本人，用「谁、什么、为什么」。蒂姆·鲍尔斯（Tim Powers）问如何考虑个人 AI 智能体：杰夫说他的插件会把智能体当作行动者或一类用户，用人脸表示普通人、用机器人图标表示智能体或系统，它们也有步骤和顾虑；故事地图并不完美，但应把它们当作使用者。最后杰夫请已经成功采用产品模式、完成文化转变的组织联系他分享故事，因为被问到组织如何改变时他没有好答案；联系方式是他的网站、邮箱或领英。"}, {"id": "s14", "title": "快问快答与结尾", "start_sec": 4057, "summary": "快问快答中，杰夫说他现在只推荐读起来有趣的书：建议读《挽救计划》（Project Hail Mary）原著，称比电影好 47%；推荐爱德华·阿什顿（Edward Ashton）的《马尔参战》（Mal Goes to War）和《米奇7号》（Mickey7，电影《米奇17号》）；还有《地下城卡尔》（Dungeon Crawler Carl）系列，他在 Audible 上听完觉得非常好。影视方面，他推荐《寡妇湾》（Widow's Bay）和《歪小子斯科特》（Scott Pilgrim vs. the World）；兰尼推荐亚马逊 Prime 上一部英国喜剧演员忍笑的节目。最有意思的 AI 产品，杰夫说他多年来主动回避 AI，两个上大学的孩子也反对 AI，他喜欢看带 AI 追踪的安防摄像头，并喜欢看到克劳德和 ChatGPT 在他要求模仿语气、讲笑话后浮现出个性。人生座右铭是一位朋克乐队吉他手朋友说的「不要给别人添麻烦」，以及「这本该是好玩的」，两人还聊到一本关于呼吸的书。最喜欢的地方是俄勒冈州阿斯托里亚（Astoria），也就是《七宝奇谋》的背景地，不像帕克城那样被游客占领。结尾杰夫再次请听众发送成功转型的故事。最后是兰尼的节目订阅与评分提示。"}], "paragraphs": [{"start_sec": 0, "type": "text", "speaker_id": "j", "section_id": "s01", "zh": "【片头预告】人工智能（AI）让我们能更快地做蠢事。AI 会按你想要的速度，把你那些很酷的点子做出来，但它不会确保你真的在为某个人解决问题。我可以保证，克劳德（Claude）在看到客户为你的产品苦苦挣扎时，感受不会像你那么强烈。"}, {"start_sec": 16, "type": "text", "speaker_id": "h", "section_id": "s01", "zh": "【片头预告】你看到人们在用 AI 构建产品时，最常犯的错误有哪些？"}, {"start_sec": 20, "type": "text", "speaker_id": "j", "section_id": "s01", "zh": "【片头预告】他们只是在「快速行动，打破常规」。我看到人们做「氛围编程」（vibe coding）时，并不觉得他们是因为那真是好软件而兴奋，而是因为那是「跳舞熊软件」（dancing bearware）。你知道那头熊跳得并不好，你只是震惊于它居然能跳、而且真的在跳。"}, {"start_sec": 40, "type": "text", "speaker_id": "h", "section_id": "s01", "zh": "【片头预告】AI 正在加速许多本来就有问题的构建方式。"}, {"start_sec": 43, "type": "text", "speaker_id": "j", "section_id": "s01", "zh": "【片头预告】今年早些时候我和一家公司合作过。他们有 265 万用户。内部团队很长时间以来一直跟他们说：这些东西我们做不完。领导层反驳说：不，你们能做到。后来这些东西确实借助 AI 做出来了。他们发布之后，用户很讨厌。"}, {"start_sec": 61, "type": "text", "speaker_id": "h", "section_id": "s01", "zh": "【片头预告】你提到，我们这档播客里讨论的很多事情，你称之为产品团队的「第一世界问题」。"}, {"start_sec": 66, "type": "text", "speaker_id": "j", "section_id": "s01", "zh": "【片头预告】我和很多人合作过，对他们来说，当产品经理就意味着夹在利益相关方和开发团队之间，左右为难。他们的工作就是做出别人要求他们做的东西。这是他们的「第三世界问题」。但产品要成功，靠的是解决其他产品都没解决的问题。真正难的不是构建，而我觉得市场还需要一段时间才能明白这一点。"}, {"start_sec": 94, "type": "text", "speaker_id": "h", "section_id": "s01", "zh": "杰夫，非常感谢你来参加节目，欢迎来到播客。"}, {"start_sec": 98, "type": "text", "speaker_id": "j", "section_id": "s01", "zh": "我非常高兴能来这里。"}, {"start_sec": 100, "type": "text", "speaker_id": "h", "section_id": "s01", "zh": "能请到你，我更高兴。你是《用户故事地图》（User Story Mapping）的知名作者，这本书是产品管理史上最有影响力的书之一。几十年来你一直在辅导产品团队，在这一行做了很久。"}, {"start_sec": 118, "type": "text", "speaker_id": "h", "section_id": "s01", "zh": "我之所以特别期待这次对话，是因为我在这档播客里花了很多时间讨论：什么在变？人们需要做哪些不一样的事？事情会往哪里发展？但实际上，很多事情并没有在变，人们的运作方式里仍有很多地方非常糟糕。AI 只是在加速许多本来就有问题的构建方式。"}, {"start_sec": 136, "type": "text", "speaker_id": "j", "section_id": "s01", "zh": "是的，我有一些故事可以分享。"}, {"start_sec": 138, "type": "text", "speaker_id": "h", "section_id": "s01", "zh": "好，太好了。"}, {"start_sec": 140, "type": "text", "speaker_id": "j", "section_id": "s01", "zh": "我见过很多出问题的地方。"}, {"start_sec": 142, "type": "text", "speaker_id": "h", "section_id": "s01", "zh": "好，这正是这次对话的目标：把时间都花在讨论什么没有改变上，讨论人们还没掌握、却必须理解的那些基础。所以我想从一个问题开始，它和我问大多数人的问题正好相反：什么没有改变？打造一款优秀产品所需要的东西里，有哪些并不新鲜？"}, {"start_sec": 160, "type": "text", "speaker_id": "j", "section_id": "s03", "zh": "基础没有改变。产品究竟是什么，对很多人来说似乎仍是个奇怪、没搞明白的概念。我们构建或制造产品，其中有一种奇特的价值交换。要做出成功的产品，我们得为某个有需求或有问题需要解决的人来做。而产品要成功，他们必须做到——我教学时用的口诀是：看到它、试用它、使用它、持续使用它、说好话。也就是大家常说的获取、激活、留存、推荐。"}, {"start_sec": 190, "type": "text", "speaker_id": "j", "section_id": "s03", "zh": "当他们这样做时，你的公司才赚到钱。如果你帮不到他们，他们就不付钱，你也赚不到钱。当然，如果你欺骗他们，他们也会付钱。这是很多组织似乎都会忘记的根本。顾客并不想要你想要的东西。他们不想让你的息税折旧摊销前利润（EBITDA）上升，不想看到你的市场份额增加，也不想看到你的净推荐值上升。你的公司想要这些，但他们不想要。要让公司得到它想要的，你必须找到想要别的东西的人。"}, {"start_sec": 225, "type": "text", "speaker_id": "j", "section_id": "s03", "zh": "我和一些组织、甚至一些产品人合作时常常很头疼，他们说：我们想增加用户，想增加用户在应用上花的时间，想增加收入。我说，这很好，但如果不记住这些基本功，你根本做不到。我不断碰到的就是忘记基本功的问题。"}, {"start_sec": 250, "type": "text", "speaker_id": "j", "section_id": "s03", "zh": "而现在，在克劳德或 AI 的世界里，它会按你想要的速度把你那些很酷的点子做出来，但它不会确保你真的在为某个人解决问题，甚至不会确保你会部署埋点或去衡量，是否真的有人用了你做出来的东西。"}, {"start_sec": 279, "type": "ad_omitted", "ad_brand": "WorkOS", "section_id": "s03"}, {"start_sec": 341, "type": "text", "speaker_id": "h", "section_id": "s03", "zh": "我们在这次对话之前聊天时，你提到你听了好几期节目，还指出我们这档播客里讨论的很多事情，你称之为「第一世界问题」，算是产品团队的「香槟烦恼」。"}, {"start_sec": 350, "type": "text", "speaker_id": "j", "section_id": "s04", "zh": "对，是的。我和很多组织里的很多人合作过，对他们来说，当产品经理——首先，他们夹在利益相关方和开发团队之间，左右为难；他们的工作就是做出别人要求他们做的东西，而不去做别人要求做的东西，对他们来说是会限制职业发展的举动。他们只是在努力理解、也帮助组织里的人理解，当一名产品经理究竟意味着什么。这就是他们的「第三世界问题」。"}, {"start_sec": 391, "type": "text", "speaker_id": "h", "section_id": "s04", "zh": "你描述的情况，本质上是很多产品经理没有任何自主权，只是被告知「把这个东西做出来」。基本上，你合作的很多产品团队的现实就是「功能工厂」（feature factory）。"}, {"start_sec": 400, "type": "text", "speaker_id": "j", "section_id": "s04", "zh": "是的。我一听到功能团队、功能工厂，就会想起我的朋友马蒂（Marty）。确实有很多组织是这样，也有很多领导者相信，产品经理就应该做这件事：做出我们要求他们做的东西。"}, {"start_sec": 417, "type": "text", "speaker_id": "h", "section_id": "s04", "zh": "我想很多听众可能就处在这种环境里，他们在挣扎，觉得……"}, {"start_sec": 423, "type": "text", "speaker_id": "j", "section_id": "s04", "zh": "哦，是的。让我在这里打断一下。真是这样吗？兰尼，你和很多产品专家聊过。我希望弄清楚的是，我所经历的那个世界——我称之为「第三世界产品文化」，这是我昨晚准备这期节目时刚想出来的说法——我错了吗？人们看到的是这样吗？我看到你访谈的那些非常有才华的人，他们在深入钻研、不断提升；但我合作的很多人并不是这样。这是不是像我们想的那么大的问题？或者说，像我想的那么大？不是「我们」，是「我」。"}, {"start_sec": 463, "type": "text", "speaker_id": "h", "section_id": "s04", "zh": "我认为是的。因为我请了很多来自 Anthropic（Anthropic）、OpenAI（OpenAI）这类公司的人上播客，YouTube（YouTube）上有很多评论说：这和我们的工作方式完全不一样，别再请这些人了。我们的工作方式我什么也改变不了，我没法这样工作。（笑声）所以我觉得请你这样的人上节目，对很多人来说会很耳目一新。他们会想：好，我明白了，我终于感到被听见、被看见了。"}, {"start_sec": 485, "type": "text", "speaker_id": "j", "section_id": "s04", "zh": "我有一个很早就开始用、也因此被人记住的比喻：你总是处在一个不断有人向你要东西的位置。我会画一条连续的线，左边写「服务员」，右边写「医生」，然后说：你需要更像医生，少像服务员。"}, {"start_sec": 510, "type": "text", "speaker_id": "j", "section_id": "s04", "zh": "成功的服务员会把你想要的、你点的东西端给你，确保你吃得开心。但在医生办公室试试这样：你走进去，告诉医生你想让他开什么处方，告诉他你想安排什么手术，他会说：好的，先告诉我哪里不舒服。因为医生有责任关注结果。对医生来说，所谓医疗结果，结果最好的医生并不是出货最快、最多的，也不是开处方最快、最多的。"}, {"start_sec": 535, "type": "text", "speaker_id": "j", "section_id": "s04", "zh": "对我最终合作的很多产品经理和产品团队来说，这只是开始帮助他们理解自己真正要为哪些事负责，以及如何开始练好这种「床边态度」。在某些情况下，这已经是他们能做到的最好程度了。"}, {"start_sec": 554, "type": "text", "speaker_id": "h", "section_id": "s04", "zh": "要真正改变一种文化、改变一个处在这种状态的产品团队，需要什么？是引入新领导？是自下而上？还是请你进来，让他们明白事情有多糟？"}, {"start_sec": 569, "type": "text", "speaker_id": "j", "section_id": "s04", "zh": "这是一个意味深长的停顿。（笑声）我不知道。"}, {"start_sec": 573, "type": "text", "speaker_id": "h", "section_id": "s04", "zh": "做不到吗？"}, {"start_sec": 574, "type": "text", "speaker_id": "j", "section_id": "s04", "zh": "如果我知道，我就不会……我们这次通话时，我大概会坐在地中海海滩的躺椅上，说：给我一分钟，我先把烟斗重新点上，再给你解释这是怎么回事。我不知道。"}, {"start_sec": 590, "type": "text", "speaker_id": "j", "section_id": "s04", "zh": "我很幸运，很早就参与了美国塔吉特（Target）公司一个大型的产品转型项目。他们接受了产品思维——这也是我们之后要回来谈的，什么是产品思维。它只关乎你卖给顾客的东西吗？不是，它会一直延伸到组织内部，延伸到文化。他们抓住了这一点，做得很好，也得到了高管的有力支持。公司的首席技术官（CTO）带头推动这种工作方式。塔吉特的股价、市场份额等都有所改善。后来那位 CTO 体面地退休了，事情就开始倒退。"}, {"start_sec": 640, "type": "text", "speaker_id": "j", "section_id": "s04", "zh": "这不是流程变革，而是文化变革。（叹气）所以第一点，我真的认为领导层非常重要。我在帮助组织时常常很吃力——又是那个有点傻的比喻，更像医生、少像服务员。没错，你可以改善自己的「床边态度」，但如果没有领导层支持，要改变组织文化真的很难。所以，是的，这需要领导者。"}, {"start_sec": 670, "type": "text", "speaker_id": "j", "section_id": "s04", "zh": "而即便是我见过的最好的领导者也会退步。唯一能让一家公司 CEO 害怕的人或群体，是董事会。当组织没有达到增长目标、没有达到收入目标时，他们就会害怕，很多事情因此倒退。如果不在增长，就很难专注于产品的本质；如果在增长、一切顺利，做正确的事就会容易一些。"}, {"start_sec": 717, "type": "text", "speaker_id": "h", "section_id": "s05", "zh": "你提到了一点，我想深入聊聊，就是产品思维。这和我之前问你的一个问题有关：你最希望人们从这次对话中得到什么？你说，是帮助人们理解产品思维真正的基础，理解它实际是怎么运作的。我们在这里多花点时间。什么是真正的产品思维？"}, {"start_sec": 737, "type": "text", "speaker_id": "j", "section_id": "s05", "zh": "你看，我写那本故事地图的书已经是 12 年前的事了，按理说早该出第二版、第三版。我在这方面太糟糕了。不过我很庆幸没出新版，因为如果之前出过，我现在大概就得写一个 AI 版本了。"}, {"start_sec": 755, "type": "text", "speaker_id": "j", "section_id": "s05", "zh": "那本书开头讲的就是基础，我一遍又一遍地重画那个模型，这套说法也流行开了。我这样讲已经有十五六年、接近 20 年了，但我需要人们理解产出（output）、成果（outcome）和影响（impact）之间的区别。现在人人都在说「成果」，但我和朋友马蒂·凯根（Marty Cagan）、特蕾莎·托里斯（Teresa Torres）会有些争论，因为他们说成果，却又把成果分成用户成果和业务成果。"}, {"start_sec": 790, "type": "text", "speaker_id": "j", "section_id": "s05", "zh": "而我用产出、成果和影响，是因为成果指的是收益，我把它明确界定为：使用你产品的人得到的收益；影响则是你的组织因此得到的收益。人们有时不理解的，是这两者之间的张力。我们前面说过，你的组织要成功，靠的是做出能帮助别人成功的东西。但如果只盯着让组织成功，反而会让人忘记基础，忘记除非我们找到某个人的问题去解决、或某个需求去满足，否则我们没法帮助组织成功。"}, {"start_sec": 825, "type": "text", "speaker_id": "j", "section_id": "s05", "zh": "除非我们做出真正满足那个需求的东西，否则公司不会成功；由此带来的后果就是影响，或者说业务收益是一个滞后指标，它是帮助了别人之后的结果。我刚才说的话旁边还有一个很大的星号，但这是我不得不一再提醒人们的基础，而我很惊讶自己还得一直提醒。我担心听众会说：杰夫，这不是显而易见吗？你为什么一直提？为什么要讲这个？但它最终确实是很多组织里的大问题。"}, {"start_sec": 872, "type": "text", "speaker_id": "h", "section_id": "s05", "zh": "回到产品思维这个概念，它是什么样子、人们哪里做错了。你最希望人们听到的是什么？他们最主要错在哪里？"}, {"start_sec": 881, "type": "text", "speaker_id": "j", "section_id": "s06", "zh": "我想你在我们准备这期节目前问过一个问题：你怎么判断自己在和一个好的产品团队交流？我写下了我看的两个基础点：第一，他们真的理解并花时间陪伴使用产品的人，他们了解这些人，知道产品是怎么被使用的；第二，当他们做出改动、交付产品时，他们真的会关注发生了什么，关注自己是否帮上了忙。"}, {"start_sec": 910, "type": "text", "speaker_id": "j", "section_id": "s06", "zh": "人们在基础上做错的，是完全不为这件事预留时间。我见过很多产品经理，从来不花时间和使用自己产品的人在一起。我还见过很多大组织里的产品经理，不仅不花时间和用户在一起，还被禁止和用户接触：那是销售的事，或者你需要先获得许可，或者用户太忙没空理你。"}, {"start_sec": 935, "type": "text", "speaker_id": "j", "section_id": "s06", "zh": "我都数不清有多少次走进一家组织，他们为自己刚发布的版本、刚交付的东西非常自豪。我问他们：结果怎么样？得到的是有点茫然的眼神。我说：有人用了吗？他们喜欢吗？还是茫然。他们不知道。他们其实没有衡量最基本的东西。他们当然会衡量对业务重要的东西，会衡量市场份额、收入和留存，但不会衡量上一次做的东西有没有带来改变。"}, {"start_sec": 965, "type": "text", "speaker_id": "j", "section_id": "s06", "zh": "所以这些就是基础，就是基本功，就是我看的两件事：你自己理解那些问题吗？你能不能真正衡量你做的东西有没有带来改变？如果我能让组织做到这些基本功，就已经很有帮助了，之后它还会带动很多其他好的行为。"}, {"start_sec": 996, "type": "text", "speaker_id": "h", "section_id": "s06", "zh": "太棒了，我喜欢它这么简单。所以第一类基本上是花时间……它确实很简单，就两件事，这个我们能做到。……不过关键在于，这两件事都是看似简单、实则很难。"}, {"start_sec": 1008, "type": "text", "speaker_id": "j", "section_id": "s06", "zh": "对，没错。"}, {"start_sec": 1009, "type": "text", "speaker_id": "h", "section_id": "s06", "zh": "第一点是花时间和你为之构建产品的人在一起，理解他们的问题、痛点，以及为他们解决问题的机会。我自己也曾犯过这个错。我一直觉得自己做到了，我在爱彼迎（Airbnb）待了很长时间，心想：我偶尔会和房东聊聊，我了解他们需要的一切，我在读他们所有的客服工单。但我觉得问题在于，人们做得还不够多。有没有什么经验法则，能告诉你做得够不够？你和足够多的客户聊过、看到了足够多的一线信息吗？"}, {"start_sec": 1043, "type": "text", "speaker_id": "j", "section_id": "s06", "zh": "我可能会用的经验法则是，我会问：你上一次和使用这个产品的人交谈是什么时候？如果他们要翻日历才想得起来，那就有问题。我期望人们至少每周和某个人聊一次。"}, {"start_sec": 1060, "type": "text", "speaker_id": "j", "section_id": "s06", "zh": "另一个判断「够不够」的标准是：你能不能在问题出现在客服工单之前就预测到它。当你足够了解使用产品的人，就能说：这件事开始成为问题了，我们需要关注它。"}, {"start_sec": 1075, "type": "text", "speaker_id": "j", "section_id": "s06", "zh": "也许还有一个标准：你从和使用产品的人交谈中学到的东西，对你们公司选择做什么有很大影响，它会为你们的战略提供依据。你的战略不是靠大量市场调研来决定的。我见过很多公司大获成功，是因为他们比竞争对手更早察觉到一个问题并着手解决，而我可以保证，那件事原本不在他们的路线图或战略规划里。靠的是留心观察。我不知道自己能不能清楚简洁地回答这个问题。"}, {"start_sec": 1120, "type": "text", "speaker_id": "h", "section_id": "s06", "zh": "不，讲得很好，非常有帮助。"}, {"start_sec": 1122, "type": "text", "speaker_id": "j", "section_id": "s06", "zh": "……够不够，并不是看你每天投入多少小时。"}, {"start_sec": 1127, "type": "text", "speaker_id": "h", "section_id": "s06", "zh": "但问题是，每个人都觉得自己做得够了。每个产品人都觉得：我懂这个，我在做，打勾。"}, {"start_sec": 1133, "type": "text", "speaker_id": "j", "section_id": "s06", "zh": "哦，当然，我也一样。（笑声）我是……你看，我刚发布了一个用来做故事地图的克劳德插件。"}, {"start_sec": 1146, "type": "text", "speaker_id": "h", "section_id": "s06", "zh": "哇，看看这个。"}, {"start_sec": 1147, "type": "text", "speaker_id": "j", "section_id": "s06", "zh": "……就是我做的那个插件。然后我栽了跟头。我犯了「照我说的做，别照我做的做」的错误。我是按自己认为人们应该怎么做来做这个插件的，没有和使用它的人聊过。之后我确实马上开始和使用它的人一起用、一起工作，我才意识到有很多东西我没想到，因为我当时不了解、现在也仍然不够了解会使用它的那些人。我们或多或少都有一点自负，都有点相信自己已经掌握了。我自己也经常这样。"}, {"start_sec": 1190, "type": "text", "speaker_id": "h", "section_id": "s06", "zh": "我喜欢这个故事。你教这个教了 20 多年，连你都没有花足够的时间和使用产品的人交流。（笑声）"}, {"start_sec": 1199, "type": "text", "speaker_id": "j", "section_id": "s06", "zh": "是啊，是啊。"}, {"start_sec": 1200, "type": "text", "speaker_id": "h", "section_id": "s06", "zh": "我喜欢这一点，因为这让大家都稍微好受一些，会想：好吧，我没做到也没关系。回到这个清单，我很喜欢。做得好的一个迹象是：你花很多时间和使用产品的人交流，并且关注他们使用产品时发生了什么。"}, {"start_sec": 1210, "type": "text", "speaker_id": "h", "section_id": "s07", "zh": "现在有很多工具，我想你应该见过，它们承诺告诉你人们在做什么、看到什么、在想什么，然后告诉你该做什么。它们基本上会综合你所有的数据，然后说：就是这个，这是按优先级排好的路线图。你怎么看？你觉得这有效吗？"}, {"start_sec": 1233, "type": "text", "speaker_id": "j", "section_id": "s07", "zh": "哦，我想起今年早些时候和一位客户的一次通话，他跟我讲他们那个很棒的「客户之声」智能体：它会浏览所有评论、所有公开提及和大量信息。每次他们有新点子，就会让「客户之声」跑一遍，得到一些关于这个点子好坏的主观反馈。今天我们确实有很多工具可以很好地综合信息，发现趋势并告诉我们。"}, {"start_sec": 1265, "type": "text", "speaker_id": "j", "section_id": "s07", "zh": "但我不断被提醒想起医生的老流程。如果听节目的人认识医生或临床工作者，哪怕是兽医，或者在急诊、重症监护室工作的人——所有医生都会学一种叫 SOAP 记录（SOAP note）的流程。兰尼，你听说过吗？这是每个医生都会学的基础流程。我的伴侣希瑟（Heather）是一名治疗师，她也写 SOAP 记录。大型动物兽医和治疗师也都用这个流程。"}, {"start_sec": 1295, "type": "text", "speaker_id": "j", "section_id": "s07", "zh": "他们收集主观数据，收集客观数据，把两者结合起来做出评估，然后根据掌握的情况制定治疗计划；这有一个周期，之后再回头看发生了什么。收集主观信息——和人交谈、观察人、理解他们的感受、花时间陪伴他们——这是主观的。客观的则是所有那些检查结果和你能清楚观察到的东西。只依赖其中一种，会被视为医疗过失。"}, {"start_sec": 1325, "type": "text", "speaker_id": "j", "section_id": "s07", "zh": "如果纯粹依赖智能体式的研究来判断某件事是不是好主意——它听起来可能很主观，但我可以保证，克劳德在看到客户为你的产品苦苦挣扎时，感受不会像你那么强烈。它有时给出的洞察让我挺惊讶，但它未必能感受到你身临其境时会感受到的那种需求。可以利用这类客观信息，或从别处获得的数据，但你的判断必须在其中发挥作用。否则，你可能会因为「产品过失」被起诉。"}, {"start_sec": 1385, "type": "text", "speaker_id": "h", "section_id": "s08", "zh": "顺着这个话题，我想你现在看到很多人用 AI 来做东西。你看到人们在用 AI 构建时，最常犯的错误有哪些？"}, {"start_sec": 1396, "type": "text", "speaker_id": "j", "section_id": "s08", "zh": "今年早些时候，有家公司请我去帮他们重新思考愿景和战略，因为他们刚发布的东西让他们出了大问题。他们曾非常努力地改进产品，要把一项大型新服务整合进产品里。他们有 265 万用户，这些人每天都在用这个产品，结果产品发布后，人们很讨厌它。"}, {"start_sec": 1425, "type": "text", "speaker_id": "j", "section_id": "s08", "zh": "他们内部团队很长时间以来一直说：到年底我们做不完这些东西。领导层反驳说：不，你们能做到，还裁掉了组织里很多人。他们找到一家咨询公司或外部公司，对方说可以用克劳德来做，于是这些东西确实借助 AI 做出来了。"}, {"start_sec": 1445, "type": "text", "speaker_id": "j", "section_id": "s08", "zh": "你听说过一位叫艾伦·库珀的老先生吗？"}, {"start_sec": 1452, "type": "text", "speaker_id": "h", "section_id": "s08", "zh": "可能听说过吧。"}, {"start_sec": 1454, "type": "text", "speaker_id": "j", "section_id": "s08", "zh": "也许？"}, {"start_sec": 1455, "type": "text", "speaker_id": "h", "section_id": "s08", "zh": "艾伦·库珀（Alan Cooper）。（笑声）"}, {"start_sec": 1457, "type": "text", "speaker_id": "j", "section_id": "s08", "zh": "我刚才问，你听说过一位叫艾伦·库珀的老先生吗？抱歉，不是有意让你难堪，这算是个玩笑。我的一位老朋友为他写过一篇序。我们用「人物画像」（persona）这个词，就是因为艾伦引入了这个概念。艾伦写了《软件创新之路》（The Inmates Are Running the Asylum），他是交互设计之父，年纪比较大，现在已经退休了。我开车经过佩塔卢马（Petaluma）时，会去艾伦家拜访，他管那处牧场叫「猴子牧场」（Monkey Ranch）。艾伦人很好。"}, {"start_sec": 1490, "type": "text", "speaker_id": "j", "section_id": "s08", "zh": "艾伦·库珀有个老比喻，叫「跳舞熊软件」。我们做了很多属于跳舞熊软件的东西。这个说法来自跳舞熊的老故事：你去马戏团看到一头跳舞的熊，会非常震惊，觉得看到熊跳舞太不可思议了。但你知道那头熊跳得并不好，你不会说「我喜欢那头熊跳舞的样子」，你只是震惊于它居然能跳、而且真的在跳。"}, {"start_sec": 1515, "type": "text", "speaker_id": "j", "section_id": "s08", "zh": "我看到人们做氛围编程时，并不觉得他们是因为那真是好软件而兴奋，而是因为那是跳舞熊软件：我只给了一点点指令、一点点引导，它就出来了，而且能跑，这让我很震惊。然后他们就准备马上发布，却没有任何证据表明它是好的、解决了问题，或者人们想要它，有时甚至他们自己都没怎么用过。"}, {"start_sec": 1540, "type": "text", "speaker_id": "j", "section_id": "s08", "zh": "而且我看到的大多数产品人，或者说大多数用 AI 做东西的人，做的是他们自己不会用的东西——这里我要打个星号，我们得回来谈这一点。他们是在回应客户提出的要求，把那个功能加上去，但他们并不真正理解客户的问题，并没有真正解决问题，或者做出来的东西并不好用。我担心的是：AI 让我们能更快地做蠢事。"}, {"start_sec": 1566, "type": "text", "speaker_id": "h", "section_id": "s08", "zh": "跳舞熊这个比喻真是一针见血。我经常看到这种情况。每个人都特别兴奋地给你看：瞧我做了这个东西。然后你会想：谁需要这个？（笑声）"}, {"start_sec": 1574, "type": "text", "speaker_id": "j", "section_id": "s08", "zh": "我知道。我有个好朋友给我演示了他用 AI 氛围编程做出来的各种很酷的应用。我看着这些，心里想：好吧。"}, {"start_sec": 1587, "type": "text", "speaker_id": "h", "section_id": "s08", "zh": "是啊。还有一种情况，我最近的一位嘉宾称之为「AI 狂热」（AI mania）：因为你能做的事情太多，你就沉迷于不停地构建和迭代，永远不想停下来。你总有更多能让它变得更好的点子，但其实没人真正需要这个东西，你就这样陷进去了。"}, {"start_sec": 1603, "type": "text", "speaker_id": "j", "section_id": "s08", "zh": "我做那个故事地图插件时就是这样。我不停地想：我还能做这个，还能做那个。我一直在做，一直在用、在调试。我会和某个人坐在一起，一起过一遍，然后说：哦，那里得改，那里也得改。而且说「改这个小地方、改那个小地方」，然后切一个新版本发出去，实在太快了。"}, {"start_sec": 1624, "type": "text", "speaker_id": "h", "section_id": "s08", "zh": "杰夫·帕顿也得了 AI 狂热，谁能想到？"}, {"start_sec": 1627, "type": "text", "speaker_id": "j", "section_id": "s08", "zh": "可不是嘛。"}, {"start_sec": 1628, "type": "text", "speaker_id": "h", "section_id": "s09", "zh": "回到产品话题：一个优秀的产品人有哪些特质？当你帮助团队寻找能取得成功的人时，你会看重什么？"}, {"start_sec": 1638, "type": "text", "speaker_id": "j", "section_id": "s09", "zh": "我现在住在犹他州，窗外南边有很多山，这里有很多滑雪场。如果我是滑雪教练，对所有会滑雪的人来说，我能教的是犁式刹车、在初级道上滑下来。我能帮人滑绿色圆圈的初级道，但等他们升到蓝色方块和黑色钻石的高级道，我就不知道自己还能帮上多少了。"}, {"start_sec": 1665, "type": "text", "speaker_id": "j", "section_id": "s09", "zh": "所以你问的是，我在优秀的产品人身上看重什么。我在招人方面一直很糟糕，做过很多错误判断。我帮一些组织招聘产品负责人或新的产品经理，现实中我对那个人的判断完全错了。所以我接下来讲的看重什么，你听听就好，因为我自己都不确定信不信。"}, {"start_sec": 1690, "type": "text", "speaker_id": "j", "section_id": "s09", "zh": "我会找一个很有干劲、真正在乎自己在做的事、真正在乎做出对自己有价值的东西的人。他真正关心自己的组织和组织的成功，并且理解其中的取舍：你不可能让所有人都满意，你得让那些最终会让组织受益的人满意。还有能激励他人的人。"}, {"start_sec": 1715, "type": "text", "speaker_id": "j", "section_id": "s09", "zh": "产品经理是没有下属的领导者。产品团队里没有人向产品经理汇报，但他们仍然要去领导这些人，要让大家受到鼓舞、达成一致。产品经理也是出色的协作者。我在敏捷之前的年代学到的一件事是——那时我以为自己特别聪明，什么都能自己做；到了敏捷之后的年代，我才真正学会依靠团队，认识到团队能为我做什么。我意识到自己在 20 世纪 90 年代很差劲，现在变好了，因为我知道如何借助别人、与别人协作。"}, {"start_sec": 1760, "type": "text", "speaker_id": "j", "section_id": "s09", "zh": "所以我会找真正能领导的人，真正能协作、能激励他人、能和别人良好合作的人，真正在乎自己所做之事的人，以及真正关心业务能否成功的人。"}, {"start_sec": 1775, "type": "text", "speaker_id": "j", "section_id": "s09", "zh": "如果他们具备这些动力，他们会自己搞懂技术，会自己搞懂工具。如果他们真有这些动力，真的在乎自己是否做得好，他们会想办法保持领先或跟上时代，因为他们会发现，如果不紧跟技术，就会落后，帮不了任何人。所以，不，我不会看重技术技能，我会看重那些促使他们去掌握这些技术技能的动力。也许还会看一点证据，证明他们过去有动力真正提升技能、真正去学习。但没有人能长久保持与时俱进，事情变得太快了。"}, {"start_sec": 1825, "type": "text", "speaker_id": "h", "section_id": "s09", "zh": "这个回答很棒。你讲的时候我记了些笔记：他们真正关心产品，全身心投入所做的事；他们能领导、能协作、能激励他人；他们真正关心业务的成功。"}, {"start_sec": 1839, "type": "text", "speaker_id": "j", "section_id": "s09", "zh": "对。"}, {"start_sec": 1840, "type": "text", "speaker_id": "h", "section_id": "s09", "zh": "很好。"}, {"start_sec": 1842, "type": "text", "speaker_id": "j", "section_id": "s09", "zh": "因为如果他们具备这些特质，就能自己把事情弄明白。"}, {"start_sec": 1844, "type": "text", "speaker_id": "h", "section_id": "s10", "zh": "有件事，让我岔开一下。你听说过一个叫《创造者宣言》（Makers Manifesto）的东西吗？"}, {"start_sec": 1850, "type": "text", "speaker_id": "j", "section_id": "s10", "zh": "好像听说过，但具体内容我忘了。"}, {"start_sec": 1853, "type": "text", "speaker_id": "j", "section_id": "s10", "zh": "有一位叫费思（Faith）的女士把很多人聚在一起，这在某种程度上是对《敏捷宣言》（Agile Manifesto）的回应。你去查一下，会看到里面写了很多很好的东西。那位很酷的马丁·埃里克森（Martin Eriksson）也是参与撰写的人之一，还有很多其他人；我想你可能通过 Mind the Product（Mind the Product）认识马丁。参与其中的有很多重要人物。他们想让人们持续关注构建有意义的东西所带来的结果。"}, {"start_sec": 1885, "type": "text", "speaker_id": "j", "section_id": "s10", "zh": "但我稍微了解之后，第一反应是：这些都很好，但你们漏掉了这里真正的产品张力。没错，我们在乎自己构建的东西，在乎构建有意义的东西，在乎事物背后的基本原则。埃里克·莱斯（Eric Ries）有本新书，讲的是使命，以及偏离使命的组织。你正在往后看。"}, {"start_sec": 1914, "type": "text", "speaker_id": "h", "section_id": "s10", "zh": "对，就在我身后，那本紫色的书。（笑声）"}, {"start_sec": 1916, "type": "text", "speaker_id": "j", "section_id": "s10", "zh": "对。那些偏离使命、忘记初心的组织。没有任何组织的使命是比所有竞争对手赚更多钱，它们的使命是真正帮助世界、做这些事。没错，《创造者宣言》讲的就是这个，但我们面临的大问题，是这种追求与仍然要赚到足够的钱来维持组织、继续做下去之间的张力。"}, {"start_sec": 1945, "type": "text", "speaker_id": "j", "section_id": "s10", "zh": "还要理解，我们帮不了所有人，也不总能给人们带来改变。即使是非营利组织，也必须证明自己在为人们带来改变，这样人们才会支持它们、捐钱捐物。但如果你所在的公司不是靠顾客捐钱来支持你，你就得赚钱，就得挣到钱。"}, {"start_sec": 1965, "type": "text", "speaker_id": "j", "section_id": "s10", "zh": "所以难的是理解这种平衡。我想我是在重复自己，但难的是理解这种平衡：既要做出真正有用的东西，又要做出能维持组织运转的东西。"}, {"start_sec": 1983, "type": "text", "speaker_id": "h", "section_id": "s10", "zh": "又是取舍，谁能想到呢？"}, {"start_sec": 1985, "type": "text", "speaker_id": "j", "section_id": "s10", "zh": "是的。"}, {"start_sec": 1986, "type": "ad_omitted", "ad_brand": "DX", "section_id": "s10"}, {"start_sec": 2037, "type": "text", "speaker_id": "h", "section_id": "s11", "zh": "好，我想聊点不太一样的。你长期以来一直在推崇敏捷，从一开始就是。看起来很明确：敏捷好，瀑布坏。有意思的是……"}, {"start_sec": 2049, "type": "text", "speaker_id": "j", "section_id": "s11", "zh": "是吗？好，我们来聊聊。你说，问吧，你提问的时候我不打断你。（笑声）"}, {"start_sec": 2057, "type": "text", "speaker_id": "h", "section_id": "s11", "zh": "不，是这样，有个叫 Gerge（Gerge）的人在推特上发了一段很有意思的想法，我想听听你的看法。历史上，构建和写代码一直非常昂贵，产品团队的工作就是为构建降低风险，因为构建很贵。我们会花很多时间，确保尽可能少地去做那些行不通的东西。"}, {"start_sec": 2080, "type": "text", "speaker_id": "h", "section_id": "s11", "zh": "有意思的是，现在构建变得如此容易，人们很快就做出错误的东西，然后在错误的东西上迭代，做出上千个原型。那么，瀑布和敏捷之间的权衡是不是已经变了？因为写代码现在成了最容易的部分，而不是最昂贵的部分。有一种说法是，我们也许应该在前期花更多时间思考和规划，确保方向正确，也就是瀑布式的做法。"}, {"start_sec": 2104, "type": "text", "speaker_id": "j", "section_id": "s11", "zh": "首先，我现在就坐在犹他州盐湖城。你知道敏捷开发的诞生地就是犹他州吗？那份宣言是在离这里 20 分钟车程的一个滑雪度假村写出来的，因为当年，也就是 2001 年，举办轻量级流程研讨会的那些人选择在盐湖城郊外的一个滑雪度假村开会。"}, {"start_sec": 2130, "type": "text", "speaker_id": "j", "section_id": "s11", "zh": "我住在这里，认识那些人。当时在场的 17 个人我全都见过，和其中很多人合作过。我知道人们今天所说的敏捷，并不是那些人在 2001 年的本意。他们谈的是做事的那些基础价值观和原则。"}, {"start_sec": 2150, "type": "text", "speaker_id": "j", "section_id": "s11", "zh": "关于写《敏捷宣言》的那些人，你还应该知道一点：这 17 个人里，我记得——谁帮我核对一下——有 15 个是顾问，这意味着他们的工作是让客户满意，而不是做出成功的产品。他们的产品就是咨询服务。《敏捷宣言》围绕的是快速构建，而不是构建有价值的东西。《创造者宣言》要纠正的正是这一点，把焦点放在所构建之物的价值上。"}, {"start_sec": 2180, "type": "text", "speaker_id": "j", "section_id": "s11", "zh": "在 20 世纪 90 年代和 21 世纪初，要又快又好地做出东西，需要庞大的团队，所以《敏捷宣言》里有很多关于协作的内容。但敏捷的基本理念是：不要去做耗时很久的庞大东西，而是做一点，然后开始从做出来的东西中学习。Scrum（Scrum）有冲刺（sprint），极限编程（XP）有迭代，我们寻求持续的反馈。"}, {"start_sec": 2205, "type": "text", "speaker_id": "j", "section_id": "s11", "zh": "我是 2000 年开始接触的。我辞掉工作，加入了一家创业公司，那家公司正在尝试一种叫极限编程的新流程。我在那里的时候，「敏捷」这个词被提出来了，我才发现自己因为做极限编程而在用一种敏捷流程。我在那家公司的职位是产品经理，所以我是从产品的角度进入敏捷的。好耶。那家创业公司后来倒闭了，我离开后回到了盐湖城原来工作的公司。所以我很早就接触了这些。"}, {"start_sec": 2240, "type": "text", "speaker_id": "j", "section_id": "s11", "zh": "21 世纪的敏捷——好吧，它从一开始就算 21 世纪了——人们今天所说的敏捷，是遵循一套流程、聚焦于开发，但背后的基础原则仍然是好的。敏捷开发的基础原则很大程度上关乎协作，关乎从所做的事情中学习，改进工作方式，改进正在做的产品，但对成果、对所构建之物的价值讲得并不多。"}, {"start_sec": 2265, "type": "text", "speaker_id": "j", "section_id": "s11", "zh": "《创造者宣言》背后的那些人正在做的——我可能会对他们说错些什么，因为我才刚开始了解他们——是把焦点转向价值。我们仍然需要那些基础原则，但你不需要两周一个冲刺、故事卡、故事点，以及每两周结束时的展示或评审。不，这些都不是敏捷。敏捷的部分是那些基础。所以，是的，你仍然需要这个基础。"}, {"start_sec": 2290, "type": "text", "speaker_id": "j", "section_id": "s11", "zh": "而且《敏捷宣言》之所以被写出来，并不是因为它是新东西，而是为了概括聪明人已经在做、并且在此前二三十年甚至更久里一直在做的事情。但敏捷从一开始就没有关注的是——我从一开始就既是敏捷的支持者，也是它的反对者——这些东西都是基础，都很重要，但真正重要的是我们构建的东西确实带来改变，确实有意义。这一点并没有写进敏捷里。"}, {"start_sec": 2325, "type": "text", "speaker_id": "j", "section_id": "s11", "zh": "好了，那个人问的问题是什么来着？我们还需要这个吗？我们更敏捷了，还是更不敏捷了？我真正的回答是，这感觉有点像问错了问题：你真的理解敏捷是什么意思吗？"}, {"start_sec": 2360, "type": "text", "speaker_id": "h", "section_id": "s11", "zh": "不是，是这样……"}, {"start_sec": 2361, "type": "text", "speaker_id": "j", "section_id": "s11", "zh": "而且说来遗憾，我年纪大到在它被创造出来的时候就在现场。"}, {"start_sec": 2366, "type": "text", "speaker_id": "h", "section_id": "s11", "zh": "我觉得这个问题简单来说有两个版本。一个是：既然构建变容易了，权衡是否已经改变，我们是不是应该在前期规划上花更多时间？另一个极端版本是：既然构建成了便宜的部分，我们是不是应该回到瀑布？"}, {"start_sec": 2385, "type": "text", "speaker_id": "j", "section_id": "s11", "zh": "不。"}, {"start_sec": 2386, "type": "text", "speaker_id": "h", "section_id": "s11", "zh": "你在摇头。"}, {"start_sec": 2386, "type": "text", "speaker_id": "j", "section_id": "s11", "zh": "不，是这样。首先，你应该找一篇我很久以前写的很老的文章，叫《发起慢软件运动》（kicking off the slow software movement）。它很久以前发表在一本好像叫《更好的软件》（Better Software）的杂志上。我想我还留着，也许得找一份出来。"}, {"start_sec": 2405, "type": "text", "speaker_id": "j", "section_id": "s11", "zh": "我和那家公司——我写这篇文章，是因为当时的 CEO，就是那位后来把公司卖给赛富时（Salesforce）、现在身家好几亿美元的 CEO，他至今仍是我的好朋友——他说：杰夫，我喜欢你做事的方式。你很慢。你会先专注于理解要解决的问题。其他人呢，你给他们一堆需求，他们就直接敲键盘开始猛干。而你在理解之前不会动手。所以我一直都很慢。但瀑布并不意味着花六到九个月去理解问题。"}, {"start_sec": 2440, "type": "text", "speaker_id": "j", "section_id": "s11", "zh": "「瀑布」这个词来自一位叫温斯顿·罗伊斯（Winston Royce）的人写的一篇老论文。你应该把那篇论文找出来。我本来想把它调出来举到镜头前给你看。里面有那张瀑布图：一个方框，箭头向下，再一个方框、一个方框、一个方框。它看起来像瀑布，从左到右，或者按我的镜头怎么拍，是往这边。"}, {"start_sec": 2465, "type": "text", "speaker_id": "j", "section_id": "s11", "zh": "首先，那篇论文年代久远，当时没法直接生成那张瀑布图，只能把一个个方框画出来。那还是「剪切粘贴」真的意味着用剪刀剪、用胶水粘的年代，人们把它们贴在板上。把所有步骤合在一起的方框太宽，一页纸放不下，所以只能错开排列，把后面的放下去。你见过瀑布图，我想在座各位都见过。"}, {"start_sec": 2495, "type": "text", "speaker_id": "j", "section_id": "s11", "zh": "紧接着那张图的下面——它在论文第二页——写着，我相信这个概念，但上面这种应用方式——我大概会转述得不太准确——是有风险的，容易导致失败。然后翻过一页，下一张图显示了每个阶段之间的反馈循环。再翻一页，下一张图显示了发布和需求之间的反馈循环：你发布之后，再回头质疑需求，这里面内置了一个循环。然后在需求那部分，它又进入一些循环，我们必须回去理解客户的情况。"}, {"start_sec": 2535, "type": "text", "speaker_id": "j", "section_id": "s11", "zh": "等你读到这篇温斯顿·罗伊斯老论文的最后，会出现一张又大又复杂的图，意思是：事情真正的运作方式是这样的。他早在那时就在说：我们需要反馈，我们需要更好地理解我们在做什么、为什么做；在真正看到它运行之前，你不知道自己做出来的东西是否可行。我想其中有一节的标题是说，你至少要把系统构建两次，或者说要把系统构建两遍。"}, {"start_sec": 2565, "type": "text", "speaker_id": "j", "section_id": "s11", "zh": "所以，是的。我刚才说人们不太理解敏捷的基础。我以前花很多时间解释，人们甚至连瀑布的基础都不理解。被认定为瀑布创造者的罗伊斯——不是因为他说了「瀑布」这个词，而是因为他画了一个像瀑布的东西——他职业生涯的大部分时间都在试图驳斥这种理解；罗伊斯本人已经去世，但他的儿子还在世，至今仍在花时间说：我父亲不是这个意思。所以瀑布从来就行不通。而那位画出导致这个名称的图的人，当时就是想说明它行不通。"}, {"start_sec": 2625, "type": "text", "speaker_id": "h", "section_id": "s11", "zh": "我听到的意思是：瀑布就是敏捷。这简直颠覆我们的认知，原来都是一回事。"}, {"start_sec": 2631, "type": "text", "speaker_id": "j", "section_id": "s11", "zh": "有句老话：如果你告诉别人一个好主意，对方说「哇，这真是个好主意」，那它可能真是。但如果你告诉别人一个好主意，对方说「哦，对，我们好像也在做类似的事，我们管它叫这个」，那它就不是一个主意，而是一个模式。我们一直在做的，就是重新发掘这些模式。"}, {"start_sec": 2655, "type": "text", "speaker_id": "j", "section_id": "s11", "zh": "但这里的诀窍是：最先发现它、识别它并给它命名的人获胜。事情就是这样。所以，是的，敏捷只是给聪明人长期以来一直在做的事情命了个名，它只是需要一个能让我们抓住的把手。在某种程度上，瀑布也是给人们长期以来一直在做的事情命的名，我们也只是需要一个能抓住它的把手。"}, {"start_sec": 2680, "type": "text", "speaker_id": "j", "section_id": "s11", "zh": "也许我们再回到其他一些事情上。我们一直在做的，并不是安装一套新流程或帮助人们正确地思考，我们是在和人性对抗。人们看到瀑布图，看到先做这个、再做那个、再做那个，大脑就会被它吸引，觉得这样看起来是对的。但就连那篇论文的作者也在试图解释，为什么它看起来对，其实并不对。这就是「创业维艰」（hard things）。对了，你也把那本书……"}, {"start_sec": 2712, "type": "text", "speaker_id": "h", "section_id": "s11", "zh": "那本书我也放在身后。本·霍洛维茨（Ben Horowitz），他上过这档播客。"}, {"start_sec": 2716, "type": "text", "speaker_id": "j", "section_id": "s11", "zh": "对，是的。"}, {"start_sec": 2718, "type": "text", "speaker_id": "h", "section_id": "s11", "zh": "它其实是这档播客里被提到次数第二多的书，这些书我们都有。这会算作又一次提及。"}, {"start_sec": 2724, "type": "text", "speaker_id": "j", "section_id": "s11", "zh": "哦，真的吗？太好了。"}, {"start_sec": 2725, "type": "text", "speaker_id": "h", "section_id": "s11", "zh": "排名还在往上爬。"}, {"start_sec": 2726, "type": "text", "speaker_id": "j", "section_id": "s11", "zh": "天哪。是啊，会有某个 AI 来翻这段文字，找出被提到的东西。不过我想，这应该是第一次有人在你的播客里提到温斯顿·罗伊斯。"}, {"start_sec": 2737, "type": "text", "speaker_id": "h", "section_id": "s11", "zh": "绝对是第一次有人提到温斯顿·罗伊斯，现在他也要开始往上爬了。"}, {"start_sec": 2742, "type": "text", "speaker_id": "j", "section_id": "s11", "zh": "（笑声）我可能是你聊过的最老的人了。"}, {"start_sec": 2746, "type": "text", "speaker_id": "h", "section_id": "s12", "zh": "好，说到书，说到发现模式、创造术语，就像我在开头说的，你因为写了《用户故事地图》这本书、提出这套构建软件的方法而非常有名，很多人在用、很喜欢，它帮助了很多人。很多人听说过，也有很多人没听说过，有些听众可能完全不知道你在说什么。给我们讲讲这套方法的概况，高层次的概述。"}, {"start_sec": 2771, "type": "text", "speaker_id": "j", "section_id": "s12", "zh": "首先，「故事」这个词来自敏捷开发。我可以告诉你这个词从哪来、为什么会有，但先看看我能不能快点回答你的问题。如果你想让软件里做出某个东西，并且要和一个团队合作来做，你会说：我想要这个功能，或者我想要这个能力。问题在于，你的这个想法、这个功能、这个能力太大了，一个团队可能要花几个月才能做完。它需要被拆开，也需要被理解。"}, {"start_sec": 2800, "type": "text", "speaker_id": "j", "section_id": "s12", "zh": "敏捷的人会告诉你，你得把那个大故事——现在叫「史诗」（epic）——拆成很多小故事，每个小到几天就能做完。但你怎么从那个大东西走到这些小东西？故事地图的作用，就是把一个大东西变成很多小东西，而且这样做会带来很多好处。"}, {"start_sec": 2820, "type": "text", "speaker_id": "j", "section_id": "s12", "zh": "故事地图很妙的一点是，你只要讲故事，就能把大东西拆成很多小东西。如果你有一个功能的点子，告诉我谁会用这个功能，然后给我讲一个故事。我们来弄清楚开头是什么、结尾是什么，再告诉我他们一步一步、一步一步做了什么。从左到右，讲的就是这个故事。大故事铺好之后，你就可以开始拆解其中的每一步，这一步我们纵向来做。所以故事地图是个简单的想法：从左到右讲故事，从上到下开始分解，拆成小块。"}, {"start_sec": 2860, "type": "text", "speaker_id": "j", "section_id": "s12", "zh": "等你有了所有这些小块，就得到了敏捷的人所谓的待办列表（backlog）。有了很多小的选项和替代方案之后，我会请大家玩「够用、更好、最好」的游戏：做到什么程度算够用？怎样算更好？怎样算最好？然后我们就能开始制定发布策略。哦，这里我们还得谈谈 MVP（最小可行产品）这个词，它原本应该是什么、后来又演变成了什么。你可以借此找到最小的成功发布。这就是这个工具的超能力。"}, {"start_sec": 2895, "type": "text", "speaker_id": "j", "section_id": "s12", "zh": "至于为什么叫故事地图：多年前我和一位老朋友聊天，他问我：这是什么？我说：这是一个故事。他说：那故事是什么？我说：这些全都是故事。他说：可我以为这个大东西才是故事。我说：对，那也是一个故事，它被拆成了所有这些故事。这只是一张故事的地图。他说：那你为什么不这么叫呢？我说：好吧。所以这个名字甚至不是我起的，我就开始叫它故事地图。"}, {"start_sec": 2925, "type": "text", "speaker_id": "j", "section_id": "s12", "zh": "后来有一天我在说故事地图，有人指出：嘿，你用「故事地图」这个词真不错，因为它已经存在一段时间了，你把它用到软件开发上很好。我说：什么意思？他们说：这是作家的术语。你去亚马逊搜「故事地图」，会找到关于剧本创作的书，以及编剧室里作家们做的事。"}, {"start_sec": 2945, "type": "text", "speaker_id": "j", "section_id": "s12", "zh": "我以前教学时会放一个视频，是文斯·吉利根（Vince Gilligan）讲解编剧室怎么运作：他身后是《绝命毒师》（Breaking Bad）第三季从左到右的流程，下面挂着各个情节点；再往他右边，是其中一集从左到右的展开，以及进一步的拆分。用卡片和协作，是编剧团队理解一个故事必须做的事。我以前还会引用大卫·林奇（David Lynch）的一句老话：你想写一部长片？你只需要一沓索引卡，写 60 张索引卡，你就有了一部长片。"}, {"start_sec": 2980, "type": "text", "speaker_id": "j", "section_id": "s12", "zh": "就是这样。故事地图同样不是我发明的，很多其他人也在这么做。但我让这个词流行起来了，所以我赢了，事情就是这样。（笑声）不过它是个老概念。你看，如果你想讲一个故事，就把它可视化，这样你才能和别人一起协作。这又是作家们用了很久的概念。而且它有一些超能力，这些都写在书里，还有一些做法能在软件开发中帮你很多忙。"}, {"start_sec": 3022, "type": "text", "speaker_id": "h", "section_id": "s12", "zh": "好，这里我有几个问题。第一，听节目的人可能会觉得：我现在有克劳德了，我可以让它去把这个东西做出来，给我做一个客户关系管理系统（CRM）。我们为什么还需要用户故事地图？"}, {"start_sec": 3034, "type": "text", "speaker_id": "j", "section_id": "s12", "zh": "我写了这个克劳德插件，没法只写成一个技能（skill），因为内容太多了。在克劳德里，插件是一组技能的集合。结果呢，我居然就是通过告诉它「这套方法是这样运作的」来写出这个插件的。但其实，我能告诉克劳德怎么写这个插件，唯一的办法就是讲一个人们会如何使用它的故事。"}, {"start_sec": 3060, "type": "text", "speaker_id": "j", "section_id": "s12", "zh": "后来我一位好朋友——我们一起写过代码、做过好几个产品——回头用了那个故事地图技能，然后说：天哪，我一画地图，就发现有些东西我忘了，有些东西我没想到，这里还有一些连带影响，还有一些我没想到的更好的做法，有些地方其实有更好的做法。"}, {"start_sec": 3080, "type": "text", "speaker_id": "j", "section_id": "s12", "zh": "那么为什么还需要？因为克劳德不会……这又回到了慢软件运动，回到了在直接动手做之前，你应该把事情想清楚到什么程度。把事情想清楚不需要六到九个月，只需要几分钟。这也是我当初开始用索引卡、便利贴之类的东西画故事地图的原因：你所做的，只是把自己的思路理顺。"}, {"start_sec": 3110, "type": "text", "speaker_id": "j", "section_id": "s12", "zh": "所以我认为原来的问题是：为什么需要故事地图，或者为什么 到底 需要故事？想象一下，在动手之前，先在脑子里对要做的东西形成一个小小的图景。它的作用就这么多。而且可以和克劳德一起做，真的。克劳德知道怎么画故事地图，它经常把我说过的话原样引回给我。ChatGPT（ChatGPT）也是，谷歌的双子座（Gemini）也是，它们都会画故事地图。你只要告诉它们：这是我想做的东西，你能把它以故事地图的形式给我吗？它就会给你。也许不是特别好的一张，但它会给。"}, {"start_sec": 3153, "type": "text", "speaker_id": "h", "section_id": "s12", "zh": "好，我们本来可以把整期播客都用来讲这套方法，讲怎么和大家一起实施、一起画出来。"}, {"start_sec": 3159, "type": "text", "speaker_id": "j", "section_id": "s12", "zh": "是啊，我都讲到那里去了。"}, {"start_sec": 3160, "type": "text", "speaker_id": "h", "section_id": "s12", "zh": "你写了一整本书，一步一步讲这套流程。"}, {"start_sec": 3162, "type": "text", "speaker_id": "j", "section_id": "s12", "zh": "哦，那已经是本很老的书了，需要更新，但基础仍然是好的，仍然在那里。它需要稍微更新一下，跟上工具的发展。哦，对了，我最近看到你和我朋友、来自 Atlassian（Atlassian）的谢里夫（Sharif）那期播客。你会在我的故事地图书里看到好几张谢里夫的照片。12 多年前他就在为这本书提供案例。所以去书里找找谢里夫的那些老照片吧。"}, {"start_sec": 3190, "type": "text", "speaker_id": "h", "section_id": "s12", "zh": "哦，哇，天哪，太棒了。不过让我问这个问题。假设有人说：等等，这听起来很有意思，我应该这么做。我做的所有东西都失败了，没人想要。我需要一个解决方案，这也许能帮我做出人们真正想要的东西。那下一步可以做什么，来学会把这套方法用好？是买书？是试试你在克劳德里的技能？还是别的？"}, {"start_sec": 3211, "type": "text", "speaker_id": "j", "section_id": "s12", "zh": "他们可以采取的下一步，就是先理解它的要点：一步一步地讲故事。就这么简单。当然，买书吧，因为那本书的一点收入能帮我供孩子上大学，我用得上。（笑）很好。是的，也许找一个演示它的视频。是的，当然可以用克劳德来做。"}, {"start_sec": 3235, "type": "text", "speaker_id": "j", "section_id": "s12", "zh": "但去看书的第四章。那里有个快速练习，是我在一次课上教不下去、走投无路时想出来的：就画一个你已经理解的东西。书里的练习是让大家回想今天早上醒来的时候，写下从醒来那一刻到坐下来开始工作那一刻你做的所有事情，然后把它们从左到右排好。也许重新排一排，也许把其中一件事拆开，比如把「洗澡」拆成打开水、调水温之类，再从左到右排好。就是这样，这就是一张故事地图。"}, {"start_sec": 3270, "type": "text", "speaker_id": "j", "section_id": "s12", "zh": "现在回头看看，告诉我哪里很糟，或者哪里很好。这就是我们现在所说的旅程地图（journey map）。现在你已经学会画地图了。旅程地图常被用户体验（UX）人员用来展示人们今天的旅程，以及我们要解决的问题在哪里；而故事地图是我们想象未来的方式。"}, {"start_sec": 3290, "type": "text", "speaker_id": "j", "section_id": "s12", "zh": "所以既然这些片段都在那里了，就想象一下你最美好的早晨，给我讲讲你最美好早晨的故事，用那些卡片来回挪动，进入大卫·林奇的状态——因为大卫·林奇写《蓝丝绒》（Blue Velvet）就是在桌上挪动索引卡。重新构想你的早晨。你需要的训练就这么多，不过我还是希望你买书，因为我想我每本能拿 3 美元左右吧。"}, {"start_sec": 3318, "type": "text", "speaker_id": "h", "section_id": "s13", "zh": "好，太棒了。我在 newsletter（newsletter）社群里告诉大家你要来上播客时，他们非常兴奋。他们是你这套方法的深度使用者，所以有很多问题。作为最后一个环节，我会问你几个来自我的读者社群的问题。一共四个，这将是这次对话的最后一部分。"}, {"start_sec": 3335, "type": "text", "speaker_id": "h", "section_id": "s13", "zh": "首先是乔希·赫齐格-马克斯（Josh Herzig-Marx），他是我们社群里最活跃的成员之一。他问：《用户故事地图》让我明白，我们写下来的文档，只是为了更早促成更好对话的一种载体。"}, {"start_sec": 3350, "type": "text", "speaker_id": "j", "section_id": "s13", "zh": "对，对。"}, {"start_sec": 3351, "type": "text", "speaker_id": "h", "section_id": "s13", "zh": "【朗读听众提问】但在智能体时代，谁应该参与这些对话？我们要把智能体纳入这些对话吗？如今用户故事的受众应该是谁？是工程师？还是克劳德？我知道没有标准答案，但我很好奇杰夫从实践者那里听到、看到了什么，以及他看到日常中什么做法是有效的。"}, {"start_sec": 3371, "type": "text", "speaker_id": "j", "section_id": "s13", "zh": "《用户故事地图》「请先读这里」那一节里有个概念，叫共同理解（shared understanding），也就是 Atlassian 的人现在常说的「共享大脑」（shared brain）。我越来越多地遇到这样的情况……我用的那个克劳德插件的一个核心特点，就是克劳德的任务是和你建立共同理解。除非它理解了、你也理解了，否则克劳德画不出这张地图。插件里生成的可视化，就是为了建立共同理解。"}, {"start_sec": 3405, "type": "text", "speaker_id": "j", "section_id": "s13", "zh": "所以，是的，智能体需要共同理解，工程师需要共同理解，你也需要利益相关方或其他人，比如出资支持的人，拥有共同理解。我们要一直聚焦于此，是的，这些东西就是为此服务的。但别管索引卡和便利贴，别管你在用的其他工具。工具可以不断调整，但不要忘记共同理解这个问题。"}, {"start_sec": 3430, "type": "text", "speaker_id": "j", "section_id": "s13", "zh": "结果不久前居然有人发给我一篇文章，讲他们在做大量智能体式开发，有很多智能体在跑，但这些智能体彼此之间没有共同理解。智能体共享同一个概念，但各自对这个概念的定义却不一样。所以我们开始遇到问题，这也是 AI 特别有意思的地方：它有和人一样的问题。一大群智能体围着同样的东西打转、操作同样的东西，却对这些东西没有共同理解。"}, {"start_sec": 3460, "type": "text", "speaker_id": "j", "section_id": "s13", "zh": "所以那个人说得完全对，这就是基础。他理解了我们为什么用故事、为什么故事地图有帮助的根本原则。"}, {"start_sec": 3472, "type": "text", "speaker_id": "h", "section_id": "s13", "zh": "太好了。所以我听到的是，用户故事、用户故事地图的受众既包括你的智能体，也包括人，而且原来智能体有和人一样的问题。"}, {"start_sec": 3480, "type": "text", "speaker_id": "j", "section_id": "s13", "zh": "对，对，完全正确。"}, {"start_sec": 3483, "type": "text", "speaker_id": "h", "section_id": "s13", "zh": "很好。另一位社群成员伊恩（Ian），我不知道他的姓，问：【朗读听众提问】用 AI 构建让整个过程变得很紧迫，有时甚至手忙脚乱。要说服别人去精心写好故事有时很难，因为这感觉像是在拖慢进度，像是在关注流程而不是成果。你有反驳的理由吗？"}, {"start_sec": 3503, "type": "text", "speaker_id": "j", "section_id": "s13", "zh": "没有，我认为他说得对。我讲故事时会提到的一点是，故事原本要解决的是需求问题：人们曾经花好几年精心写出措辞严谨的需求，以免被误解。而提出这个想法的肯特·贝克（Kent Beck）说：放弃吧，这行不通，我们需要的是协作和共同理解。精心写好故事，有点像 1987 年精心写好需求文档，那时就行不通，写得再好的故事今天也一样不怎么管用。"}, {"start_sec": 3535, "type": "text", "speaker_id": "j", "section_id": "s13", "zh": "我有个为人熟知的概念，叫「度假照片效应」（vacation photo effect）。你刚从日本旅行回来。"}, {"start_sec": 3550, "type": "text", "speaker_id": "h", "section_id": "s13", "zh": "日本，没错。"}, {"start_sec": 3552, "type": "text", "speaker_id": "j", "section_id": "s13", "zh": "如果你给我看一张你在日本拍的照片，我可能会说：这照片挺有意思。但当你看到这张照片时，你会想起自己当时在哪里、做了什么、之前发生了什么、之后又发生了什么，还有那里的气味、样子，以及你吃的食物是什么味道。那张照片会触发很多东西。文档对我们来说也是这样。"}, {"start_sec": 3580, "type": "text", "speaker_id": "j", "section_id": "s13", "zh": "不存在一份写得足够好的文档，能传达出你和别人协作之后回想起来的那么多内容。所以，好，去做那张故事地图，好，去建那个 Jira（Jira）工单，好，去写那个写得很好的故事，但不要太纠结于写得好不好，就像你不会纠结于拍一张完美的度假照片一样。去和人交谈，给他们讲故事，那张图和你写下的东西，不管写得多差，都会帮助他们回想起来。这就是故事的基础。"}, {"start_sec": 3605, "type": "text", "speaker_id": "j", "section_id": "s13", "zh": "所以，别在写一个写得很好的故事上浪费太多时间。或者干脆让克劳德去写一个写得很好的故事，反正它会比你写得更好。"}, {"start_sec": 3612, "type": "text", "speaker_id": "h", "section_id": "s13", "zh": "这个回答太棒了。所以我听到的是：少追求完美的故事，多去讲故事、多对话，价值就在那里。"}, {"start_sec": 3622, "type": "text", "speaker_id": "j", "section_id": "s13", "zh": "对，对。"}, {"start_sec": 3624, "type": "text", "speaker_id": "h", "section_id": "s13", "zh": "好，这和下一个问题有关联，根据你刚才说的，我感觉我知道你会怎么回答。詹姆斯·康威（James Conway）问：【朗读听众提问】用户故事还是一个有用的工作单元吗？我试着写规范的用户故事，也就是「作为某某，我想要某某，以便某某」，效果好坏参半。话虽如此，我很喜欢用故事地图来传达不同能力会如何随时间交付。只是我不用那种规范的措辞。"}, {"start_sec": 3649, "type": "text", "speaker_id": "j", "section_id": "s13", "zh": "那就别用那种规范的措辞。永远别用那种规范的措辞，那是愚蠢的措辞。我可以找个出处来证明。我们以前管那叫 Connextra 格式，因为它出自英国一家叫 Connextra（Connextra）的公司。而创造这种格式的人——我可以给你看一条很久以前的推文，大意是：我提出了这种格式，但几年前就不用了，它没用。"}, {"start_sec": 3680, "type": "text", "speaker_id": "j", "section_id": "s13", "zh": "我在前面的讨论中举过一个例子：如果我是滑雪教练，我会教大家犁式刹车。如果你会滑雪，你是这样学会的吗？要把雪板前端并拢。我也一样。其实我肩膀有伤，还断过好几根肋骨，不过是在几次很精彩的单板摔跤里弄的。"}, {"start_sec": 3697, "type": "text", "speaker_id": "h", "section_id": "s13", "zh": "不错。"}, {"start_sec": 3697, "type": "text", "speaker_id": "j", "section_id": "s13", "zh": "你摔过几次？好吧。我们回到犁式刹车。那个故事模板有点像学犁式刹车。你用它来记住或思考：这是给谁的？他们想做什么？他们能得到什么好处？里面融入了一点产品思维，这很好。但很多东西套不进这个格式，因为你得把故事拆得非常小，然后你要为一个下拉框的默认值写一个故事。把这种东西塞进那个格式，感觉很蠢。"}, {"start_sec": 3730, "type": "text", "speaker_id": "j", "section_id": "s13", "zh": "再说一遍，是的，这种格式是很好的教学工具。但当你看到有人用犁式刹车滑下山，你会想：不错，他在学滑雪。可如果你两年后还看到他这样滑，你会想：糟了，他从来没学会滑雪。奥运会没有犁式刹车项目，也没有犁式刹车大回转。用那种格式写故事也一样，它很好，但某种程度上意味着你从来没学会写故事。"}, {"start_sec": 3760, "type": "text", "speaker_id": "j", "section_id": "s13", "zh": "故事重要的部分不在于你写了什么，而在于对话、共同理解的建立，以及对我们为什么要做这件事、你能从中得到什么好处的关注。最早提出这个概念的肯特·贝克说：我叫它们故事，是因为我希望看到人们讲述他们使用的产品能做什么的故事。我引用一下他的话，因为书里有：为了在听者心中激发热情、兴趣和愿景。我向你保证，「作为一名用户，我想要」不会在任何人心中激发热情、兴趣和愿景。这里面的门道比那个格式多得多。"}, {"start_sec": 3795, "type": "text", "speaker_id": "j", "section_id": "s13", "zh": "我们今天早些时候聊到日本。我特别喜欢在日本教学，因为如果你了解日语，就知道他们的语法和我们完全不同，他们不用那种愚蠢的格式。他们只是有一个简洁的小模板，写着「谁、什么、为什么」，然后填进去。学日本人吧，我只能这么说。丢掉那个格式。"}, {"start_sec": 3822, "type": "text", "speaker_id": "h", "section_id": "s13", "zh": "太让人耳目一新了。天哪，我没想到会是这样。（笑声）好，完美。"}, {"start_sec": 3828, "type": "text", "speaker_id": "h", "section_id": "s13", "zh": "最后一个问题。这是一种正在出现的趋势：智能体在使用你的产品。这个问题来自蒂姆·鲍尔斯（Tim Powers）：【朗读听众提问】用户故事地图应该如何考虑像 Rockbot、Muse、Instinct、Dots（均为字幕原名）这类个人 AI 智能体？它只是另一种用户吗？还是一种特定的特征？"}, {"start_sec": 3845, "type": "text", "speaker_id": "j", "section_id": "s13", "zh": "是的，它是。这其实是克劳德发现并很好地处理的事情之一。最后大家会做的一件事是：我们来框定这个大故事，找出其中有哪些角色。我告诉过它——我做了很多训练，确保这个智能体用我的语气和我的思路——所以它是……不是我的智能体，抱歉，是那个插件和里面的技能。它会立刻把这些智能体作为行动者、作为用户、作为一类用户提取出来。对于普通的用户画像，你会用一张人脸；但对于智能体或系统，它会用一个很酷的机器人作为图片。"}, {"start_sec": 3890, "type": "text", "speaker_id": "j", "section_id": "s13", "zh": "是的，它们也有自己的步骤、顾虑和要做的事，它们是旅程的一部分。我很惊讶，也非常高兴，克劳德居然能那么好地展示它们的步骤、担忧或顾虑。所以，是的，它们算用户。当然，故事地图和所有可视化一样并不完美，当事情同时发生时，要弄清楚怎么把它们融合进去是有难度的，但没错，要把它们当作使用者来考虑。想了解更多的话可以联系我。"}, {"start_sec": 3926, "type": "text", "speaker_id": "h", "section_id": "s13", "zh": "太棒了。"}, {"start_sec": 3928, "type": "text", "speaker_id": "j", "section_id": "s13", "zh": "去试试那个插件吧，它会做得不错。"}, {"start_sec": 3930, "type": "text", "speaker_id": "h", "section_id": "s13", "zh": "好，顺便说一下，我们会附上这个插件的链接。（笑声）我想它已经公开发布了，大家可以下载，对吧？"}, {"start_sec": 3935, "type": "text", "speaker_id": "j", "section_id": "s13", "zh": "对，已经发布了。去看看吧。"}, {"start_sec": 3938, "type": "text", "speaker_id": "h", "section_id": "s13", "zh": "我们会放链接，会放在节目简介里。杰夫，这次太精彩了。我们聊了好多内容，感觉还能再聊一个小时。"}, {"start_sec": 3945, "type": "text", "speaker_id": "j", "section_id": "s13", "zh": "聊得天马行空啊。我一下子回到了那些老头子的话题，差点就要说：你们这些小孩，离我的草坪远点。（笑声）"}, {"start_sec": 3955, "type": "text", "speaker_id": "h", "section_id": "s13", "zh": "离我的敏捷草坪远点。在进入我们激动人心的快问快答之前，你还有什么想分享的吗？有什么想再次强调的？有什么想留给听众、确保他们记住的？"}, {"start_sec": 3968, "type": "text", "speaker_id": "j", "section_id": "s13", "zh": "有件事我希望大家能帮我。我真的认为，我们在这个世界上面临的最大问题，不是遵循正确的流程或用正确的方式做事，最大的问题是如何组织或对齐我们的价值观，让我们能正确地思考和工作。如果你所在的组织已经开始成功采用产品模式、开始以合理的方式做事，拜托，我很想听听你的故事。"}, {"start_sec": 3995, "type": "text", "speaker_id": "j", "section_id": "s13", "zh": "因为我想你在前面问过一个问题，或者说我经常被问到：我们的组织怎么才能改变？我们怎么在这件事上向前推进？而我就是没有好的答案。我很想和那些正在做这件事、已经做成、完成了这种转变的人聊聊，而且看到的不只是他们自己脑子里的转变，还有组织内部文化上的转变。请联系我，我很想和你聊聊。"}, {"start_sec": 4029, "type": "text", "speaker_id": "h", "section_id": "s13", "zh": "大家最好通过什么方式联系你？"}, {"start_sec": 4031, "type": "text", "speaker_id": "j", "section_id": "s13", "zh": "哦，找到我的网站，找到我的邮箱就行，很容易。当然也可以给我发领英（LinkedIn）消息，不过我回复那些有时会慢一点。"}, {"start_sec": 4040, "type": "text", "speaker_id": "h", "section_id": "s13", "zh": "好，就这样。"}, {"start_sec": 4044, "type": "text", "speaker_id": "j", "section_id": "s13", "zh": "不过，从我塞满垃圾邮件的收件箱来看，我还是挺好找的。（笑声）"}, {"start_sec": 4049, "type": "text", "speaker_id": "h", "section_id": "s13", "zh": "不知怎么的，那些人总能找到我的邮箱。好像偏偏是那些我不想收到消息的人，特别容易找到它。"}, {"start_sec": 4056, "type": "text", "speaker_id": "j", "section_id": "s13", "zh": "是啊，是啊。"}, {"start_sec": 4057, "type": "text", "speaker_id": "h", "section_id": "s14", "zh": "总之，杰夫，我们来到了激动人心的快问快答环节。我有五个问题要问你，准备好了吗？"}, {"start_sec": 4064, "type": "text", "speaker_id": "j", "section_id": "s14", "zh": "准备好了。"}, {"start_sec": 4065, "type": "text", "speaker_id": "h", "section_id": "s14", "zh": "好，第一个问题：你最常向别人推荐的两三本书是什么？"}, {"start_sec": 4071, "type": "text", "speaker_id": "j", "section_id": "s14", "zh": "我一直想推荐好的产品书之类的。我这里有好几摞书，好几摞别人留给我的书。我可以每本都拿出来，说说这本书重要在哪里。但没有哪一本书是完美的。所以说来有点不好意思，我唯一会推荐给别人的书，是读起来纯粹有趣的书，因为最近让我开心的，不是再读更多产品书——那里面有些很好的想法，也有些糟糕的想法。"}, {"start_sec": 4100, "type": "text", "speaker_id": "j", "section_id": "s14", "zh": "大家都喜欢《挽救计划》（Project Hail Mary）这部电影。去读原著吧，它比电影好 47%，真的很好。再找一位叫爱德华·阿什顿（Edward Ashton）的作者，他写了一本关于 AI 的书《马尔参战》（Mal Goes to War），不过他写过《米奇7号》（Mickey7），后来拍成了电影《米奇17号》（Mickey 17）。不知道你看过那部电影没有，那是部好电影。去找《米奇》，也看看《米奇17号》，那是部好电影。"}, {"start_sec": 4130, "type": "text", "speaker_id": "j", "section_id": "s14", "zh": "然后是我一本有点不好意思推荐给别人的「罪恶快感」之书——不过既然已经有几百万人发现了它——去读《地下城卡尔》（Dungeon Crawler Carl）系列吧。我抵制这个系列好多年，一直没读，最后是在有声书平台 Audible（Audible）上听的，天哪，太好看了。过几年它还会拍成电视剧。"}, {"start_sec": 4150, "type": "text", "speaker_id": "h", "section_id": "s14", "zh": "太棒了。你最近很喜欢的电影或电视剧是什么？"}, {"start_sec": 4156, "type": "text", "speaker_id": "j", "section_id": "s14", "zh": "最近的？一定要是最近的吗？"}, {"start_sec": 4157, "type": "text", "speaker_id": "h", "section_id": "s14", "zh": "不一定，不一定。"}, {"start_sec": 4159, "type": "text", "speaker_id": "j", "section_id": "s14", "zh": "我看电视剧最大的挑战，是找到一部我喜欢看、希瑟也喜欢看的。"}, {"start_sec": 4166, "type": "text", "speaker_id": "h", "section_id": "s14", "zh": "是啊。"}, {"start_sec": 4167, "type": "text", "speaker_id": "j", "section_id": "s14", "zh": "或者说我的伴侣喜欢看的，这就是难处。我喜欢的东西她会讨厌，她喜欢的东西……"}, {"start_sec": 4172, "type": "text", "speaker_id": "h", "section_id": "s14", "zh": "是啊。"}, {"start_sec": 4173, "type": "text", "speaker_id": "j", "section_id": "s14", "zh": "我可看不了又一部 BBC（BBC）古装剧之类的东西。不过《寡妇湾》（Widow's Bay）挺不错的。"}, {"start_sec": 4182, "type": "text", "speaker_id": "h", "section_id": "s14", "zh": "我看过，我看过。"}, {"start_sec": 4183, "type": "text", "speaker_id": "j", "section_id": "s14", "zh": "对，那部很好。还有我一直会看的老电影，我有点不好意思承认自己爱看：但导演太厉害了，里面有很多很酷的技术细节，场景之间的转换也很棒。不过很多人讨厌这部电影。回去看看《歪小子斯科特》（Scott Pilgrim vs. the World）吧，数一数里面有多少演员后来去演了超级英雄，从美国队长开始算。"}, {"start_sec": 4214, "type": "text", "speaker_id": "h", "section_id": "s14", "zh": "我很快跟你分享一个小推荐，是我昨晚在看的……"}, {"start_sec": 4217, "type": "text", "speaker_id": "j", "section_id": "s14", "zh": "哦。"}, {"start_sec": 4218, "type": "text", "speaker_id": "h", "section_id": "s14", "zh": "……我和我妻子都觉得很有意思的节目。在亚马逊 Prime（Amazon Prime）上，是一部英国的类似真人秀的节目，叫《放声大笑》（Laugh Out Loud）之类的名字，是一群喜剧演员。"}, {"start_sec": 4227, "type": "text", "speaker_id": "j", "section_id": "s14", "zh": "我记下来。"}, {"start_sec": 4228, "type": "text", "speaker_id": "h", "section_id": "s14", "zh": "好。我得找到准确的名字，我们会把它放在我照片下面，这样大家才知道是哪部。（笑声）设定是一群喜剧演员被关在一个房间里，必须忍住不笑，谁笑了就出局。所以他们都在……"}, {"start_sec": 4244, "type": "text", "speaker_id": "j", "section_id": "s14", "zh": "听起来超好笑。"}, {"start_sec": 4246, "type": "text", "speaker_id": "h", "section_id": "s14", "zh": "而且他们都是英国的搞笑喜剧演员。"}, {"start_sec": 4248, "type": "text", "speaker_id": "j", "section_id": "s14", "zh": "听起来有点像《醉酒历史》（Drunk History）那种。"}, {"start_sec": 4251, "type": "text", "speaker_id": "h", "section_id": "s14", "zh": "对。（笑声）他们会被出示黄牌、红牌。"}, {"start_sec": 4254, "type": "text", "speaker_id": "j", "section_id": "s14", "zh": "但没人喝醉，对吧。"}, {"start_sec": 4256, "type": "text", "speaker_id": "h", "section_id": "s14", "zh": "没人喝醉。对，特别好看。"}, {"start_sec": 4258, "type": "text", "speaker_id": "j", "section_id": "s14", "zh": "我想看看，听起来很有趣。"}, {"start_sec": 4259, "type": "text", "speaker_id": "h", "section_id": "s14", "zh": "看着他们忍住不笑都替他们难受，天哪，他们看起来好痛苦，因为他们太爱笑了。"}, {"start_sec": 4266, "type": "text", "speaker_id": "j", "section_id": "s14", "zh": "是啊。"}, {"start_sec": 4267, "type": "text", "speaker_id": "h", "section_id": "s14", "zh": "好。"}, {"start_sec": 4267, "type": "text", "speaker_id": "j", "section_id": "s14", "zh": "完美。"}, {"start_sec": 4268, "type": "text", "speaker_id": "h", "section_id": "s14", "zh": "继续。你最近发现或使用过的、最喜欢或最有意思的 AI 产品是什么？"}, {"start_sec": 4275, "type": "text", "speaker_id": "j", "section_id": "s14", "zh": "我知道这个问题会来，但我没有答案。我多年来一直在主动回避 AI。我有二十出头、正在上大学的孩子——不对，是两个二十多岁、在上大学的孩子，他们都很反对 AI。"}, {"start_sec": 4290, "type": "text", "speaker_id": "h", "section_id": "s14", "zh": "二十多个在上大学的孩子？"}, {"start_sec": 4292, "type": "text", "speaker_id": "j", "section_id": "s14", "zh": "不，不是 20 个，是二十多岁的孩子。好吧，我能理解你怎么会听错。不是那样，我是犹他州人，但不是那种意思。（笑声）我有两个在上大学的孩子，但他们非常反对 AI，所以我有点忽略了很多产品里的 AI 功能。不过我开始注意到其中一些了。"}, {"start_sec": 4310, "type": "text", "speaker_id": "j", "section_id": "s14", "zh": "我本来想不出任何 AI 的东西，但我的安防摄像头有 AI 追踪功能，会自动转动。我特别喜欢看安防录像，因为摄像头开始转动、跟踪人，人们注意到了，就看过来、动一动，开始表演、做各种动作。我喜欢看安防摄像头里的人，挺好玩的。"}, {"start_sec": 4335, "type": "text", "speaker_id": "j", "section_id": "s14", "zh": "但随着我更多地使用克劳德和 ChatGPT，我真正在推动它做的、真正让我开始折腾的是：我开始折腾克劳德，开始折腾 ChatGPT，我开始讲好笑的笑话、教它——在做那个插件时，我开始让它模仿我的语气，时不时讲个笑话，带点讽刺。我开始喜欢看到的，是克劳德和 ChatGPT 身上开始浮现出一种个性。不知道为什么，这让我很开心，尽管按照大多数科幻小说的说法，这最终可能会变得非常吓人。"}, {"start_sec": 4371, "type": "text", "speaker_id": "h", "section_id": "s14", "zh": "但在那之前，我们会玩得很开心。（笑声）听起来你被 AI「洗脑」了，杰夫·帕顿，真是个转折。（笑声）好，还有两个问题。"}, {"start_sec": 4381, "type": "text", "speaker_id": "j", "section_id": "s14", "zh": "是啊，我吃了红色药丸。好吧。"}, {"start_sec": 4384, "type": "text", "speaker_id": "h", "section_id": "s14", "zh": "AI 迟早会找上我们所有人。好，还有两个问题。你有没有一句喜欢的人生座右铭，在工作或生活中经常会想起？"}, {"start_sec": 4390, "type": "text", "speaker_id": "j", "section_id": "s14", "zh": "我有一位老朋友，是我从小长大的地方一支朋克乐队的主音吉他手。他经常……我也找不到他引用的出处或来源。他版本的黄金法则是：不要给别人添麻烦。我常常回到这句话上。就是想想你身边的人，你是不是让他们的生活变得更糟？不要让别人的生活变得更糟。"}, {"start_sec": 4415, "type": "text", "speaker_id": "j", "section_id": "s14", "zh": "不过我为此写下了好几条，第一条就是我在和别人、和团队合作时经常对他们说的：这不好玩。这本该是好玩的。如果我们做这件事时没有乐趣，那我们一定哪里做错了。所以，不要给别人添麻烦，并且要有乐趣。我就这些。"}, {"start_sec": 4437, "type": "text", "speaker_id": "h", "section_id": "s14", "zh": "我们想到一块去了。我面前有块牌子，在 YouTube 上可以给大家看看，在我们聊天时提醒我：要有乐趣。"}, {"start_sec": 4444, "type": "text", "speaker_id": "j", "section_id": "s14", "zh": "哦，我喜欢那个「记得呼吸」的提醒。"}, {"start_sec": 4446, "type": "text", "speaker_id": "h", "section_id": "s14", "zh": "呼吸，也很重要。"}, {"start_sec": 4448, "type": "text", "speaker_id": "j", "section_id": "s14", "zh": "顺便问一下，你读过那本书吗？"}, {"start_sec": 4450, "type": "text", "speaker_id": "h", "section_id": "s14", "zh": "读过，我刚读完，就在这里。"}, {"start_sec": 4452, "type": "text", "speaker_id": "j", "section_id": "s14", "zh": "我很喜欢。我知道，挺吓人的。天哪。后来我再骑山地车时，试着整趟只用鼻子呼吸。（笑声）"}, {"start_sec": 4463, "type": "text", "speaker_id": "h", "section_id": "s14", "zh": "那会过度换气的。"}, {"start_sec": 4464, "type": "text", "speaker_id": "j", "section_id": "s14", "zh": "而且太难了。"}, {"start_sec": 4465, "type": "text", "speaker_id": "h", "section_id": "s14", "zh": "是啊，是啊。天哪，那本书太好了。最近有个上门服务的师傅过来，我推荐给他了。有那么几本书……"}, {"start_sec": 4470, "type": "text", "speaker_id": "j", "section_id": "s14", "zh": "是啊。"}, {"start_sec": 4470, "type": "text", "speaker_id": "h", "section_id": "s14", "zh": "……会重塑……"}, {"start_sec": 4471, "type": "text", "speaker_id": "j", "section_id": "s14", "zh": "是啊，是本好书。那是本好书。回头把它加到我的好书清单里。那是本好书。像这样的好书还有不少，不过……"}, {"start_sec": 4477, "type": "text", "speaker_id": "h", "section_id": "s14", "zh": "太棒了。是啊，有几本书会真正重塑你日常的运作方式，而那本书确实……"}, {"start_sec": 4483, "type": "text", "speaker_id": "j", "section_id": "s14", "zh": "我也是，是啊，我也喜欢那本。"}, {"start_sec": 4484, "type": "text", "speaker_id": "h", "section_id": "s14", "zh": "太棒了。好，最后一个问题。你经常旅行……这个问题不可怕。"}, {"start_sec": 4489, "type": "text", "speaker_id": "j", "section_id": "s14", "zh": "可怕。"}, {"start_sec": 4492, "type": "text", "speaker_id": "h", "section_id": "s14", "zh": "问题是：你经常旅行，去世界各地拜访很多不同的公司。你有最喜欢的城市吗？除了你现在住的地方，你最喜欢待在哪里？"}, {"start_sec": 4501, "type": "text", "speaker_id": "j", "section_id": "s14", "zh": "这个问题很难回答。我在世界各地旅行过太多次了。我可能在东京的一家希尔顿酒店或瑞士的一家希尔顿酒店醒来，然后想：我不知道自己在哪，因为这间酒店的房间看起来一模一样。我作为游客出门逛的时候不够多。我有很多有趣的故事，但唯一让我期待再去、而且我现在在那里有房子、住在那里的地方，是俄勒冈州的阿斯托里亚（Astoria）。"}, {"start_sec": 4530, "type": "text", "speaker_id": "j", "section_id": "s14", "zh": "如果你不知道俄勒冈州的阿斯托里亚在哪，你应该马上去把电影《七宝奇谋》（The Goonies）重新租来看。那部电影讲的就是孩子们想拯救阿斯托里亚。它是一个不起眼的小渔镇，或者说曾经是个港口小镇，位于俄勒冈州最北、最西的地方，在那里你总能吃到新鲜海鲜。"}, {"start_sec": 4550, "type": "text", "speaker_id": "j", "section_id": "s14", "zh": "我以前在犹他州的帕克城（Park City）住了很久，那里原本有种很酷的小镇文化，但在圣丹斯电影节（Sundance）和大型滑雪场兴起之后，就完全被游客占领了。阿斯托里亚没有。每次在那里我都很开心，而且总能吃到刚捞上来几个小时的牡蛎，总是很棒。"}, {"start_sec": 4571, "type": "text", "speaker_id": "h", "section_id": "s14", "zh": "我被说服了，这就出发。杰夫，这次太棒了，你太厉害了。非常感谢你来参加节目。我通常会问：听众能为你做点什么？你前面已经回答了：给你发送成功转型的故事。"}, {"start_sec": 4583, "type": "text", "speaker_id": "j", "section_id": "s14", "zh": "对，拜托了。我已经从亲自动手转向辅导和咨询，我是靠别人故事的「余味」活着的。我需要你们的经验，你们的故事对我帮助很大。"}, {"start_sec": 4598, "type": "text", "speaker_id": "h", "section_id": "s14", "zh": "我们都从你故事的「余味」中受益了，不过「余味」听起来不太好听。"}, {"start_sec": 4606, "type": "text", "speaker_id": "j", "section_id": "s14", "zh": "不好听。（笑声）我们重新措辞一下。"}, {"start_sec": 4610, "type": "text", "speaker_id": "h", "section_id": "s14", "zh": "我们再打磨一下。"}, {"start_sec": 4612, "type": "text", "speaker_id": "j", "section_id": "s14", "zh": "我们再迭代一次。"}, {"start_sec": 4614, "type": "text", "speaker_id": "h", "section_id": "s14", "zh": "我们都从你的用户故事中受益了。总之，杰夫，非常感谢你来参加节目，这次太棒了。"}, {"start_sec": 4622, "type": "text", "speaker_id": "j", "section_id": "s14", "zh": "不客气。"}, {"start_sec": 4623, "type": "text", "speaker_id": "h", "section_id": "s14", "zh": "【节目结尾】各位再见，非常感谢收听。如果你觉得这期节目有价值，可以在苹果播客（Apple Podcasts）、Spotify（Spotify）或你常用的播客应用上订阅本节目。也请考虑给我们评分或留下评论，这能帮助其他听众找到这档播客。你可以在节目官网 lennyspodcast.com 找到所有往期节目或了解更多。我们下期再见。"}]}</script>
+<script>
+(function(){
+// Progressive enhancement only. Content is static HTML; every feature is isolated so one failure can't affect others.
+function safe(f){try{f()}catch(e){}}
+var doc=document,root=doc.documentElement,$=function(s){return doc.querySelector(s)},all=function(s){return Array.prototype.slice.call(doc.querySelectorAll(s))};
+function mq(q){try{return !!(window.matchMedia&&window.matchMedia(q).matches)}catch(e){return false}}
+var store={get:function(k){try{return window.localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{window.localStorage.setItem(k,v)}catch(e){}}};
+safe(function(){root.classList.add('js')});
+// theme
+safe(function(){
+ if(store.get('tp-theme')==='light')root.classList.add('light');
+ $('#theme').onclick=function(){var l=root.classList.toggle('light');store.set('tp-theme',l?'light':'dark')}});
+safe(function(){$('#spk').onchange=function(e){var v=e.target.value;
+ all('.turn').forEach(function(t){t.classList.toggle('hide',!!v&&t.getAttribute('data-spk')!==v)});all('.marker-line').forEach(function(a){a.classList.toggle('hide',!!v)})}});
+// progress, back-to-top
+safe(function(){p=$('#prog'),top=$('#top');
+ function onS(){safe(function(){var st=window.pageYOffset||root.scrollTop,mh=root.scrollHeight-window.innerHeight;p.style.width=(mh>0?st/mh*100:0)+'%';top.classList.toggle('on',st>600);})}
+ window.addEventListener('scroll',onS);onS();top.onclick=function(){try{window.scrollTo(0,0)}catch(e){}}});
+// search
+safe(function(){var M=doc.querySelector('.wrap'),marks=[],cur=-1,cnt=$('#cnt'),q=$('#q'),tm;
+ function clear(){marks.forEach(function(m){var t=doc.createTextNode(m.textContent),pa=m.parentNode;pa.replaceChild(t,m);pa.normalize()});marks=[];cur=-1}
+ function go(d){if(!marks.length)return;if(cur>=0)marks[cur].classList.remove('cur');cur=(cur+d+marks.length)%marks.length;var m=marks[cur];m.classList.add('cur');
+  try{m.scrollIntoView({block:'center'})}catch(e){m.scrollIntoView()}cnt.textContent=(cur+1)+'/'+marks.length}
+ function run(){safe(function(){clear();var s=q.value.trim();if(!s){cnt.textContent='';return}
+  var sl=s.toLowerCase(),w=doc.createTreeWalker(M,NodeFilter.SHOW_TEXT,null,false),ns=[];while(w.nextNode())ns.push(w.currentNode);
+  ns.forEach(function(n){var t=n.nodeValue,tl=t.toLowerCase(),i=tl.indexOf(sl);if(i<0)return;var fr=doc.createDocumentFragment(),j=0;
+   while(i>=0){fr.appendChild(doc.createTextNode(t.slice(j,i)));var m=doc.createElement('mark');m.textContent=t.slice(i,i+s.length);fr.appendChild(m);marks.push(m);j=i+s.length;i=tl.indexOf(sl,j)}
+   fr.appendChild(doc.createTextNode(t.slice(j)));n.parentNode.replaceChild(fr,n)});
+  cnt.textContent=marks.length?'':'无结果';go(1)})}
+ q.oninput=function(){clearTimeout(tm);tm=setTimeout(run,200)};
+ q.onkeydown=function(e){if(e.key==='Enter')go(e.shiftKey?-1:1)};$('#next').onclick=function(){go(1)};$('#prev').onclick=function(){go(-1)}});
+})();
+</script></body></html>
