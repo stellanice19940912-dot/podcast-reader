@@ -189,6 +189,14 @@ async function getTranscriber({ modelId, useMirror }) {
     cachedKey = key;
     return { transcriber: cachedTranscriber, hw };
   } catch (err) {
+    // 若镜像源触发浏览器 CORS 拦截，自动切换回官方源重试
+    if (useMirror) {
+      self.postMessage({
+        type: "status",
+        message: "镜像源跨域受限，正在自动切换至 Hugging Face 官方源加载模型…",
+      });
+      return await getTranscriber({ modelId, useMirror: false });
+    }
     if (hw.device === "webgpu") {
       self.postMessage({
         type: "status",
