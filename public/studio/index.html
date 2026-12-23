@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>播客字幕提取工作台 · Whisper WebGPU</title>
+<style>
+:root {
+  --bg: #0c0a09;
+  --card: #1c1917;
+  --card-2: #24211e;
+  --text: #f5f5f4;
+  --muted: #a8a29e;
+  --border: #292524;
+  --accent: #3b82f6;
+  --accent-hover: #2563eb;
+  --ok: #22c55e;
+  --warn: #f59e0b;
+  --radius: 12px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+}
+.container {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 28px 20px 72px;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+h1 { margin: 0 0 6px; font-size: 1.5rem; }
+.subtitle { margin: 0; color: var(--muted); font-size: 0.92rem; }
+.badges { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.gpu-pill {
+  font-size: 12px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #172554;
+  color: #93c5fd;
+  border: 1px solid #1e3a8a;
+  white-space: nowrap;
+}
+.gpu-pill.warn {
+  background: #422006;
+  color: #fde68a;
+  border-color: #713f12;
+}
+.gpu-pill.ok {
+  background: #052e16;
+  color: #86efac;
+  border-color: #14532d;
+}
+.panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  margin-bottom: 18px;
+}
+.panel h2 { margin: 0 0 14px; font-size: 1.08rem; }
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.tab-btn {
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  cursor: pointer;
+}
+.tab-btn.active {
+  background: #172554;
+  color: #93c5fd;
+  border-color: #2563eb;
+}
+.tab-pane { display: none; }
+.tab-pane.active { display: block; }
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 260px;
+  gap: 12px;
+}
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+@media (max-width: 720px) {
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+}
+label.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+input[type="text"], input[type="url"], input[type="date"], select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.94rem;
+}
+input:focus, select:focus {
+  outline: 2px solid var(--accent);
+  border-color: transparent;
+}
+.check-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  font-size: 0.92rem;
+  cursor: pointer;
+  user-select: none;
+}
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+  align-items: center;
+}
+button {
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card-2);
+  color: var(--text);
+  cursor: pointer;
+  transition: background 0.15s, opacity 0.15s;
+}
+button:hover:not(:disabled) { background: #302c28; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+button.primary:hover:not(:disabled) { background: var(--accent-hover); }
+button.danger {
+  background: #7f1d1d;
+  border-color: #991b1b;
+  color: #fecaca;
+}
+details.adv {
+  margin-top: 14px;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+details.adv summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.progress-wrap { display: none; }
+.progress-wrap.active { display: block; }
+.bar-bg {
+  width: 100%;
+  height: 10px;
+  background: var(--bg);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  margin: 10px 0;
+}
+.bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #3b82f6, #60a5fa);
+  transition: width 0.2s;
+}
+.status-line {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  gap: 12px;
+}
+.live-box {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font-size: 0.88rem;
+  color: var(--muted);
+  max-height: 170px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+}
+.result-panel { display: none; }
+.result-panel.active { display: block; }
+.prompt-card {
+  background: #0f172a;
+  border: 1px solid #1e3a8a;
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 12px 0 16px;
+}
+.prompt-card code {
+  display: block;
+  font-family: Consolas, Monaco, monospace;
+  font-size: 0.88rem;
+  color: #bfdbfe;
+  word-break: break-all;
+  margin-bottom: 10px;
+}
+iframe.preview {
+  width: 100%;
+  height: 620px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #0c0a09;
+  margin-top: 12px;
+}
+.toast { font-size: 0.86rem; color: var(--ok); }
+.hint-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin-top: 10px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <h1>播客字幕提取与 HTML 生成工作台</h1>
+      <p class="subtitle">浏览器原生运行 Xenova Whisper WebGPU 语音转文字，直出与线上完全一致的双层版式 HTML</p>
+    </div>
+    <div class="badges">
+      <div id="gpuBadge" class="gpu-pill">正在检测 WebGPU…</div>
+      <div id="helperBadge" class="gpu-pill warn">纯线上浏览器模式</div>
+    </div>
+  </header>
+
+  <section class="panel">
+    <h2>1. 选择音频/字幕来源与节目</h2>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="yt" type="button">YouTube 链接 / 播客音频直链</button>
+      <button class="tab-btn" data-tab="file" type="button">上传本地音频 / 视频 / 字幕文件</button>
+      <button class="tab-btn" data-tab="tabcap" type="button">录制正在播放的 YouTube 标签页声音</button>
+    </div>
+
+    <!-- Tab 1: YouTube / Audio URL -->
+    <div id="pane-yt" class="tab-pane active">
+      <div class="grid-2">
+        <label class="field">
+          <span>YouTube 视频链接 或 播客音频直链 (.mp3 / .m4a / .wav)</span>
+          <input id="ytUrl" type="url" placeholder="https://www.youtube.com/watch?v=... 或 https://...mp3" autocomplete="off">
+        </label>
+        <label class="field">
+          <span>所属播客节目（对应 posts/&lt;节目&gt;/）</span>
+          <select id="showSelect">
+            <option value="">自动匹配 / 未分类</option>
+          </select>
+        </label>
+      </div>
+      <label class="check-row">
+        <input id="forceWhisper" type="checkbox">
+        <span>跳过 YouTube 自带字幕，强制提取音频并使用 Whisper WebGPU 语音转文字</span>
+      </label>
+    </div>
+
+    <!-- Tab 2: Local File (100% Pure Browser Web Audio + WebGPU) -->
+    <div id="pane-file" class="tab-pane">
+      <div class="grid-2">
+        <label class="field">
+          <span>选择本地音视频（.mp3 / .m4a / .mp4 / .wav / .webm）或字幕（.vtt / .srt / .json3）</span>
+          <input id="localFileInput" type="file" accept=".mp3,.m4a,.wav,.mp4,.webm,.ogg,.aac,.flac,.srt,.vtt,.json3" style="padding:8px;background:var(--bg);border:1px solid var(--border);border-radius:8px">
+        </label>
+        <label class="field">
+          <span>自定义标题（留空用文件名）</span>
+          <input id="customTitle" type="text" placeholder="例如：20VC 访谈单集标题">
+        </label>
+      </div>
+      <div class="grid-2" style="margin-top:12px">
+        <label class="field">
+          <span>原视频链接（可选，展示在 HTML 头部）</span>
+          <input id="customSourceUrl" type="url" placeholder="https://www.youtube.com/watch?v=...">
+        </label>
+        <label class="field">
+          <span>发布日期</span>
+          <input id="customDate" type="date">
+        </label>
+      </div>
+    </div>
+
+    <!-- Tab 3: Browser Tab Audio Capture (100% Pure Browser, zero CORS/429 limits) -->
+    <div id="pane-tabcap" class="tab-pane">
+      <div class="hint-box">
+        <strong>零限流纯浏览器方案：</strong>打开另一个浏览器标签页播放 YouTube 视频 → 点击下方「开始捕获标签页声音」→ 选择该 YouTube 标签页并勾选<strong>「同时共享标签页音频」</strong>→ 播放完点击「结束录制并开始 WebGPU 转文字」即可（完全不受 YouTube 429 或跨域限制）。
+      </div>
+      <div class="grid-2" style="margin-top:12px">
+        <label class="field">
+          <span>该集 YouTube 链接（用于填入 HTML 元信息）</span>
+          <input id="capSourceUrl" type="url" placeholder="https://www.youtube.com/watch?v=...">
+        </label>
+        <label class="field">
+          <span>单集标题（留空自动通过链接获取）</span>
+          <input id="capTitle" type="text" placeholder="可选标题">
+        </label>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <label class="field">
+        <span>Whisper WebGPU 模型（Xenova / ONNX）</span>
+        <select id="modelSelect">
+          <option value="onnx-community/whisper-base" selected>whisper-base（推荐：速度与准确均衡）</option>
+          <option value="onnx-community/whisper-base.en">whisper-base.en（纯英文播客加速）</option>
+          <option value="onnx-community/whisper-small">whisper-small（更高准确率，约 350MB）</option>
+          <option value="onnx-community/whisper-small.en">whisper-small.en（纯英文高准确版）</option>
+          <option value="onnx-community/whisper-large-v3-turbo">whisper-large-v3-turbo（旗舰大模型）</option>
+          <option value="onnx-community/whisper-tiny">whisper-tiny（超轻量快速测试）</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>音频语言</span>
+        <select id="langSelect">
+          <option value="en" selected>英语 (English)</option>
+          <option value="auto">自动检测语言</option>
+          <option value="zh">中文 (Chinese)</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>Hugging Face 模型下载源</span>
+        <select id="mirrorSelect">
+          <option value="mirror" selected>国内镜像 (hf-mirror.com，防超时)</option>
+          <option value="official">官方源 (huggingface.co)</option>
+        </select>
+      </label>
+    </div>
+
+    <details class="adv">
+      <summary>高级设置（本地 yt-dlp 助手连接 / Cookies / 代理）</summary>
+      <div class="grid-3" style="margin-top:12px">
+        <label class="field">
+          <span>yt-dlp 助手服务地址（本地运行时自动连接）</span>
+          <input id="helperApiUrl" type="url" value="http://127.0.0.1:3456">
+        </label>
+        <label class="field">
+          <span>YouTube 防限流浏览器 Cookies</span>
+          <select id="cookiesSelect">
+            <option value="none" selected>不使用浏览器 Cookies</option>
+            <option value="edge">读取 Edge 浏览器 Cookies</option>
+            <option value="chrome">读取 Chrome 浏览器 Cookies</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>代理地址（仅本地助手使用，留空走系统代理）</span>
+          <input id="proxyInput" type="text" placeholder="例如 http://127.0.0.1:7890">
+        </label>
+      </div>
+    </details>
+
+    <div class="actions">
+      <button id="startBtn" class="primary" type="button">开始提取并生成标准 HTML</button>
+      <button id="recordTabBtn" class="primary" type="button" style="display:none">开始捕获标签页声音</button>
+      <button id="stopRecordBtn" class="danger" type="button" style="display:none">结束录制并开始 WebGPU 转文字</button>
+      <button id="stopBtn" class="danger" type="button" style="display:none">停止识别并用已转写内容生成 HTML</button>
+    </div>
+  </section>
+
+  <section id="progressPanel" class="panel progress-wrap">
+    <h2>2. 执行进度</h2>
+    <div class="status-line">
+      <span id="statusText">准备中…</span>
+      <span id="percentText">0%</span>
+    </div>
+    <div class="bar-bg"><div id="barFill" class="bar-fill"></div></div>
+    <div id="liveLog" class="live-box">等待任务开始…</div>
+  </section>
+
+  <section id="resultPanel" class="panel result-panel">
+    <h2>3. 已生成标准版式 HTML</h2>
+    <p class="subtitle" id="resultMeta"></p>
+
+    <div class="prompt-card">
+      <div style="font-size:0.84rem;color:#93c5fd;margin-bottom:6px">下载下方 HTML 文件（或直接复制指令发到 Antigravity 对话框），即可由你整理后上传到仓库 `posts/` 目录：</div>
+      <code id="aiPromptCode"></code>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button id="downloadHtmlBtn" class="primary" type="button">下载 .html 文件</button>
+        <a id="openPreviewLink" href="#" target="_blank" rel="noopener"><button type="button">新标签页打开完整 HTML</button></a>
+        <button id="copyPromptBtn" type="button">复制整理与上传说明</button>
+        <span id="copyToast" class="toast"></span>
+      </div>
+    </div>
+
+    <iframe id="previewFrame" class="preview" title="HTML 预览"></iframe>
+  </section>
+</div>
+
+<script type="module">
+import {
+  buildEpisodePayload,
+  renderEpisodeHtml,
+  suggestFileName,
+  formatTimestamp,
+  parseSubtitlesText,
+} from "./html-renderer.js";
+
+const $ = (id) => document.getElementById(id);
+
+let activeTab = "yt";
+let shows = [];
+let worker = null;
+let localHelperAvailable = false;
+let latestHtml = "";
+let latestFileName = "";
+let latestBlobUrl = "";
+
+// Tab audio recording state
+let mediaRecorder = null;
+let recordedChunks = [];
+let captureStream = null;
+let recordTimer = null;
+let recordSeconds = 0;
+
+$("customDate").value = new Date().toISOString().slice(0, 10);
+
+// Tabs switching
+document.querySelectorAll(".tab-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+    document.querySelectorAll(".tab-pane").forEach((p) => p.classList.remove("active"));
+    btn.classList.add("active");
+    activeTab = btn.dataset.tab;
+    $(`pane-${activeTab}`).classList.add("active");
+    $("startBtn").style.display = activeTab === "tabcap" ? "none" : "inline-block";
+    $("recordTabBtn").style.display = activeTab === "tabcap" ? "inline-block" : "none";
+  });
+});
+
+async function checkWebGPU() {
+  const badge = $("gpuBadge");
+  if (!navigator.gpu) {
+    badge.textContent = "未检测到 WebGPU（将回退 WASM）";
+    badge.classList.add("warn");
+    return;
+  }
+  try {
+    const adapter = await navigator.gpu.requestAdapter({ powerPreference: "high-performance" });
+    if (adapter) {
+      const desc = adapter.info?.description || adapter.info?.vendor || "已启用";
+      badge.textContent = `WebGPU 已就绪 · ${desc}`;
+    } else {
+      badge.textContent = "WebGPU 不可用（回退 WASM）";
+      badge.classList.add("warn");
+    }
+  } catch {
+    badge.textContent = "WebGPU 受限（回退 WASM）";
+    badge.classList.add("warn");
+  }
+}
+
+async function probeLocalHelper() {
+  const base = $("helperApiUrl").value.trim().replace(/\/+$/, "");
+  const badge = $("helperBadge");
+  try {
+    const res = await fetch(`${base}/api/shows`, { signal: AbortSignal.timeout(1800) });
+    if (res.ok) {
+      localHelperAvailable = true;
+      badge.textContent = "本地 yt-dlp 助手已连接";
+      badge.className = "gpu-pill ok";
+      return base;
+    }
+  } catch {
+    localHelperAvailable = false;
+  }
+  badge.textContent = "纯线上浏览器模式";
+  badge.className = "gpu-pill warn";
+  return null;
+}
+
+async function loadShows() {
+  const candidates = ["/shows.json", "../shows.json", "/api/shows"];
+  for (const url of candidates) {
+    try {
+      const res = await fetch(url);
+      if (res.ok) {
+        shows = await res.json();
+        break;
+      }
+    } catch {
+      // try next
+    }
+  }
+  const sel = $("showSelect");
+  for (const s of shows) {
+    const opt = document.createElement("option");
+    opt.value = s.slug;
+    opt.textContent = `${s.name} (${s.slug})`;
+    sel.appendChild(opt);
+  }
+}
+
+function autoMatchShow(channelName) {
+  const sel = $("showSelect");
+  if (sel.value || !channelName) return;
+  const lower = channelName.toLowerCase();
+  const matched = shows.find(
+    (s) =>
+      lower.includes(s.name.toLowerCase()) ||
+      s.name.toLowerCase().includes(lower) ||
+      (s.host && lower.includes(s.host.toLowerCase())),
+  );
+  if (matched) sel.value = matched.slug;
+}
+
+function getSelectedShow() {
+  const slug = $("showSelect").value;
+  return shows.find((s) => s.slug === slug) || null;
+}
+
+function setProgress(text, pct, logLine) {
+  $("progressPanel").classList.add("active");
+  if (text) $("statusText").textContent = text;
+  if (typeof pct === "number") {
+    const clamped = Math.max(0, Math.min(100, pct));
+    $("percentText").textContent = `${clamped}%`;
+    $("barFill").style.width = `${clamped}%`;
+  }
+  if (logLine) {
+    const box = $("liveLog");
+    box.textContent = logLine;
+    box.scrollTop = box.scrollHeight;
+  }
+}
+
+function extractYoutubeId(url) {
+  const m = String(url || "").match(/(?:v=|youtu\.be\/|shorts\/|live\/)([a-zA-Z0-9_-]{11})/);
+  return m ? m[1] : "";
+}
+
+async function fetchYoutubeOembedMeta(url) {
+  const videoId = extractYoutubeId(url);
+  const meta = {
+    videoId: videoId || `web-${Date.now().toString(36)}`,
+    title: "播客单集文字稿",
+    channel: "YouTube Podcast",
+    url,
+    published_at: new Date().toISOString().slice(0, 10),
+    duration: 0,
+    description: "",
+    chapters: [],
+  };
+  try {
+    const res = await fetch(`https://noembed.com/embed?url=${encodeURIComponent(url)}`, {
+      signal: AbortSignal.timeout(6000),
+    });
+    if (res.ok) {
+      const info = await res.json();
+      if (info.title) meta.title = info.title;
+      if (info.author_name) meta.channel = info.author_name;
+    }
+  } catch {
+    // ignore oembed failure
+  }
+  return meta;
+}
+
+/** 纯浏览器端使用 Web Audio API 解码任意音视频文件并重采样为 16000 Hz 单声道 Float32Array */
+async function decodeBlobTo16kFloat32(blob) {
+  setProgress("正在浏览器内解码音视频并重采样为 16kHz 单声道…", 12);
+  const arrayBuffer = await blob.arrayBuffer();
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  const audioCtx = new AudioCtx({ sampleRate: 16000 });
+  try {
+    const audioBuffer = await audioCtx.decodeAudioData(arrayBuffer);
+    const ch0 = audioBuffer.getChannelData(0);
+    if (audioBuffer.numberOfChannels === 1) {
+      return { samples: new Float32Array(ch0), duration: Math.round(audioBuffer.duration) };
+    }
+    const ch1 = audioBuffer.getChannelData(1);
+    const mono = new Float32Array(ch0.length);
+    for (let i = 0; i < ch0.length; i++) {
+      mono[i] = (ch0[i] + ch1[i]) * 0.5;
+    }
+    return { samples: mono, duration: Math.round(audioBuffer.duration) };
+  } finally {
+    audioCtx.close().catch(() => {});
+  }
+}
+
+async function finalizeHtml({ meta, cues, captionSource }) {
+  autoMatchShow(meta.channel);
+  const show = getSelectedShow();
+  const payload = buildEpisodePayload({ meta, show, captionSource, cues });
+  const html = renderEpisodeHtml(payload);
+  const fileName = suggestFileName({ show, meta });
+
+  latestHtml = html;
+  latestFileName = fileName;
+  if (latestBlobUrl) URL.revokeObjectURL(latestBlobUrl);
+  latestBlobUrl = URL.createObjectURL(new Blob([html], { type: "text/html;charset=utf-8" }));
+
+  let savedNote = `文件名：${fileName}`;
+  let fileRef = fileName;
+
+  // 若本地助手在线，顺便自动存一份到 drafts/ 目录
+  const helperBase = await probeLocalHelper();
+  if (helperBase) {
+    try {
+      const saveRes = await fetch(`${helperBase}/api/save-draft`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ fileName, html, data: payload }),
+      });
+      if (saveRes.ok) {
+        const saved = await saveRes.json();
+        savedNote = `已自动保存至本地：${saved.fullPath}`;
+        fileRef = saved.relativePath;
+      }
+    } catch {
+      // ignore local save error when online
+    }
+  }
+
+  const targetFolder = show ? `posts/${show.slug}/` : "posts/<对应节目>/";
+  const promptMsg = `我已生成播客字幕 HTML（${fileRef}，节目：${show ? show.name : meta.channel}），整理好后请帮我上传推送到仓库 ${targetFolder} 目录。`;
+
+  $("resultMeta").textContent = `${savedNote} · 共 ${payload.paragraphs.length} 个自然段 / ${payload.sections.length} 个章节 · 来源：${captionSource}`;
+  $("aiPromptCode").textContent = promptMsg;
+  $("openPreviewLink").href = latestBlobUrl;
+  $("previewFrame").src = latestBlobUrl;
+  $("resultPanel").classList.add("active");
+  $("copyToast").textContent = "";
+
+  setProgress(`生成完成！共 ${payload.paragraphs.length} 段正文`, 100, `已按线上标准版式生成 ${fileName}，可直接点击「下载 .html 文件」或在新标签页预览。`);
+}
+
+function runWhisperInWorker({ audioUrl, samples, meta, fallbackReason }) {
+  return new Promise((resolve, reject) => {
+    if (!worker) {
+      worker = new Worker("./worker.js", { type: "module" });
+    }
+    $("stopBtn").style.display = "inline-block";
+
+    const modelId = $("modelSelect").value;
+    const language = $("langSelect").value;
+    const useMirror = $("mirrorSelect").value === "mirror";
+
+    worker.onmessage = async (ev) => {
+      const msg = ev.data || {};
+      if (msg.type === "status") {
+        setProgress(msg.message, undefined, msg.message);
+      } else if (msg.type === "model-progress") {
+        setProgress(
+          `正在下载缓存 Whisper 模型 (${msg.loadedMB} / ${msg.totalMB} MB)…`,
+          msg.percent,
+          `下载模型权重: ${msg.file} (${msg.percent}%) — 首次加载后会缓存在浏览器本地，后续秒开`,
+        );
+      } else if (msg.type === "model-ready") {
+        setProgress(`模型已就绪（${msg.device.toUpperCase()} · ${msg.gpuName}），开始语音转文字…`, 8);
+      } else if (msg.type === "audio-load-progress") {
+        setProgress(`正在读取音频流 (${msg.percent}%)…`, Math.round(msg.percent * 0.1));
+      } else if (msg.type === "transcribe-progress") {
+        setProgress(
+          `Whisper WebGPU 正在语音转文字：${formatTimestamp(msg.processedSec)} / ${formatTimestamp(msg.totalSec)}`,
+          msg.percent,
+        );
+      } else if (msg.type === "live-token") {
+        $("liveLog").textContent = `[${formatTimestamp(msg.offsetSec)} 实时识别流]\n${msg.text}`;
+      } else if (msg.type === "window-cues") {
+        const previewLines = (msg.latestCues || [])
+          .map((c) => `[${formatTimestamp(c.startSec)}] ${c.text}`)
+          .join("\n");
+        setProgress(
+          `Whisper WebGPU 正在语音转文字：${formatTimestamp(msg.processedSec)} / ${formatTimestamp(msg.totalSec)}（已产出 ${msg.totalCues} 条字幕）`,
+          msg.percent,
+          previewLines,
+        );
+      } else if (msg.type === "complete") {
+        $("stopBtn").style.display = "none";
+        if (!msg.cues || !msg.cues.length) {
+          reject(new Error("Whisper 未识别出有效语音内容"));
+          return;
+        }
+        const suffix = msg.stoppedEarly ? "（手动提前结束，保留已识别片段）" : "";
+        const sourceDesc = `Whisper WebGPU 语音转文字（模型：${msg.modelId}，设备：${msg.device.toUpperCase()}，共 ${msg.cues.length} 段）${suffix}${fallbackReason ? ` · ${fallbackReason}` : ""}`;
+        try {
+          await finalizeHtml({ meta, cues: msg.cues, captionSource: sourceDesc });
+          resolve();
+        } catch (e) {
+          reject(e);
+        }
+      } else if (msg.type === "error") {
+        $("stopBtn").style.display = "none";
+        reject(new Error(msg.error || "Whisper WebGPU 识别出错"));
+      }
+    };
+
+    worker.onerror = (err) => {
+      $("stopBtn").style.display = "none";
+      reject(new Error(err.message || "Whisper Worker 加载失败"));
+    };
+
+    if (samples) {
+      worker.postMessage(
+        { type: "transcribe", samples, modelId, language, useMirror },
+        [samples.buffer],
+      );
+    } else {
+      worker.postMessage({ type: "transcribe", audioUrl, modelId, language, useMirror });
+    }
+  });
+}
+
+/** 纯线上尝试通过公开 Piped 接口获取 YouTube 字幕或音频流 */
+async function tryOnlinePipedYoutube(videoId, forceWhisper) {
+  const PIPED_INSTANCES = [
+    "https://pipedapi.kavin.rocks",
+    "https://pipedapi.adminforge.de",
+    "https://api.piped.private.coffee",
+  ];
+  for (const host of PIPED_INSTANCES) {
+    try {
+      setProgress(`正在尝试线上公开接口获取视频流 (${new URL(host).hostname})…`, 18);
+      const res = await fetch(`${host}/streams/${videoId}`, { signal: AbortSignal.timeout(8000) });
+      if (!res.ok) continue;
+      const data = await res.json();
+      const meta = {
+        videoId,
+        title: data.title || "YouTube Podcast",
+        channel: data.uploader || "YouTube Podcast",
+        url: `https://www.youtube.com/watch?v=${videoId}`,
+        published_at: data.uploadDate ? String(data.uploadDate).slice(0, 10) : new Date().toISOString().slice(0, 10),
+        duration: Number(data.duration || 0),
+        description: String(data.description || "").slice(0, 1500),
+        chapters: Array.isArray(data.chapters)
+          ? data.chapters.map((c) => ({ start_sec: Number(c.start || 0), end_sec: 0, title: c.title || "" }))
+          : [],
+      };
+
+      if (!forceWhisper && Array.isArray(data.subtitles) && data.subtitles.length > 0) {
+        const chosen =
+          data.subtitles.find((s) => !s.autoGenerated && /^zh/i.test(s.code)) ||
+          data.subtitles.find((s) => !s.autoGenerated && /^en/i.test(s.code)) ||
+          data.subtitles.find((s) => /^en/i.test(s.code)) ||
+          data.subtitles[0];
+        if (chosen?.url) {
+          const subRes = await fetch(chosen.url, { signal: AbortSignal.timeout(8000) });
+          if (subRes.ok) {
+            const rawSub = await subRes.text();
+            const cues = parseSubtitlesText(rawSub, ".vtt");
+            if (cues.length >= 3) {
+              return { mode: "subtitles", meta, cues, captionSource: `线上字幕提取 (${chosen.code}，共 ${cues.length} 条)` };
+            }
+          }
+        }
+      }
+
+      if (Array.isArray(data.audioStreams) && data.audioStreams.length > 0) {
+        const sorted = [...data.audioStreams].sort((a, b) => (a.bitrate || 999999) - (b.bitrate || 999999));
+        const stream = sorted.find((s) => s.url);
+        if (stream?.url) {
+          setProgress("正在下载线上音频流到浏览器…", 35);
+          const audioRes = await fetch(stream.url);
+          if (audioRes.ok) {
+            const blob = await audioRes.blob();
+            return { mode: "audio-blob", meta, blob, fallbackReason: "线上音频流提取" };
+          }
+        }
+      }
+    } catch {
+      // try next instance
+    }
+  }
+  return null;
+}
+
+async function handleLocalFileFlow() {
+  const file = $("localFileInput").files?.[0];
+  if (!file) {
+    alert("请先选择一个本地音视频或字幕文件");
+    return;
+  }
+  const ext = (file.name.match(/\.[^.]+$/) || [""])[0].toLowerCase();
+  const baseTitle = $("customTitle").value.trim() || file.name.replace(/\.[^.]+$/, "");
+  const sourceUrl = $("customSourceUrl").value.trim();
+  const show = getSelectedShow();
+
+  const meta = {
+    videoId: extractYoutubeId(sourceUrl) || `file-${Date.now().toString(36)}`,
+    title: baseTitle,
+    channel: show?.name || "播客字幕",
+    url: sourceUrl,
+    published_at: $("customDate").value || new Date().toISOString().slice(0, 10),
+    duration: 0,
+    description: "",
+    chapters: [],
+  };
+
+  if (ext === ".vtt" || ext === ".srt" || ext === ".json3") {
+    setProgress(`正在解析本地字幕文件 ${file.name}…`, 40);
+    const raw = await file.text();
+    const cues = parseSubtitlesText(raw, file.name);
+    if (!cues.length) throw new Error("未在字幕文件中解析到有效时间轴内容");
+    meta.duration = Math.round(cues[cues.length - 1].endSec);
+    await finalizeHtml({
+      meta,
+      cues,
+      captionSource: `本地字幕文件导入（${file.name}，共 ${cues.length} 条）`,
+    });
+    return;
+  }
+
+  const { samples, duration } = await decodeBlobTo16kFloat32(file);
+  meta.duration = duration;
+  await runWhisperInWorker({
+    samples,
+    meta,
+    fallbackReason: `浏览器本地文件解码（${file.name}）`,
+  });
+}
+
+async function handleUrlFlow() {
+  const url = $("ytUrl").value.trim();
+  if (!url) {
+    alert("请输入 YouTube 视频链接或音频直链");
+    return;
+  }
+  const forceWhisper = $("forceWhisper").checked;
+
+  // 1. 如果是音频直链 (.mp3 / .m4a / .wav / .ogg / .webm)
+  if (/\.(mp3|m4a|wav|ogg|webm|aac)(\?.*)?$/i.test(url)) {
+    setProgress("正在直接在浏览器拉取播客音频流…", 20);
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`音频直链拉取失败 (HTTP ${res.status})，可能受目标站跨域限制，建议下载后用「上传本地音频」标签页导入`);
+    const blob = await res.blob();
+    const { samples, duration } = await decodeBlobTo16kFloat32(blob);
+    const show = getSelectedShow();
+    const fileTitle = decodeURIComponent(url.split("/").pop().split("?")[0]).replace(/\.[^.]+$/, "");
+    const meta = {
+      videoId: `audio-${Date.now().toString(36)}`,
+      title: fileTitle || "播客音频单集",
+      channel: show?.name || "播客字幕",
+      url,
+      published_at: new Date().toISOString().slice(0, 10),
+      duration,
+      description: "",
+      chapters: [],
+    };
+    await runWhisperInWorker({ samples, meta, fallbackReason: "音频直链浏览器解码" });
+    return;
+  }
+
+  // 2. 如果本地 yt-dlp 助手已启动，优先走本地 yt-dlp（最稳，支持完整字幕与 16kHz 转换）
+  const helperBase = await probeLocalHelper();
+  if (helperBase) {
+    setProgress("已连接本地 yt-dlp 助手，正在拉取 YouTube 视频…", 10);
+    const response = await fetch(`${helperBase}/api/youtube`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        url,
+        forceWhisper,
+        cookiesBrowser: $("cookiesSelect").value,
+        proxyUrl: $("proxyInput").value.trim(),
+      }),
+    });
+    if (!response.ok || !response.body) {
+      const errObj = await response.json().catch(() => ({}));
+      throw new Error(errObj.error || `请求失败 (${response.status})`);
+    }
+
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder();
+    let buf = "";
+    let finalResult = null;
+
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      buf += decoder.decode(value, { stream: true });
+      const lines = buf.split("\n");
+      buf = lines.pop() || "";
+      for (const line of lines) {
+        if (!line.trim()) continue;
+        const evt = JSON.parse(line);
+        if (evt.type === "progress") {
+          const stagePct = evt.stage === "meta" ? 10 : evt.stage === "subs" ? 25 : evt.stage === "audio" ? 45 : 75;
+          setProgress(evt.message, stagePct, evt.message);
+        } else if (evt.type === "meta") {
+          autoMatchShow(evt.meta.channel);
+          setProgress(evt.message, 18, evt.message);
+        } else if (evt.type === "result") {
+          finalResult = evt;
+        } else if (evt.type === "error") {
+          throw new Error(evt.error);
+        }
+      }
+    }
+
+    if (!finalResult) throw new Error("未收到服务返回结果");
+    if (finalResult.mode === "subtitles") {
+      await finalizeHtml({
+        meta: finalResult.meta,
+        cues: finalResult.cues,
+        captionSource: finalResult.captionSource,
+      });
+    } else {
+      await runWhisperInWorker({
+        audioUrl: `${helperBase}${finalResult.audioUrl}`,
+        meta: finalResult.meta,
+        fallbackReason: finalResult.fallbackReason,
+      });
+    }
+    return;
+  }
+
+  // 3. 纯线上无本地助手模式：尝试通过公开接口拉取 YouTube
+  const videoId = extractYoutubeId(url);
+  if (videoId) {
+    const onlineResult = await tryOnlinePipedYoutube(videoId, forceWhisper);
+    if (onlineResult) {
+      if (onlineResult.mode === "subtitles") {
+        await finalizeHtml(onlineResult);
+        return;
+      }
+      if (onlineResult.mode === "audio-blob") {
+        const { samples, duration } = await decodeBlobTo16kFloat32(onlineResult.blob);
+        onlineResult.meta.duration = onlineResult.meta.duration || duration;
+        await runWhisperInWorker({
+          samples,
+          meta: onlineResult.meta,
+          fallbackReason: onlineResult.fallbackReason,
+        });
+        return;
+      }
+    }
+  }
+
+  throw new Error(
+    "由于 YouTube 跨域与防爬限制，纯静态网页无法直接匿名抓取该 YouTube 视频流。你可以：\n" +
+      "① 切换到上方「录制正在播放的 YouTube 标签页声音」直接边播边转写（100% 纯线上免安装）；\n" +
+      "② 切换到「上传本地音频 / 视频 / 字幕文件」直接在浏览器用 Whisper WebGPU 识别；\n" +
+      "③ 或在本机终端运行 npm.cmd run studio 启动本地 yt-dlp 助手后重试（本线上页面会自动连接本地助手）。",
+  );
+}
+
+$("startBtn").addEventListener("click", async () => {
+  $("startBtn").disabled = true;
+  $("resultPanel").classList.remove("active");
+  try {
+    if (activeTab === "file") {
+      await handleLocalFileFlow();
+    } else {
+      await handleUrlFlow();
+    }
+  } catch (err) {
+    setProgress("提示：需要切换获取方式", 0, err.message || String(err));
+  } finally {
+    $("startBtn").disabled = false;
+    $("stopBtn").style.display = "none";
+  }
+});
+
+// Browser Tab Audio Capture Flow
+$("recordTabBtn").addEventListener("click", async () => {
+  try {
+    captureStream = await navigator.mediaDevices.getDisplayMedia({
+      video: true,
+      audio: true,
+    });
+    const audioTracks = captureStream.getAudioTracks();
+    if (!audioTracks.length) {
+      captureStream.getTracks().forEach((t) => t.stop());
+      alert("未检测到共享的标签页音频！请在弹出窗口中勾选「同时共享标签页音频」。");
+      return;
+    }
+
+    const audioOnlyStream = new MediaStream(audioTracks);
+    recordedChunks = [];
+    mediaRecorder = new MediaRecorder(audioOnlyStream);
+    mediaRecorder.ondataavailable = (e) => {
+      if (e.data && e.data.size > 0) recordedChunks.push(e.data);
+    };
+
+    mediaRecorder.onstop = async () => {
+      clearInterval(recordTimer);
+      if (captureStream) captureStream.getTracks().forEach((t) => t.stop());
+      $("recordTabBtn").style.display = "inline-block";
+      $("stopRecordBtn").style.display = "none";
+
+      if (!recordedChunks.length) return;
+      try {
+        const blob = new Blob(recordedChunks, { type: mediaRecorder.mimeType || "audio/webm" });
+        const srcUrl = $("capSourceUrl").value.trim();
+        const meta = srcUrl
+          ? await fetchYoutubeOembedMeta(srcUrl)
+          : {
+              videoId: `tab-${Date.now().toString(36)}`,
+              title: "标签页录制播客单集",
+              channel: getSelectedShow()?.name || "播客字幕",
+              url: "",
+              published_at: new Date().toISOString().slice(0, 10),
+              duration: 0,
+              description: "",
+              chapters: [],
+            };
+        if ($("capTitle").value.trim()) meta.title = $("capTitle").value.trim();
+        const { samples, duration } = await decodeBlobTo16kFloat32(blob);
+        meta.duration = duration;
+        await runWhisperInWorker({
+          samples,
+          meta,
+          fallbackReason: `浏览器标签页内录音频（约 ${formatTimestamp(duration)}）`,
+        });
+      } catch (err) {
+        setProgress("处理录制音频出错", 0, err.message || String(err));
+      }
+    };
+
+    recordSeconds = 0;
+    mediaRecorder.start(1000);
+    $("recordTabBtn").style.display = "none";
+    $("stopRecordBtn").style.display = "inline-block";
+    $("resultPanel").classList.remove("active");
+    setProgress("正在录制标签页音频：00:00（播放完毕后点击红色按钮开始 WebGPU 转文字）", 25, "正在捕获标签页声音…");
+
+    recordTimer = setInterval(() => {
+      recordSeconds += 1;
+      $("statusText").textContent = `正在录制标签页音频：${formatTimestamp(recordSeconds)}（随时点击「结束录制并开始 WebGPU 转文字」）`;
+    }, 1000);
+
+    captureStream.getVideoTracks()[0]?.addEventListener("ended", () => {
+      if (mediaRecorder && mediaRecorder.state !== "inactive") mediaRecorder.stop();
+    });
+  } catch (err) {
+    if (err.name !== "NotAllowedError") {
+      alert(`启动标签页音频捕获失败：${err.message || err}`);
+    }
+  }
+});
+
+$("stopRecordBtn").addEventListener("click", () => {
+  if (mediaRecorder && mediaRecorder.state !== "inactive") {
+    mediaRecorder.stop();
+  }
+});
+
+$("stopBtn").addEventListener("click", () => {
+  if (worker) {
+    worker.postMessage({ type: "stop" });
+    $("statusText").textContent = "正在等待当前 30 秒音频块完成后汇总生成 HTML…";
+    $("stopBtn").disabled = true;
+    setTimeout(() => { $("stopBtn").disabled = false; }, 2000);
+  }
+});
+
+$("copyPromptBtn").addEventListener("click", async () => {
+  const txt = $("aiPromptCode").textContent;
+  await navigator.clipboard.writeText(txt);
+  $("copyToast").textContent = "已复制！";
+});
+
+$("downloadHtmlBtn").addEventListener("click", () => {
+  if (!latestHtml) return;
+  const blob = new Blob([latestHtml], { type: "text/html;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = latestFileName || "episode.html";
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+
+checkWebGPU();
+loadShows();
+probeLocalHelper();
+</script>
+</body>
+</html>
