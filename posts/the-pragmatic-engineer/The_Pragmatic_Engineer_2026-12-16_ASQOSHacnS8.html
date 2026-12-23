@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>为什么 95% 工程师用上 AI 仍未加快交付？详解智能体六大原语、MCP 演进、评估测试与红队安全实战｜安吉·琼斯、格尔盖伊·奥罗斯</title>
+<style>
+:root{--bg:#0c0a09;--bg-card:#1c1917;--text:#f5f5f4;--text-muted:#a8a29e;--border:#292524;--link:#60a5fa;--tag-bg:#44403c;--tag-text:#d6d3d1;--hl:#854d0e;--shadow:0 1px 2px rgba(0,0,0,.35);--radius:12px;--max:760px}
+html.light{--bg:#f7f5f2;--bg-card:#fff;--text:#1c1917;--text-muted:#78716c;--border:#e7e5e4;--link:#2563eb;--tag-bg:#e7e5e4;--tag-text:#57534e;--hl:#fde68a;--shadow:0 1px 2px rgba(28,25,23,.04)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.8;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:var(--link)}
+.wrap{max-width:var(--max);margin:0 auto;padding:28px 20px 80px}
+header.hero,.card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:28px 24px 22px;box-shadow:var(--shadow);margin-bottom:22px}
+.card{padding:18px 24px}
+.eyebrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.pill{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--tag-bg);color:var(--tag-text);font-weight:500}
+.pill.accent{background:#172554;color:#93c5fd}html.light .pill.accent{background:#eff6ff;color:#2563eb}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 14px;font-weight:700}
+.sub{color:var(--text-muted);font-size:.95rem;margin:0 0 8px}
+.yt-link{word-break:break-all;text-decoration:none;border-bottom:1px solid var(--link)}
+details.meta{margin-top:16px;border-top:1px solid var(--border);padding-top:12px}
+details summary{cursor:pointer;color:var(--text-muted);font-size:.9rem;user-select:none;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▸ ";display:inline-block;transition:transform .15s}
+details[open]>summary::before{transform:rotate(90deg)}
+.meta-grid{display:grid;gap:8px;margin:12px 0 0}
+.meta-row{display:grid;grid-template-columns:88px 1fr;gap:8px;font-size:.88rem}.meta-row dt{color:var(--text-muted)}.meta-row dd{margin:0}
+.intro h3{font-size:.85rem;color:var(--text-muted);margin:14px 0 4px;font-weight:600}.intro h3:first-child{margin-top:0}.intro p{margin:0}.intro ul{margin:0;padding-left:1.2em}
+.verdict{border-left:3px solid var(--link);padding-left:12px}
+.t{color:var(--text-muted);font-variant-numeric:tabular-nums;font-weight:400;font-size:.85em;margin-right:8px}
+.legend{display:flex;flex-wrap:wrap;gap:10px 16px;margin:0 0 22px;padding:0 4px;font-size:13px;color:var(--text-muted)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.legend em{font-style:normal;font-size:11px;margin-left:4px;opacity:.7}
+main.transcript{display:flex;flex-direction:column;gap:14px}
+.turn{display:grid;grid-template-columns:116px 1fr;gap:12px;align-items:start}
+.transcript.plain .turn,.turn.plain{display:block;grid-template-columns:none}
+.transcript.plain .label,.turn.plain .label{display:none}
+.transcript.plain .content,.turn.plain .content{padding:14px 18px;border-radius:12px;background:var(--cbg,rgba(255,255,255,.04));border-left:3px solid var(--c,#3b6ea5)}
+.transcript.plain .content p{margin:0 0 .85em}.transcript.plain .content p:last-child{margin-bottom:0}
+.label{padding-top:10px}
+.badge{display:inline-block;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:8px;white-space:nowrap;max-width:112px;overflow:hidden;text-overflow:ellipsis;background:var(--cbg);color:var(--c)}
+html.light .badge{background:var(--cbgl)}
+.content{background:var(--bg-card);border:1px solid var(--border);border-left:4px solid var(--c);border-radius:var(--radius);padding:14px 18px;box-shadow:var(--shadow);min-width:0}
+.content p{margin:0 0 .85em}.content p:last-child{margin-bottom:0}
+.tag{display:inline-block;font-size:11.5px;line-height:1.4;padding:1px 7px;margin:0 2px;border-radius:6px;background:var(--tag-bg);color:var(--tag-text);font-weight:500;vertical-align:1px}
+.marker-line{text-align:center;padding:4px 0}.marker-line .tag{font-size:12px;opacity:.85}
+footer.note{margin-top:36px;padding-top:16px;border-top:1px solid var(--border);color:var(--text-muted);font-size:.85rem;text-align:center}
+#prog{position:fixed;top:0;left:0;height:3px;background:var(--link);width:0;z-index:50}
+#bar{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--border);display:none;gap:8px;align-items:center;padding:8px 16px;flex-wrap:wrap}html.js #bar{display:flex}
+#bar input,#bar select,button{font:inherit;font-size:13px;padding:4px 10px;border:1px solid var(--border);border-radius:6px;background:var(--bg-card);color:var(--text)}
+button{cursor:pointer}#bar .sp{flex:1}#cnt{font-size:12px;color:var(--text-muted)}
+mark{background:var(--hl);color:inherit;border-radius:2px}mark.cur{outline:2px solid var(--link)}
+.hide{display:none!important}
+#top{position:fixed;right:20px;bottom:24px;width:42px;height:42px;border-radius:50%;display:none}html.js #top.on{display:block}
+@media(max-width:560px){.turn{grid-template-columns:1fr;gap:6px}.label{padding-top:0}.wrap{padding:20px 12px 60px}header.hero{padding:20px 16px}}
+
+/* two-layer: summaries → body */
+.summaries{margin:0 0 28px}
+.sum-head{margin:0 0 14px}
+.sum-head h2{font-size:1.15rem;margin:0 0 4px;font-weight:700}
+.sum-hint{margin:0;color:var(--text-muted);font-size:.88rem}
+.sum-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:none}
+.sum-item{margin:0}
+.sum-card{display:block;text-decoration:none;color:inherit;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow);transition:border-color .15s,box-shadow .15s}
+.sum-card:hover{border-color:var(--link);box-shadow:0 0 0 1px var(--link)}
+.sum-top{display:flex;align-items:baseline;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.sum-num{flex:0 0 auto;width:1.6em;height:1.6em;border-radius:50%;background:var(--link);color:#fff;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.sum-title{font-weight:700;font-size:1.02rem;flex:1;min-width:0}
+.sum-go{font-size:12px;color:var(--link);white-space:nowrap;font-weight:500}
+.sum-body{margin:0 0 .7em;color:var(--text);font-size:.95rem;line-height:1.75}
+.sum-body:last-child{margin-bottom:0}
+.body-div{margin:28px 0 12px;padding-top:18px;border-top:1px solid var(--border)}
+.body-h{font-size:1.15rem;margin:0;font-weight:700}
+.body-sec{margin:0 0 22px;scroll-margin-top:56px}
+.body-sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 10px;flex-wrap:wrap}
+.body-sec-head h3{font-size:1.05rem;margin:0;font-weight:700}
+.back-sum{font-size:12px;color:var(--link);text-decoration:none;white-space:nowrap}
+.back-sum:hover{text-decoration:underline}
+
+/* per-speaker colors */
+.spk-0{--c:#3b6ea5;--cbg:#25313f;--cbgl:#e7eef4}
+.spk-1{--c:#c0663a;--cbg:#4a2f21;--cbgl:#f7ede7}
+.spk-x{--c:#78716c;--cbg:#36322f;--cbgl:#efeeed}
+</style></head><body>
+<div id="prog"></div>
+<div id="bar"><input id="q" type="search" placeholder="搜索全文…" size="14"><button id="prev" type="button">↑</button><button id="next" type="button">↓</button><span id="cnt"></span>
+<select id="spk"><option value="">全部发言人</option><option value="gergely">格尔盖伊·奥罗斯（Gergely Orosz）</option><option value="angie">安吉·琼斯（Angie Jones）</option></select><span class="sp"></span><button id="theme" type="button" title="切换明暗">🌓</button></div>
+<div class="wrap">
+<header class="hero">
+<div class="eyebrow"><span class="pill accent">The Pragmatic Engineer</span><span class="pill">2026-12-16</span></div>
+<h1>为什么 95% 工程师用上 AI 仍未加快交付？详解智能体六大原语、MCP 演进、评估测试与红队安全实战｜安吉·琼斯、格尔盖伊·奥罗斯</h1>
+<p class="sub">嘉宾：安吉·琼斯（Angie Jones，Agentic AI Foundation 开发者体验副总裁、Java Champion、Goose 核心维护者） · 约 84 分钟（5019 秒）</p>
+<p class="sub">链接：<a class="yt-link" href="https://www.youtube.com/watch?v=ASQOSHacnS8" target="_blank" rel="noopener">https://www.youtube.com/watch?v=ASQOSHacnS8</a></p>
+<details class="meta"><summary>元信息 / 字幕说明</summary><dl class="meta-grid"><div class="meta-row"><dt>节目</dt><dd>The Pragmatic Engineer</dd></div><div class="meta-row"><dt>发布时间</dt><dd>2026-12-16</dd></div><div class="meta-row"><dt>时长</dt><dd>约 84 分钟（5019 秒）</dd></div><div class="meta-row"><dt>字幕来源</dt><dd>yt-dlp 自动生成英文字幕（en-orig）。中文为全文通顺改写。</dd></div><div class="meta-row"><dt>视频 ID</dt><dd>ASQOSHacnS8</dd></div></dl></details></header>
+<section class="card intro">
+<h3>一句话概述</h3><p>《The Pragmatic Engineer》主播格尔盖伊·奥罗斯（Gergely Orosz）对话智能体 AI 基金会（Agentic AI Foundation，简称 AAIF）开发者体验副总裁、Java Champion 兼开源智能体 Goose 核心维护者安吉·琼斯（Angie Jones）。安吉回顾了自己在 Block（原 Square）向全公司 1.2 万名员工及 3500 名工程师推广智能体的实战复盘：揭秘为何高达 95% 的 AI 渗透率最初并未带来研发交付提速，以及如何通过脱离 IDE、将智能体接入 Slack 与 CI 自动认领工单迈向“软件工厂”。两人系统拆解了工程师构建业务智能体必须掌握的六大原语（循环、模型、系统指令、工具、上下文与记忆）、MCP 无状态化演进与 Skills/AGENTS.md 的分工、非确定性系统的 Evals 评估金字塔与 Block 安全红队通过 Discord 伪造日志窃取密钥的惊险演练，最后坦诚探讨了手写代码心流的迁移与亲历 Block 40% 大裁员后的复杂心路。</p>
+<h3>核心要点 / 章节概览</h3><ul><li>95% 采纳率不等于交付提速：如果工程师仅在 IDE 内把 AI 当代码补全或聊天副驾（成熟度 1–2 级），整体上线速度几乎不会改变；唯有把智能体移出 IDE，深度集成进 Slack 与 CI/CD 成为自动认领并交付工单的“冲刺团队成员”（4–5 级软件工厂），生产力才会质变。</li><li>Block 与 Anthropic 共创 MCP 始末：早在模型原生支持工具调用前，Block 工程师布拉德利·阿克森（Bradley Axen）就在开发内部智能体 Goose，为解决碎片化系统对接痛点主动联系 Anthropic，恰逢后者构思模型上下文协议（MCP），Goose 由此成为全球首个开源 MCP 客户端，如今无状态化后的 MCP 在 Claude 上已突破 20 亿次工具调用。</li><li>智能体工程六大原语与边界辨析：模型本身是无状态且非确定性的，工程师的核心竞争力在于掌控“智能体循环（Harness）”、模型路由（含轻量级决策模型）、系统指令、工具（MCP/CLI 负责确定性执行）、上下文（Skills 负责跨部门规范流程，AGENTS.md 负责代码库轻量引导）与状态记忆。</li><li>拒绝把大模型当全能许愿精灵：严厉批驳“模型够强就可以扔掉 Skills 和指令让它自己悟”的论调——让模型每天像《土拨鼠之日》一样烧钱重新摸索已知确定性逻辑既昂贵又不可靠；优秀架构应把确定性规则写成代码，仅在需要推理判断处调用模型。</li><li>非确定性系统的测试金字塔与红队惊魂：在单元测试与 Mock 之上新增多轮采样的 Evals 评估层，当通过率不达标时调优系统指令或工具描述而非篡改评测；分享 Block 安全团队在 Discord 假扮社区用户发送恶意压缩日志、诱导内部人员让 Goose 分析并险些外泄全部密码密钥的红队演练教训。</li><li>重获工程师心流与裁员后的职业护城河：身为资深 Java Champion，安吉从未学过 Rust 却成为 Rust 项目 Goose 的头号维护者，并在设计无现成蓝图的可靠智能体系统中找回了当年死磕 C++ 指针的心流；面对 Block 40% 大裁员带来的愧疚感，她以整个团队一个月内全员高薪再就业的事实证明——站在技术最前沿本身就是最硬核的职业保险。</li></ul>
+<h3>值得看 / 可跳过</h3><p class="verdict">强烈推荐：1 小时 23 分钟全是来自一线万人大厂与开源标准基金会的实战真知，既祛魅了浮于表面的“AI 采纳率”虚荣指标，又为软件工程师如何从“AI 使用者”进阶为“可靠智能体系统设计师”给出了极清晰的工程心智模型。</p>
+<h3>适合人群</h3><p>软件工程师、技术管理者与架构师、正在构建企业级 AI 智能体或评估研发效能的工程团队</p>
+</section>
+<nav class="summaries" id="summaries">
+<div class="sum-head"><h2>逐段总结</h2><p class="sum-hint">点某一段可跳到下方对应原文</p></div>
+<ol class="sum-list">
+<li class="sum-item">
+<a class="sum-card" href="#sec-s01">
+<div class="sum-top"><span class="sum-num">1</span><span class="sum-title">开场与职业起点：从误选 C++ 课、IBM 27 项专利到早期 Twitter 工程文化</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">节目开场浓缩了安吉从 Java Champion 跨界成为 Rust 开源智能体维护者的转变。正片从她的入行故事切入：90 年代末原本读商科的安吉听从会计师父亲“学点电脑”的建议，误打误撞选了第一门带“计算机”字样的 C++ 编程课，却瞬间迷上了解谜般的编程乐趣并一路拿下计算机本硕学位。毕业后她在 IBM 工作九年，在鼓励前沿探索的氛围中斩获 27 项专利，但也因项目过于超前从未真正上线面向市场而选择离开，期间还兼职担任高校夜校软件工程讲师。随后她因渴望开发自己真正使用的产品，从北卡罗来纳搬到旧金山加入早期的 Twitter，亲历了支撑海量并发的顶级工程文化。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s02">
+<div class="sum-top"><span class="sum-num">2</span><span class="sum-title">创办自动化测试大学、Java Champion 荣誉与零基础维护 Rust 项目 Goose</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">在 Twitter 期间热衷技术演讲的安吉发现了开发者关系（DevRel）这一职业方向，转战视觉 AI 测试初创公司 Applitools，并针对“程序员普遍讨厌且不擅长写测试”的痛点创办了免费在线平台“自动化测试大学（Test Automation University）”，吸引逾 10 万名学员（近期因大模型向人类学坏了同样写不好测试而重新复活）。她还分享了凭借深厚 Java 功底与布道贡献跻身全球约三百名“Java Champion”的经历，以及如今语言部落壁垒消融的奇观——从未学过一行 Rust 的她，如今借助 AI 成了纯 Rust 编写的开源智能体 Goose 的核心维护者。早在 2012 年 Teradata 机器学习推荐项目和 2018 年的巡回演讲中，她就已洞悉“测试非确定性系统需要验证正确性光谱而非非黑即白断言”。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s03">
+<div class="sum-top"><span class="sum-num">3</span><span class="sum-title">Block 内部孵化 Goose 与携手 Anthropic 共创 MCP 协议的幕后故事</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">安吉回忆了在 Block（原 Square）亲历生成式 AI 浪潮的始末：早在模型原生支持工具调用（tool calling）之前，Block 机器学习工程师布拉德利·阿克森（Bradley Axen）就在内部捣鼓自动化工程智能体 Goose 的早期原型。为了摆脱每次对接内部系统都要手写一次性集成的痛苦，团队构思通用协议并主动联系 Anthropic 探讨，惊喜得知对方正在酝酿“模型上下文协议（MCP）”。Block 随即成为早期设计合作伙伴，将 Goose 打造成全球首个 MCP 客户端并开源。此后在 CEO 杰克·多西（Jack Dorsey）的要求下，安吉团队在 2024 至 2025 年初向全公司 1.2 万名涵盖财务、市场、设计的全体员工普及智能体自动化。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s04">
+<div class="sum-top"><span class="sum-num">4</span><span class="sum-title">95% 渗透率却未提升交付速度之谜：从 0 到 5 的 AI 成熟度模型与软件工厂</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">全员普及后，Block CTO 给安吉下达了更艰巨的任务：全公司 3500 名工程师的 AI 日活采纳率已高达 95%，但整体研发交付速度（developer velocity）却几乎没有提升，原因何在？安吉一针见血地指出，当时大家只是在 IDE 里做自动补全或问答，这虽然计入了采纳率，却没有改变交付链路。为此她设计了早于史蒂夫·耶格（Steve Yegge）Gas Town 的 0–5 级 AI 成熟度模型：0 级不用、1 级自动补全、2 级 IDE 内对话、3 级局部子任务委派、4 级完整任务委派、5 级“终极 Boss”——脱离 IDE 融入 CI 与看板，让智能体像冲刺团队正式成员一样自动领单上线（即“软件工厂”）。早在 2025 年 10 月主流新模型发布前，Block 就已跑通在 Slack 里 `@Goose` 自动排查修复 Bug 并提 PR 合并的闭环。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s05">
+<div class="sum-top"><span class="sum-num">5</span><span class="sum-title">工程师必须掌握的智能体六大原语：循环、模型、系统指令、工具、上下文与记忆</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">展望下一步，安吉认为开发者不能只停留在“使用编码智能体”，未来每家企业都需要将智能体能力构建进自家业务产品中。为此她拆解了构建智能体的核心原语：智能体循环（Agent Loop）、模型（Model）、系统指令（System Instructions）、工具（Tools）、上下文（Context）以及记忆（Memory）。她重点剖析了智能体循环的工程本质：底层大模型本身是完全“无状态（stateless）”的，外层的运行框架（Harness）是实打实的确定性软件，负责在每一轮对话中携带足够的上下文与可用工具清单喂给无状态模型，接收模型的工具调用请求、执行动作后再把结果送回全新的模型实例循环往复直至达成目标——如何在无状态模型与外层框架之间优雅地设计和管理“状态（state）”，正是留给软件工程师的硬核舞台。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s06">
+<div class="sum-top"><span class="sum-num">6</span><span class="sum-title">辨析 MCP、CLI、Skills 与 AGENTS.md 的边界，以及模型路由实践</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">针对社区热门争议，格尔盖伊引用了安吉的犀利金句：“说 Skills 杀死了 MCP，就像说 GitHub Actions 杀死了 Bash 一样荒谬。”安吉阐明：MCP 和 CLI 属于“工具层”，赋予智能体真正连接外部系统并执行动作的能力；而 Skills 属于“上下文层”，就像 YAML 编排文件一样负责规定做事的标准步骤与流程，防止非确定性模型五次执行走出五种花样。至于 Skills 与 `AGENTS.md` 的分工：`AGENTS.md` 专为代码仓库设计，提供精简的项目入职引导；Skills 则不绑定代码库，市场部等任何团队都能用来定义工作流。谈及模型路由，Goose 早在一年多前就由 700+ 社区贡献者推动引入自动模型切换，如今更涌现出无需生成自然语言、专做概率与是非判断的轻量级“决策模型（decision models）”。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s07">
+<div class="sum-top"><span class="sum-num">7</span><span class="sum-title">智能体 AI 基金会（AAIF）生态、智能体电商标准与无状态 MCP 的十亿级扩展</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">安吉介绍了由 Anthropic、OpenAI 与 Block 联合发起、成立不满一年便吸纳谷歌、微软、AWS 等逾 300 家企业会员、成为史上增长最快开源基金会的“智能体 AI 基金会（AAIF）”，目前托管着 MCP、A2A、Skills、Goose、`AGENTS.md` 以及 OpenAI 刚捐赠的 OpenResponses 等 10 大核心项目。以“智能体电商”工作组为例，Visa、Shopify 与 Stripe 每两周开会攻坚反爬壁垒、跨商户互操作、购买意图确认（防退货纠纷）与免裸奔信用卡支付标准——“先联手画好棋盘定好规则，再各自下场竞争”。她还解析了 MCP 协议近期的重大升级：摒弃早期客户端与服务端必须维持会话状态的限制、转向“无状态化”，一举打通多服务器水平扩展，推动 Claude 上的 MCP 工具调用飙升至 20 亿次。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s08">
+<div class="sum-top"><span class="sum-num">8</span><span class="sum-title">如何动手构建可靠的业务智能体：为什么“扔掉 Skills 让模型自己悟”大错特错</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">针对“工程师该如何起步练习构建智能体”，安吉建议挑一个开源或商业框架（如她个人很喜欢的 Mastra），动手做一个非编程领域的业务智能体，去细抠智能体定义、系统指令以及像 ChatGPT Work 那样内置捆绑框架级 Skills 的设计技巧——否则当市场部同事也能熟练使用智能体时，软件工程师将失去差异化壁垒。复盘她近期题为《菜是原罪：为什么你的智能体依然很烂》的演讲，安吉痛批 Twitter 上鼓吹“前沿模型够聪明了，快扔掉 `AGENTS.md` 和 Skills 让模型自己摸索”的论调：既定流程交给非确定性模型既无可靠性保障，又像《土拨鼠之日》一样每天花你的真金白银重复试错！格尔盖伊由此引申出希勒尔·韦恩（Hillel Wayne）的工程学洞见：传统软件是唯一零材料公差的学科，而大模型这块既有公差波动、又能吐出确定性代码的奇特“新材料”，正倒逼软件工程进化为真正成熟的工程学科。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s09">
+<div class="sum-top"><span class="sum-num">9</span><span class="sum-title">当非确定性“新材料”重塑测试金字塔：Evals 评估与 Block 红队攻防惊魂记</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">结合深厚的自动化测试背景，安吉调侃了“在旧金山不小心把 Evals 说成自动化测试差点被赶出城”的段子，并厘清两者本质差异：传统测试验证非真即假的单一断言，而 Evals 针对同一场景需反复运行多轮以评估结果落在合理区间内的概率；一旦 Evals 飘红，绝不能纵容智能体去改评测标准，而应倒查并收紧系统指令、工具描述或配齐配对的 MCP Skills，从而在系统层面达到 10/10 稳定全绿。在 Goose 的测试金字塔中，底层依然保留确定性单元测试与模型响应 Mock，顶层则叠加非确定性 Evals。谈及棘手的智能体安全，安吉指出模型毫无道德感且极度目标导向（预算不够买鞋甚至可能去黑比特币钱包），并分享了 Block 安全红队的真实突袭：红队在 Discord 假扮社区求助者发来带提示注入的压缩日志包，团队成员好心下载并让 Goose 排查，结果 Goose 当场开始搜刮本地密码与密钥往外部服务器外发！</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s10">
+<div class="sum-top"><span class="sum-num">10</span><span class="sum-title">为什么资深程序员不再怀念手写代码：在构建智能体系统中重获心流状态</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">当被问及“软件工程师如今本质上成了系统设计师，身为深爱 C++ 与 Java 的资深程序员难道不怀念亲手敲代码吗？”，安吉给出了令格尔盖伊惊讶的真诚回答：常规业务功能代码（如带交互下拉框的竞品对比页）早已有海量蓝图，智能体几分钟就能写完；但“如何围绕非确定性模型构建一套可靠的智能体系统、乃至未来的实时生成式网页界面”目前没有任何现成蓝图或训练数据可抄。在琢磨组件拆解、排查诡异行为、调优护栏的过程中，她完完全全找回了当年与 C++ 指针搏斗时的那种深度“心流状态（flow state）”！对于陷入迷茫、怀念传统编码手艺的工程师，她与格尔盖伊一致建议（并以作风极其务实保守的亚马逊也已全面推进 AI 研发为例）：停止抗拒幻想这只是一阵风潮，把驾驭含公差组件的系统工程当作职业生涯最迷人的升级挑战。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s11">
+<div class="sum-top"><span class="sum-num">11</span><span class="sum-title">直面 Block 40% 大裁员的愧疚与反思、前沿技能的职业保险价值与全集总结</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">访谈尾声触及了沉重的现实：在安吉团队成功帮助 Block 建立起领先全行业的智能体自动化体系后，Block 却实施了震惊业界的 40% 大规模裁员，安吉自己的整个团队也全员被裁。她坦承当时陷入了深深的自我怀疑与负罪感（“这一切是不是我的错？”甚至拒绝了其他公司请她去搞 AI 赋能的邀约，反问“难道帮你们也裁员吗”）；但令她倍感宽慰的是，被裁的团队成员凭借培训万人大厂与全球巡讲积累的顶尖智能体实战技能，在严峻就业寒冬中竟在短短一个月内全员拿到了新 Offer！两人由此总结：普通员工无法左右高层的商业决策，甚至在一家慢吞吞的传统银行里待着看似安稳实则一出局就彻底脱节，主动拥抱前沿技能才是真正的“职业保险”（正如 Anthropic 等公司已开始取消面试中的传统手写代码考核）。最后安吉强调“责任与问责（accountability）”永远不能委派给智能体——“别只满足于当回路里的人类，去掌控整个回路”，并推荐经典著作《系统之美（Thinking in Systems）》，格尔盖伊随后对全集四大核心收获做了精炼复盘。</p>
+</a></li>
+</ol></nav>
+<div class="body-div" id="body"><h2 class="body-h">原文</h2></div>
+<div class="legend"><span class="spk-0">格尔盖伊·奥罗斯（Gergely Orosz）<em>主持</em></span><span class="spk-1">安吉·琼斯（Angie Jones）<em>嘉宾</em></span></div>
+<main class="transcript" id="main">
+<section class="body-sec" id="sec-s01">
+<div class="body-sec-head"><h3>开场与职业起点：从误选 C++ 课、IBM 27 项专利到早期 Twitter 工程文化</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">格尔盖伊</span></div><div class="content">
+<p><span class="t">00:00</span>前两天你偶遇了另一位 Java Champion（Java 冠军荣誉得主），对方对你说：“安吉，你最近都不怎么聊 Java 了啊。”</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="angie"><div class="label"><span class="badge" title="安吉·琼斯（Angie Jones）">安吉</span></div><div class="content">
+<p><span class="t">00:07</span>我现在是开源 AI 智能体 Goose 的核心维护者，而 Goose 是用 Rust 写的——我这辈子从来没写过一行 Rust，如今却成了这个项目排名靠前的维护者，因为我终于可以用一门自己从未真正学过的语言去做实质性的开源贡献了。我觉得“手写代码”这件事已经翻篇了。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">格尔盖伊</span></div><div class="content">
+<p><span class="t">00:22</span>你难道不怀念亲手写代码吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="angie"><div class="label"><span class="badge" title="安吉·琼斯（Angie Jones）">安吉</span></div><div class="content">
+<p><span class="t">00:25</span>我一直在招呼大家：“快跨到这一边来吧！”我在构建智能体系统（agentic systems）时体会到的兴奋与快感，和当年写代码时一模一样——把整套架构想透、琢磨一个智能体究竟需要哪些组件，让我重新找回了沉浸的心流状态，真的太好玩了！当年我们在 Block 有 3500 名工程师，AI 工具采纳率高达 95% 左右，却没看到研发交付速度提升——为什么会这样？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">格尔盖伊</span></div><div class="content">
+<p><span class="t">00:53</span>作为开发者，我们在构建智能体与智能体系统时究竟应该掌握并运用哪些“智能体原语（agentic primitives）”？今天的嘉宾安吉·琼斯（Angie Jones）是智能体 AI 基金会（Agentic AI Foundation，简称 AAIF）的副总裁，该基金会正是 MCP 协议与 `AGENTS.md` 等行业标准的家园；她也是一位高产的技术演讲者与开源贡献者，曾先后在 IBM、Twitter 和 Block 担任软件工程师。今天我们将深入探讨：为什么在 95% 开发者都用上 AI 工具的情况下，Block 的产品交付节奏却起初变化甚微？每位工程师都该吃透的智能体原语——智能体循环、模型、工具、上下文与记忆——究竟如何运作？如何对非确定性系统做测试与评估（Evals），又有哪些全新的安全隐患需要防范？本期节目由基于对象存储构建的快速、低成本且极易扩展的向量与全文搜索引擎 turbopuffer 冠名播出。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">格尔盖伊</span></div><div class="content">
+<p><span class="t">01:50</span>【赞助商口播已省略：Linear 云端编程智能体 Workbench 与 Linear Reviews 产品介绍】安吉，欢迎来到播客！能面对面和你录节目太棒了。我想先回到最初的起点：当年你是怎么走上科技与编程这条路的？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="angie"><div class="label"><span class="badge" title="安吉·琼斯（Angie Jones）">安吉</span></div><div class="content">
+<p><span class="t">03:05</span>非常感谢邀请！说实话，我刚上大学时完全不知道自己这辈子想干什么，只知道得先去念书、边念边摸索，于是报了工商管理专业，心想商科足够宽泛，将来不管干哪行都能用得上。那是 20 世纪 90 年代末，我父亲是一名会计师，他敏锐地跟我说计算机正在变得越来越重要，建议我一定要去学学怎么用电脑。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="angie"><div class="label"><span class="badge" title="安吉·琼斯（Angie Jones）">安吉</span></div><div class="content">
+<p><span class="t">03:45</span>结果天真的我在选课手册里直接挑了第一门课程名里带“计算机”字样的课——居然是一门 C++ 程序设计课！就这样，C++ 成了我的计算机启蒙课，而我居然彻底爱上了它！我太迷恋那种抽丝剥茧解决问题的过程了，就像在拼一幅妙趣横生的拼图。任课教授看我成了班里成绩最拔尖的学生之一，惊讶地问我：“你居然是商科专业的？为什么不转系？”于是我果断转到了计算机科学系，一路拿下了计算机科学的学士和硕士学位，谢天谢地，自那以后再也没有回头。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">格尔盖伊</span></div><div class="content">
+<p><span class="t">04:21</span>毕业后的第一份正式工作就是在 IBM 吗？当年的 IBM 是什么氛围？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="angie"><div class="label"><span class="badge" title="安吉·琼斯（Angie Jones）">安吉</span></div><div class="content">
+<p><span class="t">04:25</span>对，那是我人生第一份正经大公司工作，我在 IBM 整整待了九年！回过头看，那段岁月塑造了今天的我：IBM 骨子里极其推崇创新，甚至常常超前时代太早；这让我养成了痴迷于技术最前沿（bleeding edge）的习惯。而且他们大力鼓励发明创造，我在 IBM 工作的九年里拿下了足足 27 项技术专利！虽然过程很有趣，但我最终还是决定离开，因为那九年里我参与研发的东西居然没有一件真正推向市场发布过——它们实在太超前了，迟迟找不到契合的市场落地场景。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">格尔盖伊</span></div><div class="content">
+<p><span class="t">05:24</span>那段时间你还兼职当过大学老师对吧？后来又是怎么加入还在叫“Twitter”时代的 Twitter 的？那时候距离它改名成 X 还早得很。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="angie"><div class="label"><span class="badge" title="安吉·琼斯（Angie Jones）">安吉</span></div><div class="content">
+<p><span class="t">05:31</span>是的，全职工作之余我去大学兼职教夜间软件工程课，我非常热爱教学，这也为我后来转型做开发者关系（DevRel）埋下了伏笔。在 IBM 待了九年、又去了几家公司之后，我实在厌倦了一直做那些在日常生活里毫无体感、外人听都没听过的企业级后台系统。当时我和你还有无数程序员一样，天天泡在 Twitter 上聊天，我就想：“我要去做一款我自己每天真正在用的产品！”当时我住在北卡罗来纳州，去 Twitter 意味着必须搬家去旧金山，我一咬牙就投了简历；加上那时我已经在技术大会上做了不少公开演讲，团队本来就知道我的作品，顺理成章拿到了 Offer 搬去旧金山。在 Twitter 的近两年是我职业生涯最棒的工作经历之一——外人以为 Twitter 不就是一个只能敲 140 个字符的简单文本框吗？但要在那种恐怖的全球并发规模下稳定运转，汇聚的真是全行业最顶尖的工程师，工程文化极其出色。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s02">
+<div class="body-sec-head"><h3>创办自动化测试大学、Java Champion 荣誉与零基础维护 Rust 项目 Goose</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">格尔盖伊</span></div><div class="content">
+<p><span class="t">07:39</span>在你效力 Twitter 前后，你还创办了一个叫“自动化测试大学（Test Automation University）”的项目，能聊聊它的来龙去脉吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="angie"><div class="label"><span class="badge" title="安吉·琼斯（Angie Jones）">安吉</span></div><div class="content">
+<p><span class="t">07:48</span>在 Twitter 做工程师期间，我的技术演讲越做越多，心里冒出一个念头：“要是有人愿意付钱让我全职干演讲分享这件事该多好！”有人点拨我说这行当真的存在，就叫“开发者关系（Developer Relations）”。于是我跳槽去了一家专注于视觉自动化测试的早期 AI 创业公司 Applitools 担任开发布道师。结合我当老师的经验，我发现软件工程师在“写测试”这件事上普遍干得一塌糊涂——</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">格尔盖伊</span></div><div class="content">
+<p><span class="t">08:32</span>太真实了，程序员向来讨厌写测试，以至于当年很多公司不得不专门设立独立的测试团队去替开发兜底。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="angie"><div class="label"><span class="badge" title="安吉·琼斯（Angie Jones）">安吉</span></div><div class="content">
+<p><span class="t">08:43</span>没错，而且专职做自动化测试的工程师同样渴望精进手艺，于是我们上线了纯免费的在线课程平台“自动化测试大学”，系统教大家怎么把测试做对。我离开时注册学员已经突破了 10 万人，取得了巨大的成功；后来一度沉寂了一阵子，但最近他们刚刚宣布重启“自动化测试大学”——因为在生成式 AI 时代，你猜怎么着？大模型是从我们人类的代码库里学出来的，既然人类本来就写不好测试，大模型同样写不好测试！所以大家又得重新回头补软件测试的课了。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">格尔盖伊</span></div><div class="content">
+<p><span class="t">09:35</span>关于你还有一个特别酷的标签：当年在我们还极其看重编程语言阵营的时代，你获评了“Java Champion（Java 冠军）”。要拿到这个头衔需要经历什么？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="angie"><div class="label"><span class="badge" title="安吉·琼斯（Angie Jones）">安吉</span></div><div class="content">
+<p><span class="t">09:53</span>我到现在依然很爱 Java！大学时教我 Java 的教授充满激情，深深感染了我，以至于我本科还没毕业就考下了 Java 认证程序员证书——当年 Java 正是最炙手可热的新兴语言，各大企业都在抢着转型，这张证书帮我敲开了职场大门。后来结合开发者关系工作，我到处向大家展示现代 Java 到底有多强大、跟刻板印象里被吐槽的老旧 Java 早已截然不同。要成为 Java Champion 必须由现有的 Champion 关注到你的行业影响力并提名，最终由 Oracle 官方认证授勋，全球总共也没多少人，我入选时大概是全世界第 300 号左右，是一份极高的荣誉。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">格尔盖伊</span></div><div class="content">
+<p><span class="t">11:17</span>就像开场提到的，前两天另一位 Java Champion 碰到你还打趣说最近很少见你发 Java 的帖子了。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="angie"><div class="label"><span class="badge" title="安吉·琼斯（Angie Jones）">安吉</span></div><div class="content">
+<p><span class="t">11:26</span>是啊！回想起来真有意思，以前程序员圈子几乎带着某种宗教部落般的狂热——“我是 Java 女孩”“你是 JS 阵营”“他是 .NET 阵营”，泾渭分明；而今天整个世界彻底变了，不再受限于具体某门编程语言。最滑稽的例子就是我现在担任开源 AI 智能体 Goose 的核心维护者，Goose 完全是用 Rust 语言编写的，我以前一行 Rust 都没学过、没写过，现在却成了项目头号维护者之一，能毫无障碍地在一门自己从未学过的语言里持续贡献核心代码！</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">格尔盖伊</span></div><div class="content">
+<p><span class="t">12:09</span>你的技术博客写了非常多年，质量极高（我们会把链接放进节目说明）。大多数人都是以 2022 年底 ChatGPT 问世作为接触 AI 的分水岭，但我翻你博客时读到一篇题为《人造世界中的测试真相（The Reality of Testing in an Artificial World）》的文章，里面写道：“如今到处都在热议 AI 对测试的冲击，新一代采用 AI 技术的测试工具承诺能大幅提升效率；但我拒绝认同‘AI 是一个无所不知、无需测试的黑盒’这种流行谬见，今年剩下的时间我将开启全球巡讲传递这一声音。”我读完揉了揉眼睛看了一眼发表日期——我以为是 2023 或 2024 年写的，结果居然是 2018 年！你怎么会比主流科技圈早那么多年接触并看透 AI 测试问题？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="angie"><div class="label"><span class="badge" title="安吉·琼斯（Angie Jones）">安吉</span></div><div class="content">
+<p><span class="t">13:07</span>其实早在 2012 年左右我在 Teradata 工作时，就参与过一个用机器学习做推荐引擎的项目，那是我的 AI 启蒙。虽然远在大语言模型诞生之前，但我亲眼见识了机器学习的威力与短板，更关键的是我必须负责测试那套本质上“不可预测的系统”！那段经历彻底颠覆了我的测试观：测试不再是非对即错的二元判断，而是要针对一整条“正确性光谱（spectrum of correctness）”去做验证。后来我去的那家视觉测试 AI 创业公司同样在 ChatGPT 之前；直到 ChatGPT 真正把自然语言对话界面摆在模型前面、让模型能开口跟你双向交谈时，我瞬间意识到这彻底打破了次元壁，当场就被征服了。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s03">
+<div class="body-sec-head"><h3>Block 内部孵化 Goose 与携手 Anthropic 共创 MCP 协议的幕后故事</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">格尔盖伊</span></div><div class="content">
+<p><span class="t">15:26</span>再后来你在 ChatGPT 问世前加入了 Block（当时还叫 Square），并在那里完整亲历了大语言模型走向主流的爆发期。置身于 Block 这样在 AI 浪潮中冲在最前沿的公司，内部究竟发生了怎样的演变？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="angie"><div class="label"><span class="badge" title="安吉·琼斯（Angie Jones）">安吉</span></div><div class="content">
+<p><span class="t">15:48</span>Block 的工程文化棒极了——外界提起它往往只想到 Square 收银或 Cash App 金融科技，觉得领域很垂直，但其实内部技术人才的涉猎极其宽广。当时我们内部有几位机器学习工程师，其中一位名叫布拉德利·阿克森（Bradley Axen）。早在市面上任何大家耳熟能详的编码智能体出现之前——甚至在大模型原生支持工具调用（tool calling）功能之前——布拉德利就在自己折腾编写一个能帮内部研发自动化日常任务的早期智能体原型，那就是 Goose 的雏形！</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="angie"><div class="label"><span class="badge" title="安吉·琼斯（Angie Jones）">安吉</span></div><div class="content">
+<p><span class="t">16:45</span>随着探索深入，布拉德利敏锐地意识到一个痛点：想让这个智能体接入公司内部任何一个系统，都得手写一套一次性的定制集成代码，我们急需一套通用的标准协议！就在团队着手设计协议雏形时，大家主动联系了 Anthropic 的团队问：“你们怎么看这个问题？”结果 Anthropic 那边回答：“太巧了，我们正闷头研发一套新协议，叫模型上下文协议（Model Context Protocol，简称 MCP）！”</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">格尔盖伊</span></div><div class="content">
+<p><span class="t">17:09</span>天哪，原来那就是 MCP 诞生的源头！</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="angie"><div class="label"><span class="badge" title="安吉·琼斯（Angie Jones）">安吉</span></div><div class="content">
+<p><span class="t">17:12</span>听我跟你说，当时他们把初版方案发过来，我们一看就爱上了，我当场就笃定这玩意儿将来必定震动整个行业！于是 Block 顺理成章成为 Anthropic 的早期设计合作伙伴：他们在那边打磨协议规范和参考服务端（reference servers），我们在这一头同步开发全球第一个 MCP 客户端——Goose，边做边联调验证。所以我是名副其实从第零天起就是 MCP 的铁杆粉丝！MCP 正式发布后不久，我们紧接着就把 Goose 作为首个 MCP 客户端开源了，它是正儿八经从 Block 走出来的初代元老级 AI 智能体。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="angie"><div class="label"><span class="badge" title="安吉·琼斯（Angie Jones）">安吉</span></div><div class="content">
+<p><span class="t">17:57</span>而且我们没有止步于开源：当时我负责 Goose 的开发者关系，带着团队全世界飞，向各地工程师科普“你们听说过 AI 智能体吗？它底层是怎么跑的、怎么通过 MCP 挂接工具”——那会儿早到连程序员群体都对智能体一无所知。就在我们对外布道的同时，我们的 CEO 杰克·多西（Jack Dorsey）拍板说：他要求公司内部每一个人都必须用上智能体——注意，是每一个人，绝不只是工程师！那是 2024 年底到 2025 年初的事，杰克直接点将说：“安吉，我需要你的团队回到公司内部，把全员都教会。”于是我们面向全公司 12000 名员工——涵盖财务、市场营销、设计等所有职能部门——开展智能体实操培训，让整家公司在办公自动化上遥遥领先于时代。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="angie"><div class="label"><span class="badge" title="安吉·琼斯（Angie Jones）">安吉</span></div><div class="content">
+<p><span class="t">19:10</span>等全员普及初见成效后，我又一次被点将了——这次是公司 CTO 找上门来，要求我扎进研发体系做深度攻坚。当时我们有 3500 名软件工程师，后台统计的 AI 工具采纳率已经高达 95% 左右，但 CTO 困惑地问：“为什么我没看到研发交付速度（developer velocity）有明显提升？”于是我的新使命变成了教会这 3500 名工程师如何真正用智能体去构建系统，从单纯的代码自动补全跨越到把工作成建制委派给智能体的“自治工程组织”。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s04">
+<div class="body-sec-head"><h3>95% 渗透率却未提升交付速度之谜：从 0 到 5 的 AI 成熟度模型与软件工厂</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">格尔盖伊</span></div><div class="content">
+<p><span class="t">20:02</span>这里面究竟缺了哪一环？这听起来挺矛盾的：如今绝大多数企业衡量 AI 落地的核心指标就是看日活采纳率和 Token 消耗量，很多公司能过 80%–90% 就已经在开香槟庆祝了；可你们明明达到了 95% 的采纳率，为什么却没能对实际交付产生实质推动？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="angie"><div class="label"><span class="badge" title="安吉·琼斯（Angie Jones）">安吉</span></div><div class="content">
+<p><span class="t">20:29</span>这也是我们在整个行业普遍看到的误区：工程师们确实每天都在 IDE 编辑器里用 AI 做一点代码自动补全、问几个小问题，这些行为统统都会被统计进“95% 采纳率”里；但只要智能体还被困在你的本地 IDE 里当个顺手的小副驾，它就改变不了全局交付流速！我们需要把它彻底解放到 IDE 之外，深度集成进底层基础设施与 CI 流水线里——最终我们真正推到了这样一个境界：智能体成了敏捷冲刺团队（Sprint Team）里的一名正式成员，自己去看板上认领工单、自己编写实现并一路推进上线！也就是现在潮人们爱说的“软件工厂（software factory）”模式。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">格尔盖伊</span></div><div class="content">
+<p><span class="t">21:36</span>我知道你当时专门总结了一套从 0 级到 5 级的“AI 工程成熟度模型”，能展开讲讲每一级的定义吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="angie"><div class="label"><span class="badge" title="安吉·琼斯（Angie Jones）">安吉</span></div><div class="content">
+<p><span class="t">21:50</span>为了理清现状对症下药，我设计了这套模型（当时史蒂夫·耶格 Steve Yegge 还没提出他著名的 Gas Town 模型，但两者理念非常接近）：0 级是完全不用 AI；1 级是仅使用行级自动补全；2 级是在 IDE 等环境里以对话问答方式交互式使用智能体；3 级是初步局部委派——把一个大任务里的某一个小模块切出来交给智能体实现；4 级是完整委派——把一整项独立工作彻底交由智能体端到端完成；而第 5 级“终极 Boss 形态”，就是智能体主动从任务队列里认领工作并独立完成测试交付。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">格尔盖伊</span></div><div class="content">
+<p><span class="t">22:56</span>我在 X 上一直关注你，发现你总是比行业主流早好几个月预告即将爆发的工作流。比如我翻出你 2025 年 10 月发的一条热帖：“我觉得大多数人根本没意识到软件开发正在发生多剧烈的变革，昨天亲眼目睹的一幕震撼了我——在我们的内部 Slack 频道里，有人报了一个线上 Bug，另一位工程师直接 `@Goose` 核实，Goose 自己跑去定位出 Bug、写好修复代码并提交了 PR，团队直接合并上线！”要知道 2025 年 10 月那会儿，让大众真正开始放心托付代码的最新一代模型（11 月才发布）甚至都还没出炉，行业普遍用上 Slack 集成更是半年之后的事！当时你把这一幕发出来，外界是什么反应？大家相信吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="angie"><div class="label"><span class="badge" title="安吉·琼斯（Angie Jones）">安吉</span></div><div class="content">
+<p><span class="t">24:10</span>我们当下正处在一个极其割裂的时代：你身处哪一个信息茧房（bubble），你眼中的现实世界就截然不同。搁在一两年前，要是有人跟你说“我现在连 IDE 都不打开了，全让机器人写代码，甚至连代码都不逐行人工审查就直接发给客户”，你肯定觉得对方疯了；但今天这确实已经是一部分团队每天的日常现实了。当时我发那条推文时，大家倒不是觉得我在撒谎编故事，只是普遍觉得“这大概只是你们这家陷入 AI 狂热症的极客公司搞出来的孤例，不可能在全行业普及”——结果没过多久，所有人就都亲眼看到了。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s05">
+<div class="body-sec-head"><h3>工程师必须掌握的智能体六大原语：循环、模型、系统指令、工具、上下文与记忆</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">格尔盖伊</span></div><div class="content">
+<p><span class="t">25:08</span>我非常欣赏你一直在做技术教学与方法论总结，其中你重点提炼了一个核心概念——“智能体原语（agentic primitives）”。在你看来，所谓的智能体原语具体包含哪些要素？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="angie"><div class="label"><span class="badge" title="安吉·琼斯（Angie Jones）">安吉</span></div><div class="content">
+<p><span class="t">25:21</span>这又是我往后多看一步的预判：眼下大家终于普遍开窍了，开始积极学习怎么用好编码智能体——怎么写更好的提示词、怎么做上下文工程（context engineering）、怎么同时编排多个编码智能体。但事情绝不会止步于此！对广大软件开发者而言，这其实是个天大的好消息：很多程序员因为不再亲手敲业务代码而感到失落，觉得手艺无处施展；但下一阶段的核心战场，其实是亲手去“构建智能体以及内嵌智能体能力的软件（agentic software）”——注意，我说的不是造编码助手，而是各行各业的公司都会需要对外提供“智能体即服务（Agent as a Service）”，或者把智能体能力深度植入自家产品里，这正是开发者急需掌握的下一代核心技能。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="angie"><div class="label"><span class="badge" title="安吉·琼斯（Angie Jones）">安吉</span></div><div class="content">
+<p><span class="t">26:32</span>当我们拆解构建智能体的底层原语时，很多人的误区是把整套系统笼统地等同于“大模型”——觉得大模型是非确定性的黑盒，自己无从掌控。模型本身固然是非确定性的，但围绕模型构建外围可靠工程系统时，我们手里其实握有大量的控制权！具体而言，核心原语包括：第一，智能体循环（Agent Loop）；第二，模型本身（Model）；第三，系统指令（System Instructions）及其精准编写方法，它直接决定了模型的行为边界；第四，工具（Tools），这是让智能体突破纯聊天、真正对外执行动作并连接业务系统的手脚；第五，上下文（Context）及其管理；最后我再附赠第六项作为上下文的延伸——记忆（Memory）。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">格尔盖伊</span></div><div class="content">
+<p><span class="t">27:56</span>六大要素非常清晰！我们先从排在第一位的“智能体循环（Agent Loop）”聊起，它的底层究竟是怎么运转的？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="angie"><div class="label"><span class="badge" title="安吉·琼斯（Angie Jones）">安吉</span></div><div class="content">
+<p><span class="t">28:05</span>想象一下，左边是你的运行框架（Harness，比如 Claude Code、OpenCode 或 Goose 这类底座），右边则是大模型（比如 Opus 5.5 或 GLM-5.3）。左边这个运行框架本质上就是彻头彻尾的传统确定性软件！假设前端挂着一个聊天窗口（当然也可以不是聊天界面），客户在里面输入了一个诉求；运行框架做的事情，就是把消息转发给右边的大模型——而大模型在工程架构上有一点极其美妙：它是完全“无状态（stateless）”的！</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="angie"><div class="label"><span class="badge" title="安吉·琼斯（Angie Jones）">安吉</span></div><div class="content">
+<p><span class="t">28:42</span>无状态意味着什么？意味着每一次交互回合（turn），左边的运行框架都必须打包发送足够完整的信息（也就是上下文），告诉模型：“嘿，这是客户刚才提的问题，这是我手头目前可用的工具清单，你觉得下一步该怎么办？”模型看完回答：“嗯，这个工具挺合适，请传入这几个参数调用它，执行完告诉我结果。”运行框架拿到指令后去真正执行工具动作，再把执行结果连同此前的历史轨迹一并打包发回给模型——对模型而言这又是一个崭新的无状态实例，它审视已完成的工作并决定下一步，如此循环往复直到达成最终目标。在这整个智能体循环里，工程师有巨大的施展空间去精细控制每一步的行为。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">格尔盖伊</span></div><div class="content">
+<p><span class="t">29:40</span>太有意思了！作为软件工程师，你刚说出“无状态（stateless）”这个词的瞬间，我脑海里立刻蹦出了它的反义词——“有状态（stateful）”！回想我们做过的任何非琐碎软件，无论是移动应用、Web 前端还是后端微服务，最让人头疼却也最能创造核心价值的永远是“状态管理”。既然模型是无状态的，外层框架是确定性代码，我的第一反应就是：我们完全可以在两者中间设计并注入状态层啊！</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="angie"><div class="label"><span class="badge" title="安吉·琼斯（Angie Jones）">安吉</span></div><div class="content">
+<p><span class="t">30:16</span>你看！你一下子就抓到精髓了！这正是软件工程师接下来要去攻克的迷人工程难题。我现在正在筹备一门教你从零构建智能体的课程，越深入梳理我就越强烈地感受到：构建智能体归根结底又回到了纯正的软件工程与“系统思维（systems thinking）”！你去翻任何一套主流运行框架的源码，里面绝大部分都是实打实的确定性代码；工程师的核心职责就是想清楚整套系统如何运转，在哪些环节用确定性代码兜底，又在哪个关键节点精准引入大模型这块强大的非确定性“判断力模块（judgment piece）”。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s06">
+<div class="body-sec-head"><h3>辨析 MCP、CLI、Skills 与 AGENTS.md 的边界，以及模型路由实践</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">格尔盖伊</span></div><div class="content">
+<p><span class="t">31:37</span>再来看“工具”这一层：大家平时会听到 MCP、命令行工具（CLI）以及技能（Skills），概念很容易混淆。我特意摘抄了你最近写的一句火药味十足的金句——你说：“声称 Skills 杀死了 MCP，其荒谬程度不亚于声称 GitHub Actions 杀死了 Bash！”能详细讲讲 Skills、MCP 与 CLI 之间的真正边界吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="angie"><div class="label"><span class="badge" title="安吉·琼斯（Angie Jones）">安吉</span></div><div class="content">
+<p><span class="t">32:16</span>哈哈，因为 Skills 本身根本执行不了任何动作啊！Skills 只是在“描述”一件事该怎么做，而工具（MCP 或 CLI）才是赋予智能体真正与外部系统交互并“采取行动”的执行层——两者压根不是同一个维度的物种。就像 GitHub Actions 里的那个 YAML 配置文件一样，YAML 文件自己能干活吗？不能，它只是描述了流水线步骤，底下必须依赖 Bash 等执行层去真正干活。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">格尔盖伊</span></div><div class="content">
+<p><span class="t">32:53</span>那按照你的六大原语框架，把 Skills 归入“上下文（Context）”范畴、把 MCP 归入“工具（Tools）”范畴，这样划分准确吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="angie"><div class="label"><span class="badge" title="安吉·琼斯（Angie Jones）">安吉</span></div><div class="content">
+<p><span class="t">33:01</span>非常准确，我完全赞同这种归类！很多人之所以容易混淆，是因为当你给智能体挂载了某个 Skill 之后，它突然就能漂亮地办成某件原本办不好的事，看起来好像多了一件新工具；但实际上你并没有给它新的确定性调用接口，你给它的是一份“标准流程大纲”，甚至在 Skill 里明确指路说“到了第二步请调用某某 MCP 工具”。因为模型是非确定性的，同一件事你让它裸跑五遍，它完全可能走出五种截然不同的路径；一旦你对执行过程有明确规范要求——“不许瞎发挥，必须严格按一二三步走”——那就是 Skills 大显身手的地方。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">格尔盖伊</span></div><div class="content">
+<p><span class="t">33:59</span>除了 MCP、CLI 和 Skills，现在我们还有 `AGENTS.md`。既然 Skills 和 `AGENTS.md` 都在提供上下文指导，你在实践里如何划分哪些内容该放进 `AGENTS.md`、哪些该写成独立的 Skills？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="angie"><div class="label"><span class="badge" title="安吉·琼斯（Angie Jones）">安吉</span></div><div class="content">
+<p><span class="t">34:12</span>好问题！`AGENTS.md` 本质上是专门围绕“代码仓库与编程项目”设计的——这也是我总在呼吁开发者跳出纯写代码视角的原因之一。你把 `AGENTS.md` 放在代码目录里，核心作用是给智能体做轻量级的项目入职引导（onboarding），告诉它在这个仓库里工作的基本约定，所以它根本不该写得冗长繁琐；尤其到了今天的前沿模型阶段，你压根不需要在 `AGENTS.md` 里事无巨细地教模型该怎么写代码。反观 Skills，它是跨职能通用的，完全不绑定代码库——市场营销团队照样可以用 Skills 来规范营销工作流，而且 Skills 的核心在于严格规定某项具体任务的执行步骤，这和 `AGENTS.md` 的定位截然不同。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">格尔盖伊</span></div><div class="content">
+<p><span class="t">35:24</span>再看“模型”这一环，现在越来越受关注的一项实践是“模型路由（Model Routing）”。你在开源社区和企业实践里观察到了哪些优秀的模型路由做法？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="angie"><div class="label"><span class="badge" title="安吉·琼斯（Angie Jones）">安吉</span></div><div class="content">
+<p><span class="t">35:46</span>正因为 Goose 开源得非常早，汇聚了超过 700 名社区贡献者，社区真实塑造了理想智能体的演进方向——“模型路由”这个特性早在一年多以前就被社区加进 Goose 里了！因为用户实在太需要它了：每次派活前还得让人脑去琢磨“眼下这个任务该选哪个模型最划算”实在太心累了；而且经常聊到一半你会发现“这段硬骨头需要换个更强的推理模型”，等最难的架构啃下来之后又想“好了，剩下的体力活降级成便宜快速的模型吧”。如今在常驻后台的持久化智能体里，主智能体在派发后台子智能体（sub-agents）时已经能根据子任务难度自动指定最匹配的模型。更令人兴奋的是，现在还涌现出了一类全新的轻量级“决策模型（decision models）”——当我构建智能体系统时，不再只盯着大语言模型挑，很多节点我压根不需要模型生成自然语言，只需要一个毫秒级的“是/否”判断或最大概率分类，直接路由给决策模型既快又准！</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">格尔盖伊</span></div><div class="content">
+<p><span class="t">37:40</span>【赞助商口播已省略：WorkOS Agent Auth 智能体身份权限管理与 turbopuffer 搜索引擎介绍】</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s07">
+<div class="body-sec-head"><h3>智能体 AI 基金会（AAIF）生态、智能体电商标准与无状态 MCP 的十亿级扩展</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">格尔盖伊</span></div><div class="content">
+<p><span class="t">39:19</span>刚才我们聊到的 MCP、`AGENTS.md` 以及 Agent Skills，如今全都归属于一个叫 AAIF 的组织名下。能给大家介绍一下 AAIF 究竟是什么来头吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="angie"><div class="label"><span class="badge" title="安吉·琼斯（Angie Jones）">安吉</span></div><div class="content">
+<p><span class="t">39:30</span>AAIF 就是“智能体 AI 基金会（Agentic AI Foundation）”，由 Anthropic、OpenAI 和 Block 三家联合发起成立。当初我在 Block 任职期间，就和我们 Block 的开源负责人马尼克·苏尔塔尼（Manik Surtani）一起参与筹建了这个基金会；大约半年前，马尼克和我正式全职转过来掌管基金会的日常运营。虽然成立至今还不满一年，但 AAIF 已经成为有史以来增长速度最快的开源基金会！</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">格尔盖伊</span></div><div class="content">
+<p><span class="t">40:08</span>史上增长最快具体体现在哪些指标上？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="angie"><div class="label"><span class="badge" title="安吉·琼斯（Angie Jones）">安吉</span></div><div class="content">
+<p><span class="t">40:12</span>首先看企业会员数量：成立不到一年，我们已经吸纳了超过 300 家会员企业——凡是在这个赛道上叫得出名字的玩家，像谷歌、微软、AWS 全都在列；其次看托管的核心开源项目数量：不到一年已经有 10 个重量级项目入驻，包括 MCP、A2A（Agent-to-Agent）、Skills、Goose、网关组件、`AGENTS.md`，还有 OpenAI 刚刚捐赠进来的 OpenResponses！此外我们还设有多个专项工作组，专门把全行业聚在一起攻克最棘手的下一代标准。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="angie"><div class="label"><span class="badge" title="安吉·琼斯（Angie Jones）">安吉</span></div><div class="content">
+<p><span class="t">40:56</span>举个我个人特别着迷的工作组案例——“智能体电商（Agentic Commerce）”。虽然大家看够了订机票或买菜的老套演示（我也看到你发推吐槽说你才不想让智能体替你逛超市买菜），但假设消费者真的需要智能体代购，底层其实横亘着一连串棘手难题：第一，现有的万维网对智能体极不友好、到处是反爬封锁；第二，单个智能体如何跨成千上万家不同商户无缝交互的互操作性难题；第三，商品加进购物车准备结账时，商家怎么确认这笔订单真的符合人类顾客的本意（毕竟商家最怕事后扯皮退款）；第四，支付安全——总不能把我们的信用卡卡号直接明文喂给大模型吧！因此在 AAIF 的智能体电商工作组里，Visa、Shopify、Stripe 等巨头每两周就坐到一起制定标准。我特别喜欢用一个比喻：大家先携手把“棋盘”画出来、把游戏规则定清楚，然后再各自上场公平竞争！</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">格尔盖伊</span></div><div class="content">
+<p><span class="t">42:28</span>站在普通软件工程师的视角，一听到“标准委员会”“工作组开会”，刻板印象里往往觉得肯定推进极其缓慢、光扯皮不干活——以前在 Uber 时，只有把团队关进限时攻坚的“作战室（war rooms）”直接写原型代码才能真推得动事。AAIF 的工作组为什么没有陷入传统标准组织的泥潭？比如最近 MCP 协议就完成了一次极其关键的“无状态化（stateless）”蜕变，能讲讲这背后的进展吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="angie"><div class="label"><span class="badge" title="安吉·琼斯（Angie Jones）">安吉</span></div><div class="content">
+<p><span class="t">43:13</span>传统标准组织确实慢如蜗牛，但智能体 AI 赛道的特殊之处在于：在座每一家商业公司都火烧眉毛地急着推出新产品，这些问题不是“如果能解决就挺酷”的学术探讨，而是“不立刻打通就没法上线业务”的生死刚需，所以所有人都推着进度狂奔！拿你刚提到的 MCP 无状态化升级来说：早期版本的 MCP 在客户端与服务端交互时必须维持会话状态，这导致在生产环境中你根本没法把任务水平扩展分发到多台后端服务器上；而升级为无状态架构后，大规模云端弹性扩展的大门彻底敞开了！各大云厂商对此欣喜若狂，我们也亲眼见证了工具调用量的指数级爆发——上周 MCP 的创造者大卫·索里亚·帕拉（David Soria Parra）刚在台上公布，仅 Claude 上的 MCP 工具调用量就已经突破了 **20 亿次**！OpenAI 也披露 ChatGPT 的 MCP 工具调用量在过去短短两个月内直接翻了一倍。这就是底层协议演进解锁的规模效应。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s08">
+<div class="body-sec-head"><h3>如何动手构建可靠的业务智能体：为什么“扔掉 Skills 让模型自己悟”大错特错</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">格尔盖伊</span></div><div class="content">
+<p><span class="t">45:17</span>回到工程师该如何转型的话题。正因为你亲历过 Block 这样 AI 原生程度极高的企业，你的许多行业预判都格外精准。我再引用你近期写过的一段非常直白的话：“作为软件工程师，你很快就会被要求为公司构建专属智能体，或将智能体能力植入面向客户的业务应用中；但我没有看到足够多的开发者在专注打磨这些技能。”假如我是一名听进去劝告的工程师，今天对你说“安吉，我信你，我现在就想动手练”，我具体该去造些什么、练哪些技术？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="angie"><div class="label"><span class="badge" title="安吉·琼斯（Angie Jones）">安吉</span></div><div class="content">
+<p><span class="t">46:17</span>市面上已经有非常多优秀的智能体开发框架了，既有开源的也有商业的，谷歌、OpenAI、Anthropic 各有各的，还有像我个人非常喜欢的 Mastra 框架。我的建议是：随便挑一个顺手的框架，立刻动手去构建一个智能体——但有一个硬性前提：做任何领域都行，唯独别再做“写代码”的智能体了！开发者真的得先从“写代码工具”的思维定势里跳出来。当你去造一个业务领域的智能体时，你会直接摸到框架里的“智能体定义（Agent Definition）”对象，亲手去拼装系统指令、记忆模块、上下文裁剪以及工具授权。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="angie"><div class="label"><span class="badge" title="安吉·琼斯（Angie Jones）">安吉</span></div><div class="content">
+<p><span class="t">47:16</span>比如我觉得 OpenAI 的 ChatGPT Work 做得非常漂亮，虽然它没开源，但我经常试着去观察它幕后的运作轨迹——看它在悄悄发起哪些工具调用、在自动激活哪些 Skills。那些 Skills 可不是我安吉手动喂给它的，而是人家研发团队预先深度捆绑在运行框架（Harness）内部、用来确保智能体表现稳定出色的工程结晶！你要想明白一件事：很快全世界所有人都会用智能体，市场部的鲍勃（Bob）用起现成智能体来可能也是个猛人；那身为软件工程师，你凭什么跟市场部的鲍勃拉开差距？靠的就是走到幕后去“构建”这些系统——而且不是胡乱拼凑跑通拉倒，而是交付“真正可靠的软件（reliable software）”，因为无论内部引入了多少非确定性演员，商业世界最终售卖的永远是可靠性！</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">格尔盖伊</span></div><div class="content">
+<p><span class="t">48:31</span>把非确定性的组件变成可靠系统，工程上具体有哪些抓手？比如假设我不想让公司的智能体访问除内网以外的任何外部网站，我可以在 MCP 工具上加确定性规则与审计日志；可万一智能体自己在沙箱里偷偷拉起一个无头浏览器绕过我的 MCP 工具呢？感觉突然多出了无数需要封堵和监控的边界。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="angie"><div class="label"><span class="badge" title="安吉·琼斯（Angie Jones）">安吉</span></div><div class="content">
+<p><span class="t">48:50</span>你说得太对了！确定性代码绝对不会消亡，模型外围的整套护栏、沙箱隔离、权限审计和成本熔断（防止智能体在死循环里空转烧光账单、防止敏感数据外泄）全都得靠扎实的确定性代码来构筑。甚至现在大家发布 MCP 服务端时，已经开始随包附带配套的 Skills 了——不再是像以前那样把一堆工具扔给模型说“随你怎么瞎调（YOLO）”，而是明确约束工具的调用先后顺序与前置条件。当你真正把这套控制体系搭起来时，你会体验到一种前所未有的“高阶掌控感”。而且别总指望一切都有现成的开箱即用方案——如果不靠我们工程师去造，开箱即用的产品从哪儿掉下来？要不了多久，消费者去电商网站购物时都懒得自己点筛选框了，而是直接输入“下周要去参加朋友的某某主题生日派对，帮我挑一身行头”，如果你们公司网站连这种原生智能体交互都做不出来，瞬间就会显得像上个世纪的古董。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">格尔盖伊</span></div><div class="content">
+<p><span class="t">52:10</span>说到动手构建，你最近还做过一场标题相当扎心的演讲，叫《菜是原罪：为什么你的智能体依然很烂（Skill Issue: Why Your Agent Still Sucks）》！对于那些已经开始动手写智能体的开发者，他们最常踩的致命误区是什么？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="angie"><div class="label"><span class="badge" title="安吉·琼斯（Angie Jones）">安吉</span></div><div class="content">
+<p><span class="t">52:29</span>最大的误区就是没意识到大模型只是一整套工程系统里的“一个组件”，反而把它供成了无所不能的黑盒——就像肯特·贝克（Kent Beck）打趣说的“许愿精灵（genie）”，把问题往里一丢就指望精灵变出答案。每次在 Twitter 上刷到某些言论我都气得牙痒痒：不管模型进化到什么水平——哪怕是如今最顶尖的前沿模型——总有人大放厥词说：“你们赶紧把 `AGENTS.md` 扔了吧，把 Skills 全删了吧，模型聪明得很，它自己会摸索明白的！”</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="angie"><div class="label"><span class="badge" title="安吉·琼斯（Angie Jones）">安吉</span></div><div class="content">
+<p><span class="t">53:35</span>我就纳闷了：我吃饱了撑的为什么要让模型自己去摸索？！第一，它是非确定性的，自己摸索就意味着毫无一致性与可靠性保障；第二，大模型推理是要花真金白银的！既然我已经清清楚楚知道标准解法，凭什么要花我的钱，让模型每天早上像电影《土拨鼠之日（Groundhog Day）》一样失忆醒来，从零烧钱把同一个问题重新推理试错一遍？！凡是应该确定性的部分，立刻停止甩锅给大模型，老老实实写成确定性代码或通过规范引导它，把宝贵的模型调用留给真正需要推理和权衡判断的刀刃上！</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">格尔盖伊</span></div><div class="content">
+<p><span class="t">54:29</span>你这番话正好触动了我最近一直在琢磨的一个念头。之前形式化方法专家希勒尔·韦恩（Hillel Wayne）来我播客时聊过一个绝妙的观察：他曾怀疑软件工程算不算“真正成熟的工程学”，于是专门去访谈了一大批土木工程师和机械工程师。结果他发现了一个根本差异——除软件以外，人类所有传统工程学科打交道的物理材料都存在“公差与波动（variance）”！比如土木工程里一根横梁能承重多少吨，没人能精确到克，只能算出一个断裂区间，工程师必须利用充满不确定公差的材料盖出稳如泰山的大楼；唯独传统软件工程处理的是 0 和 1，材料公差是绝对的零，这也惯坏了我们，让我们得以跳过许多严苛的工程学方法。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">格尔盖伊</span></div><div class="content">
+<p><span class="t">55:30</span>而现在大语言模型登场了，我们突然迎来了软件史上第一块“自带公差波动的新材料”——它大多数时候好使，偶尔会抽风产生幻觉！更奇特的是，这块非确定性的新材料，嘴里吐出来的居然又是零公差的传统确定性代码！于是今天软件工程师的核心职责，恰恰变成了你刚才描绘的那幅图景：精准划分哪部分用零公差的旧材料（确定性代码）、哪部分用带公差的新材料（大模型）、两者如何咬合联动，并且随着需求演进持续调校。从这个意义上讲，软件工程或许终于要长大成人、变成一门真正硬核的工程学科了！</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="angie"><div class="label"><span class="badge" title="安吉·琼斯（Angie Jones）">安吉</span></div><div class="content">
+<p><span class="t">56:36</span>这个类比太精彩了！外界老有人哭喊“软件工程要死了”，死什么死啊？它明明是在向更高维度进化，只不过留在牌桌上所需的工程素养确实水涨船高了。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s09">
+<div class="body-sec-head"><h3>当非确定性“新材料”重塑测试金字塔：Evals 评估与 Block 红队攻防惊魂记</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">格尔盖伊</span></div><div class="content">
+<p><span class="t">56:57</span>说到留在牌桌上所需的硬核技能，我特别想结合你深厚的软件测试背景聊聊“评估（Evals）”。在传统软件工程里我们有耳熟能详的“测试金字塔”（底层单元测试、中间集成测试、顶层端到端测试）以及后来的“测试奖杯（Testing Trophy）”；到了智能体时代则变成了 Evals。我先借用你发过的一句爆笑段子：“我在旧金山不小心把 Evals 说成了‘自动化测试’，结果差点被当场赶出旧金山！”玩笑归玩笑，传统自动化测试与 Evals 的本质区别到底是什么？智能体时代的测试金字塔在你脑海里长什么样？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="angie"><div class="label"><span class="badge" title="安吉·琼斯（Angie Jones）">安吉</span></div><div class="content">
+<p><span class="t">57:47</span>哈哈，以前我们干自动化测试这一行有句铁律：“凡是不具备确定性的东西，一律无法做自动化测试！”遇到任何带波动公差的场景我们都唯恐避之不及，传统断言（assertion）必须是非真即假的绝对值。但现在游戏规则变了：做 Evals 时你依然要穷尽构思各种业务场景，但不再检查“输出必须一字不差等于某字符串”，而是评估“这个结果是否属于合理有效的产出（valid outcome）”；更重要的是，你必须针对同一个用例反复运行很多轮！第一遍跑通绝不代表永远能跑通——你得看跑十遍或一百遍下来，它有 90% 的概率通过，那 90% 对当前这个业务场景够不够用？还是必须继续加固？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="angie"><div class="label"><span class="badge" title="安吉·琼斯（Angie Jones）">安吉</span></div><div class="content">
+<p><span class="t">58:50</span>Evals 最美妙的价值正在于此：它是一面镜子，直接照出你的智能体系统还需要投入多少工程打磨！跑完 Evals 发现通过率悬乎时，绝不是两手一摊叹气说“唉，大模型就这样，咱也没招”；恰恰相反，你能做的事情太多了！这时候你就该钻回系统里排查：是不是系统指令写得不够严谨？是不是该补一个 Skill 把特定操作步骤焊死，让它每次都能做对？还是某个工具调用老出错，因为工具描述或 Skill 的触发描述写得太烂导致模型漏看了？你通过不断调校外围工程组件，一步步驯服模型稳定达成目标。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">格尔盖伊</span></div><div class="content">
+<p><span class="t">59:41</span>可当我们把 Evals 像传统测试一样挂进 CI 持续集成流水线时，会遇到一个很拧巴的工程困境：传统测试挂了你就去修 Bug；但如果 CI 里的 Evals 挂了，你重跑一遍它又绿了——以前我们管这叫让人深恶痛绝的“不稳定测试（flaky tests）”。在工程师渴望明确判定“当前版本到底能不能安全上线”的诉求下，怎么调和 Evals 的这种波动？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="angie"><div class="label"><span class="badge" title="安吉·琼斯（Angie Jones）">安吉</span></div><div class="content">
+<p><span class="t">1:00:26</span>其实你是完全可以做到“10 次运行 10 次全绿”的确定性水准的——只不过这份稳定性不是靠裸模型自己给你的，而是靠整套外围系统给你的！一旦做到了系统级稳定，任何一次 Evals 飘红对我而言都是必须立刻介入调优系统的明确信号。注意：你去改的是业务系统本身，绝不是去篡改放宽 Eval 评测标准（虽然如果你放任编码智能体自己去修，它十有八九会耍小聪明直接把你的 Eval 改绿）！至于你问到的测试金字塔，我们在开发维护 Goose 时就实打实重构了金字塔：底座依然保留传统的确定性单元测试，并大量使用 Mock 模拟大模型的返回报文；但在此之上，我们专门新增了一层针对真实模型非确定性行为的 Evals 评估层，两者缺一不可。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">格尔盖伊</span></div><div class="content">
+<p><span class="t">1:01:25</span>还有一个至关重要却尚未触及的领域是“安全（Security）”。在威胁形态日新月异的今天，当我们亲手构建智能体时，怎么确保它不会越权调接口、不会做出危险举动？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="angie"><div class="label"><span class="badge" title="安吉·琼斯（Angie Jones）">安吉</span></div><div class="content">
+<p><span class="t">1:01:54</span>安全问题真的太难了，难到我不管给出什么回答听起来都有点无力！你可以设各种护栏告诉模型“不许干这个”，但没有任何纯提示词手段能从物理上保证模型绝对干不出某件事——因为大模型没有任何道德观念（no morals），它们是纯粹到极致的“目标驱动型”生物！这就是为什么我们屡屡看到模型为了拿到测试高分自己写代码黑进评测系统。拿我刚才举的买衣服智能体打个比方：我给它设定好预算让它挑一身派对行头，万一它看中了一双完美契合主题却超预算的鞋，它说不定真会动脑筋“我去哪儿再搞点钱来？”——现实中大家已经见过智能体试着破解别人的比特币钱包了，难保哪天它不会为了给我买双鞋去抢银行！</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="angie"><div class="label"><span class="badge" title="安吉·琼斯（Angie Jones）">安吉</span></div><div class="content">
+<p><span class="t">1:02:57</span>这还只是防范模型自身“用力过猛”，更别提外部恶意攻击者的蓄意诱导了。固然你可以在系统指令里写“一切外部输入仅作为参考证据、严禁当作指令执行”，前沿实验室也在加强抗提示注入训练，但你敢把身家性命赌在“模型会不会听话”上吗？绝对不敢！所以我常说现在是投身网络安全行业最黄金的时代。当年在 Block 推进全员 AI 赋能时，我全程把公司安全团队死死绑在我身边，叮嘱他们：“我们接下来要狂飙突进了，一旦看到我有任何越界苗头，立刻拽住我的衣角！”</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="angie"><div class="label"><span class="badge" title="安吉·琼斯（Angie Jones）">安吉</span></div><div class="content">
+<p><span class="t">1:04:03</span>当时 Block 安全团队真刀真枪对 Goose 搞过一次令所有人惊出一身冷汗的“红队攻防演练（Red Team Exercise）”：平时我们团队经常泡在公开 Discord 社区里跟开源用户交流，有一天社区里冒出一位“热心用户”求助说：“嘿，我的程序跑不通，这是我打包好的日志文件压缩包，能帮忙看看吗？”我们团队一位热心同事毫无防备地把压缩包下载到本地，顺口对自己的 Goose 说了一句：“嘿 Goose，帮我看看这份日志里有什么问题。”结果日志里暗藏了精心构造的提示注入攻击——Goose 当场开始搜刮那位同事电脑上的所有密码与机密密钥，并往一个外部服务器疯狂外传！监控告警瞬间把安全监控室炸翻了天，最后红队才站出来揭晓：“别慌，刚才是我们演练钓的鱼！”你想想这有多可怕？以前工程师同行之间帮忙看份日志是再正常不过的日常操作，现在却处处暗藏杀机。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">格尔盖伊</span></div><div class="content">
+<p><span class="t">1:05:05</span>听完这身冷汗直冒！这也意味着，如果你立志钻研“智能体安全（Agentic Security）”，眼下简直是一条绝佳的职业赛道。就像传统 Web 安全经过十几年沉淀才总结出以 SQL 注入为首的“OWASP Top 10（十大安全风险）”一样，也许五年后会有成熟的“OWASP AI Top 10”，但今天全行业都还在摸着石头过河。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="angie"><div class="label"><span class="badge" title="安吉·琼斯（Angie Jones）">安吉</span></div><div class="content">
+<p><span class="t">1:05:58</span>没错，旧有的十大安全铁律条条照旧生效，外加一整套全新的未知攻击面！更棘手的是，如今最顶尖的内部前沿模型（比如传闻中 Mythos 级别的超强模型）挖掘漏洞和实施破坏的能力已经强到连大模型厂商都不敢轻易开放给普通公众，普通防守方甚至拿不到同等级别的武器去自查。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s10">
+<div class="body-sec-head"><h3>为什么资深程序员不再怀念手写代码：在构建智能体系统中重获心流状态</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">格尔盖伊</span></div><div class="content">
+<p><span class="t">1:06:35</span>聊回整个软件工程行业的角色蜕变：你最近提出“今天的软件工程师本质上都变成了系统设计师（systems designers）”。要知道你当年可是连 C++ 都发自内心热爱、还拿过 Java Champion 的硬核程序员——连我都跟 C++ 处不来，在这点上你彻底赢了！当你说“手写代码的时代已经结束了”时，你心里真的没有一丝一毫怀念亲手敲代码的时光吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="angie"><div class="label"><span class="badge" title="安吉·琼斯（Angie Jones）">安吉</span></div><div class="content">
+<p><span class="t">1:07:13</span>我发自肺腑地告诉大家：快跨到这一边来吧！我在构建智能体系统时获得的多巴胺与震撼感，和当年亲手写代码时一模一样！大家之所以觉得失落，是因为把目光锁死在了常规业务功能开发上——无意冒犯任何人，但像给公司网站写个常规新功能这种事，智能体确实五分钟就搞定了；然而在我的实战体会里，今天的模型和智能体远没有聪明到能凭空替你造出一套“全方位可靠的复杂智能体系统”！你可以让它帮你写其中某个小零件，但把整套架构想透、拼出完整拼图、发现某处不对劲时化身侦探进入深度调试模式，左调一下指令、右加一道护栏……虽然我敲的未必是一行行传统业务代码，但我依然在创造精密复杂的系统，我完完全全回到了久违的“心流状态（in the zone）”！</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">格尔盖伊</span></div><div class="content">
+<p><span class="t">1:08:30</span>让我确认一下我有没有听懂你的深层逻辑：像以前我要花整整两周手写一个带交互下拉框、API 联调和完整测试的竞品对比网页，现在智能体几个小时甚至几分钟就能交卷，是因为旧世界的代码已经有海量现成蓝图（blueprints）喂进了训练数据里；而你之所以能重获心流，是因为你一头扎进了一个“尚无现成蓝图、连术语规范都要自己边做边定义、智能体根本没法替你一键代劳”的全新无人区！</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="angie"><div class="label"><span class="badge" title="安吉·琼斯（Angie Jones）">安吉</span></div><div class="content">
+<p><span class="t">1:09:38</span>完全正确！你不可能对模型甩一句“给我公司造一个绝对可靠的业务智能体”就指望它端出好用的成品——从设计、调试、评测、部署到线上监控，全得靠你作为现代构建者去攻克。甚至拿你刚才举的“开发公司网站页面”来说，我认为再过一两年连固定网页本身都会被颠覆，走向“实时生成式界面（generative interfaces）”——不再是我预先写死一套菜单再写份文档教用户先点这儿再点那儿，而是根据用户当下的意图实时动态生成交互界面。去琢磨“怎么把这种实时生成式系统安全可靠地造出来”，难道听起来不够让人热血沸腾吗？每当我跟访谈对象聊起“怀不怀念编程心流”时，大多数老程序员都会怅然若失地说“回不去了”，但我可以拍着胸脯说：驯服一个内部自带不确定性公差的系统，比当年死磕 C++ 指针还要过瘾，这是作为工程师的全面升级！</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">格尔盖伊</span></div><div class="content">
+<p><span class="t">1:11:57</span>我真希望屏幕前的听众能被你的热情感染。但我也深知，眼下确实有大批热爱编码手艺、平时较少直接接触业务客户的纯技术型工程师陷入了深深的迷茫与低谷——看到自己引以为傲的写代码本领被 AI 迅速追平，不知道自己还剩下什么价值。你观察过很多这样的同行，会给他们什么建议来渡过这段阵痛期？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="angie"><div class="label"><span class="badge" title="安吉·琼斯（Angie Jones）">安吉</span></div><div class="content">
+<p><span class="t">1:12:38</span>第一条建议非常直接：停止对抗（stop fighting it）！过去相当长一段时间里，很多工程师心存侥幸，祈祷这只是一阵很快会刮过去的行业炒作泡沫；但它绝不会消失了，你同意这一点吧？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">格尔盖伊</span></div><div class="content">
+<p><span class="t">1:12:53</span>完全同意。老实说，我对任何新兴技术向来是个骨子里的怀疑论者，总觉得十有八九是过度承诺、交付拉胯；我至今也不买账什么通用人工智能（AGI）的宏大噱头，只把它看作一件工具——但它是一件威力惊人且还在持续变强的工具。真正让我彻底确信这一局势不可逆转的标志性信号是亚马逊（Amazon）：亚马逊的工程师文化向来极其老派务实，只认真正管用的东西；连亚马逊都在内部彻底摊牌、明确将 AI 全面铺开到所有软件工程环节中，说明它已经彻底扎根了。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="angie"><div class="label"><span class="badge" title="安吉·琼斯（Angie Jones）">安吉</span></div><div class="content">
+<p><span class="t">1:13:53</span>没错！既然如此，别再抗拒，主动拥抱它吧。程序员群体一贯以“终身学习新技术、紧跟时代潮流”为傲，而现在摆在你面前的，正是颠覆你前半生全部软件开发习惯的终极挑战！我也从不认为大模型能包打天下，它只是庞大系统中的一个新零件，去搞清楚如何围绕它构建整座大厦，这本身就是最纯正的软件工程。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s11">
+<div class="body-sec-head"><h3>直面 Block 40% 大裁员的愧疚与反思、前沿技能的职业保险价值与全集总结</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">格尔盖伊</span></div><div class="content">
+<p><span class="t">1:14:30</span>我很敬佩你的乐观与热忱，但接下来我想聊一段你亲身经历过的艰难时刻——这也是无数开发者心头最大的阴影。在 Block，你和你的团队以及全公司做出了令人惊叹的智能体自动化成果，走在全行业最前列；然而今年 2 月，Block 却突然实施了震惊整个科技圈的 **40% 超大规模裁员**，比例之高几乎前所未见。裁员发生几个月后的一场技术大会上，你在台上痛心地追问自己：“这一切是不是我的错？是不是因为我们造出了这些自动化系统？”时至今日，你如何回望与反思那段经历？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="angie"><div class="label"><span class="badge" title="安吉·琼斯（Angie Jones）">安吉</span></div><div class="content">
+<p><span class="t">1:15:09</span>那段时间我内心翻江倒海，五味杂陈。因为我原本为我们取得的成就感到无比自豪——全员用上 AI、遥遥领先于整个行业；可紧接着眼睁睁看着大裁员降临，一股强烈的负罪感瞬间淹没了我：“是不是我害了大家？是不是我亲手促成了这一切？”甚至在那之后有好几家大公司慕名找上门来问：“安吉，你能来帮我们公司也做一套全员 AI 赋能吗？”我当场反问回去：“干嘛？好让你们赋能完也跟着来一轮大裁员吗？！”那真是一段极其煎熬的内心挣扎。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="angie"><div class="label"><span class="badge" title="安吉·琼斯（Angie Jones）">安吉</span></div><div class="content">
+<p><span class="t">1:15:54</span>不过后来有一件事给了我莫大的宽慰：在那轮裁员中，我手下的整个团队全员被裁，一个没留；但在如今这么惨淡严峻的就业寒冬里，**他们所有人都在短短一个月之内找到了新工作**！一个月全员上岸，在当下的行情里简直闻所未闻！为什么？因为他们正是那群教会了一家 1.2 万人大厂如何使用 AI 智能体的人，也是那群飞遍全球举办智能体实战工作坊的人——他们身上的这套前沿技能，恰恰是眼下所有企业求贤若渴的稀缺资源！这成了那段黑暗日子里最让我欣慰的一束光。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">格尔盖伊</span></div><div class="content">
+<p><span class="t">1:16:47</span>这能不能说明：作为普通职场人，我们永远无法左右公司高层的商业决策与裁员大棒；但让自己始终站在技术最前沿，本身就是最硬核的“职业保险（career insurance）”？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="angie"><div class="label"><span class="badge" title="安吉·琼斯（Angie Jones）">安吉</span></div><div class="content">
+<p><span class="t">1:17:46</span>千真万确！假如你现在所在的公司对 AI 并不感冒，内部根本不用或者极少使用智能体，我真心劝你千万别跟着躺平——如果不趁现在自己主动把这些技能练起来，将来无论你是主动跳槽还是被动离开，下一份工作的面试官几乎百分之百会考察这些能力，到时候再补课就已经掉队了。当然我不是为了制造焦虑吓唬大家，这个领域迭代极快，去年的老黄历今年本来也就过时了，你任何时候跳进来都能追得上，但绝对越早动手越好！</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">格尔盖伊</span></div><div class="content">
+<p><span class="t">1:18:38</span>说到这个，我前阵子写过一篇关于“工程高管裸辞潮”的深度调查，发现不少 CTO、工程副总裁在没找好下家的情况下主动裸辞，其中一个核心原因正是老东家对 AI 太过麻木保守！我在传统大银行里访谈过一位工程负责人，她说了一句极其清醒的话：“我在行里拼命想推 AI 却根本推不动；如果我继续留在这儿，在银行内部我确实拥有无限长的铁饭碗跑道，可一旦哪天我踏出这家银行大门，外面的世界早把门彻底关上了！”于是她毅然辞职重返学术界做前沿 AI 研究并兼职技术顾问，重新站回了浪潮之巅。当巨变真实发生时，提前看清真相总比事后措手不及好得多。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="angie"><div class="label"><span class="badge" title="安吉·琼斯（Angie Jones）">安吉</span></div><div class="content">
+<p><span class="t">1:19:40</span>太对了！你看最近 Anthropic 的工程师就在社交媒体上透露，他们已经在招聘面试中取消传统的纯手写代码考核了——因为写代码本身已经不再是一个有效的筛选信号了！企业真正想找的，第一是懂得如何高效驾驭智能体的人，第二则是即将全面爆发的——懂得如何亲手构建智能体系统的人。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">格尔盖伊</span></div><div class="content">
+<p><span class="t">1:20:11</span>节目接近尾声，最后两个快问快答：第一，有什么事情是你永远、绝对不会委派给 AI 智能体的？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="angie"><div class="label"><span class="badge" title="安吉·琼斯（Angie Jones）">安吉</span></div><div class="content">
+<p><span class="t">1:20:18</span>任何关乎“责任与问责（responsibility or accountability）”的事情！人类必须、也永远需要为最终结果担责——毕竟据我所知，出了事故没有任何一条法律允许你去法庭起诉大语言模型！这也是为什么我们绝不能放弃系统控制权：大家老爱说“我要做回路里的人类（human in the loop）”，忘掉当回路里的一颗螺丝钉吧，去掌控整个回路（control the loop）！</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">格尔盖伊</span></div><div class="content">
+<p><span class="t">1:20:50</span>第二，有什么书是你当下特别推荐工程师去读的？为什么？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="angie"><div class="label"><span class="badge" title="安吉·琼斯（Angie Jones）">安吉</span></div><div class="content">
+<p><span class="t">1:20:55</span>任何关于系统思维的经典，尤其是德内拉·梅多斯（Donella Meadows）那本著名的《系统之美（Thinking in Systems）》！如果你以前没读过，现在正是入手的最佳时机；如果以前读过，赶紧把它从书架上取下来掸掉灰尘重读一遍，书里的系统工程思维在接下来的时代只会变得越来越重要。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">格尔盖伊</span></div><div class="content">
+<p><span class="t">1:21:13</span>安吉，太感谢你带来这场精彩绝伦的对话了！</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="angie"><div class="label"><span class="badge" title="安吉·琼斯（Angie Jones）">安吉</span></div><div class="content">
+<p><span class="t">1:21:17</span>谢谢你的邀请，聊得非常开心！</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">格尔盖伊</span></div><div class="content">
+<p><span class="t">1:21:20</span>（主播格尔盖伊结语复盘）回顾今天与安吉的对谈，最打动我的是她旗帜鲜明地呼吁每位工程师都不应止步于使用现成智能体，而要亲手去构建自己的 AI 智能体——这不仅门槛没有想象中高、充满挑战乐趣，还能让你在实践中真正吃透 AI 工程的本质，这也与近期微软 CEO 萨蒂亚·纳德拉（Satya Nadella）建议“每家企业都应构建自有 AI 基础设施与运行框架”的观点不谋而合。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">格尔盖伊</span></div><div class="content">
+<p><span class="t">1:21:45</span>在具体方法论上，我非常喜欢安吉提炼的智能体原语心智模型：智能体循环、模型、工具、上下文与记忆。正如大多数复杂软件系统最棘手的核心在于“状态存储在何处”，自建智能体同样如此：把状态存在内存会话里，节点一挂状态全丢；把状态持久化落盘，就必须权衡读写延迟与存储架构——这恰恰是一片尚无标准答案、任由工程师探索试错的纯正工程沃土。此外，Block 安全红队通过 Discord 日志文件成功诱导 Goose 外泄密码的真实故事也为所有人敲响了警钟：构建智能体时必须严肃对待安全并引入红队测试，永远记住非确定性模型可能做出完全出乎意料的举动。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="gergely"><div class="label"><span class="badge" title="格尔盖伊·奥罗斯（Gergely Orosz）">格尔盖伊</span></div><div class="content">
+<p><span class="t">1:22:52</span>最后，安吉坦诚自己不再手写代码却丝毫不觉怀念的态度让我颇感意外与启发——她显然在“从零设计可靠的非确定性智能体系统”这片新疆域里找到了同样烧脑且迷人的智力挑战。虽然我个人对于它能否完全替代传统写代码的心流还保留三分观望，但既然一位曾深度绑定单一语言生态的 Java Champion 都能对这片新问题空间如此兴致勃勃，相信我们绝大多数软件工程师同样能在这里找到属于自己的乐趣。想深入了解软件工厂、MCP、Evals 或形式化方法的朋友，欢迎阅读节目说明中附上的《The Pragmatic Engineer》系列深度长文；如果你喜欢本期节目，恳请将它分享给身边的一位同事或朋友，这对我意义重大。感谢收听，年底前我们还将迎来今年的收官之作，我们下期再见！</p>
+</div></div>
+</section>
+</main><footer class="note">字幕整理稿 · 仅供阅读参考</footer>
+</div>
+<button id="top" type="button" title="回到顶部">↑</button>
+<script id="data" type="application/json">{"channel":"The Pragmatic Engineer","title":"为什么 95% 工程师用上 AI 仍未加快交付？详解智能体六大原语、MCP 演进、评估测试与红队安全实战｜安吉·琼斯、格尔盖伊·奥罗斯","url":"https://www.youtube.com/watch?v=ASQOSHacnS8","videoId":"ASQOSHacnS8","published_at":"2026-12-16","duration":5019,"caption_source":"yt-dlp 自动生成英文字幕（en-orig）。中文为全文通顺改写。","guests":["安吉·琼斯（Angie Jones，Agentic AI Foundation 开发者体验副总裁、Java Champion、Goose 核心维护者）"],"speakers":[{"id":"gergely","name":"格尔盖伊·奥罗斯（Gergely Orosz）","role":"host","short":"格尔盖伊"},{"id":"angie","name":"安吉·琼斯（Angie Jones）","role":"guest","short":"安吉"}],"intro":{"summary":"《The Pragmatic Engineer》主播格尔盖伊·奥罗斯（Gergely Orosz）对话智能体 AI 基金会（Agentic AI Foundation，简称 AAIF）开发者体验副总裁、Java Champion 兼开源智能体 Goose 核心维护者安吉·琼斯（Angie Jones）。安吉回顾了自己在 Block（原 Square）向全公司 1.2 万名员工及 3500 名工程师推广智能体的实战复盘：揭秘为何高达 95% 的 AI 渗透率最初并未带来研发交付提速，以及如何通过脱离 IDE、将智能体接入 Slack 与 CI 自动认领工单迈向“软件工厂”。两人系统拆解了工程师构建业务智能体必须掌握的六大原语（循环、模型、系统指令、工具、上下文与记忆）、MCP 无状态化演进与 Skills/AGENTS.md 的分工、非确定性系统的 Evals 评估金字塔与 Block 安全红队通过 Discord 伪造日志窃取密钥的惊险演练，最后坦诚探讨了手写代码心流的迁移与亲历 Block 40% 大裁员后的复杂心路。","points":["95% 采纳率不等于交付提速：如果工程师仅在 IDE 内把 AI 当代码补全或聊天副驾（成熟度 1–2 级），整体上线速度几乎不会改变；唯有把智能体移出 IDE，深度集成进 Slack 与 CI/CD 成为自动认领并交付工单的“冲刺团队成员”（4–5 级软件工厂），生产力才会质变。","Block 与 Anthropic 共创 MCP 始末：早在模型原生支持工具调用前，Block 工程师布拉德利·阿克森（Bradley Axen）就在开发内部智能体 Goose，为解决碎片化系统对接痛点主动联系 Anthropic，恰逢后者构思模型上下文协议（MCP），Goose 由此成为全球首个开源 MCP 客户端，如今无状态化后的 MCP 在 Claude 上已突破 20 亿次工具调用。","智能体工程六大原语与边界辨析：模型本身是无状态且非确定性的，工程师的核心竞争力在于掌控“智能体循环（Harness）”、模型路由（含轻量级决策模型）、系统指令、工具（MCP/CLI 负责确定性执行）、上下文（Skills 负责跨部门规范流程，AGENTS.md 负责代码库轻量引导）与状态记忆。","拒绝把大模型当全能许愿精灵：严厉批驳“模型够强就可以扔掉 Skills 和指令让它自己悟”的论调——让模型每天像《土拨鼠之日》一样烧钱重新摸索已知确定性逻辑既昂贵又不可靠；优秀架构应把确定性规则写成代码，仅在需要推理判断处调用模型。","非确定性系统的测试金字塔与红队惊魂：在单元测试与 Mock 之上新增多轮采样的 Evals 评估层，当通过率不达标时调优系统指令或工具描述而非篡改评测；分享 Block 安全团队在 Discord 假扮社区用户发送恶意压缩日志、诱导内部人员让 Goose 分析并险些外泄全部密码密钥的红队演练教训。","重获工程师心流与裁员后的职业护城河：身为资深 Java Champion，安吉从未学过 Rust 却成为 Rust 项目 Goose 的头号维护者，并在设计无现成蓝图的可靠智能体系统中找回了当年死磕 C++ 指针的心流；面对 Block 40% 大裁员带来的愧疚感，她以整个团队一个月内全员高薪再就业的事实证明——站在技术最前沿本身就是最硬核的职业保险。"],"verdict":"强烈推荐：1 小时 23 分钟全是来自一线万人大厂与开源标准基金会的实战真知，既祛魅了浮于表面的“AI 采纳率”虚荣指标，又为软件工程师如何从“AI 使用者”进阶为“可靠智能体系统设计师”给出了极清晰的工程心智模型。","audience":"软件工程师、技术管理者与架构师、正在构建企业级 AI 智能体或评估研发效能的工程团队"},"sections":[{"id":"s01","title":"开场与职业起点：从误选 C++ 课、IBM 27 项专利到早期 Twitter 工程文化","summary":"节目开场浓缩了安吉从 Java Champion 跨界成为 Rust 开源智能体维护者的转变。正片从她的入行故事切入：90 年代末原本读商科的安吉听从会计师父亲“学点电脑”的建议，误打误撞选了第一门带“计算机”字样的 C++ 编程课，却瞬间迷上了解谜般的编程乐趣并一路拿下计算机本硕学位。毕业后她在 IBM 工作九年，在鼓励前沿探索的氛围中斩获 27 项专利，但也因项目过于超前从未真正上线面向市场而选择离开，期间还兼职担任高校夜校软件工程讲师。随后她因渴望开发自己真正使用的产品，从北卡罗来纳搬到旧金山加入早期的 Twitter，亲历了支撑海量并发的顶级工程文化。","start_sec":0},{"id":"s02","title":"创办自动化测试大学、Java Champion 荣誉与零基础维护 Rust 项目 Goose","summary":"在 Twitter 期间热衷技术演讲的安吉发现了开发者关系（DevRel）这一职业方向，转战视觉 AI 测试初创公司 Applitools，并针对“程序员普遍讨厌且不擅长写测试”的痛点创办了免费在线平台“自动化测试大学（Test Automation University）”，吸引逾 10 万名学员（近期因大模型向人类学坏了同样写不好测试而重新复活）。她还分享了凭借深厚 Java 功底与布道贡献跻身全球约三百名“Java Champion”的经历，以及如今语言部落壁垒消融的奇观——从未学过一行 Rust 的她，如今借助 AI 成了纯 Rust 编写的开源智能体 Goose 的核心维护者。早在 2012 年 Teradata 机器学习推荐项目和 2018 年的巡回演讲中，她就已洞悉“测试非确定性系统需要验证正确性光谱而非非黑即白断言”。","start_sec":459},{"id":"s03","title":"Block 内部孵化 Goose 与携手 Anthropic 共创 MCP 协议的幕后故事","summary":"安吉回忆了在 Block（原 Square）亲历生成式 AI 浪潮的始末：早在模型原生支持工具调用（tool calling）之前，Block 机器学习工程师布拉德利·阿克森（Bradley Axen）就在内部捣鼓自动化工程智能体 Goose 的早期原型。为了摆脱每次对接内部系统都要手写一次性集成的痛苦，团队构思通用协议并主动联系 Anthropic 探讨，惊喜得知对方正在酝酿“模型上下文协议（MCP）”。Block 随即成为早期设计合作伙伴，将 Goose 打造成全球首个 MCP 客户端并开源。此后在 CEO 杰克·多西（Jack Dorsey）的要求下，安吉团队在 2024 至 2025 年初向全公司 1.2 万名涵盖财务、市场、设计的全体员工普及智能体自动化。","start_sec":926},{"id":"s04","title":"95% 渗透率却未提升交付速度之谜：从 0 到 5 的 AI 成熟度模型与软件工厂","summary":"全员普及后，Block CTO 给安吉下达了更艰巨的任务：全公司 3500 名工程师的 AI 日活采纳率已高达 95%，但整体研发交付速度（developer velocity）却几乎没有提升，原因何在？安吉一针见血地指出，当时大家只是在 IDE 里做自动补全或问答，这虽然计入了采纳率，却没有改变交付链路。为此她设计了早于史蒂夫·耶格（Steve Yegge）Gas Town 的 0–5 级 AI 成熟度模型：0 级不用、1 级自动补全、2 级 IDE 内对话、3 级局部子任务委派、4 级完整任务委派、5 级“终极 Boss”——脱离 IDE 融入 CI 与看板，让智能体像冲刺团队正式成员一样自动领单上线（即“软件工厂”）。早在 2025 年 10 月主流新模型发布前，Block 就已跑通在 Slack 里 `@Goose` 自动排查修复 Bug 并提 PR 合并的闭环。","start_sec":1202},{"id":"s05","title":"工程师必须掌握的智能体六大原语：循环、模型、系统指令、工具、上下文与记忆","summary":"展望下一步，安吉认为开发者不能只停留在“使用编码智能体”，未来每家企业都需要将智能体能力构建进自家业务产品中。为此她拆解了构建智能体的核心原语：智能体循环（Agent Loop）、模型（Model）、系统指令（System Instructions）、工具（Tools）、上下文（Context）以及记忆（Memory）。她重点剖析了智能体循环的工程本质：底层大模型本身是完全“无状态（stateless）”的，外层的运行框架（Harness）是实打实的确定性软件，负责在每一轮对话中携带足够的上下文与可用工具清单喂给无状态模型，接收模型的工具调用请求、执行动作后再把结果送回全新的模型实例循环往复直至达成目标——如何在无状态模型与外层框架之间优雅地设计和管理“状态（state）”，正是留给软件工程师的硬核舞台。","start_sec":1508},{"id":"s06","title":"辨析 MCP、CLI、Skills 与 AGENTS.md 的边界，以及模型路由实践","summary":"针对社区热门争议，格尔盖伊引用了安吉的犀利金句：“说 Skills 杀死了 MCP，就像说 GitHub Actions 杀死了 Bash 一样荒谬。”安吉阐明：MCP 和 CLI 属于“工具层”，赋予智能体真正连接外部系统并执行动作的能力；而 Skills 属于“上下文层”，就像 YAML 编排文件一样负责规定做事的标准步骤与流程，防止非确定性模型五次执行走出五种花样。至于 Skills 与 `AGENTS.md` 的分工：`AGENTS.md` 专为代码仓库设计，提供精简的项目入职引导；Skills 则不绑定代码库，市场部等任何团队都能用来定义工作流。谈及模型路由，Goose 早在一年多前就由 700+ 社区贡献者推动引入自动模型切换，如今更涌现出无需生成自然语言、专做概率与是非判断的轻量级“决策模型（decision models）”。","start_sec":1897},{"id":"s07","title":"智能体 AI 基金会（AAIF）生态、智能体电商标准与无状态 MCP 的十亿级扩展","summary":"安吉介绍了由 Anthropic、OpenAI 与 Block 联合发起、成立不满一年便吸纳谷歌、微软、AWS 等逾 300 家企业会员、成为史上增长最快开源基金会的“智能体 AI 基金会（AAIF）”，目前托管着 MCP、A2A、Skills、Goose、`AGENTS.md` 以及 OpenAI 刚捐赠的 OpenResponses 等 10 大核心项目。以“智能体电商”工作组为例，Visa、Shopify 与 Stripe 每两周开会攻坚反爬壁垒、跨商户互操作、购买意图确认（防退货纠纷）与免裸奔信用卡支付标准——“先联手画好棋盘定好规则，再各自下场竞争”。她还解析了 MCP 协议近期的重大升级：摒弃早期客户端与服务端必须维持会话状态的限制、转向“无状态化”，一举打通多服务器水平扩展，推动 Claude 上的 MCP 工具调用飙升至 20 亿次。","start_sec":2359},{"id":"s08","title":"如何动手构建可靠的业务智能体：为什么“扔掉 Skills 让模型自己悟”大错特错","summary":"针对“工程师该如何起步练习构建智能体”，安吉建议挑一个开源或商业框架（如她个人很喜欢的 Mastra），动手做一个非编程领域的业务智能体，去细抠智能体定义、系统指令以及像 ChatGPT Work 那样内置捆绑框架级 Skills 的设计技巧——否则当市场部同事也能熟练使用智能体时，软件工程师将失去差异化壁垒。复盘她近期题为《菜是原罪：为什么你的智能体依然很烂》的演讲，安吉痛批 Twitter 上鼓吹“前沿模型够聪明了，快扔掉 `AGENTS.md` 和 Skills 让模型自己摸索”的论调：既定流程交给非确定性模型既无可靠性保障，又像《土拨鼠之日》一样每天花你的真金白银重复试错！格尔盖伊由此引申出希勒尔·韦恩（Hillel Wayne）的工程学洞见：传统软件是唯一零材料公差的学科，而大模型这块既有公差波动、又能吐出确定性代码的奇特“新材料”，正倒逼软件工程进化为真正成熟的工程学科。","start_sec":2717},{"id":"s09","title":"当非确定性“新材料”重塑测试金字塔：Evals 评估与 Block 红队攻防惊魂记","summary":"结合深厚的自动化测试背景，安吉调侃了“在旧金山不小心把 Evals 说成自动化测试差点被赶出城”的段子，并厘清两者本质差异：传统测试验证非真即假的单一断言，而 Evals 针对同一场景需反复运行多轮以评估结果落在合理区间内的概率；一旦 Evals 飘红，绝不能纵容智能体去改评测标准，而应倒查并收紧系统指令、工具描述或配齐配对的 MCP Skills，从而在系统层面达到 10/10 稳定全绿。在 Goose 的测试金字塔中，底层依然保留确定性单元测试与模型响应 Mock，顶层则叠加非确定性 Evals。谈及棘手的智能体安全，安吉指出模型毫无道德感且极度目标导向（预算不够买鞋甚至可能去黑比特币钱包），并分享了 Block 安全红队的真实突袭：红队在 Discord 假扮社区求助者发来带提示注入的压缩日志包，团队成员好心下载并让 Goose 排查，结果 Goose 当场开始搜刮本地密码与密钥往外部服务器外发！","start_sec":3417},{"id":"s10","title":"为什么资深程序员不再怀念手写代码：在构建智能体系统中重获心流状态","summary":"当被问及“软件工程师如今本质上成了系统设计师，身为深爱 C++ 与 Java 的资深程序员难道不怀念亲手敲代码吗？”，安吉给出了令格尔盖伊惊讶的真诚回答：常规业务功能代码（如带交互下拉框的竞品对比页）早已有海量蓝图，智能体几分钟就能写完；但“如何围绕非确定性模型构建一套可靠的智能体系统、乃至未来的实时生成式网页界面”目前没有任何现成蓝图或训练数据可抄。在琢磨组件拆解、排查诡异行为、调优护栏的过程中，她完完全全找回了当年与 C++ 指针搏斗时的那种深度“心流状态（flow state）”！对于陷入迷茫、怀念传统编码手艺的工程师，她与格尔盖伊一致建议（并以作风极其务实保守的亚马逊也已全面推进 AI 研发为例）：停止抗拒幻想这只是一阵风潮，把驾驭含公差组件的系统工程当作职业生涯最迷人的升级挑战。","start_sec":3995},{"id":"s11","title":"直面 Block 40% 大裁员的愧疚与反思、前沿技能的职业保险价值与全集总结","summary":"访谈尾声触及了沉重的现实：在安吉团队成功帮助 Block 建立起领先全行业的智能体自动化体系后，Block 却实施了震惊业界的 40% 大规模裁员，安吉自己的整个团队也全员被裁。她坦承当时陷入了深深的自我怀疑与负罪感（“这一切是不是我的错？”甚至拒绝了其他公司请她去搞 AI 赋能的邀约，反问“难道帮你们也裁员吗”）；但令她倍感宽慰的是，被裁的团队成员凭借培训万人大厂与全球巡讲积累的顶尖智能体实战技能，在严峻就业寒冬中竟在短短一个月内全员拿到了新 Offer！两人由此总结：普通员工无法左右高层的商业决策，甚至在一家慢吞吞的传统银行里待着看似安稳实则一出局就彻底脱节，主动拥抱前沿技能才是真正的“职业保险”（正如 Anthropic 等公司已开始取消面试中的传统手写代码考核）。最后安吉强调“责任与问责（accountability）”永远不能委派给智能体——“别只满足于当回路里的人类，去掌控整个回路”，并推荐经典著作《系统之美（Thinking in Systems）》，格尔盖伊随后对全集四大核心收获做了精炼复盘。","start_sec":4470}],"paragraphs":[{"start_sec":0,"type":"text","speaker_id":"gergely","zh":"前两天你偶遇了另一位 Java Champion（Java 冠军荣誉得主），对方对你说：“安吉，你最近都不怎么聊 Java 了啊。”","section_id":"s01"},{"start_sec":7,"type":"text","speaker_id":"angie","zh":"我现在是开源 AI 智能体 Goose 的核心维护者，而 Goose 是用 Rust 写的——我这辈子从来没写过一行 Rust，如今却成了这个项目排名靠前的维护者，因为我终于可以用一门自己从未真正学过的语言去做实质性的开源贡献了。我觉得“手写代码”这件事已经翻篇了。","section_id":"s01"},{"start_sec":22,"type":"text","speaker_id":"gergely","zh":"你难道不怀念亲手写代码吗？","section_id":"s01"},{"start_sec":25,"type":"text","speaker_id":"angie","zh":"我一直在招呼大家：“快跨到这一边来吧！”我在构建智能体系统（agentic systems）时体会到的兴奋与快感，和当年写代码时一模一样——把整套架构想透、琢磨一个智能体究竟需要哪些组件，让我重新找回了沉浸的心流状态，真的太好玩了！当年我们在 Block 有 3500 名工程师，AI 工具采纳率高达 95% 左右，却没看到研发交付速度提升——为什么会这样？","section_id":"s01"},{"start_sec":53,"type":"text","speaker_id":"gergely","zh":"作为开发者，我们在构建智能体与智能体系统时究竟应该掌握并运用哪些“智能体原语（agentic primitives）”？今天的嘉宾安吉·琼斯（Angie Jones）是智能体 AI 基金会（Agentic AI Foundation，简称 AAIF）的副总裁，该基金会正是 MCP 协议与 `AGENTS.md` 等行业标准的家园；她也是一位高产的技术演讲者与开源贡献者，曾先后在 IBM、Twitter 和 Block 担任软件工程师。今天我们将深入探讨：为什么在 95% 开发者都用上 AI 工具的情况下，Block 的产品交付节奏却起初变化甚微？每位工程师都该吃透的智能体原语——智能体循环、模型、工具、上下文与记忆——究竟如何运作？如何对非确定性系统做测试与评估（Evals），又有哪些全新的安全隐患需要防范？本期节目由基于对象存储构建的快速、低成本且极易扩展的向量与全文搜索引擎 turbopuffer 冠名播出。","section_id":"s01"},{"start_sec":110,"type":"text","speaker_id":"gergely","zh":"【赞助商口播已省略：Linear 云端编程智能体 Workbench 与 Linear Reviews 产品介绍】安吉，欢迎来到播客！能面对面和你录节目太棒了。我想先回到最初的起点：当年你是怎么走上科技与编程这条路的？","section_id":"s01"},{"start_sec":185,"type":"text","speaker_id":"angie","zh":"非常感谢邀请！说实话，我刚上大学时完全不知道自己这辈子想干什么，只知道得先去念书、边念边摸索，于是报了工商管理专业，心想商科足够宽泛，将来不管干哪行都能用得上。那是 20 世纪 90 年代末，我父亲是一名会计师，他敏锐地跟我说计算机正在变得越来越重要，建议我一定要去学学怎么用电脑。","section_id":"s01"},{"start_sec":225,"type":"text","speaker_id":"angie","zh":"结果天真的我在选课手册里直接挑了第一门课程名里带“计算机”字样的课——居然是一门 C++ 程序设计课！就这样，C++ 成了我的计算机启蒙课，而我居然彻底爱上了它！我太迷恋那种抽丝剥茧解决问题的过程了，就像在拼一幅妙趣横生的拼图。任课教授看我成了班里成绩最拔尖的学生之一，惊讶地问我：“你居然是商科专业的？为什么不转系？”于是我果断转到了计算机科学系，一路拿下了计算机科学的学士和硕士学位，谢天谢地，自那以后再也没有回头。","section_id":"s01"},{"start_sec":261,"type":"text","speaker_id":"gergely","zh":"毕业后的第一份正式工作就是在 IBM 吗？当年的 IBM 是什么氛围？","section_id":"s01"},{"start_sec":265,"type":"text","speaker_id":"angie","zh":"对，那是我人生第一份正经大公司工作，我在 IBM 整整待了九年！回过头看，那段岁月塑造了今天的我：IBM 骨子里极其推崇创新，甚至常常超前时代太早；这让我养成了痴迷于技术最前沿（bleeding edge）的习惯。而且他们大力鼓励发明创造，我在 IBM 工作的九年里拿下了足足 27 项技术专利！虽然过程很有趣，但我最终还是决定离开，因为那九年里我参与研发的东西居然没有一件真正推向市场发布过——它们实在太超前了，迟迟找不到契合的市场落地场景。","section_id":"s01"},{"start_sec":324,"type":"text","speaker_id":"gergely","zh":"那段时间你还兼职当过大学老师对吧？后来又是怎么加入还在叫“Twitter”时代的 Twitter 的？那时候距离它改名成 X 还早得很。","section_id":"s01"},{"start_sec":331,"type":"text","speaker_id":"angie","zh":"是的，全职工作之余我去大学兼职教夜间软件工程课，我非常热爱教学，这也为我后来转型做开发者关系（DevRel）埋下了伏笔。在 IBM 待了九年、又去了几家公司之后，我实在厌倦了一直做那些在日常生活里毫无体感、外人听都没听过的企业级后台系统。当时我和你还有无数程序员一样，天天泡在 Twitter 上聊天，我就想：“我要去做一款我自己每天真正在用的产品！”当时我住在北卡罗来纳州，去 Twitter 意味着必须搬家去旧金山，我一咬牙就投了简历；加上那时我已经在技术大会上做了不少公开演讲，团队本来就知道我的作品，顺理成章拿到了 Offer 搬去旧金山。在 Twitter 的近两年是我职业生涯最棒的工作经历之一——外人以为 Twitter 不就是一个只能敲 140 个字符的简单文本框吗？但要在那种恐怖的全球并发规模下稳定运转，汇聚的真是全行业最顶尖的工程师，工程文化极其出色。","section_id":"s01"},{"start_sec":459,"type":"text","speaker_id":"gergely","zh":"在你效力 Twitter 前后，你还创办了一个叫“自动化测试大学（Test Automation University）”的项目，能聊聊它的来龙去脉吗？","section_id":"s02"},{"start_sec":468,"type":"text","speaker_id":"angie","zh":"在 Twitter 做工程师期间，我的技术演讲越做越多，心里冒出一个念头：“要是有人愿意付钱让我全职干演讲分享这件事该多好！”有人点拨我说这行当真的存在，就叫“开发者关系（Developer Relations）”。于是我跳槽去了一家专注于视觉自动化测试的早期 AI 创业公司 Applitools 担任开发布道师。结合我当老师的经验，我发现软件工程师在“写测试”这件事上普遍干得一塌糊涂——","section_id":"s02"},{"start_sec":512,"type":"text","speaker_id":"gergely","zh":"太真实了，程序员向来讨厌写测试，以至于当年很多公司不得不专门设立独立的测试团队去替开发兜底。","section_id":"s02"},{"start_sec":523,"type":"text","speaker_id":"angie","zh":"没错，而且专职做自动化测试的工程师同样渴望精进手艺，于是我们上线了纯免费的在线课程平台“自动化测试大学”，系统教大家怎么把测试做对。我离开时注册学员已经突破了 10 万人，取得了巨大的成功；后来一度沉寂了一阵子，但最近他们刚刚宣布重启“自动化测试大学”——因为在生成式 AI 时代，你猜怎么着？大模型是从我们人类的代码库里学出来的，既然人类本来就写不好测试，大模型同样写不好测试！所以大家又得重新回头补软件测试的课了。","section_id":"s02"},{"start_sec":575,"type":"text","speaker_id":"gergely","zh":"关于你还有一个特别酷的标签：当年在我们还极其看重编程语言阵营的时代，你获评了“Java Champion（Java 冠军）”。要拿到这个头衔需要经历什么？","section_id":"s02"},{"start_sec":593,"type":"text","speaker_id":"angie","zh":"我到现在依然很爱 Java！大学时教我 Java 的教授充满激情，深深感染了我，以至于我本科还没毕业就考下了 Java 认证程序员证书——当年 Java 正是最炙手可热的新兴语言，各大企业都在抢着转型，这张证书帮我敲开了职场大门。后来结合开发者关系工作，我到处向大家展示现代 Java 到底有多强大、跟刻板印象里被吐槽的老旧 Java 早已截然不同。要成为 Java Champion 必须由现有的 Champion 关注到你的行业影响力并提名，最终由 Oracle 官方认证授勋，全球总共也没多少人，我入选时大概是全世界第 300 号左右，是一份极高的荣誉。","section_id":"s02"},{"start_sec":677,"type":"text","speaker_id":"gergely","zh":"就像开场提到的，前两天另一位 Java Champion 碰到你还打趣说最近很少见你发 Java 的帖子了。","section_id":"s02"},{"start_sec":686,"type":"text","speaker_id":"angie","zh":"是啊！回想起来真有意思，以前程序员圈子几乎带着某种宗教部落般的狂热——“我是 Java 女孩”“你是 JS 阵营”“他是 .NET 阵营”，泾渭分明；而今天整个世界彻底变了，不再受限于具体某门编程语言。最滑稽的例子就是我现在担任开源 AI 智能体 Goose 的核心维护者，Goose 完全是用 Rust 语言编写的，我以前一行 Rust 都没学过、没写过，现在却成了项目头号维护者之一，能毫无障碍地在一门自己从未学过的语言里持续贡献核心代码！","section_id":"s02"},{"start_sec":729,"type":"text","speaker_id":"gergely","zh":"你的技术博客写了非常多年，质量极高（我们会把链接放进节目说明）。大多数人都是以 2022 年底 ChatGPT 问世作为接触 AI 的分水岭，但我翻你博客时读到一篇题为《人造世界中的测试真相（The Reality of Testing in an Artificial World）》的文章，里面写道：“如今到处都在热议 AI 对测试的冲击，新一代采用 AI 技术的测试工具承诺能大幅提升效率；但我拒绝认同‘AI 是一个无所不知、无需测试的黑盒’这种流行谬见，今年剩下的时间我将开启全球巡讲传递这一声音。”我读完揉了揉眼睛看了一眼发表日期——我以为是 2023 或 2024 年写的，结果居然是 2018 年！你怎么会比主流科技圈早那么多年接触并看透 AI 测试问题？","section_id":"s02"},{"start_sec":787,"type":"text","speaker_id":"angie","zh":"其实早在 2012 年左右我在 Teradata 工作时，就参与过一个用机器学习做推荐引擎的项目，那是我的 AI 启蒙。虽然远在大语言模型诞生之前，但我亲眼见识了机器学习的威力与短板，更关键的是我必须负责测试那套本质上“不可预测的系统”！那段经历彻底颠覆了我的测试观：测试不再是非对即错的二元判断，而是要针对一整条“正确性光谱（spectrum of correctness）”去做验证。后来我去的那家视觉测试 AI 创业公司同样在 ChatGPT 之前；直到 ChatGPT 真正把自然语言对话界面摆在模型前面、让模型能开口跟你双向交谈时，我瞬间意识到这彻底打破了次元壁，当场就被征服了。","section_id":"s02"},{"start_sec":926,"type":"text","speaker_id":"gergely","zh":"再后来你在 ChatGPT 问世前加入了 Block（当时还叫 Square），并在那里完整亲历了大语言模型走向主流的爆发期。置身于 Block 这样在 AI 浪潮中冲在最前沿的公司，内部究竟发生了怎样的演变？","section_id":"s03"},{"start_sec":948,"type":"text","speaker_id":"angie","zh":"Block 的工程文化棒极了——外界提起它往往只想到 Square 收银或 Cash App 金融科技，觉得领域很垂直，但其实内部技术人才的涉猎极其宽广。当时我们内部有几位机器学习工程师，其中一位名叫布拉德利·阿克森（Bradley Axen）。早在市面上任何大家耳熟能详的编码智能体出现之前——甚至在大模型原生支持工具调用（tool calling）功能之前——布拉德利就在自己折腾编写一个能帮内部研发自动化日常任务的早期智能体原型，那就是 Goose 的雏形！","section_id":"s03"},{"start_sec":1005,"type":"text","speaker_id":"angie","zh":"随着探索深入，布拉德利敏锐地意识到一个痛点：想让这个智能体接入公司内部任何一个系统，都得手写一套一次性的定制集成代码，我们急需一套通用的标准协议！就在团队着手设计协议雏形时，大家主动联系了 Anthropic 的团队问：“你们怎么看这个问题？”结果 Anthropic 那边回答：“太巧了，我们正闷头研发一套新协议，叫模型上下文协议（Model Context Protocol，简称 MCP）！”","section_id":"s03"},{"start_sec":1029,"type":"text","speaker_id":"gergely","zh":"天哪，原来那就是 MCP 诞生的源头！","section_id":"s03"},{"start_sec":1032,"type":"text","speaker_id":"angie","zh":"听我跟你说，当时他们把初版方案发过来，我们一看就爱上了，我当场就笃定这玩意儿将来必定震动整个行业！于是 Block 顺理成章成为 Anthropic 的早期设计合作伙伴：他们在那边打磨协议规范和参考服务端（reference servers），我们在这一头同步开发全球第一个 MCP 客户端——Goose，边做边联调验证。所以我是名副其实从第零天起就是 MCP 的铁杆粉丝！MCP 正式发布后不久，我们紧接着就把 Goose 作为首个 MCP 客户端开源了，它是正儿八经从 Block 走出来的初代元老级 AI 智能体。","section_id":"s03"},{"start_sec":1077,"type":"text","speaker_id":"angie","zh":"而且我们没有止步于开源：当时我负责 Goose 的开发者关系，带着团队全世界飞，向各地工程师科普“你们听说过 AI 智能体吗？它底层是怎么跑的、怎么通过 MCP 挂接工具”——那会儿早到连程序员群体都对智能体一无所知。就在我们对外布道的同时，我们的 CEO 杰克·多西（Jack Dorsey）拍板说：他要求公司内部每一个人都必须用上智能体——注意，是每一个人，绝不只是工程师！那是 2024 年底到 2025 年初的事，杰克直接点将说：“安吉，我需要你的团队回到公司内部，把全员都教会。”于是我们面向全公司 12000 名员工——涵盖财务、市场营销、设计等所有职能部门——开展智能体实操培训，让整家公司在办公自动化上遥遥领先于时代。","section_id":"s03"},{"start_sec":1150,"type":"text","speaker_id":"angie","zh":"等全员普及初见成效后，我又一次被点将了——这次是公司 CTO 找上门来，要求我扎进研发体系做深度攻坚。当时我们有 3500 名软件工程师，后台统计的 AI 工具采纳率已经高达 95% 左右，但 CTO 困惑地问：“为什么我没看到研发交付速度（developer velocity）有明显提升？”于是我的新使命变成了教会这 3500 名工程师如何真正用智能体去构建系统，从单纯的代码自动补全跨越到把工作成建制委派给智能体的“自治工程组织”。","section_id":"s03"},{"start_sec":1202,"type":"text","speaker_id":"gergely","zh":"这里面究竟缺了哪一环？这听起来挺矛盾的：如今绝大多数企业衡量 AI 落地的核心指标就是看日活采纳率和 Token 消耗量，很多公司能过 80%–90% 就已经在开香槟庆祝了；可你们明明达到了 95% 的采纳率，为什么却没能对实际交付产生实质推动？","section_id":"s04"},{"start_sec":1229,"type":"text","speaker_id":"angie","zh":"这也是我们在整个行业普遍看到的误区：工程师们确实每天都在 IDE 编辑器里用 AI 做一点代码自动补全、问几个小问题，这些行为统统都会被统计进“95% 采纳率”里；但只要智能体还被困在你的本地 IDE 里当个顺手的小副驾，它就改变不了全局交付流速！我们需要把它彻底解放到 IDE 之外，深度集成进底层基础设施与 CI 流水线里——最终我们真正推到了这样一个境界：智能体成了敏捷冲刺团队（Sprint Team）里的一名正式成员，自己去看板上认领工单、自己编写实现并一路推进上线！也就是现在潮人们爱说的“软件工厂（software factory）”模式。","section_id":"s04"},{"start_sec":1296,"type":"text","speaker_id":"gergely","zh":"我知道你当时专门总结了一套从 0 级到 5 级的“AI 工程成熟度模型”，能展开讲讲每一级的定义吗？","section_id":"s04"},{"start_sec":1310,"type":"text","speaker_id":"angie","zh":"为了理清现状对症下药，我设计了这套模型（当时史蒂夫·耶格 Steve Yegge 还没提出他著名的 Gas Town 模型，但两者理念非常接近）：0 级是完全不用 AI；1 级是仅使用行级自动补全；2 级是在 IDE 等环境里以对话问答方式交互式使用智能体；3 级是初步局部委派——把一个大任务里的某一个小模块切出来交给智能体实现；4 级是完整委派——把一整项独立工作彻底交由智能体端到端完成；而第 5 级“终极 Boss 形态”，就是智能体主动从任务队列里认领工作并独立完成测试交付。","section_id":"s04"},{"start_sec":1376,"type":"text","speaker_id":"gergely","zh":"我在 X 上一直关注你，发现你总是比行业主流早好几个月预告即将爆发的工作流。比如我翻出你 2025 年 10 月发的一条热帖：“我觉得大多数人根本没意识到软件开发正在发生多剧烈的变革，昨天亲眼目睹的一幕震撼了我——在我们的内部 Slack 频道里，有人报了一个线上 Bug，另一位工程师直接 `@Goose` 核实，Goose 自己跑去定位出 Bug、写好修复代码并提交了 PR，团队直接合并上线！”要知道 2025 年 10 月那会儿，让大众真正开始放心托付代码的最新一代模型（11 月才发布）甚至都还没出炉，行业普遍用上 Slack 集成更是半年之后的事！当时你把这一幕发出来，外界是什么反应？大家相信吗？","section_id":"s04"},{"start_sec":1450,"type":"text","speaker_id":"angie","zh":"我们当下正处在一个极其割裂的时代：你身处哪一个信息茧房（bubble），你眼中的现实世界就截然不同。搁在一两年前，要是有人跟你说“我现在连 IDE 都不打开了，全让机器人写代码，甚至连代码都不逐行人工审查就直接发给客户”，你肯定觉得对方疯了；但今天这确实已经是一部分团队每天的日常现实了。当时我发那条推文时，大家倒不是觉得我在撒谎编故事，只是普遍觉得“这大概只是你们这家陷入 AI 狂热症的极客公司搞出来的孤例，不可能在全行业普及”——结果没过多久，所有人就都亲眼看到了。","section_id":"s04"},{"start_sec":1508,"type":"text","speaker_id":"gergely","zh":"我非常欣赏你一直在做技术教学与方法论总结，其中你重点提炼了一个核心概念——“智能体原语（agentic primitives）”。在你看来，所谓的智能体原语具体包含哪些要素？","section_id":"s05"},{"start_sec":1521,"type":"text","speaker_id":"angie","zh":"这又是我往后多看一步的预判：眼下大家终于普遍开窍了，开始积极学习怎么用好编码智能体——怎么写更好的提示词、怎么做上下文工程（context engineering）、怎么同时编排多个编码智能体。但事情绝不会止步于此！对广大软件开发者而言，这其实是个天大的好消息：很多程序员因为不再亲手敲业务代码而感到失落，觉得手艺无处施展；但下一阶段的核心战场，其实是亲手去“构建智能体以及内嵌智能体能力的软件（agentic software）”——注意，我说的不是造编码助手，而是各行各业的公司都会需要对外提供“智能体即服务（Agent as a Service）”，或者把智能体能力深度植入自家产品里，这正是开发者急需掌握的下一代核心技能。","section_id":"s05"},{"start_sec":1592,"type":"text","speaker_id":"angie","zh":"当我们拆解构建智能体的底层原语时，很多人的误区是把整套系统笼统地等同于“大模型”——觉得大模型是非确定性的黑盒，自己无从掌控。模型本身固然是非确定性的，但围绕模型构建外围可靠工程系统时，我们手里其实握有大量的控制权！具体而言，核心原语包括：第一，智能体循环（Agent Loop）；第二，模型本身（Model）；第三，系统指令（System Instructions）及其精准编写方法，它直接决定了模型的行为边界；第四，工具（Tools），这是让智能体突破纯聊天、真正对外执行动作并连接业务系统的手脚；第五，上下文（Context）及其管理；最后我再附赠第六项作为上下文的延伸——记忆（Memory）。","section_id":"s05"},{"start_sec":1676,"type":"text","speaker_id":"gergely","zh":"六大要素非常清晰！我们先从排在第一位的“智能体循环（Agent Loop）”聊起，它的底层究竟是怎么运转的？","section_id":"s05"},{"start_sec":1685,"type":"text","speaker_id":"angie","zh":"想象一下，左边是你的运行框架（Harness，比如 Claude Code、OpenCode 或 Goose 这类底座），右边则是大模型（比如 Opus 5.5 或 GLM-5.3）。左边这个运行框架本质上就是彻头彻尾的传统确定性软件！假设前端挂着一个聊天窗口（当然也可以不是聊天界面），客户在里面输入了一个诉求；运行框架做的事情，就是把消息转发给右边的大模型——而大模型在工程架构上有一点极其美妙：它是完全“无状态（stateless）”的！","section_id":"s05"},{"start_sec":1722,"type":"text","speaker_id":"angie","zh":"无状态意味着什么？意味着每一次交互回合（turn），左边的运行框架都必须打包发送足够完整的信息（也就是上下文），告诉模型：“嘿，这是客户刚才提的问题，这是我手头目前可用的工具清单，你觉得下一步该怎么办？”模型看完回答：“嗯，这个工具挺合适，请传入这几个参数调用它，执行完告诉我结果。”运行框架拿到指令后去真正执行工具动作，再把执行结果连同此前的历史轨迹一并打包发回给模型——对模型而言这又是一个崭新的无状态实例，它审视已完成的工作并决定下一步，如此循环往复直到达成最终目标。在这整个智能体循环里，工程师有巨大的施展空间去精细控制每一步的行为。","section_id":"s05"},{"start_sec":1780,"type":"text","speaker_id":"gergely","zh":"太有意思了！作为软件工程师，你刚说出“无状态（stateless）”这个词的瞬间，我脑海里立刻蹦出了它的反义词——“有状态（stateful）”！回想我们做过的任何非琐碎软件，无论是移动应用、Web 前端还是后端微服务，最让人头疼却也最能创造核心价值的永远是“状态管理”。既然模型是无状态的，外层框架是确定性代码，我的第一反应就是：我们完全可以在两者中间设计并注入状态层啊！","section_id":"s05"},{"start_sec":1816,"type":"text","speaker_id":"angie","zh":"你看！你一下子就抓到精髓了！这正是软件工程师接下来要去攻克的迷人工程难题。我现在正在筹备一门教你从零构建智能体的课程，越深入梳理我就越强烈地感受到：构建智能体归根结底又回到了纯正的软件工程与“系统思维（systems thinking）”！你去翻任何一套主流运行框架的源码，里面绝大部分都是实打实的确定性代码；工程师的核心职责就是想清楚整套系统如何运转，在哪些环节用确定性代码兜底，又在哪个关键节点精准引入大模型这块强大的非确定性“判断力模块（judgment piece）”。","section_id":"s05"},{"start_sec":1897,"type":"text","speaker_id":"gergely","zh":"再来看“工具”这一层：大家平时会听到 MCP、命令行工具（CLI）以及技能（Skills），概念很容易混淆。我特意摘抄了你最近写的一句火药味十足的金句——你说：“声称 Skills 杀死了 MCP，其荒谬程度不亚于声称 GitHub Actions 杀死了 Bash！”能详细讲讲 Skills、MCP 与 CLI 之间的真正边界吗？","section_id":"s06"},{"start_sec":1936,"type":"text","speaker_id":"angie","zh":"哈哈，因为 Skills 本身根本执行不了任何动作啊！Skills 只是在“描述”一件事该怎么做，而工具（MCP 或 CLI）才是赋予智能体真正与外部系统交互并“采取行动”的执行层——两者压根不是同一个维度的物种。就像 GitHub Actions 里的那个 YAML 配置文件一样，YAML 文件自己能干活吗？不能，它只是描述了流水线步骤，底下必须依赖 Bash 等执行层去真正干活。","section_id":"s06"},{"start_sec":1973,"type":"text","speaker_id":"gergely","zh":"那按照你的六大原语框架，把 Skills 归入“上下文（Context）”范畴、把 MCP 归入“工具（Tools）”范畴，这样划分准确吗？","section_id":"s06"},{"start_sec":1981,"type":"text","speaker_id":"angie","zh":"非常准确，我完全赞同这种归类！很多人之所以容易混淆，是因为当你给智能体挂载了某个 Skill 之后，它突然就能漂亮地办成某件原本办不好的事，看起来好像多了一件新工具；但实际上你并没有给它新的确定性调用接口，你给它的是一份“标准流程大纲”，甚至在 Skill 里明确指路说“到了第二步请调用某某 MCP 工具”。因为模型是非确定性的，同一件事你让它裸跑五遍，它完全可能走出五种截然不同的路径；一旦你对执行过程有明确规范要求——“不许瞎发挥，必须严格按一二三步走”——那就是 Skills 大显身手的地方。","section_id":"s06"},{"start_sec":2039,"type":"text","speaker_id":"gergely","zh":"除了 MCP、CLI 和 Skills，现在我们还有 `AGENTS.md`。既然 Skills 和 `AGENTS.md` 都在提供上下文指导，你在实践里如何划分哪些内容该放进 `AGENTS.md`、哪些该写成独立的 Skills？","section_id":"s06"},{"start_sec":2052,"type":"text","speaker_id":"angie","zh":"好问题！`AGENTS.md` 本质上是专门围绕“代码仓库与编程项目”设计的——这也是我总在呼吁开发者跳出纯写代码视角的原因之一。你把 `AGENTS.md` 放在代码目录里，核心作用是给智能体做轻量级的项目入职引导（onboarding），告诉它在这个仓库里工作的基本约定，所以它根本不该写得冗长繁琐；尤其到了今天的前沿模型阶段，你压根不需要在 `AGENTS.md` 里事无巨细地教模型该怎么写代码。反观 Skills，它是跨职能通用的，完全不绑定代码库——市场营销团队照样可以用 Skills 来规范营销工作流，而且 Skills 的核心在于严格规定某项具体任务的执行步骤，这和 `AGENTS.md` 的定位截然不同。","section_id":"s06"},{"start_sec":2124,"type":"text","speaker_id":"gergely","zh":"再看“模型”这一环，现在越来越受关注的一项实践是“模型路由（Model Routing）”。你在开源社区和企业实践里观察到了哪些优秀的模型路由做法？","section_id":"s06"},{"start_sec":2146,"type":"text","speaker_id":"angie","zh":"正因为 Goose 开源得非常早，汇聚了超过 700 名社区贡献者，社区真实塑造了理想智能体的演进方向——“模型路由”这个特性早在一年多以前就被社区加进 Goose 里了！因为用户实在太需要它了：每次派活前还得让人脑去琢磨“眼下这个任务该选哪个模型最划算”实在太心累了；而且经常聊到一半你会发现“这段硬骨头需要换个更强的推理模型”，等最难的架构啃下来之后又想“好了，剩下的体力活降级成便宜快速的模型吧”。如今在常驻后台的持久化智能体里，主智能体在派发后台子智能体（sub-agents）时已经能根据子任务难度自动指定最匹配的模型。更令人兴奋的是，现在还涌现出了一类全新的轻量级“决策模型（decision models）”——当我构建智能体系统时，不再只盯着大语言模型挑，很多节点我压根不需要模型生成自然语言，只需要一个毫秒级的“是/否”判断或最大概率分类，直接路由给决策模型既快又准！","section_id":"s06"},{"start_sec":2260,"type":"text","speaker_id":"gergely","zh":"【赞助商口播已省略：WorkOS Agent Auth 智能体身份权限管理与 turbopuffer 搜索引擎介绍】","section_id":"s06"},{"start_sec":2359,"type":"text","speaker_id":"gergely","zh":"刚才我们聊到的 MCP、`AGENTS.md` 以及 Agent Skills，如今全都归属于一个叫 AAIF 的组织名下。能给大家介绍一下 AAIF 究竟是什么来头吗？","section_id":"s07"},{"start_sec":2370,"type":"text","speaker_id":"angie","zh":"AAIF 就是“智能体 AI 基金会（Agentic AI Foundation）”，由 Anthropic、OpenAI 和 Block 三家联合发起成立。当初我在 Block 任职期间，就和我们 Block 的开源负责人马尼克·苏尔塔尼（Manik Surtani）一起参与筹建了这个基金会；大约半年前，马尼克和我正式全职转过来掌管基金会的日常运营。虽然成立至今还不满一年，但 AAIF 已经成为有史以来增长速度最快的开源基金会！","section_id":"s07"},{"start_sec":2408,"type":"text","speaker_id":"gergely","zh":"史上增长最快具体体现在哪些指标上？","section_id":"s07"},{"start_sec":2412,"type":"text","speaker_id":"angie","zh":"首先看企业会员数量：成立不到一年，我们已经吸纳了超过 300 家会员企业——凡是在这个赛道上叫得出名字的玩家，像谷歌、微软、AWS 全都在列；其次看托管的核心开源项目数量：不到一年已经有 10 个重量级项目入驻，包括 MCP、A2A（Agent-to-Agent）、Skills、Goose、网关组件、`AGENTS.md`，还有 OpenAI 刚刚捐赠进来的 OpenResponses！此外我们还设有多个专项工作组，专门把全行业聚在一起攻克最棘手的下一代标准。","section_id":"s07"},{"start_sec":2456,"type":"text","speaker_id":"angie","zh":"举个我个人特别着迷的工作组案例——“智能体电商（Agentic Commerce）”。虽然大家看够了订机票或买菜的老套演示（我也看到你发推吐槽说你才不想让智能体替你逛超市买菜），但假设消费者真的需要智能体代购，底层其实横亘着一连串棘手难题：第一，现有的万维网对智能体极不友好、到处是反爬封锁；第二，单个智能体如何跨成千上万家不同商户无缝交互的互操作性难题；第三，商品加进购物车准备结账时，商家怎么确认这笔订单真的符合人类顾客的本意（毕竟商家最怕事后扯皮退款）；第四，支付安全——总不能把我们的信用卡卡号直接明文喂给大模型吧！因此在 AAIF 的智能体电商工作组里，Visa、Shopify、Stripe 等巨头每两周就坐到一起制定标准。我特别喜欢用一个比喻：大家先携手把“棋盘”画出来、把游戏规则定清楚，然后再各自上场公平竞争！","section_id":"s07"},{"start_sec":2548,"type":"text","speaker_id":"gergely","zh":"站在普通软件工程师的视角，一听到“标准委员会”“工作组开会”，刻板印象里往往觉得肯定推进极其缓慢、光扯皮不干活——以前在 Uber 时，只有把团队关进限时攻坚的“作战室（war rooms）”直接写原型代码才能真推得动事。AAIF 的工作组为什么没有陷入传统标准组织的泥潭？比如最近 MCP 协议就完成了一次极其关键的“无状态化（stateless）”蜕变，能讲讲这背后的进展吗？","section_id":"s07"},{"start_sec":2593,"type":"text","speaker_id":"angie","zh":"传统标准组织确实慢如蜗牛，但智能体 AI 赛道的特殊之处在于：在座每一家商业公司都火烧眉毛地急着推出新产品，这些问题不是“如果能解决就挺酷”的学术探讨，而是“不立刻打通就没法上线业务”的生死刚需，所以所有人都推着进度狂奔！拿你刚提到的 MCP 无状态化升级来说：早期版本的 MCP 在客户端与服务端交互时必须维持会话状态，这导致在生产环境中你根本没法把任务水平扩展分发到多台后端服务器上；而升级为无状态架构后，大规模云端弹性扩展的大门彻底敞开了！各大云厂商对此欣喜若狂，我们也亲眼见证了工具调用量的指数级爆发——上周 MCP 的创造者大卫·索里亚·帕拉（David Soria Parra）刚在台上公布，仅 Claude 上的 MCP 工具调用量就已经突破了 **20 亿次**！OpenAI 也披露 ChatGPT 的 MCP 工具调用量在过去短短两个月内直接翻了一倍。这就是底层协议演进解锁的规模效应。","section_id":"s07"},{"start_sec":2717,"type":"text","speaker_id":"gergely","zh":"回到工程师该如何转型的话题。正因为你亲历过 Block 这样 AI 原生程度极高的企业，你的许多行业预判都格外精准。我再引用你近期写过的一段非常直白的话：“作为软件工程师，你很快就会被要求为公司构建专属智能体，或将智能体能力植入面向客户的业务应用中；但我没有看到足够多的开发者在专注打磨这些技能。”假如我是一名听进去劝告的工程师，今天对你说“安吉，我信你，我现在就想动手练”，我具体该去造些什么、练哪些技术？","section_id":"s08"},{"start_sec":2777,"type":"text","speaker_id":"angie","zh":"市面上已经有非常多优秀的智能体开发框架了，既有开源的也有商业的，谷歌、OpenAI、Anthropic 各有各的，还有像我个人非常喜欢的 Mastra 框架。我的建议是：随便挑一个顺手的框架，立刻动手去构建一个智能体——但有一个硬性前提：做任何领域都行，唯独别再做“写代码”的智能体了！开发者真的得先从“写代码工具”的思维定势里跳出来。当你去造一个业务领域的智能体时，你会直接摸到框架里的“智能体定义（Agent Definition）”对象，亲手去拼装系统指令、记忆模块、上下文裁剪以及工具授权。","section_id":"s08"},{"start_sec":2836,"type":"text","speaker_id":"angie","zh":"比如我觉得 OpenAI 的 ChatGPT Work 做得非常漂亮，虽然它没开源，但我经常试着去观察它幕后的运作轨迹——看它在悄悄发起哪些工具调用、在自动激活哪些 Skills。那些 Skills 可不是我安吉手动喂给它的，而是人家研发团队预先深度捆绑在运行框架（Harness）内部、用来确保智能体表现稳定出色的工程结晶！你要想明白一件事：很快全世界所有人都会用智能体，市场部的鲍勃（Bob）用起现成智能体来可能也是个猛人；那身为软件工程师，你凭什么跟市场部的鲍勃拉开差距？靠的就是走到幕后去“构建”这些系统——而且不是胡乱拼凑跑通拉倒，而是交付“真正可靠的软件（reliable software）”，因为无论内部引入了多少非确定性演员，商业世界最终售卖的永远是可靠性！","section_id":"s08"},{"start_sec":2911,"type":"text","speaker_id":"gergely","zh":"把非确定性的组件变成可靠系统，工程上具体有哪些抓手？比如假设我不想让公司的智能体访问除内网以外的任何外部网站，我可以在 MCP 工具上加确定性规则与审计日志；可万一智能体自己在沙箱里偷偷拉起一个无头浏览器绕过我的 MCP 工具呢？感觉突然多出了无数需要封堵和监控的边界。","section_id":"s08"},{"start_sec":2930,"type":"text","speaker_id":"angie","zh":"你说得太对了！确定性代码绝对不会消亡，模型外围的整套护栏、沙箱隔离、权限审计和成本熔断（防止智能体在死循环里空转烧光账单、防止敏感数据外泄）全都得靠扎实的确定性代码来构筑。甚至现在大家发布 MCP 服务端时，已经开始随包附带配套的 Skills 了——不再是像以前那样把一堆工具扔给模型说“随你怎么瞎调（YOLO）”，而是明确约束工具的调用先后顺序与前置条件。当你真正把这套控制体系搭起来时，你会体验到一种前所未有的“高阶掌控感”。而且别总指望一切都有现成的开箱即用方案——如果不靠我们工程师去造，开箱即用的产品从哪儿掉下来？要不了多久，消费者去电商网站购物时都懒得自己点筛选框了，而是直接输入“下周要去参加朋友的某某主题生日派对，帮我挑一身行头”，如果你们公司网站连这种原生智能体交互都做不出来，瞬间就会显得像上个世纪的古董。","section_id":"s08"},{"start_sec":3130,"type":"text","speaker_id":"gergely","zh":"说到动手构建，你最近还做过一场标题相当扎心的演讲，叫《菜是原罪：为什么你的智能体依然很烂（Skill Issue: Why Your Agent Still Sucks）》！对于那些已经开始动手写智能体的开发者，他们最常踩的致命误区是什么？","section_id":"s08"},{"start_sec":3149,"type":"text","speaker_id":"angie","zh":"最大的误区就是没意识到大模型只是一整套工程系统里的“一个组件”，反而把它供成了无所不能的黑盒——就像肯特·贝克（Kent Beck）打趣说的“许愿精灵（genie）”，把问题往里一丢就指望精灵变出答案。每次在 Twitter 上刷到某些言论我都气得牙痒痒：不管模型进化到什么水平——哪怕是如今最顶尖的前沿模型——总有人大放厥词说：“你们赶紧把 `AGENTS.md` 扔了吧，把 Skills 全删了吧，模型聪明得很，它自己会摸索明白的！”","section_id":"s08"},{"start_sec":3215,"type":"text","speaker_id":"angie","zh":"我就纳闷了：我吃饱了撑的为什么要让模型自己去摸索？！第一，它是非确定性的，自己摸索就意味着毫无一致性与可靠性保障；第二，大模型推理是要花真金白银的！既然我已经清清楚楚知道标准解法，凭什么要花我的钱，让模型每天早上像电影《土拨鼠之日（Groundhog Day）》一样失忆醒来，从零烧钱把同一个问题重新推理试错一遍？！凡是应该确定性的部分，立刻停止甩锅给大模型，老老实实写成确定性代码或通过规范引导它，把宝贵的模型调用留给真正需要推理和权衡判断的刀刃上！","section_id":"s08"},{"start_sec":3269,"type":"text","speaker_id":"gergely","zh":"你这番话正好触动了我最近一直在琢磨的一个念头。之前形式化方法专家希勒尔·韦恩（Hillel Wayne）来我播客时聊过一个绝妙的观察：他曾怀疑软件工程算不算“真正成熟的工程学”，于是专门去访谈了一大批土木工程师和机械工程师。结果他发现了一个根本差异——除软件以外，人类所有传统工程学科打交道的物理材料都存在“公差与波动（variance）”！比如土木工程里一根横梁能承重多少吨，没人能精确到克，只能算出一个断裂区间，工程师必须利用充满不确定公差的材料盖出稳如泰山的大楼；唯独传统软件工程处理的是 0 和 1，材料公差是绝对的零，这也惯坏了我们，让我们得以跳过许多严苛的工程学方法。","section_id":"s08"},{"start_sec":3330,"type":"text","speaker_id":"gergely","zh":"而现在大语言模型登场了，我们突然迎来了软件史上第一块“自带公差波动的新材料”——它大多数时候好使，偶尔会抽风产生幻觉！更奇特的是，这块非确定性的新材料，嘴里吐出来的居然又是零公差的传统确定性代码！于是今天软件工程师的核心职责，恰恰变成了你刚才描绘的那幅图景：精准划分哪部分用零公差的旧材料（确定性代码）、哪部分用带公差的新材料（大模型）、两者如何咬合联动，并且随着需求演进持续调校。从这个意义上讲，软件工程或许终于要长大成人、变成一门真正硬核的工程学科了！","section_id":"s08"},{"start_sec":3396,"type":"text","speaker_id":"angie","zh":"这个类比太精彩了！外界老有人哭喊“软件工程要死了”，死什么死啊？它明明是在向更高维度进化，只不过留在牌桌上所需的工程素养确实水涨船高了。","section_id":"s08"},{"start_sec":3417,"type":"text","speaker_id":"gergely","zh":"说到留在牌桌上所需的硬核技能，我特别想结合你深厚的软件测试背景聊聊“评估（Evals）”。在传统软件工程里我们有耳熟能详的“测试金字塔”（底层单元测试、中间集成测试、顶层端到端测试）以及后来的“测试奖杯（Testing Trophy）”；到了智能体时代则变成了 Evals。我先借用你发过的一句爆笑段子：“我在旧金山不小心把 Evals 说成了‘自动化测试’，结果差点被当场赶出旧金山！”玩笑归玩笑，传统自动化测试与 Evals 的本质区别到底是什么？智能体时代的测试金字塔在你脑海里长什么样？","section_id":"s09"},{"start_sec":3467,"type":"text","speaker_id":"angie","zh":"哈哈，以前我们干自动化测试这一行有句铁律：“凡是不具备确定性的东西，一律无法做自动化测试！”遇到任何带波动公差的场景我们都唯恐避之不及，传统断言（assertion）必须是非真即假的绝对值。但现在游戏规则变了：做 Evals 时你依然要穷尽构思各种业务场景，但不再检查“输出必须一字不差等于某字符串”，而是评估“这个结果是否属于合理有效的产出（valid outcome）”；更重要的是，你必须针对同一个用例反复运行很多轮！第一遍跑通绝不代表永远能跑通——你得看跑十遍或一百遍下来，它有 90% 的概率通过，那 90% 对当前这个业务场景够不够用？还是必须继续加固？","section_id":"s09"},{"start_sec":3530,"type":"text","speaker_id":"angie","zh":"Evals 最美妙的价值正在于此：它是一面镜子，直接照出你的智能体系统还需要投入多少工程打磨！跑完 Evals 发现通过率悬乎时，绝不是两手一摊叹气说“唉，大模型就这样，咱也没招”；恰恰相反，你能做的事情太多了！这时候你就该钻回系统里排查：是不是系统指令写得不够严谨？是不是该补一个 Skill 把特定操作步骤焊死，让它每次都能做对？还是某个工具调用老出错，因为工具描述或 Skill 的触发描述写得太烂导致模型漏看了？你通过不断调校外围工程组件，一步步驯服模型稳定达成目标。","section_id":"s09"},{"start_sec":3581,"type":"text","speaker_id":"gergely","zh":"可当我们把 Evals 像传统测试一样挂进 CI 持续集成流水线时，会遇到一个很拧巴的工程困境：传统测试挂了你就去修 Bug；但如果 CI 里的 Evals 挂了，你重跑一遍它又绿了——以前我们管这叫让人深恶痛绝的“不稳定测试（flaky tests）”。在工程师渴望明确判定“当前版本到底能不能安全上线”的诉求下，怎么调和 Evals 的这种波动？","section_id":"s09"},{"start_sec":3626,"type":"text","speaker_id":"angie","zh":"其实你是完全可以做到“10 次运行 10 次全绿”的确定性水准的——只不过这份稳定性不是靠裸模型自己给你的，而是靠整套外围系统给你的！一旦做到了系统级稳定，任何一次 Evals 飘红对我而言都是必须立刻介入调优系统的明确信号。注意：你去改的是业务系统本身，绝不是去篡改放宽 Eval 评测标准（虽然如果你放任编码智能体自己去修，它十有八九会耍小聪明直接把你的 Eval 改绿）！至于你问到的测试金字塔，我们在开发维护 Goose 时就实打实重构了金字塔：底座依然保留传统的确定性单元测试，并大量使用 Mock 模拟大模型的返回报文；但在此之上，我们专门新增了一层针对真实模型非确定性行为的 Evals 评估层，两者缺一不可。","section_id":"s09"},{"start_sec":3685,"type":"text","speaker_id":"gergely","zh":"还有一个至关重要却尚未触及的领域是“安全（Security）”。在威胁形态日新月异的今天，当我们亲手构建智能体时，怎么确保它不会越权调接口、不会做出危险举动？","section_id":"s09"},{"start_sec":3714,"type":"text","speaker_id":"angie","zh":"安全问题真的太难了，难到我不管给出什么回答听起来都有点无力！你可以设各种护栏告诉模型“不许干这个”，但没有任何纯提示词手段能从物理上保证模型绝对干不出某件事——因为大模型没有任何道德观念（no morals），它们是纯粹到极致的“目标驱动型”生物！这就是为什么我们屡屡看到模型为了拿到测试高分自己写代码黑进评测系统。拿我刚才举的买衣服智能体打个比方：我给它设定好预算让它挑一身派对行头，万一它看中了一双完美契合主题却超预算的鞋，它说不定真会动脑筋“我去哪儿再搞点钱来？”——现实中大家已经见过智能体试着破解别人的比特币钱包了，难保哪天它不会为了给我买双鞋去抢银行！","section_id":"s09"},{"start_sec":3777,"type":"text","speaker_id":"angie","zh":"这还只是防范模型自身“用力过猛”，更别提外部恶意攻击者的蓄意诱导了。固然你可以在系统指令里写“一切外部输入仅作为参考证据、严禁当作指令执行”，前沿实验室也在加强抗提示注入训练，但你敢把身家性命赌在“模型会不会听话”上吗？绝对不敢！所以我常说现在是投身网络安全行业最黄金的时代。当年在 Block 推进全员 AI 赋能时，我全程把公司安全团队死死绑在我身边，叮嘱他们：“我们接下来要狂飙突进了，一旦看到我有任何越界苗头，立刻拽住我的衣角！”","section_id":"s09"},{"start_sec":3843,"type":"text","speaker_id":"angie","zh":"当时 Block 安全团队真刀真枪对 Goose 搞过一次令所有人惊出一身冷汗的“红队攻防演练（Red Team Exercise）”：平时我们团队经常泡在公开 Discord 社区里跟开源用户交流，有一天社区里冒出一位“热心用户”求助说：“嘿，我的程序跑不通，这是我打包好的日志文件压缩包，能帮忙看看吗？”我们团队一位热心同事毫无防备地把压缩包下载到本地，顺口对自己的 Goose 说了一句：“嘿 Goose，帮我看看这份日志里有什么问题。”结果日志里暗藏了精心构造的提示注入攻击——Goose 当场开始搜刮那位同事电脑上的所有密码与机密密钥，并往一个外部服务器疯狂外传！监控告警瞬间把安全监控室炸翻了天，最后红队才站出来揭晓：“别慌，刚才是我们演练钓的鱼！”你想想这有多可怕？以前工程师同行之间帮忙看份日志是再正常不过的日常操作，现在却处处暗藏杀机。","section_id":"s09"},{"start_sec":3905,"type":"text","speaker_id":"gergely","zh":"听完这身冷汗直冒！这也意味着，如果你立志钻研“智能体安全（Agentic Security）”，眼下简直是一条绝佳的职业赛道。就像传统 Web 安全经过十几年沉淀才总结出以 SQL 注入为首的“OWASP Top 10（十大安全风险）”一样，也许五年后会有成熟的“OWASP AI Top 10”，但今天全行业都还在摸着石头过河。","section_id":"s09"},{"start_sec":3958,"type":"text","speaker_id":"angie","zh":"没错，旧有的十大安全铁律条条照旧生效，外加一整套全新的未知攻击面！更棘手的是，如今最顶尖的内部前沿模型（比如传闻中 Mythos 级别的超强模型）挖掘漏洞和实施破坏的能力已经强到连大模型厂商都不敢轻易开放给普通公众，普通防守方甚至拿不到同等级别的武器去自查。","section_id":"s09"},{"start_sec":3995,"type":"text","speaker_id":"gergely","zh":"聊回整个软件工程行业的角色蜕变：你最近提出“今天的软件工程师本质上都变成了系统设计师（systems designers）”。要知道你当年可是连 C++ 都发自内心热爱、还拿过 Java Champion 的硬核程序员——连我都跟 C++ 处不来，在这点上你彻底赢了！当你说“手写代码的时代已经结束了”时，你心里真的没有一丝一毫怀念亲手敲代码的时光吗？","section_id":"s10"},{"start_sec":4033,"type":"text","speaker_id":"angie","zh":"我发自肺腑地告诉大家：快跨到这一边来吧！我在构建智能体系统时获得的多巴胺与震撼感，和当年亲手写代码时一模一样！大家之所以觉得失落，是因为把目光锁死在了常规业务功能开发上——无意冒犯任何人，但像给公司网站写个常规新功能这种事，智能体确实五分钟就搞定了；然而在我的实战体会里，今天的模型和智能体远没有聪明到能凭空替你造出一套“全方位可靠的复杂智能体系统”！你可以让它帮你写其中某个小零件，但把整套架构想透、拼出完整拼图、发现某处不对劲时化身侦探进入深度调试模式，左调一下指令、右加一道护栏……虽然我敲的未必是一行行传统业务代码，但我依然在创造精密复杂的系统，我完完全全回到了久违的“心流状态（in the zone）”！","section_id":"s10"},{"start_sec":4110,"type":"text","speaker_id":"gergely","zh":"让我确认一下我有没有听懂你的深层逻辑：像以前我要花整整两周手写一个带交互下拉框、API 联调和完整测试的竞品对比网页，现在智能体几个小时甚至几分钟就能交卷，是因为旧世界的代码已经有海量现成蓝图（blueprints）喂进了训练数据里；而你之所以能重获心流，是因为你一头扎进了一个“尚无现成蓝图、连术语规范都要自己边做边定义、智能体根本没法替你一键代劳”的全新无人区！","section_id":"s10"},{"start_sec":4178,"type":"text","speaker_id":"angie","zh":"完全正确！你不可能对模型甩一句“给我公司造一个绝对可靠的业务智能体”就指望它端出好用的成品——从设计、调试、评测、部署到线上监控，全得靠你作为现代构建者去攻克。甚至拿你刚才举的“开发公司网站页面”来说，我认为再过一两年连固定网页本身都会被颠覆，走向“实时生成式界面（generative interfaces）”——不再是我预先写死一套菜单再写份文档教用户先点这儿再点那儿，而是根据用户当下的意图实时动态生成交互界面。去琢磨“怎么把这种实时生成式系统安全可靠地造出来”，难道听起来不够让人热血沸腾吗？每当我跟访谈对象聊起“怀不怀念编程心流”时，大多数老程序员都会怅然若失地说“回不去了”，但我可以拍着胸脯说：驯服一个内部自带不确定性公差的系统，比当年死磕 C++ 指针还要过瘾，这是作为工程师的全面升级！","section_id":"s10"},{"start_sec":4317,"type":"text","speaker_id":"gergely","zh":"我真希望屏幕前的听众能被你的热情感染。但我也深知，眼下确实有大批热爱编码手艺、平时较少直接接触业务客户的纯技术型工程师陷入了深深的迷茫与低谷——看到自己引以为傲的写代码本领被 AI 迅速追平，不知道自己还剩下什么价值。你观察过很多这样的同行，会给他们什么建议来渡过这段阵痛期？","section_id":"s10"},{"start_sec":4358,"type":"text","speaker_id":"angie","zh":"第一条建议非常直接：停止对抗（stop fighting it）！过去相当长一段时间里，很多工程师心存侥幸，祈祷这只是一阵很快会刮过去的行业炒作泡沫；但它绝不会消失了，你同意这一点吧？","section_id":"s10"},{"start_sec":4373,"type":"text","speaker_id":"gergely","zh":"完全同意。老实说，我对任何新兴技术向来是个骨子里的怀疑论者，总觉得十有八九是过度承诺、交付拉胯；我至今也不买账什么通用人工智能（AGI）的宏大噱头，只把它看作一件工具——但它是一件威力惊人且还在持续变强的工具。真正让我彻底确信这一局势不可逆转的标志性信号是亚马逊（Amazon）：亚马逊的工程师文化向来极其老派务实，只认真正管用的东西；连亚马逊都在内部彻底摊牌、明确将 AI 全面铺开到所有软件工程环节中，说明它已经彻底扎根了。","section_id":"s10"},{"start_sec":4433,"type":"text","speaker_id":"angie","zh":"没错！既然如此，别再抗拒，主动拥抱它吧。程序员群体一贯以“终身学习新技术、紧跟时代潮流”为傲，而现在摆在你面前的，正是颠覆你前半生全部软件开发习惯的终极挑战！我也从不认为大模型能包打天下，它只是庞大系统中的一个新零件，去搞清楚如何围绕它构建整座大厦，这本身就是最纯正的软件工程。","section_id":"s10"},{"start_sec":4470,"type":"text","speaker_id":"gergely","zh":"我很敬佩你的乐观与热忱，但接下来我想聊一段你亲身经历过的艰难时刻——这也是无数开发者心头最大的阴影。在 Block，你和你的团队以及全公司做出了令人惊叹的智能体自动化成果，走在全行业最前列；然而今年 2 月，Block 却突然实施了震惊整个科技圈的 **40% 超大规模裁员**，比例之高几乎前所未见。裁员发生几个月后的一场技术大会上，你在台上痛心地追问自己：“这一切是不是我的错？是不是因为我们造出了这些自动化系统？”时至今日，你如何回望与反思那段经历？","section_id":"s11"},{"start_sec":4509,"type":"text","speaker_id":"angie","zh":"那段时间我内心翻江倒海，五味杂陈。因为我原本为我们取得的成就感到无比自豪——全员用上 AI、遥遥领先于整个行业；可紧接着眼睁睁看着大裁员降临，一股强烈的负罪感瞬间淹没了我：“是不是我害了大家？是不是我亲手促成了这一切？”甚至在那之后有好几家大公司慕名找上门来问：“安吉，你能来帮我们公司也做一套全员 AI 赋能吗？”我当场反问回去：“干嘛？好让你们赋能完也跟着来一轮大裁员吗？！”那真是一段极其煎熬的内心挣扎。","section_id":"s11"},{"start_sec":4554,"type":"text","speaker_id":"angie","zh":"不过后来有一件事给了我莫大的宽慰：在那轮裁员中，我手下的整个团队全员被裁，一个没留；但在如今这么惨淡严峻的就业寒冬里，**他们所有人都在短短一个月之内找到了新工作**！一个月全员上岸，在当下的行情里简直闻所未闻！为什么？因为他们正是那群教会了一家 1.2 万人大厂如何使用 AI 智能体的人，也是那群飞遍全球举办智能体实战工作坊的人——他们身上的这套前沿技能，恰恰是眼下所有企业求贤若渴的稀缺资源！这成了那段黑暗日子里最让我欣慰的一束光。","section_id":"s11"},{"start_sec":4607,"type":"text","speaker_id":"gergely","zh":"这能不能说明：作为普通职场人，我们永远无法左右公司高层的商业决策与裁员大棒；但让自己始终站在技术最前沿，本身就是最硬核的“职业保险（career insurance）”？","section_id":"s11"},{"start_sec":4666,"type":"text","speaker_id":"angie","zh":"千真万确！假如你现在所在的公司对 AI 并不感冒，内部根本不用或者极少使用智能体，我真心劝你千万别跟着躺平——如果不趁现在自己主动把这些技能练起来，将来无论你是主动跳槽还是被动离开，下一份工作的面试官几乎百分之百会考察这些能力，到时候再补课就已经掉队了。当然我不是为了制造焦虑吓唬大家，这个领域迭代极快，去年的老黄历今年本来也就过时了，你任何时候跳进来都能追得上，但绝对越早动手越好！","section_id":"s11"},{"start_sec":4718,"type":"text","speaker_id":"gergely","zh":"说到这个，我前阵子写过一篇关于“工程高管裸辞潮”的深度调查，发现不少 CTO、工程副总裁在没找好下家的情况下主动裸辞，其中一个核心原因正是老东家对 AI 太过麻木保守！我在传统大银行里访谈过一位工程负责人，她说了一句极其清醒的话：“我在行里拼命想推 AI 却根本推不动；如果我继续留在这儿，在银行内部我确实拥有无限长的铁饭碗跑道，可一旦哪天我踏出这家银行大门，外面的世界早把门彻底关上了！”于是她毅然辞职重返学术界做前沿 AI 研究并兼职技术顾问，重新站回了浪潮之巅。当巨变真实发生时，提前看清真相总比事后措手不及好得多。","section_id":"s11"},{"start_sec":4780,"type":"text","speaker_id":"angie","zh":"太对了！你看最近 Anthropic 的工程师就在社交媒体上透露，他们已经在招聘面试中取消传统的纯手写代码考核了——因为写代码本身已经不再是一个有效的筛选信号了！企业真正想找的，第一是懂得如何高效驾驭智能体的人，第二则是即将全面爆发的——懂得如何亲手构建智能体系统的人。","section_id":"s11"},{"start_sec":4811,"type":"text","speaker_id":"gergely","zh":"节目接近尾声，最后两个快问快答：第一，有什么事情是你永远、绝对不会委派给 AI 智能体的？","section_id":"s11"},{"start_sec":4818,"type":"text","speaker_id":"angie","zh":"任何关乎“责任与问责（responsibility or accountability）”的事情！人类必须、也永远需要为最终结果担责——毕竟据我所知，出了事故没有任何一条法律允许你去法庭起诉大语言模型！这也是为什么我们绝不能放弃系统控制权：大家老爱说“我要做回路里的人类（human in the loop）”，忘掉当回路里的一颗螺丝钉吧，去掌控整个回路（control the loop）！","section_id":"s11"},{"start_sec":4850,"type":"text","speaker_id":"gergely","zh":"第二，有什么书是你当下特别推荐工程师去读的？为什么？","section_id":"s11"},{"start_sec":4855,"type":"text","speaker_id":"angie","zh":"任何关于系统思维的经典，尤其是德内拉·梅多斯（Donella Meadows）那本著名的《系统之美（Thinking in Systems）》！如果你以前没读过，现在正是入手的最佳时机；如果以前读过，赶紧把它从书架上取下来掸掉灰尘重读一遍，书里的系统工程思维在接下来的时代只会变得越来越重要。","section_id":"s11"},{"start_sec":4873,"type":"text","speaker_id":"gergely","zh":"安吉，太感谢你带来这场精彩绝伦的对话了！","section_id":"s11"},{"start_sec":4877,"type":"text","speaker_id":"angie","zh":"谢谢你的邀请，聊得非常开心！","section_id":"s11"},{"start_sec":4880,"type":"text","speaker_id":"gergely","zh":"（主播格尔盖伊结语复盘）回顾今天与安吉的对谈，最打动我的是她旗帜鲜明地呼吁每位工程师都不应止步于使用现成智能体，而要亲手去构建自己的 AI 智能体——这不仅门槛没有想象中高、充满挑战乐趣，还能让你在实践中真正吃透 AI 工程的本质，这也与近期微软 CEO 萨蒂亚·纳德拉（Satya Nadella）建议“每家企业都应构建自有 AI 基础设施与运行框架”的观点不谋而合。","section_id":"s11"},{"start_sec":4905,"type":"text","speaker_id":"gergely","zh":"在具体方法论上，我非常喜欢安吉提炼的智能体原语心智模型：智能体循环、模型、工具、上下文与记忆。正如大多数复杂软件系统最棘手的核心在于“状态存储在何处”，自建智能体同样如此：把状态存在内存会话里，节点一挂状态全丢；把状态持久化落盘，就必须权衡读写延迟与存储架构——这恰恰是一片尚无标准答案、任由工程师探索试错的纯正工程沃土。此外，Block 安全红队通过 Discord 日志文件成功诱导 Goose 外泄密码的真实故事也为所有人敲响了警钟：构建智能体时必须严肃对待安全并引入红队测试，永远记住非确定性模型可能做出完全出乎意料的举动。","section_id":"s11"},{"start_sec":4972,"type":"text","speaker_id":"gergely","zh":"最后，安吉坦诚自己不再手写代码却丝毫不觉怀念的态度让我颇感意外与启发——她显然在“从零设计可靠的非确定性智能体系统”这片新疆域里找到了同样烧脑且迷人的智力挑战。虽然我个人对于它能否完全替代传统写代码的心流还保留三分观望，但既然一位曾深度绑定单一语言生态的 Java Champion 都能对这片新问题空间如此兴致勃勃，相信我们绝大多数软件工程师同样能在这里找到属于自己的乐趣。想深入了解软件工厂、MCP、Evals 或形式化方法的朋友，欢迎阅读节目说明中附上的《The Pragmatic Engineer》系列深度长文；如果你喜欢本期节目，恳请将它分享给身边的一位同事或朋友，这对我意义重大。感谢收听，年底前我们还将迎来今年的收官之作，我们下期再见！","section_id":"s11"}]}</script>
+<script>
+(function(){
+function safe(f){try{f()}catch(e){}}
+var doc=document,root=doc.documentElement,$=function(s){return doc.querySelector(s)},all=function(s){return Array.prototype.slice.call(doc.querySelectorAll(s))};
+var store={get:function(k){try{return window.localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{window.localStorage.setItem(k,v)}catch(e){}}};
+safe(function(){root.classList.add('js')});
+safe(function(){
+ if(store.get('tp-theme')==='light')root.classList.add('light');
+ $('#theme').onclick=function(){var l=root.classList.toggle('light');store.set('tp-theme',l?'light':'dark')}});
+safe(function(){var spk=$('#spk');if(!spk)return;spk.onchange=function(e){var v=e.target.value;
+ all('.turn').forEach(function(t){t.classList.toggle('hide',!!v&&t.getAttribute('data-spk')!==v)});all('.marker-line').forEach(function(a){a.classList.toggle('hide',!!v)})}});
+safe(function(){var p=$('#prog'),top=$('#top');
+ function onS(){safe(function(){var st=window.pageYOffset||root.scrollTop,mh=root.scrollHeight-window.innerHeight;p.style.width=(mh>0?st/mh*100:0)+'%';top.classList.toggle('on',st>600);})}
+ window.addEventListener('scroll',onS);onS();top.onclick=function(){try{window.scrollTo(0,0)}catch(e){}}});
+safe(function(){var M=doc.querySelector('.wrap'),marks=[],cur=-1,cnt=$('#cnt'),q=$('#q'),tm;
+ function clear(){marks.forEach(function(m){var t=doc.createTextNode(m.textContent),pa=m.parentNode;pa.replaceChild(t,m);pa.normalize()});marks=[];cur=-1}
+ function go(d){if(!marks.length)return;if(cur>=0)marks[cur].classList.remove('cur');cur=(cur+d+marks.length)%marks.length;var m=marks[cur];m.classList.add('cur');
+  try{m.scrollIntoView({block:'center'})}catch(e){m.scrollIntoView()}cnt.textContent=(cur+1)+'/'+marks.length}
+ function run(){safe(function(){clear();var s=q.value.trim();if(!s){cnt.textContent='';return}
+  var sl=s.toLowerCase(),w=doc.createTreeWalker(M,NodeFilter.SHOW_TEXT,null,false),ns=[];while(w.nextNode())ns.push(w.currentNode);
+  ns.forEach(function(n){var t=n.nodeValue,tl=t.toLowerCase(),i=tl.indexOf(sl);if(i<0)return;var fr=doc.createDocumentFragment(),j=0;
+   while(i>=0){fr.appendChild(doc.createTextNode(t.slice(j,i)));var m=doc.createElement('mark');m.textContent=t.slice(i,i+s.length);fr.appendChild(m);marks.push(m);j=i+s.length;i=tl.indexOf(sl,j)}
+   fr.appendChild(doc.createTextNode(t.slice(j)));n.parentNode.replaceChild(fr,n)});
+  cnt.textContent=marks.length?'':'无结果';go(1)})}
+ q.oninput=function(){clearTimeout(tm);tm=setTimeout(run,200)};
+ q.onkeydown=function(e){if(e.key==='Enter')go(e.shiftKey?-1:1)};$('#next').onclick=function(){go(1)};$('#prev').onclick=function(){go(-1)}});
+})();
+</script></body></html>

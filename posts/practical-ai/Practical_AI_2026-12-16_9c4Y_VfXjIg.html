@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>银行业自1960年计算机化以来最大变革：金融基础大模型、实时风控与智能体商业（Agentic Commerce）｜阿塞尔·布兰科（Aser Blanco）</title>
+<style>
+:root{--bg:#0c0a09;--bg-card:#1c1917;--text:#f5f5f4;--text-muted:#a8a29e;--border:#292524;--link:#60a5fa;--tag-bg:#44403c;--tag-text:#d6d3d1;--hl:#854d0e;--shadow:0 1px 2px rgba(0,0,0,.35);--radius:12px;--max:760px}
+html.light{--bg:#f7f5f2;--bg-card:#fff;--text:#1c1917;--text-muted:#78716c;--border:#e7e5e4;--link:#2563eb;--tag-bg:#e7e5e4;--tag-text:#57534e;--hl:#fde68a;--shadow:0 1px 2px rgba(28,25,23,.04)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.8;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:var(--link)}
+.wrap{max-width:var(--max);margin:0 auto;padding:28px 20px 80px}
+header.hero,.card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:28px 24px 22px;box-shadow:var(--shadow);margin-bottom:22px}
+.card{padding:18px 24px}
+.eyebrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.pill{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--tag-bg);color:var(--tag-text);font-weight:500}
+.pill.accent{background:#172554;color:#93c5fd}html.light .pill.accent{background:#eff6ff;color:#2563eb}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 14px;font-weight:700}
+.sub{color:var(--text-muted);font-size:.95rem;margin:0 0 8px}
+.yt-link{word-break:break-all;text-decoration:none;border-bottom:1px solid var(--link)}
+details.meta{margin-top:16px;border-top:1px solid var(--border);padding-top:12px}
+details summary{cursor:pointer;color:var(--text-muted);font-size:.9rem;user-select:none;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▸ ";display:inline-block;transition:transform .15s}
+details[open]>summary::before{transform:rotate(90deg)}
+.meta-grid{display:grid;gap:8px;margin:12px 0 0}
+.meta-row{display:grid;grid-template-columns:88px 1fr;gap:8px;font-size:.88rem}.meta-row dt{color:var(--text-muted)}.meta-row dd{margin:0}
+.intro h3{font-size:.85rem;color:var(--text-muted);margin:14px 0 4px;font-weight:600}.intro h3:first-child{margin-top:0}.intro p{margin:0}.intro ul{margin:0;padding-left:1.2em}
+.verdict{border-left:3px solid var(--link);padding-left:12px}
+.t{color:var(--text-muted);font-variant-numeric:tabular-nums;font-weight:400;font-size:.85em;margin-right:8px}
+.legend{display:flex;flex-wrap:wrap;gap:10px 16px;margin:0 0 22px;padding:0 4px;font-size:13px;color:var(--text-muted)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.legend em{font-style:normal;font-size:11px;margin-left:4px;opacity:.7}
+main.transcript{display:flex;flex-direction:column;gap:14px}
+.turn{display:grid;grid-template-columns:116px 1fr;gap:12px;align-items:start}
+.transcript.plain .turn,.turn.plain{display:block;grid-template-columns:none}
+.transcript.plain .label,.turn.plain .label{display:none}
+.transcript.plain .content,.turn.plain .content{padding:14px 18px;border-radius:12px;background:var(--cbg,rgba(255,255,255,.04));border-left:3px solid var(--c,#3b6ea5)}
+.transcript.plain .content p{margin:0 0 .85em}.transcript.plain .content p:last-child{margin-bottom:0}
+.label{padding-top:10px}
+.badge{display:inline-block;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:8px;white-space:nowrap;max-width:112px;overflow:hidden;text-overflow:ellipsis;background:var(--cbg);color:var(--c)}
+html.light .badge{background:var(--cbgl)}
+.content{background:var(--bg-card);border:1px solid var(--border);border-left:4px solid var(--c);border-radius:var(--radius);padding:14px 18px;box-shadow:var(--shadow);min-width:0}
+.content p{margin:0 0 .85em}.content p:last-child{margin-bottom:0}
+.tag{display:inline-block;font-size:11.5px;line-height:1.4;padding:1px 7px;margin:0 2px;border-radius:6px;background:var(--tag-bg);color:var(--tag-text);font-weight:500;vertical-align:1px}
+.marker-line{text-align:center;padding:4px 0}.marker-line .tag{font-size:12px;opacity:.85}
+footer.note{margin-top:36px;padding-top:16px;border-top:1px solid var(--border);color:var(--text-muted);font-size:.85rem;text-align:center}
+#prog{position:fixed;top:0;left:0;height:3px;background:var(--link);width:0;z-index:50}
+#bar{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--border);display:none;gap:8px;align-items:center;padding:8px 16px;flex-wrap:wrap}html.js #bar{display:flex}
+#bar input,#bar select,button{font:inherit;font-size:13px;padding:4px 10px;border:1px solid var(--border);border-radius:6px;background:var(--bg-card);color:var(--text)}
+button{cursor:pointer}#bar .sp{flex:1}#cnt{font-size:12px;color:var(--text-muted)}
+mark{background:var(--hl);color:inherit;border-radius:2px}mark.cur{outline:2px solid var(--link)}
+.hide{display:none!important}
+#top{position:fixed;right:20px;bottom:24px;width:42px;height:42px;border-radius:50%;display:none}html.js #top.on{display:block}
+@media(max-width:560px){.turn{grid-template-columns:1fr;gap:6px}.label{padding-top:0}.wrap{padding:20px 12px 60px}header.hero{padding:20px 16px}}
+
+/* two-layer: summaries → body */
+.summaries{margin:0 0 28px}
+.sum-head{margin:0 0 14px}
+.sum-head h2{font-size:1.15rem;margin:0 0 4px;font-weight:700}
+.sum-hint{margin:0;color:var(--text-muted);font-size:.88rem}
+.sum-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:none}
+.sum-item{margin:0}
+.sum-card{display:block;text-decoration:none;color:inherit;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow);transition:border-color .15s,box-shadow .15s}
+.sum-card:hover{border-color:var(--link);box-shadow:0 0 0 1px var(--link)}
+.sum-top{display:flex;align-items:baseline;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.sum-num{flex:0 0 auto;width:1.6em;height:1.6em;border-radius:50%;background:var(--link);color:#fff;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.sum-title{font-weight:700;font-size:1.02rem;flex:1;min-width:0}
+.sum-go{font-size:12px;color:var(--link);white-space:nowrap;font-weight:500}
+.sum-body{margin:0 0 .7em;color:var(--text);font-size:.95rem;line-height:1.75}
+.sum-body:last-child{margin-bottom:0}
+.body-div{margin:28px 0 12px;padding-top:18px;border-top:1px solid var(--border)}
+.body-h{font-size:1.15rem;margin:0;font-weight:700}
+.body-sec{margin:0 0 22px;scroll-margin-top:56px}
+.body-sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 10px;flex-wrap:wrap}
+.body-sec-head h3{font-size:1.05rem;margin:0;font-weight:700}
+.back-sum{font-size:12px;color:var(--link);text-decoration:none;white-space:nowrap}
+.back-sum:hover{text-decoration:underline}
+
+/* per-speaker colors */
+.spk-0{--c:#3b6ea5;--cbg:#25313f;--cbgl:#e7eef4}
+.spk-1{--c:#c0663a;--cbg:#4a2f21;--cbgl:#f7ede7}
+.spk-x{--c:#78716c;--cbg:#36322f;--cbgl:#efeeed}
+</style></head><body>
+<div id="prog"></div>
+<div id="bar"><input id="q" type="search" placeholder="搜索全文…" size="14"><button id="prev" type="button">↑</button><button id="next" type="button">↓</button><span id="cnt"></span>
+<select id="spk"><option value="">全部发言人</option><option value="chris">克里斯·本森（Chris Benson）</option><option value="aser">阿塞尔·布兰科（Aser Blanco）</option></select><span class="sp"></span><button id="theme" type="button" title="切换明暗">🌓</button></div>
+<div class="wrap">
+<header class="hero">
+<div class="eyebrow"><span class="pill accent">Practical AI</span><span class="pill">2026-12-16</span></div>
+<h1>银行业自1960年计算机化以来最大变革：金融基础大模型、实时风控与智能体商业（Agentic Commerce）｜阿塞尔·布兰科（Aser Blanco）</h1>
+<p class="sub">嘉宾：阿塞尔·布兰科（Aser Blanco，英伟达 NVIDIA 全球银行业与保险业负责人） · 约 48 分钟（2875 秒）</p>
+<p class="sub">链接：<a class="yt-link" href="https://www.youtube.com/watch?v=9c4Y_VfXjIg" target="_blank" rel="noopener">https://www.youtube.com/watch?v=9c4Y_VfXjIg</a></p>
+<details class="meta"><summary>元信息 / 字幕说明</summary><dl class="meta-grid"><div class="meta-row"><dt>节目</dt><dd>Practical AI</dd></div><div class="meta-row"><dt>发布时间</dt><dd>2026-12-16</dd></div><div class="meta-row"><dt>时长</dt><dd>约 48 分钟（2875 秒）</dd></div><div class="meta-row"><dt>字幕来源</dt><dd>yt-dlp 自动生成英文字幕（en-orig）。中文为全文通顺改写。</dd></div><div class="meta-row"><dt>视频 ID</dt><dd>9c4Y_VfXjIg</dd></div></dl></details></header>
+<section class="card intro">
+<h3>一句话概述</h3><p>金融科班出身的工程师主持人克里斯·本森（Chris Benson）在《Practical AI》第385期对话工程科班出身的资深纽约银行家、现任英伟达（NVIDIA）全球银行业与保险业负责人阿塞尔·布兰科（Aser Blanco）。阿塞尔指出，银行与保险公司的本质是数据公司，当下正经历自1960年代从纸质账本迈向计算机化以来最根本的产业重塑。两人深入拆解了以 Revolut 为代表的「银行业基础大模型」如何将分散的客户交易行为转化为统一嵌入表征（Embedding），探讨了网络攻防升级下智能体辅助清零二十年老旧代码积压、终结4-8小时隔夜批处理的「实时银行」底层架构、像管理数十万银行员工一样治理AI智能体的方法论，以及从「仅限花300美元买鞋的虚拟信用卡」、20%呼入客服电话已由AI代理拨打，到未来三年「专为一人定制（Audience of one）」金融产品与普惠私人财富顾问的演进路线图。</p>
+<h3>核心要点 / 章节概览</h3><ul><li>银行本质是数据公司，迎来1960年以来最大拐点：连资本金在底层也只是数据库表中的字段；全员配发通用聊天助手只是行业新基准线，真正的变革是自底向上激活跨经济周期的客户与风险数据。</li><li>从单点模型走向「银行业专属智能层」：以数字银行 Revolut 联合英伟达发布的行业首个银行业基础大模型白皮书为例，不再分别为反欺诈、营销或违约预测孤立建模，而是从头训练客户行为的数学嵌入表征（Embedding），一次构建即可同步赋能反欺诈、精准触达与全生命周期价值评估。</li><li>「把AI带到数据旁」与网络攻防新均衡：无论部署在公有云、Nebius 等新兴算力云还是本地机房均可灵活落地；面对激增的金融欺诈与网络攻击，硬件级护栏（如 OpenShell）与编程智能体大军正帮助大型银行将原本长达两三年的系统修补与开发积压压缩至数周，同时推高对懂AI开发人才的招聘需求。</li><li>英伟达改造银行业的三层架构：第一层用开源模型与算力打破数据孤岛建立银行自主可控的「智能层」；第二层构建带护栏的「智能体运营层」（已助商业银行对公客户经理卸下50%后台案头负担、业绩提升25%）；第三层重塑技术栈底座，将原本需隔夜跑4至8小时的定价、风控与压力测试全面推向「实时银行」。</li><li>像管理20万员工一样治理AI智能体与「买鞋虚拟卡」：银行敢雇用数十万员工而不担心明天有人卷款一亿潜逃，靠的是Day 0起建立的最小权限、季度合规考核与实时监控——智能体治理同理且随时可一键终止；目前已有大行估算20%呼入电话来自AI代理，摩根大通等审慎拒绝不可控第三方Agent直连，而限定单一用途与额度的智能体虚拟卡及B2B供应链自动谈判将在2027年率先普及。</li><li>未来三年金融终局展望：除太空数据中心机架带来的算力想象外，银行业将告别「七款预设产品套客群」的伪个性化，迈向真正「一人一品」的动态定制、让普通大众享受到昔日亿万富豪专属的贴身理财顾问服务，并通过横向核心银行平台赋能服务社区与小微企业的中小银行。</li></ul>
+<h3>值得看 / 可跳过</h3><p class="verdict">非常值得听：没有空泛的AI概念炒作，嘉宾兼具华尔街资深银行家与英伟达金融掌门人的双重视角，将银行大模型架构、安全合规治理与智能体支付落地的真实节奏讲得清晰务实。</p>
+<h3>适合人群</h3><p>金融科技（FinTech）与银行保险业技术管理者、企业级AI架构师与智能体开发者、关注Agentic Commerce支付基础设施演进的投资者</p>
+</section>
+<nav class="summaries" id="summaries">
+<div class="sum-head"><h2>逐段总结</h2><p class="sum-hint">点某一段可跳到下方对应原文</p></div>
+<ol class="sum-list">
+<li class="sum-item">
+<a class="sum-card" href="#sec-s01">
+<div class="sum-top"><span class="sum-num">1</span><span class="sum-title">金融学出身的工程师遇上工程学出身的银行家：银行最核心的资产是数据</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">主持人克里斯说明搭档丹尼尔休陪产假，欢迎生于西班牙、工程专业出身却在纽约金融服务业深耕多年、五年前转型科技界执掌英伟达全球银行业与保险业业务的阿塞尔·布兰科。针对「强监管银行业是否会谨慎排斥AI」的常见误解，阿塞尔反问银行最根本的资产是什么——除了克里斯提到的价值单位与信任外，银行和保险公司本质上没有汽车厂那样的实体工厂与原材料供应链，其最底层的资产是跨经济周期的客户行为与风险评估「数据」（连资本金也只是表中的数据输入）。这场AI革命本质上是光速激活数据的「智能革命」，堪称银行业自1960年从纸质作业转向电子计算机以来最根本的历史性时刻。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s02">
+<div class="sum-top"><span class="sum-num">2</span><span class="sum-title">超越通用办公助手：Revolut 银行业基础大模型与客户行为嵌入层</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">阿塞尔强调，金融业谈AI革命绝不是指聊天机器人，也不是仅停留在给全行员工配发 Copilot 或 ChatGPT 提升写邮件和摘要效率——因为所有机构都能买到相同工具，那只是新的基准线而非颠覆性壁垒。真正的行业转型必须自底向上从自有数据字段出发。他以高增长数字银行 Revolut 在英伟达团队协助下发布的业界首份「银行业基础大模型（Banking Foundation Model）」白皮书为例：Revolut 没有孤立地分别为反欺诈或营销训练单点模型，而是利用全系统交易、账户与网页交互数据从零训练基础模型，生成深度刻画每位客户行为的数学嵌入表征（Embedding）。这种「先彻底读懂客户是谁」的专属智能层，能一举带动反欺诈、精准营销、客户服务、终身价值测算与违约预警的全面跃升，已成为头部金融机构竞相构筑的核心护城河。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s03">
+<div class="sum-top"><span class="sum-num">3</span><span class="sum-title">「把AI带到数据旁」的混合部署与消费者体验变革：反欺诈精准度跃升与告别无效推销</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">围绕银行业基础大模型的部署方式与C端感知，阿塞尔提出核心原则：「永远把AI带到数据所在之处，而不是搬运数据去迁就AI」——无论是部署在公有云、像 Revolut 一样跑在 Nebius 等新兴算力云（Neo-cloud）上，还是本地私有化机房（On-prem），英伟达生态均可无缝支持。在消费者体验端，改变才刚刚拉开序幕：最直观的是反欺诈模型较去年实现指数级跃升，在后台金融欺诈与攻击数量爆炸式激增的背景下，优秀银行反而大幅降低了误报骚扰短信与真实盗刷率——单是反欺诈降低几个基点的损失就足以覆盖银行全部AI基建投入；其次是告别「客户早已持有本行全套账户信用卡，却还收到推销办新卡邮件」的荒诞割裂感。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s04">
+<div class="sum-top"><span class="sum-num">4</span><span class="sum-title">银行业网络安全攻防战：硬件级智能体护栏、清零二十年老旧系统补丁积压与研发提速</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">结合自己在国防与情报领域的本职工作，克里斯询问银行业在AI网络攻击激增下的防御态势。阿塞尔指出攻防永远是一体两面：英伟达近期联合跨行业领袖发起开放安全AI联盟、推出在硬件底层约束智能体行为边界的 OpenShell 等工具，并与全球系统重要性银行的首席信息安全官（CISOs）密切协作。更关键的变化在于，过去许多机构对运行了20年未打补丁的底层老旧核心系统抱有「拖着以后再说」的侥幸心理，如今已毫无拖延余地；而编程智能体大军正协助银行工程师以惊人速度排查未知隐患、修补陈年漏洞——就像1997至1998年全球首次爆发计算机病毒恐慌时媒体宣称电脑末日降临、三十年后人类早已建立免疫平衡一样。美国某顶级大行透露，其原本积压两三年的开发需求清单如今已缩短至几周或几个月；这不仅没有导致停止招人，反而让银行对精通AI工具的高水平开发者需求大增。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s05">
+<div class="sum-top"><span class="sum-num">5</span><span class="sum-title">英伟达改造银行业的三层蓝图：打破数据孤岛、智能体运营层与终结隔夜批处理的「实时银行」</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">谈及自己从华尔街转战英伟达看到的产业破局点，阿塞尔指出银行业存在的初心是「帮客户实现买房、买车、创业扩产的梦想」，但受制于严重的数据孤岛，至今仍会出现「客户所有工资流水和信用卡都在该行，申请房贷时银行却还问你年收入多少」的尴尬。对此，英伟达围绕三大递进支柱赋能银行业：第一，提供算力、工具与开源模型，帮银行打通孤岛构建自主可控的「专属智能层」；第二，在智能层之上构建带安全护栏的「智能体运营层（Agentic layer）」，将洞察转化为反欺诈、客户交互与新产品用例；第三，重塑银行最底层的计算底座，将目前连最顶尖银行都仍需在夜间花费4至8小时窗口跑批的数据处理、定价计算、风险评估与情景压力测试压缩至近乎「实时（Real-time）」，让银行自身乃至监管机构都能从月度或数小时延迟迈向实时风控。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s06">
+<div class="sum-top"><span class="sum-num">6</span><span class="sum-title">像管理数十万银行员工一样治理智能体：从第一天植入权限护栏与对公客户经理提效25%</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">针对公众受新闻标题误导担心「AI智能体失控乱花钱」的恐慌，阿塞尔澄清智能体并无主观恶意，只忠实执行指令。他将银行智能体分为三类：日常个人效率助手（如晨间筛选五封紧急邮件）、辅助员工专业工作的智能体，以及直接面向消费者的智能体。对于后两类核心场景，最佳心智模型就是「把智能体当成银行员工来管理」：大型银行拥有6万至40万名员工，却从不担心员工明天卷走一亿美元，因为从入职第零天起就有严格的最小系统权限隔离、每季度合规测试与常态化监控；智能体同样必须在Day 0内建信任、治理与监控框架，且一旦偏离预设轨道即可毫秒级一键熔断终止。在落地成效上，多家银行已公开证实：通过编排多智能体协同接管占对公客户经理（Commercial bankers）50%工时的后台案头调研与审核工作，让客户经理把时间还给与客户面对面沟通，其业务绩效直接提升了25%。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s07">
+<div class="sum-top"><span class="sum-num">7</span><span class="sum-title">智能体商业（Agentic Commerce）路线图：从英国方言理财助手、300美元买鞋限定虚拟卡到B2B采购谈判</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">克里斯分享自己在家中用英伟达 DGX Spark 运行 Nemotron 模型与 OpenShell 实现全屋智能体自动化，追问智能体直接调动金融资产何时能成为常态。阿塞尔描绘了清晰的渐进路线：第一阶段是消费洞察与对话交互，例如英国国民威斯敏斯特银行（NatWest）已基于 Nemotron 在生产环境上线能听懂苏格兰、威尔士、爱尔兰等全英方言的支出洞察智能体；第二阶段是补齐交易支付闭环——预计在2027年就会出现专为特定任务签发的「限定边界虚拟信用卡」，比如授权智能体「最多花300美元买一双鞋、买其他任何东西额度为零」。对于外部第三方智能体，阿塞尔高度赞同摩根大通（J.P. Morgan）近期拒绝不可控第三方Agent直连内部系统的审慎决策；面对克里斯提出的「类API受控智能体交互接口」设想，他透露某大行估算目前已有高达20%的呼入客服电话并非人类而是用户派出的AI智能体！预计2027年受控的「智能体对智能体（Agent-to-Agent）」自动博弈将率先在规则明确的B2B供应链采购协议谈判中落地，而涉及个人资产配置的操作仍将保留严格的真人最终审批验证层。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s08">
+<div class="sum-top"><span class="sum-num">8</span><span class="sum-title">未来三年金融愿景：太空数据中心、「千人千面」单人定制金融产品、普惠私人财富顾问与中小银行生态赋能</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">在开放畅想未来的收官环节，自称星际迷航科幻迷与天文爱好者的阿塞尔先兴奋提及上周在华盛顿 GTC DC 大会上令他震撼的「太空数据中心机架」构想；随后回到金融服务业提出未来三年的三大愿景：第一，告别目前所谓个性化实则只是「把客户塞进七款标准产品之一」的现状，在2027至2029年间真正诞生专为单一个体量身定制（One-off / Audience of one）的动态金融产品组合；第二，把原本只有亿万富豪才能享受到的顶级私人财务顾问服务，通过深谙客户画像的银行可信智能体普惠给每一位普通人；第三，推动服务全行业的横向核心银行系统平台商在2027年全面拥抱AI与智能体能力，防止技术红利被能自研大模型的超级大行垄断，让支撑地方社区与小微企业命脉的中小银行也能同步受益，真正「让银行业变酷，帮人们圆梦」。</p>
+</a></li>
+</ol></nav>
+<div class="body-div" id="body"><h2 class="body-h">原文</h2></div>
+<div class="legend"><span class="spk-0">克里斯·本森（Chris Benson）<em>主持</em></span><span class="spk-1">阿塞尔·布兰科（Aser Blanco）<em>嘉宾</em></span></div>
+<main class="transcript" id="main">
+<section class="body-sec" id="sec-s01">
+<div class="body-sec-head"><h3>金融学出身的工程师遇上工程学出身的银行家：银行最核心的资产是数据</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="chris"><div class="label"><span class="badge" title="克里斯·本森（Chris Benson）">克里斯</span></div><div class="content">
+<p><span class="t">00:10</span>欢迎收听新一期《Practical AI》播客！我是主持人克里斯·本森（Chris Benson）。每周追更的老听众都知道，我的搭档丹尼尔（Daniel Whitenack）目前正在休陪产假，他要是错过今天这场对话肯定会觉得很遗憾！今天我非常荣幸地请到了英伟达（NVIDIA）全球银行业与保险业负责人阿塞尔·布兰科（Aser Blanco）——我把你的名字读对了吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="aser"><div class="label"><span class="badge" title="阿塞尔·布兰科（Aser Blanco）">阿塞尔</span></div><div class="content">
+<p><span class="t">00:41</span>完全正确！开录前我们还打赌你会不会念对呢（笑）。你的名字就简单多了，克里斯，哪怕带着我的西班牙口音也绝不会念错。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="chris"><div class="label"><span class="badge" title="克里斯·本森（Chris Benson）">克里斯</span></div><div class="content">
+<p><span class="t">00:49</span>哈哈太好了，平时我们俩一起主持时通常都是丹尼尔负责念嘉宾名字。就像开录前聊到的，差不多「三千年前」我大学读的其实是金融专业，虽然偶尔还能派上点用场，但后来职业生涯完全走向了工程与AI研究。所以今天能和真正的行家聊聊AI与银行业、保险业如何碰撞融合，我特别兴奋。我知道你出生在西班牙，能先简单介绍一下你是如何一步步走到今天这个位置的吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="aser"><div class="label"><span class="badge" title="阿塞尔·布兰科（Aser Blanco）">阿塞尔</span></div><div class="content">
+<p><span class="t">01:50</span>人类最奇妙的地方就在于此：你「几千年前」学金融，如今在做实用AI播客；而按我女儿们吐槽我的说法，我也是「上个千年」的人——本科学的是工程学，后来决定攻读硕士深耕金融界，几乎整个职业生涯都在北边那座名叫纽约的「小城市」里干金融服务。直到五年前，我决定投身科技界，原因只有一个：我深信银行业与保险业已经到了迎来彻底重塑的临界点，而当下正是爆发的时刻。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="chris"><div class="label"><span class="badge" title="克里斯·本森（Chris Benson）">克里斯</span></div><div class="content">
+<p><span class="t">02:43</span>我们俩大概算是横跨这两个世界的少数派。对于没怎么接触过金融业的听众来说，一听到「AI + 银行业」可能会挠头：银行业监管那么严苛，恐怕不会冲在AI应用的最前线吧？我猜事实恰恰相反。你能先帮我们描绘一下这两者交汇的整体版图吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="aser"><div class="label"><span class="badge" title="阿塞尔·布兰科（Aser Blanco）">阿塞尔</span></div><div class="content">
+<p><span class="t">03:27</span>按照金融圈的传统，我先用一个问题来回答你的问题：一家银行最根本的核心资产是什么？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="chris"><div class="label"><span class="badge" title="克里斯·本森（Chris Benson）">克里斯</span></div><div class="content">
+<p><span class="t">03:37</span>天哪，感觉瞬间穿越回20岁时的大学课堂了！我知道八成会答偏，但我猜是超越具体美元或某种货币的「价值尺度」，或者说是「信任（Trust）」？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="aser"><div class="label"><span class="badge" title="阿塞尔·布兰科（Aser Blanco）">阿塞尔</span></div><div class="content">
+<p><span class="t">03:58</span>「信任」是一个极棒的答案！不过我想引出的答案是：银行业最根本的资产其实是「数据（Data）」——理解客户在不同经济周期下的行为模式、不同客户画像的风险特征，以及如何跨行业评估这些风险。前阵子有人反问我：「那资本金（Capital）呢？」要知道，资本金在银行内部归根结底也是某张数据库表里的一个数据输入项！汽车制造商的核心是工厂、供应链与原材料，而银行和保险公司从本质上讲就是数据公司。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="aser"><div class="label"><span class="badge" title="阿塞尔·布兰科（Aser Blanco）">阿塞尔</span></div><div class="content">
+<p><span class="t">04:45</span>而今天这场AI革命——更准确地说是「智能革命（Revolution of intelligence）」——正是以前所未有的光速将数据激活，转化为洞察、信号与商业机会的革命。从这个视角看，你会意识到这是我们有生之年金融业最根本的历史性拐点。我唯一能想到的同等量级的时刻，是1960年银行业从完全靠纸笔账本运转迈向使用电子计算机的那一刻；自那以后，今天就是最重大的变革时刻，银行内部的每一个流程都将被今天的新能力放大和重塑。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="chris"><div class="label"><span class="badge" title="克里斯·本森（Chris Benson）">克里斯</span></div><div class="content">
+<p><span class="t">05:45</span>太有道理了，这让我想起当年大学教授讲过的一句话：超过99%的金融交易本质上只是比特（Bits）在网络间流转和存储，我们日常联想到银行的纸币其实只占极边缘的一小部分，在今天尤其如此。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="aser"><div class="label"><span class="badge" title="阿塞尔·布兰科（Aser Blanco）">阿塞尔</span></div><div class="content">
+<p><span class="t">06:20</span>百分百正确！咱们的听众非常专业，肯定明白这一点，但还是要强调：当我们谈论银行业的AI革命时，千万别局限在聊天机器人（Chatbots）或者跟客服对话那种表层应用上——真正的巨大机遇，是利用全部沉淀数据去训练高度复杂的核心模型。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s02">
+<div class="body-sec-head"><h3>超越通用办公助手：Revolut 银行业基础大模型与客户行为嵌入层</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="chris"><div class="label"><span class="badge" title="克里斯·本森（Chris Benson）">克里斯</span></div><div class="content">
+<p><span class="t">06:48</span>能顺着这点展开讲讲演进历程吗？过去几十年银行业一直有数据科学团队，而在AI浪潮兴起的这几年里，站在银行家的视角，他们是如何审视手头庞大的数据组织，又是如何在严苛的金融监管框架下平衡并抓住AI能力的？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="aser"><div class="label"><span class="badge" title="阿塞尔·布兰科（Aser Blanco）">阿塞尔</span></div><div class="content">
+<p><span class="t">07:57</span>几乎所有银行都迈出了相同的第一步：给全行每位员工配发一款好用的通用AI工具——无论是 Copilot、ChatGPT 还是其他工具。这当然很棒，员工写邮件、做文档摘要都快了一点；但可想而知，这绝不会成为决定胜负的分水岭，因为所有竞争对手都能买到一模一样的工具，它只是抬高了全行业的基准线（Baseline），并不能真正改造一个行业。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="aser"><div class="label"><span class="badge" title="阿塞尔·布兰科（Aser Blanco）">阿塞尔</span></div><div class="content">
+<p><span class="t">08:37</span>真正颠覆行业的路径必须重回「自底向上（Bottoms up）」：审视我拥有哪些独有的数据字段，能用它们做什么。最生动的标杆案例，就是今年5月高增长创新银行 Revolut 在我们英伟达团队协助下公开发布的那份白皮书——那是业界首个「银行业基础大模型（Banking Foundation Model）」。Revolut 汇聚了一批顶尖人才，他们敏锐地意识到：与其头痛医头地分别去解「反欺诈」或「精准营销」这些孤立的单点问题，不如彻底提取横跨全行各系统的所有客户数据、交易流水、账户信息与网页交互行为中的全部信号，从零开始训练属于银行自己的基础模型！</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="aser"><div class="label"><span class="badge" title="阿塞尔·布兰科（Aser Blanco）">阿塞尔</span></div><div class="content">
+<p><span class="t">09:47</span>当你这么做之后，智能就具体化为一个数学表征，也就是我们所说的「嵌入（Embedding）」——一个精准刻画克里斯这位客户全方位行为特征的数学向量。因为你转换了解题范式，不再是单点攻克欺诈或营销，而是致力于「深度理解克里斯究竟是谁」，这一层基础智能一旦建成，就能同时赋能反欺诈、精准推荐、客户服务优化、沟通触达、客户终身价值（LTV）测算乃至违约风险预警！这就是当今最前沿的阵地。如果去年聊天，我会预测2026年各大银行将重金投资构建自己的「智能层（Intelligence layer）」；如今走到年末回头看，几乎所有头部金融机构都在围绕自身独有数据打造某种形态的专属智能层。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s03">
+<div class="body-sec-head"><h3>「把AI带到数据旁」的混合部署与消费者体验变革：反欺诈精准度跃升与告别无效推销</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="chris"><div class="label"><span class="badge" title="克里斯·本森（Chris Benson）">克里斯</span></div><div class="content">
+<p><span class="t">11:02</span>「银行业基础大模型」这个概念太有启发性了！英伟达横跨云端与本地全生态，当银行部署这套基础模型智能层时，通常是如何与现有银行系统融合的？作为一名拥有房贷、支票账户和信用卡的普通消费者，这会给我的日常体验带来什么切身变化？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="aser"><div class="label"><span class="badge" title="阿塞尔·布兰科（Aser Blanco）">阿塞尔</span></div><div class="content">
+<p><span class="t">12:17</span>你一口气问了好几个好问题，我先回答云端还是本地部署的问题。作为生态型企业，我一贯主张的铁律是：「永远把AI带到你的数据旁边，而不是把数据搬去迁就AI。」有些头部机构的数据已经在公有云上，就在云端构建金融 Transformer 基础模型；像刚才提到的 Revolut，公开宣布是在 Nebius 这样的新兴算力云（Neo-cloud）上训练构建的；同时我也看到大量机构选择在本地自有数据中心（On-prem）部署。基础设施放在哪儿都有各自的成本与复杂度考量，但技术上在任何地方都能跑通。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="aser"><div class="label"><span class="badge" title="阿塞尔·布兰科（Aser Blanco）">阿塞尔</span></div><div class="content">
+<p><span class="t">13:28</span>至于消费者能看到什么变化——老实说我们现在才处在整个变革的最起点，更激动人心的还在明后年。但眼下已经开始显现的第一大变化是：反欺诈检测系统比去年实现了指数级跃升，这对所有人都是福音；第二大变化是银行与你沟通和推荐产品时会变得合理得多。我在银行业干了那么多年，大家都受够了那种荒唐体验：你的工资卡、储蓄账户、信用卡全在这家银行，结果它还天天给你发邮件推销「快来申请本行信用卡吧」！随着智能层上线，客户互动与沟通精准度会显著改善；而且单是把欺诈损失率压低几个百分点，省下的真金白银就足以把银行投入这套AI系统的所有成本赚回来了。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="chris"><div class="label"><span class="badge" title="克里斯·本森（Chris Benson）">克里斯</span></div><div class="content">
+<p><span class="t">14:55</span>你这么一点拨我突然意识到了！作为消费者，我最近确实很少再收到烦人的盗刷误报提醒，同时真实的盗刷事件也变少了——正因为后台智能系统默默把风险拦住了、什么坏事都没发生，我们普通用户反而「无感」了，这真的很令人鼓舞。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="aser"><div class="label"><span class="badge" title="阿塞尔·布兰科（Aser Blanco）">阿塞尔</span></div><div class="content">
+<p><span class="t">15:38</span>我必须给你补充一个数据背景，普通消费者平时根本意识不到幕后战况有多激烈：全球金融欺诈和攻击的规模正在以令人难以置信的速度暴增！在攻击火力空前猛烈的情况下，顶尖银行的用户反而觉得误报变少了、骚扰邮件变少了，恰恰说明幕后那套智能机器承担了多么惊人的拦截工作。人们总容易被报纸上花里胡哨的小新闻夺走注意力，却忽略了支撑我们日常生活运转的底层机器。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s04">
+<div class="body-sec-head"><h3>银行业网络安全攻防战：硬件级智能体护栏、清零二十年老旧系统补丁积压与研发提速</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="chris"><div class="label"><span class="badge" title="克里斯·本森（Chris Benson）">克里斯</span></div><div class="content">
+<p><span class="t">16:47</span>顺着安全这个话题深挖一下：我平时很少在播客里提自己的本职工作，其实我在国防与情报领域工作，因此对近期在美、英及欧洲各地愈演愈烈的网络攻击浪潮深有感触。大家很容易联想到AI发起的自动化网络攻击，站在银行业防御态势（Defensive posture）的角度，AI是如何在幕后充当金融业盾牌的？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="aser"><div class="label"><span class="badge" title="阿塞尔·布兰科（Aser Blanco）">阿塞尔</span></div><div class="content">
+<p><span class="t">17:54</span>技术永远是硬币的两面：攻击数量确实在激增，但金融机构用来武装和保护自己的工具也在以同样迅猛的速度进化。就在过去几周里，我们协助发起了「开放安全AI联盟（Open Secure AI Alliance）」，汇聚跨行业领袖共享AI安全挑战；我们还推出了 OpenShell 等机制，在硬件底层为智能体设定规则与护栏，确保智能体严格运行在安全边界之内；同时过去几周我们也密集与全球系统重要性银行的首席信息安全官（CISOs）深度交流，倾听并支持他们的防御需求。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="aser"><div class="label"><span class="badge" title="阿塞尔·布兰科（Aser Blanco）">阿塞尔</span></div><div class="content">
+<p><span class="t">18:55</span>幕后正在发生两件大事：第一，今天金融机构修补系统、修复漏洞的能力比历史上任何时期都强。而且大家都清醒地意识到，再也没有任何拖延的余地了——过去很多行业对底层那些跑了20年、整整20年没打过补丁的老旧核心平台总抱着「太底层了，以后再说吧」的心态，现在绝不允许这样了；好消息是，如今你可以调动一整支编程智能体大军协助程序员以极高速度打补丁、排查甚至过去根本不知道存在的隐患。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="aser"><div class="label"><span class="badge" title="阿塞尔·布兰科（Aser Blanco）">阿塞尔</span></div><div class="content">
+<p><span class="t">20:25</span>我觉得当下很像1997、1998年——我们俩都经历过那个年代：当时硅谷冒出一种计算机病毒，短短一周内传遍全球，报纸头条全在惊呼「世界末日到了！病毒将占领地球，电脑再也没法用了！」结果三十年后的今天回头看，我们活得好好的，普通人日常甚至都不怎么担心传统电脑病毒了。今天也是同样的转折点：AI固然能快速挖掘漏洞，但也赋予了防御者前所未有的修复超能力。美国一家最大规模银行的高管最近告诉我，他们过去积压了整整两三年的开发与修补需求清单（Backlog），如今已经压缩到了几周或几个月！顺便提一句，这也回答了「银行还在招人吗」的问题——是的，银行正在招更多开发者，因为驾驭这些新工具大大激发了对优秀人类工程师的需求。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s05">
+<div class="body-sec-head"><h3>英伟达改造银行业的三层蓝图：打破数据孤岛、智能体运营层与终结隔夜批处理的「实时银行」</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="chris"><div class="label"><span class="badge" title="克里斯·本森（Chris Benson）">克里斯</span></div><div class="content">
+<p><span class="t">21:56</span>你把银行业的过去与当下梳理得太清晰了。你本科学工程，大半辈子在华尔街干金融，如今来到英伟达执掌银行业与保险业全局——站在英伟达的视角来看银行业，你们看到了哪些最核心的变革机遇？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="aser"><div class="label"><span class="badge" title="阿塞尔·布兰科（Aser Blanco）">阿塞尔</span></div><div class="content">
+<p><span class="t">23:02</span>回到我开篇说的：受监管金融服务业已经到了颠覆前夜。银行在对公、零售和财富管理业务上沉淀了海量客户数据。想想看，银行业存在的终极使命只有一件事——帮助人们实现梦想：买下心仪的房子和车子，为你创办和壮大企业提供融资支持。客户因为信任把所有数据交给了银行，但任何一个银行从业者都会吐槽：这些数据如今全被锁在各自隔绝的「数据孤岛（Silos）」里，根本没法联动！所以才会出现那种让人抓狂的荒诞场景：你去自己的开户行办房贷，它居然还要填表问你年收入多少——你心里直喊：「我所有进账流水都走你们账上，信用卡也是你们的，我干什么你们一清二楚，干嘛还问我？！」答案就是数据躺在另一个部门的系统里。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="aser"><div class="label"><span class="badge" title="阿塞尔·布兰科（Aser Blanco）">阿塞尔</span></div><div class="content">
+<p><span class="t">24:12</span>因此站在英伟达的视角，我们看到赋能银行业（也就是帮助终端客户圆梦）有三大依次递进的战略机遇，而且先后顺序至关重要：第一桶，是用我们的算力基建、解决方案与开源模型，帮银行把所有孤岛数据连接起来，构建前面所说的「专属智能层」。第二桶，当银行拥有了自己掌控、理解并严密保护的专属智能层（这正是每家银行核心竞争优势的源泉）后，必须在上面构建一层「智能体运营层（Agentic layer）」，借助类似 OpenShell 的护栏工具，把底层智能转化为更好的反欺诈、客户交互、对公商机挖掘与新产品设计。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="aser"><div class="label"><span class="badge" title="阿塞尔·布兰科（Aser Blanco）">阿塞尔</span></div><div class="content">
+<p><span class="t">25:31</span>第三桶则隐藏在银行技术栈的最底层，平时容易被外行忽视，那就是帮助银行有史以来第一次真正变成「实时企业（Real-time companies）」！哪怕在今天最顶尖的银行里，海量数据处理、定价测算、风险评估和情景分析依然要留到夜间花4到8个小时的批处理窗口去跑；而借助英伟达全栈加速计算，这些运算现在可以推进到近乎实时完成！银行归根结底时刻都在评估风险，实时风控显然远胜于延迟四小时；甚至如果监管机构能实时评估全行业风险而不是每月看一次滞后报表，整个金融体系都会稳健得多。「构建智能层 + 智能体激活 + 迈向实时银行」三者合一，将为消费者、企业与小微商户释放巨大的价值。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s06">
+<div class="body-sec-head"><h3>像管理数十万银行员工一样治理智能体：从第一天植入权限护栏与对公客户经理提效25%</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="chris"><div class="label"><span class="badge" title="克里斯·本森（Chris Benson）">克里斯</span></div><div class="content">
+<p><span class="t">27:02</span>这就聊到最核心的智能体（Agentics）了！当各行各业都在探索智能体普及、我自己也在个人和工作中试用 OpenShell 时，银行究竟该如何安全有效地落地智能体？毕竟不少普通储户看了夸张的新闻标题，心里还在发怵：「天哪，万一AI智能体失控暴走，把我账户里的钱全花光了怎么办？」虽然我知道那不是现实，但银行目前真正在推进的是什么？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="aser"><div class="label"><span class="badge" title="阿塞尔·布兰科（Aser Blanco）">阿塞尔</span></div><div class="content">
+<p><span class="t">28:12</span>我们真得停止被报纸耸人听闻的标题牵着鼻子走了（笑）！首先，智能体没有任何主观恶意，它们不是邪恶生物，只是尽力执行人类下达的指令——有时因为指令本身不够完善才会导致不理想的结果。理解银行业的智能体应用，可以拆成三个层面来看：第一类是每个人日常都会用的通用个人效率智能体，比如每天早上帮我汇总收件箱、挑出五封必须立刻回复的紧急邮件，这类场景很简单也很实用；第二类是协助银行内部员工开展专业工作的智能体；第三类则是直接面向并与消费者互动的智能体。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="aser"><div class="label"><span class="badge" title="阿塞尔·布兰科（Aser Blanco）">阿塞尔</span></div><div class="content">
+<p><span class="t">29:35</span>对于后面这两类核心业务智能体，必须建立极其严肃的治理框架。最贴切的类比就是：「像管理一名银行员工一样去思考和管理智能体。」一家大型银行动辄拥有6万、10万、20万甚至40万名员工，可银行高管晚上睡觉从不会担心「明天某个员工会不会卷走1亿美元潜逃？」为什么？因为员工处在严密的内控体系之下：他们只能访问职责所需的最小权限系统，每个季度都要通过监管合规考核，持续接受培训与审计。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="aser"><div class="label"><span class="badge" title="阿塞尔·布兰科（Aser Blanco）">阿塞尔</span></div><div class="content">
+<p><span class="t">30:22</span>对待智能体必须完完全全采用同一套逻辑：信任、治理、权限控制与实时监控必须从第零天（Day zero）就内建其中！绝不能说「我们先只管把智能体搭出来、赋予全部系统权限，以后再慢慢想风控的事」，没有任何一家银行会那样招人。在严密管控的前提下，赋能员工知识工作的成效已经非常显著：多家银行已经公开披露，通过部署多智能体编排系统（Orchestrated agents），将对公客户经理（Commercial bankers）的业务绩效提升了25%！要知道，传统银行里一名对公客户经理每天有50%的时间都耗在后台查资料、做案头研究与审核流程上，只有50%的时间能跟客户交流；把繁琐的后台杂务交给边界清晰、受控可监控的智能体后，客户经理就能把时间花在他们最热爱也最创造价值的客户沟通上——而且智能体还有一个比人类更干脆的优点：一旦监控发现它稍微偏离预设轨道，你可以毫秒级立即叫停甚至销毁进程。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s07">
+<div class="body-sec-head"><h3>智能体商业（Agentic Commerce）路线图：从英国方言理财助手、300美元买鞋限定虚拟卡到B2B采购谈判</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="chris"><div class="label"><span class="badge" title="克里斯·本森（Chris Benson）">克里斯</span></div><div class="content">
+<p><span class="t">32:08</span>确实如此！我自己日常同时跑着 OpenAI、Claude 和 Gemini 的智能体，甚至在家里用英伟达的 DGX Spark 跑着 Nemotron 模型搭配 OpenShell 来接管全屋智能家居自动化，所以我在安全护栏内对智能体生活方式适应得如鱼得水。像我们这样每天沉浸在AI里的人都很想知道：无论在C端个人消费还是B2B企业商业交易中，什么时候我们才能普遍看到「双方各自派出智能体协同推进交易、并在安全边界内调动金融资产」成为常态体验？这离我们还很远，还是近在咫尺？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="aser"><div class="label"><span class="badge" title="阿塞尔·布兰科（Aser Blanco）">阿塞尔</span></div><div class="content">
+<p><span class="t">34:15</span>这会是一个循序渐进的自然演进过程。毕竟一旦涉及真金白银的金融资产，哪怕像你我这样天天跑智能体的人，今天也绝不会对智能体说「拿去管我的钱，随便你怎么操作都不用问我」，因为失误的代价太高了。但在银行面向消费者的交互端，先头部队已经上线投产了：比如我们在英国的合作伙伴国民威斯敏斯特银行（NatWest），已经基于英伟达 Nemotron 大模型在生产环境上线了一款帮客户分析消费支出规律、挖掘理财洞察的智能体——而且它能听懂并讲全英国所有地方方言！你清楚苏格兰、威尔士和爱尔兰口音差别有多大吧？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="chris"><div class="label"><span class="badge" title="克里斯·本森（Chris Benson）">克里斯</span></div><div class="content">
+<p><span class="t">35:11</span>我太太就是英国人，我们家亲戚散居在英国各地，所以我太明白不同方言之间的天壤之别了！</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="aser"><div class="label"><span class="badge" title="阿塞尔·布兰科（Aser Blanco）">阿塞尔</span></div><div class="content">
+<p><span class="t">35:18</span>没错，这套系统已经在真实生产环境跑起来了，接下来还会有上百个类似应用陆续演进，从支出洞察延伸到省钱建议。与此同时，我们也看到了「智能体商业（Agentic commerce）」的早期雏形：利用行为智能帮你挑选商品、通过对话提供购物建议。目前唯一还缺的最后一环，就是最终的「支付交易执行」——而这一步很快就会补上！预计在2027年，我们就会看到银行允许你为某个特定智能体签发一张「专属虚拟信用卡」：它不是实体卡，而是被严格锁定在极其狭窄用途与额度边界内的虚拟卡。经过这一阶段的磨合，大家就会放心地给智能体下达指令：「帮我买一双新鞋，最高允许花费300美元，买其他任何东西的权限都是0美元」，智能体就会严丝合缝地执行到位。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="aser"><div class="label"><span class="badge" title="阿塞尔·布兰科（Aser Blanco）">阿塞尔</span></div><div class="content">
+<p><span class="t">37:02</span>至于硬币的另一面——金融行业短期内会允许外部第三方智能体直接进入银行核心金融系统吗？我认为离那一步还很远。最近摩根大通（J.P. Morgan）公开表态「绝不让外部第三方智能体直接进入内部系统」，我认为这是非常明智的决定，因为你无法控制外部智能体是如何被定义和训练的，风险实在太高。相比之下，我对2027年最期待的是由银行自己在深厚客户画像智能层之上构建「值得客户信赖的银行原生智能体」。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="chris"><div class="label"><span class="badge" title="克里斯·本森（Chris Benson）">克里斯</span></div><div class="content">
+<p><span class="t">37:58</span>顺着这点追问一下：在传统软件时代，我们发明了 API，让外部系统无需进入机构内部受保护腹地，就能在受控边界处交换数据。你觉得未来会不会演化出类似的「智能体交互接口（Agentic interfaces）」？比如我的个人智能体带着我布置的任务去敲银行的门，银行不放它进内网，但派出银行自己的受控智能体在边界接口处与我的智能体自主对接并完成业务？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="aser"><div class="label"><span class="badge" title="阿塞尔·布兰科（Aser Blanco）">阿塞尔</span></div><div class="content">
+<p><span class="t">39:33</span>预测精确时间表一向很难，这肯定不会在明年一二季度就全面成熟，但它的萌芽其实已经开始了！给你分享一个真实案例：我最近和一家大型银行交流，他们估算目前打进该行客服中心的电话里，大概已经有20%不是真人打来的，而是AI智能体打来的！比如用户对自己的个人助手说「嘿，帮我给那家公司打个电话问清楚这件事」。这种电话咨询属于极低风险交互，而智能体对智能体（Agent-to-Agent）交互的复杂度还会不断攀升。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="aser"><div class="label"><span class="badge" title="阿塞尔·布兰科（Aser Blanco）">阿塞尔</span></div><div class="content">
+<p><span class="t">40:35</span>你提到的「类API接口」思路非常精准，我预计它会率先在B2B商业环境中爆发——而且我们要跳出「智能体就是开口说话的语音助手」这种狭隘印象，智能体可以通过协议接口用多种方式高速通信。在约束条件非常明确的B2B供应链场景里，代表买方企业的智能体与代表认证供应商的智能体围绕特定原材料的采购价格与条款自动谈判敲定采购协议，这类应用在2027年大概率就会落地。至于个人财富领域，它会一步一个脚印地从生成洞察、提供投资组合再平衡建议慢慢演进（比如你统览全局资产的个人智能体向银行智能体询价试探），但在最顶层一定会保留一道极其严格的「真人终审验证层」——克里斯·本森必须亲自证明「是我本人而不是某个智能体」按下了最终批准键，这就是下一个前沿。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s08">
+<div class="body-sec-head"><h3>未来三年金融愿景：太空数据中心、「千人千面」单人定制金融产品、普惠私人财富顾问与中小银行生态赋能</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="chris"><div class="label"><span class="badge" title="克里斯·本森（Chris Benson）">克里斯</span></div><div class="content">
+<p><span class="t">42:16</span>完全理解！这也自然引出了我们节目的保留收官问题——一个天马行空、畅想未来的开放式提问：在光速狂飙的时代浪潮中，无论在什么时间尺度上，你个人最憧憬、最希望看到的未来图景是什么样的？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="aser"><div class="label"><span class="badge" title="阿塞尔·布兰科（Aser Blanco）">阿塞尔</span></div><div class="content">
+<p><span class="t">43:09</span>容我先跳出银行业跑题一秒钟！因为我从小看着《星际迷航（Star Trek）》和《星球大战》长大，骨子里是个铁杆极客兼天文迷，眼下最让我热血沸腾的一件事就是「把数据中心搬上太空」！上周我去参加华盛顿的 GTC DC 大会，现场端详了我们专为太空环境打造的机架系统，我整个人都看呆了，那绝对是我这辈子见过最酷的东西！</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="aser"><div class="label"><span class="badge" title="阿塞尔·布兰科（Aser Blanco）">阿塞尔</span></div><div class="content">
+<p><span class="t">43:45</span>拉回到我深耕的金融服务业，展望未来两三年（2027到2029年），有三件事最让我兴奋：第一，最顶尖的银行将彻底榨取出数据智能层的价值，开始创造真正「一人一品（One-off / Audience of one）」的专属定制金融产品。今天银行所谓的个性化产品，其实只是备好七个标准产品包，看你符合哪一类就把你塞进哪个包里；而未来三年，行业将真正迈向为你量身定制一整套贴合你独特人生需求的专属金融方案。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="aser"><div class="label"><span class="badge" title="阿塞尔·布兰科（Aser Blanco）">阿塞尔</span></div><div class="content">
+<p><span class="t">44:38</span>第二，我希望就在明年，能看到首批金融机构推出真正面向大众消费者的理财顾问智能体，有史以来第一次为每一个普通人提供真正的专业财务规划建议。今天如果你是身家数亿美元的富豪，你当然拥有无微不至的私人财富顾问；可普通工薪阶层很难获得真正懂自己的专业财务指导。当银行把深度的客户智能层转化为值得信赖的对话式智能体顾问时，每位普通人都会拥有一位真正懂你处境、贴心指导你如何打理资金的可信参谋。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="aser"><div class="label"><span class="badge" title="阿塞尔·布兰科（Aser Blanco）">阿塞尔</span></div><div class="content">
+<p><span class="t">45:35</span>第三，我预计在2027年，服务整个银行业生态的横向底层技术供应商——也就是各大「核心银行系统平台（Core banking platforms）」——将密集发布重磅更新，全面拥抱这些AI与智能体能力，把变革红利带给每一家银行，而不仅仅是地球上最大的几家金融巨头。因为如果只有超级大行有实力自研这一切，而中小银行掉队，那将是非常危险的局面——中小银行对无数地方社区与小微企业至关重要。我知道幕后生态正在紧锣密鼓地推进，2027年一定会百花齐放！</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="chris"><div class="label"><span class="badge" title="克里斯·本森（Chris Benson）">克里斯</span></div><div class="content">
+<p><span class="t">46:35</span>太令人振奋了！想想平时我和太太规划家庭生活时，总得自己跑去各家银行费劲研究怎么把我们的生活梦想勉强拼凑进银行现有的固定产品里——如果银行产品能反过来贴合每个人的梦想，那真是触手可及的美好改变。非常感谢你做客节目，希望未来几年随着智能体金融的演进，还能请回你带我们继续探索下一站！</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="aser"><div class="label"><span class="badge" title="阿塞尔·布兰科（Aser Blanco）">阿塞尔</span></div><div class="content">
+<p><span class="t">47:36</span>非常荣幸，克里斯！我随时乐意回来。瞧，我们正在让银行业变得酷起来，也在帮人们把梦想照进现实！</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="chris"><div class="label"><span class="badge" title="克里斯·本森（Chris Benson）">克里斯</span></div><div class="content">
+<p><span class="t">47:44</span>「让银行业变酷」，我喜欢这句话！再次感谢，祝你一切顺利！</p>
+</div></div>
+</section>
+</main><footer class="note">字幕整理稿 · 仅供阅读参考</footer>
+</div>
+<button id="top" type="button" title="回到顶部">↑</button>
+<script id="data" type="application/json">{"channel":"Practical AI","title":"银行业自1960年计算机化以来最大变革：金融基础大模型、实时风控与智能体商业（Agentic Commerce）｜阿塞尔·布兰科（Aser Blanco）","url":"https://www.youtube.com/watch?v=9c4Y_VfXjIg","videoId":"9c4Y_VfXjIg","published_at":"2026-12-16","duration":2875,"caption_source":"yt-dlp 自动生成英文字幕（en-orig）。中文为全文通顺改写。","guests":["阿塞尔·布兰科（Aser Blanco，英伟达 NVIDIA 全球银行业与保险业负责人）"],"speakers":[{"id":"chris","name":"克里斯·本森（Chris Benson）","role":"host","short":"克里斯"},{"id":"aser","name":"阿塞尔·布兰科（Aser Blanco）","role":"guest","short":"阿塞尔"}],"intro":{"summary":"金融科班出身的工程师主持人克里斯·本森（Chris Benson）在《Practical AI》第385期对话工程科班出身的资深纽约银行家、现任英伟达（NVIDIA）全球银行业与保险业负责人阿塞尔·布兰科（Aser Blanco）。阿塞尔指出，银行与保险公司的本质是数据公司，当下正经历自1960年代从纸质账本迈向计算机化以来最根本的产业重塑。两人深入拆解了以 Revolut 为代表的「银行业基础大模型」如何将分散的客户交易行为转化为统一嵌入表征（Embedding），探讨了网络攻防升级下智能体辅助清零二十年老旧代码积压、终结4-8小时隔夜批处理的「实时银行」底层架构、像管理数十万银行员工一样治理AI智能体的方法论，以及从「仅限花300美元买鞋的虚拟信用卡」、20%呼入客服电话已由AI代理拨打，到未来三年「专为一人定制（Audience of one）」金融产品与普惠私人财富顾问的演进路线图。","points":["银行本质是数据公司，迎来1960年以来最大拐点：连资本金在底层也只是数据库表中的字段；全员配发通用聊天助手只是行业新基准线，真正的变革是自底向上激活跨经济周期的客户与风险数据。","从单点模型走向「银行业专属智能层」：以数字银行 Revolut 联合英伟达发布的行业首个银行业基础大模型白皮书为例，不再分别为反欺诈、营销或违约预测孤立建模，而是从头训练客户行为的数学嵌入表征（Embedding），一次构建即可同步赋能反欺诈、精准触达与全生命周期价值评估。","「把AI带到数据旁」与网络攻防新均衡：无论部署在公有云、Nebius 等新兴算力云还是本地机房均可灵活落地；面对激增的金融欺诈与网络攻击，硬件级护栏（如 OpenShell）与编程智能体大军正帮助大型银行将原本长达两三年的系统修补与开发积压压缩至数周，同时推高对懂AI开发人才的招聘需求。","英伟达改造银行业的三层架构：第一层用开源模型与算力打破数据孤岛建立银行自主可控的「智能层」；第二层构建带护栏的「智能体运营层」（已助商业银行对公客户经理卸下50%后台案头负担、业绩提升25%）；第三层重塑技术栈底座，将原本需隔夜跑4至8小时的定价、风控与压力测试全面推向「实时银行」。","像管理20万员工一样治理AI智能体与「买鞋虚拟卡」：银行敢雇用数十万员工而不担心明天有人卷款一亿潜逃，靠的是Day 0起建立的最小权限、季度合规考核与实时监控——智能体治理同理且随时可一键终止；目前已有大行估算20%呼入电话来自AI代理，摩根大通等审慎拒绝不可控第三方Agent直连，而限定单一用途与额度的智能体虚拟卡及B2B供应链自动谈判将在2027年率先普及。","未来三年金融终局展望：除太空数据中心机架带来的算力想象外，银行业将告别「七款预设产品套客群」的伪个性化，迈向真正「一人一品」的动态定制、让普通大众享受到昔日亿万富豪专属的贴身理财顾问服务，并通过横向核心银行平台赋能服务社区与小微企业的中小银行。"],"verdict":"非常值得听：没有空泛的AI概念炒作，嘉宾兼具华尔街资深银行家与英伟达金融掌门人的双重视角，将银行大模型架构、安全合规治理与智能体支付落地的真实节奏讲得清晰务实。","audience":"金融科技（FinTech）与银行保险业技术管理者、企业级AI架构师与智能体开发者、关注Agentic Commerce支付基础设施演进的投资者"},"sections":[{"id":"s01","title":"金融学出身的工程师遇上工程学出身的银行家：银行最核心的资产是数据","summary":"主持人克里斯说明搭档丹尼尔休陪产假，欢迎生于西班牙、工程专业出身却在纽约金融服务业深耕多年、五年前转型科技界执掌英伟达全球银行业与保险业业务的阿塞尔·布兰科。针对「强监管银行业是否会谨慎排斥AI」的常见误解，阿塞尔反问银行最根本的资产是什么——除了克里斯提到的价值单位与信任外，银行和保险公司本质上没有汽车厂那样的实体工厂与原材料供应链，其最底层的资产是跨经济周期的客户行为与风险评估「数据」（连资本金也只是表中的数据输入）。这场AI革命本质上是光速激活数据的「智能革命」，堪称银行业自1960年从纸质作业转向电子计算机以来最根本的历史性时刻。","start_sec":10},{"id":"s02","title":"超越通用办公助手：Revolut 银行业基础大模型与客户行为嵌入层","summary":"阿塞尔强调，金融业谈AI革命绝不是指聊天机器人，也不是仅停留在给全行员工配发 Copilot 或 ChatGPT 提升写邮件和摘要效率——因为所有机构都能买到相同工具，那只是新的基准线而非颠覆性壁垒。真正的行业转型必须自底向上从自有数据字段出发。他以高增长数字银行 Revolut 在英伟达团队协助下发布的业界首份「银行业基础大模型（Banking Foundation Model）」白皮书为例：Revolut 没有孤立地分别为反欺诈或营销训练单点模型，而是利用全系统交易、账户与网页交互数据从零训练基础模型，生成深度刻画每位客户行为的数学嵌入表征（Embedding）。这种「先彻底读懂客户是谁」的专属智能层，能一举带动反欺诈、精准营销、客户服务、终身价值测算与违约预警的全面跃升，已成为头部金融机构竞相构筑的核心护城河。","start_sec":393},{"id":"s03","title":"「把AI带到数据旁」的混合部署与消费者体验变革：反欺诈精准度跃升与告别无效推销","summary":"围绕银行业基础大模型的部署方式与C端感知，阿塞尔提出核心原则：「永远把AI带到数据所在之处，而不是搬运数据去迁就AI」——无论是部署在公有云、像 Revolut 一样跑在 Nebius 等新兴算力云（Neo-cloud）上，还是本地私有化机房（On-prem），英伟达生态均可无缝支持。在消费者体验端，改变才刚刚拉开序幕：最直观的是反欺诈模型较去年实现指数级跃升，在后台金融欺诈与攻击数量爆炸式激增的背景下，优秀银行反而大幅降低了误报骚扰短信与真实盗刷率——单是反欺诈降低几个基点的损失就足以覆盖银行全部AI基建投入；其次是告别「客户早已持有本行全套账户信用卡，却还收到推销办新卡邮件」的荒诞割裂感。","start_sec":737},{"id":"s04","title":"银行业网络安全攻防战：硬件级智能体护栏、清零二十年老旧系统补丁积压与研发提速","summary":"结合自己在国防与情报领域的本职工作，克里斯询问银行业在AI网络攻击激增下的防御态势。阿塞尔指出攻防永远是一体两面：英伟达近期联合跨行业领袖发起开放安全AI联盟、推出在硬件底层约束智能体行为边界的 OpenShell 等工具，并与全球系统重要性银行的首席信息安全官（CISOs）密切协作。更关键的变化在于，过去许多机构对运行了20年未打补丁的底层老旧核心系统抱有「拖着以后再说」的侥幸心理，如今已毫无拖延余地；而编程智能体大军正协助银行工程师以惊人速度排查未知隐患、修补陈年漏洞——就像1997至1998年全球首次爆发计算机病毒恐慌时媒体宣称电脑末日降临、三十年后人类早已建立免疫平衡一样。美国某顶级大行透露，其原本积压两三年的开发需求清单如今已缩短至几周或几个月；这不仅没有导致停止招人，反而让银行对精通AI工具的高水平开发者需求大增。","start_sec":1007},{"id":"s05","title":"英伟达改造银行业的三层蓝图：打破数据孤岛、智能体运营层与终结隔夜批处理的「实时银行」","summary":"谈及自己从华尔街转战英伟达看到的产业破局点，阿塞尔指出银行业存在的初心是「帮客户实现买房、买车、创业扩产的梦想」，但受制于严重的数据孤岛，至今仍会出现「客户所有工资流水和信用卡都在该行，申请房贷时银行却还问你年收入多少」的尴尬。对此，英伟达围绕三大递进支柱赋能银行业：第一，提供算力、工具与开源模型，帮银行打通孤岛构建自主可控的「专属智能层」；第二，在智能层之上构建带安全护栏的「智能体运营层（Agentic layer）」，将洞察转化为反欺诈、客户交互与新产品用例；第三，重塑银行最底层的计算底座，将目前连最顶尖银行都仍需在夜间花费4至8小时窗口跑批的数据处理、定价计算、风险评估与情景压力测试压缩至近乎「实时（Real-time）」，让银行自身乃至监管机构都能从月度或数小时延迟迈向实时风控。","start_sec":1316},{"id":"s06","title":"像管理数十万银行员工一样治理智能体：从第一天植入权限护栏与对公客户经理提效25%","summary":"针对公众受新闻标题误导担心「AI智能体失控乱花钱」的恐慌，阿塞尔澄清智能体并无主观恶意，只忠实执行指令。他将银行智能体分为三类：日常个人效率助手（如晨间筛选五封紧急邮件）、辅助员工专业工作的智能体，以及直接面向消费者的智能体。对于后两类核心场景，最佳心智模型就是「把智能体当成银行员工来管理」：大型银行拥有6万至40万名员工，却从不担心员工明天卷走一亿美元，因为从入职第零天起就有严格的最小系统权限隔离、每季度合规测试与常态化监控；智能体同样必须在Day 0内建信任、治理与监控框架，且一旦偏离预设轨道即可毫秒级一键熔断终止。在落地成效上，多家银行已公开证实：通过编排多智能体协同接管占对公客户经理（Commercial bankers）50%工时的后台案头调研与审核工作，让客户经理把时间还给与客户面对面沟通，其业务绩效直接提升了25%。","start_sec":1622},{"id":"s07","title":"智能体商业（Agentic Commerce）路线图：从英国方言理财助手、300美元买鞋限定虚拟卡到B2B采购谈判","summary":"克里斯分享自己在家中用英伟达 DGX Spark 运行 Nemotron 模型与 OpenShell 实现全屋智能体自动化，追问智能体直接调动金融资产何时能成为常态。阿塞尔描绘了清晰的渐进路线：第一阶段是消费洞察与对话交互，例如英国国民威斯敏斯特银行（NatWest）已基于 Nemotron 在生产环境上线能听懂苏格兰、威尔士、爱尔兰等全英方言的支出洞察智能体；第二阶段是补齐交易支付闭环——预计在2027年就会出现专为特定任务签发的「限定边界虚拟信用卡」，比如授权智能体「最多花300美元买一双鞋、买其他任何东西额度为零」。对于外部第三方智能体，阿塞尔高度赞同摩根大通（J.P. Morgan）近期拒绝不可控第三方Agent直连内部系统的审慎决策；面对克里斯提出的「类API受控智能体交互接口」设想，他透露某大行估算目前已有高达20%的呼入客服电话并非人类而是用户派出的AI智能体！预计2027年受控的「智能体对智能体（Agent-to-Agent）」自动博弈将率先在规则明确的B2B供应链采购协议谈判中落地，而涉及个人资产配置的操作仍将保留严格的真人最终审批验证层。","start_sec":1987},{"id":"s08","title":"未来三年金融愿景：太空数据中心、「千人千面」单人定制金融产品、普惠私人财富顾问与中小银行生态赋能","summary":"在开放畅想未来的收官环节，自称星际迷航科幻迷与天文爱好者的阿塞尔先兴奋提及上周在华盛顿 GTC DC 大会上令他震撼的「太空数据中心机架」构想；随后回到金融服务业提出未来三年的三大愿景：第一，告别目前所谓个性化实则只是「把客户塞进七款标准产品之一」的现状，在2027至2029年间真正诞生专为单一个体量身定制（One-off / Audience of one）的动态金融产品组合；第二，把原本只有亿万富豪才能享受到的顶级私人财务顾问服务，通过深谙客户画像的银行可信智能体普惠给每一位普通人；第三，推动服务全行业的横向核心银行系统平台商在2027年全面拥抱AI与智能体能力，防止技术红利被能自研大模型的超级大行垄断，让支撑地方社区与小微企业命脉的中小银行也能同步受益，真正「让银行业变酷，帮人们圆梦」。","start_sec":2536}],"paragraphs":[{"start_sec":10,"type":"text","speaker_id":"chris","zh":"欢迎收听新一期《Practical AI》播客！我是主持人克里斯·本森（Chris Benson）。每周追更的老听众都知道，我的搭档丹尼尔（Daniel Whitenack）目前正在休陪产假，他要是错过今天这场对话肯定会觉得很遗憾！今天我非常荣幸地请到了英伟达（NVIDIA）全球银行业与保险业负责人阿塞尔·布兰科（Aser Blanco）——我把你的名字读对了吗？","section_id":"s01"},{"start_sec":41,"type":"text","speaker_id":"aser","zh":"完全正确！开录前我们还打赌你会不会念对呢（笑）。你的名字就简单多了，克里斯，哪怕带着我的西班牙口音也绝不会念错。","section_id":"s01"},{"start_sec":49,"type":"text","speaker_id":"chris","zh":"哈哈太好了，平时我们俩一起主持时通常都是丹尼尔负责念嘉宾名字。就像开录前聊到的，差不多「三千年前」我大学读的其实是金融专业，虽然偶尔还能派上点用场，但后来职业生涯完全走向了工程与AI研究。所以今天能和真正的行家聊聊AI与银行业、保险业如何碰撞融合，我特别兴奋。我知道你出生在西班牙，能先简单介绍一下你是如何一步步走到今天这个位置的吗？","section_id":"s01"},{"start_sec":110,"type":"text","speaker_id":"aser","zh":"人类最奇妙的地方就在于此：你「几千年前」学金融，如今在做实用AI播客；而按我女儿们吐槽我的说法，我也是「上个千年」的人——本科学的是工程学，后来决定攻读硕士深耕金融界，几乎整个职业生涯都在北边那座名叫纽约的「小城市」里干金融服务。直到五年前，我决定投身科技界，原因只有一个：我深信银行业与保险业已经到了迎来彻底重塑的临界点，而当下正是爆发的时刻。","section_id":"s01"},{"start_sec":163,"type":"text","speaker_id":"chris","zh":"我们俩大概算是横跨这两个世界的少数派。对于没怎么接触过金融业的听众来说，一听到「AI + 银行业」可能会挠头：银行业监管那么严苛，恐怕不会冲在AI应用的最前线吧？我猜事实恰恰相反。你能先帮我们描绘一下这两者交汇的整体版图吗？","section_id":"s01"},{"start_sec":207,"type":"text","speaker_id":"aser","zh":"按照金融圈的传统，我先用一个问题来回答你的问题：一家银行最根本的核心资产是什么？","section_id":"s01"},{"start_sec":217,"type":"text","speaker_id":"chris","zh":"天哪，感觉瞬间穿越回20岁时的大学课堂了！我知道八成会答偏，但我猜是超越具体美元或某种货币的「价值尺度」，或者说是「信任（Trust）」？","section_id":"s01"},{"start_sec":238,"type":"text","speaker_id":"aser","zh":"「信任」是一个极棒的答案！不过我想引出的答案是：银行业最根本的资产其实是「数据（Data）」——理解客户在不同经济周期下的行为模式、不同客户画像的风险特征，以及如何跨行业评估这些风险。前阵子有人反问我：「那资本金（Capital）呢？」要知道，资本金在银行内部归根结底也是某张数据库表里的一个数据输入项！汽车制造商的核心是工厂、供应链与原材料，而银行和保险公司从本质上讲就是数据公司。","section_id":"s01"},{"start_sec":285,"type":"text","speaker_id":"aser","zh":"而今天这场AI革命——更准确地说是「智能革命（Revolution of intelligence）」——正是以前所未有的光速将数据激活，转化为洞察、信号与商业机会的革命。从这个视角看，你会意识到这是我们有生之年金融业最根本的历史性拐点。我唯一能想到的同等量级的时刻，是1960年银行业从完全靠纸笔账本运转迈向使用电子计算机的那一刻；自那以后，今天就是最重大的变革时刻，银行内部的每一个流程都将被今天的新能力放大和重塑。","section_id":"s01"},{"start_sec":345,"type":"text","speaker_id":"chris","zh":"太有道理了，这让我想起当年大学教授讲过的一句话：超过99%的金融交易本质上只是比特（Bits）在网络间流转和存储，我们日常联想到银行的纸币其实只占极边缘的一小部分，在今天尤其如此。","section_id":"s01"},{"start_sec":380,"type":"text","speaker_id":"aser","zh":"百分百正确！咱们的听众非常专业，肯定明白这一点，但还是要强调：当我们谈论银行业的AI革命时，千万别局限在聊天机器人（Chatbots）或者跟客服对话那种表层应用上——真正的巨大机遇，是利用全部沉淀数据去训练高度复杂的核心模型。","section_id":"s01"},{"start_sec":408,"type":"text","speaker_id":"chris","zh":"能顺着这点展开讲讲演进历程吗？过去几十年银行业一直有数据科学团队，而在AI浪潮兴起的这几年里，站在银行家的视角，他们是如何审视手头庞大的数据组织，又是如何在严苛的金融监管框架下平衡并抓住AI能力的？","section_id":"s02"},{"start_sec":477,"type":"text","speaker_id":"aser","zh":"几乎所有银行都迈出了相同的第一步：给全行每位员工配发一款好用的通用AI工具——无论是 Copilot、ChatGPT 还是其他工具。这当然很棒，员工写邮件、做文档摘要都快了一点；但可想而知，这绝不会成为决定胜负的分水岭，因为所有竞争对手都能买到一模一样的工具，它只是抬高了全行业的基准线（Baseline），并不能真正改造一个行业。","section_id":"s02"},{"start_sec":517,"type":"text","speaker_id":"aser","zh":"真正颠覆行业的路径必须重回「自底向上（Bottoms up）」：审视我拥有哪些独有的数据字段，能用它们做什么。最生动的标杆案例，就是今年5月高增长创新银行 Revolut 在我们英伟达团队协助下公开发布的那份白皮书——那是业界首个「银行业基础大模型（Banking Foundation Model）」。Revolut 汇聚了一批顶尖人才，他们敏锐地意识到：与其头痛医头地分别去解「反欺诈」或「精准营销」这些孤立的单点问题，不如彻底提取横跨全行各系统的所有客户数据、交易流水、账户信息与网页交互行为中的全部信号，从零开始训练属于银行自己的基础模型！","section_id":"s02"},{"start_sec":587,"type":"text","speaker_id":"aser","zh":"当你这么做之后，智能就具体化为一个数学表征，也就是我们所说的「嵌入（Embedding）」——一个精准刻画克里斯这位客户全方位行为特征的数学向量。因为你转换了解题范式，不再是单点攻克欺诈或营销，而是致力于「深度理解克里斯究竟是谁」，这一层基础智能一旦建成，就能同时赋能反欺诈、精准推荐、客户服务优化、沟通触达、客户终身价值（LTV）测算乃至违约风险预警！这就是当今最前沿的阵地。如果去年聊天，我会预测2026年各大银行将重金投资构建自己的「智能层（Intelligence layer）」；如今走到年末回头看，几乎所有头部金融机构都在围绕自身独有数据打造某种形态的专属智能层。","section_id":"s02"},{"start_sec":662,"type":"text","speaker_id":"chris","zh":"「银行业基础大模型」这个概念太有启发性了！英伟达横跨云端与本地全生态，当银行部署这套基础模型智能层时，通常是如何与现有银行系统融合的？作为一名拥有房贷、支票账户和信用卡的普通消费者，这会给我的日常体验带来什么切身变化？","section_id":"s03"},{"start_sec":737,"type":"text","speaker_id":"aser","zh":"你一口气问了好几个好问题，我先回答云端还是本地部署的问题。作为生态型企业，我一贯主张的铁律是：「永远把AI带到你的数据旁边，而不是把数据搬去迁就AI。」有些头部机构的数据已经在公有云上，就在云端构建金融 Transformer 基础模型；像刚才提到的 Revolut，公开宣布是在 Nebius 这样的新兴算力云（Neo-cloud）上训练构建的；同时我也看到大量机构选择在本地自有数据中心（On-prem）部署。基础设施放在哪儿都有各自的成本与复杂度考量，但技术上在任何地方都能跑通。","section_id":"s03"},{"start_sec":808,"type":"text","speaker_id":"aser","zh":"至于消费者能看到什么变化——老实说我们现在才处在整个变革的最起点，更激动人心的还在明后年。但眼下已经开始显现的第一大变化是：反欺诈检测系统比去年实现了指数级跃升，这对所有人都是福音；第二大变化是银行与你沟通和推荐产品时会变得合理得多。我在银行业干了那么多年，大家都受够了那种荒唐体验：你的工资卡、储蓄账户、信用卡全在这家银行，结果它还天天给你发邮件推销「快来申请本行信用卡吧」！随着智能层上线，客户互动与沟通精准度会显著改善；而且单是把欺诈损失率压低几个百分点，省下的真金白银就足以把银行投入这套AI系统的所有成本赚回来了。","section_id":"s03"},{"start_sec":895,"type":"text","speaker_id":"chris","zh":"你这么一点拨我突然意识到了！作为消费者，我最近确实很少再收到烦人的盗刷误报提醒，同时真实的盗刷事件也变少了——正因为后台智能系统默默把风险拦住了、什么坏事都没发生，我们普通用户反而「无感」了，这真的很令人鼓舞。","section_id":"s03"},{"start_sec":938,"type":"text","speaker_id":"aser","zh":"我必须给你补充一个数据背景，普通消费者平时根本意识不到幕后战况有多激烈：全球金融欺诈和攻击的规模正在以令人难以置信的速度暴增！在攻击火力空前猛烈的情况下，顶尖银行的用户反而觉得误报变少了、骚扰邮件变少了，恰恰说明幕后那套智能机器承担了多么惊人的拦截工作。人们总容易被报纸上花里胡哨的小新闻夺走注意力，却忽略了支撑我们日常生活运转的底层机器。","section_id":"s03"},{"start_sec":1007,"type":"text","speaker_id":"chris","zh":"顺着安全这个话题深挖一下：我平时很少在播客里提自己的本职工作，其实我在国防与情报领域工作，因此对近期在美、英及欧洲各地愈演愈烈的网络攻击浪潮深有感触。大家很容易联想到AI发起的自动化网络攻击，站在银行业防御态势（Defensive posture）的角度，AI是如何在幕后充当金融业盾牌的？","section_id":"s04"},{"start_sec":1074,"type":"text","speaker_id":"aser","zh":"技术永远是硬币的两面：攻击数量确实在激增，但金融机构用来武装和保护自己的工具也在以同样迅猛的速度进化。就在过去几周里，我们协助发起了「开放安全AI联盟（Open Secure AI Alliance）」，汇聚跨行业领袖共享AI安全挑战；我们还推出了 OpenShell 等机制，在硬件底层为智能体设定规则与护栏，确保智能体严格运行在安全边界之内；同时过去几周我们也密集与全球系统重要性银行的首席信息安全官（CISOs）深度交流，倾听并支持他们的防御需求。","section_id":"s04"},{"start_sec":1135,"type":"text","speaker_id":"aser","zh":"幕后正在发生两件大事：第一，今天金融机构修补系统、修复漏洞的能力比历史上任何时期都强。而且大家都清醒地意识到，再也没有任何拖延的余地了——过去很多行业对底层那些跑了20年、整整20年没打过补丁的老旧核心平台总抱着「太底层了，以后再说吧」的心态，现在绝不允许这样了；好消息是，如今你可以调动一整支编程智能体大军协助程序员以极高速度打补丁、排查甚至过去根本不知道存在的隐患。","section_id":"s04"},{"start_sec":1225,"type":"text","speaker_id":"aser","zh":"我觉得当下很像1997、1998年——我们俩都经历过那个年代：当时硅谷冒出一种计算机病毒，短短一周内传遍全球，报纸头条全在惊呼「世界末日到了！病毒将占领地球，电脑再也没法用了！」结果三十年后的今天回头看，我们活得好好的，普通人日常甚至都不怎么担心传统电脑病毒了。今天也是同样的转折点：AI固然能快速挖掘漏洞，但也赋予了防御者前所未有的修复超能力。美国一家最大规模银行的高管最近告诉我，他们过去积压了整整两三年的开发与修补需求清单（Backlog），如今已经压缩到了几周或几个月！顺便提一句，这也回答了「银行还在招人吗」的问题——是的，银行正在招更多开发者，因为驾驭这些新工具大大激发了对优秀人类工程师的需求。","section_id":"s04"},{"start_sec":1316,"type":"text","speaker_id":"chris","zh":"你把银行业的过去与当下梳理得太清晰了。你本科学工程，大半辈子在华尔街干金融，如今来到英伟达执掌银行业与保险业全局——站在英伟达的视角来看银行业，你们看到了哪些最核心的变革机遇？","section_id":"s05"},{"start_sec":1382,"type":"text","speaker_id":"aser","zh":"回到我开篇说的：受监管金融服务业已经到了颠覆前夜。银行在对公、零售和财富管理业务上沉淀了海量客户数据。想想看，银行业存在的终极使命只有一件事——帮助人们实现梦想：买下心仪的房子和车子，为你创办和壮大企业提供融资支持。客户因为信任把所有数据交给了银行，但任何一个银行从业者都会吐槽：这些数据如今全被锁在各自隔绝的「数据孤岛（Silos）」里，根本没法联动！所以才会出现那种让人抓狂的荒诞场景：你去自己的开户行办房贷，它居然还要填表问你年收入多少——你心里直喊：「我所有进账流水都走你们账上，信用卡也是你们的，我干什么你们一清二楚，干嘛还问我？！」答案就是数据躺在另一个部门的系统里。","section_id":"s05"},{"start_sec":1452,"type":"text","speaker_id":"aser","zh":"因此站在英伟达的视角，我们看到赋能银行业（也就是帮助终端客户圆梦）有三大依次递进的战略机遇，而且先后顺序至关重要：第一桶，是用我们的算力基建、解决方案与开源模型，帮银行把所有孤岛数据连接起来，构建前面所说的「专属智能层」。第二桶，当银行拥有了自己掌控、理解并严密保护的专属智能层（这正是每家银行核心竞争优势的源泉）后，必须在上面构建一层「智能体运营层（Agentic layer）」，借助类似 OpenShell 的护栏工具，把底层智能转化为更好的反欺诈、客户交互、对公商机挖掘与新产品设计。","section_id":"s05"},{"start_sec":1531,"type":"text","speaker_id":"aser","zh":"第三桶则隐藏在银行技术栈的最底层，平时容易被外行忽视，那就是帮助银行有史以来第一次真正变成「实时企业（Real-time companies）」！哪怕在今天最顶尖的银行里，海量数据处理、定价测算、风险评估和情景分析依然要留到夜间花4到8个小时的批处理窗口去跑；而借助英伟达全栈加速计算，这些运算现在可以推进到近乎实时完成！银行归根结底时刻都在评估风险，实时风控显然远胜于延迟四小时；甚至如果监管机构能实时评估全行业风险而不是每月看一次滞后报表，整个金融体系都会稳健得多。「构建智能层 + 智能体激活 + 迈向实时银行」三者合一，将为消费者、企业与小微商户释放巨大的价值。","section_id":"s05"},{"start_sec":1622,"type":"text","speaker_id":"chris","zh":"这就聊到最核心的智能体（Agentics）了！当各行各业都在探索智能体普及、我自己也在个人和工作中试用 OpenShell 时，银行究竟该如何安全有效地落地智能体？毕竟不少普通储户看了夸张的新闻标题，心里还在发怵：「天哪，万一AI智能体失控暴走，把我账户里的钱全花光了怎么办？」虽然我知道那不是现实，但银行目前真正在推进的是什么？","section_id":"s06"},{"start_sec":1692,"type":"text","speaker_id":"aser","zh":"我们真得停止被报纸耸人听闻的标题牵着鼻子走了（笑）！首先，智能体没有任何主观恶意，它们不是邪恶生物，只是尽力执行人类下达的指令——有时因为指令本身不够完善才会导致不理想的结果。理解银行业的智能体应用，可以拆成三个层面来看：第一类是每个人日常都会用的通用个人效率智能体，比如每天早上帮我汇总收件箱、挑出五封必须立刻回复的紧急邮件，这类场景很简单也很实用；第二类是协助银行内部员工开展专业工作的智能体；第三类则是直接面向并与消费者互动的智能体。","section_id":"s06"},{"start_sec":1775,"type":"text","speaker_id":"aser","zh":"对于后面这两类核心业务智能体，必须建立极其严肃的治理框架。最贴切的类比就是：「像管理一名银行员工一样去思考和管理智能体。」一家大型银行动辄拥有6万、10万、20万甚至40万名员工，可银行高管晚上睡觉从不会担心「明天某个员工会不会卷走1亿美元潜逃？」为什么？因为员工处在严密的内控体系之下：他们只能访问职责所需的最小权限系统，每个季度都要通过监管合规考核，持续接受培训与审计。","section_id":"s06"},{"start_sec":1822,"type":"text","speaker_id":"aser","zh":"对待智能体必须完完全全采用同一套逻辑：信任、治理、权限控制与实时监控必须从第零天（Day zero）就内建其中！绝不能说「我们先只管把智能体搭出来、赋予全部系统权限，以后再慢慢想风控的事」，没有任何一家银行会那样招人。在严密管控的前提下，赋能员工知识工作的成效已经非常显著：多家银行已经公开披露，通过部署多智能体编排系统（Orchestrated agents），将对公客户经理（Commercial bankers）的业务绩效提升了25%！要知道，传统银行里一名对公客户经理每天有50%的时间都耗在后台查资料、做案头研究与审核流程上，只有50%的时间能跟客户交流；把繁琐的后台杂务交给边界清晰、受控可监控的智能体后，客户经理就能把时间花在他们最热爱也最创造价值的客户沟通上——而且智能体还有一个比人类更干脆的优点：一旦监控发现它稍微偏离预设轨道，你可以毫秒级立即叫停甚至销毁进程。","section_id":"s06"},{"start_sec":1928,"type":"text","speaker_id":"chris","zh":"确实如此！我自己日常同时跑着 OpenAI、Claude 和 Gemini 的智能体，甚至在家里用英伟达的 DGX Spark 跑着 Nemotron 模型搭配 OpenShell 来接管全屋智能家居自动化，所以我在安全护栏内对智能体生活方式适应得如鱼得水。像我们这样每天沉浸在AI里的人都很想知道：无论在C端个人消费还是B2B企业商业交易中，什么时候我们才能普遍看到「双方各自派出智能体协同推进交易、并在安全边界内调动金融资产」成为常态体验？这离我们还很远，还是近在咫尺？","section_id":"s07"},{"start_sec":2055,"type":"text","speaker_id":"aser","zh":"这会是一个循序渐进的自然演进过程。毕竟一旦涉及真金白银的金融资产，哪怕像你我这样天天跑智能体的人，今天也绝不会对智能体说「拿去管我的钱，随便你怎么操作都不用问我」，因为失误的代价太高了。但在银行面向消费者的交互端，先头部队已经上线投产了：比如我们在英国的合作伙伴国民威斯敏斯特银行（NatWest），已经基于英伟达 Nemotron 大模型在生产环境上线了一款帮客户分析消费支出规律、挖掘理财洞察的智能体——而且它能听懂并讲全英国所有地方方言！你清楚苏格兰、威尔士和爱尔兰口音差别有多大吧？","section_id":"s07"},{"start_sec":2111,"type":"text","speaker_id":"chris","zh":"我太太就是英国人，我们家亲戚散居在英国各地，所以我太明白不同方言之间的天壤之别了！","section_id":"s07"},{"start_sec":2118,"type":"text","speaker_id":"aser","zh":"没错，这套系统已经在真实生产环境跑起来了，接下来还会有上百个类似应用陆续演进，从支出洞察延伸到省钱建议。与此同时，我们也看到了「智能体商业（Agentic commerce）」的早期雏形：利用行为智能帮你挑选商品、通过对话提供购物建议。目前唯一还缺的最后一环，就是最终的「支付交易执行」——而这一步很快就会补上！预计在2027年，我们就会看到银行允许你为某个特定智能体签发一张「专属虚拟信用卡」：它不是实体卡，而是被严格锁定在极其狭窄用途与额度边界内的虚拟卡。经过这一阶段的磨合，大家就会放心地给智能体下达指令：「帮我买一双新鞋，最高允许花费300美元，买其他任何东西的权限都是0美元」，智能体就会严丝合缝地执行到位。","section_id":"s07"},{"start_sec":2222,"type":"text","speaker_id":"aser","zh":"至于硬币的另一面——金融行业短期内会允许外部第三方智能体直接进入银行核心金融系统吗？我认为离那一步还很远。最近摩根大通（J.P. Morgan）公开表态「绝不让外部第三方智能体直接进入内部系统」，我认为这是非常明智的决定，因为你无法控制外部智能体是如何被定义和训练的，风险实在太高。相比之下，我对2027年最期待的是由银行自己在深厚客户画像智能层之上构建「值得客户信赖的银行原生智能体」。","section_id":"s07"},{"start_sec":2278,"type":"text","speaker_id":"chris","zh":"顺着这点追问一下：在传统软件时代，我们发明了 API，让外部系统无需进入机构内部受保护腹地，就能在受控边界处交换数据。你觉得未来会不会演化出类似的「智能体交互接口（Agentic interfaces）」？比如我的个人智能体带着我布置的任务去敲银行的门，银行不放它进内网，但派出银行自己的受控智能体在边界接口处与我的智能体自主对接并完成业务？","section_id":"s07"},{"start_sec":2373,"type":"text","speaker_id":"aser","zh":"预测精确时间表一向很难，这肯定不会在明年一二季度就全面成熟，但它的萌芽其实已经开始了！给你分享一个真实案例：我最近和一家大型银行交流，他们估算目前打进该行客服中心的电话里，大概已经有20%不是真人打来的，而是AI智能体打来的！比如用户对自己的个人助手说「嘿，帮我给那家公司打个电话问清楚这件事」。这种电话咨询属于极低风险交互，而智能体对智能体（Agent-to-Agent）交互的复杂度还会不断攀升。","section_id":"s07"},{"start_sec":2435,"type":"text","speaker_id":"aser","zh":"你提到的「类API接口」思路非常精准，我预计它会率先在B2B商业环境中爆发——而且我们要跳出「智能体就是开口说话的语音助手」这种狭隘印象，智能体可以通过协议接口用多种方式高速通信。在约束条件非常明确的B2B供应链场景里，代表买方企业的智能体与代表认证供应商的智能体围绕特定原材料的采购价格与条款自动谈判敲定采购协议，这类应用在2027年大概率就会落地。至于个人财富领域，它会一步一个脚印地从生成洞察、提供投资组合再平衡建议慢慢演进（比如你统览全局资产的个人智能体向银行智能体询价试探），但在最顶层一定会保留一道极其严格的「真人终审验证层」——克里斯·本森必须亲自证明「是我本人而不是某个智能体」按下了最终批准键，这就是下一个前沿。","section_id":"s07"},{"start_sec":2536,"type":"text","speaker_id":"chris","zh":"完全理解！这也自然引出了我们节目的保留收官问题——一个天马行空、畅想未来的开放式提问：在光速狂飙的时代浪潮中，无论在什么时间尺度上，你个人最憧憬、最希望看到的未来图景是什么样的？","section_id":"s08"},{"start_sec":2589,"type":"text","speaker_id":"aser","zh":"容我先跳出银行业跑题一秒钟！因为我从小看着《星际迷航（Star Trek）》和《星球大战》长大，骨子里是个铁杆极客兼天文迷，眼下最让我热血沸腾的一件事就是「把数据中心搬上太空」！上周我去参加华盛顿的 GTC DC 大会，现场端详了我们专为太空环境打造的机架系统，我整个人都看呆了，那绝对是我这辈子见过最酷的东西！","section_id":"s08"},{"start_sec":2625,"type":"text","speaker_id":"aser","zh":"拉回到我深耕的金融服务业，展望未来两三年（2027到2029年），有三件事最让我兴奋：第一，最顶尖的银行将彻底榨取出数据智能层的价值，开始创造真正「一人一品（One-off / Audience of one）」的专属定制金融产品。今天银行所谓的个性化产品，其实只是备好七个标准产品包，看你符合哪一类就把你塞进哪个包里；而未来三年，行业将真正迈向为你量身定制一整套贴合你独特人生需求的专属金融方案。","section_id":"s08"},{"start_sec":2678,"type":"text","speaker_id":"aser","zh":"第二，我希望就在明年，能看到首批金融机构推出真正面向大众消费者的理财顾问智能体，有史以来第一次为每一个普通人提供真正的专业财务规划建议。今天如果你是身家数亿美元的富豪，你当然拥有无微不至的私人财富顾问；可普通工薪阶层很难获得真正懂自己的专业财务指导。当银行把深度的客户智能层转化为值得信赖的对话式智能体顾问时，每位普通人都会拥有一位真正懂你处境、贴心指导你如何打理资金的可信参谋。","section_id":"s08"},{"start_sec":2735,"type":"text","speaker_id":"aser","zh":"第三，我预计在2027年，服务整个银行业生态的横向底层技术供应商——也就是各大「核心银行系统平台（Core banking platforms）」——将密集发布重磅更新，全面拥抱这些AI与智能体能力，把变革红利带给每一家银行，而不仅仅是地球上最大的几家金融巨头。因为如果只有超级大行有实力自研这一切，而中小银行掉队，那将是非常危险的局面——中小银行对无数地方社区与小微企业至关重要。我知道幕后生态正在紧锣密鼓地推进，2027年一定会百花齐放！","section_id":"s08"},{"start_sec":2795,"type":"text","speaker_id":"chris","zh":"太令人振奋了！想想平时我和太太规划家庭生活时，总得自己跑去各家银行费劲研究怎么把我们的生活梦想勉强拼凑进银行现有的固定产品里——如果银行产品能反过来贴合每个人的梦想，那真是触手可及的美好改变。非常感谢你做客节目，希望未来几年随着智能体金融的演进，还能请回你带我们继续探索下一站！","section_id":"s08"},{"start_sec":2856,"type":"text","speaker_id":"aser","zh":"非常荣幸，克里斯！我随时乐意回来。瞧，我们正在让银行业变得酷起来，也在帮人们把梦想照进现实！","section_id":"s08"},{"start_sec":2864,"type":"text","speaker_id":"chris","zh":"「让银行业变酷」，我喜欢这句话！再次感谢，祝你一切顺利！","section_id":"s08"}]}</script>
+<script>
+(function(){
+function safe(f){try{f()}catch(e){}}
+var doc=document,root=doc.documentElement,$=function(s){return doc.querySelector(s)},all=function(s){return Array.prototype.slice.call(doc.querySelectorAll(s))};
+var store={get:function(k){try{return window.localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{window.localStorage.setItem(k,v)}catch(e){}}};
+safe(function(){root.classList.add('js')});
+safe(function(){
+ if(store.get('tp-theme')==='light')root.classList.add('light');
+ $('#theme').onclick=function(){var l=root.classList.toggle('light');store.set('tp-theme',l?'light':'dark')}});
+safe(function(){var spk=$('#spk');if(!spk)return;spk.onchange=function(e){var v=e.target.value;
+ all('.turn').forEach(function(t){t.classList.toggle('hide',!!v&&t.getAttribute('data-spk')!==v)});all('.marker-line').forEach(function(a){a.classList.toggle('hide',!!v)})}});
+safe(function(){var p=$('#prog'),top=$('#top');
+ function onS(){safe(function(){var st=window.pageYOffset||root.scrollTop,mh=root.scrollHeight-window.innerHeight;p.style.width=(mh>0?st/mh*100:0)+'%';top.classList.toggle('on',st>600);})}
+ window.addEventListener('scroll',onS);onS();top.onclick=function(){try{window.scrollTo(0,0)}catch(e){}}});
+safe(function(){var M=doc.querySelector('.wrap'),marks=[],cur=-1,cnt=$('#cnt'),q=$('#q'),tm;
+ function clear(){marks.forEach(function(m){var t=doc.createTextNode(m.textContent),pa=m.parentNode;pa.replaceChild(t,m);pa.normalize()});marks=[];cur=-1}
+ function go(d){if(!marks.length)return;if(cur>=0)marks[cur].classList.remove('cur');cur=(cur+d+marks.length)%marks.length;var m=marks[cur];m.classList.add('cur');
+  try{m.scrollIntoView({block:'center'})}catch(e){m.scrollIntoView()}cnt.textContent=(cur+1)+'/'+marks.length}
+ function run(){safe(function(){clear();var s=q.value.trim();if(!s){cnt.textContent='';return}
+  var sl=s.toLowerCase(),w=doc.createTreeWalker(M,NodeFilter.SHOW_TEXT,null,false),ns=[];while(w.nextNode())ns.push(w.currentNode);
+  ns.forEach(function(n){var t=n.nodeValue,tl=t.toLowerCase(),i=tl.indexOf(sl);if(i<0)return;var fr=doc.createDocumentFragment(),j=0;
+   while(i>=0){fr.appendChild(doc.createTextNode(t.slice(j,i)));var m=doc.createElement('mark');m.textContent=t.slice(i,i+s.length);fr.appendChild(m);marks.push(m);j=i+s.length;i=tl.indexOf(sl,j)}
+   fr.appendChild(doc.createTextNode(t.slice(j)));n.parentNode.replaceChild(fr,n)});
+  cnt.textContent=marks.length?'':'无结果';go(1)})}
+ q.oninput=function(){clearTimeout(tm);tm=setTimeout(run,200)};
+ q.onkeydown=function(e){if(e.key==='Enter')go(e.shiftKey?-1:1)};$('#next').onclick=function(){go(1)};$('#prev').onclick=function(){go(-1)}});
+})();
+</script></body></html>

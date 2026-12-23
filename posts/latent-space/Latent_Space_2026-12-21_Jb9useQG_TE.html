@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>YC 的 AI 原生重塑：400 万行代码、合伙人重拾键盘、三个月冲上 200 万 ARR 与太空数据中心｜Jared Friedman (Y Combinator)</title>
+<style>
+:root{--bg:#0c0a09;--bg-card:#1c1917;--text:#f5f5f4;--text-muted:#a8a29e;--border:#292524;--link:#60a5fa;--tag-bg:#44403c;--tag-text:#d6d3d1;--hl:#854d0e;--shadow:0 1px 2px rgba(0,0,0,.35);--radius:12px;--max:760px}
+html.light{--bg:#f7f5f2;--bg-card:#fff;--text:#1c1917;--text-muted:#78716c;--border:#e7e5e4;--link:#2563eb;--tag-bg:#e7e5e4;--tag-text:#57534e;--hl:#fde68a;--shadow:0 1px 2px rgba(28,25,23,.04)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.8;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:var(--link)}
+.wrap{max-width:var(--max);margin:0 auto;padding:28px 20px 80px}
+header.hero,.card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:28px 24px 22px;box-shadow:var(--shadow);margin-bottom:22px}
+.card{padding:18px 24px}
+.eyebrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.pill{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--tag-bg);color:var(--tag-text);font-weight:500}
+.pill.accent{background:#172554;color:#93c5fd}html.light .pill.accent{background:#eff6ff;color:#2563eb}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 14px;font-weight:700}
+.sub{color:var(--text-muted);font-size:.95rem;margin:0 0 8px}
+.yt-link{word-break:break-all;text-decoration:none;border-bottom:1px solid var(--link)}
+details.meta{margin-top:16px;border-top:1px solid var(--border);padding-top:12px}
+details summary{cursor:pointer;color:var(--text-muted);font-size:.9rem;user-select:none;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▸ ";display:inline-block;transition:transform .15s}
+details[open]>summary::before{transform:rotate(90deg)}
+.meta-grid{display:grid;gap:8px;margin:12px 0 0}
+.meta-row{display:grid;grid-template-columns:88px 1fr;gap:8px;font-size:.88rem}.meta-row dt{color:var(--text-muted)}.meta-row dd{margin:0}
+.intro h3{font-size:.85rem;color:var(--text-muted);margin:14px 0 4px;font-weight:600}.intro h3:first-child{margin-top:0}.intro p{margin:0}.intro ul{margin:0;padding-left:1.2em}
+.verdict{border-left:3px solid var(--link);padding-left:12px}
+.t{color:var(--text-muted);font-variant-numeric:tabular-nums;font-weight:400;font-size:.85em;margin-right:8px}
+.legend{display:flex;flex-wrap:wrap;gap:10px 16px;margin:0 0 22px;padding:0 4px;font-size:13px;color:var(--text-muted)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.legend em{font-style:normal;font-size:11px;margin-left:4px;opacity:.7}
+main.transcript{display:flex;flex-direction:column;gap:14px}
+.turn{display:grid;grid-template-columns:116px 1fr;gap:12px;align-items:start}
+.transcript.plain .turn,.turn.plain{display:block;grid-template-columns:none}
+.transcript.plain .label,.turn.plain .label{display:none}
+.transcript.plain .content,.turn.plain .content{padding:14px 18px;border-radius:12px;background:var(--cbg,rgba(255,255,255,.04));border-left:3px solid var(--c,#3b6ea5)}
+.transcript.plain .content p{margin:0 0 .85em}.transcript.plain .content p:last-child{margin-bottom:0}
+.label{padding-top:10px}
+.badge{display:inline-block;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:8px;white-space:nowrap;max-width:112px;overflow:hidden;text-overflow:ellipsis;background:var(--cbg);color:var(--c)}
+html.light .badge{background:var(--cbgl)}
+.content{background:var(--bg-card);border:1px solid var(--border);border-left:4px solid var(--c);border-radius:var(--radius);padding:14px 18px;box-shadow:var(--shadow);min-width:0}
+.content p{margin:0 0 .85em}.content p:last-child{margin-bottom:0}
+.tag{display:inline-block;font-size:11.5px;line-height:1.4;padding:1px 7px;margin:0 2px;border-radius:6px;background:var(--tag-bg);color:var(--tag-text);font-weight:500;vertical-align:1px}
+.marker-line{text-align:center;padding:4px 0}.marker-line .tag{font-size:12px;opacity:.85}
+footer.note{margin-top:36px;padding-top:16px;border-top:1px solid var(--border);color:var(--text-muted);font-size:.85rem;text-align:center}
+#prog{position:fixed;top:0;left:0;height:3px;background:var(--link);width:0;z-index:50}
+#bar{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--border);display:none;gap:8px;align-items:center;padding:8px 16px;flex-wrap:wrap}html.js #bar{display:flex}
+#bar input,#bar select,button{font:inherit;font-size:13px;padding:4px 10px;border:1px solid var(--border);border-radius:6px;background:var(--bg-card);color:var(--text)}
+button{cursor:pointer}#bar .sp{flex:1}#cnt{font-size:12px;color:var(--text-muted)}
+mark{background:var(--hl);color:inherit;border-radius:2px}mark.cur{outline:2px solid var(--link)}
+.hide{display:none!important}
+#top{position:fixed;right:20px;bottom:24px;width:42px;height:42px;border-radius:50%;display:none}html.js #top.on{display:block}
+@media(max-width:560px){.turn{grid-template-columns:1fr;gap:6px}.label{padding-top:0}.wrap{padding:20px 12px 60px}header.hero{padding:20px 16px}}
+
+/* two-layer: summaries → body */
+.summaries{margin:0 0 28px}
+.sum-head{margin:0 0 14px}
+.sum-head h2{font-size:1.15rem;margin:0 0 4px;font-weight:700}
+.sum-hint{margin:0;color:var(--text-muted);font-size:.88rem}
+.sum-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:none}
+.sum-item{margin:0}
+.sum-card{display:block;text-decoration:none;color:inherit;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow);transition:border-color .15s,box-shadow .15s}
+.sum-card:hover{border-color:var(--link);box-shadow:0 0 0 1px var(--link)}
+.sum-top{display:flex;align-items:baseline;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.sum-num{flex:0 0 auto;width:1.6em;height:1.6em;border-radius:50%;background:var(--link);color:#fff;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.sum-title{font-weight:700;font-size:1.02rem;flex:1;min-width:0}
+.sum-go{font-size:12px;color:var(--link);white-space:nowrap;font-weight:500}
+.sum-body{margin:0 0 .7em;color:var(--text);font-size:.95rem;line-height:1.75}
+.sum-body:last-child{margin-bottom:0}
+.body-div{margin:28px 0 12px;padding-top:18px;border-top:1px solid var(--border)}
+.body-h{font-size:1.15rem;margin:0;font-weight:700}
+.body-sec{margin:0 0 22px;scroll-margin-top:56px}
+.body-sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 10px;flex-wrap:wrap}
+.body-sec-head h3{font-size:1.05rem;margin:0;font-weight:700}
+.back-sum{font-size:12px;color:var(--link);text-decoration:none;white-space:nowrap}
+.back-sum:hover{text-decoration:underline}
+
+/* per-speaker colors */
+.spk-0{--c:#3b6ea5;--cbg:#25313f;--cbgl:#e7eef4}
+.spk-1{--c:#c0663a;--cbg:#4a2f21;--cbgl:#f7ede7}
+.spk-x{--c:#78716c;--cbg:#36322f;--cbgl:#efeeed}
+</style></head><body>
+<div id="prog"></div>
+<div id="bar"><input id="q" type="search" placeholder="搜索全文…" size="14"><button id="prev" type="button">↑</button><button id="next" type="button">↓</button><span id="cnt"></span>
+<select id="spk"><option value="">全部发言人</option><option value="basil">Basil Chatha（Latent Space Forward Deployed 主持）</option><option value="jared">Jared Friedman（Y Combinator 合伙人）</option></select><span class="sp"></span><button id="theme" type="button" title="切换明暗">🌓</button></div>
+<div class="wrap">
+<header class="hero">
+<div class="eyebrow"><span class="pill accent">Latent Space</span><span class="pill">2026-12-21</span></div>
+<h1>YC 的 AI 原生重塑：400 万行代码、合伙人重拾键盘、三个月冲上 200 万 ARR 与太空数据中心｜Jared Friedman (Y Combinator)</h1>
+<p class="sub">嘉宾：Jared Friedman（Y Combinator 合伙人，Scribd 联合创始人） · 约 69 分钟（4120 秒）</p>
+<p class="sub">链接：<a class="yt-link" href="https://www.youtube.com/watch?v=Jb9useQG_TE" target="_blank" rel="noopener">https://www.youtube.com/watch?v=Jb9useQG_TE</a></p>
+<details class="meta"><summary>元信息 / 字幕说明</summary><dl class="meta-grid"><div class="meta-row"><dt>节目</dt><dd>Latent Space</dd></div><div class="meta-row"><dt>发布时间</dt><dd>2026-12-21</dd></div><div class="meta-row"><dt>时长</dt><dd>约 69 分钟（4120 秒）</dd></div><div class="meta-row"><dt>字幕来源</dt><dd>yt-dlp 自动生成英文字幕（en-orig）。中文为全文通顺改写。</dd></div><div class="meta-row"><dt>视频 ID</dt><dd>Jb9useQG_TE</dd></div></dl></details></header>
+<section class="card intro">
+<h3>一句话概述</h3><p>本期 Latent Space「Forward Deployed」系列由 Basil Chatha 主持，深度对话 Y Combinator（YC）合伙人、Scribd 联合创始人 Jared Friedman，首次从内部完整揭秘 YC 向「AI 原生软件公司」转型的台前幕后。自 2025 年圣诞节 Claude Code 迎来能力质变以来，YC 仅十余人的工程团队与合伙人们在 9 个月内写下了超过 400 万行代码（远超此前 20 年总和），将内部社交网络 Bookface 升级为涵盖销售 CRM、招聘、法务与财务自动化的创业者软件全家桶，并计划向全球创始人免费开放。Jared 还分享了串联五家 YC 公司打造的「合伙人 Office Hour 模拟器」、开源模型后训练（Post-training）复兴、自建 GPU 集群、超音速航发跨界发电与太空数据中心 Starcloud，以及最新批次创业公司三个月冲上 200 万美元 ARR、销售与工程人员比例倒挂、「为智能体造产品」与硬科技占比突破 20% 等前沿趋势。</p>
+<h3>核心要点 / 章节概览</h3><ul><li>9 个月突破 400 万行代码与免费软件帝国：从 2007 年保罗·格雷厄姆（Paul Graham）手写 Hacker News 到 2025 年，YC 累计代码不到 100 万行；而在 Claude Code 爆发后的 9 个月内飙升至 400 万行以上。YC 借鉴谷歌用 AdWords 印钞机补贴免费产品的模式，靠早期股权回报向全球早期创始人免费提供全套运营与法务财务后台软件。</li><li>合伙人重拾键盘与亲自当首任客户：Garry Tan 单枪匹马提交数百万行代码，多数合伙人重回编程一线，不仅找回了早期创业体感，还让 YC 作为「中型软件公司」直接成为 Conductor、Cappy、Cmux 等批次内开发工具公司的理想早期付费客户。</li><li>开源后训练复兴与消费级 AI 的 COGS 难题：以串联 Lemon Slice、Wafer、Deepgram、Corgi 与 Ploy 五家校友公司打造的「Office Hour 模拟器」为例，GLM、DeepSeek 等近前沿开源模型叠加上低门槛后训练工具，让垂直场景微调重获新生；与此同时，消费级 AI 告别了传统 SaaS 的零边际成本，巨额融资很大程度上是为了补贴高昂的推理成本（COGS）。</li><li>算力与电力全链条突围：面对从 ASML、台积电到变压器与电网审批的史诗级瓶颈，YC 联合 Together AI 搭建专属 GPU 集群；校友公司 Boom Supersonic 将自研超音速喷气发动机改装为「Superpower」燃气轮机卖给数据中心输血造飞机，Starcloud 则因地面建站政治阻力剧增而将测试 GPU 送入太空轨道。</li><li>三个月 200 万 ARR、两类顶尖创始人与岗位的倒挂：2026 夏季批次多家公司在三个月孵化期内从零做到 200 万美元 ARR，单次孵化可高频转型试错；最顶尖的 AI 构建者分化为「20 岁竞赛编程出身的 AI 原生代」与「Garry Tan / Boris Cherny 式擅长指挥千军万马智能体的资深工程管理者」，而早期团队甚至出现 4 人做到千万 ARR、销售与工程师人数 2:1 倒挂的奇观。</li><li>为智能体造产品与硬科技崛起：从「做出人们想要的东西」演进为「做出智能体想要的东西」（如 AgentMail、AgentPhone 以及因对机器人开户友好而二次爆发的 Supabase）；同时对早期「护城河焦虑」祛魅，硬科技项目在最新批次占比已翻倍突破 20%，涵盖国防、机器人、太空与培养皿生物脑计算。</li></ul>
+<h3>值得看 / 可跳过</h3><p class="verdict">强烈推荐：信息密度极高的一线创投观察，既有 YC 自身用 AI Coding 彻底重构组织与软件栈的一手实录，也有对 2026 年硅谷最新创业生态（ARR 增速、团队结构、算力基建、Agent 经济与硬科技爆发）最鲜活的切片。</p>
+<h3>适合人群</h3><p>AI 创业者、软件工程师、风险投资人、关注 Agent 基础设施与算力能源供应链的读者</p>
+</section>
+<nav class="summaries" id="summaries">
+<div class="sum-head"><h2>逐段总结</h2><p class="sum-hint">点某一段可跳到下方对应原文</p></div>
+<ol class="sum-list">
+<li class="sum-item">
+<a class="sum-card" href="#sec-s01">
+<div class="sum-top"><span class="sum-num">1</span><span class="sum-title">九个月写下 400 万行代码：为什么 YC 自视为一家 AI 原生软件公司？</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">Jared 首次对外阐明 YC 内部其实将自己定位为一家「AI 原生软件公司」，并回应了前几周那张引来全网群嘲「全是 Vibe Coding 垃圾代码」的 YC 代码库指数级暴涨图：他认为嘲讽 AI 写代码的论调几年内就会沦为笑柄。回溯历史，保罗·格雷厄姆（Paul Graham）早在 2007 年就写下了 Hacker News 和基于 Lisp 的内部申请评审系统；但从 2007 到 2025 年近二十年间，小团队手敲代码累计不足 100 万行，而今年前 9 个月直接冲破 400 万行（还未计入 G-Brain、G-Stack、QM 等 YC 首批开源项目）。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s02">
+<div class="sum-top"><span class="sum-num">2</span><span class="sum-title">从 Bookface 到免费创业软件帝国：像谷歌 AdWords 一样补贴全球创始人</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">回顾 YC 软件史：2005 年首届申请还靠发邮件和打印传阅，2010 年代初 Garry Tan 亲手敲出了仅供校友每日高频使用的私密社交网络 Bookface（融合了 Facebook、LinkedIn 与 Twitter），2016 年起陆续推出帮众多校友招到半数团队的 Work at a Startup、免费创业课 Startup School 与联创匹配平台 Co-founder Matching。Jared 将 YC 的商业模式类比为谷歌：谷歌靠地下室印钞机般的 AdWords 支撑起免费的谷歌地图与相册，YC 则靠投资 Airbnb、Stripe、Coinbase 等带来的数十亿美元回报，向全球创始人免费赠送工具。2022 年合并单一代码库（Monorepo）统一了产品视图，而 2025 年圣诞假期 Claude Code 的质变彻底释放了仅十余人工程团队的产能。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s03">
+<div class="sum-top"><span class="sum-num">3</span><span class="sum-title">服务极早期创始人的全套工具链与全自动法务财务中台</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">新增的数百万行代码目前大多运行在私密环境中：YC 正将 Bookface 打造成创业者的「公司大脑」，内置销售 CRM、市场、客户调研、融资、招聘与法务后台套件，以「当期批次把该工具作为主工作流的比例」为核心指标，并计划明年推出面向公众的版本。针对是否会与批次内 CRM 创业公司竞争的疑问，Jared 解释两个人的极早期初创公司对商业 SaaS 而言是付费差、没人愿意好好服务的坏客户，YC 只负责扶上马，等公司壮大自然会毕业迁往 Salesforce 或校友企业级 CRM。此外，由 Optimizely 联创、YC 合伙人 Pete Koomen 牵头，大量代码被用于自动化每年上千家被投企业繁琐至极的公司注册、发股、开户与数十亿美元投资账目管理。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s04">
+<div class="sum-top"><span class="sum-num">4</span><span class="sum-title">合伙人重拾键盘与「YC 亲自当早期客户」：从 Conductor 到 Cmux</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">由于 YC 合伙人全都是程序员出身的成功校友创始人，过去公司做大后被迫挂起键盘曾是人生憾事；如今在 Claude Code 浪潮下，大多数合伙人重拾编程，Garry Tan 今年更是单枪匹马上线了数百万行代码。正如当年保罗·格雷厄姆白天做创业辅导、晚上写 Hacker News 修服务器故障从而对创始人充满共情一样，亲自用 AI 写代码彻底刷新了合伙人们的认知模型与选项目眼光。更妙的是，YC 自身已成为一家「决策快、有真实痛点且付得起钱的中型软件公司」，直接充当了 AI 编程界面 Conductor（Garry 每日在 Slack 群高频提反馈并助其出圈）、新一代工具 Cappy 以及专为编程智能体打造的终端 Cmux（办公室就在走廊 100 英尺外）的首批重度客户。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s05">
+<div class="sum-top"><span class="sum-num">5</span><span class="sum-title">五家校友技术拼出「Office Hour 模拟器」与开源模型后训练复兴</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">谈及未来 12 个月看好的生态方向，Jared 点名「开源模型、后训练（Post-training）、微调与自建推理」。YC 刚公开上线的「Office Hour 模拟器」让你能像打 Zoom 视频一样与 YC 合伙人的 AI 数字人面对面聊创业，其底层串联了五家 YC 公司：Lemon Slice 负责说话人脸，Wafer 负责极速托管开源大脑推理，创立十年的 Deepgram 负责嘈杂环境降噪语音识别，Ploy 生成了酷似宇宙飞船的 3D WebGL 启动动画，实体机则铺设在校友保险公司 Corgi 即将开业的百家咖啡馆里。Jared 指出，前两年法律 AI 巨头跟风后训练踩坑是因为当时开源底座太差且被闭源基础模型升级碾压；如今 GLM、DeepSeek 等开源模型已逼近前沿，加上 Claude Code 都能代劳后训练，针对同人小说创作（顶尖实验室只卷写代码以追求递归自我进化，导致大模型文笔反而倒退、讲笑话极烂）等非标场景的微调正迎来全面复兴。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s06">
+<div class="sum-top"><span class="sum-num">6</span><span class="sum-title">卖 RL 环境与数据给大模型实验室还能火多久？消费级 AI 首次面临高昂 COGS</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">针对「做强化学习（RL）环境与数据卖给大模型实验室」的创业热潮，Jared 回忆 2020 年看 Scale AI 每轮暴涨时都担心数据会被商品化，直至其被 Meta 收购并执掌 Muse 团队；过去两年 YC 又有约十余家向实验室卖独特数据或 RL 环境的公司在短短一两年内从零冲上数千万美元年营收，且涉及人类审美、幽默感与好文笔的偏好数据很难靠纯合成数据自给自足。聊到个人智能体（如 Instinct 等）为何动辄融资十亿美元时，Jared 指出软件行业几十年来第一次真正面临高昂的销货成本（COGS）：传统 SaaS 甚至十倍加价转售存储的 Dropbox 边际服务成本都微乎其微，B2B AI 公司也能很快跑通单客经济模型，唯独面向 C 端或补贴免费额度的产品（如支持任意开源模型的编码器 OpenCode）必须融巨资来支付庞大的推理账单。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s07">
+<div class="sum-top"><span class="sum-num">7</span><span class="sum-title">算力与电力全链路大堵车：自建 GPU 集群、超音速航发改燃气轮机与太空数据中心</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">面对巨头扫空全球显卡、有钱也买不到算力的市场失灵，YC 由合伙人 Ankit 牵头联合 Together AI 等组建了内部瞬间被订满的专属 GPU 集群（致敬早期率先布局 Andromeda 集群的 Nat Friedman 与 Daniel Gross）。Jared 剖析这场人类历史上按通胀调整后耗资最巨的基础设施建设正遭遇全链条卡脖子：从 ASML 光刻机、台积电产能，到各国愈演愈烈的反数据中心政治阻力、电网配额乃至高压变压器与电容全面缺货。YC 投资组合中涌现出两大奇招：一是造超音速客机的 Boom Supersonic 发现天然气发电机本质就是拆掉前风扇接发电机的喷气发动机，顺势推出「Superpower」燃气轮机卖给数据中心狂赚数十亿美元反哺客机研发，还顺带付费攒下海量发动机可靠性测试时长；二是太空数据中心 Starcloud，已将测试 GPU 送入轨道并攻克宇宙辐射与真空散热难题——不是因为太空更便宜，而是随着地面各国政府严卡审批，太空很快可能成为唯一获准新建大型 AI 数据中心的地方。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s08">
+<div class="sum-top"><span class="sum-num">8</span><span class="sum-title">AI 原生创业新常态：三个月冲上 200 万 ARR、高频转型与两类顶级创始人画像</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">对比 ChatGPT 前后的 YC 批次，最震撼的变化是「团队极小却增速极快」：过去两年做到 100 万美元营收融 A 轮已是前 15%-20% 的优等生，如今 2026 夏季批次有多家公司在短短三个月孵化期内常规化地从零直接冲上 200 万美元 ARR——既因入营前就已交付 V1 且能「煮沸大海」式试错、在单批次内连续多次转型，更因垂直 AI 智能体能替客户干活，签单金额比传统 B2B SaaS 大十倍以上。在创始人画像上，「懂技术」的定义正被改写，目前最顶尖的 AI 构建者呈现两极分化：一类是 20 岁上下、高中打算法竞赛出身的 AI 原生年轻极客；另一类则是以 Garry Tan、OpenClaw 作者 Peter Steinberger 与 Claude Code 作者 Boris Cherny 为代表的资深工程管理者——管过庞大的人类研发团队，因而极擅长指挥成群的智能体化身「千倍工程师」。此外，4 人团队做到千万 ARR 屡见不鲜，且由于客户仍不愿向 AI 销售买单，早期企业软件团队罕见地出现了「销售与工程师人数 2:1 倒挂」的现象。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s09">
+<div class="sum-top"><span class="sum-num">9</span><span class="sum-title">「做出智能体想要的东西」：AgentMail、Supabase 爆发、AgentPhone 与护城河焦虑祛魅</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">当买卖双方都可能变成智能体时，YC 的经典格言正衍生出新命题：「做出智能体想要的东西（Make something agents want）」。由于 Gmail 等传统服务把机器人当垃圾邮件制造者层层拦截，专门给 OpenClaw、Hermes 等智能体提供专属邮箱的 AgentMail 与提供专属手机号的 AgentPhone 应运而生；恰如亚马逊近期封杀购物智能体被保罗·格雷厄姆视作颠覆亚马逊的良机，2020 年成立的托管数据库 Supabase 正因文档清晰且不拦截机器人开户，在 Claude Code 建站潮中被智能体高频自动选用而迎来二次暴涨。针对创投圈「写代码太容易所以不再投软件」及创始人的「护城河（Moats）焦虑」，Jared 认为这是过度矫枉过正：正如当年 Dropbox 被嘲笑只是 S3 套壳、Stripe 文档完全公开却无人能轻易克隆一样，真正的深层护城河在创业早期往往看不见，大型 SaaS 在「SaaS 末日论」后的股价反弹便是印证。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s10">
+<div class="sum-top"><span class="sum-num">10</span><span class="sum-title">硬科技占比突破 20%：培养皿生物脑计算、大模型加速基础科研与长尾疾病自动化</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">YC 最新批次中硬科技（Hard Tech）公司的占比已从历史常规的 5%-10% 跃升至 20% 以上。Jared 分析这并非因为看空软件，而是得益于 SpaceX 与 Anduril 验证了硬科技的史诗级风投回报、大模型突破让沉寂多年的机器人赛道真正可用，以及 AI 激发了年轻创始人的宏大野心——最新批次甚至有两家公司正在研发「培养皿中的生物大脑」来执行超低功耗计算以挑战硅基芯片。更令他乐观的是，前沿实验室掌门人（如 Sam Altman 与 Dario Amodei，Anthropic 甚至刚建了湿实验室）并非唯利是图地只做白领办公自动化，而是怀揣「用 AI 解决基础科学」的初心：大模型将大幅降低喷气发动机、生物脑与生物医药的底层科研成本，用成千上万智能体攻克过去无利可图的长尾罕见病，而连接模型突破与临床试验、现实世界协同的中间层正是初创公司的巨大机遇。</p>
+</a></li>
+</ol></nav>
+<div class="body-div" id="body"><h2 class="body-h">原文</h2></div>
+<div class="legend"><span class="spk-0">Basil Chatha（Latent Space Forward Deployed 主持）<em>主持</em></span><span class="spk-1">Jared Friedman（Y Combinator 合伙人）<em>嘉宾</em></span></div>
+<main class="transcript" id="main">
+<section class="body-sec" id="sec-s01">
+<div class="body-sec-head"><h3>九个月写下 400 万行代码：为什么 YC 自视为一家 AI 原生软件公司？</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-1 guest" data-spk="jared"><div class="label"><span class="badge" title="Jared Friedman（Y Combinator 合伙人）">Jared</span></div><div class="content">
+<p><span class="t">00:00</span>现在在 YC 的三个月孵化期里，初创公司从零直接冲上 200 万美元年度经常性收入（ARR）已经成了家常便饭——在 AI 时代之前，整个 YC 历史上恐怕连一家做到的公司都没有，那根本是不可能的事。从今年年初到现在，我们的代码库已经一举冲破了 400 万行代码，过去 9 个月写下的代码比前 20 年加起来还要多得多。我甚至觉得，用不了多久，太空可能会成为你唯一还能获准建造大型 AI 数据中心的地方；而在我们最新一期批次里，居然有两家公司正在培养皿里培育能真正执行计算任务的生物大脑！一旦你开始认真思考「智能体经济（agent economy）」——当智能体成为拥有独立身份、偏好乃至专属经济体系的经济行为体时，整个世界会迅速变得无比魔幻。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="basil"><div class="label"><span class="badge" title="Basil Chatha（Latent Space Forward Deployed 主持）">Basil</span></div><div class="content">
+<p><span class="t">00:48</span>今天我们请到了 Y Combinator（YC）合伙人、此前曾联合创立文档分享平台 Scribd 的 Jared Friedman。我没漏掉什么履历吧？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jared"><div class="label"><span class="badge" title="Jared Friedman（Y Combinator 合伙人）">Jared</span></div><div class="content">
+<p><span class="t">00:58</span>没有，这确实就是我这辈子干过的仅有的两份工作。（笑）</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="basil"><div class="label"><span class="badge" title="Basil Chatha（Latent Space Forward Deployed 主持）">Basil</span></div><div class="content">
+<p><span class="t">01:02</span>太棒了。开录前你刚跟我透露，YC 正在转型成为一家「AI 原生软件公司（AI-native software company）」。我好像从没听你们在公开场合这么提过——到底发生了什么？为什么会有这场转型，又是从什么时候开始的？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jared"><div class="label"><span class="badge" title="Jared Friedman（Y Combinator 合伙人）">Jared</span></div><div class="content">
+<p><span class="t">01:12</span>我觉得这个话题聊起来会很有意思，因为全世界恐怕没几个人会把 YC 看作一家软件公司，听到我们用这个词形容自己肯定会大吃一惊——绝大多数人都把 YC 当成创业加速器或风险投资机构（VC）。但在我们内部，我们确实把自己视作一家软件公司。所以我想借今天这个机会，头一回向外界讲讲我们为什么要转型成软件公司，以及我们打算拿这海量的软件去干什么。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="basil"><div class="label"><span class="badge" title="Basil Chatha（Latent Space Forward Deployed 主持）">Basil</span></div><div class="content">
+<p><span class="t">01:37</span>这一切是从什么时候开始的？几个星期前你在推特（X）上发过一张图，应该就是导火索吧？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jared"><div class="label"><span class="badge" title="Jared Friedman（Y Combinator 合伙人）">Jared</span></div><div class="content">
+<p><span class="t">01:44</span>哈哈，那条推文确实很适合拿来聊聊！我当时只是发了一张客观展示过去 14 年间 YC 代码库规模变化的折线图，结果推特网友非常不买账，全网追着嘲笑了我整整一个礼拜。好在我脸皮厚，完全不往心里去。大家嘲讽的点无非是：「哦，肯定全是靠感觉乱写的垃圾代码（vibe-coded slop），根本算不上正经代码」云云。老实说，我觉得这种论调过几年回头看会非常打脸——因为未来几乎所有软件都将由 AI 编写，那种觉得「非得靠人类肉乎乎的手指头一行行敲出来的才叫真软件」的执念，过几年听起来会荒唐至极。我发那条推文的本意，其实是感叹像 YC 这样规模相当小的团队，如今居然能写出如此惊人数量级的软件。当然，网友有一个质疑非常合理：「你们一个办加速器的，到底要 400 万行代码干什么用？！」听起来确实挺离谱的，我后来发了一条简短澄清，但那只是冰山一角。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="basil"><div class="label"><span class="badge" title="Basil Chatha（Latent Space Forward Deployed 主持）">Basil</span></div><div class="content">
+<p><span class="t">03:07</span>如果让你划一个时间节点，你会说从哪一天起 YC 正式变成了一家 AI 原生软件公司？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jared"><div class="label"><span class="badge" title="Jared Friedman（Y Combinator 合伙人）">Jared</span></div><div class="content">
+<p><span class="t">03:15</span>大概就是今年年初，基本和那张图表上曲线垂直起飞、进入指数级爆发的时间点吻合。往回追溯的话，那张图只画到了 2012 年，但其实 YC 从 2006 年底、2007 年初就开始写软件了——当时 YC 成立才一两年，掌舵人保罗·格雷厄姆（Paul Graham，简称 PG）亲手写下了 YC 的第一款软件，那就是 2007 年上线的科技社区 Hacker News。所以写软件的基因从 YC 诞生之初就刻在骨子里了；但从 2007 年 PG 写下第一行 Hacker News 代码一直到 2025 年，我们累计写下的代码总共还不到 100 万行。这完全合情合理，毕竟我们没有谷歌那种几万人的庞大工程军团，靠少数几个人纯手敲，近 100 万行已经是相当庞大的代码量了。然而从今年年初到现在，我们一举冲破了 400 万行大关——短短 9 个月里写的代码，比前 20 年的总和还要多得多！</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="basil"><div class="label"><span class="badge" title="Basil Chatha（Latent Space Forward Deployed 主持）">Basil</span></div><div class="content">
+<p><span class="t">04:17</span>你们具体都在造什么？像最近大家看到的 G-Brain、G-Stack、QM，还有 Paxil 这些开源项目都算在里面吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jared"><div class="label"><span class="badge" title="Jared Friedman（Y Combinator 合伙人）">Jared</span></div><div class="content">
+<p><span class="t">04:27</span>其实那张图甚至还没把这些开源项目算进去！要是把它们也加上，还得再多出好几百万行代码。那些确实是 YC 成立以来首次对外发布的开源项目；而在前 19 年里，我们写软件主要只是为了让 YC 自身能正常运转起来。很多人没意识到，运营一家 YC 这种体量的机构本身就需要海量软件支撑：举个例子，2005 年夏季 YC 第一期批次招生时，我们连个在线申请网页都没有，申请人只能把申请材料塞进电子邮件发到指定邮箱，我们再把邮件一页页打印在纸上互相传阅评审。这套土办法很快就不堪重负了，于是 PG 写的第一套内部软件就是用 Lisp 语言开发的在线申请表单与内部评审工具。随着每期申请量从几百份暴增到几千份、再到如今每期数万份，加上投资的校友公司越来越多，我们不得不持续编写软件来辅助评审和追踪所有被投公司。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s02">
+<div class="body-sec-head"><h3>从 Bookface 到免费创业软件帝国：像谷歌 AdWords 一样补贴全球创始人</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-1 guest" data-spk="jared"><div class="label"><span class="badge" title="Jared Friedman（Y Combinator 合伙人）">Jared</span></div><div class="content">
+<p><span class="t">05:55</span>再到 2010 年代初，陈嘉兴（Garry Tan）加入 YC 工作时，发现校友创始人数量庞大却很难彼此保持联系，于是他用纯手工敲代码的方式（那可是远远早于 AI 的年代）写出了一个叫 Bookface 的网站。这个名字是对 Facebook 的双关调侃，相当于专属于 YC 创始人的私密社交网络——把 Facebook、LinkedIn 和 Twitter 揉在了一起。很长一段时间里它都是严守的内部机密，最近风声漏出去了我才公开聊它：绝大多数 YC 创始人每天都会刷 Bookface，粘性高得惊人。到了 2016 年前后（也就是图表出现第一波小尖峰的时候），我们开始构建面向公众的软件，第一款就是很多人没怎么听过但极其成功的招聘平台 Work at a Startup——求职者只需填一份简历附上 LinkedIn，就能直接触达所有正在招人的 YC 初创公司；直到今天它依然是全球去早期创业公司找工作最好的地方，许多 YC 创始人告诉我他们一半的团队都是在这上面招到的。尝到甜头后我们步子迈得更大了：2018 年推出了让数十万人免费完成创业启蒙（许多人初高中时就在上面学第一堂创业课）的在线课程网站 Startup School；2021 年又推出了号称「联合创始人版 Tinder」的第一个联创匹配平台 Co-founder Matching。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jared"><div class="label"><span class="badge" title="Jared Friedman（Y Combinator 合伙人）">Jared</span></div><div class="content">
+<p><span class="t">08:22</span>我 2016 年加入 YC 后，一直对一个愿景无比兴奋：由 YC 为创业者和未来的准创业者打造海量实用软件，并且向全世界完全免费开放！要知道，普通初创公司如果做联创匹配或创业招聘网站，必须收费才能活下去；但 YC 非常独特，我们的逻辑很像谷歌（Google）——谷歌向全世界免费赠送谷歌地图、谷歌相册等海量顶尖软件，不收用户一分钱，因为它地下室里有一台名叫 AdWords 搜索广告的超级印钞机，源源不断印出钞票来补贴免费软件，只要能对世界有用、把更多人留存在谷歌生态宇宙里就够了。我在 YC 看到了完全平行的机会：YC 拥有极强大的商业模式，我们在极早期投资初创公司，其中一部分成长为 Airbnb、Coinbase、Stripe 这样的巨头，为我们带来数十亿美元的丰厚回报；因此我们完全负担得起开发各种对创始人有用的软件并向全世界免费赠送！过去十年我倾注了大量心血推进这件事，但一直受限于「小团队到底能写多少代码」——十年下来我们也只勉强推出了三四款面向公众的产品。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="basil"><div class="label"><span class="badge" title="Basil Chatha（Latent Space Forward Deployed 主持）">Basil</span></div><div class="content">
+<p><span class="t">09:55</span>你说的「小团队」到底有多小？几个人？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jared"><div class="label"><span class="badge" title="Jared Friedman（Y Combinator 合伙人）">Jared</span></div><div class="content">
+<p><span class="t">09:59</span>我刚加入的时候，只有一个人——就是 Garry Tan！（笑）后来 Garry 暂别 YC 去执掌 Initialized Capital，就把火炬交到了我手里，所以有段时间整个软件团队就只有我光杆司令一个。之后大约以每年增加一个人的速度缓慢扩张，到 2025 年底 AI 编程真正成熟前夕，团队大概也就十来个人。转折点发生在 2025 年的圣诞假期——不知道你还记不记得，就在那个节点，Claude Code 的软件工程能力突然变得强到离谱。我们所有人放假回家过圣诞，结果整个假期的闲暇时间全用来沉迷 Claude Code 写代码了！等一月份放假回来上班时，大家感觉仿佛跨进了一个新世界：不用违背原则去招 500 个工程师，我们终于能靠十几个人兑现「造出海量软件免费送给全世界创始人」的宏愿了。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="basil"><div class="label"><span class="badge" title="Basil Chatha（Latent Space Forward Deployed 主持）">Basil</span></div><div class="content">
+<p><span class="t">10:56</span>顺便好奇问个小细节：图表上 2022 年那儿怎么有个奇怪的跳变？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jared"><div class="label"><span class="badge" title="Jared Friedman（Y Combinator 合伙人）">Jared</span></div><div class="content">
+<p><span class="t">11:03</span>哦，2022 年那个小尖峰是我们把所有项目迁移合并到单一代码库（Monorepo）时产生的数据统计波动。在此之前，Work at a Startup、Startup School、申请系统 Apply 等每个产品都是各自独立的 GitHub 仓库，像一个个割据的小诸侯国；2022 年把它们全部合并进同一个代码库、整合成一套统一软件产品后，不仅打通了底层架构，更在概念上让我们看清了一幅更大的蓝图：YC 本身就应该是一整套统一的软件产品，陪伴一个人从刚刚对创业产生兴趣的那一刻起，一路用到他把公司推向上市敲钟。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s03">
+<div class="body-sec-head"><h3>服务极早期创始人的全套工具链与全自动法务财务中台</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="basil"><div class="label"><span class="badge" title="Basil Chatha（Latent Space Forward Deployed 主持）">Basil</span></div><div class="content">
+<p><span class="t">12:00</span>然后到了 2025、2026 年曲线直接垂直起飞。这期间你们究竟新上线了多少款产品或项目？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jared"><div class="label"><span class="badge" title="Jared Friedman（Y Combinator 合伙人）">Jared</span></div><div class="content">
+<p><span class="t">12:11</span>外界对那张代码暴涨图产生负面反应的一个原因，是我们自那以来造的绝大多数新东西目前还是私密的——要么仅供 YC 内部运营使用，要么只对 YC 校友创始人开放，普通人去 ycombinator.com 官网上还看不到（不过未来都会公开）。过去一年我们投入重兵，把 Garry 十几年前创办的 Bookface 升级成了所有 YC 创始人用来经营初创企业的「公司大脑（company brain）」，把创始人日常所需的全套工具都集成进去：销售、市场营销、客户调研、融资、招聘、法务与行政后台。最新几期 YC 批次的公司每天都在用这套全家桶经营业务，而我们接下来一年的重点就是把这套工具打磨出面向公众开放的免费版本。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="basil"><div class="label"><span class="badge" title="Basil Chatha（Latent Space Forward Deployed 主持）">Basil</span></div><div class="content">
+<p><span class="t">13:20</span>既然涵盖了获客（GTM）、销售、招聘等全套工具，你们内部用什么核心指标来衡量这些工具做得好不好？看活跃公司数还是看实际转化结果？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jared"><div class="label"><span class="badge" title="Jared Friedman（Y Combinator 合伙人）">Jared</span></div><div class="content">
+<p><span class="t">13:43</span>我们的核心追踪指标非常硬核：看「最新一期批次中，把某款工具作为完成该项工作的主力唯一工具（primary tool）的公司百分比」。举个我们之前从未对外透露过的例子：我们最近刚向 YC 创始人上线了一款自研的销售客户关系管理系统（Sales CRM），衡量的唯一标准就是当期批次里有多少比例的公司把它当成主力 CRM、在上面跑完所有销售流程。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="basil"><div class="label"><span class="badge" title="Basil Chatha（Latent Space Forward Deployed 主持）">Basil</span></div><div class="content">
+<p><span class="t">14:06</span>等等，你们批次里难道没有做销售 CRM 的创业公司吗？这样岂不是直接跟自己的被投公司抢生意了？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jared"><div class="label"><span class="badge" title="Jared Friedman（Y Combinator 合伙人）">Jared</span></div><div class="content">
+<p><span class="t">14:13</span>哈哈，完全有！这个问题我们内部确实反复纠结和权衡过。我们的想通逻辑是：YC 只做专门服务「极早期初创公司」的第一版入门工具。因为如果你是一家正经做商业软件的创业公司，你真正应该瞄准的是大中型企业客户——只有两个创始人、还没融到什么钱、连业务怎么跑都还在摸索的极早期小公司，对任何商业 SaaS 来说都是糟糕透顶的客户，市场上根本没人有足够的商业动力去把他们服务好，导致这一群体长期处于被严重忽视的真空地带。所以我们只专注于帮极早期团队把业务先跑起来；一旦他们大获成功长成 Dropbox 那种体量，肯定不会继续用我们的入门 CRM，自然会「毕业」迁移到 Salesforce，或者迁移到那批正在挑战 Salesforce、构建复杂强大企业级系统的 YC 校友 CRM 产品上。我们绝不想跟校友竞争，只是帮大家迈出第一步。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="basil"><div class="label"><span class="badge" title="Basil Chatha（Latent Space Forward Deployed 主持）">Basil</span></div><div class="content">
+<p><span class="t">15:16</span>不过很多人常说「做 B2B 初创应该去参加 YC，因为一进去就能把产品卖给同批次其他 YC 公司拿种子客户」。照你这么说，如果极早期 YC 公司其实是糟糕的 SaaS 客户，那冲着「卖给同届校友」来参加 YC 岂不是个伪命题？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jared"><div class="label"><span class="badge" title="Jared Friedman（Y Combinator 合伙人）">Jared</span></div><div class="content">
+<p><span class="t">15:36</span>问得好，而且我们自研的重点恰恰放在大家最不想费脑子应付的「后台脏活累活（back-office）」上。外界很少意识到 YC 除了是加速器，还是一家过去 20 年累计投了 5,000 多家公司、管理数十亿美元资金的投资机构。管好几十亿美元投资背后的行政工作量极其恐怖：每一期都有 250 家新公司、一年就是上千家公司需要注册企业实体、向创始人分配股权、开设银行账户、搞定全套公司治理法律文件并和 YC 签署投资协议。哪怕到了 2026 年的今天，这套流程对创始人来说依然枯燥繁琐得令人头疼，对每年要处理上千次各种奇葩注册边缘情况的我们来说更是噩梦。因此，那 400 万行代码里有相当大一块，正是由我的同事、YC 合伙人兼 Optimizely 创始人 Pete Koomen 带队编写的法务与财务后台全自动化系统——既解放了我们自己，也让创始人注册拿钱变得无比丝滑。我敢说我们现在拥有全世界所有风投机构、甚至可能是所有投资机构里自动化程度最高的法务与财务后台。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s04">
+<div class="body-sec-head"><h3>合伙人重拾键盘与「YC 亲自当早期客户」：从 Conductor 到 Cmux</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="basil"><div class="label"><span class="badge" title="Basil Chatha（Latent Space Forward Deployed 主持）">Basil</span></div><div class="content">
+<p><span class="t">17:28</span>现在可以认为 YC 的所有合伙人都在亲自写代码了吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jared"><div class="label"><span class="badge" title="Jared Friedman（Y Combinator 合伙人）">Jared</span></div><div class="content">
+<p><span class="t">17:32</span>绝大多数合伙人现在都在写代码！这是 YC 内部发生的一件超级酷的事。要知道，成为 YC 合伙人的先决条件是你自己必须先做过一家成功的 YC 校友公司创始人。所以我们这群人的背景高度一致：大学大多读计算机科学，都是程序员出身，创业早期几乎包揽了公司的代码（我自己当年就是）；后来在 AI 之前的旧时代，随着公司融资壮大、招起庞大的工程师团队，我们不得不离开键盘，写的代码越来越少。你去问任何一个像我这样的程序员极客，被迫「挂起键盘」、把写代码的活儿彻底交出去的那一刻，都是人生中颇为伤感的一章。结果从 2025 年底到 2026 年初的 Claude Code 爆发时刻，我们全把键盘重新捡起来了！Garry Tan 就是最极致的典型，他今年单枪匹马一个人就上线了数百万行代码，还在网上天天分享；我自己、Pete，还有执掌另一块软件团队的合伙人 Diana Hu 也全都在高强度写代码。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jared"><div class="label"><span class="badge" title="Jared Friedman（Y Combinator 合伙人）">Jared</span></div><div class="content">
+<p><span class="t">19:08</span>合伙人重拾代码给我们带来了双重巨大红利：第一，直接产出了海量由合伙人亲手打造的新软件；第二，让我们在当下的 AI 时代重新保持了敏锐的一线技术体感。好几年前保罗·格雷厄姆跟我说过一段令我印象极深的话：当年他执掌 YC 时，白天投资公司、给创始人做一对一辅导（Office Hours），晚上回家就自己写 Hacker News 的代码。他说这让他对创始人产生了无比强烈的共情——因为创始人在做网站，他自己也在做网站，也在天天跟 DNS 宕机、服务器硬盘爆满、备份日志太长 grep 不动之类的破事搏斗；如果你只是个高高在上的传统 VC，你永远只看得到光鲜的表层，看不见底下这些鸡毛蒜皮的苦水。如今历史重演了：白天做辅导时创始人们在用 Claude Code 把产品敲出来，晚上我们回家也在用 Claude Code 把自己的产品敲出来！（笑）这不仅彻底刷新了我们在 AI 时代构建软件公司的心智模型、让我们能给出真正切中当下的建议，还直接帮我们投出了更好的公司——我近几年投的不少项目，如果不是自己在写这些系统时亲身踩过一模一样的坑，我根本不可能深刻理解它们的价值。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="basil"><div class="label"><span class="badge" title="Basil Chatha（Latent Space Forward Deployed 主持）">Basil</span></div><div class="content">
+<p><span class="t">20:47</span>既然你们自己天天在造产品踩坑，你们发现当前技术生态里有哪些环节明显烂透了、急需投资新创业公司去修补？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jared"><div class="label"><span class="badge" title="Jared Friedman（Y Combinator 合伙人）">Jared</span></div><div class="content">
+<p><span class="t">20:57</span>不仅能看清痛点，更爽的一点是：YC 自己直接成了批次内许多被投公司的「第一批付费客户」！以往卖开发者或软件企业工具的校友公司只能试着卖给同届同学，可刚成立一个月的同学往往还早得用不上这些工具；而如今的 YC 实际上相当于一家「中型软件公司」——既有足够真实的复杂痛点、有充足预算愿意为好产品买单，同时组织又足够精干、拍板决策极快，简直是初创公司梦寐以求的理想标杆客户。举几个例子：有一家叫 Conductor 的校友公司，做了一款封装 Claude Code 和 Codex 的可视化 AI 编程界面，Garry 第一个用上瘾了，不仅天天在网上自来水安利帮他们引爆早期增长，我还在这个他们共用的 Slack 频道里，亲眼看着 Garry 作为重度日活用户每天高频给创始人提产品反馈；后来又有一家做下一代同类工具的新校友公司 Cappy，我们一大帮人现在也在重度使用。甚至就在我们现在录节目的这栋楼里、沿着走廊走 100 英尺就有一家叫 Cmux 的公司——当时我对现有终端跑编程智能体的糟糕体验抓狂不已，心想「肯定有人专门为编程智能体造过更好用的终端吧」，一搜发现还真有，正好是一家半路转型做这个方向的 YC 公司，我现在天天离不开 Cmux。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s05">
+<div class="body-sec-head"><h3>五家校友技术拼出「Office Hour 模拟器」与开源模型后训练复兴</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="basil"><div class="label"><span class="badge" title="Basil Chatha（Latent Space Forward Deployed 主持）">Basil</span></div><div class="content">
+<p><span class="t">23:13</span>顺着这个逻辑往前看未来 12 个月，有哪些技术新趋势是你们内部已经在重度攻坚、接下来也会重点号召创业者去做的（RFS）？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jared"><div class="label"><span class="badge" title="Jared Friedman（Y Combinator 合伙人）">Jared</span></div><div class="content">
+<p><span class="t">23:33</span>有！一个我们过去几个月在内部猛推、但还没怎么对外聊过的新领域，就是「开源模型、后训练（post-training）、微调（fine-tuning）以及自建推理（running our own inference）」。和很多初创公司一样，我们两年前刚开始写 AI 软件时基本全靠提示词工程（prompt engineering），直接调 OpenAI、Anthropic 和 Google 的闭源 API，在上面搭智能体；后来 Garry 对智能体运行框架（harnesses）特别着迷，我们就开源了自研的 QM 等框架。但最近我们开始亲自下场训练和微调自己的模型了，围绕这项能力发布的第一个公开产品叫做「Office Hour 模拟器（Office Hour Simulator）」——大家现在去谷歌搜就能直接体验，你可以像打 Zoom 视频电话一样，跟一位 YC 合伙人的 AI 数字分身面对面实时聊创业！</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="basil"><div class="label"><span class="badge" title="Basil Chatha（Latent Space Forward Deployed 主持）">Basil</span></div><div class="content">
+<p><span class="t">24:48</span>哈哈我刷到过 Corgi 团队的人发这个！</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jared"><div class="label"><span class="badge" title="Jared Friedman（Y Combinator 合伙人）">Jared</span></div><div class="content">
+<p><span class="t">24:52</span>最酷的是，这个模拟器其实是把「五家不同 YC 校友公司」的底层技术编织集成在一起造出来的，我顺便同时当了这五家公司的客户：负责驱动实时说话人脸的是 Lemon Slice；负责托管开源大模型大脑、把推理速度优化到足够支撑实时对话的是一家极其擅长开源推理加速的芯片/推理公司 Wafer（没有他们真跑不到这么快，Lemon Slice 跑在自家云上，负责思考回答什么的大脑跑在 Wafer 上）；负责在嘈杂环境中滤除背景噪音、精准做语音转文字（STT）的，是早在 ChatGPT 诞生前就深耕 AI 十年的行业事实标准 Deepgram；另外模拟器启动时有一段像宇宙飞船一样的酷炫 3D WebGL 加载动画，我这辈子从没手写过一行 3D OpenGL 代码，上白板肯定两眼一抹黑，全靠校友工具 Ploy 轻松搞定；最后，这批实体模拟器街机就摆放在我们投资的保险公司 Corgi 跨界开设的线下咖啡馆里——他们正准备一口气开 100 家 Corgi 咖啡馆，每一家都会摆上我们的 Office Hour 模拟器！</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="basil"><div class="label"><span class="badge" title="Basil Chatha（Latent Space Forward Deployed 主持）">Basil</span></div><div class="content">
+<p><span class="t">26:54</span>聊回你刚才说的「后训练（post-training）」大趋势：我记得一两年前法律 AI 独角兽 Harvey 融了巨资宣称要在法律数据上后训练专属大模型，结果底层通用大模型进化得太快，把那笔后训练投入全打水漂了（反倒是轻装上阵的对手更灵活）。你觉得现在情况反转了吗？是因为基础模型的通用智力见顶趋缓，才让后训练重新变香的吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jared"><div class="label"><span class="badge" title="Jared Friedman（Y Combinator 合伙人）">Jared</span></div><div class="content">
+<p><span class="t">27:22</span>你对那段历史的复盘百分之百准确：后训练当年火过一阵，随后整个方向几乎崩盘；而我认为它现在马上要迎来真正的第二春！核心变量在于「开源基座模型变强太多了」。当年你拿来做后训练的开源模型底子太烂，不砸进天文数字的资金根本训不出好效果，没有任何初创公司烧得起；而现在——比如我们的 Office Hour 模拟器底层跑的是智谱的开源模型 GLM，当然 DeepSeek 也非常强——开源模型已经逼近最前沿（near-frontier）水平，你只需要花很少的钱做一点点后训练，就能在你的垂直细分场景里超越最顶尖的闭源前沿模型！另一个静悄悄发生的解锁是：过去做后训练需要聘请极其稀缺的专业算法大神，如今不仅涌现了一批让后训练变得傻瓜化的工具创业公司，甚至连 Claude Code 和 Codex 自己都极其擅长做模型后训练了——你直接开口让 Claude Code 帮你训，它就能替你搞定，门槛被彻底踏平了。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="basil"><div class="label"><span class="badge" title="Basil Chatha（Latent Space Forward Deployed 主持）">Basil</span></div><div class="content">
+<p><span class="t">28:39</span>那你观察到初创公司都在针对什么具体场景做后训练？主要是企业内部特定业务流程吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jared"><div class="label"><span class="badge" title="Jared Friedman（Y Combinator 合伙人）">Jared</span></div><div class="content">
+<p><span class="t">28:52</span>举个消费级产品的鲜活例子：有一家做大众同人小说（fan fiction）应用的公司，正在专门通过后训练让模型变得更会讲故事。因为无论是商业闭源巨头还是主流开源实验室，现在全都一门心思扑在写代码、科学研究、数学和长程办公任务上，根本没人关心怎么把模型训练成全世界最会写同人小说的作家——你想让它写好小说，就只能自己动手拿开源模型做后训练，而且现在真能训出极佳的效果。大众对大语言模型最普遍的吐槽不就是「文笔太烂」吗？更耐人寻味的是，如果拿今天的最新模型跟一两年前的老模型对比，我甚至觉得大模型的文学写作水平不进反退、开倒车了！</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="basil"><div class="label"><span class="badge" title="Basil Chatha（Latent Space Forward Deployed 主持）">Basil</span></div><div class="content">
+<p><span class="t">29:56</span>深有同感，之前某些版本的模型写文章简直惨不忍睹，最新一代才稍微好一点点。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jared"><div class="label"><span class="badge" title="Jared Friedman（Y Combinator 合伙人）">Jared</span></div><div class="content">
+<p><span class="t">30:02</span>如果你去跟前沿大模型实验室的内部人士聊，会发现他们现在近乎偏执地全神贯注于「写代码（coding）」，而且理由非常充分：他们在全力攻坚「递归自我改进（recursive self-improvement）」。在他们眼里，递归自我改进是通向超级智能、进而解锁万物能力的总钥匙；只要认准了这条路，你就只会拼命把模型的编程能力和 AI 科研能力推向极致，对其他花里胡哨的能力根本不在乎——更何况软件市场本身的总潜在市场规模（TAM）就大得惊人。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s06">
+<div class="body-sec-head"><h3>卖 RL 环境与数据给大模型实验室还能火多久？消费级 AI 首次面临高昂 COGS</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="basil"><div class="label"><span class="badge" title="Basil Chatha（Latent Space Forward Deployed 主持）">Basil</span></div><div class="content">
+<p><span class="t">30:40</span>现在市面上最扎堆的一类经典 AI 创业项目，就是「造强化学习（RL）环境卖给大模型实验室」。你觉得这门生意还能持续下去吗？还是实验室迟早会全部改用自产合成数据？毕竟训练方法大同小异，数据几乎是实验室唯一的核心护城河资产，怎么会一直外包呢？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jared"><div class="label"><span class="badge" title="Jared Friedman（Y Combinator 合伙人）">Jared</span></div><div class="content">
+<p><span class="t">31:08</span>这绝对是过去几年最耐人寻味的趋势之一。YC 很有幸早早踩中了这波浪潮的鼻祖——我们投了开创整个数据标注赛道的 Scale AI。我清楚记得早在 2020 年 Scale AI 刚开始暴涨时，我就在心里问过一模一样的问题：「这生意到底能持续多久？」几乎在 Scale AI 每一轮融资时，看着它那张不可思议的营收增长曲线，大家都会犯嘀咕说迟早要沦为大路货商品吧？结果它一路狂奔直到被 Meta 收购、团队现在直接去执掌 Meta 的 Muse 团队了。而在过去两年里，YC 又跑出了大约十来家专门向大模型实验室出售数据或专属 RL 环境的初创公司，在短短一两年内就从零飙升到了数千万美元的年营收！它们堪称人类商业史上增长最快的公司群体之一——只要你能提供一套独一无二的数据集或 RL 环境去补齐当前模型的某块短板，实验室的付费意愿简直高到爆表。至于未来还能火多久？我不敢打包票，但过去每一次我怀疑这门生意快见顶时都被现实打脸了，所以现在我绝不敢轻易看空它们。实验室固然能靠代码 RL 环境自我博弈生成一部分合成数据，但一旦涉及写作优劣、聊天是否吸引人、讲笑话好不好笑（现在大模型写代码和做物理数学已超人类，讲起笑话来却尬得要命）这类终极取决于「人类主观偏好判断」的能力，模型永远无法自己闭门造车猜透人类心思，迟早还得花大价钱向人类购买反馈数据。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="basil"><div class="label"><span class="badge" title="Basil Chatha（Latent Space Forward Deployed 主持）">Basil</span></div><div class="content">
+<p><span class="t">34:05</span>最近个人智能体（Personal Agents）赛道也火得一塌糊涂，像 Instinct、Muse、Grokbot、Dot 等等。我就纳闷了：为什么像 Instinct 这样的应用动不动就需要融资十亿美元？（笑）</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jared"><div class="label"><span class="badge" title="Jared Friedman（Y Combinator 合伙人）">Jared</span></div><div class="content">
+<p><span class="t">34:17</span>我不太确定我们有没有投 Instinct，但如果让我猜核心原因——这也引出了另一个极其深刻的行业剧变——很大程度上是为了「支付推理算力账单（pay for inference）」！除了招工程师、做营销和后训练模型这些常规开销外，软件行业几十年来头一回真正撞上了高昂的「销货成本（COGS，Cost of Goods Sold）」。回想传统 SaaS 时代，服务用户的边际成本几乎为零，付给 AWS 或 GCP 的那点计算和存储费顶多占营收的几个百分点；哪怕像 Dropbox 这种直接卖云存储的公司，毛利率也高得吓人，转手卖存储的加价率超过 10 倍，从来没有哪家软件公司需要为了「维持服务不断电」去融巨资。如今如果你做的是 B2B 企业级 AI，通常很早就能实现单客经济效益（unit economics）为正，财务模型还比较接近传统 B2B SaaS；可一旦你做的是面向大众消费者的 AI 服务，或者像我们投资的超人气开源模型编程编辑器 OpenCode（类似 Claude Code 但支持接入任意开源大模型），往往需要补贴极其烧钱的免费体验额度，就不得不融海量资金来扛住推理成本。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s07">
+<div class="body-sec-head"><h3>算力与电力全链路大堵车：自建 GPU 集群、超音速航发改燃气轮机与太空数据中心</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="basil"><div class="label"><span class="badge" title="Basil Chatha（Latent Space Forward Deployed 主持）">Basil</span></div><div class="content">
+<p><span class="t">36:27</span>也就是说那些个人智能体公司其实是在烧钱补贴海量免费用户。这就自然引出了「算力瓶颈」问题：现在像 OpenAI、Anthropic 这些巨头几乎把市面上能见到的 GPU 全扫光了，YC 的早期创业公司需要算力时该怎么跟他们抢？我好像看到你们跟 Together AI 搞了某种合作？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jared"><div class="label"><span class="badge" title="Jared Friedman（Y Combinator 合伙人）">Jared</span></div><div class="content">
+<p><span class="t">36:37</span>这件事我们确实下了很大功夫。我们联合 Together AI 等多家合作伙伴专门组建了一个专属 GPU 算力集群，帮 YC 校友公司在日益紧缺的市场里拿到可靠的 GPU 配额。原本我们的初衷是把它做成一个面向更广泛初创企业的公开项目，结果算力市场紧缺到超乎想象——我们刚搞到手的所有算力容量几乎在瞬间就被 YC 内部公司预订一空，根本没余量对外开放！我的合伙人 Ankit 正在全力牵头扩充更多算力容量，希望未来能把它做成 YC 服务中更核心的一块，并最终向更广大的创业者敞开。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="basil"><div class="label"><span class="badge" title="Basil Chatha（Latent Space Forward Deployed 主持）">Basil</span></div><div class="content">
+<p><span class="t">37:32</span>你觉得「帮被投公司搞定海量算力」会不会变成越来越多头部 VC 的核心差异化卖点？像 Thrive Capital 或其他大基金是不是也在搞类似动作？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jared"><div class="label"><span class="badge" title="Jared Friedman（Y Combinator 合伙人）">Jared</span></div><div class="content">
+<p><span class="t">37:42</span>其他每家基金的具体动作我不太清楚，但必须把首创之功归于 Nat Friedman 和 Daniel Gross——他们在所有人还没意识到算力会成为死穴之前，就极具前瞻性地搞出了「仙女座集群（Andromeda Cluster）」并成功运营了很久。我觉得接下来肯定会有更多投资机构效仿，因为算力正日益成为卡住创业公司咽喉的头号瓶颈，甚至出现了一种诡异的市场失灵现象：有时候根本不是你有多少钱的问题，而是拿着钱在市面上也买不到卡！（笑）</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="basil"><div class="label"><span class="badge" title="Basil Chatha（Latent Space Forward Deployed 主持）">Basil</span></div><div class="content">
+<p><span class="t">38:30</span>我前阵子跟 Modal 的创始人聊过一模一样的困惑。在你们的投资组合里，有没有初创公司正在尝试从源头解决算力瓶颈？到底卡在哪个环节——单纯是因为全世界只有一家台积电（TSMC）造不出更多芯片吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jared"><div class="label"><span class="badge" title="Jared Friedman（Y Combinator 合伙人）">Jared</span></div><div class="content">
+<p><span class="t">38:52</span>真相是「全链条每一个环节都在卡脖子」！网上流传过几张非常震撼的统计图：当前全球数据中心与 AI 算力基础设施大扩建，即便剔除通胀因素按真实美元计算，也是人类有史以来规模最大的一次基础设施建设——当你试图发起人类历史上最大规模的经济豪赌时，必然会撞上全方位的物理瓶颈。台积电产能见顶只能造这么多 GPU；往上一层阿斯麦（ASML）每年只能造出这么多台光刻机卖给台积电，再往上 ASML 供应链里的精密零部件肯定也全线拉满；往下看，数据中心机房空间极度短缺，尤其现在几乎每个国家内部都涌现出强烈的政治反对声浪，批地新建数据中心越来越难；电网能挤出来的电力配额严重不足；甚至连数据中心内部你平时根本想不到的高压变电设备——变压器、电容器、工业电池等所有升降压电力设备——订单全都排到了猴年马月。如果你正在创业攻克这条供应链上的任何一个环节，拜托立刻来申请 YC！（笑）</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jared"><div class="label"><span class="badge" title="Jared Friedman（Y Combinator 合伙人）">Jared</span></div><div class="content">
+<p><span class="t">40:25</span>目前我们投资组合里有两家解决算力能源基建的代表性公司特别值得一提。第一家是大名鼎鼎的超音速客机公司 Boom Supersonic——大家都知道他们在造协和式客机的接班人，但很多人不知道他们最近开辟了一条名叫「Superpower」的新业务线，专门造天然气发电燃气轮机！很多人没意识到，无论是给城市供电的天然气发电站，还是建在数据中心旁边的自备燃气电站，核心其实就是一台喷气式航空发动机——只不过把飞机引擎最前面的巨大风扇拆掉，换接上一台发电机，其余部分和飞机上的喷气发动机几乎一模一样。因为市面上根本没人造超音速客机专用的航空发动机，Boom 当年不得不除了造机身之外自己从头研发喷气发动机，攒下了深厚的技术家底；结果赶上数据中心大爆发，创始人 Blake Scholl 敏锐地发现发电用天然气轮机出现了史诗级短缺，而他们自研的超音速喷气发动机稍加改装就能完美发电！这不仅能帮 Boom 在短期内狂赚数十亿美元现金流，反过来直接输血极其烧钱的超音速客机研发项目。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="basil"><div class="label"><span class="badge" title="Basil Chatha（Latent Space Forward Deployed 主持）">Basil</span></div><div class="content">
+<p><span class="t">41:55</span>他们的超音速客机预计什么时候能首航？2028 年左右？而且把引擎先卖给数据中心发电，岂不是还能顺便攒下海量的发动机可靠性实测数据！</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jared"><div class="label"><span class="badge" title="Jared Friedman（Y Combinator 合伙人）">Jared</span></div><div class="content">
+<p><span class="t">42:05</span>燃气轮机交付发电的时间，肯定比咱俩能买票坐上超音速客机要早得多——毕竟载人航空对安全风险极度厌恶（也理应如此），哪怕每一步都做对也是耗资数十亿美元的多年长跑。而你刚才那一点抓得太准了：要把一台新喷气发动机装上载人客机，你必须百分之百确信它能连续稳定运转成千上万小时绝不出故障，而像通用电气（GE）或罗尔斯·罗伊斯（Rolls-Royce）平时做这种极限测试的开销简直是个天文数字。反观给数据中心供电的燃气轮机，虽然谁也不希望它停机，但万一真出故障顶多断电，后果比载人飞机低太多了！（笑）所以 Boom 等于是「一边收着客户的钱，一边完成了自家航空发动机的海量实测验证」，简直是一石二鸟的绝妙商业闭环。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jared"><div class="label"><span class="badge" title="Jared Friedman（Y Combinator 合伙人）">Jared</span></div><div class="content">
+<p><span class="t">43:25</span>另一家极具代表性的 YC 公司跟太空有关，叫做 Starcloud——他们正在「太空中建造数据中心」，把 GPU 直接发射到地球轨道上运行！说实话，我第一次听说这家公司时觉得这点子太不靠谱了：往太空发射载荷贵得要死，就算 SpaceX 的星舰（Starship）很快投入运营，发射成本依然不菲；况且地球上明明有大片荒地可以建机房。我当初之所以看走眼，是因为漏算了一个关键政治现实：数据中心在地球上正变得越来越不受欢迎！尽管地球上空地多得是，但地球上每一寸土地都归某个政府管辖，而各国政府接下来会让获批新建数据中心变得难上加难。最初我以为 Starcloud 必须做到比地面数据中心更便宜才有人用；现在我彻底改观了——我觉得用不了多久，太空很可能会成为你唯一还能获准建造大型 AI 数据中心的地方，哪怕比地面更贵，大家也照样会往太空建！</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="basil"><div class="label"><span class="badge" title="Basil Chatha（Latent Space Forward Deployed 主持）">Basil</span></div><div class="content">
+<p><span class="t">44:35</span>他们什么时候发射第一批卫星？另外我原本以为上太空的一大天然优势是太空温度极低、自带散热？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jared"><div class="label"><span class="badge" title="Jared Friedman（Y Combinator 合伙人）">Jared</span></div><div class="content">
+<p><span class="t">44:40</span>他们其实已经发射上去了！虽然还不是商业量产规模的数据中心，但他们已经把测试 GPU 送入轨道跑通了可行性验证，并一举攻克了太空算力的两大核心硬骨头：一是防宇宙射线辐射（确保高能粒子不会把芯片烧坏），二恰恰是供电与散热——太空虽然冷，但那是违背人类日常直觉的「真空之冷」！因为太空中没有空气对流帮你把热量带走，滚烫的 GPU 在真空中反而会一直烫很久，散热极难，Starcloud 动用了非常精妙的辐射散热工程设计才解决，预计未来几年就会上线大型商用轨道数据中心。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s08">
+<div class="body-sec-head"><h3>AI 原生创业新常态：三个月冲上 200 万 ARR、高频转型与两类顶级创始人画像</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="basil"><div class="label"><span class="badge" title="Basil Chatha（Latent Space Forward Deployed 主持）">Basil</span></div><div class="content">
+<p><span class="t">45:45</span>而且这还能倒逼地面各国政府参与竞争：「你们在地上卡审批为难我们是吧？那我们干脆搬上太空建了，你们到底还要不要这笔投资和税收？」太妙了。聊回 AI 软件创业公司本身：对比 ChatGPT 诞生之前的历届校友，你们在最近几期「AI 原生批次」里观察到了哪些最显著的变化？给创始人的建议和五年前相比有什么不同？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jared"><div class="label"><span class="badge" title="Jared Friedman（Y Combinator 合伙人）">Jared</span></div><div class="content">
+<p><span class="t">46:28</span>最直观的剧变只有两句话：增长速度快得离谱，而团队规模小得惊人！你应该还记得，在 AI 之前的年代，一家公司刚进 YC 时营收几乎都是零，如果能在两年后做到 100 万美元年营收并顺利融到 A 轮，就已经是标准的「模范生路径（happy path）」了，大概只有前 15% 到 20% 的 YC 公司能做到。而现在呢？就在 2026 年夏季批次里，有好几家公司在 YC 短短三个月的孵化期内，直接从零冲上了 200 万美元 ARR——不是孤例，而是成批常规化出现！这在 AI 时代之前的整个 YC 历史上连一家都没有过，过去根本违反物理定律。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jared"><div class="label"><span class="badge" title="Jared Friedman（Y Combinator 合伙人）">Jared</span></div><div class="content">
+<p><span class="t">47:20</span>之所以能跑出这种恐怖增速，主要有两个原因：第一，开发速度发生了质变。以前大家进 YC 后往往要花掉一半的孵化期才憋出产品的第一版（V1）；现在几乎所有团队进营第一天手里就已经揣着现成的 V1 产品了。第二，AI 让软件本身创造的商业价值暴增。两年前我们在播客里预言过「垂直领域 AI（Vertical AI）的市场规模将比传统 B2B SaaS 大十倍」，如今我正在亲眼见证它兑现——批次里的 AI 智能体公司签下的合同金额动辄是过去 SaaS 公司的十倍以上，因为智能体真的能替企业干更多活。至于给创始人的建议，创业最底层的铁律依然跨越周期：「做出人们想要的东西（Make something people want）」永远不过时，写代码虽然容易了，但摸清人们到底想要什么依然极难。真正改变的建议是「野心可以放大太多倍」：过去写任何功能都慢且贵，创始人必须精打细算，在钱烧光前只能押注寥寥两三个功能；现在你简直可以「煮沸大海」，冒出任何点子都可以直接「全都要（Yes, and）」！</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="basil"><div class="label"><span class="badge" title="Basil Chatha（Latent Space Forward Deployed 主持）">Basil</span></div><div class="content">
+<p><span class="t">49:02</span>这对构建软件的方式意味着什么？所有方向全都试一遍？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jared"><div class="label"><span class="badge" title="Jared Friedman（Y Combinator 合伙人）">Jared</span></div><div class="content">
+<p><span class="t">49:09</span>没错，意味着在短短三个月的 YC 孵化期内就能高频试错！以前做一个点子要花一两个月写代码，不奏效的话顶多换一两个方向孵化期就结束了；现在的团队如果初始点子走不通，可以在同一个批次里连续转型（pivot）好几次，真正上线好几款截然不同的产品去探路。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="basil"><div class="label"><span class="badge" title="Basil Chatha（Latent Space Forward Deployed 主持）">Basil</span></div><div class="content">
+<p><span class="t">49:45</span>那你们现在挑选创始人的标准变了吗？以前极度看重硬核技术背景，现在还非得懂传统编程吗？另外最新批次初创公司的早期核心团队岗位构成和五年前相比有什么变化？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jared"><div class="label"><span class="badge" title="Jared Friedman（Y Combinator 合伙人）">Jared</span></div><div class="content">
+<p><span class="t">50:03</span>很有意思的一点是：我现在甚至不知道该怎么定义「懂技术（technical）」这个词了！三年前定义极其明确——就是会手写代码的人。可如果今天有个人一行代码都不会手敲，却能把 Claude Code 或 Codex 耍得出神入化、造出惊艳的产品，你说他算不算技术型创始人？原本我们猜测会大批涌现这种「没学过传统计算机、上不了白板手写算法，却极擅长用 AI 编程造产品」的新物种创始人；但到目前为止，这类人我们只见到零星几个，并不多。根据我的一线观察，当下最顶尖、战斗力最爆表（cracked）的 AI 产品构建者，其实高度集中在以下两类画像：第一类是 20 岁上下的「AI 原生代年轻极客」——绝顶聪明，高中时打过传统算法竞赛（competitive programming），底子极硬，等 AI 编程刚一冒头就第一时间全情拥抱，用起来浑然天成。第二类画像外界报道得不多，但我认为极其重要，我称之为「Garry Tan 型创始人」：这群人写了十几年代码，当过非常成功的资深软件工程师乃至工程研发总监（EM）。恰恰因为他们极其擅长管理庞大的人类工程师团队、深谙该造什么以及如何精准下达指令，当他们转身指挥由成百上千个编程智能体组成的军团时，瞬间化身为「千倍工程师（1000x engineers）」！比如 OpenClaw 的作者 Peter Steinberger，还有 Claude Code 的作者 Boris Cherny，都是跟我年纪相仿、绝非伴随 AI 长大的一代人，却双双成了当今全世界最顶尖的 AI 驾驭者。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="basil"><div class="label"><span class="badge" title="Basil Chatha（Latent Space Forward Deployed 主持）">Basil</span></div><div class="content">
+<p><span class="t">52:04</span>听起来创始人群体正在向一老一少两极分化（虽然整体还是偏年轻化）。那早期团队招聘呢？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jared"><div class="label"><span class="badge" title="Jared Friedman（Y Combinator 合伙人）">Jared</span></div><div class="content">
+<p><span class="t">52:15</span>对，虽然我们投的年轻创始人依然占多数，但今年「Garry Tan 型」资深创始人回流的趋势非常明显。至于早期团队规模，最夸张的现象就是「大家招的人少太多了」：现在有大把 YC 公司已经做到了 1,000 万美元 ARR、融完了大额 A 轮，结果全公司一共就 4 个人——两个联合创始人外加招来的两个员工，问他们未来一年的扩招计划也就打算再招寥寥几个人，这放在以前简直天方夜谭！</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="basil"><div class="label"><span class="badge" title="Basil Chatha（Latent Space Forward Deployed 主持）">Basil</span></div><div class="content">
+<p><span class="t">52:51</span>既然增长那么猛，为什么不一口气招 50 个人把增长推得更快？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jared"><div class="label"><span class="badge" title="Jared Friedman（Y Combinator 合伙人）">Jared</span></div><div class="content">
+<p><span class="t">52:58</span>这就涉及到另一个极有趣的岗位分化现象：大家在工程研发端招人砍得极狠，但如果做的是需要企业级直销（enterprise sales）的业务，依然在大量招人类销售和获客（GTM）团队！以前的行业经验法则是早期团队大约「2 个工程师配 1 个销售运营」，等公司成熟后慢慢变成 1:1；而现在我在大把极早期科技公司里直接看到了「2 个销售配 1 个工程师」的倒挂比例！原因很简单：一位精通驾驭 AI 编程智能体的工程师，产能抵得上三年前的 100 个工程师，所以根本不需要招多少研发；但企业客户目前还没准备好从「AI 销售员」手里买单，只要成交还依赖人，你就依然得招大批人类销售去跑市场。这或许也提前剧透了未来几年宏观经济与就业市场的走向——哪怕未来我们造出了全天候在线、知识库完爆人类的超人级 AI 销售智能体，在某些带有「不可化约的人际温度」的服务领域，人类在相当长的时间里依然更愿意跟活生生的同类打交道。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s09">
+<div class="body-sec-head"><h3>「做出智能体想要的东西」：AgentMail、Supabase 爆发、AgentPhone 与护城河焦虑祛魅</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="basil"><div class="label"><span class="badge" title="Basil Chatha（Latent Space Forward Deployed 主持）">Basil</span></div><div class="content">
+<p><span class="t">54:47</span>话虽如此，如果我们造出了全自动销售智能体，那买方大概率也会派一个采购智能体出来对接，到时候干嘛还需要卖给人类呢？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jared"><div class="label"><span class="badge" title="Jared Friedman（Y Combinator 合伙人）">Jared</span></div><div class="content">
+<p><span class="t">54:58</span>完全没错！这正是过去一年在 YC 猛烈崛起的另一大新趋势——「专门为智能体打造产品」，把 YC 那句经典座右铭倒过来思考：「如何做出智能体想要的东西（Make something agents want）？」这个赛道里第一家标志性校友公司叫 AgentMail，专门为 AI 智能体提供电子邮箱收件箱。因为当你运行 OpenClaw 或 Hermes 等智能体去干活时，它经常需要一个属于自己的独立邮箱；可不管是 Gmail、Yahoo Mail 还是 Hotmail，所有传统邮箱服务商过去几十年都在拼命筑起高墙严防机器人注册——毕竟在过去，机器人（bots）几乎等同于垃圾邮件发送者。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="basil"><div class="label"><span class="badge" title="Basil Chatha（Latent Space Forward Deployed 主持）">Basil</span></div><div class="content">
+<p><span class="t">56:02</span>说到这个，好像就在昨天，亚马逊（Amazon）刚刚动手大规模封杀了一批在亚马逊上自动下单的购物智能体，保罗·格雷厄姆立刻发推说：「现在正是创业去挑战亚马逊的绝佳时机！」</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jared"><div class="label"><span class="badge" title="Jared Friedman（Y Combinator 合伙人）">Jared</span></div><div class="content">
+<p><span class="t">56:11</span>我举双手赞同 PG！凡是原本为人类设计、却让智能体寸步难行的传统产品，几乎都蕴藏着再造一个「AgentMail 版专属替代品」的创业机会。甚至有老牌公司靠顺应这股浪潮实现了二次腾飞——最典型的就是 2020 年成立的托管数据库公司 Supabase。当初他们只是想做对人类新手程序员和个人业余项目最友好、最易上手的数据库，前几年发展得不错；结果到了 2025 年以及 2026 年初的 Claude Code 爆发期，Supabase 的业务迎来了核爆级增长！为什么？因为当你让编程智能体帮你建一个网站时，十有八九需要配一个数据库；而 Supabase 不仅文档写得极其清晰，更关键的是他们没有像亚马逊那样设下一堆刁难机器人自动注册开户的关卡。智能体一看：「酷，终于有家欢迎我们的服务商了！」于是全世界的编程智能体不约而同地默认选择了 Supabase，直接把他们推上了云霄。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="basil"><div class="label"><span class="badge" title="Basil Chatha（Latent Space Forward Deployed 主持）">Basil</span></div><div class="content">
+<p><span class="t">57:39</span>除了挑战亚马逊之外，近期还有哪些你一眼就能看到的「智能体原生基础设施」创业机会？另外如果以后全都是智能体在浏览交互、根本不看网页广告，现有的互联网广告商业模式岂不是要天翻地覆？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jared"><div class="label"><span class="badge" title="Jared Friedman（Y Combinator 合伙人）">Jared</span></div><div class="content">
+<p><span class="t">57:48</span>机会太多了！比如最近一期批次里有家表现极猛的公司叫 AgentPhone，干的就是「手机号版的 AgentMail」——给 AI 智能体发放专属手机号码，毕竟非人类在现实世界里想办张手机卡简直难于登天。你可以顺着这个思路盘点一下现实世界里所有跟「人类真实身份（KYC）」强绑定、层层设卡的基础设施：开设银行账户、处理各种验证码与身份凭证、与政府部门或准政府金融体系打交道的所有接口……目前对智能体来说全都极度不友好，未来统统会长出面向智能体的专属版本。至于广告市场，说不定未来会诞生一门叫「面向智能体的广告（ads for agents）」的新生意！（笑）一旦你顺着「智能体经济」深想下去——当智能体拥有独立身份、偏好并成为自主交易的经济主体时，那种《阴阳魔界（Twilight Zone）》般的科幻诡异感真是扑面而来。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="basil"><div class="label"><span class="badge" title="Basil Chatha（Latent Space Forward Deployed 主持）">Basil</span></div><div class="content">
+<p><span class="t">59:16</span>最近推特上很多 VC 都在放话说：「我再也不投纯软件公司了，现在写代码容易得像喝水一样，投软件根本没护城河。」你怎么看这种论调？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jared"><div class="label"><span class="badge" title="Jared Friedman（Y Combinator 合伙人）">Jared</span></div><div class="content">
+<p><span class="t">59:35</span>我觉得这话有几分道理，但明显被夸大其词、属于典型的矫枉过正。这也正好回答一个「我相信但大多数人不信」的逆向观点：我认为创投圈最近对「护城河（moats）」这个概念陷入了严重的过度焦虑。不仅投资人见创始人必问护城河，连很多刚起步的准创始人来找我聊点子时，开口第一句也是：「Jared，我有个很棒的创业想法，但看起来好像没什么护城河，我还该不该做？」过几年回头看，大家一定会发现我们在这件事上庸人自扰了。最核心的原因在于：商业终局极难提前预判，绝大多数真正经得起时间考验的深层护城河，在创业早期连创始人自己都看不见，往往要深耕好几年后才会浮现。你回头看看历史上最成功的那些 YC 公司——Coinbase、Stripe、Dropbox，它们刚起步时哪有什么显而易见的护城河？Stripe 的 API 文档完完全全公开挂在官网上，理论上任何人都能照抄克隆一个 Stripe 2.0；还有当年 Hacker News 上嘲讽 Dropbox 最出名的那条神评论：「这算什么玩意儿？不就是拿亚马逊 S3 套了个壳吗！」（笑）如今有了编程智能体，指着竞品一键克隆界面确实更容易了，但真正规模化运转的成熟软件与 SaaS 企业背后其实藏着大量外人难以察觉的微妙壁垒，绝不会像外界渲染的那样瞬间崩塌——你看经历过前阵子所谓的「SaaS 末日恐慌（SaaS apocalypse）」之后，不少上市 SaaS 公司的股价不也已经反弹回来了吗？</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s10">
+<div class="body-sec-head"><h3>硬科技占比突破 20%：培养皿生物脑计算、大模型加速基础科研与长尾疾病自动化</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="basil"><div class="label"><span class="badge" title="Basil Chatha（Latent Space Forward Deployed 主持）">Basil</span></div><div class="content">
+<p><span class="t">1:01:40</span>既然软件门槛降低确有几分事实，这是否意味着你们接下来会把更多资金投向硬科技（Hard Tech）？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jared"><div class="label"><span class="badge" title="Jared Friedman（Y Combinator 合伙人）">Jared</span></div><div class="content">
+<p><span class="t">1:01:44</span>我们确实在投越来越多的硬科技公司！硬科技项目在 YC 批次中的占比，已经从历史常规的 5%–10%，一路飙升到了最新批次的 20% 以上。但这绝不是因为我们觉得「软件完蛋了，只能去投硬件了」，背后有几重真正的推力：第一，敢于创办硬科技公司的创始人变多了。硬科技起步极其烧钱，没法像 SaaS 那样早期靠微薄收入实现自负盈亏（default alive），必须仰仗大额风投；十年前市场上几乎没有愿意投硬科技的 VC，而过去一年硬科技风投体量暴增，很大程度上要归功于 SpaceX 和国防科技巨头 Anduril 证明了硬科技同样能创造史诗级的风险投资回报。第二，除了占比不少的国防科技之外，机器人赛道迎来了真正的质变——我们虽然投了十几年机器人（十年前在 LLM 时代之前也跑出过 Gecko Robotics 这样极其成功的异类），但坦白讲过去绝大多数早期机器人公司都死于底层模型不够聪明、机器人根本干不了活；直到最近这两年大模型突破，机器人公司才在最新几个批次里扎堆爆发。此外还有大批航空航天公司，甚至在最新一期批次里，有两家公司正在「培养皿里培育真正的生物大脑」来执行计算任务——理论上人脑每瓦特功耗所能支撑的浮点运算效率远超硅基芯片，未来甚至可能与 CPU 和 GPU 同台竞技！</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jared"><div class="label"><span class="badge" title="Jared Friedman（Y Combinator 合伙人）">Jared</span></div><div class="content">
+<p><span class="t">1:04:00</span>AI 革命确实把年轻创始人的野心彻底点燃了，像把数据中心发射上太空、在培养皿里养生物脑计算这种以前听起来像疯话的点子，如今都变得触手可及。不过我对硬科技最乐观的一条底层逻辑在于：「大模型本身正变得极其擅长做科学研究」。设想你要搞懂怎么在培养皿里培育脑组织，或者像 Boom 那样从头研制一台超音速喷气发动机，背后都有海量的基础科学与工程难题要啃。以前这些科研工作百分之百得靠人类科学家摸索，你甚至得满世界苦苦寻觅全世界唯一懂某个冷门工艺的专家；而现在大模型自己就能承担大量科研探索工作，不仅进展快得多，研发成本也会大幅下降。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="basil"><div class="label"><span class="badge" title="Basil Chatha（Latent Space Forward Deployed 主持）">Basil</span></div><div class="content">
+<p><span class="t">1:05:02</span>那生物科技（Biotech）创业公司是不是也明显变多了？以前人类脑子只能构想有限的几种蛋白质假设，现在直接扔一万个智能体上去穷举推演就行了——连 Anthropic 最近不都自己建了湿实验室（wet lab）吗？生物医药每年的研发投入也是个天文数字的市场啊！</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jared"><div class="label"><span class="badge" title="Jared Friedman（Y Combinator 合伙人）">Jared</span></div><div class="content">
+<p><span class="t">1:05:10</span>生物科技公司绝对在显著增多！而且很有意思的是，把模型训练得极其擅长做基础科研，是所有头部大模型实验室最高优先级的核心使命之一。如果站在纯粹唯利是图的商业算盘上看，其实去自动化替代白领文书工作（比如自动化各种官僚行政后台或替代律师工作）要容易得多，短期盘子也比造出一个顶尖 AI 生物学家更大、更赚钱；但无论是 Sam Altman 还是 Dario Amodei，他们骨子里都对基础科学研究怀有极深的内在执念。我还清楚记得早在 2015 年 Sam Altman 聊起为什么要创办 OpenAI 时，他脑海里最核心的执念就是「用 AI 彻底攻克科学发现（solve science）」——只要解决了科学发现，我们就能真正把人类从上世纪 60 年代起一直期盼却迟迟未能兑现的科幻未来（飞行汽车、长生不老、火星基地）带进现实，一举治愈所有人类疾病！所以哪怕这不是短期最暴利的方向，他们也一定会不计成本地推进下去。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="basil"><div class="label"><span class="badge" title="Basil Chatha（Latent Space Forward Deployed 主持）">Basil</span></div><div class="content">
+<p><span class="t">1:07:10</span>是啊，以前药企只能把巨额资金砸向患病人数最多的常见大病种，根本顾不上那些长尾罕见病；以后直接派成千上万的智能体去攻克长尾疾病就行了！</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jared"><div class="label"><span class="badge" title="Jared Friedman（Y Combinator 合伙人）">Jared</span></div><div class="content">
+<p><span class="t">1:07:23</span>直接派智能体军团上！虽然有一种假说认为 OpenAI 和 Anthropic 也许会自己下场包揽一切、把所有疾病全治好；但我认为更可能发生的图景是：前沿实验室的大模型提供了突破的底层可能性，而中间依然需要大量初创公司去校准方向、决定攻克哪些具体疾病、募集资金为模型调配算力与实验资源，并与真实人类世界打交道——比如去说服和招募患者参加临床试验。所有这些深度嵌入现实物理与人类社会的协同，都将是初创公司千载难逢的巨大机遇。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="basil"><div class="label"><span class="badge" title="Basil Chatha（Latent Space Forward Deployed 主持）">Basil</span></div><div class="content">
+<p><span class="t">1:08:00</span>尽管自动化浪潮势不可挡，很多人还是难免担忧「天哪，那人类以后怎么办」——不过就像你前面说的，车到山前必有路，工作岗位依然会在，我们保持乐观！今天时间差不多了，还有什么我漏掉、你想补充的吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="jared"><div class="label"><span class="badge" title="Jared Friedman（Y Combinator 合伙人）">Jared</span></div><div class="content">
+<p><span class="t">1:08:25</span>没有了，非常感谢邀请我来节目畅聊这一切，Basil！</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="basil"><div class="label"><span class="badge" title="Basil Chatha（Latent Space Forward Deployed 主持）">Basil</span></div><div class="content">
+<p><span class="t">1:08:32</span>太棒了，谢谢你！</p>
+</div></div>
+</section>
+</main><footer class="note">字幕整理稿 · 仅供阅读参考</footer>
+</div>
+<button id="top" type="button" title="回到顶部">↑</button>
+<script id="data" type="application/json">{"channel":"Latent Space","title":"YC 的 AI 原生重塑：400 万行代码、合伙人重拾键盘、三个月冲上 200 万 ARR 与太空数据中心｜Jared Friedman (Y Combinator)","url":"https://www.youtube.com/watch?v=Jb9useQG_TE","videoId":"Jb9useQG_TE","published_at":"2026-12-21","duration":4120,"caption_source":"yt-dlp 自动生成英文字幕（en-orig）。中文为全文通顺改写。","guests":["Jared Friedman（Y Combinator 合伙人，Scribd 联合创始人）"],"speakers":[{"id":"basil","name":"Basil Chatha（Latent Space Forward Deployed 主持）","role":"host","short":"Basil"},{"id":"jared","name":"Jared Friedman（Y Combinator 合伙人）","role":"guest","short":"Jared"}],"intro":{"summary":"本期 Latent Space「Forward Deployed」系列由 Basil Chatha 主持，深度对话 Y Combinator（YC）合伙人、Scribd 联合创始人 Jared Friedman，首次从内部完整揭秘 YC 向「AI 原生软件公司」转型的台前幕后。自 2025 年圣诞节 Claude Code 迎来能力质变以来，YC 仅十余人的工程团队与合伙人们在 9 个月内写下了超过 400 万行代码（远超此前 20 年总和），将内部社交网络 Bookface 升级为涵盖销售 CRM、招聘、法务与财务自动化的创业者软件全家桶，并计划向全球创始人免费开放。Jared 还分享了串联五家 YC 公司打造的「合伙人 Office Hour 模拟器」、开源模型后训练（Post-training）复兴、自建 GPU 集群、超音速航发跨界发电与太空数据中心 Starcloud，以及最新批次创业公司三个月冲上 200 万美元 ARR、销售与工程人员比例倒挂、「为智能体造产品」与硬科技占比突破 20% 等前沿趋势。","points":["9 个月突破 400 万行代码与免费软件帝国：从 2007 年保罗·格雷厄姆（Paul Graham）手写 Hacker News 到 2025 年，YC 累计代码不到 100 万行；而在 Claude Code 爆发后的 9 个月内飙升至 400 万行以上。YC 借鉴谷歌用 AdWords 印钞机补贴免费产品的模式，靠早期股权回报向全球早期创始人免费提供全套运营与法务财务后台软件。","合伙人重拾键盘与亲自当首任客户：Garry Tan 单枪匹马提交数百万行代码，多数合伙人重回编程一线，不仅找回了早期创业体感，还让 YC 作为「中型软件公司」直接成为 Conductor、Cappy、Cmux 等批次内开发工具公司的理想早期付费客户。","开源后训练复兴与消费级 AI 的 COGS 难题：以串联 Lemon Slice、Wafer、Deepgram、Corgi 与 Ploy 五家校友公司打造的「Office Hour 模拟器」为例，GLM、DeepSeek 等近前沿开源模型叠加上低门槛后训练工具，让垂直场景微调重获新生；与此同时，消费级 AI 告别了传统 SaaS 的零边际成本，巨额融资很大程度上是为了补贴高昂的推理成本（COGS）。","算力与电力全链条突围：面对从 ASML、台积电到变压器与电网审批的史诗级瓶颈，YC 联合 Together AI 搭建专属 GPU 集群；校友公司 Boom Supersonic 将自研超音速喷气发动机改装为「Superpower」燃气轮机卖给数据中心输血造飞机，Starcloud 则因地面建站政治阻力剧增而将测试 GPU 送入太空轨道。","三个月 200 万 ARR、两类顶尖创始人与岗位的倒挂：2026 夏季批次多家公司在三个月孵化期内从零做到 200 万美元 ARR，单次孵化可高频转型试错；最顶尖的 AI 构建者分化为「20 岁竞赛编程出身的 AI 原生代」与「Garry Tan / Boris Cherny 式擅长指挥千军万马智能体的资深工程管理者」，而早期团队甚至出现 4 人做到千万 ARR、销售与工程师人数 2:1 倒挂的奇观。","为智能体造产品与硬科技崛起：从「做出人们想要的东西」演进为「做出智能体想要的东西」（如 AgentMail、AgentPhone 以及因对机器人开户友好而二次爆发的 Supabase）；同时对早期「护城河焦虑」祛魅，硬科技项目在最新批次占比已翻倍突破 20%，涵盖国防、机器人、太空与培养皿生物脑计算。"],"verdict":"强烈推荐：信息密度极高的一线创投观察，既有 YC 自身用 AI Coding 彻底重构组织与软件栈的一手实录，也有对 2026 年硅谷最新创业生态（ARR 增速、团队结构、算力基建、Agent 经济与硬科技爆发）最鲜活的切片。","audience":"AI 创业者、软件工程师、风险投资人、关注 Agent 基础设施与算力能源供应链的读者"},"sections":[{"id":"s01","title":"九个月写下 400 万行代码：为什么 YC 自视为一家 AI 原生软件公司？","summary":"Jared 首次对外阐明 YC 内部其实将自己定位为一家「AI 原生软件公司」，并回应了前几周那张引来全网群嘲「全是 Vibe Coding 垃圾代码」的 YC 代码库指数级暴涨图：他认为嘲讽 AI 写代码的论调几年内就会沦为笑柄。回溯历史，保罗·格雷厄姆（Paul Graham）早在 2007 年就写下了 Hacker News 和基于 Lisp 的内部申请评审系统；但从 2007 到 2025 年近二十年间，小团队手敲代码累计不足 100 万行，而今年前 9 个月直接冲破 400 万行（还未计入 G-Brain、G-Stack、QM 等 YC 首批开源项目）。","start_sec":0},{"id":"s02","title":"从 Bookface 到免费创业软件帝国：像谷歌 AdWords 一样补贴全球创始人","summary":"回顾 YC 软件史：2005 年首届申请还靠发邮件和打印传阅，2010 年代初 Garry Tan 亲手敲出了仅供校友每日高频使用的私密社交网络 Bookface（融合了 Facebook、LinkedIn 与 Twitter），2016 年起陆续推出帮众多校友招到半数团队的 Work at a Startup、免费创业课 Startup School 与联创匹配平台 Co-founder Matching。Jared 将 YC 的商业模式类比为谷歌：谷歌靠地下室印钞机般的 AdWords 支撑起免费的谷歌地图与相册，YC 则靠投资 Airbnb、Stripe、Coinbase 等带来的数十亿美元回报，向全球创始人免费赠送工具。2022 年合并单一代码库（Monorepo）统一了产品视图，而 2025 年圣诞假期 Claude Code 的质变彻底释放了仅十余人工程团队的产能。","start_sec":290},{"id":"s03","title":"服务极早期创始人的全套工具链与全自动法务财务中台","summary":"新增的数百万行代码目前大多运行在私密环境中：YC 正将 Bookface 打造成创业者的「公司大脑」，内置销售 CRM、市场、客户调研、融资、招聘与法务后台套件，以「当期批次把该工具作为主工作流的比例」为核心指标，并计划明年推出面向公众的版本。针对是否会与批次内 CRM 创业公司竞争的疑问，Jared 解释两个人的极早期初创公司对商业 SaaS 而言是付费差、没人愿意好好服务的坏客户，YC 只负责扶上马，等公司壮大自然会毕业迁往 Salesforce 或校友企业级 CRM。此外，由 Optimizely 联创、YC 合伙人 Pete Koomen 牵头，大量代码被用于自动化每年上千家被投企业繁琐至极的公司注册、发股、开户与数十亿美元投资账目管理。","start_sec":720},{"id":"s04","title":"合伙人重拾键盘与「YC 亲自当早期客户」：从 Conductor 到 Cmux","summary":"由于 YC 合伙人全都是程序员出身的成功校友创始人，过去公司做大后被迫挂起键盘曾是人生憾事；如今在 Claude Code 浪潮下，大多数合伙人重拾编程，Garry Tan 今年更是单枪匹马上线了数百万行代码。正如当年保罗·格雷厄姆白天做创业辅导、晚上写 Hacker News 修服务器故障从而对创始人充满共情一样，亲自用 AI 写代码彻底刷新了合伙人们的认知模型与选项目眼光。更妙的是，YC 自身已成为一家「决策快、有真实痛点且付得起钱的中型软件公司」，直接充当了 AI 编程界面 Conductor（Garry 每日在 Slack 群高频提反馈并助其出圈）、新一代工具 Cappy 以及专为编程智能体打造的终端 Cmux（办公室就在走廊 100 英尺外）的首批重度客户。","start_sec":1048},{"id":"s05","title":"五家校友技术拼出「Office Hour 模拟器」与开源模型后训练复兴","summary":"谈及未来 12 个月看好的生态方向，Jared 点名「开源模型、后训练（Post-training）、微调与自建推理」。YC 刚公开上线的「Office Hour 模拟器」让你能像打 Zoom 视频一样与 YC 合伙人的 AI 数字人面对面聊创业，其底层串联了五家 YC 公司：Lemon Slice 负责说话人脸，Wafer 负责极速托管开源大脑推理，创立十年的 Deepgram 负责嘈杂环境降噪语音识别，Ploy 生成了酷似宇宙飞船的 3D WebGL 启动动画，实体机则铺设在校友保险公司 Corgi 即将开业的百家咖啡馆里。Jared 指出，前两年法律 AI 巨头跟风后训练踩坑是因为当时开源底座太差且被闭源基础模型升级碾压；如今 GLM、DeepSeek 等开源模型已逼近前沿，加上 Claude Code 都能代劳后训练，针对同人小说创作（顶尖实验室只卷写代码以追求递归自我进化，导致大模型文笔反而倒退、讲笑话极烂）等非标场景的微调正迎来全面复兴。","start_sec":1413},{"id":"s06","title":"卖 RL 环境与数据给大模型实验室还能火多久？消费级 AI 首次面临高昂 COGS","summary":"针对「做强化学习（RL）环境与数据卖给大模型实验室」的创业热潮，Jared 回忆 2020 年看 Scale AI 每轮暴涨时都担心数据会被商品化，直至其被 Meta 收购并执掌 Muse 团队；过去两年 YC 又有约十余家向实验室卖独特数据或 RL 环境的公司在短短一两年内从零冲上数千万美元年营收，且涉及人类审美、幽默感与好文笔的偏好数据很难靠纯合成数据自给自足。聊到个人智能体（如 Instinct 等）为何动辄融资十亿美元时，Jared 指出软件行业几十年来第一次真正面临高昂的销货成本（COGS）：传统 SaaS 甚至十倍加价转售存储的 Dropbox 边际服务成本都微乎其微，B2B AI 公司也能很快跑通单客经济模型，唯独面向 C 端或补贴免费额度的产品（如支持任意开源模型的编码器 OpenCode）必须融巨资来支付庞大的推理账单。","start_sec":1833},{"id":"s07","title":"算力与电力全链路大堵车：自建 GPU 集群、超音速航发改燃气轮机与太空数据中心","summary":"面对巨头扫空全球显卡、有钱也买不到算力的市场失灵，YC 由合伙人 Ankit 牵头联合 Together AI 等组建了内部瞬间被订满的专属 GPU 集群（致敬早期率先布局 Andromeda 集群的 Nat Friedman 与 Daniel Gross）。Jared 剖析这场人类历史上按通胀调整后耗资最巨的基础设施建设正遭遇全链条卡脖子：从 ASML 光刻机、台积电产能，到各国愈演愈烈的反数据中心政治阻力、电网配额乃至高压变压器与电容全面缺货。YC 投资组合中涌现出两大奇招：一是造超音速客机的 Boom Supersonic 发现天然气发电机本质就是拆掉前风扇接发电机的喷气发动机，顺势推出「Superpower」燃气轮机卖给数据中心狂赚数十亿美元反哺客机研发，还顺带付费攒下海量发动机可靠性测试时长；二是太空数据中心 Starcloud，已将测试 GPU 送入轨道并攻克宇宙辐射与真空散热难题——不是因为太空更便宜，而是随着地面各国政府严卡审批，太空很快可能成为唯一获准新建大型 AI 数据中心的地方。","start_sec":2187},{"id":"s08","title":"AI 原生创业新常态：三个月冲上 200 万 ARR、高频转型与两类顶级创始人画像","summary":"对比 ChatGPT 前后的 YC 批次，最震撼的变化是「团队极小却增速极快」：过去两年做到 100 万美元营收融 A 轮已是前 15%-20% 的优等生，如今 2026 夏季批次有多家公司在短短三个月孵化期内常规化地从零直接冲上 200 万美元 ARR——既因入营前就已交付 V1 且能「煮沸大海」式试错、在单批次内连续多次转型，更因垂直 AI 智能体能替客户干活，签单金额比传统 B2B SaaS 大十倍以上。在创始人画像上，「懂技术」的定义正被改写，目前最顶尖的 AI 构建者呈现两极分化：一类是 20 岁上下、高中打算法竞赛出身的 AI 原生年轻极客；另一类则是以 Garry Tan、OpenClaw 作者 Peter Steinberger 与 Claude Code 作者 Boris Cherny 为代表的资深工程管理者——管过庞大的人类研发团队，因而极擅长指挥成群的智能体化身「千倍工程师」。此外，4 人团队做到千万 ARR 屡见不鲜，且由于客户仍不愿向 AI 销售买单，早期企业软件团队罕见地出现了「销售与工程师人数 2:1 倒挂」的现象。","start_sec":2761},{"id":"s09","title":"「做出智能体想要的东西」：AgentMail、Supabase 爆发、AgentPhone 与护城河焦虑祛魅","summary":"当买卖双方都可能变成智能体时，YC 的经典格言正衍生出新命题：「做出智能体想要的东西（Make something agents want）」。由于 Gmail 等传统服务把机器人当垃圾邮件制造者层层拦截，专门给 OpenClaw、Hermes 等智能体提供专属邮箱的 AgentMail 与提供专属手机号的 AgentPhone 应运而生；恰如亚马逊近期封杀购物智能体被保罗·格雷厄姆视作颠覆亚马逊的良机，2020 年成立的托管数据库 Supabase 正因文档清晰且不拦截机器人开户，在 Claude Code 建站潮中被智能体高频自动选用而迎来二次暴涨。针对创投圈「写代码太容易所以不再投软件」及创始人的「护城河（Moats）焦虑」，Jared 认为这是过度矫枉过正：正如当年 Dropbox 被嘲笑只是 S3 套壳、Stripe 文档完全公开却无人能轻易克隆一样，真正的深层护城河在创业早期往往看不见，大型 SaaS 在「SaaS 末日论」后的股价反弹便是印证。","start_sec":3287},{"id":"s10","title":"硬科技占比突破 20%：培养皿生物脑计算、大模型加速基础科研与长尾疾病自动化","summary":"YC 最新批次中硬科技（Hard Tech）公司的占比已从历史常规的 5%-10% 跃升至 20% 以上。Jared 分析这并非因为看空软件，而是得益于 SpaceX 与 Anduril 验证了硬科技的史诗级风投回报、大模型突破让沉寂多年的机器人赛道真正可用，以及 AI 激发了年轻创始人的宏大野心——最新批次甚至有两家公司正在研发「培养皿中的生物大脑」来执行超低功耗计算以挑战硅基芯片。更令他乐观的是，前沿实验室掌门人（如 Sam Altman 与 Dario Amodei，Anthropic 甚至刚建了湿实验室）并非唯利是图地只做白领办公自动化，而是怀揣「用 AI 解决基础科学」的初心：大模型将大幅降低喷气发动机、生物脑与生物医药的底层科研成本，用成千上万智能体攻克过去无利可图的长尾罕见病，而连接模型突破与临床试验、现实世界协同的中间层正是初创公司的巨大机遇。","start_sec":3704}],"paragraphs":[{"start_sec":0,"type":"text","speaker_id":"jared","zh":"现在在 YC 的三个月孵化期里，初创公司从零直接冲上 200 万美元年度经常性收入（ARR）已经成了家常便饭——在 AI 时代之前，整个 YC 历史上恐怕连一家做到的公司都没有，那根本是不可能的事。从今年年初到现在，我们的代码库已经一举冲破了 400 万行代码，过去 9 个月写下的代码比前 20 年加起来还要多得多。我甚至觉得，用不了多久，太空可能会成为你唯一还能获准建造大型 AI 数据中心的地方；而在我们最新一期批次里，居然有两家公司正在培养皿里培育能真正执行计算任务的生物大脑！一旦你开始认真思考「智能体经济（agent economy）」——当智能体成为拥有独立身份、偏好乃至专属经济体系的经济行为体时，整个世界会迅速变得无比魔幻。","section_id":"s01"},{"start_sec":48,"type":"text","speaker_id":"basil","zh":"今天我们请到了 Y Combinator（YC）合伙人、此前曾联合创立文档分享平台 Scribd 的 Jared Friedman。我没漏掉什么履历吧？","section_id":"s01"},{"start_sec":58,"type":"text","speaker_id":"jared","zh":"没有，这确实就是我这辈子干过的仅有的两份工作。（笑）","section_id":"s01"},{"start_sec":62,"type":"text","speaker_id":"basil","zh":"太棒了。开录前你刚跟我透露，YC 正在转型成为一家「AI 原生软件公司（AI-native software company）」。我好像从没听你们在公开场合这么提过——到底发生了什么？为什么会有这场转型，又是从什么时候开始的？","section_id":"s01"},{"start_sec":72,"type":"text","speaker_id":"jared","zh":"我觉得这个话题聊起来会很有意思，因为全世界恐怕没几个人会把 YC 看作一家软件公司，听到我们用这个词形容自己肯定会大吃一惊——绝大多数人都把 YC 当成创业加速器或风险投资机构（VC）。但在我们内部，我们确实把自己视作一家软件公司。所以我想借今天这个机会，头一回向外界讲讲我们为什么要转型成软件公司，以及我们打算拿这海量的软件去干什么。","section_id":"s01"},{"start_sec":97,"type":"text","speaker_id":"basil","zh":"这一切是从什么时候开始的？几个星期前你在推特（X）上发过一张图，应该就是导火索吧？","section_id":"s01"},{"start_sec":104,"type":"text","speaker_id":"jared","zh":"哈哈，那条推文确实很适合拿来聊聊！我当时只是发了一张客观展示过去 14 年间 YC 代码库规模变化的折线图，结果推特网友非常不买账，全网追着嘲笑了我整整一个礼拜。好在我脸皮厚，完全不往心里去。大家嘲讽的点无非是：「哦，肯定全是靠感觉乱写的垃圾代码（vibe-coded slop），根本算不上正经代码」云云。老实说，我觉得这种论调过几年回头看会非常打脸——因为未来几乎所有软件都将由 AI 编写，那种觉得「非得靠人类肉乎乎的手指头一行行敲出来的才叫真软件」的执念，过几年听起来会荒唐至极。我发那条推文的本意，其实是感叹像 YC 这样规模相当小的团队，如今居然能写出如此惊人数量级的软件。当然，网友有一个质疑非常合理：「你们一个办加速器的，到底要 400 万行代码干什么用？！」听起来确实挺离谱的，我后来发了一条简短澄清，但那只是冰山一角。","section_id":"s01"},{"start_sec":187,"type":"text","speaker_id":"basil","zh":"如果让你划一个时间节点，你会说从哪一天起 YC 正式变成了一家 AI 原生软件公司？","section_id":"s01"},{"start_sec":195,"type":"text","speaker_id":"jared","zh":"大概就是今年年初，基本和那张图表上曲线垂直起飞、进入指数级爆发的时间点吻合。往回追溯的话，那张图只画到了 2012 年，但其实 YC 从 2006 年底、2007 年初就开始写软件了——当时 YC 成立才一两年，掌舵人保罗·格雷厄姆（Paul Graham，简称 PG）亲手写下了 YC 的第一款软件，那就是 2007 年上线的科技社区 Hacker News。所以写软件的基因从 YC 诞生之初就刻在骨子里了；但从 2007 年 PG 写下第一行 Hacker News 代码一直到 2025 年，我们累计写下的代码总共还不到 100 万行。这完全合情合理，毕竟我们没有谷歌那种几万人的庞大工程军团，靠少数几个人纯手敲，近 100 万行已经是相当庞大的代码量了。然而从今年年初到现在，我们一举冲破了 400 万行大关——短短 9 个月里写的代码，比前 20 年的总和还要多得多！","section_id":"s01"},{"start_sec":257,"type":"text","speaker_id":"basil","zh":"你们具体都在造什么？像最近大家看到的 G-Brain、G-Stack、QM，还有 Paxil 这些开源项目都算在里面吗？","section_id":"s01"},{"start_sec":267,"type":"text","speaker_id":"jared","zh":"其实那张图甚至还没把这些开源项目算进去！要是把它们也加上，还得再多出好几百万行代码。那些确实是 YC 成立以来首次对外发布的开源项目；而在前 19 年里，我们写软件主要只是为了让 YC 自身能正常运转起来。很多人没意识到，运营一家 YC 这种体量的机构本身就需要海量软件支撑：举个例子，2005 年夏季 YC 第一期批次招生时，我们连个在线申请网页都没有，申请人只能把申请材料塞进电子邮件发到指定邮箱，我们再把邮件一页页打印在纸上互相传阅评审。这套土办法很快就不堪重负了，于是 PG 写的第一套内部软件就是用 Lisp 语言开发的在线申请表单与内部评审工具。随着每期申请量从几百份暴增到几千份、再到如今每期数万份，加上投资的校友公司越来越多，我们不得不持续编写软件来辅助评审和追踪所有被投公司。","section_id":"s01"},{"start_sec":355,"type":"text","speaker_id":"jared","zh":"再到 2010 年代初，陈嘉兴（Garry Tan）加入 YC 工作时，发现校友创始人数量庞大却很难彼此保持联系，于是他用纯手工敲代码的方式（那可是远远早于 AI 的年代）写出了一个叫 Bookface 的网站。这个名字是对 Facebook 的双关调侃，相当于专属于 YC 创始人的私密社交网络——把 Facebook、LinkedIn 和 Twitter 揉在了一起。很长一段时间里它都是严守的内部机密，最近风声漏出去了我才公开聊它：绝大多数 YC 创始人每天都会刷 Bookface，粘性高得惊人。到了 2016 年前后（也就是图表出现第一波小尖峰的时候），我们开始构建面向公众的软件，第一款就是很多人没怎么听过但极其成功的招聘平台 Work at a Startup——求职者只需填一份简历附上 LinkedIn，就能直接触达所有正在招人的 YC 初创公司；直到今天它依然是全球去早期创业公司找工作最好的地方，许多 YC 创始人告诉我他们一半的团队都是在这上面招到的。尝到甜头后我们步子迈得更大了：2018 年推出了让数十万人免费完成创业启蒙（许多人初高中时就在上面学第一堂创业课）的在线课程网站 Startup School；2021 年又推出了号称「联合创始人版 Tinder」的第一个联创匹配平台 Co-founder Matching。","section_id":"s02"},{"start_sec":502,"type":"text","speaker_id":"jared","zh":"我 2016 年加入 YC 后，一直对一个愿景无比兴奋：由 YC 为创业者和未来的准创业者打造海量实用软件，并且向全世界完全免费开放！要知道，普通初创公司如果做联创匹配或创业招聘网站，必须收费才能活下去；但 YC 非常独特，我们的逻辑很像谷歌（Google）——谷歌向全世界免费赠送谷歌地图、谷歌相册等海量顶尖软件，不收用户一分钱，因为它地下室里有一台名叫 AdWords 搜索广告的超级印钞机，源源不断印出钞票来补贴免费软件，只要能对世界有用、把更多人留存在谷歌生态宇宙里就够了。我在 YC 看到了完全平行的机会：YC 拥有极强大的商业模式，我们在极早期投资初创公司，其中一部分成长为 Airbnb、Coinbase、Stripe 这样的巨头，为我们带来数十亿美元的丰厚回报；因此我们完全负担得起开发各种对创始人有用的软件并向全世界免费赠送！过去十年我倾注了大量心血推进这件事，但一直受限于「小团队到底能写多少代码」——十年下来我们也只勉强推出了三四款面向公众的产品。","section_id":"s02"},{"start_sec":595,"type":"text","speaker_id":"basil","zh":"你说的「小团队」到底有多小？几个人？","section_id":"s02"},{"start_sec":599,"type":"text","speaker_id":"jared","zh":"我刚加入的时候，只有一个人——就是 Garry Tan！（笑）后来 Garry 暂别 YC 去执掌 Initialized Capital，就把火炬交到了我手里，所以有段时间整个软件团队就只有我光杆司令一个。之后大约以每年增加一个人的速度缓慢扩张，到 2025 年底 AI 编程真正成熟前夕，团队大概也就十来个人。转折点发生在 2025 年的圣诞假期——不知道你还记不记得，就在那个节点，Claude Code 的软件工程能力突然变得强到离谱。我们所有人放假回家过圣诞，结果整个假期的闲暇时间全用来沉迷 Claude Code 写代码了！等一月份放假回来上班时，大家感觉仿佛跨进了一个新世界：不用违背原则去招 500 个工程师，我们终于能靠十几个人兑现「造出海量软件免费送给全世界创始人」的宏愿了。","section_id":"s02"},{"start_sec":656,"type":"text","speaker_id":"basil","zh":"顺便好奇问个小细节：图表上 2022 年那儿怎么有个奇怪的跳变？","section_id":"s02"},{"start_sec":663,"type":"text","speaker_id":"jared","zh":"哦，2022 年那个小尖峰是我们把所有项目迁移合并到单一代码库（Monorepo）时产生的数据统计波动。在此之前，Work at a Startup、Startup School、申请系统 Apply 等每个产品都是各自独立的 GitHub 仓库，像一个个割据的小诸侯国；2022 年把它们全部合并进同一个代码库、整合成一套统一软件产品后，不仅打通了底层架构，更在概念上让我们看清了一幅更大的蓝图：YC 本身就应该是一整套统一的软件产品，陪伴一个人从刚刚对创业产生兴趣的那一刻起，一路用到他把公司推向上市敲钟。","section_id":"s02"},{"start_sec":720,"type":"text","speaker_id":"basil","zh":"然后到了 2025、2026 年曲线直接垂直起飞。这期间你们究竟新上线了多少款产品或项目？","section_id":"s03"},{"start_sec":731,"type":"text","speaker_id":"jared","zh":"外界对那张代码暴涨图产生负面反应的一个原因，是我们自那以来造的绝大多数新东西目前还是私密的——要么仅供 YC 内部运营使用，要么只对 YC 校友创始人开放，普通人去 ycombinator.com 官网上还看不到（不过未来都会公开）。过去一年我们投入重兵，把 Garry 十几年前创办的 Bookface 升级成了所有 YC 创始人用来经营初创企业的「公司大脑（company brain）」，把创始人日常所需的全套工具都集成进去：销售、市场营销、客户调研、融资、招聘、法务与行政后台。最新几期 YC 批次的公司每天都在用这套全家桶经营业务，而我们接下来一年的重点就是把这套工具打磨出面向公众开放的免费版本。","section_id":"s03"},{"start_sec":800,"type":"text","speaker_id":"basil","zh":"既然涵盖了获客（GTM）、销售、招聘等全套工具，你们内部用什么核心指标来衡量这些工具做得好不好？看活跃公司数还是看实际转化结果？","section_id":"s03"},{"start_sec":823,"type":"text","speaker_id":"jared","zh":"我们的核心追踪指标非常硬核：看「最新一期批次中，把某款工具作为完成该项工作的主力唯一工具（primary tool）的公司百分比」。举个我们之前从未对外透露过的例子：我们最近刚向 YC 创始人上线了一款自研的销售客户关系管理系统（Sales CRM），衡量的唯一标准就是当期批次里有多少比例的公司把它当成主力 CRM、在上面跑完所有销售流程。","section_id":"s03"},{"start_sec":846,"type":"text","speaker_id":"basil","zh":"等等，你们批次里难道没有做销售 CRM 的创业公司吗？这样岂不是直接跟自己的被投公司抢生意了？","section_id":"s03"},{"start_sec":853,"type":"text","speaker_id":"jared","zh":"哈哈，完全有！这个问题我们内部确实反复纠结和权衡过。我们的想通逻辑是：YC 只做专门服务「极早期初创公司」的第一版入门工具。因为如果你是一家正经做商业软件的创业公司，你真正应该瞄准的是大中型企业客户——只有两个创始人、还没融到什么钱、连业务怎么跑都还在摸索的极早期小公司，对任何商业 SaaS 来说都是糟糕透顶的客户，市场上根本没人有足够的商业动力去把他们服务好，导致这一群体长期处于被严重忽视的真空地带。所以我们只专注于帮极早期团队把业务先跑起来；一旦他们大获成功长成 Dropbox 那种体量，肯定不会继续用我们的入门 CRM，自然会「毕业」迁移到 Salesforce，或者迁移到那批正在挑战 Salesforce、构建复杂强大企业级系统的 YC 校友 CRM 产品上。我们绝不想跟校友竞争，只是帮大家迈出第一步。","section_id":"s03"},{"start_sec":916,"type":"text","speaker_id":"basil","zh":"不过很多人常说「做 B2B 初创应该去参加 YC，因为一进去就能把产品卖给同批次其他 YC 公司拿种子客户」。照你这么说，如果极早期 YC 公司其实是糟糕的 SaaS 客户，那冲着「卖给同届校友」来参加 YC 岂不是个伪命题？","section_id":"s03"},{"start_sec":936,"type":"text","speaker_id":"jared","zh":"问得好，而且我们自研的重点恰恰放在大家最不想费脑子应付的「后台脏活累活（back-office）」上。外界很少意识到 YC 除了是加速器，还是一家过去 20 年累计投了 5,000 多家公司、管理数十亿美元资金的投资机构。管好几十亿美元投资背后的行政工作量极其恐怖：每一期都有 250 家新公司、一年就是上千家公司需要注册企业实体、向创始人分配股权、开设银行账户、搞定全套公司治理法律文件并和 YC 签署投资协议。哪怕到了 2026 年的今天，这套流程对创始人来说依然枯燥繁琐得令人头疼，对每年要处理上千次各种奇葩注册边缘情况的我们来说更是噩梦。因此，那 400 万行代码里有相当大一块，正是由我的同事、YC 合伙人兼 Optimizely 创始人 Pete Koomen 带队编写的法务与财务后台全自动化系统——既解放了我们自己，也让创始人注册拿钱变得无比丝滑。我敢说我们现在拥有全世界所有风投机构、甚至可能是所有投资机构里自动化程度最高的法务与财务后台。","section_id":"s03"},{"start_sec":1048,"type":"text","speaker_id":"basil","zh":"现在可以认为 YC 的所有合伙人都在亲自写代码了吗？","section_id":"s04"},{"start_sec":1052,"type":"text","speaker_id":"jared","zh":"绝大多数合伙人现在都在写代码！这是 YC 内部发生的一件超级酷的事。要知道，成为 YC 合伙人的先决条件是你自己必须先做过一家成功的 YC 校友公司创始人。所以我们这群人的背景高度一致：大学大多读计算机科学，都是程序员出身，创业早期几乎包揽了公司的代码（我自己当年就是）；后来在 AI 之前的旧时代，随着公司融资壮大、招起庞大的工程师团队，我们不得不离开键盘，写的代码越来越少。你去问任何一个像我这样的程序员极客，被迫「挂起键盘」、把写代码的活儿彻底交出去的那一刻，都是人生中颇为伤感的一章。结果从 2025 年底到 2026 年初的 Claude Code 爆发时刻，我们全把键盘重新捡起来了！Garry Tan 就是最极致的典型，他今年单枪匹马一个人就上线了数百万行代码，还在网上天天分享；我自己、Pete，还有执掌另一块软件团队的合伙人 Diana Hu 也全都在高强度写代码。","section_id":"s04"},{"start_sec":1148,"type":"text","speaker_id":"jared","zh":"合伙人重拾代码给我们带来了双重巨大红利：第一，直接产出了海量由合伙人亲手打造的新软件；第二，让我们在当下的 AI 时代重新保持了敏锐的一线技术体感。好几年前保罗·格雷厄姆跟我说过一段令我印象极深的话：当年他执掌 YC 时，白天投资公司、给创始人做一对一辅导（Office Hours），晚上回家就自己写 Hacker News 的代码。他说这让他对创始人产生了无比强烈的共情——因为创始人在做网站，他自己也在做网站，也在天天跟 DNS 宕机、服务器硬盘爆满、备份日志太长 grep 不动之类的破事搏斗；如果你只是个高高在上的传统 VC，你永远只看得到光鲜的表层，看不见底下这些鸡毛蒜皮的苦水。如今历史重演了：白天做辅导时创始人们在用 Claude Code 把产品敲出来，晚上我们回家也在用 Claude Code 把自己的产品敲出来！（笑）这不仅彻底刷新了我们在 AI 时代构建软件公司的心智模型、让我们能给出真正切中当下的建议，还直接帮我们投出了更好的公司——我近几年投的不少项目，如果不是自己在写这些系统时亲身踩过一模一样的坑，我根本不可能深刻理解它们的价值。","section_id":"s04"},{"start_sec":1247,"type":"text","speaker_id":"basil","zh":"既然你们自己天天在造产品踩坑，你们发现当前技术生态里有哪些环节明显烂透了、急需投资新创业公司去修补？","section_id":"s04"},{"start_sec":1257,"type":"text","speaker_id":"jared","zh":"不仅能看清痛点，更爽的一点是：YC 自己直接成了批次内许多被投公司的「第一批付费客户」！以往卖开发者或软件企业工具的校友公司只能试着卖给同届同学，可刚成立一个月的同学往往还早得用不上这些工具；而如今的 YC 实际上相当于一家「中型软件公司」——既有足够真实的复杂痛点、有充足预算愿意为好产品买单，同时组织又足够精干、拍板决策极快，简直是初创公司梦寐以求的理想标杆客户。举几个例子：有一家叫 Conductor 的校友公司，做了一款封装 Claude Code 和 Codex 的可视化 AI 编程界面，Garry 第一个用上瘾了，不仅天天在网上自来水安利帮他们引爆早期增长，我还在这个他们共用的 Slack 频道里，亲眼看着 Garry 作为重度日活用户每天高频给创始人提产品反馈；后来又有一家做下一代同类工具的新校友公司 Cappy，我们一大帮人现在也在重度使用。甚至就在我们现在录节目的这栋楼里、沿着走廊走 100 英尺就有一家叫 Cmux 的公司——当时我对现有终端跑编程智能体的糟糕体验抓狂不已，心想「肯定有人专门为编程智能体造过更好用的终端吧」，一搜发现还真有，正好是一家半路转型做这个方向的 YC 公司，我现在天天离不开 Cmux。","section_id":"s04"},{"start_sec":1393,"type":"text","speaker_id":"basil","zh":"顺着这个逻辑往前看未来 12 个月，有哪些技术新趋势是你们内部已经在重度攻坚、接下来也会重点号召创业者去做的（RFS）？","section_id":"s05"},{"start_sec":1413,"type":"text","speaker_id":"jared","zh":"有！一个我们过去几个月在内部猛推、但还没怎么对外聊过的新领域，就是「开源模型、后训练（post-training）、微调（fine-tuning）以及自建推理（running our own inference）」。和很多初创公司一样，我们两年前刚开始写 AI 软件时基本全靠提示词工程（prompt engineering），直接调 OpenAI、Anthropic 和 Google 的闭源 API，在上面搭智能体；后来 Garry 对智能体运行框架（harnesses）特别着迷，我们就开源了自研的 QM 等框架。但最近我们开始亲自下场训练和微调自己的模型了，围绕这项能力发布的第一个公开产品叫做「Office Hour 模拟器（Office Hour Simulator）」——大家现在去谷歌搜就能直接体验，你可以像打 Zoom 视频电话一样，跟一位 YC 合伙人的 AI 数字分身面对面实时聊创业！","section_id":"s05"},{"start_sec":1488,"type":"text","speaker_id":"basil","zh":"哈哈我刷到过 Corgi 团队的人发这个！","section_id":"s05"},{"start_sec":1492,"type":"text","speaker_id":"jared","zh":"最酷的是，这个模拟器其实是把「五家不同 YC 校友公司」的底层技术编织集成在一起造出来的，我顺便同时当了这五家公司的客户：负责驱动实时说话人脸的是 Lemon Slice；负责托管开源大模型大脑、把推理速度优化到足够支撑实时对话的是一家极其擅长开源推理加速的芯片/推理公司 Wafer（没有他们真跑不到这么快，Lemon Slice 跑在自家云上，负责思考回答什么的大脑跑在 Wafer 上）；负责在嘈杂环境中滤除背景噪音、精准做语音转文字（STT）的，是早在 ChatGPT 诞生前就深耕 AI 十年的行业事实标准 Deepgram；另外模拟器启动时有一段像宇宙飞船一样的酷炫 3D WebGL 加载动画，我这辈子从没手写过一行 3D OpenGL 代码，上白板肯定两眼一抹黑，全靠校友工具 Ploy 轻松搞定；最后，这批实体模拟器街机就摆放在我们投资的保险公司 Corgi 跨界开设的线下咖啡馆里——他们正准备一口气开 100 家 Corgi 咖啡馆，每一家都会摆上我们的 Office Hour 模拟器！","section_id":"s05"},{"start_sec":1614,"type":"text","speaker_id":"basil","zh":"聊回你刚才说的「后训练（post-training）」大趋势：我记得一两年前法律 AI 独角兽 Harvey 融了巨资宣称要在法律数据上后训练专属大模型，结果底层通用大模型进化得太快，把那笔后训练投入全打水漂了（反倒是轻装上阵的对手更灵活）。你觉得现在情况反转了吗？是因为基础模型的通用智力见顶趋缓，才让后训练重新变香的吗？","section_id":"s05"},{"start_sec":1642,"type":"text","speaker_id":"jared","zh":"你对那段历史的复盘百分之百准确：后训练当年火过一阵，随后整个方向几乎崩盘；而我认为它现在马上要迎来真正的第二春！核心变量在于「开源基座模型变强太多了」。当年你拿来做后训练的开源模型底子太烂，不砸进天文数字的资金根本训不出好效果，没有任何初创公司烧得起；而现在——比如我们的 Office Hour 模拟器底层跑的是智谱的开源模型 GLM，当然 DeepSeek 也非常强——开源模型已经逼近最前沿（near-frontier）水平，你只需要花很少的钱做一点点后训练，就能在你的垂直细分场景里超越最顶尖的闭源前沿模型！另一个静悄悄发生的解锁是：过去做后训练需要聘请极其稀缺的专业算法大神，如今不仅涌现了一批让后训练变得傻瓜化的工具创业公司，甚至连 Claude Code 和 Codex 自己都极其擅长做模型后训练了——你直接开口让 Claude Code 帮你训，它就能替你搞定，门槛被彻底踏平了。","section_id":"s05"},{"start_sec":1719,"type":"text","speaker_id":"basil","zh":"那你观察到初创公司都在针对什么具体场景做后训练？主要是企业内部特定业务流程吗？","section_id":"s05"},{"start_sec":1732,"type":"text","speaker_id":"jared","zh":"举个消费级产品的鲜活例子：有一家做大众同人小说（fan fiction）应用的公司，正在专门通过后训练让模型变得更会讲故事。因为无论是商业闭源巨头还是主流开源实验室，现在全都一门心思扑在写代码、科学研究、数学和长程办公任务上，根本没人关心怎么把模型训练成全世界最会写同人小说的作家——你想让它写好小说，就只能自己动手拿开源模型做后训练，而且现在真能训出极佳的效果。大众对大语言模型最普遍的吐槽不就是「文笔太烂」吗？更耐人寻味的是，如果拿今天的最新模型跟一两年前的老模型对比，我甚至觉得大模型的文学写作水平不进反退、开倒车了！","section_id":"s05"},{"start_sec":1796,"type":"text","speaker_id":"basil","zh":"深有同感，之前某些版本的模型写文章简直惨不忍睹，最新一代才稍微好一点点。","section_id":"s05"},{"start_sec":1802,"type":"text","speaker_id":"jared","zh":"如果你去跟前沿大模型实验室的内部人士聊，会发现他们现在近乎偏执地全神贯注于「写代码（coding）」，而且理由非常充分：他们在全力攻坚「递归自我改进（recursive self-improvement）」。在他们眼里，递归自我改进是通向超级智能、进而解锁万物能力的总钥匙；只要认准了这条路，你就只会拼命把模型的编程能力和 AI 科研能力推向极致，对其他花里胡哨的能力根本不在乎——更何况软件市场本身的总潜在市场规模（TAM）就大得惊人。","section_id":"s05"},{"start_sec":1840,"type":"text","speaker_id":"basil","zh":"现在市面上最扎堆的一类经典 AI 创业项目，就是「造强化学习（RL）环境卖给大模型实验室」。你觉得这门生意还能持续下去吗？还是实验室迟早会全部改用自产合成数据？毕竟训练方法大同小异，数据几乎是实验室唯一的核心护城河资产，怎么会一直外包呢？","section_id":"s06"},{"start_sec":1868,"type":"text","speaker_id":"jared","zh":"这绝对是过去几年最耐人寻味的趋势之一。YC 很有幸早早踩中了这波浪潮的鼻祖——我们投了开创整个数据标注赛道的 Scale AI。我清楚记得早在 2020 年 Scale AI 刚开始暴涨时，我就在心里问过一模一样的问题：「这生意到底能持续多久？」几乎在 Scale AI 每一轮融资时，看着它那张不可思议的营收增长曲线，大家都会犯嘀咕说迟早要沦为大路货商品吧？结果它一路狂奔直到被 Meta 收购、团队现在直接去执掌 Meta 的 Muse 团队了。而在过去两年里，YC 又跑出了大约十来家专门向大模型实验室出售数据或专属 RL 环境的初创公司，在短短一两年内就从零飙升到了数千万美元的年营收！它们堪称人类商业史上增长最快的公司群体之一——只要你能提供一套独一无二的数据集或 RL 环境去补齐当前模型的某块短板，实验室的付费意愿简直高到爆表。至于未来还能火多久？我不敢打包票，但过去每一次我怀疑这门生意快见顶时都被现实打脸了，所以现在我绝不敢轻易看空它们。实验室固然能靠代码 RL 环境自我博弈生成一部分合成数据，但一旦涉及写作优劣、聊天是否吸引人、讲笑话好不好笑（现在大模型写代码和做物理数学已超人类，讲起笑话来却尬得要命）这类终极取决于「人类主观偏好判断」的能力，模型永远无法自己闭门造车猜透人类心思，迟早还得花大价钱向人类购买反馈数据。","section_id":"s06"},{"start_sec":2045,"type":"text","speaker_id":"basil","zh":"最近个人智能体（Personal Agents）赛道也火得一塌糊涂，像 Instinct、Muse、Grokbot、Dot 等等。我就纳闷了：为什么像 Instinct 这样的应用动不动就需要融资十亿美元？（笑）","section_id":"s06"},{"start_sec":2057,"type":"text","speaker_id":"jared","zh":"我不太确定我们有没有投 Instinct，但如果让我猜核心原因——这也引出了另一个极其深刻的行业剧变——很大程度上是为了「支付推理算力账单（pay for inference）」！除了招工程师、做营销和后训练模型这些常规开销外，软件行业几十年来头一回真正撞上了高昂的「销货成本（COGS，Cost of Goods Sold）」。回想传统 SaaS 时代，服务用户的边际成本几乎为零，付给 AWS 或 GCP 的那点计算和存储费顶多占营收的几个百分点；哪怕像 Dropbox 这种直接卖云存储的公司，毛利率也高得吓人，转手卖存储的加价率超过 10 倍，从来没有哪家软件公司需要为了「维持服务不断电」去融巨资。如今如果你做的是 B2B 企业级 AI，通常很早就能实现单客经济效益（unit economics）为正，财务模型还比较接近传统 B2B SaaS；可一旦你做的是面向大众消费者的 AI 服务，或者像我们投资的超人气开源模型编程编辑器 OpenCode（类似 Claude Code 但支持接入任意开源大模型），往往需要补贴极其烧钱的免费体验额度，就不得不融海量资金来扛住推理成本。","section_id":"s06"},{"start_sec":2187,"type":"text","speaker_id":"basil","zh":"也就是说那些个人智能体公司其实是在烧钱补贴海量免费用户。这就自然引出了「算力瓶颈」问题：现在像 OpenAI、Anthropic 这些巨头几乎把市面上能见到的 GPU 全扫光了，YC 的早期创业公司需要算力时该怎么跟他们抢？我好像看到你们跟 Together AI 搞了某种合作？","section_id":"s07"},{"start_sec":2197,"type":"text","speaker_id":"jared","zh":"这件事我们确实下了很大功夫。我们联合 Together AI 等多家合作伙伴专门组建了一个专属 GPU 算力集群，帮 YC 校友公司在日益紧缺的市场里拿到可靠的 GPU 配额。原本我们的初衷是把它做成一个面向更广泛初创企业的公开项目，结果算力市场紧缺到超乎想象——我们刚搞到手的所有算力容量几乎在瞬间就被 YC 内部公司预订一空，根本没余量对外开放！我的合伙人 Ankit 正在全力牵头扩充更多算力容量，希望未来能把它做成 YC 服务中更核心的一块，并最终向更广大的创业者敞开。","section_id":"s07"},{"start_sec":2252,"type":"text","speaker_id":"basil","zh":"你觉得「帮被投公司搞定海量算力」会不会变成越来越多头部 VC 的核心差异化卖点？像 Thrive Capital 或其他大基金是不是也在搞类似动作？","section_id":"s07"},{"start_sec":2262,"type":"text","speaker_id":"jared","zh":"其他每家基金的具体动作我不太清楚，但必须把首创之功归于 Nat Friedman 和 Daniel Gross——他们在所有人还没意识到算力会成为死穴之前，就极具前瞻性地搞出了「仙女座集群（Andromeda Cluster）」并成功运营了很久。我觉得接下来肯定会有更多投资机构效仿，因为算力正日益成为卡住创业公司咽喉的头号瓶颈，甚至出现了一种诡异的市场失灵现象：有时候根本不是你有多少钱的问题，而是拿着钱在市面上也买不到卡！（笑）","section_id":"s07"},{"start_sec":2310,"type":"text","speaker_id":"basil","zh":"我前阵子跟 Modal 的创始人聊过一模一样的困惑。在你们的投资组合里，有没有初创公司正在尝试从源头解决算力瓶颈？到底卡在哪个环节——单纯是因为全世界只有一家台积电（TSMC）造不出更多芯片吗？","section_id":"s07"},{"start_sec":2332,"type":"text","speaker_id":"jared","zh":"真相是「全链条每一个环节都在卡脖子」！网上流传过几张非常震撼的统计图：当前全球数据中心与 AI 算力基础设施大扩建，即便剔除通胀因素按真实美元计算，也是人类有史以来规模最大的一次基础设施建设——当你试图发起人类历史上最大规模的经济豪赌时，必然会撞上全方位的物理瓶颈。台积电产能见顶只能造这么多 GPU；往上一层阿斯麦（ASML）每年只能造出这么多台光刻机卖给台积电，再往上 ASML 供应链里的精密零部件肯定也全线拉满；往下看，数据中心机房空间极度短缺，尤其现在几乎每个国家内部都涌现出强烈的政治反对声浪，批地新建数据中心越来越难；电网能挤出来的电力配额严重不足；甚至连数据中心内部你平时根本想不到的高压变电设备——变压器、电容器、工业电池等所有升降压电力设备——订单全都排到了猴年马月。如果你正在创业攻克这条供应链上的任何一个环节，拜托立刻来申请 YC！（笑）","section_id":"s07"},{"start_sec":2425,"type":"text","speaker_id":"jared","zh":"目前我们投资组合里有两家解决算力能源基建的代表性公司特别值得一提。第一家是大名鼎鼎的超音速客机公司 Boom Supersonic——大家都知道他们在造协和式客机的接班人，但很多人不知道他们最近开辟了一条名叫「Superpower」的新业务线，专门造天然气发电燃气轮机！很多人没意识到，无论是给城市供电的天然气发电站，还是建在数据中心旁边的自备燃气电站，核心其实就是一台喷气式航空发动机——只不过把飞机引擎最前面的巨大风扇拆掉，换接上一台发电机，其余部分和飞机上的喷气发动机几乎一模一样。因为市面上根本没人造超音速客机专用的航空发动机，Boom 当年不得不除了造机身之外自己从头研发喷气发动机，攒下了深厚的技术家底；结果赶上数据中心大爆发，创始人 Blake Scholl 敏锐地发现发电用天然气轮机出现了史诗级短缺，而他们自研的超音速喷气发动机稍加改装就能完美发电！这不仅能帮 Boom 在短期内狂赚数十亿美元现金流，反过来直接输血极其烧钱的超音速客机研发项目。","section_id":"s07"},{"start_sec":2515,"type":"text","speaker_id":"basil","zh":"他们的超音速客机预计什么时候能首航？2028 年左右？而且把引擎先卖给数据中心发电，岂不是还能顺便攒下海量的发动机可靠性实测数据！","section_id":"s07"},{"start_sec":2525,"type":"text","speaker_id":"jared","zh":"燃气轮机交付发电的时间，肯定比咱俩能买票坐上超音速客机要早得多——毕竟载人航空对安全风险极度厌恶（也理应如此），哪怕每一步都做对也是耗资数十亿美元的多年长跑。而你刚才那一点抓得太准了：要把一台新喷气发动机装上载人客机，你必须百分之百确信它能连续稳定运转成千上万小时绝不出故障，而像通用电气（GE）或罗尔斯·罗伊斯（Rolls-Royce）平时做这种极限测试的开销简直是个天文数字。反观给数据中心供电的燃气轮机，虽然谁也不希望它停机，但万一真出故障顶多断电，后果比载人飞机低太多了！（笑）所以 Boom 等于是「一边收着客户的钱，一边完成了自家航空发动机的海量实测验证」，简直是一石二鸟的绝妙商业闭环。","section_id":"s07"},{"start_sec":2605,"type":"text","speaker_id":"jared","zh":"另一家极具代表性的 YC 公司跟太空有关，叫做 Starcloud——他们正在「太空中建造数据中心」，把 GPU 直接发射到地球轨道上运行！说实话，我第一次听说这家公司时觉得这点子太不靠谱了：往太空发射载荷贵得要死，就算 SpaceX 的星舰（Starship）很快投入运营，发射成本依然不菲；况且地球上明明有大片荒地可以建机房。我当初之所以看走眼，是因为漏算了一个关键政治现实：数据中心在地球上正变得越来越不受欢迎！尽管地球上空地多得是，但地球上每一寸土地都归某个政府管辖，而各国政府接下来会让获批新建数据中心变得难上加难。最初我以为 Starcloud 必须做到比地面数据中心更便宜才有人用；现在我彻底改观了——我觉得用不了多久，太空很可能会成为你唯一还能获准建造大型 AI 数据中心的地方，哪怕比地面更贵，大家也照样会往太空建！","section_id":"s07"},{"start_sec":2675,"type":"text","speaker_id":"basil","zh":"他们什么时候发射第一批卫星？另外我原本以为上太空的一大天然优势是太空温度极低、自带散热？","section_id":"s07"},{"start_sec":2680,"type":"text","speaker_id":"jared","zh":"他们其实已经发射上去了！虽然还不是商业量产规模的数据中心，但他们已经把测试 GPU 送入轨道跑通了可行性验证，并一举攻克了太空算力的两大核心硬骨头：一是防宇宙射线辐射（确保高能粒子不会把芯片烧坏），二恰恰是供电与散热——太空虽然冷，但那是违背人类日常直觉的「真空之冷」！因为太空中没有空气对流帮你把热量带走，滚烫的 GPU 在真空中反而会一直烫很久，散热极难，Starcloud 动用了非常精妙的辐射散热工程设计才解决，预计未来几年就会上线大型商用轨道数据中心。","section_id":"s07"},{"start_sec":2745,"type":"text","speaker_id":"basil","zh":"而且这还能倒逼地面各国政府参与竞争：「你们在地上卡审批为难我们是吧？那我们干脆搬上太空建了，你们到底还要不要这笔投资和税收？」太妙了。聊回 AI 软件创业公司本身：对比 ChatGPT 诞生之前的历届校友，你们在最近几期「AI 原生批次」里观察到了哪些最显著的变化？给创始人的建议和五年前相比有什么不同？","section_id":"s08"},{"start_sec":2788,"type":"text","speaker_id":"jared","zh":"最直观的剧变只有两句话：增长速度快得离谱，而团队规模小得惊人！你应该还记得，在 AI 之前的年代，一家公司刚进 YC 时营收几乎都是零，如果能在两年后做到 100 万美元年营收并顺利融到 A 轮，就已经是标准的「模范生路径（happy path）」了，大概只有前 15% 到 20% 的 YC 公司能做到。而现在呢？就在 2026 年夏季批次里，有好几家公司在 YC 短短三个月的孵化期内，直接从零冲上了 200 万美元 ARR——不是孤例，而是成批常规化出现！这在 AI 时代之前的整个 YC 历史上连一家都没有过，过去根本违反物理定律。","section_id":"s08"},{"start_sec":2840,"type":"text","speaker_id":"jared","zh":"之所以能跑出这种恐怖增速，主要有两个原因：第一，开发速度发生了质变。以前大家进 YC 后往往要花掉一半的孵化期才憋出产品的第一版（V1）；现在几乎所有团队进营第一天手里就已经揣着现成的 V1 产品了。第二，AI 让软件本身创造的商业价值暴增。两年前我们在播客里预言过「垂直领域 AI（Vertical AI）的市场规模将比传统 B2B SaaS 大十倍」，如今我正在亲眼见证它兑现——批次里的 AI 智能体公司签下的合同金额动辄是过去 SaaS 公司的十倍以上，因为智能体真的能替企业干更多活。至于给创始人的建议，创业最底层的铁律依然跨越周期：「做出人们想要的东西（Make something people want）」永远不过时，写代码虽然容易了，但摸清人们到底想要什么依然极难。真正改变的建议是「野心可以放大太多倍」：过去写任何功能都慢且贵，创始人必须精打细算，在钱烧光前只能押注寥寥两三个功能；现在你简直可以「煮沸大海」，冒出任何点子都可以直接「全都要（Yes, and）」！","section_id":"s08"},{"start_sec":2942,"type":"text","speaker_id":"basil","zh":"这对构建软件的方式意味着什么？所有方向全都试一遍？","section_id":"s08"},{"start_sec":2949,"type":"text","speaker_id":"jared","zh":"没错，意味着在短短三个月的 YC 孵化期内就能高频试错！以前做一个点子要花一两个月写代码，不奏效的话顶多换一两个方向孵化期就结束了；现在的团队如果初始点子走不通，可以在同一个批次里连续转型（pivot）好几次，真正上线好几款截然不同的产品去探路。","section_id":"s08"},{"start_sec":2985,"type":"text","speaker_id":"basil","zh":"那你们现在挑选创始人的标准变了吗？以前极度看重硬核技术背景，现在还非得懂传统编程吗？另外最新批次初创公司的早期核心团队岗位构成和五年前相比有什么变化？","section_id":"s08"},{"start_sec":3003,"type":"text","speaker_id":"jared","zh":"很有意思的一点是：我现在甚至不知道该怎么定义「懂技术（technical）」这个词了！三年前定义极其明确——就是会手写代码的人。可如果今天有个人一行代码都不会手敲，却能把 Claude Code 或 Codex 耍得出神入化、造出惊艳的产品，你说他算不算技术型创始人？原本我们猜测会大批涌现这种「没学过传统计算机、上不了白板手写算法，却极擅长用 AI 编程造产品」的新物种创始人；但到目前为止，这类人我们只见到零星几个，并不多。根据我的一线观察，当下最顶尖、战斗力最爆表（cracked）的 AI 产品构建者，其实高度集中在以下两类画像：第一类是 20 岁上下的「AI 原生代年轻极客」——绝顶聪明，高中时打过传统算法竞赛（competitive programming），底子极硬，等 AI 编程刚一冒头就第一时间全情拥抱，用起来浑然天成。第二类画像外界报道得不多，但我认为极其重要，我称之为「Garry Tan 型创始人」：这群人写了十几年代码，当过非常成功的资深软件工程师乃至工程研发总监（EM）。恰恰因为他们极其擅长管理庞大的人类工程师团队、深谙该造什么以及如何精准下达指令，当他们转身指挥由成百上千个编程智能体组成的军团时，瞬间化身为「千倍工程师（1000x engineers）」！比如 OpenClaw 的作者 Peter Steinberger，还有 Claude Code 的作者 Boris Cherny，都是跟我年纪相仿、绝非伴随 AI 长大的一代人，却双双成了当今全世界最顶尖的 AI 驾驭者。","section_id":"s08"},{"start_sec":3124,"type":"text","speaker_id":"basil","zh":"听起来创始人群体正在向一老一少两极分化（虽然整体还是偏年轻化）。那早期团队招聘呢？","section_id":"s08"},{"start_sec":3135,"type":"text","speaker_id":"jared","zh":"对，虽然我们投的年轻创始人依然占多数，但今年「Garry Tan 型」资深创始人回流的趋势非常明显。至于早期团队规模，最夸张的现象就是「大家招的人少太多了」：现在有大把 YC 公司已经做到了 1,000 万美元 ARR、融完了大额 A 轮，结果全公司一共就 4 个人——两个联合创始人外加招来的两个员工，问他们未来一年的扩招计划也就打算再招寥寥几个人，这放在以前简直天方夜谭！","section_id":"s08"},{"start_sec":3171,"type":"text","speaker_id":"basil","zh":"既然增长那么猛，为什么不一口气招 50 个人把增长推得更快？","section_id":"s08"},{"start_sec":3178,"type":"text","speaker_id":"jared","zh":"这就涉及到另一个极有趣的岗位分化现象：大家在工程研发端招人砍得极狠，但如果做的是需要企业级直销（enterprise sales）的业务，依然在大量招人类销售和获客（GTM）团队！以前的行业经验法则是早期团队大约「2 个工程师配 1 个销售运营」，等公司成熟后慢慢变成 1:1；而现在我在大把极早期科技公司里直接看到了「2 个销售配 1 个工程师」的倒挂比例！原因很简单：一位精通驾驭 AI 编程智能体的工程师，产能抵得上三年前的 100 个工程师，所以根本不需要招多少研发；但企业客户目前还没准备好从「AI 销售员」手里买单，只要成交还依赖人，你就依然得招大批人类销售去跑市场。这或许也提前剧透了未来几年宏观经济与就业市场的走向——哪怕未来我们造出了全天候在线、知识库完爆人类的超人级 AI 销售智能体，在某些带有「不可化约的人际温度」的服务领域，人类在相当长的时间里依然更愿意跟活生生的同类打交道。","section_id":"s08"},{"start_sec":3287,"type":"text","speaker_id":"basil","zh":"话虽如此，如果我们造出了全自动销售智能体，那买方大概率也会派一个采购智能体出来对接，到时候干嘛还需要卖给人类呢？","section_id":"s09"},{"start_sec":3298,"type":"text","speaker_id":"jared","zh":"完全没错！这正是过去一年在 YC 猛烈崛起的另一大新趋势——「专门为智能体打造产品」，把 YC 那句经典座右铭倒过来思考：「如何做出智能体想要的东西（Make something agents want）？」这个赛道里第一家标志性校友公司叫 AgentMail，专门为 AI 智能体提供电子邮箱收件箱。因为当你运行 OpenClaw 或 Hermes 等智能体去干活时，它经常需要一个属于自己的独立邮箱；可不管是 Gmail、Yahoo Mail 还是 Hotmail，所有传统邮箱服务商过去几十年都在拼命筑起高墙严防机器人注册——毕竟在过去，机器人（bots）几乎等同于垃圾邮件发送者。","section_id":"s09"},{"start_sec":3362,"type":"text","speaker_id":"basil","zh":"说到这个，好像就在昨天，亚马逊（Amazon）刚刚动手大规模封杀了一批在亚马逊上自动下单的购物智能体，保罗·格雷厄姆立刻发推说：「现在正是创业去挑战亚马逊的绝佳时机！」","section_id":"s09"},{"start_sec":3371,"type":"text","speaker_id":"jared","zh":"我举双手赞同 PG！凡是原本为人类设计、却让智能体寸步难行的传统产品，几乎都蕴藏着再造一个「AgentMail 版专属替代品」的创业机会。甚至有老牌公司靠顺应这股浪潮实现了二次腾飞——最典型的就是 2020 年成立的托管数据库公司 Supabase。当初他们只是想做对人类新手程序员和个人业余项目最友好、最易上手的数据库，前几年发展得不错；结果到了 2025 年以及 2026 年初的 Claude Code 爆发期，Supabase 的业务迎来了核爆级增长！为什么？因为当你让编程智能体帮你建一个网站时，十有八九需要配一个数据库；而 Supabase 不仅文档写得极其清晰，更关键的是他们没有像亚马逊那样设下一堆刁难机器人自动注册开户的关卡。智能体一看：「酷，终于有家欢迎我们的服务商了！」于是全世界的编程智能体不约而同地默认选择了 Supabase，直接把他们推上了云霄。","section_id":"s09"},{"start_sec":3459,"type":"text","speaker_id":"basil","zh":"除了挑战亚马逊之外，近期还有哪些你一眼就能看到的「智能体原生基础设施」创业机会？另外如果以后全都是智能体在浏览交互、根本不看网页广告，现有的互联网广告商业模式岂不是要天翻地覆？","section_id":"s09"},{"start_sec":3468,"type":"text","speaker_id":"jared","zh":"机会太多了！比如最近一期批次里有家表现极猛的公司叫 AgentPhone，干的就是「手机号版的 AgentMail」——给 AI 智能体发放专属手机号码，毕竟非人类在现实世界里想办张手机卡简直难于登天。你可以顺着这个思路盘点一下现实世界里所有跟「人类真实身份（KYC）」强绑定、层层设卡的基础设施：开设银行账户、处理各种验证码与身份凭证、与政府部门或准政府金融体系打交道的所有接口……目前对智能体来说全都极度不友好，未来统统会长出面向智能体的专属版本。至于广告市场，说不定未来会诞生一门叫「面向智能体的广告（ads for agents）」的新生意！（笑）一旦你顺着「智能体经济」深想下去——当智能体拥有独立身份、偏好并成为自主交易的经济主体时，那种《阴阳魔界（Twilight Zone）》般的科幻诡异感真是扑面而来。","section_id":"s09"},{"start_sec":3556,"type":"text","speaker_id":"basil","zh":"最近推特上很多 VC 都在放话说：「我再也不投纯软件公司了，现在写代码容易得像喝水一样，投软件根本没护城河。」你怎么看这种论调？","section_id":"s09"},{"start_sec":3575,"type":"text","speaker_id":"jared","zh":"我觉得这话有几分道理，但明显被夸大其词、属于典型的矫枉过正。这也正好回答一个「我相信但大多数人不信」的逆向观点：我认为创投圈最近对「护城河（moats）」这个概念陷入了严重的过度焦虑。不仅投资人见创始人必问护城河，连很多刚起步的准创始人来找我聊点子时，开口第一句也是：「Jared，我有个很棒的创业想法，但看起来好像没什么护城河，我还该不该做？」过几年回头看，大家一定会发现我们在这件事上庸人自扰了。最核心的原因在于：商业终局极难提前预判，绝大多数真正经得起时间考验的深层护城河，在创业早期连创始人自己都看不见，往往要深耕好几年后才会浮现。你回头看看历史上最成功的那些 YC 公司——Coinbase、Stripe、Dropbox，它们刚起步时哪有什么显而易见的护城河？Stripe 的 API 文档完完全全公开挂在官网上，理论上任何人都能照抄克隆一个 Stripe 2.0；还有当年 Hacker News 上嘲讽 Dropbox 最出名的那条神评论：「这算什么玩意儿？不就是拿亚马逊 S3 套了个壳吗！」（笑）如今有了编程智能体，指着竞品一键克隆界面确实更容易了，但真正规模化运转的成熟软件与 SaaS 企业背后其实藏着大量外人难以察觉的微妙壁垒，绝不会像外界渲染的那样瞬间崩塌——你看经历过前阵子所谓的「SaaS 末日恐慌（SaaS apocalypse）」之后，不少上市 SaaS 公司的股价不也已经反弹回来了吗？","section_id":"s09"},{"start_sec":3700,"type":"text","speaker_id":"basil","zh":"既然软件门槛降低确有几分事实，这是否意味着你们接下来会把更多资金投向硬科技（Hard Tech）？","section_id":"s10"},{"start_sec":3704,"type":"text","speaker_id":"jared","zh":"我们确实在投越来越多的硬科技公司！硬科技项目在 YC 批次中的占比，已经从历史常规的 5%–10%，一路飙升到了最新批次的 20% 以上。但这绝不是因为我们觉得「软件完蛋了，只能去投硬件了」，背后有几重真正的推力：第一，敢于创办硬科技公司的创始人变多了。硬科技起步极其烧钱，没法像 SaaS 那样早期靠微薄收入实现自负盈亏（default alive），必须仰仗大额风投；十年前市场上几乎没有愿意投硬科技的 VC，而过去一年硬科技风投体量暴增，很大程度上要归功于 SpaceX 和国防科技巨头 Anduril 证明了硬科技同样能创造史诗级的风险投资回报。第二，除了占比不少的国防科技之外，机器人赛道迎来了真正的质变——我们虽然投了十几年机器人（十年前在 LLM 时代之前也跑出过 Gecko Robotics 这样极其成功的异类），但坦白讲过去绝大多数早期机器人公司都死于底层模型不够聪明、机器人根本干不了活；直到最近这两年大模型突破，机器人公司才在最新几个批次里扎堆爆发。此外还有大批航空航天公司，甚至在最新一期批次里，有两家公司正在「培养皿里培育真正的生物大脑」来执行计算任务——理论上人脑每瓦特功耗所能支撑的浮点运算效率远超硅基芯片，未来甚至可能与 CPU 和 GPU 同台竞技！","section_id":"s10"},{"start_sec":3840,"type":"text","speaker_id":"jared","zh":"AI 革命确实把年轻创始人的野心彻底点燃了，像把数据中心发射上太空、在培养皿里养生物脑计算这种以前听起来像疯话的点子，如今都变得触手可及。不过我对硬科技最乐观的一条底层逻辑在于：「大模型本身正变得极其擅长做科学研究」。设想你要搞懂怎么在培养皿里培育脑组织，或者像 Boom 那样从头研制一台超音速喷气发动机，背后都有海量的基础科学与工程难题要啃。以前这些科研工作百分之百得靠人类科学家摸索，你甚至得满世界苦苦寻觅全世界唯一懂某个冷门工艺的专家；而现在大模型自己就能承担大量科研探索工作，不仅进展快得多，研发成本也会大幅下降。","section_id":"s10"},{"start_sec":3902,"type":"text","speaker_id":"basil","zh":"那生物科技（Biotech）创业公司是不是也明显变多了？以前人类脑子只能构想有限的几种蛋白质假设，现在直接扔一万个智能体上去穷举推演就行了——连 Anthropic 最近不都自己建了湿实验室（wet lab）吗？生物医药每年的研发投入也是个天文数字的市场啊！","section_id":"s10"},{"start_sec":3910,"type":"text","speaker_id":"jared","zh":"生物科技公司绝对在显著增多！而且很有意思的是，把模型训练得极其擅长做基础科研，是所有头部大模型实验室最高优先级的核心使命之一。如果站在纯粹唯利是图的商业算盘上看，其实去自动化替代白领文书工作（比如自动化各种官僚行政后台或替代律师工作）要容易得多，短期盘子也比造出一个顶尖 AI 生物学家更大、更赚钱；但无论是 Sam Altman 还是 Dario Amodei，他们骨子里都对基础科学研究怀有极深的内在执念。我还清楚记得早在 2015 年 Sam Altman 聊起为什么要创办 OpenAI 时，他脑海里最核心的执念就是「用 AI 彻底攻克科学发现（solve science）」——只要解决了科学发现，我们就能真正把人类从上世纪 60 年代起一直期盼却迟迟未能兑现的科幻未来（飞行汽车、长生不老、火星基地）带进现实，一举治愈所有人类疾病！所以哪怕这不是短期最暴利的方向，他们也一定会不计成本地推进下去。","section_id":"s10"},{"start_sec":4030,"type":"text","speaker_id":"basil","zh":"是啊，以前药企只能把巨额资金砸向患病人数最多的常见大病种，根本顾不上那些长尾罕见病；以后直接派成千上万的智能体去攻克长尾疾病就行了！","section_id":"s10"},{"start_sec":4043,"type":"text","speaker_id":"jared","zh":"直接派智能体军团上！虽然有一种假说认为 OpenAI 和 Anthropic 也许会自己下场包揽一切、把所有疾病全治好；但我认为更可能发生的图景是：前沿实验室的大模型提供了突破的底层可能性，而中间依然需要大量初创公司去校准方向、决定攻克哪些具体疾病、募集资金为模型调配算力与实验资源，并与真实人类世界打交道——比如去说服和招募患者参加临床试验。所有这些深度嵌入现实物理与人类社会的协同，都将是初创公司千载难逢的巨大机遇。","section_id":"s10"},{"start_sec":4080,"type":"text","speaker_id":"basil","zh":"尽管自动化浪潮势不可挡，很多人还是难免担忧「天哪，那人类以后怎么办」——不过就像你前面说的，车到山前必有路，工作岗位依然会在，我们保持乐观！今天时间差不多了，还有什么我漏掉、你想补充的吗？","section_id":"s10"},{"start_sec":4105,"type":"text","speaker_id":"jared","zh":"没有了，非常感谢邀请我来节目畅聊这一切，Basil！","section_id":"s10"},{"start_sec":4112,"type":"text","speaker_id":"basil","zh":"太棒了，谢谢你！","section_id":"s10"}]}</script>
+<script>
+(function(){
+function safe(f){try{f()}catch(e){}}
+var doc=document,root=doc.documentElement,$=function(s){return doc.querySelector(s)},all=function(s){return Array.prototype.slice.call(doc.querySelectorAll(s))};
+var store={get:function(k){try{return window.localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{window.localStorage.setItem(k,v)}catch(e){}}};
+safe(function(){root.classList.add('js')});
+safe(function(){
+ if(store.get('tp-theme')==='light')root.classList.add('light');
+ $('#theme').onclick=function(){var l=root.classList.toggle('light');store.set('tp-theme',l?'light':'dark')}});
+safe(function(){var spk=$('#spk');if(!spk)return;spk.onchange=function(e){var v=e.target.value;
+ all('.turn').forEach(function(t){t.classList.toggle('hide',!!v&&t.getAttribute('data-spk')!==v)});all('.marker-line').forEach(function(a){a.classList.toggle('hide',!!v)})}});
+safe(function(){var p=$('#prog'),top=$('#top');
+ function onS(){safe(function(){var st=window.pageYOffset||root.scrollTop,mh=root.scrollHeight-window.innerHeight;p.style.width=(mh>0?st/mh*100:0)+'%';top.classList.toggle('on',st>600);})}
+ window.addEventListener('scroll',onS);onS();top.onclick=function(){try{window.scrollTo(0,0)}catch(e){}}});
+safe(function(){var M=doc.querySelector('.wrap'),marks=[],cur=-1,cnt=$('#cnt'),q=$('#q'),tm;
+ function clear(){marks.forEach(function(m){var t=doc.createTextNode(m.textContent),pa=m.parentNode;pa.replaceChild(t,m);pa.normalize()});marks=[];cur=-1}
+ function go(d){if(!marks.length)return;if(cur>=0)marks[cur].classList.remove('cur');cur=(cur+d+marks.length)%marks.length;var m=marks[cur];m.classList.add('cur');
+  try{m.scrollIntoView({block:'center'})}catch(e){m.scrollIntoView()}cnt.textContent=(cur+1)+'/'+marks.length}
+ function run(){safe(function(){clear();var s=q.value.trim();if(!s){cnt.textContent='';return}
+  var sl=s.toLowerCase(),w=doc.createTreeWalker(M,NodeFilter.SHOW_TEXT,null,false),ns=[];while(w.nextNode())ns.push(w.currentNode);
+  ns.forEach(function(n){var t=n.nodeValue,tl=t.toLowerCase(),i=tl.indexOf(sl);if(i<0)return;var fr=doc.createDocumentFragment(),j=0;
+   while(i>=0){fr.appendChild(doc.createTextNode(t.slice(j,i)));var m=doc.createElement('mark');m.textContent=t.slice(i,i+s.length);fr.appendChild(m);marks.push(m);j=i+s.length;i=tl.indexOf(sl,j)}
+   fr.appendChild(doc.createTextNode(t.slice(j)));n.parentNode.replaceChild(fr,n)});
+  cnt.textContent=marks.length?'':'无结果';go(1)})}
+ q.oninput=function(){clearTimeout(tm);tm=setTimeout(run,200)};
+ q.onkeydown=function(e){if(e.key==='Enter')go(e.shiftKey?-1:1)};$('#next').onclick=function(){go(1)};$('#prev').onclick=function(){go(-1)}});
+})();
+</script></body></html>

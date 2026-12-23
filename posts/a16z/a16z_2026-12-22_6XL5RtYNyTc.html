@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>揭秘谷歌 AI 极速反击：28 天连发两代大模型、Neon 文风突破、智能体蜂群与罕见病个性化药物闭环｜Melvin Johnson &amp; Logan Kilpatrick</title>
+<style>
+:root{--bg:#0c0a09;--bg-card:#1c1917;--text:#f5f5f4;--text-muted:#a8a29e;--border:#292524;--link:#60a5fa;--tag-bg:#44403c;--tag-text:#d6d3d1;--hl:#854d0e;--shadow:0 1px 2px rgba(0,0,0,.35);--radius:12px;--max:760px}
+html.light{--bg:#f7f5f2;--bg-card:#fff;--text:#1c1917;--text-muted:#78716c;--border:#e7e5e4;--link:#2563eb;--tag-bg:#e7e5e4;--tag-text:#57534e;--hl:#fde68a;--shadow:0 1px 2px rgba(28,25,23,.04)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.8;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:var(--link)}
+.wrap{max-width:var(--max);margin:0 auto;padding:28px 20px 80px}
+header.hero,.card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:28px 24px 22px;box-shadow:var(--shadow);margin-bottom:22px}
+.card{padding:18px 24px}
+.eyebrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.pill{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--tag-bg);color:var(--tag-text);font-weight:500}
+.pill.accent{background:#172554;color:#93c5fd}html.light .pill.accent{background:#eff6ff;color:#2563eb}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 14px;font-weight:700}
+.sub{color:var(--text-muted);font-size:.95rem;margin:0 0 8px}
+.yt-link{word-break:break-all;text-decoration:none;border-bottom:1px solid var(--link)}
+details.meta{margin-top:16px;border-top:1px solid var(--border);padding-top:12px}
+details summary{cursor:pointer;color:var(--text-muted);font-size:.9rem;user-select:none;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▸ ";display:inline-block;transition:transform .15s}
+details[open]>summary::before{transform:rotate(90deg)}
+.meta-grid{display:grid;gap:8px;margin:12px 0 0}
+.meta-row{display:grid;grid-template-columns:88px 1fr;gap:8px;font-size:.88rem}.meta-row dt{color:var(--text-muted)}.meta-row dd{margin:0}
+.intro h3{font-size:.85rem;color:var(--text-muted);margin:14px 0 4px;font-weight:600}.intro h3:first-child{margin-top:0}.intro p{margin:0}.intro ul{margin:0;padding-left:1.2em}
+.verdict{border-left:3px solid var(--link);padding-left:12px}
+.t{color:var(--text-muted);font-variant-numeric:tabular-nums;font-weight:400;font-size:.85em;margin-right:8px}
+.legend{display:flex;flex-wrap:wrap;gap:10px 16px;margin:0 0 22px;padding:0 4px;font-size:13px;color:var(--text-muted)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.legend em{font-style:normal;font-size:11px;margin-left:4px;opacity:.7}
+main.transcript{display:flex;flex-direction:column;gap:14px}
+.turn{display:grid;grid-template-columns:116px 1fr;gap:12px;align-items:start}
+.transcript.plain .turn,.turn.plain{display:block;grid-template-columns:none}
+.transcript.plain .label,.turn.plain .label{display:none}
+.transcript.plain .content,.turn.plain .content{padding:14px 18px;border-radius:12px;background:var(--cbg,rgba(255,255,255,.04));border-left:3px solid var(--c,#3b6ea5)}
+.transcript.plain .content p{margin:0 0 .85em}.transcript.plain .content p:last-child{margin-bottom:0}
+.label{padding-top:10px}
+.badge{display:inline-block;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:8px;white-space:nowrap;max-width:112px;overflow:hidden;text-overflow:ellipsis;background:var(--cbg);color:var(--c)}
+html.light .badge{background:var(--cbgl)}
+.content{background:var(--bg-card);border:1px solid var(--border);border-left:4px solid var(--c);border-radius:var(--radius);padding:14px 18px;box-shadow:var(--shadow);min-width:0}
+.content p{margin:0 0 .85em}.content p:last-child{margin-bottom:0}
+.tag{display:inline-block;font-size:11.5px;line-height:1.4;padding:1px 7px;margin:0 2px;border-radius:6px;background:var(--tag-bg);color:var(--tag-text);font-weight:500;vertical-align:1px}
+.marker-line{text-align:center;padding:4px 0}.marker-line .tag{font-size:12px;opacity:.85}
+footer.note{margin-top:36px;padding-top:16px;border-top:1px solid var(--border);color:var(--text-muted);font-size:.85rem;text-align:center}
+#prog{position:fixed;top:0;left:0;height:3px;background:var(--link);width:0;z-index:50}
+#bar{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--border);display:none;gap:8px;align-items:center;padding:8px 16px;flex-wrap:wrap}html.js #bar{display:flex}
+#bar input,#bar select,button{font:inherit;font-size:13px;padding:4px 10px;border:1px solid var(--border);border-radius:6px;background:var(--bg-card);color:var(--text)}
+button{cursor:pointer}#bar .sp{flex:1}#cnt{font-size:12px;color:var(--text-muted)}
+mark{background:var(--hl);color:inherit;border-radius:2px}mark.cur{outline:2px solid var(--link)}
+.hide{display:none!important}
+#top{position:fixed;right:20px;bottom:24px;width:42px;height:42px;border-radius:50%;display:none}html.js #top.on{display:block}
+@media(max-width:560px){.turn{grid-template-columns:1fr;gap:6px}.label{padding-top:0}.wrap{padding:20px 12px 60px}header.hero{padding:20px 16px}}
+
+/* two-layer: summaries → body */
+.summaries{margin:0 0 28px}
+.sum-head{margin:0 0 14px}
+.sum-head h2{font-size:1.15rem;margin:0 0 4px;font-weight:700}
+.sum-hint{margin:0;color:var(--text-muted);font-size:.88rem}
+.sum-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:none}
+.sum-item{margin:0}
+.sum-card{display:block;text-decoration:none;color:inherit;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow);transition:border-color .15s,box-shadow .15s}
+.sum-card:hover{border-color:var(--link);box-shadow:0 0 0 1px var(--link)}
+.sum-top{display:flex;align-items:baseline;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.sum-num{flex:0 0 auto;width:1.6em;height:1.6em;border-radius:50%;background:var(--link);color:#fff;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.sum-title{font-weight:700;font-size:1.02rem;flex:1;min-width:0}
+.sum-go{font-size:12px;color:var(--link);white-space:nowrap;font-weight:500}
+.sum-body{margin:0 0 .7em;color:var(--text);font-size:.95rem;line-height:1.75}
+.sum-body:last-child{margin-bottom:0}
+.body-div{margin:28px 0 12px;padding-top:18px;border-top:1px solid var(--border)}
+.body-h{font-size:1.15rem;margin:0;font-weight:700}
+.body-sec{margin:0 0 22px;scroll-margin-top:56px}
+.body-sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 10px;flex-wrap:wrap}
+.body-sec-head h3{font-size:1.05rem;margin:0;font-weight:700}
+.back-sum{font-size:12px;color:var(--link);text-decoration:none;white-space:nowrap}
+.back-sum:hover{text-decoration:underline}
+
+/* per-speaker colors */
+.spk-0{--c:#3b6ea5;--cbg:#25313f;--cbgl:#e7eef4}
+.spk-1{--c:#c0663a;--cbg:#4a2f21;--cbgl:#f7ede7}
+.spk-x{--c:#78716c;--cbg:#36322f;--cbgl:#efeeed}
+</style></head><body>
+<div id="prog"></div>
+<div id="bar"><input id="q" type="search" placeholder="搜索全文…" size="14"><button id="prev" type="button">↑</button><button id="next" type="button">↓</button><span id="cnt"></span>
+<select id="spk"><option value="">全部发言人</option><option value="alex">亚历克斯·伊默曼（Alex Immerman，a16z 合伙人）</option><option value="anish">阿尼什·阿查里亚（Anish Acharya，a16z 普通合伙人）</option><option value="melvin">梅尔文·约翰逊（Melvin Johnson）</option><option value="logan">洛根·基尔帕特里克（Logan Kilpatrick）</option></select><span class="sp"></span><button id="theme" type="button" title="切换明暗">🌓</button></div>
+<div class="wrap">
+<header class="hero">
+<div class="eyebrow"><span class="pill accent">a16z</span><span class="pill">2026-12-22</span></div>
+<h1>揭秘谷歌 AI 极速反击：28 天连发两代大模型、Neon 文风突破、智能体蜂群与罕见病个性化药物闭环｜Melvin Johnson &amp; Logan Kilpatrick</h1>
+<p class="sub">嘉宾：梅尔文·约翰逊（Melvin Johnson，Google DeepMind Gemini 后训练副总裁）、洛根·基尔帕特里克（Logan Kilpatrick，Google DeepMind Gemini API 与开发者产品负责人） · 约 53 分钟（3155 秒）</p>
+<p class="sub">链接：<a class="yt-link" href="https://www.youtube.com/watch?v=6XL5RtYNyTc" target="_blank" rel="noopener">https://www.youtube.com/watch?v=6XL5RtYNyTc</a></p>
+<details class="meta"><summary>元信息 / 字幕说明</summary><dl class="meta-grid"><div class="meta-row"><dt>节目</dt><dd>a16z</dd></div><div class="meta-row"><dt>发布时间</dt><dd>2026-12-22</dd></div><div class="meta-row"><dt>时长</dt><dd>约 53 分钟（3155 秒）</dd></div><div class="meta-row"><dt>字幕来源</dt><dd>yt-dlp 自动生成英文字幕（en-orig）。中文为全文通顺改写。</dd></div><div class="meta-row"><dt>视频 ID</dt><dd>6XL5RtYNyTc</dd></div></dl></details></header>
+<section class="card intro">
+<h3>一句话概述</h3><p>Google DeepMind 负责 Gemini 后训练的副总裁梅尔文·约翰逊（Melvin Johnson）与 Gemini API 负责人洛根·基尔帕特里克（Logan Kilpatrick）做客 a16z 播客，与合伙人阿尼什·阿查里亚（Anish Acharya）、亚历克斯·伊默曼（Alex Immerman）深度复盘了谷歌从“两百多天未发旗舰模型”到“28 天内连发 Neon 与 Astra 两代前沿模型”的组织蜕变。四人围绕如何将外部尖锐批评转化为后训练爬坡指标、十亿级国民应用渐进演进与初创公司颠覆窗口的共生关系、Gemini Neon 打破推理模型文风退化魔咒的内部全员测试飞轮、Antigravity“模型—框架协同开发”与第三方多模型优势、个人智能体如何避免把生活变成“第二份兼职”、对等协作智能体蜂群（Agent Swarms）的训练与协商机制、智能体商业导购与 Alphabet 全栈卖智能模式、罕见病 N=1 个性化救命药闭环，以及 Lyria 音乐模型作为创作者“乐器”而非替代品的理念展开了全方位探讨。</p>
+<h3>核心要点 / 章节概览</h3><ul><li>从 200 天沉寂到 28 天双连发的研发闭环重构：预训练、后训练与强化学习（RL）团队打破各自为政实现深度协同；外部客户反馈落地周期从“排期几个月后”压缩到“下周新版本直接上线”，并把批评者的主观体感拆解为后训练可量化的爬坡标尺。</li><li>模型迭代神速与十亿级产品克制之间的创业金矿：十亿 Gmail 与搜索用户并不希望一夜之间推翻熟悉的工作流，大厂对互联网入口负有渐进演进的看护责任；这种组织与产品变化速率的天然上限，恰恰为初创公司彻底重构交互留出了黄金窗口。</li><li>Gemini Neon 的文风突破与“无孤岛平滑感”：依托谷歌内部全员（不仅是十万工程师，还包括法务、销售、市场等所有职能）高频内测飞轮，在“底层硬核能力 × 诚实行为特征 × 协作人格”三维矩阵上精准交汇，消除了竞品只在编程单一孤岛强、跨日常场景即割裂的锯齿感。</li><li>个人智能体的信任与克制哲学：新发布的 Gemini Agent 打通日历、Gmail 与聊天流，通过极低门槛的连续短信对话实时学习打扰边界；好智能体不应陷入“效率最大化”把个人生活变成回邮件的第二份兼职，而应靠高信任与高准确率在后台“替你把事办妥（如揪出遗忘的自动续费订阅）”，甚至劝你放下手机陪未婚妻吃顿晚饭。</li><li>专用智能体与对等蜂群（Agent Swarms）：为避免不同人设污染同一上下文，同一基座模型需套上不同风险偏好的专用外壳（如激进的社交策划 vs 审慎的理财顾问）；Antigravity 原生支持的蜂群并非传统主从架构，而是共享工作日志与任务锁的对等节点网络，未来还需训练智能体学会“建设性反对与谈判”而非盲目附和。</li><li>AI 科学发现、罕见病闭环与“乐器型”生成式媒体：依托 DeepMind 科学底蕴，前沿模型在识别百万分之一概率罕见基因突变并衔接设计 N=1 专属救命药的基准上半年内从个位数飙升至 80%；而在音乐模型 Lyria 与图像模型 Nano Banana 上，核心定位是供智能体调度、嵌入艺术家与游戏开发者（通过 Gemini API CLI）工作流的“专业乐器”，而非一键炮制快餐神曲。</li></ul>
+<h3>值得看 / 可跳过</h3><p class="verdict">极高信息密度的一线访谈：罕见地同时从 Google DeepMind 后训练掌门人与开发者生态负责人的双重视角，揭开了前沿大模型打磨手感、智能体产品化取舍与未来两年商业及科学落地的真实思考。</p>
+<h3>适合人群</h3><p>大模型研发与后训练工程师、AI Agent 创业者与产品经理、科技投资人及关注谷歌 AI 生态战略的读者</p>
+</section>
+<nav class="summaries" id="summaries">
+<div class="sum-head"><h2>逐段总结</h2><p class="sum-hint">点某一段可跳到下方对应原文</p></div>
+<ol class="sum-list">
+<li class="sum-item">
+<a class="sum-card" href="#sec-s01">
+<div class="sum-top"><span class="sum-num">1</span><span class="sum-title">直面批评者与研发提速：从 200 天沉寂到 28 天连发两款前沿模型</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">开场片花速览核心议题后，亚历克斯切入谷歌近期从间隔 200 多天未发旗舰模型到 28 天内连续推出 Neon 与 Astra 的惊人提速。梅尔文坦言自己比起“谷歌王者归来”的短暂吹捧更爱看深度用户的批评视频，因为后训练的核心正是将用户“为什么喜欢或讨厌”的主观体感转化为可量化的爬坡指标；如今 Gemini 的预训练、后训练与强化学习团队高度耦合，配合快速发版能迅速修补毛刺。洛根补充道，内外双闭环已进化到“本周收到外部客户反馈，下周新版本即修复上线”。谈及为何谷歌坐拥顶级人才却在产品形态剧变上慢于创业公司，洛根指出谷歌对十亿级 Gmail 与搜索用户负有互联网入口看护责任，海量用户无法承受体验突变，而大厂渐进式演进与模型能力狂飙之间的张力恰恰是初创公司的核心红利。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s02">
+<div class="sum-top"><span class="sum-num">2</span><span class="sum-title">Gemini Neon 的文风突破与三维人格矩阵：全员内测飞轮如何消除“能力孤岛”</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">针对推理模型兴起后业界普遍出现的“智商涨了、文笔却越来越生硬”，而 Gemini Neon 却在写作质感与协作乐趣上广受好评，梅尔文揭秘了两大推手：一是谷歌内部顶尖智能体编程高手的专属聊天群率先敏锐捕捉到了 Neon 的文风优势，同时团队针对“偏爱深度长文”与“偏爱一眼扫读要点”的冲突读者偏好建立了结构化规范框架；二是着力消除竞品常见的“只在软件工程一座孤岛上好用、换个场景就判若两人”的割裂感，确保跨编程、育儿与日常事务的平滑一致。洛根提出模型体验是“底层硬核实力 × 诚实透明行为 × 协作人格”的三维矩阵精准交汇——没有实力支撑的好人设只会变成“满嘴跑火车的忽悠大师”；此外全谷歌从十万工程师到法务、销售、市场几乎 100% 员工每天在内部 AGI 平台上实战反馈，构成了难以复制的内测飞轮。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s03">
+<div class="sum-top"><span class="sum-num">3</span><span class="sum-title">第一方应用 vs 第三方生态：Antigravity 协同设计与用户数据保护边界</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">围绕谷歌既拥有 Workspace 全家桶和自研编程智能体 Antigravity、又向 Cursor 和 Cognition 等第三方提供 API 的竞合关系，洛根指出 Antigravity 的核心优势并非独占私有 API，而是各大实验室都在做的“模型与运行框架（Harness）深度协同开发”；而第三方应用公司的独特优势则是跨实验室博弈、在各家模型交替领跑时随时摘取全网最优模型。在 Workspace 生态上，谷歌通过公共 API、MCP 及新推出的 Workspace CLI 保持了近十五年来罕见的开放互操作性，第一方仅在云端一键挂载搜索与沙盒上更便捷。针对近期对第三方智能体高频读取 Gmail 设限收费的调整，洛根解释称在智能体瞬间即可抓空个人历史数据的时代，必须在赋予用户数据自由度与默认保护隐私安全之间守住平衡。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s04">
+<div class="sum-top"><span class="sum-num">4</span><span class="sum-title">Gemini Agent 交互哲学：别把生活变成“第二份兼职”，终极信任是“替你做主”</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">探讨新发布的 Gemini Agent 时，梅尔文分享了自己每天早晨收到的主动简报体验：智能体在连续文本流中提醒通勤时间、翻出邮件里的访客二维码并预告下午孩子的学校活动，他只需像发短信一样随手回复偏好就能调教打扰阈值，连父母辈都能零门槛上手。洛根则一针见血地指出当前智能体的普遍隐忧——把个人生活异化成了“第二份兼职工作”（把以前本可忽略的私人邮件全翻出来催你回），强调真正的突破时刻应是智能体懂得劝你“今晚别管这些杂事，去陪未婚妻吃顿晚饭”。四人认为，未来的差异化在于“后台持久运行”与“克制主动打扰”，以及利用揪出遗忘的 96 美元年度自动续费订阅等瞬间迅速建立信任（有早期智能体产品三周内即获超三成用户交出信用卡）；阿尼什总结道，高度信任加绝对准确的产品终局是恰到好处的“自作主张（Presumptuousness）”——无需事事请示，直接替你办妥。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s05">
+<div class="sum-top"><span class="sum-num">5</span><span class="sum-title">专用个人智能体还是全能唯一入口？上下文隔离、风险分层与原生触点</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">面对“未来是一个全能智能体统领一切，还是百花齐放的专用智能体”之问，梅尔文笑言每次预测专用化三个月后就会被模型能力狂飙打脸；但阿尼什指出核心往往不是能力差距而是风险偏好差异——社交安排希望智能体大胆替我做主，财务规划则要求极度审慎。梅尔文与洛根深表认同：底层可以是同一个通用大模型，但上层必须拆分独立的外壳与上下文以免多个人设互相污染（例如洛根内部就分别运行着 API、UI、增长等多个专用智能体），由顶层编排器在“效率最大化”与“生活体验最大化”间切换，这也为解决垂直领域最后一公里难题的创业公司留出了空间。同时，鉴于全美目前仅约 6% 家庭付费订阅 AI，走进短信、邮件等大众早已习惯的原生交互形态将是普及的关键催化剂。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s06">
+<div class="sum-top"><span class="sum-num">6</span><span class="sum-title">智能体蜂群（Agent Swarms）：对等协作锁机制、成本质量延迟旋钮与建设性争论</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">除了单模型智商与思考时长，智能体团队/蜂群（Agent Swarms）正成为第三大扩展维度。梅尔文解析了 Antigravity 原生蜂群的底层机制：它并非一个主控加一群苦力的传统主从架构，而是拥有对等地位的节点网络，通过共享工作日志拆解任务、获取互斥锁避免重复劳动，后训练团队则专门在模型中注入委派与跨节点通信能力。洛根探讨了蜂群何时内化进模型虚拟机后台、何时留在外部编排，梅尔文将其归纳为“成本、质量、延迟”三元调节旋钮（不计成本求极致质量可调度十万节点长程蜂群，追求低延迟则并行分发子智能体快速汇总），并坦言由于长程蜂群（如协作开发一整款游戏）极难构建三小时内跑完的快速验证器，目前训练迭代闭环相对较慢。阿尼什提出应将蜂群视为分布式经济体而非温顺团队，梅尔文赞同亟需教会智能体谈判与“建设性反对”，改掉如今动辄回答“你说得完全正确”的讨好毛病；亚历克斯则分享了墨西哥二手车平台 Kavak 前高管让多智能体围绕长周期客户单竞争与协作的实战案例。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s07">
+<div class="sum-top"><span class="sum-num">7</span><span class="sum-title">智能体导购博弈与 Alphabet 的全栈变现：从裸金属 TPU 到结果交付卖智能</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">进入智能体商业（Agentic Commerce）话题，当商家试图游说甚至付费影响用户的买方智能体时，洛根主张“信任但核实”——既需要买卖双方智能体充分交换信息与议价，又要防范恶意诱导；亚历克斯借特斯拉免议价体验指出免费普及的智能体终需通过联盟分佣或抽成变现，但前提是赢得用户绝对信任。洛根坦言今年圣诞采购季尚未迎来智能体导购的“顿悟时刻”，阿尼什随即设计了一个绝妙评测：“让你的智能体全权替你买一份圣诞礼物并找人包好放圣诞树下，拆开看你惊不惊喜！”谈及商业模式演进，洛根与梅尔文阐述了桑达尔·皮查伊（Sundar Pichai）的全栈 AI 变现光谱：从底层的 TPU 裸金属算力，到中间层的 API Token，再到顶层融入全线产品交付智能结果，“整理全球信息”的谷歌使命正在自然升维为“全方位出售智能”。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s08">
+<div class="sum-top"><span class="sum-num">8</span><span class="sum-title">AI 赋能科学发现与罕见病奇迹：公民科学愿景、攻克首例癌症赌局与 N=1 救命药</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">除了核心业务，Alphabet 在 Waymo、Isomorphic Labs 及 DeepMind 科学部门（AlphaFold、AlphaGenome）积淀深厚，梅尔文透露目前基础模型团队正以前所未有的紧密度将专业科学智能反哺回通用旗舰模型。围绕阿尼什热衷的“公民科学（Citizen Science）”，洛根描绘了心中的路线图：2027 年谷歌 I/O 或将展示来自谷歌与顶尖学术实验室合作的重大 AI 科学发现；而真正的魔法时刻将在 2028 年——某个学术资源匮乏国家的普通本科生借助 AI 做出重大科学突破。被问及“AI 何时攻克首例癌症”时，梅尔文大胆押注 2027 年，洛根预测三年内（但也提醒即便未来能逆转致命疾病，抽烟酗酒仍会损害生活质量）。梅尔文重点分享了当下已被低估的医疗奇迹：初创伙伴 Camel Labs 测试显示，前沿模型在确诊百万分之一概率的罕见基因突变疾病、并直接衔接设计“N=1 单人专属药物”闭环上的基准准确率，已在短短半年内从个位数狂飙至 80%，正真实挽救过去辗转求医无门的患儿生命。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s09">
+<div class="sum-top"><span class="sum-num">9</span><span class="sum-title">Lyria 音乐模型与生成式媒体：做艺术家的“乐器”、游戏创作文艺复兴与新年愿景</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">谈及本周刚发布的最新音乐模型 Lyria 为何刻意定位为“协作模型”而非“一键生成模型”，洛根将其与图像模型 Nano Banana 的演进相类比：早期无控盲盒式的一键出图/一键写歌虽能图个新鲜，但根本不符合真实创作流程；真正的价值爆发在于让生成式媒体模型成为被主智能体（如 Neon）精准调度的“专业乐器”与底层工具——音乐人哼唱一段旋律或提供人声，由模型延展编曲并调度 Nano Banana 反复精修专辑封面排版，同时实现大众娱乐哼唱成曲与专业音乐人深度工具的分层。目前在独立游戏开发中已掀起热潮：开发者利用 Gemini API CLI 一站式调用 Nano Banana 美术资产、Lyria 配乐及角色语音 TTS，把“做游戏本身”变成了一种消费级乐趣。最后展望新一年愿景，梅尔文最期待模型在更便宜快速变聪明的同时赢得医疗健康等高门槛领域的深层人类信任；洛根则希望谷歌彻底告别“追赶者心态”，长期稳居前沿阵地，从容释放源源不断的原创创造力。</p>
+</a></li>
+</ol></nav>
+<div class="body-div" id="body"><h2 class="body-h">原文</h2></div>
+<div class="legend"><span class="spk-0">亚历克斯·伊默曼（Alex Immerman，a16z 合伙人）<em>主持</em></span><span class="spk-1">阿尼什·阿查里亚（Anish Acharya，a16z 普通合伙人）<em>主持</em></span><span class="spk-0">梅尔文·约翰逊（Melvin Johnson）<em>嘉宾</em></span><span class="spk-1">洛根·基尔帕特里克（Logan Kilpatrick）<em>嘉宾</em></span></div>
+<main class="transcript" id="main">
+<section class="body-sec" id="sec-s01">
+<div class="body-sec-head"><h3>直面批评者与研发提速：从 200 天沉寂到 28 天连发两款前沿模型</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-1 guest" data-spk="logan"><div class="label"><span class="badge" title="洛根·基尔帕特里克（Logan Kilpatrick）">洛根</span></div><div class="content">
+<p><span class="t">00:00</span>（开场片花）在如今这个智能体（Agent）一接上第三方服务就能瞬间抓空所有数据的世界里，我们既想赋予用户充分的灵活自由度，也必须默认保护好客户的数据安全。</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="melvin"><div class="label"><span class="badge" title="梅尔文·约翰逊（Melvin Johnson）">梅尔文</span></div><div class="content">
+<p><span class="t">00:10</span>（开场片花）我们思考打磨模型的一大秘诀，是谷歌内部有 10 万名工程师每天都在使用这些模型，同时从主观体感和客观指标两个维度给我们源源不断的反馈。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="anish"><div class="label"><span class="badge" title="阿尼什·阿查里亚（Anish Acharya，a16z 普通合伙人）">阿尼什</span></div><div class="content">
+<p><span class="t">00:19</span>（开场片花）你们觉得个人智能体领域未来会有垂直专用化的空间吗？还是最终会由一个全能通用智能体统领一切？</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="melvin"><div class="label"><span class="badge" title="梅尔文·约翰逊（Melvin Johnson）">梅尔文</span></div><div class="content">
+<p><span class="t">00:25</span>（开场片花）每次我们讨论“专用化”的时候，往往三个月后就被现实打脸了！在这方面我们已经一再被证明看走了眼。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="logan"><div class="label"><span class="badge" title="洛根·基尔帕特里克（Logan Kilpatrick）">洛根</span></div><div class="content">
+<p><span class="t">00:32</span>（开场片花）眼下我总觉得这些智能体反而是在把你的个人生活变成更多的工作负担。</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="melvin"><div class="label"><span class="badge" title="梅尔文·约翰逊（Melvin Johnson）">梅尔文</span></div><div class="content">
+<p><span class="t">00:37</span>（开场片花）我认为我们应该大力投入教智能体如何与其他类型的智能体谈判博弈——毕竟现在它们动不动就只会顺着对方说：“你说得太对了！咱们就这么办吧！”（众笑）</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="alex"><div class="label"><span class="badge" title="亚历克斯·伊默曼（Alex Immerman，a16z 合伙人）">亚历克斯</span></div><div class="content">
+<p><span class="t">00:46</span>（开场片花）你们预测人类历史上第一种被 AI 彻底治愈的癌症会在什么时候出现？</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="melvin"><div class="label"><span class="badge" title="梅尔文·约翰逊（Melvin Johnson）">梅尔文</span></div><div class="content">
+<p><span class="t">00:49</span>（开场片花）2027 年！我非常乐观。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="alex"><div class="label"><span class="badge" title="亚历克斯·伊默曼（Alex Immerman，a16z 合伙人）">亚历克斯</span></div><div class="content">
+<p><span class="t">00:51</span>梅尔文，你最近提到过一个很有意思的对比：之前你们在两代前沿旗舰模型之间隔了整整 200 多天，而最近却在短短 28 天之内接连发了两款重磅模型（Gemini Neon 与 Astra）。在那段沉寂期里，你们观察了外界的不少批评声音并收集了大量反馈。很好奇在你看来，那些批评者有哪些地方说到了点子上？</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="melvin"><div class="label"><span class="badge" title="梅尔文·约翰逊（Melvin Johnson）">梅尔文</span></div><div class="content">
+<p><span class="t">01:12</span>很多批评者其实是我们模型的深度真实用户，所以他们说得最准的地方，就是他们“为什么喜欢这个模型、为什么讨厌那个细节”的主观真实体感。而后训练（Post-training）乃至整个模型构建工作很大一部分要干的事，就是把这种微妙的主观体感，转化成我们内部可以持续攀登的量化爬坡目标（Hill-climbing target），从而造出更好的模型。因此对我来说，持续观察不同用户横截面的反馈非常有用——我会不断对照：他们抱怨或称赞的点，有没有反映在我们内部的评测指标里？他们的声音能不能代表广大开发者、程序员、知识工作者、律师或金融专家的普遍痛点？回顾过去从慢节奏发版切换到如今高频发版的历程，高频迭代最大的好处就在于“听见反馈、立刻迭代、迅速跟进”。每次发版我们心里都很踏实，因为知道很快就能发下一版把粗糙的毛刺打磨掉——比如大家喜欢 Neon 的某些特质，我们马上就能在后续版本里把那些维度推得更远。所以我其实特别爱看那些挑刺批评的视频，反而不太感冒那种“哇，谷歌王者归来了！”的吹捧——因为我太清楚那种光环转瞬即逝，过两天别家发个新模型，舆论马上又会把同样的赞美送给别人（笑）；唯独针对我们模型的具体批评是实打实属于我们的财富。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="alex"><div class="label"><span class="badge" title="亚历克斯·伊默曼（Alex Immerman，a16z 合伙人）">亚历克斯</span></div><div class="content">
+<p><span class="t">02:45</span>确实如此，紧接着推出的 Astra 模型表现也非常惊艳。如果把今天和两年前做个对比，除了发版速度与节奏肉眼可见地变快之外，你们团队内部、组织架构以及研发流程还发生了哪些深层变化？</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="melvin"><div class="label"><span class="badge" title="梅尔文·约翰逊（Melvin Johnson）">梅尔文</span></div><div class="content">
+<p><span class="t">03:02</span>最大的变化在于：整个 Gemini 体系内部——横跨预训练（Pre-training）、后训练（Post-training）和强化学习（RL）——比以往任何时候都走得更近，整个迭代飞轮转得快多了。早些年各个环节的运作相对独立一些；但现在所有人都深刻认识到，唯有高度相互依赖、协同开发、共同构建（Co-building）才能赢下这场竞赛。如今这个大闭环上的每一个齿轮都在高速运转。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="logan"><div class="label"><span class="badge" title="洛根·基尔帕特里克（Logan Kilpatrick）">洛根</span></div><div class="content">
+<p><span class="t">03:31</span>而且是“内循环”与“外循环”同步提速。除了内部协同，我们走出去直接倾听外部客户反馈的成熟度也上了一个台阶，甚至可以说解锁了一项一年前根本不具备的新能力：以前收到客户提的意见，我们的反应往往是“太好了，我们先记在小本子上，排进下一代大版本的规划里，大概几个月后能采取行动”；而现在，从我们收到外部客户的一条具体反馈，到把它修好塞进下一个版本里上线——而下一个版本Literally就在下个星期！这种极速响应让提意见的客户真切感受到了反馈闭环，体验天差地别。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="alex"><div class="label"><span class="badge" title="亚历克斯·伊默曼（Alex Immerman，a16z 合伙人）">亚历克斯</span></div><div class="content">
+<p><span class="t">04:17</span>在模型侧确实有目共睹。不过过去这段时间外界还有另一类常见批评：如果把视线拉回十年前，谷歌几乎垄断了全世界最顶尖的 AI 人才；但和一些新兴竞争对手相比，你们在把模型转化为颠覆性产品推向市场的速度上似乎偏慢。你们认为在产品维度上动作较慢的原因是什么？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="logan"><div class="label"><span class="badge" title="洛根·基尔帕特里克（Logan Kilpatrick）">洛根</span></div><div class="content">
+<p><span class="t">04:42</span>老实说，这恰恰就是初创公司最核心的竞争优势所在，也是整个创业生态之所以如此美妙的原因！谷歌在太多层面上肩负着“互联网大门看护者（Stewardship responsibility）”的沉重责任。我真心认为，一夜之间激进地颠覆全人类与互联网交互的方式，并不符合我们广大用户和整个世界的最佳利益——这种演进必须是渐进式的。而在搜索以及所有其他成熟产品线渐进演变的过程中，就留出了巨大的创业黄金窗口：初创公司可以从零开始彻底重构每一款产品，而我们不能。你去问问 10 亿 Gmail 用户，没有几个人会跟你说：“我真希望你们明天把我的电子邮箱体验改得面目全非！”绝大多数真实用户的诉求其实是：“千万别乱改我用顺手的东西！我只希望它变得更好用，少让我看点垃圾邮件，让我更快抓到重点，但别逼我重新学一套交互逻辑。”所以这里存在着天然的张力：底层模型能力日新月异，但顶层国民级产品不能剧烈摇摆——就像杰夫·贝索斯（Jeff Bezos）当年在著名访谈里谈组织所能承受的变化速率一样，产品也有它固有的变化速率上限。当然，进入 AI 时代后改产品的成本大幅降低，谷歌搜索和 Gemini App 内部每天都在跑成千上万组小流量实验，摸索用户真正喜欢什么新体验；但十亿级用户调整行为习惯的惯性决定了它的节奏永远不可能像初创公司那样狂飙猛进，这在设计上本就是合理的分工。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s02">
+<div class="body-sec-head"><h3>Gemini Neon 的文风突破与三维人格矩阵：全员内测飞轮如何消除“能力孤岛”</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-1 host" data-spk="anish"><div class="label"><span class="badge" title="阿尼什·阿查里亚（Anish Acharya，a16z 普通合伙人）">阿尼什</span></div><div class="content">
+<p><span class="t">06:23</span>很有意思的一点是，我们平时常聊“能力悬置（Capability Overhang）”，但我感觉 Gemini Neon 在文字写作质感（Prose）上的巨大飞跃会极快地普及开来，让海量普通用户一用就爱上。你们到底是怎么把 Neon 的文笔调教得这么出色的？毕竟当年 GPT-4.0 曾是 AI 文笔的一座高峰，结果后来推理模型（Reasoning models）一出来，整个行业的文字表达质感反而一路倒退，直到 Gemini Neon 实现了让人眼前一亮的突破。</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="melvin"><div class="label"><span class="badge" title="梅尔文·约翰逊（Melvin Johnson）">梅尔文</span></div><div class="content">
+<p><span class="t">06:50</span>如果我说“我们发版前就百分之百预料到大家会这么爱它的文笔”，那我肯定是在撒谎（笑）。但我们确实在写作质量等维度上倾注了大量心血。其中一个关键抓手就是我刚提到的：谷歌内部有 10 万名工程师在日常使用这些模型，同时我们还有一个由谷歌内部最顶尖的一小群智能体编程高手（Agentic coders）组成的专属聊天群，他们第一时间试用所有内部早期模型快照。Neon 刚在内部跑出来时，群里好多人立刻敏锐地指出：“嘿，这版模型的文字表达质感太棒了！”不过话说回来，优化文风其实是个极其棘手的难题——前两天我跟手下一群分析师开会，连他们自己都在屋里吵得不可开交：一位女分析师说“新模型好太多了，因为我爱读书，我喜欢这种娓娓道来的深度长文”；另一位分析师马上反驳说“可它一眼扫过去抓不到重点啊！我不爱读长文，我想先快速扫读（Scan）结构”！可见文风天然带有强烈的主观审美差异，而我们希望能同时赋能这两类读者。目前我们的做法是把这些不同维度沉淀为一套更清晰的规范框架（Spec / Framework），在迭代中严格对标并持续打磨这套框架。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="anish"><div class="label"><span class="badge" title="阿尼什·阿查里亚（Anish Acharya，a16z 普通合伙人）">阿尼什</span></div><div class="content">
+<p><span class="t">08:19</span>再往宽里看，我觉得 Neon 最讨喜的一点在于“跟它干活很愉快”——它很有协作精神，还带着一点点恰到好处的“自作主张（Presumptuous）”，既积极向前迈半步又不会越界讨嫌。当你们思考“纯智商以外的模型价值”时，最看重哪些特质？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="logan"><div class="label"><span class="badge" title="洛根·基尔帕特里克（Logan Kilpatrick）">洛根</span></div><div class="content">
+<p><span class="t">08:38</span>这个问题我最近一直在深度思考——梅尔文你可以看看我脑海里的这个心智模型准不准：我觉得这就像一个由“底层硬核能力”、“行为特征”与“模型人格（Personality）”共同构成的三维坐标矩阵，真正的魔法在于让这三条线在完全正确的位置交汇！打个比方：如果你把 Neon 身上这套自信积极的人格和行为习惯原封不动搬过去，但底层的模型智商其实不够聪明、干不成事，那三条线就交汇错了地方——用户用起来的感受就会变成：“好家伙，你给我找来了一个全世界最会满嘴跑火车的忽悠大师（Bullshitter）！”（众笑）因为做一个好搭档的本质前提，是它真能撸起袖子把活儿干漂亮，同时不瞎编乱造、实话实说，还能简明扼要地向你解释清楚它的思考过程。Neon 恰好撞上了那个微妙的黄金交汇点，现在模型团队的核心课题就是如何把这种化学反应逆向工程出来，确保以后每一代都能稳稳命中这个靶心。</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="melvin"><div class="label"><span class="badge" title="梅尔文·约翰逊（Melvin Johnson）">梅尔文</span></div><div class="content">
+<p><span class="t">09:58</span>还有一点是我们内部和外部用户都强烈感受到的优势：你会发现市面上有些模型虽然具备很强的能力，但它的强仅限于某座孤立的“小岛”上——比如在“软件工程岛”上表现神勇，可一旦你迈出这座岛去聊别的事，它的行为举止瞬间判若两人——</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="anish"><div class="label"><span class="badge" title="阿尼什·阿查里亚（Anish Acharya，a16z 普通合伙人）">阿尼什</span></div><div class="content">
+<p><span class="t">10:15</span>也就是那种割裂的锯齿感（Jagged nature）。</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="melvin"><div class="label"><span class="badge" title="梅尔文·约翰逊（Melvin Johnson）">梅尔文</span></div><div class="content">
+<p><span class="t">10:17</span>没错！而 Neon 给人的体感是“丝滑连贯（Smooth）”的——无论是处理日常办公、帮孩子张罗事情、写代码还是打理生活琐事，它始终保持着同样流畅的水准和始终如一的温和人格。我们非常小心翼翼地守护这种整体感，因为后训练中只要你在某一个单一维度上用力过猛，瞬间就会拱出一座孤岛，把整体的和谐圆融感彻底破坏掉。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="logan"><div class="label"><span class="badge" title="洛根·基尔帕特里克（Logan Kilpatrick）">洛根</span></div><div class="content">
+<p><span class="t">10:37</span>我再顺着梅尔文刚才说的“谷歌 10 万名工程师”补充一个重要细节——不是纠正，而是放大：参与内测的其实远不止谷歌的 10 万名工程师，而是谷歌内部的每一个职能部门！我敢说几乎 100% 的谷歌员工每天都在我们内部的通用人工智能工作台上试用和压测最新模型——法务团队的律师、一线的销售人员、市场营销团队全都在用，并从各自专业视角提交反馈，绝不只是程序员的自嗨。正是这种覆盖全职业光谱的真实内测反馈飞轮，构成了外界极难复制的独特壁垒。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s03">
+<div class="body-sec-head"><h3>第一方应用 vs 第三方生态：Antigravity 协同设计与用户数据保护边界</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="alex"><div class="label"><span class="badge" title="亚历克斯·伊默曼（Alex Immerman，a16z 合伙人）">亚历克斯</span></div><div class="content">
+<p><span class="t">11:19</span>作为科技巨头的另一大优势，是你们手里握有一整套国民级应用矩阵——Gmail、Google Docs、Sheets 等 Workspace 全家桶。很想听听你们怎么看待第一方应用与第三方 API 生态之间的竞合关系？举个具体的例子：洛根，你个人投资过 Cursor 和 Cognition（我们 a16z 也是这两家公司的合作伙伴），而谷歌自己又研发了编程智能体 Antigravity。相比通过公开 API 调用模型的第三方竞争对手，自家的 Antigravity 拥有哪些独特优势？第三方应用又有什么优势或劣势？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="logan"><div class="label"><span class="badge" title="洛根·基尔帕特里克（Logan Kilpatrick）">洛根</span></div><div class="content">
+<p><span class="t">12:06</span>我认为核心差异并不在于什么特殊的私有 API 接口权限，而主要在于我们正在做“模型与运行框架的深度协同开发（Co-developing the model and harness）”——这既服务于谷歌内部对 Antigravity 的大规模使用，也服务于外部开发者。理想情况下，一个伟大的基础模型当然应该足够灵活，塞进任何第三方框架（Harness）里都能跑得很好；但一天只有 24 个小时，团队精力有限，做有意识的模型—框架联合调优是再自然不过的事，事实上所有前沿大模型实验室都在这么干。反过来看，那些不自己训练基础模型、非头部实验室出身的第三方应用创业公司，同样拥有一张极爽的王牌：你可以博采众家之长，随时调用全市场上每一家最顶尖的模型！要知道前沿模型的王座一直在交替起伏、各领风骚。既能像第一方这样垂直整合模型与框架转起飞轮，又能像第三方那样在群雄逐鹿中随时切换最强模型，我觉得这两类公司在当下的生态里都是极佳的生意，这种百花齐放是整个行业非常健康的标志。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="alex"><div class="label"><span class="badge" title="亚历克斯·伊默曼（Alex Immerman，a16z 合伙人）">亚历克斯</span></div><div class="content">
+<p><span class="t">13:10</span>那如果跳出编程领域，在与 Google Workspace 办公全家桶结合时，有没有哪些事情是 Gemini 能做好、而第三方模型很难企及的？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="logan"><div class="label"><span class="badge" title="洛根·基尔帕特里克（Logan Kilpatrick）">洛根</span></div><div class="content">
+<p><span class="t">13:22</span>我们确实做了一些连接谷歌自有资产的第一方原生集成，但绝大多数并不是排他独占的，主要差异体现在“开箱即用的便捷度”上。第三方开发者通过公开 API 或 MCP 协议基本上也能实现所有这些功能——这也再次体现了谷歌体量庞大的特点：Google Workspace 本身就是服务全行业客户的独立大业务，它必须确保自己的接口对外部所有工具都顺畅可用，绝不可能只围着自家内部产品转。第一方的优势更多是省事，比如在 Google Cloud 里只需点一下开关，就能一键挂载谷歌搜索（Google Search）、谷歌图片搜索（Image Search）或云端安全沙盒，极大降低了配置门槛。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="alex"><div class="label"><span class="badge" title="亚历克斯·伊默曼（Alex Immerman，a16z 合伙人）">亚历克斯</span></div><div class="content">
+<p><span class="t">14:07</span>说到开放生态，本周大家注意到谷歌发布了一项新规：针对外部智能体访问 Gmail 等各类谷歌工具设定了调用上限，超出额度后需要开始付费。相比迄今为止极其开放的姿态，这是一个明显的转向，你们内部是怎么权衡这件事的？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="logan"><div class="label"><span class="badge" title="洛根·基尔帕特里克（Logan Kilpatrick）">洛根</span></div><div class="content">
+<p><span class="t">14:25</span>团队试图拿捏的平衡点在于：海量的用户个人隐私数据都存放在谷歌账户里。本周早些时候我们刚上线了 Gemini Agent，我们从客户口中听到大家之所以对 Gemini Agent 充满期待，头号原因就是“他们放心把个人数据交给谷歌保管”，相信我们会妥善尽责地对待这些数据。归根结底数据属于用户自己，我们当然希望赋予用户充分的灵活性去自由支配；但在如今这个智能体时代，只要你随手授权连接某款来路不明的第三方服务，对方分分钟就能把你积攒多年的全部邮件历史和隐私数据一扫而空！所以我们必须在“赋能用户自由连接”与“默认保护用户安全”之间审慎划线。事实上不光是谷歌，接下来每一家沉淀了用户数据的平台型公司都会面临同样棘手的拷问：到底该对外部智能体开放到什么尺度，才不会让用户的毕生数据在不知情中裸奔？</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="anish"><div class="label"><span class="badge" title="阿尼什·阿查里亚（Anish Acharya，a16z 普通合伙人）">阿尼什</span></div><div class="content">
+<p><span class="t">15:30</span>这种张力确实耐人寻味。因为在这一轮 AI 产品周期里，整个科技界在文化上展现出了过去十五年都未曾有过的开放与互操作性——平心而论，得给谷歌点个赞，像你们推出的 Workspace CLI 命令行工具，放在五年前我绝对不敢想象大厂会主动做这种事！当然，部分原因也是如今 AI 具备了“非合作式强行集成（Hostile integration，如直接看屏幕模拟操作）”的能力，靠抬高迁移成本把用户锁死在围墙花园里越来越难了。我真心希望行业能把安全与开放两头都调校好，毕竟可互操作的软件对所有人都是福音。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s04">
+<div class="body-sec-head"><h3>Gemini Agent 交互哲学：别把生活变成“第二份兼职”，终极信任是“替你做主”</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-1 host" data-spk="anish"><div class="label"><span class="badge" title="阿尼什·阿查里亚（Anish Acharya，a16z 普通合伙人）">阿尼什</span></div><div class="content">
+<p><span class="t">16:01</span>既然提到了，咱们深入聊聊刚发布的 Gemini Agent 吧！我知道你们两位都深度参与其中——在你们看来，智能体在多大程度上代表了一套全新的 UI 交互系统与产品范式？未来我们会生活在一个“单一全能智能体”的世界，还是“多智能体并存”的世界？</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="melvin"><div class="label"><span class="badge" title="梅尔文·约翰逊（Melvin Johnson）">梅尔文</span></div><div class="content">
+<p><span class="t">16:17</span>我本人是做模型研发出身的，之所以深度配合产品团队，是因为我特别希望把模型送进最契合它的产品容器里。而 Gemini Agent 这套交互界面是最让我兴奋的：一条连续不断的纯文本对话流，无比自然、丝滑、无缝，再加上恰到好处的“主动性（Proactivity）”。比如每天早上醒来，它会主动给我发条消息：“嘿，今天你要去安德森·霍洛维茨（Andreessen Horowitz / a16z）办公室，车程大约 25 分钟；对方已经在邮件里给你发了通行二维码，记得提前备好；另外下午 1 点你孩子学校有场活动。”</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="alex"><div class="label"><span class="badge" title="亚历克斯·伊默曼（Alex Immerman，a16z 合伙人）">亚历克斯</span></div><div class="content">
+<p><span class="t">16:54</span>哇，你还真仔细看了我们发的访客邮件！（笑）</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="melvin"><div class="label"><span class="badge" title="梅尔文·约翰逊（Melvin Johnson）">梅尔文</span></div><div class="content">
+<p><span class="t">16:57</span>哈哈，更妙的是，面对我的专属智能体，我只需要像回短信一样随手回一句偏好指令：“嘿，以后这类琐事别推送给我。”它真听得懂！它会实时更新对“什么事对我真正重要”的优先级判断。磨合一段时间后，它现在推送的颗粒度拿捏得极准——绝不会每来一封邮件就轰炸我，完全懂得什么时候才该打扰我。而且这种界面门槛极低，我觉得连我父母那一辈人我都能轻松教会他们用，因为长辈们早就习惯发短信了，直接跟它发消息就行；相反，如果非得让他们去点开一个专门的 App、再点“新建会话”，那点交互摩擦力就足以把他们劝退了。洛根你怎么看？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="logan"><div class="label"><span class="badge" title="洛根·基尔帕特里克（Logan Kilpatrick）">洛根</span></div><div class="content">
+<p><span class="t">17:48</span>市面上的同类产品我都用遍了，确实很棒，但正如昨天我和梅尔文私下聊到的，我认为拿捏“主动推送的分寸感”是天下最难的一件事——因为今天这个世界上的信息噪音已经太多了，而且噪音总量还在不断飙升，必须靠模型、智能体与产品三者精密共生加上用户持续调教才能找准打扰时机。更深一层讲，前阵子我在一场内部会议上听到有同事一针见血地吐槽：“现在好多这类智能体产品，特别容易把你的个人生活也异化成工作！”我觉得有条放之四海而皆准的真理：现代人平时工作已经够忙够累了，没人想下班后还要干更多活儿！可现在用上智能体之后，我感觉自己仿佛打起了“第二份兼职”——专门用来运营管理我的个人生活！（笑）</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="anish"><div class="label"><span class="badge" title="阿尼什·阿查里亚（Anish Acharya，a16z 普通合伙人）">阿尼什</span></div><div class="content">
+<p><span class="t">18:41</span>哈哈，以前你心安理得直接无视掉的私人邮件，现在智能体天天追在屁股后面提醒你快回！</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="logan"><div class="label"><span class="badge" title="洛根·基尔帕特里克（Logan Kilpatrick）">洛根</span></div><div class="content">
+<p><span class="t">18:47</span>对对对，太真实了！那种拧巴感就在于：从完美人生的角度讲，那些事我或许是该回复处理一下；可我手头已经有一万件事在忙了啊！这将是我们整个行业最需要攻克的产品哲学命题：这些工具怎样才能不把你的生活变成没完没了的待办事项，而是真正帮你腾出留白，去享受生活、享受娱乐和闲暇？什么时候我的智能体能主动对我说：“嘿，今晚这些破事儿你全都别理了，歇会儿，去陪你未婚妻吃顿晚饭吧！”那一刻我才会觉得真正成了！可现在的智能体全都是催命鬼：“快去回那封邮件！快去办那件事！”</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="anish"><div class="label"><span class="badge" title="阿尼什·阿查里亚（Anish Acharya，a16z 普通合伙人）">阿尼什</span></div><div class="content">
+<p><span class="t">19:32</span>一味追求“生产力最大化（Productivity maxing）”。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="logan"><div class="label"><span class="badge" title="洛根·基尔帕特里克（Logan Kilpatrick）">洛根</span></div><div class="content">
+<p><span class="t">19:35</span>没错，全是生产力最大化，让人精疲力竭。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="alex"><div class="label"><span class="badge" title="亚历克斯·伊默曼（Alex Immerman，a16z 合伙人）">亚历克斯</span></div><div class="content">
+<p><span class="t">19:40</span>这个洞察太有意思了，也是所有竞品智能体共同面临的考题。毕竟再过不久，随便哪家智能体都能帮我订机票；往后看真正的差异化节点，恰恰在于区分“持久性（Persistent）”与“主动性（Proactive）”——我们都希望智能体在后台不知疲倦地持久干活，但精准克制地选择在哪个节点主动浮出水面打扰用户，将成为决胜分水岭。再加上刚才聊到的 Google 全家桶生态打通优势。</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="melvin"><div class="label"><span class="badge" title="梅尔文·约翰逊（Melvin Johnson）">梅尔文</span></div><div class="content">
+<p><span class="t">20:12</span>确实如此。我最喜欢 Gemini Agent 的一点，就是它原生打通了我的 Google 日历、Gmail 和 Google Chat，终于有一个东西能把所有这些信息流融为一体了！这就是谷歌账号一键登录（Sign in with Google）跨所有界面带来的无缝体验。只要我们把它引导好，让你喜欢的 Neon 或其他模型化身为真正懂你的私人助理——比如牢牢记住“亚历克斯最讨厌因为这类小事被打扰，千万别推；但来自他伴侣的消息至关重要，必须第一时间呈报”——我觉得光靠纯文本流交互，我的智能体就已经进入这个佳境了。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="logan"><div class="label"><span class="badge" title="洛根·基尔帕特里克（Logan Kilpatrick）">洛根</span></div><div class="content">
+<p><span class="t">21:00</span>我认为最核心的支柱还是“信任（Trust）”。我试过市面上很多非谷歌系的智能体产品，当它们实打实帮我办成某件漂亮事的时候，我就会迎来那个“顿悟时刻（Aha moment）”，心里瞬间认可：“行，我放心把活儿交给这玩意儿去办！”更令人振奋的是，现在新产品带你抵达“顿悟时刻”所需的时间窗口正在急剧缩短——比如你刚装好智能体，它扫一眼你的账单邮件说：“等等，快看这个！”这就是为什么“帮我找出早就不用却还在扣费的订阅服务”是一个绝佳的破冰用例：用户一秒钟就能获得强烈惊喜——“天哪，我彻底忘了去年圣诞节随手注册过这个莫名其妙的服务，差点今年又要被白扣 96 美元！”展望 2027 年，大众一定会向他们真正信任的产品和真正信任的公司聚拢，而谷歌必须在“勇立技术前沿”与“守护用户极度敏感的数据访问控制权”之间稳稳守住这份信任。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="alex"><div class="label"><span class="badge" title="亚历克斯·伊默曼（Alex Immerman，a16z 合伙人）">亚历克斯</span></div><div class="content">
+<p><span class="t">22:15</span>信任这一点太关键了。之前诺亚（Noah）分享过他们早期智能体产品的一个惊人数据：上线短短三周之内，竟然就有 30% 到 35% 的用户主动把自己的信用卡凭证交给了智能体！</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="anish"><div class="label"><span class="badge" title="阿尼什·阿查里亚（Anish Acharya，a16z 普通合伙人）">阿尼什</span></div><div class="content">
+<p><span class="t">22:29</span>我本人就在本周早些时候刚刚跨过了这道心理鸿沟（交出了信用卡）！</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="alex"><div class="label"><span class="badge" title="亚历克斯·伊默曼（Alex Immerman，a16z 合伙人）">亚历克斯</span></div><div class="content">
+<p><span class="t">22:32</span>这真的太不可思议了！而与此同时，谷歌账户体系里往往本来就已经绑定好了用户的信用卡支付凭证，天然站在极强的起跑线上——尤其像梅尔文刚提到的父母长辈那一代人，显然会更放心地首选现有的成熟平台。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="anish"><div class="label"><span class="badge" title="阿尼什·阿查里亚（Anish Acharya，a16z 普通合伙人）">阿尼什</span></div><div class="content">
+<p><span class="t">22:48</span>从产品设计角度看，我认为最高级的信任最终应该外化为恰到好处的“自作主张（Presumptuousness）”——当然，前提是它的判断必须准确无误，也就是洛根说的能力线与人格线精准交汇。一旦它既敢于替你做主、又每次都办得滴水不漏，它甚至都不需要频繁“主动推送”请示你了，直接替你把事办妥就行！举个极端的思想实验：哪天早上你一睁眼，智能体给你发条消息说：“我已经替你办妥了房贷再融资（Refinanced your mortgage）。”今天听起来简直吓死人，但你想想看，要做到这一步需要建立起何等深厚的信任、授权机制与绝对准确率！</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s05">
+<div class="body-sec-head"><h3>专用个人智能体还是全能唯一入口？上下文隔离、风险分层与原生触点</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-1 guest" data-spk="logan"><div class="label"><span class="badge" title="洛根·基尔帕特里克（Logan Kilpatrick）">洛根</span></div><div class="content">
+<p><span class="t">23:18</span>干吧，赶紧替我办了！（众笑）</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="anish"><div class="label"><span class="badge" title="阿尼什·阿查里亚（Anish Acharya，a16z 普通合伙人）">阿尼什</span></div><div class="content">
+<p><span class="t">23:21</span>那你们觉得在个人智能体领域，未来会留出“垂直专用化（Specialization）”的空间吗？还是最终会由一个全能通用智能体统领一切？</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="melvin"><div class="label"><span class="badge" title="梅尔文·约翰逊（Melvin Johnson）">梅尔文</span></div><div class="content">
+<p><span class="t">23:30</span>说实话，每次我们断定某个地方需要专用化，往往过了三个月就被现实打脸了！模型底层能力的进化速度实在太快，我们在这上面已经看走眼过太多次——</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="anish"><div class="label"><span class="badge" title="阿尼什·阿查里亚（Anish Acharya，a16z 普通合伙人）">阿尼什</span></div><div class="content">
+<p><span class="t">23:38</span>等等，如果这压根不是底层能力够不够的问题呢？打个比方：对于帮我安排聚会的“社交策划智能体”，我希望它大胆自作主张；而对于打理资产的“财务规划智能体”，我却希望它极度审慎保守！</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="melvin"><div class="label"><span class="badge" title="梅尔文·约翰逊（Melvin Johnson）">梅尔文</span></div><div class="content">
+<p><span class="t">23:48</span>这一点我百分之百同意你！不过在架构上，它完全可以由同一个基座大模型在底层驱动，只是在外面套上不同的运行外壳（Harness）或权限约束。我自己就有完全一样的需求：处理个人生活和处理日常工作，我需要截然不同的主动打扰级别——事实上我现在就是拆成了两个独立的智能体在用，相信广大用户也会想要这种划分。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="anish"><div class="label"><span class="badge" title="阿尼什·阿查里亚（Anish Acharya，a16z 普通合伙人）">阿尼什</span></div><div class="content">
+<p><span class="t">24:06</span>没错，有些智能体你希望它“生产力最大化（Productivity-max）”，另一些智能体你则希望它“生活体验最大化（Experience-max）”！（笑）</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="logan"><div class="label"><span class="badge" title="洛根·基尔帕特里克（Logan Kilpatrick）">洛根</span></div><div class="content">
+<p><span class="t">24:14</span>甚至你还需要一个顶层编排器（Orchestrator），帮你智能判断什么时候该切换进“拼效率模式”、什么时候该切回“享乐体验模式”。我们在谷歌内部工作流里其实就是这么干的：我自己手头就跑着一大堆高度专用的智能体——专门盯 API 的、专门盯 UI 的、专门盯用户增长的……因为从模型训练的底层机制来看，模型本来就不是按“同时扮演 17 种不同人格、兼顾十几摊杂事”的方式训练出来的，它们天生最擅长在同一时刻专注把一件事干透。所以哪怕基座模型本身很通用，它也没法在同一个会话里同时揉进所有冲突角色。</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="melvin"><div class="label"><span class="badge" title="梅尔文·约翰逊（Melvin Johnson）">梅尔文</span></div><div class="content">
+<p><span class="t">24:55</span>对，归根结底这是“上下文隔离”的问题——你绝不想把五花八门的角色人设混进同一个上下文里互相污染；把上下文干净地切分开，告诉它“在这个语境下按这套准则行事”，效果就会好得多。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="logan"><div class="label"><span class="badge" title="洛根·基尔帕特里克（Logan Kilpatrick）">洛根</span></div><div class="content">
+<p><span class="t">25:04</span>再延伸到外部商业市场，我认为市面上一定会涌现出大量垂直专用智能体产品。原因在于用户的信任感与重视程度因事而异：有些事用户觉得差不多就行，直接丢给通用智能体；但另一些事用户极度在乎，必须找一个专门针对该领域死磕到底、把最后一公里所有边角难题彻底啃透的深度垂直智能体。当然，垂直创业公司难免会感受到通用智能体能力不断上探带来的挤压张力，但无论在企业级还是特定消费场景，垂直深耕的机会绝对海量存在。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="anish"><div class="label"><span class="badge" title="阿尼什·阿查里亚（Anish Acharya，a16z 普通合伙人）">阿尼什</span></div><div class="content">
+<p><span class="t">25:44</span>希望到了 2027 年，我们还能看到真正的“智能体网络”与“智能体经济（Agent Economies）”搭建成型——也就是智能体之间彼此打交道所需的底层社会系统，比如声誉机制、信任背书、信用评级乃至产品评价体系。人类商业社会运转依赖的那套基础设施，智能体世界同样需要一套平行映射，而目前这一块还完全是空白。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="logan"><div class="label"><span class="badge" title="洛根·基尔帕特里克（Logan Kilpatrick）">洛根</span></div><div class="content">
+<p><span class="t">26:06</span>这个问题的另一个侧面，是智能体的“评测与可靠性基础设施”。就拿个人智能体来说，在模型层面上我们有跑分知道谁强谁弱，可一旦落到具体产品生态里，到底该调用某个领域微调模型还是通用旗舰模型？不仅是普通消费者摸不着头脑，就连负责任务分发的主智能体在决定“该把活儿派给哪个子智能体”时，眼下也缺乏透明可靠的评估依据，这一块非常有待探索。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="alex"><div class="label"><span class="badge" title="亚历克斯·伊默曼（Alex Immerman，a16z 合伙人）">亚历克斯</span></div><div class="content">
+<p><span class="t">26:54</span>是啊，哪怕看最基础的渗透率数据：尽管各大平台加起来周活跃用户已经突破十亿，但目前全美国只有大约 6% 的家庭真正掏钱付费订阅 AI 服务！可见对绝大多数普通家庭而言，能不能用上最顶尖的前沿模型似乎还没变成刚需——</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="anish"><div class="label"><span class="badge" title="阿尼什·阿查里亚（Anish Acharya，a16z 普通合伙人）">阿尼什</span></div><div class="content">
+<p><span class="t">27:10</span>又或者，只是因为我们还没有把它封装成真正对味的产品形态！这正是我极其看好短信、电子邮件等传统入口的原因——“到用户本来就在的地方去迎合用户”，让我像写信发短信一样直接跟智能体沟通。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="logan"><div class="label"><span class="badge" title="洛根·基尔帕特里克（Logan Kilpatrick）">洛根</span></div><div class="content">
+<p><span class="t">27:24</span>太赞同了！大众早就对短信和邮件驾轻就熟。就连我自己作为一个技术控，什么新潮 AI 产品都能轻松上手，日常还是会不由自主地退回到短信和邮件这些老形态里去——因为我不想为了用 AI 专门换一套交互方式，我的大部分工作和沟通本来就发生在那里。我由衷期盼这种零门槛的原生形态能成为核心催化剂，把另外 94% 还没进场的普通大众真正带进来。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s06">
+<div class="body-sec-head"><h3>智能体蜂群（Agent Swarms）：对等协作锁机制、成本质量延迟旋钮与建设性争论</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="alex"><div class="label"><span class="badge" title="亚历克斯·伊默曼（Alex Immerman，a16z 合伙人）">亚历克斯</span></div><div class="content">
+<p><span class="t">27:47</span>按我的理解，眼下放大模型产出效果主要有三条扩展路径：第一是提升单模型基础智商，第二是拉长模型的思考时间（Thinking time），第三就是组建“智能体团队”或“智能体蜂群（Agent Swarms）”——顺便提一句，今天早上我还看到伊拉德·吉尔（Elad Gil）发帖想把它改名叫“智能体家族（Agent Fams）”！（众笑）不管叫什么，我知道 Antigravity 已经把蜂群做成了原生特性。能聊聊这套蜂群机制是在模型内部还是外部实现的？你们在实战中观察到了哪些有意思的涌现特性？</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="melvin"><div class="label"><span class="badge" title="梅尔文·约翰逊（Melvin Johnson）">梅尔文</span></div><div class="content">
+<p><span class="t">28:14</span>当我们谈论多智能体系统（Multi-agent systems）时，“蜂群（Swarms）”其实是其中一种非常独特的实例化形态。它跟传统多智能体最大的区别在于：它不是“一个主控大脑（Master）带着一群听命干活的苦力节点（Workers）”的上下级结构，而是所有成员在某种程度上都是平起平坐的“对等节点（Peers）”！它们可以在底层自由组合成所需的协作结构，彼此之间进行高频的点对点通信；通常会共享一份公共工作日志（Common work log），各自往上面拆解写入待办任务、干完逐项打钩，还会对特定资源获取互斥锁（Locks）以防两个智能体重复干同一件活儿。从模型训练团队的视角出发，我们的职责是在训练阶段就把这些协作场景考虑进去并埋下种子——不能再像过去那样默认模型永远处于“单机单人模式”、所有推理 Token 全靠自己一个人花完，而是要教会它如何委派任务、如何在同侪智能体之间来回沟通对齐。把这些底层能力注入模型后，用户在推理阶段就能放手驱动蜂群，在超长时间跨度上攻克极其庞大的开放性难题。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="alex"><div class="label"><span class="badge" title="亚历克斯·伊默曼（Alex Immerman，a16z 合伙人）">亚历克斯</span></div><div class="content">
+<p><span class="t">29:35</span>你觉得这种蜂群模式除了攻坚硬核数学、科学研究和大型编程之外，也能推广到其他日常领域吗？</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="melvin"><div class="label"><span class="badge" title="梅尔文·约翰逊（Melvin Johnson）">梅尔文</span></div><div class="content">
+<p><span class="t">29:42</span>完全可以，毫无疑问。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="logan"><div class="label"><span class="badge" title="洛根·基尔帕特里克（Logan Kilpatrick）">洛根</span></div><div class="content">
+<p><span class="t">29:45</span>我最近一直在琢磨的另一个演进问题是：这种显式的蜂群机制会在产品表层维持多久，还是说很快就会被直接“内化吸收”进模型黑盒背后？也就是说，未来你只需往模型发一条普通请求，模型自己在云端悄悄拉起一台虚拟机（VM），在后台并行发起成百上千次调用、甚至聪明地把子任务分发给不同特长的模型去跑，最后直接把结果端给你。我们对“什么叫一个模型”的定义边界一直在不断向外膨胀；当然，我也认为在模型外部进行显式编排的场景依然会长期并存。</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="melvin"><div class="label"><span class="badge" title="梅尔文·约翰逊（Melvin Johnson）">梅尔文</span></div><div class="content">
+<p><span class="t">30:18</span>没错，归根结底这取决于最经典的三元原语：为了完成这项任务，“你愿意付多少钱（Cost）”、“你愿意等多久（Latency）”，以及“你要求多高的质量（Quality）”？如果你明确表态：“我不在乎花多少钱，也愿意等很久，只要给我最顶级的结果！”那好，直接拉起十万个工作节点组成超级蜂群去跑，尽管放马过来！</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="logan"><div class="label"><span class="badge" title="洛根·基尔帕特里克（Logan Kilpatrick）">洛根</span></div><div class="content">
+<p><span class="t">30:38</span>说来挺逗的，因为模型研发团队骨子里最执着的就是“不惜代价追求质量最大化”；但看看我们目前线上提供的所谓最高质量档位——也就是“超高深度思考（Extra-high thinking）”模式——它消耗的那点算力跟跑一次真正的智能体蜂群比起来简直是九牛一毛！很期待看到蜂群算力真正普及的那一天。</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="melvin"><div class="label"><span class="badge" title="梅尔文·约翰逊（Melvin Johnson）">梅尔文</span></div><div class="content">
+<p><span class="t">30:57</span>反过来讲，如果某位用户说“我极度在意低延迟，必须马上拿到答案”，那就不该用漫长协商的对等蜂群，而应该瞬间并行派发一批子智能体（Sub-agents），各自同时干活再极速汇总输出——多花一点并行算力成本，换取等待时间的大幅缩短。所以我设想未来的产品界面上完全可以提供一个“成本—质量—延迟”调节旋钮，让用户按需拨动。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="logan"><div class="label"><span class="badge" title="洛根·基尔帕特里克（Logan Kilpatrick）">洛根</span></div><div class="content">
+<p><span class="t">31:35</span>抱歉我插嘴追问梅尔文一个有意思的问题：为什么今天我们还没有在模型训练闭环里直接把原生蜂群彻底训进去？我自己的理解是：今天模型团队在训练循环里跑强化学习和基准评测时，任务必须在合理的时间内“快速可验证（Verifiable）”；可很多长程蜂群用例——比如让一群智能体协作开发出一整款电子游戏——不仅自动验证器极难编写，而且跑一轮极其昂贵耗时。你觉得这种训练瓶颈会长期存在吗？对于在座关心的初创公司而言，这是否正是应用层持久的产品护城河所在？</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="melvin"><div class="label"><span class="badge" title="梅尔文·约翰逊（Melvin Johnson）">梅尔文</span></div><div class="content">
+<p><span class="t">32:25</span>你说得很准，长程蜂群的训练反馈闭环确实要慢得多。比如我们目前的实际做法是：先把 Neon 模型训练出来，事后拿它去跑各式各样的蜂群任务，观察发现“嘿，它在蜂群协作上表现挺不赖”，再把发现的问题规划进下一代模型的迭代里——这显然没法跟训练中途跑一个三小时就能出结果的自动化评测相提并论。不过照眼下这个进化速度，说不定很快蜂群评测也能大幅提速——</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="anish"><div class="label"><span class="badge" title="阿尼什·阿查里亚（Anish Acharya，a16z 普通合伙人）">阿尼什</span></div><div class="content">
+<p><span class="t">32:55</span>我觉得这里还有一个极其迷人的演进方向：如果我们不再把智能体蜂群看作温顺协作的“项目组团队”，而是把它们看作“分布式经济系统（Economic systems）”呢？人类社会的分布式市场经济之所以运转得如此高效，恰恰因为大规模协调与信息分发太难了，而当不同参与者怀着相互竞争甚至彼此冲突的目标博弈时，往往反而能涌现出最优的全局结果！等蜂群真正走向复杂现实世界，很多场景根本不可能靠中心化统筹来解决。</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="melvin"><div class="label"><span class="badge" title="梅尔文·约翰逊（Melvin Johnson）">梅尔文</span></div><div class="content">
+<p><span class="t">33:30</span>太对了！所以我们真的应该花大力气训练智能体学会“与其他类型的智能体谈判议价”，学会如何在分歧中达成共识，尤其是学会“什么时候该坚持己见、提出反对”！毕竟现在的模型碰一块儿只会一团和气地互相吹捧：“你说得太有道理了！咱们就照你说的办！”（哄堂大笑）</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="anish"><div class="label"><span class="badge" title="阿尼什·阿查里亚（Anish Acharya，a16z 普通合伙人）">阿尼什</span></div><div class="content">
+<p><span class="t">33:48</span>没错，我们需要的是“建设性分歧（Productive disagreement）”！这话题我能聊上两个小时，改天咱们一定得单约一顿晚饭深聊。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="logan"><div class="label"><span class="badge" title="洛根·基尔帕特里克（Logan Kilpatrick）">洛根</span></div><div class="content">
+<p><span class="t">33:55</span>必须约！顺便问问你们投资人：目前市面上有没有哪家创业公司在智能体蜂群实战落地上推得特别深、让你们眼前一亮的？我自己在外面还没看到特别典型的案例。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="alex"><div class="label"><span class="badge" title="亚历克斯·伊默曼（Alex Immerman，a16z 合伙人）">亚历克斯</span></div><div class="content">
+<p><span class="t">34:01</span>还真有几家！其中思考最老辣深邃的是我们的朋友亚历杭德罗（Alejandro），他之前在墨西哥二手车独角兽 Kavak，后来出来创业拿了我们的投资。卖二手车听起来一点都不玄乎、不是什么脱离尘世的太空黑科技，但他们在实战中部署的架构极其惊艳：他们为每一位购车客户分配一个专属智能体负责跟进卖车——卖车周期很长，沿途充满了各种虚假的奖励信号（False reward signals）。亚历杭德罗做了大量精妙的博弈实验：让采取不同策略的智能体相互竞争、强迫多个智能体在同一个客户账户上协作，或者在表现不佳时把某个智能体从客户名下撤换下来，深度挖掘多智能体之间的张力与制衡。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s07">
+<div class="body-sec-head"><h3>智能体导购博弈与 Alphabet 的全栈变现：从裸金属 TPU 到结果交付卖智能</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-1 host" data-spk="anish"><div class="label"><span class="badge" title="阿尼什·阿查里亚（Anish Acharya，a16z 普通合伙人）">阿尼什</span></div><div class="content">
+<p><span class="t">34:40</span>这其实也呼应了刚才聊的通用与专用之争——不同智能体各自拥有截然不同的权限、私有信息与优化目标。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="alex"><div class="label"><span class="badge" title="亚历克斯·伊默曼（Alex Immerman，a16z 合伙人）">亚历克斯</span></div><div class="content">
+<p><span class="t">34:51</span>顺着卖车这个例子往智能体商业（Commerce）深想一步：无论是卖车行还是任何电商卖家，商家应不应该被允许去游说影响我的私人买方智能体的购买决策？甚至付费推广？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="logan"><div class="label"><span class="badge" title="洛根·基尔帕特里克（Logan Kilpatrick）">洛根</span></div><div class="content">
+<p><span class="t">35:00</span>站在用户立场上，我肯定希望我的买方智能体在充分了解我个人目标与偏好的前提下，替我做出最明智的购买决策。为此，商家网站和卖方智能体当然应该向我的智能体充分提供产品信息，买卖双方智能体之间的信息交换、讨价还价与博弈沟通是必不可少的。但与此同时，这里面肯定会滋生各种恶意诱导或欺诈猫腻，所以在今天的智能体交互中必须贯彻“信任但核实（Trust but verify）”的原则。说来也有趣——不是故意拿汽车经销商开涮——现实人类世界里买东西去店里谈价时，销售人员不也经常稍微美化润色一下事实、想占你一点小便宜吗？人类社会在这套博弈规则下也运转得好好的，未来看智能体世界的边界划在哪里会很有意思。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="alex"><div class="label"><span class="badge" title="亚历克斯·伊默曼（Alex Immerman，a16z 合伙人）">亚历克斯</span></div><div class="content">
+<p><span class="t">35:58</span>哈哈，这正是买特斯拉（Tesla）鲜为人讨论的一大独特爽点：走进店里完全不用跟销售斗智斗勇讨价还价，点几下按钮价格透明一口价！我完全同意现阶段智能体商业里“赢得用户信任”压倒一切；同时大家又希望个人智能体能作为免费基础服务普惠大众，那背后终归得有商业模式造血——可能是导购联盟分佣（Affiliate），也可能是交易抽成（Take rate）。如果两家商品服务真的完全等价，后台谁给返佣我大概无所谓；虽然私心讲，我肯定更希望那笔补贴直接返给我自己而不是被平台赚走（笑）。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="logan"><div class="label"><span class="badge" title="洛根·基尔帕特里克（Logan Kilpatrick）">洛根</span></div><div class="content">
+<p><span class="t">36:40</span>电商购物这块我特别期待，不过刚刚过去的这个圣诞假日购物季倒是给我提了个醒：智能体导购目前还没迎来真正的“顿悟时刻”。今年我给家人朋友挑圣诞礼物时，追着智能体问了半天：“嘿，你明明掌握了这么多关于我的背景上下文，快帮我挑几样超酷的礼物！”结果并没推出来什么真正让人惊艳的东西。我很期待明年的圣诞购物季会进化成什么样——</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="anish"><div class="label"><span class="badge" title="阿尼什·阿查里亚（Anish Acharya，a16z 普通合伙人）">阿尼什</span></div><div class="content">
+<p><span class="t">37:07</span>老兄，我给你设计一个堪称完美的终极评测方案（Eval）：今年圣诞节你直接下令让你的智能体全权替你本人买一份圣诞礼物！寄到家里后请别人直接包上包装纸塞到圣诞树底下，等圣诞节早上你亲手拆开，看看你到底会有多惊喜！（众笑）</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="logan"><div class="label"><span class="badge" title="洛根·基尔帕特里克（Logan Kilpatrick）">洛根</span></div><div class="content">
+<p><span class="t">37:18</span>哈哈，比起盲拆圣诞礼物，我还是选刚才那个“一觉醒来替我办好房贷再融资”吧，礼物这个可别乱来！（众笑）</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="alex"><div class="label"><span class="badge" title="亚历克斯·伊默曼（Alex Immerman，a16z 合伙人）">亚历克斯</span></div><div class="content">
+<p><span class="t">37:28</span>结合以上所有趋势——虽然我知道商业变现不是你们二位的直接分管职责——长期来看，你们觉得母公司 Alphabet 的整体商业模式会发生怎样的演进？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="logan"><div class="label"><span class="badge" title="洛根·基尔帕特里克（Logan Kilpatrick）">洛根</span></div><div class="content">
+<p><span class="t">37:33</span>我认为“出售智能（Selling intelligence）”将越来越成为我们最核心的主业，而且会覆盖从底层到顶层的完整光谱：最底层是通过不断放量的 TPU 业务出售“裸金属算力级智能”；中间层是通过开发者 API 出售“Token 级智能”；最顶层则是把智能深度注入谷歌全线产品，直接向客户交付“结果级智能（Selling outcomes）”。之所以谷歌在这场转型中身位极佳，很大程度上要归功于桑达尔（Sundar Pichai）著名的“全栈式 AI 战略（Full-stack approach）”——我们不是只卖某一种单一形态的智能，而是拥有全谱系的交付能力。</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="melvin"><div class="label"><span class="badge" title="梅尔文·约翰逊（Melvin Johnson）">梅尔文</span></div><div class="content">
+<p><span class="t">38:10</span>而且这与谷歌创立以来的核心使命一脉相承：谷歌的使命是“整合全球信息，使人人皆可访问并从中受益”，这一使命极具延展性——因为放到今天，“信息”本身就已经升维成了“智能”。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="anish"><div class="label"><span class="badge" title="阿尼什·阿查里亚（Anish Acharya，a16z 普通合伙人）">阿尼什</span></div><div class="content">
+<p><span class="t">38:29</span>谷歌穿越一轮又一轮技术与产品周期的持久生命力确实令人钦佩——几乎在每一个时代周期里谷歌都是头号玩家，今天也依然如此。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="logan"><div class="label"><span class="badge" title="洛根·基尔帕特里克（Logan Kilpatrick）">洛根</span></div><div class="content">
+<p><span class="t">38:38</span>前沿赛场总是潮起潮落，外界有时会一时健忘，低估了谷歌雄厚的业务底盘与顶尖人才把大事干成的爆发力；但反过来讲，身处前线也让人时刻保持谦卑——因为我们的竞争对手同样汇聚了全世界最聪明的一批人，在每一个维度上都拼得刺刀见红，丝毫不敢松懈。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s08">
+<div class="body-sec-head"><h3>AI 赋能科学发现与罕见病奇迹：公民科学愿景、攻克首例癌症赌局与 N=1 救命药</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="alex"><div class="label"><span class="badge" title="亚历克斯·伊默曼（Alex Immerman，a16z 合伙人）">亚历克斯</span></div><div class="content">
+<p><span class="t">39:02</span>在核心主业之外，Alphabet 历来以敢于押注宏大前沿探索（Big bets）著称——比如自动驾驶 Waymo、AI 制药 Isomorphic Labs、无人机配送 Wing、生命科学 Verily，其中很大一部分都与基础科学紧密相连。眼下其他前沿实验室也纷纷发力数学发现与科学研究，这一方向对你们通用大模型的构建有多重要？</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="melvin"><div class="label"><span class="badge" title="梅尔文·约翰逊（Melvin Johnson）">梅尔文</span></div><div class="content">
+<p><span class="t">39:26</span>对我们极其重要，而且我们正在充分借力 Google DeepMind 深厚的科学底蕴。大家都知道 DeepMind 拥有一支实力超群的科学团队，打造出了 AlphaFold（蛋白质结构预测）和 AlphaGenome 等里程碑成果。眼下我们正以前所未有的紧密程度与科学团队深度对接，探索如何把那些专业科学智能反哺融合回通用前沿大模型中，我对这种强强联合即将催生的突破感到无比兴奋。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="logan"><div class="label"><span class="badge" title="洛根·基尔帕特里克（Logan Kilpatrick）">洛根</span></div><div class="content">
+<p><span class="t">40:02</span>这里面其实还有一点企业叙事风格的差异：像戴密斯（Demis Hassabis）、杰夫（Jeff Dean）以及我们科学线的许多领军人物，都是学术界和硬核科研出身，治学态度极度严谨克制。他们不太习惯在八字没一撇时对外界讲那种天花乱坠的科幻营销故事——但这绝不代表底层没在干惊天动地的活儿，他们正默默把科学发现的巨石往山顶推。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="alex"><div class="label"><span class="badge" title="亚历克斯·伊默曼（Alex Immerman，a16z 合伙人）">亚历克斯</span></div><div class="content">
+<p><span class="t">40:38</span>我们完全理解，我们也是戴密斯和 Isomorphic Labs 的坚定信仰者！科学领域里还有一个我知道阿尼什特别兴奋的方向，就是“公民科学（Citizen Science）”——除了顶尖实验室里的深水区科研，普通大众也能借助这些前沿模型从日常查资料跨越到真正的科学发现。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="logan"><div class="label"><span class="badge" title="洛根·基尔帕特里克（Logan Kilpatrick）">洛根</span></div><div class="content">
+<p><span class="t">41:03</span>没错，这正是我心心念念的愿景！去年谷歌 I/O 大会期间，我和负责科学产品线的负责人坐下来畅想：“2027 年和 2028 年的 Google I/O 大会应该长什么样？”我心中的理想图景是：到了 2027 年（甚至更快），我们在舞台上揭晓由 AI 驱动实现的重大科学新发现——2027 年的突破大概率还出自谷歌自身或我们合作的顶尖学术实验室；而到了 2028 年，真正激动人心的魔法时刻将会是：在某个学术资源匮乏、并非科研重镇的国家里，一名手头没有任何昂贵实验资源的普通大学本科生，借助我们的 AI 模型做出了重大科学突破！我们终将抵达那一刻，只是时间早晚的问题——事实上如果我们做不到这一点，对整个世界都将是一种遗憾，所以我们必须全力朝这个方向推进。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="anish"><div class="label"><span class="badge" title="阿尼什·阿查里亚（Anish Acharya，a16z 普通合伙人）">阿尼什</span></div><div class="content">
+<p><span class="t">42:04</span>太棒了！别忘了历史上的本杰明·富兰克林（Benjamin Franklin）和达尔文（Charles Darwin）当年本质上也都是“公民科学家”，这一脉传统源远流长。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="alex"><div class="label"><span class="badge" title="亚历克斯·伊默曼（Alex Immerman，a16z 合伙人）">亚历克斯</span></div><div class="content">
+<p><span class="t">42:09</span>顺着这个话题来个快问快答赌局：你们预测人类历史上第一种被 AI 攻克治愈的癌症会在什么时候出现？还要五年？还是一年？</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="melvin"><div class="label"><span class="badge" title="梅尔文·约翰逊（Melvin Johnson）">梅尔文</span></div><div class="content">
+<p><span class="t">42:19</span>2027 年！我极度乐观，甚至已经在团队内部立下字据了（笑）。虽然我对肿瘤医学一窍不通，但我对此怀有绝对的信念！</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="anish"><div class="label"><span class="badge" title="阿尼什·阿查里亚（Anish Acharya，a16z 普通合伙人）">阿尼什</span></div><div class="content">
+<p><span class="t">42:29</span>哈哈，你们听说过旧金山最近冒出来的那帮人吗？他们居然又重新开始抽烟了，理由是坚信等自己得癌症前 AGI 早就把癌症彻底攻克了——简直是信仰 AGI 的终极行为艺术！（哄堂大笑）</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="logan"><div class="label"><span class="badge" title="洛根·基尔帕特里克（Logan Kilpatrick）">洛根</span></div><div class="content">
+<p><span class="t">42:40</span>我押三年之内！说出来不怕你们笑话，我还真拿这个问题当面问过 Isomorphic Labs 的科学家团队：“既然你们知道未来人类能活到 150 岁，你们现在是不是天天晚上喝酒狂欢？今天的生活方式有没有因此彻底放飞？”（笑）不过认真讲一句容易被大家忽视的常识：就算最乐观情况下，未来我们真能靠 AI 事后逆转治愈许多原本致命的重病，但如果你天天抽烟酗酒，身体承受的折损依然是有代价的——也许命保住了，可生活质量（Quality of life）照样大打折扣，所以大家还是得好好爱惜身体。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="anish"><div class="label"><span class="badge" title="阿尼什·阿查里亚（Anish Acharya，a16z 普通合伙人）">阿尼什</span></div><div class="content">
+<p><span class="t">43:24</span>哈哈，我太太就在这周刚跟我说了一句名言：“咱们俩只要平平安安熬过接下来这两年、别在街上被公交车撞了就行！”</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="melvin"><div class="label"><span class="badge" title="梅尔文·约翰逊（Melvin Johnson）">梅尔文</span></div><div class="content">
+<p><span class="t">43:31</span>这话太精辟了！而且说到刚才的公民科学与医疗，有一项正在发生的突破其实被外界严重低估了：如今的前沿大模型在识别极度罕见的个体化遗传疾病（比如发病率三十万分之一甚至百万分之一的罕见病）上正变得异常强大！过去这类患者求医无门，只能在不同医院和专科权威之间无休止地奔波辗转。我们有位朋友创办了一家叫 Camel Labs 的初创公司，一直在测试我们的早期模型。他们无比振奋地发现，最新模型不仅能一眼揪出新生儿身上罕见的基因突变病因，甚至能直接从“确诊病因”一路打通到给出针对该突变的“精准点修复方案（Point fix）”！想想看这意味着什么：一个带着罕见突变降生的孩子，立刻就能查明病因交给医生，当医生说“这孩子需要一款 N=1（仅为他一人定制）的专属药物”时，转头就能用模型设计出靶向方案把闭环合上，把过去注定无法存活的百万分之一罕见病患者救回来！</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="anish"><div class="label"><span class="badge" title="阿尼什·阿查里亚（Anish Acharya，a16z 普通合伙人）">阿尼什</span></div><div class="content">
+<p><span class="t">44:53</span>太震撼了。想想咱们节目一开场还在反思整个 AI 圈子在公众叙事上有时自毁形象——像罕见病救命闭环这样的真实故事，才是我们真正该大声讲给全世界听的！</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="logan"><div class="label"><span class="badge" title="洛根·基尔帕特里克（Logan Kilpatrick）">洛根</span></div><div class="content">
+<p><span class="t">45:02</span>我举双手赞成。过去讲这类故事的阻力在于模型还没到那个火候，听众得靠想象力脑补；而到了 2027 年，实打实的治愈案例已经摆在眼前，我们一定要把这些故事放大传播出去。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="alex"><div class="label"><span class="badge" title="亚历克斯·伊默曼（Alex Immerman，a16z 合伙人）">亚历克斯</span></div><div class="content">
+<p><span class="t">45:16</span>没错，我记得就在那项罕见病诊断基准测试上，六个月前模型的准确率还只有个位数百分比，现在直接飙升到了 80% 左右！这种进化速度实在太疯狂了。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s09">
+<div class="body-sec-head"><h3>Lyria 音乐模型与生成式媒体：做艺术家的“乐器”、游戏创作文艺复兴与新年愿景</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-1 host" data-spk="anish"><div class="label"><span class="badge" title="阿尼什·阿查里亚（Anish Acharya，a16z 普通合伙人）">阿尼什</span></div><div class="content">
+<p><span class="t">45:29</span>洛根，最后快速聊聊你们的音乐模型 Lyria 吧！让我印象特别深刻的一点是，你们官方把它定义为一款用于“协作（Collaboration）”而非单纯“生成（Generation）”的模型——这是刻意为之的定位吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="logan"><div class="label"><span class="badge" title="洛根·基尔帕特里克（Logan Kilpatrick）">洛根</span></div><div class="content">
+<p><span class="t">45:42</span>完完全全是刻意为之！就在本周早些时候（日子过得真快），我们刚发布了最新一代音乐模型 Lyria。我可以用我们的图像模型 Nano Banana 来做个直观类比：回想 Nano Banana 最早的初代版本，基本就是输入一句文本提示词、盲盒式生成一张图，几乎没有任何精细控制力——想改个细节得等整张图重新生成，还经常漏掉你的要求。早期的音乐模型也是一模一样的路数：一个不懂音乐的普通人随口输入“帮我写首节日主题的歌”，它吐出一首歌，听着还行、勉强有点用，但仅此而已。而如今我们观察到整个生成式媒体（Gen Media）模型演进的大趋势，是它们正在蜕变为“被智能体系统所调用的专业底层工具”！想象一下：现在一位音乐唱作人打开 Neon 智能体协同创作，你录一段自己的人声清唱喂给它，它调用 Lyria 顺着你的声线延展编曲，同时在后台自动调度 Nano Banana 帮你设计专辑封面、给出几套排版方案供你微调。成功的形态绝不是“一键盲盒式包办所有音乐（One-shotting all of music）”——除了少数人想一键炮制口水歌之外，真正的艺术创作过程根本不是那样运作的。我们要把音乐、图像乃至接下来的视频模型，打造成深度嵌入艺术家真实工作流的协作基础设施。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="anish"><div class="label"><span class="badge" title="阿尼什·阿查里亚（Anish Acharya，a16z 普通合伙人）">阿尼什</span></div><div class="content">
+<p><span class="t">47:30</span>我太爱这个愿景了——你本质上是把模型描绘成了一件“乐器（Instrument）”，而不是去顶替“音乐家”本人，这让人对未来充满希望得多！</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="logan"><div class="label"><span class="badge" title="洛根·基尔帕特里克（Logan Kilpatrick）">洛根</span></div><div class="content">
+<p><span class="t">47:40</span>说到了心坎上！我们内部研发 Lyria 的团队成员本身就全都是真正的音乐人（我之前还专门跟他们录过一期播客），不像我只是个听歌的门外汉；他们自己写歌填词时，真的就是把 Lyria 当作一件趁手的新乐器在演奏和打磨。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="alex"><div class="label"><span class="badge" title="亚历克斯·伊默曼（Alex Immerman，a16z 合伙人）">亚历克斯</span></div><div class="content">
+<p><span class="t">47:57</span>展望市面上的音乐模型生态，你觉得它们未来主要是像你刚描述的那样在通用智能体里被后台调用，还是会出现专门面向音乐创作的垂直独立应用？我个人挺看好专门的音乐创作 App。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="logan"><div class="label"><span class="badge" title="洛根·基尔帕特里克（Logan Kilpatrick）">洛根</span></div><div class="content">
+<p><span class="t">48:17</span>百分之百是两者并存！这正是“大众消费者 vs 职业创作者”分层的绝佳范例：对于我这种非音乐人，将来直接给我的个人智能体发条语音、哼上几句旋律和歌词，它就能帮我变成一首完整的歌，这就足够让我开心了；而那些以艺术和音乐创作为生的专业人士，则一定会走向功能深度的专业垂直创作工具。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="alex"><div class="label"><span class="badge" title="亚历克斯·伊默曼（Alex Immerman，a16z 合伙人）">亚历克斯</span></div><div class="content">
+<p><span class="t">48:47</span>另一个有趣的悬念是“创作模式”与“收听模式”未来会不会合流——迄今为止它们主要是创作工具，但往后看完全有可能一步步蚕食 Spotify 和 Apple Music 所在的音乐消费领地。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="logan"><div class="label"><span class="badge" title="洛根·基尔帕特里克（Logan Kilpatrick）">洛根</span></div><div class="content">
+<p><span class="t">49:02</span>这确实值得期待！说实话目前整个内容消费分发端（比如应用商店和购物入口）几乎还没发生什么实质变革，这倒很适合你们 a16z 消费投资团队去挖掘颠覆机会。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="anish"><div class="label"><span class="badge" title="阿尼什·阿查里亚（Anish Acharya，a16z 普通合伙人）">阿尼什</span></div><div class="content">
+<p><span class="t">49:18</span>换个角度看，“创作过程本身就已经变成了一种消费娱乐（Creation is itself consumptive）”！就像成年人玩涂色绘本一样，你随手做首歌并不是为了传世名作，纯粹是为了消遣放松、享受参与的乐趣——在这一轮 AI 产品周期里，创作即娱乐。游戏领域也是一模一样的道理：现在“亲手做一款游戏”本身带来的快乐就占了游戏乐趣的一大截！</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="melvin"><div class="label"><span class="badge" title="梅尔文·约翰逊（Melvin Johnson）">梅尔文</span></div><div class="content">
+<p><span class="t">49:43</span>完全正确！而且在“做游戏”这个场景里，刚才聊的所有生成式媒体工具全都派上了大用场：过关时需要一段专属背景音乐，用 Lyria 生成；需要关卡美术贴图，调用 Nano Banana 生成资产。因为你要拼装的是一个宏大的复合作品，把各个模型当作模块化工具调度简直天衣无缝。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="logan"><div class="label"><span class="badge" title="洛根·基尔帕特里克（Logan Kilpatrick）">洛根</span></div><div class="content">
+<p><span class="t">50:04</span>事实上，游戏开发恰恰是我们目前后台看到调用量最火爆的场景之一！我们为 Gemini API 推出了命令行工具（CLI），因为谷歌拥有完整的全栈生成式媒体矩阵，大批游戏开发者在写代码的同时，直接通过 Gemini API CLI 一站式拉取 Omni、Nano Banana 美术素材、Lyria 游戏配乐，甚至调用语音合成（TTS）模型为游戏里不同 NPC 角色配音，乃至构建实时互动体验。我们仿佛正站在“游戏娱乐文艺复兴”的门槛上——虽然眼下提示词交互还是稍微费劲了点，等把这层摩擦力再抹平一些，爆发力会更惊人。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="alex"><div class="label"><span class="badge" title="亚历克斯·伊默曼（Alex Immerman，a16z 合伙人）">亚历克斯</span></div><div class="content">
+<p><span class="t">50:48</span>咱们这期节目是从“Gemini 的批评者”开场的，最后就用你们的“新年愿望清单”收尾吧！展望接下来这一年，你们最希望 Gemini 为世界带来什么今天还做不到的突破？</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="melvin"><div class="label"><span class="badge" title="梅尔文·约翰逊（Melvin Johnson）">梅尔文</span></div><div class="content">
+<p><span class="t">50:56</span>当然是更聪明、更快、更便宜！（笑）如果要说今天还做不到、而我最期盼它解锁的领域，我真心希望能让 AI 真正帮到人类的“医疗健康”。打造出让人类敢于托付自身健康的模型至关重要——在医疗等高敏感领域建立起深厚的人类信任，其门槛可比写代码高太多了，而我认为那正是 AI 最伟大的终极应用。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="logan"><div class="label"><span class="badge" title="洛根·基尔帕特里克（Logan Kilpatrick）">洛根</span></div><div class="content">
+<p><span class="t">51:28</span>我的愿望更宏观一些：具体到谷歌而言，我希望我们能在相当长的一段持久周期里，稳稳扎根在技术的最前沿（Stay on the frontier durably）！过去一段时间我们经历过在“领跑前沿”与“奋力追赶（Playing catch-up）”之间的起伏摇摆；而当你身处领跑者的从容强势地位时，你所做的研发探索与被迫追赶时在性质上是截然不同的。我无比期待看到我们的团队在稳居前沿的底气之上放手去干，届时大家一定会看到谷歌端出比追赶期酷炫得多、也更具原创想象力的作品！只要我们持续交付更好、更快、更便宜的模型，这个舞台就将无限宽广。</p>
+</div></div>
+</section>
+</main><footer class="note">字幕整理稿 · 仅供阅读参考</footer>
+</div>
+<button id="top" type="button" title="回到顶部">↑</button>
+<script id="data" type="application/json">{"channel":"a16z","title":"揭秘谷歌 AI 极速反击：28 天连发两代大模型、Neon 文风突破、智能体蜂群与罕见病个性化药物闭环｜Melvin Johnson & Logan Kilpatrick","url":"https://www.youtube.com/watch?v=6XL5RtYNyTc","videoId":"6XL5RtYNyTc","published_at":"2026-12-22","duration":3155,"caption_source":"yt-dlp 自动生成英文字幕（en-orig）。中文为全文通顺改写。","guests":["梅尔文·约翰逊（Melvin Johnson，Google DeepMind Gemini 后训练副总裁）","洛根·基尔帕特里克（Logan Kilpatrick，Google DeepMind Gemini API 与开发者产品负责人）"],"speakers":[{"id":"alex","name":"亚历克斯·伊默曼（Alex Immerman，a16z 合伙人）","role":"host","short":"亚历克斯"},{"id":"anish","name":"阿尼什·阿查里亚（Anish Acharya，a16z 普通合伙人）","role":"host","short":"阿尼什"},{"id":"melvin","name":"梅尔文·约翰逊（Melvin Johnson）","role":"guest","short":"梅尔文"},{"id":"logan","name":"洛根·基尔帕特里克（Logan Kilpatrick）","role":"guest","short":"洛根"}],"intro":{"summary":"Google DeepMind 负责 Gemini 后训练的副总裁梅尔文·约翰逊（Melvin Johnson）与 Gemini API 负责人洛根·基尔帕特里克（Logan Kilpatrick）做客 a16z 播客，与合伙人阿尼什·阿查里亚（Anish Acharya）、亚历克斯·伊默曼（Alex Immerman）深度复盘了谷歌从“两百多天未发旗舰模型”到“28 天内连发 Neon 与 Astra 两代前沿模型”的组织蜕变。四人围绕如何将外部尖锐批评转化为后训练爬坡指标、十亿级国民应用渐进演进与初创公司颠覆窗口的共生关系、Gemini Neon 打破推理模型文风退化魔咒的内部全员测试飞轮、Antigravity“模型—框架协同开发”与第三方多模型优势、个人智能体如何避免把生活变成“第二份兼职”、对等协作智能体蜂群（Agent Swarms）的训练与协商机制、智能体商业导购与 Alphabet 全栈卖智能模式、罕见病 N=1 个性化救命药闭环，以及 Lyria 音乐模型作为创作者“乐器”而非替代品的理念展开了全方位探讨。","points":["从 200 天沉寂到 28 天双连发的研发闭环重构：预训练、后训练与强化学习（RL）团队打破各自为政实现深度协同；外部客户反馈落地周期从“排期几个月后”压缩到“下周新版本直接上线”，并把批评者的主观体感拆解为后训练可量化的爬坡标尺。","模型迭代神速与十亿级产品克制之间的创业金矿：十亿 Gmail 与搜索用户并不希望一夜之间推翻熟悉的工作流，大厂对互联网入口负有渐进演进的看护责任；这种组织与产品变化速率的天然上限，恰恰为初创公司彻底重构交互留出了黄金窗口。","Gemini Neon 的文风突破与“无孤岛平滑感”：依托谷歌内部全员（不仅是十万工程师，还包括法务、销售、市场等所有职能）高频内测飞轮，在“底层硬核能力 × 诚实行为特征 × 协作人格”三维矩阵上精准交汇，消除了竞品只在编程单一孤岛强、跨日常场景即割裂的锯齿感。","个人智能体的信任与克制哲学：新发布的 Gemini Agent 打通日历、Gmail 与聊天流，通过极低门槛的连续短信对话实时学习打扰边界；好智能体不应陷入“效率最大化”把个人生活变成回邮件的第二份兼职，而应靠高信任与高准确率在后台“替你把事办妥（如揪出遗忘的自动续费订阅）”，甚至劝你放下手机陪未婚妻吃顿晚饭。","专用智能体与对等蜂群（Agent Swarms）：为避免不同人设污染同一上下文，同一基座模型需套上不同风险偏好的专用外壳（如激进的社交策划 vs 审慎的理财顾问）；Antigravity 原生支持的蜂群并非传统主从架构，而是共享工作日志与任务锁的对等节点网络，未来还需训练智能体学会“建设性反对与谈判”而非盲目附和。","AI 科学发现、罕见病闭环与“乐器型”生成式媒体：依托 DeepMind 科学底蕴，前沿模型在识别百万分之一概率罕见基因突变并衔接设计 N=1 专属救命药的基准上半年内从个位数飙升至 80%；而在音乐模型 Lyria 与图像模型 Nano Banana 上，核心定位是供智能体调度、嵌入艺术家与游戏开发者（通过 Gemini API CLI）工作流的“专业乐器”，而非一键炮制快餐神曲。"],"verdict":"极高信息密度的一线访谈：罕见地同时从 Google DeepMind 后训练掌门人与开发者生态负责人的双重视角，揭开了前沿大模型打磨手感、智能体产品化取舍与未来两年商业及科学落地的真实思考。","audience":"大模型研发与后训练工程师、AI Agent 创业者与产品经理、科技投资人及关注谷歌 AI 生态战略的读者"},"sections":[{"id":"s01","title":"直面批评者与研发提速：从 200 天沉寂到 28 天连发两款前沿模型","summary":"开场片花速览核心议题后，亚历克斯切入谷歌近期从间隔 200 多天未发旗舰模型到 28 天内连续推出 Neon 与 Astra 的惊人提速。梅尔文坦言自己比起“谷歌王者归来”的短暂吹捧更爱看深度用户的批评视频，因为后训练的核心正是将用户“为什么喜欢或讨厌”的主观体感转化为可量化的爬坡指标；如今 Gemini 的预训练、后训练与强化学习团队高度耦合，配合快速发版能迅速修补毛刺。洛根补充道，内外双闭环已进化到“本周收到外部客户反馈，下周新版本即修复上线”。谈及为何谷歌坐拥顶级人才却在产品形态剧变上慢于创业公司，洛根指出谷歌对十亿级 Gmail 与搜索用户负有互联网入口看护责任，海量用户无法承受体验突变，而大厂渐进式演进与模型能力狂飙之间的张力恰恰是初创公司的核心红利。","start_sec":0},{"id":"s02","title":"Gemini Neon 的文风突破与三维人格矩阵：全员内测飞轮如何消除“能力孤岛”","summary":"针对推理模型兴起后业界普遍出现的“智商涨了、文笔却越来越生硬”，而 Gemini Neon 却在写作质感与协作乐趣上广受好评，梅尔文揭秘了两大推手：一是谷歌内部顶尖智能体编程高手的专属聊天群率先敏锐捕捉到了 Neon 的文风优势，同时团队针对“偏爱深度长文”与“偏爱一眼扫读要点”的冲突读者偏好建立了结构化规范框架；二是着力消除竞品常见的“只在软件工程一座孤岛上好用、换个场景就判若两人”的割裂感，确保跨编程、育儿与日常事务的平滑一致。洛根提出模型体验是“底层硬核实力 × 诚实透明行为 × 协作人格”的三维矩阵精准交汇——没有实力支撑的好人设只会变成“满嘴跑火车的忽悠大师”；此外全谷歌从十万工程师到法务、销售、市场几乎 100% 员工每天在内部 AGI 平台上实战反馈，构成了难以复制的内测飞轮。","start_sec":383},{"id":"s03","title":"第一方应用 vs 第三方生态：Antigravity 协同设计与用户数据保护边界","summary":"围绕谷歌既拥有 Workspace 全家桶和自研编程智能体 Antigravity、又向 Cursor 和 Cognition 等第三方提供 API 的竞合关系，洛根指出 Antigravity 的核心优势并非独占私有 API，而是各大实验室都在做的“模型与运行框架（Harness）深度协同开发”；而第三方应用公司的独特优势则是跨实验室博弈、在各家模型交替领跑时随时摘取全网最优模型。在 Workspace 生态上，谷歌通过公共 API、MCP 及新推出的 Workspace CLI 保持了近十五年来罕见的开放互操作性，第一方仅在云端一键挂载搜索与沙盒上更便捷。针对近期对第三方智能体高频读取 Gmail 设限收费的调整，洛根解释称在智能体瞬间即可抓空个人历史数据的时代，必须在赋予用户数据自由度与默认保护隐私安全之间守住平衡。","start_sec":679},{"id":"s04","title":"Gemini Agent 交互哲学：别把生活变成“第二份兼职”，终极信任是“替你做主”","summary":"探讨新发布的 Gemini Agent 时，梅尔文分享了自己每天早晨收到的主动简报体验：智能体在连续文本流中提醒通勤时间、翻出邮件里的访客二维码并预告下午孩子的学校活动，他只需像发短信一样随手回复偏好就能调教打扰阈值，连父母辈都能零门槛上手。洛根则一针见血地指出当前智能体的普遍隐忧——把个人生活异化成了“第二份兼职工作”（把以前本可忽略的私人邮件全翻出来催你回），强调真正的突破时刻应是智能体懂得劝你“今晚别管这些杂事，去陪未婚妻吃顿晚饭”。四人认为，未来的差异化在于“后台持久运行”与“克制主动打扰”，以及利用揪出遗忘的 96 美元年度自动续费订阅等瞬间迅速建立信任（有早期智能体产品三周内即获超三成用户交出信用卡）；阿尼什总结道，高度信任加绝对准确的产品终局是恰到好处的“自作主张（Presumptuousness）”——无需事事请示，直接替你办妥。","start_sec":961},{"id":"s05","title":"专用个人智能体还是全能唯一入口？上下文隔离、风险分层与原生触点","summary":"面对“未来是一个全能智能体统领一切，还是百花齐放的专用智能体”之问，梅尔文笑言每次预测专用化三个月后就会被模型能力狂飙打脸；但阿尼什指出核心往往不是能力差距而是风险偏好差异——社交安排希望智能体大胆替我做主，财务规划则要求极度审慎。梅尔文与洛根深表认同：底层可以是同一个通用大模型，但上层必须拆分独立的外壳与上下文以免多个人设互相污染（例如洛根内部就分别运行着 API、UI、增长等多个专用智能体），由顶层编排器在“效率最大化”与“生活体验最大化”间切换，这也为解决垂直领域最后一公里难题的创业公司留出了空间。同时，鉴于全美目前仅约 6% 家庭付费订阅 AI，走进短信、邮件等大众早已习惯的原生交互形态将是普及的关键催化剂。","start_sec":1398},{"id":"s06","title":"智能体蜂群（Agent Swarms）：对等协作锁机制、成本质量延迟旋钮与建设性争论","summary":"除了单模型智商与思考时长，智能体团队/蜂群（Agent Swarms）正成为第三大扩展维度。梅尔文解析了 Antigravity 原生蜂群的底层机制：它并非一个主控加一群苦力的传统主从架构，而是拥有对等地位的节点网络，通过共享工作日志拆解任务、获取互斥锁避免重复劳动，后训练团队则专门在模型中注入委派与跨节点通信能力。洛根探讨了蜂群何时内化进模型虚拟机后台、何时留在外部编排，梅尔文将其归纳为“成本、质量、延迟”三元调节旋钮（不计成本求极致质量可调度十万节点长程蜂群，追求低延迟则并行分发子智能体快速汇总），并坦言由于长程蜂群（如协作开发一整款游戏）极难构建三小时内跑完的快速验证器，目前训练迭代闭环相对较慢。阿尼什提出应将蜂群视为分布式经济体而非温顺团队，梅尔文赞同亟需教会智能体谈判与“建设性反对”，改掉如今动辄回答“你说得完全正确”的讨好毛病；亚历克斯则分享了墨西哥二手车平台 Kavak 前高管让多智能体围绕长周期客户单竞争与协作的实战案例。","start_sec":1667},{"id":"s07","title":"智能体导购博弈与 Alphabet 的全栈变现：从裸金属 TPU 到结果交付卖智能","summary":"进入智能体商业（Agentic Commerce）话题，当商家试图游说甚至付费影响用户的买方智能体时，洛根主张“信任但核实”——既需要买卖双方智能体充分交换信息与议价，又要防范恶意诱导；亚历克斯借特斯拉免议价体验指出免费普及的智能体终需通过联盟分佣或抽成变现，但前提是赢得用户绝对信任。洛根坦言今年圣诞采购季尚未迎来智能体导购的“顿悟时刻”，阿尼什随即设计了一个绝妙评测：“让你的智能体全权替你买一份圣诞礼物并找人包好放圣诞树下，拆开看你惊不惊喜！”谈及商业模式演进，洛根与梅尔文阐述了桑达尔·皮查伊（Sundar Pichai）的全栈 AI 变现光谱：从底层的 TPU 裸金属算力，到中间层的 API Token，再到顶层融入全线产品交付智能结果，“整理全球信息”的谷歌使命正在自然升维为“全方位出售智能”。","start_sec":2092},{"id":"s08","title":"AI 赋能科学发现与罕见病奇迹：公民科学愿景、攻克首例癌症赌局与 N=1 救命药","summary":"除了核心业务，Alphabet 在 Waymo、Isomorphic Labs 及 DeepMind 科学部门（AlphaFold、AlphaGenome）积淀深厚，梅尔文透露目前基础模型团队正以前所未有的紧密度将专业科学智能反哺回通用旗舰模型。围绕阿尼什热衷的“公民科学（Citizen Science）”，洛根描绘了心中的路线图：2027 年谷歌 I/O 或将展示来自谷歌与顶尖学术实验室合作的重大 AI 科学发现；而真正的魔法时刻将在 2028 年——某个学术资源匮乏国家的普通本科生借助 AI 做出重大科学突破。被问及“AI 何时攻克首例癌症”时，梅尔文大胆押注 2027 年，洛根预测三年内（但也提醒即便未来能逆转致命疾病，抽烟酗酒仍会损害生活质量）。梅尔文重点分享了当下已被低估的医疗奇迹：初创伙伴 Camel Labs 测试显示，前沿模型在确诊百万分之一概率的罕见基因突变疾病、并直接衔接设计“N=1 单人专属药物”闭环上的基准准确率，已在短短半年内从个位数狂飙至 80%，正真实挽救过去辗转求医无门的患儿生命。","start_sec":2342},{"id":"s09","title":"Lyria 音乐模型与生成式媒体：做艺术家的“乐器”、游戏创作文艺复兴与新年愿景","summary":"谈及本周刚发布的最新音乐模型 Lyria 为何刻意定位为“协作模型”而非“一键生成模型”，洛根将其与图像模型 Nano Banana 的演进相类比：早期无控盲盒式的一键出图/一键写歌虽能图个新鲜，但根本不符合真实创作流程；真正的价值爆发在于让生成式媒体模型成为被主智能体（如 Neon）精准调度的“专业乐器”与底层工具——音乐人哼唱一段旋律或提供人声，由模型延展编曲并调度 Nano Banana 反复精修专辑封面排版，同时实现大众娱乐哼唱成曲与专业音乐人深度工具的分层。目前在独立游戏开发中已掀起热潮：开发者利用 Gemini API CLI 一站式调用 Nano Banana 美术资产、Lyria 配乐及角色语音 TTS，把“做游戏本身”变成了一种消费级乐趣。最后展望新一年愿景，梅尔文最期待模型在更便宜快速变聪明的同时赢得医疗健康等高门槛领域的深层人类信任；洛根则希望谷歌彻底告别“追赶者心态”，长期稳居前沿阵地，从容释放源源不断的原创创造力。","start_sec":2729}],"paragraphs":[{"start_sec":0,"type":"text","speaker_id":"logan","zh":"（开场片花）在如今这个智能体（Agent）一接上第三方服务就能瞬间抓空所有数据的世界里，我们既想赋予用户充分的灵活自由度，也必须默认保护好客户的数据安全。","section_id":"s01"},{"start_sec":10,"type":"text","speaker_id":"melvin","zh":"（开场片花）我们思考打磨模型的一大秘诀，是谷歌内部有 10 万名工程师每天都在使用这些模型，同时从主观体感和客观指标两个维度给我们源源不断的反馈。","section_id":"s01"},{"start_sec":19,"type":"text","speaker_id":"anish","zh":"（开场片花）你们觉得个人智能体领域未来会有垂直专用化的空间吗？还是最终会由一个全能通用智能体统领一切？","section_id":"s01"},{"start_sec":25,"type":"text","speaker_id":"melvin","zh":"（开场片花）每次我们讨论“专用化”的时候，往往三个月后就被现实打脸了！在这方面我们已经一再被证明看走了眼。","section_id":"s01"},{"start_sec":32,"type":"text","speaker_id":"logan","zh":"（开场片花）眼下我总觉得这些智能体反而是在把你的个人生活变成更多的工作负担。","section_id":"s01"},{"start_sec":37,"type":"text","speaker_id":"melvin","zh":"（开场片花）我认为我们应该大力投入教智能体如何与其他类型的智能体谈判博弈——毕竟现在它们动不动就只会顺着对方说：“你说得太对了！咱们就这么办吧！”（众笑）","section_id":"s01"},{"start_sec":46,"type":"text","speaker_id":"alex","zh":"（开场片花）你们预测人类历史上第一种被 AI 彻底治愈的癌症会在什么时候出现？","section_id":"s01"},{"start_sec":49,"type":"text","speaker_id":"melvin","zh":"（开场片花）2027 年！我非常乐观。","section_id":"s01"},{"start_sec":51,"type":"text","speaker_id":"alex","zh":"梅尔文，你最近提到过一个很有意思的对比：之前你们在两代前沿旗舰模型之间隔了整整 200 多天，而最近却在短短 28 天之内接连发了两款重磅模型（Gemini Neon 与 Astra）。在那段沉寂期里，你们观察了外界的不少批评声音并收集了大量反馈。很好奇在你看来，那些批评者有哪些地方说到了点子上？","section_id":"s01"},{"start_sec":72,"type":"text","speaker_id":"melvin","zh":"很多批评者其实是我们模型的深度真实用户，所以他们说得最准的地方，就是他们“为什么喜欢这个模型、为什么讨厌那个细节”的主观真实体感。而后训练（Post-training）乃至整个模型构建工作很大一部分要干的事，就是把这种微妙的主观体感，转化成我们内部可以持续攀登的量化爬坡目标（Hill-climbing target），从而造出更好的模型。因此对我来说，持续观察不同用户横截面的反馈非常有用——我会不断对照：他们抱怨或称赞的点，有没有反映在我们内部的评测指标里？他们的声音能不能代表广大开发者、程序员、知识工作者、律师或金融专家的普遍痛点？回顾过去从慢节奏发版切换到如今高频发版的历程，高频迭代最大的好处就在于“听见反馈、立刻迭代、迅速跟进”。每次发版我们心里都很踏实，因为知道很快就能发下一版把粗糙的毛刺打磨掉——比如大家喜欢 Neon 的某些特质，我们马上就能在后续版本里把那些维度推得更远。所以我其实特别爱看那些挑刺批评的视频，反而不太感冒那种“哇，谷歌王者归来了！”的吹捧——因为我太清楚那种光环转瞬即逝，过两天别家发个新模型，舆论马上又会把同样的赞美送给别人（笑）；唯独针对我们模型的具体批评是实打实属于我们的财富。","section_id":"s01"},{"start_sec":165,"type":"text","speaker_id":"alex","zh":"确实如此，紧接着推出的 Astra 模型表现也非常惊艳。如果把今天和两年前做个对比，除了发版速度与节奏肉眼可见地变快之外，你们团队内部、组织架构以及研发流程还发生了哪些深层变化？","section_id":"s01"},{"start_sec":182,"type":"text","speaker_id":"melvin","zh":"最大的变化在于：整个 Gemini 体系内部——横跨预训练（Pre-training）、后训练（Post-training）和强化学习（RL）——比以往任何时候都走得更近，整个迭代飞轮转得快多了。早些年各个环节的运作相对独立一些；但现在所有人都深刻认识到，唯有高度相互依赖、协同开发、共同构建（Co-building）才能赢下这场竞赛。如今这个大闭环上的每一个齿轮都在高速运转。","section_id":"s01"},{"start_sec":211,"type":"text","speaker_id":"logan","zh":"而且是“内循环”与“外循环”同步提速。除了内部协同，我们走出去直接倾听外部客户反馈的成熟度也上了一个台阶，甚至可以说解锁了一项一年前根本不具备的新能力：以前收到客户提的意见，我们的反应往往是“太好了，我们先记在小本子上，排进下一代大版本的规划里，大概几个月后能采取行动”；而现在，从我们收到外部客户的一条具体反馈，到把它修好塞进下一个版本里上线——而下一个版本Literally就在下个星期！这种极速响应让提意见的客户真切感受到了反馈闭环，体验天差地别。","section_id":"s01"},{"start_sec":257,"type":"text","speaker_id":"alex","zh":"在模型侧确实有目共睹。不过过去这段时间外界还有另一类常见批评：如果把视线拉回十年前，谷歌几乎垄断了全世界最顶尖的 AI 人才；但和一些新兴竞争对手相比，你们在把模型转化为颠覆性产品推向市场的速度上似乎偏慢。你们认为在产品维度上动作较慢的原因是什么？","section_id":"s01"},{"start_sec":282,"type":"text","speaker_id":"logan","zh":"老实说，这恰恰就是初创公司最核心的竞争优势所在，也是整个创业生态之所以如此美妙的原因！谷歌在太多层面上肩负着“互联网大门看护者（Stewardship responsibility）”的沉重责任。我真心认为，一夜之间激进地颠覆全人类与互联网交互的方式，并不符合我们广大用户和整个世界的最佳利益——这种演进必须是渐进式的。而在搜索以及所有其他成熟产品线渐进演变的过程中，就留出了巨大的创业黄金窗口：初创公司可以从零开始彻底重构每一款产品，而我们不能。你去问问 10 亿 Gmail 用户，没有几个人会跟你说：“我真希望你们明天把我的电子邮箱体验改得面目全非！”绝大多数真实用户的诉求其实是：“千万别乱改我用顺手的东西！我只希望它变得更好用，少让我看点垃圾邮件，让我更快抓到重点，但别逼我重新学一套交互逻辑。”所以这里存在着天然的张力：底层模型能力日新月异，但顶层国民级产品不能剧烈摇摆——就像杰夫·贝索斯（Jeff Bezos）当年在著名访谈里谈组织所能承受的变化速率一样，产品也有它固有的变化速率上限。当然，进入 AI 时代后改产品的成本大幅降低，谷歌搜索和 Gemini App 内部每天都在跑成千上万组小流量实验，摸索用户真正喜欢什么新体验；但十亿级用户调整行为习惯的惯性决定了它的节奏永远不可能像初创公司那样狂飙猛进，这在设计上本就是合理的分工。","section_id":"s01"},{"start_sec":383,"type":"text","speaker_id":"anish","zh":"很有意思的一点是，我们平时常聊“能力悬置（Capability Overhang）”，但我感觉 Gemini Neon 在文字写作质感（Prose）上的巨大飞跃会极快地普及开来，让海量普通用户一用就爱上。你们到底是怎么把 Neon 的文笔调教得这么出色的？毕竟当年 GPT-4.0 曾是 AI 文笔的一座高峰，结果后来推理模型（Reasoning models）一出来，整个行业的文字表达质感反而一路倒退，直到 Gemini Neon 实现了让人眼前一亮的突破。","section_id":"s02"},{"start_sec":410,"type":"text","speaker_id":"melvin","zh":"如果我说“我们发版前就百分之百预料到大家会这么爱它的文笔”，那我肯定是在撒谎（笑）。但我们确实在写作质量等维度上倾注了大量心血。其中一个关键抓手就是我刚提到的：谷歌内部有 10 万名工程师在日常使用这些模型，同时我们还有一个由谷歌内部最顶尖的一小群智能体编程高手（Agentic coders）组成的专属聊天群，他们第一时间试用所有内部早期模型快照。Neon 刚在内部跑出来时，群里好多人立刻敏锐地指出：“嘿，这版模型的文字表达质感太棒了！”不过话说回来，优化文风其实是个极其棘手的难题——前两天我跟手下一群分析师开会，连他们自己都在屋里吵得不可开交：一位女分析师说“新模型好太多了，因为我爱读书，我喜欢这种娓娓道来的深度长文”；另一位分析师马上反驳说“可它一眼扫过去抓不到重点啊！我不爱读长文，我想先快速扫读（Scan）结构”！可见文风天然带有强烈的主观审美差异，而我们希望能同时赋能这两类读者。目前我们的做法是把这些不同维度沉淀为一套更清晰的规范框架（Spec / Framework），在迭代中严格对标并持续打磨这套框架。","section_id":"s02"},{"start_sec":499,"type":"text","speaker_id":"anish","zh":"再往宽里看，我觉得 Neon 最讨喜的一点在于“跟它干活很愉快”——它很有协作精神，还带着一点点恰到好处的“自作主张（Presumptuous）”，既积极向前迈半步又不会越界讨嫌。当你们思考“纯智商以外的模型价值”时，最看重哪些特质？","section_id":"s02"},{"start_sec":518,"type":"text","speaker_id":"logan","zh":"这个问题我最近一直在深度思考——梅尔文你可以看看我脑海里的这个心智模型准不准：我觉得这就像一个由“底层硬核能力”、“行为特征”与“模型人格（Personality）”共同构成的三维坐标矩阵，真正的魔法在于让这三条线在完全正确的位置交汇！打个比方：如果你把 Neon 身上这套自信积极的人格和行为习惯原封不动搬过去，但底层的模型智商其实不够聪明、干不成事，那三条线就交汇错了地方——用户用起来的感受就会变成：“好家伙，你给我找来了一个全世界最会满嘴跑火车的忽悠大师（Bullshitter）！”（众笑）因为做一个好搭档的本质前提，是它真能撸起袖子把活儿干漂亮，同时不瞎编乱造、实话实说，还能简明扼要地向你解释清楚它的思考过程。Neon 恰好撞上了那个微妙的黄金交汇点，现在模型团队的核心课题就是如何把这种化学反应逆向工程出来，确保以后每一代都能稳稳命中这个靶心。","section_id":"s02"},{"start_sec":598,"type":"text","speaker_id":"melvin","zh":"还有一点是我们内部和外部用户都强烈感受到的优势：你会发现市面上有些模型虽然具备很强的能力，但它的强仅限于某座孤立的“小岛”上——比如在“软件工程岛”上表现神勇，可一旦你迈出这座岛去聊别的事，它的行为举止瞬间判若两人——","section_id":"s02"},{"start_sec":615,"type":"text","speaker_id":"anish","zh":"也就是那种割裂的锯齿感（Jagged nature）。","section_id":"s02"},{"start_sec":617,"type":"text","speaker_id":"melvin","zh":"没错！而 Neon 给人的体感是“丝滑连贯（Smooth）”的——无论是处理日常办公、帮孩子张罗事情、写代码还是打理生活琐事，它始终保持着同样流畅的水准和始终如一的温和人格。我们非常小心翼翼地守护这种整体感，因为后训练中只要你在某一个单一维度上用力过猛，瞬间就会拱出一座孤岛，把整体的和谐圆融感彻底破坏掉。","section_id":"s02"},{"start_sec":637,"type":"text","speaker_id":"logan","zh":"我再顺着梅尔文刚才说的“谷歌 10 万名工程师”补充一个重要细节——不是纠正，而是放大：参与内测的其实远不止谷歌的 10 万名工程师，而是谷歌内部的每一个职能部门！我敢说几乎 100% 的谷歌员工每天都在我们内部的通用人工智能工作台上试用和压测最新模型——法务团队的律师、一线的销售人员、市场营销团队全都在用，并从各自专业视角提交反馈，绝不只是程序员的自嗨。正是这种覆盖全职业光谱的真实内测反馈飞轮，构成了外界极难复制的独特壁垒。","section_id":"s02"},{"start_sec":679,"type":"text","speaker_id":"alex","zh":"作为科技巨头的另一大优势，是你们手里握有一整套国民级应用矩阵——Gmail、Google Docs、Sheets 等 Workspace 全家桶。很想听听你们怎么看待第一方应用与第三方 API 生态之间的竞合关系？举个具体的例子：洛根，你个人投资过 Cursor 和 Cognition（我们 a16z 也是这两家公司的合作伙伴），而谷歌自己又研发了编程智能体 Antigravity。相比通过公开 API 调用模型的第三方竞争对手，自家的 Antigravity 拥有哪些独特优势？第三方应用又有什么优势或劣势？","section_id":"s03"},{"start_sec":726,"type":"text","speaker_id":"logan","zh":"我认为核心差异并不在于什么特殊的私有 API 接口权限，而主要在于我们正在做“模型与运行框架的深度协同开发（Co-developing the model and harness）”——这既服务于谷歌内部对 Antigravity 的大规模使用，也服务于外部开发者。理想情况下，一个伟大的基础模型当然应该足够灵活，塞进任何第三方框架（Harness）里都能跑得很好；但一天只有 24 个小时，团队精力有限，做有意识的模型—框架联合调优是再自然不过的事，事实上所有前沿大模型实验室都在这么干。反过来看，那些不自己训练基础模型、非头部实验室出身的第三方应用创业公司，同样拥有一张极爽的王牌：你可以博采众家之长，随时调用全市场上每一家最顶尖的模型！要知道前沿模型的王座一直在交替起伏、各领风骚。既能像第一方这样垂直整合模型与框架转起飞轮，又能像第三方那样在群雄逐鹿中随时切换最强模型，我觉得这两类公司在当下的生态里都是极佳的生意，这种百花齐放是整个行业非常健康的标志。","section_id":"s03"},{"start_sec":790,"type":"text","speaker_id":"alex","zh":"那如果跳出编程领域，在与 Google Workspace 办公全家桶结合时，有没有哪些事情是 Gemini 能做好、而第三方模型很难企及的？","section_id":"s03"},{"start_sec":802,"type":"text","speaker_id":"logan","zh":"我们确实做了一些连接谷歌自有资产的第一方原生集成，但绝大多数并不是排他独占的，主要差异体现在“开箱即用的便捷度”上。第三方开发者通过公开 API 或 MCP 协议基本上也能实现所有这些功能——这也再次体现了谷歌体量庞大的特点：Google Workspace 本身就是服务全行业客户的独立大业务，它必须确保自己的接口对外部所有工具都顺畅可用，绝不可能只围着自家内部产品转。第一方的优势更多是省事，比如在 Google Cloud 里只需点一下开关，就能一键挂载谷歌搜索（Google Search）、谷歌图片搜索（Image Search）或云端安全沙盒，极大降低了配置门槛。","section_id":"s03"},{"start_sec":847,"type":"text","speaker_id":"alex","zh":"说到开放生态，本周大家注意到谷歌发布了一项新规：针对外部智能体访问 Gmail 等各类谷歌工具设定了调用上限，超出额度后需要开始付费。相比迄今为止极其开放的姿态，这是一个明显的转向，你们内部是怎么权衡这件事的？","section_id":"s03"},{"start_sec":865,"type":"text","speaker_id":"logan","zh":"团队试图拿捏的平衡点在于：海量的用户个人隐私数据都存放在谷歌账户里。本周早些时候我们刚上线了 Gemini Agent，我们从客户口中听到大家之所以对 Gemini Agent 充满期待，头号原因就是“他们放心把个人数据交给谷歌保管”，相信我们会妥善尽责地对待这些数据。归根结底数据属于用户自己，我们当然希望赋予用户充分的灵活性去自由支配；但在如今这个智能体时代，只要你随手授权连接某款来路不明的第三方服务，对方分分钟就能把你积攒多年的全部邮件历史和隐私数据一扫而空！所以我们必须在“赋能用户自由连接”与“默认保护用户安全”之间审慎划线。事实上不光是谷歌，接下来每一家沉淀了用户数据的平台型公司都会面临同样棘手的拷问：到底该对外部智能体开放到什么尺度，才不会让用户的毕生数据在不知情中裸奔？","section_id":"s03"},{"start_sec":930,"type":"text","speaker_id":"anish","zh":"这种张力确实耐人寻味。因为在这一轮 AI 产品周期里，整个科技界在文化上展现出了过去十五年都未曾有过的开放与互操作性——平心而论，得给谷歌点个赞，像你们推出的 Workspace CLI 命令行工具，放在五年前我绝对不敢想象大厂会主动做这种事！当然，部分原因也是如今 AI 具备了“非合作式强行集成（Hostile integration，如直接看屏幕模拟操作）”的能力，靠抬高迁移成本把用户锁死在围墙花园里越来越难了。我真心希望行业能把安全与开放两头都调校好，毕竟可互操作的软件对所有人都是福音。","section_id":"s03"},{"start_sec":961,"type":"text","speaker_id":"anish","zh":"既然提到了，咱们深入聊聊刚发布的 Gemini Agent 吧！我知道你们两位都深度参与其中——在你们看来，智能体在多大程度上代表了一套全新的 UI 交互系统与产品范式？未来我们会生活在一个“单一全能智能体”的世界，还是“多智能体并存”的世界？","section_id":"s04"},{"start_sec":977,"type":"text","speaker_id":"melvin","zh":"我本人是做模型研发出身的，之所以深度配合产品团队，是因为我特别希望把模型送进最契合它的产品容器里。而 Gemini Agent 这套交互界面是最让我兴奋的：一条连续不断的纯文本对话流，无比自然、丝滑、无缝，再加上恰到好处的“主动性（Proactivity）”。比如每天早上醒来，它会主动给我发条消息：“嘿，今天你要去安德森·霍洛维茨（Andreessen Horowitz / a16z）办公室，车程大约 25 分钟；对方已经在邮件里给你发了通行二维码，记得提前备好；另外下午 1 点你孩子学校有场活动。”","section_id":"s04"},{"start_sec":1014,"type":"text","speaker_id":"alex","zh":"哇，你还真仔细看了我们发的访客邮件！（笑）","section_id":"s04"},{"start_sec":1017,"type":"text","speaker_id":"melvin","zh":"哈哈，更妙的是，面对我的专属智能体，我只需要像回短信一样随手回一句偏好指令：“嘿，以后这类琐事别推送给我。”它真听得懂！它会实时更新对“什么事对我真正重要”的优先级判断。磨合一段时间后，它现在推送的颗粒度拿捏得极准——绝不会每来一封邮件就轰炸我，完全懂得什么时候才该打扰我。而且这种界面门槛极低，我觉得连我父母那一辈人我都能轻松教会他们用，因为长辈们早就习惯发短信了，直接跟它发消息就行；相反，如果非得让他们去点开一个专门的 App、再点“新建会话”，那点交互摩擦力就足以把他们劝退了。洛根你怎么看？","section_id":"s04"},{"start_sec":1068,"type":"text","speaker_id":"logan","zh":"市面上的同类产品我都用遍了，确实很棒，但正如昨天我和梅尔文私下聊到的，我认为拿捏“主动推送的分寸感”是天下最难的一件事——因为今天这个世界上的信息噪音已经太多了，而且噪音总量还在不断飙升，必须靠模型、智能体与产品三者精密共生加上用户持续调教才能找准打扰时机。更深一层讲，前阵子我在一场内部会议上听到有同事一针见血地吐槽：“现在好多这类智能体产品，特别容易把你的个人生活也异化成工作！”我觉得有条放之四海而皆准的真理：现代人平时工作已经够忙够累了，没人想下班后还要干更多活儿！可现在用上智能体之后，我感觉自己仿佛打起了“第二份兼职”——专门用来运营管理我的个人生活！（笑）","section_id":"s04"},{"start_sec":1121,"type":"text","speaker_id":"anish","zh":"哈哈，以前你心安理得直接无视掉的私人邮件，现在智能体天天追在屁股后面提醒你快回！","section_id":"s04"},{"start_sec":1127,"type":"text","speaker_id":"logan","zh":"对对对，太真实了！那种拧巴感就在于：从完美人生的角度讲，那些事我或许是该回复处理一下；可我手头已经有一万件事在忙了啊！这将是我们整个行业最需要攻克的产品哲学命题：这些工具怎样才能不把你的生活变成没完没了的待办事项，而是真正帮你腾出留白，去享受生活、享受娱乐和闲暇？什么时候我的智能体能主动对我说：“嘿，今晚这些破事儿你全都别理了，歇会儿，去陪你未婚妻吃顿晚饭吧！”那一刻我才会觉得真正成了！可现在的智能体全都是催命鬼：“快去回那封邮件！快去办那件事！”","section_id":"s04"},{"start_sec":1172,"type":"text","speaker_id":"anish","zh":"一味追求“生产力最大化（Productivity maxing）”。","section_id":"s04"},{"start_sec":1175,"type":"text","speaker_id":"logan","zh":"没错，全是生产力最大化，让人精疲力竭。","section_id":"s04"},{"start_sec":1180,"type":"text","speaker_id":"alex","zh":"这个洞察太有意思了，也是所有竞品智能体共同面临的考题。毕竟再过不久，随便哪家智能体都能帮我订机票；往后看真正的差异化节点，恰恰在于区分“持久性（Persistent）”与“主动性（Proactive）”——我们都希望智能体在后台不知疲倦地持久干活，但精准克制地选择在哪个节点主动浮出水面打扰用户，将成为决胜分水岭。再加上刚才聊到的 Google 全家桶生态打通优势。","section_id":"s04"},{"start_sec":1212,"type":"text","speaker_id":"melvin","zh":"确实如此。我最喜欢 Gemini Agent 的一点，就是它原生打通了我的 Google 日历、Gmail 和 Google Chat，终于有一个东西能把所有这些信息流融为一体了！这就是谷歌账号一键登录（Sign in with Google）跨所有界面带来的无缝体验。只要我们把它引导好，让你喜欢的 Neon 或其他模型化身为真正懂你的私人助理——比如牢牢记住“亚历克斯最讨厌因为这类小事被打扰，千万别推；但来自他伴侣的消息至关重要，必须第一时间呈报”——我觉得光靠纯文本流交互，我的智能体就已经进入这个佳境了。","section_id":"s04"},{"start_sec":1260,"type":"text","speaker_id":"logan","zh":"我认为最核心的支柱还是“信任（Trust）”。我试过市面上很多非谷歌系的智能体产品，当它们实打实帮我办成某件漂亮事的时候，我就会迎来那个“顿悟时刻（Aha moment）”，心里瞬间认可：“行，我放心把活儿交给这玩意儿去办！”更令人振奋的是，现在新产品带你抵达“顿悟时刻”所需的时间窗口正在急剧缩短——比如你刚装好智能体，它扫一眼你的账单邮件说：“等等，快看这个！”这就是为什么“帮我找出早就不用却还在扣费的订阅服务”是一个绝佳的破冰用例：用户一秒钟就能获得强烈惊喜——“天哪，我彻底忘了去年圣诞节随手注册过这个莫名其妙的服务，差点今年又要被白扣 96 美元！”展望 2027 年，大众一定会向他们真正信任的产品和真正信任的公司聚拢，而谷歌必须在“勇立技术前沿”与“守护用户极度敏感的数据访问控制权”之间稳稳守住这份信任。","section_id":"s04"},{"start_sec":1335,"type":"text","speaker_id":"alex","zh":"信任这一点太关键了。之前诺亚（Noah）分享过他们早期智能体产品的一个惊人数据：上线短短三周之内，竟然就有 30% 到 35% 的用户主动把自己的信用卡凭证交给了智能体！","section_id":"s04"},{"start_sec":1349,"type":"text","speaker_id":"anish","zh":"我本人就在本周早些时候刚刚跨过了这道心理鸿沟（交出了信用卡）！","section_id":"s04"},{"start_sec":1352,"type":"text","speaker_id":"alex","zh":"这真的太不可思议了！而与此同时，谷歌账户体系里往往本来就已经绑定好了用户的信用卡支付凭证，天然站在极强的起跑线上——尤其像梅尔文刚提到的父母长辈那一代人，显然会更放心地首选现有的成熟平台。","section_id":"s04"},{"start_sec":1368,"type":"text","speaker_id":"anish","zh":"从产品设计角度看，我认为最高级的信任最终应该外化为恰到好处的“自作主张（Presumptuousness）”——当然，前提是它的判断必须准确无误，也就是洛根说的能力线与人格线精准交汇。一旦它既敢于替你做主、又每次都办得滴水不漏，它甚至都不需要频繁“主动推送”请示你了，直接替你把事办妥就行！举个极端的思想实验：哪天早上你一睁眼，智能体给你发条消息说：“我已经替你办妥了房贷再融资（Refinanced your mortgage）。”今天听起来简直吓死人，但你想想看，要做到这一步需要建立起何等深厚的信任、授权机制与绝对准确率！","section_id":"s04"},{"start_sec":1398,"type":"text","speaker_id":"logan","zh":"干吧，赶紧替我办了！（众笑）","section_id":"s05"},{"start_sec":1401,"type":"text","speaker_id":"anish","zh":"那你们觉得在个人智能体领域，未来会留出“垂直专用化（Specialization）”的空间吗？还是最终会由一个全能通用智能体统领一切？","section_id":"s05"},{"start_sec":1410,"type":"text","speaker_id":"melvin","zh":"说实话，每次我们断定某个地方需要专用化，往往过了三个月就被现实打脸了！模型底层能力的进化速度实在太快，我们在这上面已经看走眼过太多次——","section_id":"s05"},{"start_sec":1418,"type":"text","speaker_id":"anish","zh":"等等，如果这压根不是底层能力够不够的问题呢？打个比方：对于帮我安排聚会的“社交策划智能体”，我希望它大胆自作主张；而对于打理资产的“财务规划智能体”，我却希望它极度审慎保守！","section_id":"s05"},{"start_sec":1428,"type":"text","speaker_id":"melvin","zh":"这一点我百分之百同意你！不过在架构上，它完全可以由同一个基座大模型在底层驱动，只是在外面套上不同的运行外壳（Harness）或权限约束。我自己就有完全一样的需求：处理个人生活和处理日常工作，我需要截然不同的主动打扰级别——事实上我现在就是拆成了两个独立的智能体在用，相信广大用户也会想要这种划分。","section_id":"s05"},{"start_sec":1446,"type":"text","speaker_id":"anish","zh":"没错，有些智能体你希望它“生产力最大化（Productivity-max）”，另一些智能体你则希望它“生活体验最大化（Experience-max）”！（笑）","section_id":"s05"},{"start_sec":1454,"type":"text","speaker_id":"logan","zh":"甚至你还需要一个顶层编排器（Orchestrator），帮你智能判断什么时候该切换进“拼效率模式”、什么时候该切回“享乐体验模式”。我们在谷歌内部工作流里其实就是这么干的：我自己手头就跑着一大堆高度专用的智能体——专门盯 API 的、专门盯 UI 的、专门盯用户增长的……因为从模型训练的底层机制来看，模型本来就不是按“同时扮演 17 种不同人格、兼顾十几摊杂事”的方式训练出来的，它们天生最擅长在同一时刻专注把一件事干透。所以哪怕基座模型本身很通用，它也没法在同一个会话里同时揉进所有冲突角色。","section_id":"s05"},{"start_sec":1495,"type":"text","speaker_id":"melvin","zh":"对，归根结底这是“上下文隔离”的问题——你绝不想把五花八门的角色人设混进同一个上下文里互相污染；把上下文干净地切分开，告诉它“在这个语境下按这套准则行事”，效果就会好得多。","section_id":"s05"},{"start_sec":1504,"type":"text","speaker_id":"logan","zh":"再延伸到外部商业市场，我认为市面上一定会涌现出大量垂直专用智能体产品。原因在于用户的信任感与重视程度因事而异：有些事用户觉得差不多就行，直接丢给通用智能体；但另一些事用户极度在乎，必须找一个专门针对该领域死磕到底、把最后一公里所有边角难题彻底啃透的深度垂直智能体。当然，垂直创业公司难免会感受到通用智能体能力不断上探带来的挤压张力，但无论在企业级还是特定消费场景，垂直深耕的机会绝对海量存在。","section_id":"s05"},{"start_sec":1544,"type":"text","speaker_id":"anish","zh":"希望到了 2027 年，我们还能看到真正的“智能体网络”与“智能体经济（Agent Economies）”搭建成型——也就是智能体之间彼此打交道所需的底层社会系统，比如声誉机制、信任背书、信用评级乃至产品评价体系。人类商业社会运转依赖的那套基础设施，智能体世界同样需要一套平行映射，而目前这一块还完全是空白。","section_id":"s05"},{"start_sec":1566,"type":"text","speaker_id":"logan","zh":"这个问题的另一个侧面，是智能体的“评测与可靠性基础设施”。就拿个人智能体来说，在模型层面上我们有跑分知道谁强谁弱，可一旦落到具体产品生态里，到底该调用某个领域微调模型还是通用旗舰模型？不仅是普通消费者摸不着头脑，就连负责任务分发的主智能体在决定“该把活儿派给哪个子智能体”时，眼下也缺乏透明可靠的评估依据，这一块非常有待探索。","section_id":"s05"},{"start_sec":1614,"type":"text","speaker_id":"alex","zh":"是啊，哪怕看最基础的渗透率数据：尽管各大平台加起来周活跃用户已经突破十亿，但目前全美国只有大约 6% 的家庭真正掏钱付费订阅 AI 服务！可见对绝大多数普通家庭而言，能不能用上最顶尖的前沿模型似乎还没变成刚需——","section_id":"s05"},{"start_sec":1630,"type":"text","speaker_id":"anish","zh":"又或者，只是因为我们还没有把它封装成真正对味的产品形态！这正是我极其看好短信、电子邮件等传统入口的原因——“到用户本来就在的地方去迎合用户”，让我像写信发短信一样直接跟智能体沟通。","section_id":"s05"},{"start_sec":1644,"type":"text","speaker_id":"logan","zh":"太赞同了！大众早就对短信和邮件驾轻就熟。就连我自己作为一个技术控，什么新潮 AI 产品都能轻松上手，日常还是会不由自主地退回到短信和邮件这些老形态里去——因为我不想为了用 AI 专门换一套交互方式，我的大部分工作和沟通本来就发生在那里。我由衷期盼这种零门槛的原生形态能成为核心催化剂，把另外 94% 还没进场的普通大众真正带进来。","section_id":"s05"},{"start_sec":1667,"type":"text","speaker_id":"alex","zh":"按我的理解，眼下放大模型产出效果主要有三条扩展路径：第一是提升单模型基础智商，第二是拉长模型的思考时间（Thinking time），第三就是组建“智能体团队”或“智能体蜂群（Agent Swarms）”——顺便提一句，今天早上我还看到伊拉德·吉尔（Elad Gil）发帖想把它改名叫“智能体家族（Agent Fams）”！（众笑）不管叫什么，我知道 Antigravity 已经把蜂群做成了原生特性。能聊聊这套蜂群机制是在模型内部还是外部实现的？你们在实战中观察到了哪些有意思的涌现特性？","section_id":"s06"},{"start_sec":1694,"type":"text","speaker_id":"melvin","zh":"当我们谈论多智能体系统（Multi-agent systems）时，“蜂群（Swarms）”其实是其中一种非常独特的实例化形态。它跟传统多智能体最大的区别在于：它不是“一个主控大脑（Master）带着一群听命干活的苦力节点（Workers）”的上下级结构，而是所有成员在某种程度上都是平起平坐的“对等节点（Peers）”！它们可以在底层自由组合成所需的协作结构，彼此之间进行高频的点对点通信；通常会共享一份公共工作日志（Common work log），各自往上面拆解写入待办任务、干完逐项打钩，还会对特定资源获取互斥锁（Locks）以防两个智能体重复干同一件活儿。从模型训练团队的视角出发，我们的职责是在训练阶段就把这些协作场景考虑进去并埋下种子——不能再像过去那样默认模型永远处于“单机单人模式”、所有推理 Token 全靠自己一个人花完，而是要教会它如何委派任务、如何在同侪智能体之间来回沟通对齐。把这些底层能力注入模型后，用户在推理阶段就能放手驱动蜂群，在超长时间跨度上攻克极其庞大的开放性难题。","section_id":"s06"},{"start_sec":1775,"type":"text","speaker_id":"alex","zh":"你觉得这种蜂群模式除了攻坚硬核数学、科学研究和大型编程之外，也能推广到其他日常领域吗？","section_id":"s06"},{"start_sec":1782,"type":"text","speaker_id":"melvin","zh":"完全可以，毫无疑问。","section_id":"s06"},{"start_sec":1785,"type":"text","speaker_id":"logan","zh":"我最近一直在琢磨的另一个演进问题是：这种显式的蜂群机制会在产品表层维持多久，还是说很快就会被直接“内化吸收”进模型黑盒背后？也就是说，未来你只需往模型发一条普通请求，模型自己在云端悄悄拉起一台虚拟机（VM），在后台并行发起成百上千次调用、甚至聪明地把子任务分发给不同特长的模型去跑，最后直接把结果端给你。我们对“什么叫一个模型”的定义边界一直在不断向外膨胀；当然，我也认为在模型外部进行显式编排的场景依然会长期并存。","section_id":"s06"},{"start_sec":1818,"type":"text","speaker_id":"melvin","zh":"没错，归根结底这取决于最经典的三元原语：为了完成这项任务，“你愿意付多少钱（Cost）”、“你愿意等多久（Latency）”，以及“你要求多高的质量（Quality）”？如果你明确表态：“我不在乎花多少钱，也愿意等很久，只要给我最顶级的结果！”那好，直接拉起十万个工作节点组成超级蜂群去跑，尽管放马过来！","section_id":"s06"},{"start_sec":1838,"type":"text","speaker_id":"logan","zh":"说来挺逗的，因为模型研发团队骨子里最执着的就是“不惜代价追求质量最大化”；但看看我们目前线上提供的所谓最高质量档位——也就是“超高深度思考（Extra-high thinking）”模式——它消耗的那点算力跟跑一次真正的智能体蜂群比起来简直是九牛一毛！很期待看到蜂群算力真正普及的那一天。","section_id":"s06"},{"start_sec":1857,"type":"text","speaker_id":"melvin","zh":"反过来讲，如果某位用户说“我极度在意低延迟，必须马上拿到答案”，那就不该用漫长协商的对等蜂群，而应该瞬间并行派发一批子智能体（Sub-agents），各自同时干活再极速汇总输出——多花一点并行算力成本，换取等待时间的大幅缩短。所以我设想未来的产品界面上完全可以提供一个“成本—质量—延迟”调节旋钮，让用户按需拨动。","section_id":"s06"},{"start_sec":1895,"type":"text","speaker_id":"logan","zh":"抱歉我插嘴追问梅尔文一个有意思的问题：为什么今天我们还没有在模型训练闭环里直接把原生蜂群彻底训进去？我自己的理解是：今天模型团队在训练循环里跑强化学习和基准评测时，任务必须在合理的时间内“快速可验证（Verifiable）”；可很多长程蜂群用例——比如让一群智能体协作开发出一整款电子游戏——不仅自动验证器极难编写，而且跑一轮极其昂贵耗时。你觉得这种训练瓶颈会长期存在吗？对于在座关心的初创公司而言，这是否正是应用层持久的产品护城河所在？","section_id":"s06"},{"start_sec":1945,"type":"text","speaker_id":"melvin","zh":"你说得很准，长程蜂群的训练反馈闭环确实要慢得多。比如我们目前的实际做法是：先把 Neon 模型训练出来，事后拿它去跑各式各样的蜂群任务，观察发现“嘿，它在蜂群协作上表现挺不赖”，再把发现的问题规划进下一代模型的迭代里——这显然没法跟训练中途跑一个三小时就能出结果的自动化评测相提并论。不过照眼下这个进化速度，说不定很快蜂群评测也能大幅提速——","section_id":"s06"},{"start_sec":1975,"type":"text","speaker_id":"anish","zh":"我觉得这里还有一个极其迷人的演进方向：如果我们不再把智能体蜂群看作温顺协作的“项目组团队”，而是把它们看作“分布式经济系统（Economic systems）”呢？人类社会的分布式市场经济之所以运转得如此高效，恰恰因为大规模协调与信息分发太难了，而当不同参与者怀着相互竞争甚至彼此冲突的目标博弈时，往往反而能涌现出最优的全局结果！等蜂群真正走向复杂现实世界，很多场景根本不可能靠中心化统筹来解决。","section_id":"s06"},{"start_sec":2010,"type":"text","speaker_id":"melvin","zh":"太对了！所以我们真的应该花大力气训练智能体学会“与其他类型的智能体谈判议价”，学会如何在分歧中达成共识，尤其是学会“什么时候该坚持己见、提出反对”！毕竟现在的模型碰一块儿只会一团和气地互相吹捧：“你说得太有道理了！咱们就照你说的办！”（哄堂大笑）","section_id":"s06"},{"start_sec":2028,"type":"text","speaker_id":"anish","zh":"没错，我们需要的是“建设性分歧（Productive disagreement）”！这话题我能聊上两个小时，改天咱们一定得单约一顿晚饭深聊。","section_id":"s06"},{"start_sec":2035,"type":"text","speaker_id":"logan","zh":"必须约！顺便问问你们投资人：目前市面上有没有哪家创业公司在智能体蜂群实战落地上推得特别深、让你们眼前一亮的？我自己在外面还没看到特别典型的案例。","section_id":"s06"},{"start_sec":2041,"type":"text","speaker_id":"alex","zh":"还真有几家！其中思考最老辣深邃的是我们的朋友亚历杭德罗（Alejandro），他之前在墨西哥二手车独角兽 Kavak，后来出来创业拿了我们的投资。卖二手车听起来一点都不玄乎、不是什么脱离尘世的太空黑科技，但他们在实战中部署的架构极其惊艳：他们为每一位购车客户分配一个专属智能体负责跟进卖车——卖车周期很长，沿途充满了各种虚假的奖励信号（False reward signals）。亚历杭德罗做了大量精妙的博弈实验：让采取不同策略的智能体相互竞争、强迫多个智能体在同一个客户账户上协作，或者在表现不佳时把某个智能体从客户名下撤换下来，深度挖掘多智能体之间的张力与制衡。","section_id":"s06"},{"start_sec":2080,"type":"text","speaker_id":"anish","zh":"这其实也呼应了刚才聊的通用与专用之争——不同智能体各自拥有截然不同的权限、私有信息与优化目标。","section_id":"s07"},{"start_sec":2091,"type":"text","speaker_id":"alex","zh":"顺着卖车这个例子往智能体商业（Commerce）深想一步：无论是卖车行还是任何电商卖家，商家应不应该被允许去游说影响我的私人买方智能体的购买决策？甚至付费推广？","section_id":"s07"},{"start_sec":2100,"type":"text","speaker_id":"logan","zh":"站在用户立场上，我肯定希望我的买方智能体在充分了解我个人目标与偏好的前提下，替我做出最明智的购买决策。为此，商家网站和卖方智能体当然应该向我的智能体充分提供产品信息，买卖双方智能体之间的信息交换、讨价还价与博弈沟通是必不可少的。但与此同时，这里面肯定会滋生各种恶意诱导或欺诈猫腻，所以在今天的智能体交互中必须贯彻“信任但核实（Trust but verify）”的原则。说来也有趣——不是故意拿汽车经销商开涮——现实人类世界里买东西去店里谈价时，销售人员不也经常稍微美化润色一下事实、想占你一点小便宜吗？人类社会在这套博弈规则下也运转得好好的，未来看智能体世界的边界划在哪里会很有意思。","section_id":"s07"},{"start_sec":2158,"type":"text","speaker_id":"alex","zh":"哈哈，这正是买特斯拉（Tesla）鲜为人讨论的一大独特爽点：走进店里完全不用跟销售斗智斗勇讨价还价，点几下按钮价格透明一口价！我完全同意现阶段智能体商业里“赢得用户信任”压倒一切；同时大家又希望个人智能体能作为免费基础服务普惠大众，那背后终归得有商业模式造血——可能是导购联盟分佣（Affiliate），也可能是交易抽成（Take rate）。如果两家商品服务真的完全等价，后台谁给返佣我大概无所谓；虽然私心讲，我肯定更希望那笔补贴直接返给我自己而不是被平台赚走（笑）。","section_id":"s07"},{"start_sec":2200,"type":"text","speaker_id":"logan","zh":"电商购物这块我特别期待，不过刚刚过去的这个圣诞假日购物季倒是给我提了个醒：智能体导购目前还没迎来真正的“顿悟时刻”。今年我给家人朋友挑圣诞礼物时，追着智能体问了半天：“嘿，你明明掌握了这么多关于我的背景上下文，快帮我挑几样超酷的礼物！”结果并没推出来什么真正让人惊艳的东西。我很期待明年的圣诞购物季会进化成什么样——","section_id":"s07"},{"start_sec":2227,"type":"text","speaker_id":"anish","zh":"老兄，我给你设计一个堪称完美的终极评测方案（Eval）：今年圣诞节你直接下令让你的智能体全权替你本人买一份圣诞礼物！寄到家里后请别人直接包上包装纸塞到圣诞树底下，等圣诞节早上你亲手拆开，看看你到底会有多惊喜！（众笑）","section_id":"s07"},{"start_sec":2238,"type":"text","speaker_id":"logan","zh":"哈哈，比起盲拆圣诞礼物，我还是选刚才那个“一觉醒来替我办好房贷再融资”吧，礼物这个可别乱来！（众笑）","section_id":"s07"},{"start_sec":2248,"type":"text","speaker_id":"alex","zh":"结合以上所有趋势——虽然我知道商业变现不是你们二位的直接分管职责——长期来看，你们觉得母公司 Alphabet 的整体商业模式会发生怎样的演进？","section_id":"s07"},{"start_sec":2253,"type":"text","speaker_id":"logan","zh":"我认为“出售智能（Selling intelligence）”将越来越成为我们最核心的主业，而且会覆盖从底层到顶层的完整光谱：最底层是通过不断放量的 TPU 业务出售“裸金属算力级智能”；中间层是通过开发者 API 出售“Token 级智能”；最顶层则是把智能深度注入谷歌全线产品，直接向客户交付“结果级智能（Selling outcomes）”。之所以谷歌在这场转型中身位极佳，很大程度上要归功于桑达尔（Sundar Pichai）著名的“全栈式 AI 战略（Full-stack approach）”——我们不是只卖某一种单一形态的智能，而是拥有全谱系的交付能力。","section_id":"s07"},{"start_sec":2290,"type":"text","speaker_id":"melvin","zh":"而且这与谷歌创立以来的核心使命一脉相承：谷歌的使命是“整合全球信息，使人人皆可访问并从中受益”，这一使命极具延展性——因为放到今天，“信息”本身就已经升维成了“智能”。","section_id":"s07"},{"start_sec":2309,"type":"text","speaker_id":"anish","zh":"谷歌穿越一轮又一轮技术与产品周期的持久生命力确实令人钦佩——几乎在每一个时代周期里谷歌都是头号玩家，今天也依然如此。","section_id":"s07"},{"start_sec":2318,"type":"text","speaker_id":"logan","zh":"前沿赛场总是潮起潮落，外界有时会一时健忘，低估了谷歌雄厚的业务底盘与顶尖人才把大事干成的爆发力；但反过来讲，身处前线也让人时刻保持谦卑——因为我们的竞争对手同样汇聚了全世界最聪明的一批人，在每一个维度上都拼得刺刀见红，丝毫不敢松懈。","section_id":"s07"},{"start_sec":2342,"type":"text","speaker_id":"alex","zh":"在核心主业之外，Alphabet 历来以敢于押注宏大前沿探索（Big bets）著称——比如自动驾驶 Waymo、AI 制药 Isomorphic Labs、无人机配送 Wing、生命科学 Verily，其中很大一部分都与基础科学紧密相连。眼下其他前沿实验室也纷纷发力数学发现与科学研究，这一方向对你们通用大模型的构建有多重要？","section_id":"s08"},{"start_sec":2366,"type":"text","speaker_id":"melvin","zh":"对我们极其重要，而且我们正在充分借力 Google DeepMind 深厚的科学底蕴。大家都知道 DeepMind 拥有一支实力超群的科学团队，打造出了 AlphaFold（蛋白质结构预测）和 AlphaGenome 等里程碑成果。眼下我们正以前所未有的紧密程度与科学团队深度对接，探索如何把那些专业科学智能反哺融合回通用前沿大模型中，我对这种强强联合即将催生的突破感到无比兴奋。","section_id":"s08"},{"start_sec":2402,"type":"text","speaker_id":"logan","zh":"这里面其实还有一点企业叙事风格的差异：像戴密斯（Demis Hassabis）、杰夫（Jeff Dean）以及我们科学线的许多领军人物，都是学术界和硬核科研出身，治学态度极度严谨克制。他们不太习惯在八字没一撇时对外界讲那种天花乱坠的科幻营销故事——但这绝不代表底层没在干惊天动地的活儿，他们正默默把科学发现的巨石往山顶推。","section_id":"s08"},{"start_sec":2438,"type":"text","speaker_id":"alex","zh":"我们完全理解，我们也是戴密斯和 Isomorphic Labs 的坚定信仰者！科学领域里还有一个我知道阿尼什特别兴奋的方向，就是“公民科学（Citizen Science）”——除了顶尖实验室里的深水区科研，普通大众也能借助这些前沿模型从日常查资料跨越到真正的科学发现。","section_id":"s08"},{"start_sec":2463,"type":"text","speaker_id":"logan","zh":"没错，这正是我心心念念的愿景！去年谷歌 I/O 大会期间，我和负责科学产品线的负责人坐下来畅想：“2027 年和 2028 年的 Google I/O 大会应该长什么样？”我心中的理想图景是：到了 2027 年（甚至更快），我们在舞台上揭晓由 AI 驱动实现的重大科学新发现——2027 年的突破大概率还出自谷歌自身或我们合作的顶尖学术实验室；而到了 2028 年，真正激动人心的魔法时刻将会是：在某个学术资源匮乏、并非科研重镇的国家里，一名手头没有任何昂贵实验资源的普通大学本科生，借助我们的 AI 模型做出了重大科学突破！我们终将抵达那一刻，只是时间早晚的问题——事实上如果我们做不到这一点，对整个世界都将是一种遗憾，所以我们必须全力朝这个方向推进。","section_id":"s08"},{"start_sec":2524,"type":"text","speaker_id":"anish","zh":"太棒了！别忘了历史上的本杰明·富兰克林（Benjamin Franklin）和达尔文（Charles Darwin）当年本质上也都是“公民科学家”，这一脉传统源远流长。","section_id":"s08"},{"start_sec":2529,"type":"text","speaker_id":"alex","zh":"顺着这个话题来个快问快答赌局：你们预测人类历史上第一种被 AI 攻克治愈的癌症会在什么时候出现？还要五年？还是一年？","section_id":"s08"},{"start_sec":2539,"type":"text","speaker_id":"melvin","zh":"2027 年！我极度乐观，甚至已经在团队内部立下字据了（笑）。虽然我对肿瘤医学一窍不通，但我对此怀有绝对的信念！","section_id":"s08"},{"start_sec":2549,"type":"text","speaker_id":"anish","zh":"哈哈，你们听说过旧金山最近冒出来的那帮人吗？他们居然又重新开始抽烟了，理由是坚信等自己得癌症前 AGI 早就把癌症彻底攻克了——简直是信仰 AGI 的终极行为艺术！（哄堂大笑）","section_id":"s08"},{"start_sec":2560,"type":"text","speaker_id":"logan","zh":"我押三年之内！说出来不怕你们笑话，我还真拿这个问题当面问过 Isomorphic Labs 的科学家团队：“既然你们知道未来人类能活到 150 岁，你们现在是不是天天晚上喝酒狂欢？今天的生活方式有没有因此彻底放飞？”（笑）不过认真讲一句容易被大家忽视的常识：就算最乐观情况下，未来我们真能靠 AI 事后逆转治愈许多原本致命的重病，但如果你天天抽烟酗酒，身体承受的折损依然是有代价的——也许命保住了，可生活质量（Quality of life）照样大打折扣，所以大家还是得好好爱惜身体。","section_id":"s08"},{"start_sec":2604,"type":"text","speaker_id":"anish","zh":"哈哈，我太太就在这周刚跟我说了一句名言：“咱们俩只要平平安安熬过接下来这两年、别在街上被公交车撞了就行！”","section_id":"s08"},{"start_sec":2611,"type":"text","speaker_id":"melvin","zh":"这话太精辟了！而且说到刚才的公民科学与医疗，有一项正在发生的突破其实被外界严重低估了：如今的前沿大模型在识别极度罕见的个体化遗传疾病（比如发病率三十万分之一甚至百万分之一的罕见病）上正变得异常强大！过去这类患者求医无门，只能在不同医院和专科权威之间无休止地奔波辗转。我们有位朋友创办了一家叫 Camel Labs 的初创公司，一直在测试我们的早期模型。他们无比振奋地发现，最新模型不仅能一眼揪出新生儿身上罕见的基因突变病因，甚至能直接从“确诊病因”一路打通到给出针对该突变的“精准点修复方案（Point fix）”！想想看这意味着什么：一个带着罕见突变降生的孩子，立刻就能查明病因交给医生，当医生说“这孩子需要一款 N=1（仅为他一人定制）的专属药物”时，转头就能用模型设计出靶向方案把闭环合上，把过去注定无法存活的百万分之一罕见病患者救回来！","section_id":"s08"},{"start_sec":2693,"type":"text","speaker_id":"anish","zh":"太震撼了。想想咱们节目一开场还在反思整个 AI 圈子在公众叙事上有时自毁形象——像罕见病救命闭环这样的真实故事，才是我们真正该大声讲给全世界听的！","section_id":"s08"},{"start_sec":2702,"type":"text","speaker_id":"logan","zh":"我举双手赞成。过去讲这类故事的阻力在于模型还没到那个火候，听众得靠想象力脑补；而到了 2027 年，实打实的治愈案例已经摆在眼前，我们一定要把这些故事放大传播出去。","section_id":"s08"},{"start_sec":2716,"type":"text","speaker_id":"alex","zh":"没错，我记得就在那项罕见病诊断基准测试上，六个月前模型的准确率还只有个位数百分比，现在直接飙升到了 80% 左右！这种进化速度实在太疯狂了。","section_id":"s08"},{"start_sec":2729,"type":"text","speaker_id":"anish","zh":"洛根，最后快速聊聊你们的音乐模型 Lyria 吧！让我印象特别深刻的一点是，你们官方把它定义为一款用于“协作（Collaboration）”而非单纯“生成（Generation）”的模型——这是刻意为之的定位吗？","section_id":"s09"},{"start_sec":2742,"type":"text","speaker_id":"logan","zh":"完完全全是刻意为之！就在本周早些时候（日子过得真快），我们刚发布了最新一代音乐模型 Lyria。我可以用我们的图像模型 Nano Banana 来做个直观类比：回想 Nano Banana 最早的初代版本，基本就是输入一句文本提示词、盲盒式生成一张图，几乎没有任何精细控制力——想改个细节得等整张图重新生成，还经常漏掉你的要求。早期的音乐模型也是一模一样的路数：一个不懂音乐的普通人随口输入“帮我写首节日主题的歌”，它吐出一首歌，听着还行、勉强有点用，但仅此而已。而如今我们观察到整个生成式媒体（Gen Media）模型演进的大趋势，是它们正在蜕变为“被智能体系统所调用的专业底层工具”！想象一下：现在一位音乐唱作人打开 Neon 智能体协同创作，你录一段自己的人声清唱喂给它，它调用 Lyria 顺着你的声线延展编曲，同时在后台自动调度 Nano Banana 帮你设计专辑封面、给出几套排版方案供你微调。成功的形态绝不是“一键盲盒式包办所有音乐（One-shotting all of music）”——除了少数人想一键炮制口水歌之外，真正的艺术创作过程根本不是那样运作的。我们要把音乐、图像乃至接下来的视频模型，打造成深度嵌入艺术家真实工作流的协作基础设施。","section_id":"s09"},{"start_sec":2850,"type":"text","speaker_id":"anish","zh":"我太爱这个愿景了——你本质上是把模型描绘成了一件“乐器（Instrument）”，而不是去顶替“音乐家”本人，这让人对未来充满希望得多！","section_id":"s09"},{"start_sec":2860,"type":"text","speaker_id":"logan","zh":"说到了心坎上！我们内部研发 Lyria 的团队成员本身就全都是真正的音乐人（我之前还专门跟他们录过一期播客），不像我只是个听歌的门外汉；他们自己写歌填词时，真的就是把 Lyria 当作一件趁手的新乐器在演奏和打磨。","section_id":"s09"},{"start_sec":2877,"type":"text","speaker_id":"alex","zh":"展望市面上的音乐模型生态，你觉得它们未来主要是像你刚描述的那样在通用智能体里被后台调用，还是会出现专门面向音乐创作的垂直独立应用？我个人挺看好专门的音乐创作 App。","section_id":"s09"},{"start_sec":2897,"type":"text","speaker_id":"logan","zh":"百分之百是两者并存！这正是“大众消费者 vs 职业创作者”分层的绝佳范例：对于我这种非音乐人，将来直接给我的个人智能体发条语音、哼上几句旋律和歌词，它就能帮我变成一首完整的歌，这就足够让我开心了；而那些以艺术和音乐创作为生的专业人士，则一定会走向功能深度的专业垂直创作工具。","section_id":"s09"},{"start_sec":2927,"type":"text","speaker_id":"alex","zh":"另一个有趣的悬念是“创作模式”与“收听模式”未来会不会合流——迄今为止它们主要是创作工具，但往后看完全有可能一步步蚕食 Spotify 和 Apple Music 所在的音乐消费领地。","section_id":"s09"},{"start_sec":2942,"type":"text","speaker_id":"logan","zh":"这确实值得期待！说实话目前整个内容消费分发端（比如应用商店和购物入口）几乎还没发生什么实质变革，这倒很适合你们 a16z 消费投资团队去挖掘颠覆机会。","section_id":"s09"},{"start_sec":2958,"type":"text","speaker_id":"anish","zh":"换个角度看，“创作过程本身就已经变成了一种消费娱乐（Creation is itself consumptive）”！就像成年人玩涂色绘本一样，你随手做首歌并不是为了传世名作，纯粹是为了消遣放松、享受参与的乐趣——在这一轮 AI 产品周期里，创作即娱乐。游戏领域也是一模一样的道理：现在“亲手做一款游戏”本身带来的快乐就占了游戏乐趣的一大截！","section_id":"s09"},{"start_sec":2983,"type":"text","speaker_id":"melvin","zh":"完全正确！而且在“做游戏”这个场景里，刚才聊的所有生成式媒体工具全都派上了大用场：过关时需要一段专属背景音乐，用 Lyria 生成；需要关卡美术贴图，调用 Nano Banana 生成资产。因为你要拼装的是一个宏大的复合作品，把各个模型当作模块化工具调度简直天衣无缝。","section_id":"s09"},{"start_sec":3004,"type":"text","speaker_id":"logan","zh":"事实上，游戏开发恰恰是我们目前后台看到调用量最火爆的场景之一！我们为 Gemini API 推出了命令行工具（CLI），因为谷歌拥有完整的全栈生成式媒体矩阵，大批游戏开发者在写代码的同时，直接通过 Gemini API CLI 一站式拉取 Omni、Nano Banana 美术素材、Lyria 游戏配乐，甚至调用语音合成（TTS）模型为游戏里不同 NPC 角色配音，乃至构建实时互动体验。我们仿佛正站在“游戏娱乐文艺复兴”的门槛上——虽然眼下提示词交互还是稍微费劲了点，等把这层摩擦力再抹平一些，爆发力会更惊人。","section_id":"s09"},{"start_sec":3048,"type":"text","speaker_id":"alex","zh":"咱们这期节目是从“Gemini 的批评者”开场的，最后就用你们的“新年愿望清单”收尾吧！展望接下来这一年，你们最希望 Gemini 为世界带来什么今天还做不到的突破？","section_id":"s09"},{"start_sec":3056,"type":"text","speaker_id":"melvin","zh":"当然是更聪明、更快、更便宜！（笑）如果要说今天还做不到、而我最期盼它解锁的领域，我真心希望能让 AI 真正帮到人类的“医疗健康”。打造出让人类敢于托付自身健康的模型至关重要——在医疗等高敏感领域建立起深厚的人类信任，其门槛可比写代码高太多了，而我认为那正是 AI 最伟大的终极应用。","section_id":"s09"},{"start_sec":3088,"type":"text","speaker_id":"logan","zh":"我的愿望更宏观一些：具体到谷歌而言，我希望我们能在相当长的一段持久周期里，稳稳扎根在技术的最前沿（Stay on the frontier durably）！过去一段时间我们经历过在“领跑前沿”与“奋力追赶（Playing catch-up）”之间的起伏摇摆；而当你身处领跑者的从容强势地位时，你所做的研发探索与被迫追赶时在性质上是截然不同的。我无比期待看到我们的团队在稳居前沿的底气之上放手去干，届时大家一定会看到谷歌端出比追赶期酷炫得多、也更具原创想象力的作品！只要我们持续交付更好、更快、更便宜的模型，这个舞台就将无限宽广。","section_id":"s09"}]}</script>
+<script>
+(function(){
+function safe(f){try{f()}catch(e){}}
+var doc=document,root=doc.documentElement,$=function(s){return doc.querySelector(s)},all=function(s){return Array.prototype.slice.call(doc.querySelectorAll(s))};
+var store={get:function(k){try{return window.localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{window.localStorage.setItem(k,v)}catch(e){}}};
+safe(function(){root.classList.add('js')});
+safe(function(){
+ if(store.get('tp-theme')==='light')root.classList.add('light');
+ $('#theme').onclick=function(){var l=root.classList.toggle('light');store.set('tp-theme',l?'light':'dark')}});
+safe(function(){var spk=$('#spk');if(!spk)return;spk.onchange=function(e){var v=e.target.value;
+ all('.turn').forEach(function(t){t.classList.toggle('hide',!!v&&t.getAttribute('data-spk')!==v)});all('.marker-line').forEach(function(a){a.classList.toggle('hide',!!v)})}});
+safe(function(){var p=$('#prog'),top=$('#top');
+ function onS(){safe(function(){var st=window.pageYOffset||root.scrollTop,mh=root.scrollHeight-window.innerHeight;p.style.width=(mh>0?st/mh*100:0)+'%';top.classList.toggle('on',st>600);})}
+ window.addEventListener('scroll',onS);onS();top.onclick=function(){try{window.scrollTo(0,0)}catch(e){}}});
+safe(function(){var M=doc.querySelector('.wrap'),marks=[],cur=-1,cnt=$('#cnt'),q=$('#q'),tm;
+ function clear(){marks.forEach(function(m){var t=doc.createTextNode(m.textContent),pa=m.parentNode;pa.replaceChild(t,m);pa.normalize()});marks=[];cur=-1}
+ function go(d){if(!marks.length)return;if(cur>=0)marks[cur].classList.remove('cur');cur=(cur+d+marks.length)%marks.length;var m=marks[cur];m.classList.add('cur');
+  try{m.scrollIntoView({block:'center'})}catch(e){m.scrollIntoView()}cnt.textContent=(cur+1)+'/'+marks.length}
+ function run(){safe(function(){clear();var s=q.value.trim();if(!s){cnt.textContent='';return}
+  var sl=s.toLowerCase(),w=doc.createTreeWalker(M,NodeFilter.SHOW_TEXT,null,false),ns=[];while(w.nextNode())ns.push(w.currentNode);
+  ns.forEach(function(n){var t=n.nodeValue,tl=t.toLowerCase(),i=tl.indexOf(sl);if(i<0)return;var fr=doc.createDocumentFragment(),j=0;
+   while(i>=0){fr.appendChild(doc.createTextNode(t.slice(j,i)));var m=doc.createElement('mark');m.textContent=t.slice(i,i+s.length);fr.appendChild(m);marks.push(m);j=i+s.length;i=tl.indexOf(sl,j)}
+   fr.appendChild(doc.createTextNode(t.slice(j)));n.parentNode.replaceChild(fr,n)});
+  cnt.textContent=marks.length?'':'无结果';go(1)})}
+ q.oninput=function(){clearTimeout(tm);tm=setTimeout(run,200)};
+ q.onkeydown=function(e){if(e.key==='Enter')go(e.shiftKey?-1:1)};$('#next').onclick=function(){go(1)};$('#prev').onclick=function(){go(-1)}});
+})();
+</script></body></html>

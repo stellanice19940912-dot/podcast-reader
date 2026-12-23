@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>六英尺工作台电脑、“多设备单一 AI”范式、OpenAI Skydive 与 Claude 小组件之争，以及科技巨头的物理世界护城河｜本·汤普森、安德鲁·夏普</title>
+<style>
+:root{--bg:#0c0a09;--bg-card:#1c1917;--text:#f5f5f4;--text-muted:#a8a29e;--border:#292524;--link:#60a5fa;--tag-bg:#44403c;--tag-text:#d6d3d1;--hl:#854d0e;--shadow:0 1px 2px rgba(0,0,0,.35);--radius:12px;--max:760px}
+html.light{--bg:#f7f5f2;--bg-card:#fff;--text:#1c1917;--text-muted:#78716c;--border:#e7e5e4;--link:#2563eb;--tag-bg:#e7e5e4;--tag-text:#57534e;--hl:#fde68a;--shadow:0 1px 2px rgba(28,25,23,.04)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.8;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:var(--link)}
+.wrap{max-width:var(--max);margin:0 auto;padding:28px 20px 80px}
+header.hero,.card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:28px 24px 22px;box-shadow:var(--shadow);margin-bottom:22px}
+.card{padding:18px 24px}
+.eyebrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.pill{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--tag-bg);color:var(--tag-text);font-weight:500}
+.pill.accent{background:#172554;color:#93c5fd}html.light .pill.accent{background:#eff6ff;color:#2563eb}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 14px;font-weight:700}
+.sub{color:var(--text-muted);font-size:.95rem;margin:0 0 8px}
+.yt-link{word-break:break-all;text-decoration:none;border-bottom:1px solid var(--link)}
+details.meta{margin-top:16px;border-top:1px solid var(--border);padding-top:12px}
+details summary{cursor:pointer;color:var(--text-muted);font-size:.9rem;user-select:none;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▸ ";display:inline-block;transition:transform .15s}
+details[open]>summary::before{transform:rotate(90deg)}
+.meta-grid{display:grid;gap:8px;margin:12px 0 0}
+.meta-row{display:grid;grid-template-columns:88px 1fr;gap:8px;font-size:.88rem}.meta-row dt{color:var(--text-muted)}.meta-row dd{margin:0}
+.intro h3{font-size:.85rem;color:var(--text-muted);margin:14px 0 4px;font-weight:600}.intro h3:first-child{margin-top:0}.intro p{margin:0}.intro ul{margin:0;padding-left:1.2em}
+.verdict{border-left:3px solid var(--link);padding-left:12px}
+.t{color:var(--text-muted);font-variant-numeric:tabular-nums;font-weight:400;font-size:.85em;margin-right:8px}
+.legend{display:flex;flex-wrap:wrap;gap:10px 16px;margin:0 0 22px;padding:0 4px;font-size:13px;color:var(--text-muted)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.legend em{font-style:normal;font-size:11px;margin-left:4px;opacity:.7}
+main.transcript{display:flex;flex-direction:column;gap:14px}
+.turn{display:grid;grid-template-columns:116px 1fr;gap:12px;align-items:start}
+.transcript.plain .turn,.turn.plain{display:block;grid-template-columns:none}
+.transcript.plain .label,.turn.plain .label{display:none}
+.transcript.plain .content,.turn.plain .content{padding:14px 18px;border-radius:12px;background:var(--cbg,rgba(255,255,255,.04));border-left:3px solid var(--c,#3b6ea5)}
+.transcript.plain .content p{margin:0 0 .85em}.transcript.plain .content p:last-child{margin-bottom:0}
+.label{padding-top:10px}
+.badge{display:inline-block;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:8px;white-space:nowrap;max-width:112px;overflow:hidden;text-overflow:ellipsis;background:var(--cbg);color:var(--c)}
+html.light .badge{background:var(--cbgl)}
+.content{background:var(--bg-card);border:1px solid var(--border);border-left:4px solid var(--c);border-radius:var(--radius);padding:14px 18px;box-shadow:var(--shadow);min-width:0}
+.content p{margin:0 0 .85em}.content p:last-child{margin-bottom:0}
+.tag{display:inline-block;font-size:11.5px;line-height:1.4;padding:1px 7px;margin:0 2px;border-radius:6px;background:var(--tag-bg);color:var(--tag-text);font-weight:500;vertical-align:1px}
+.marker-line{text-align:center;padding:4px 0}.marker-line .tag{font-size:12px;opacity:.85}
+footer.note{margin-top:36px;padding-top:16px;border-top:1px solid var(--border);color:var(--text-muted);font-size:.85rem;text-align:center}
+#prog{position:fixed;top:0;left:0;height:3px;background:var(--link);width:0;z-index:50}
+#bar{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--border);display:none;gap:8px;align-items:center;padding:8px 16px;flex-wrap:wrap}html.js #bar{display:flex}
+#bar input,#bar select,button{font:inherit;font-size:13px;padding:4px 10px;border:1px solid var(--border);border-radius:6px;background:var(--bg-card);color:var(--text)}
+button{cursor:pointer}#bar .sp{flex:1}#cnt{font-size:12px;color:var(--text-muted)}
+mark{background:var(--hl);color:inherit;border-radius:2px}mark.cur{outline:2px solid var(--link)}
+.hide{display:none!important}
+#top{position:fixed;right:20px;bottom:24px;width:42px;height:42px;border-radius:50%;display:none}html.js #top.on{display:block}
+@media(max-width:560px){.turn{grid-template-columns:1fr;gap:6px}.label{padding-top:0}.wrap{padding:20px 12px 60px}header.hero{padding:20px 16px}}
+
+/* two-layer: summaries → body */
+.summaries{margin:0 0 28px}
+.sum-head{margin:0 0 14px}
+.sum-head h2{font-size:1.15rem;margin:0 0 4px;font-weight:700}
+.sum-hint{margin:0;color:var(--text-muted);font-size:.88rem}
+.sum-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:none}
+.sum-item{margin:0}
+.sum-card{display:block;text-decoration:none;color:inherit;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow);transition:border-color .15s,box-shadow .15s}
+.sum-card:hover{border-color:var(--link);box-shadow:0 0 0 1px var(--link)}
+.sum-top{display:flex;align-items:baseline;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.sum-num{flex:0 0 auto;width:1.6em;height:1.6em;border-radius:50%;background:var(--link);color:#fff;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.sum-title{font-weight:700;font-size:1.02rem;flex:1;min-width:0}
+.sum-go{font-size:12px;color:var(--link);white-space:nowrap;font-weight:500}
+.sum-body{margin:0 0 .7em;color:var(--text);font-size:.95rem;line-height:1.75}
+.sum-body:last-child{margin-bottom:0}
+.body-div{margin:28px 0 12px;padding-top:18px;border-top:1px solid var(--border)}
+.body-h{font-size:1.15rem;margin:0;font-weight:700}
+.body-sec{margin:0 0 22px;scroll-margin-top:56px}
+.body-sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 10px;flex-wrap:wrap}
+.body-sec-head h3{font-size:1.05rem;margin:0;font-weight:700}
+.back-sum{font-size:12px;color:var(--link);text-decoration:none;white-space:nowrap}
+.back-sum:hover{text-decoration:underline}
+
+/* per-speaker colors */
+.spk-0{--c:#3b6ea5;--cbg:#25313f;--cbgl:#e7eef4}
+.spk-1{--c:#c0663a;--cbg:#4a2f21;--cbgl:#f7ede7}
+.spk-x{--c:#78716c;--cbg:#36322f;--cbgl:#efeeed}
+</style></head><body>
+<div id="prog"></div>
+<div id="bar"><input id="q" type="search" placeholder="搜索全文…" size="14"><button id="prev" type="button">↑</button><button id="next" type="button">↓</button><span id="cnt"></span>
+<select id="spk"><option value="">全部发言人</option><option value="andrew">安德鲁·夏普（Andrew Sharp）</option><option value="ben">本·汤普森（Ben Thompson）</option></select><span class="sp"></span><button id="theme" type="button" title="切换明暗">🌓</button></div>
+<div class="wrap">
+<header class="hero">
+<div class="eyebrow"><span class="pill accent">Sharp Tech Podcast</span><span class="pill">2026-12-18</span></div>
+<h1>六英尺工作台电脑、“多设备单一 AI”范式、OpenAI Skydive 与 Claude 小组件之争，以及科技巨头的物理世界护城河｜本·汤普森、安德鲁·夏普</h1>
+<p class="sub">嘉宾：本·汤普森（Ben Thompson，Stratechery 创始人）、安德鲁·夏普（Andrew Sharp，Sharp Tech 联合主播） · 约 107 分钟（6408 秒）</p>
+<p class="sub">链接：<a class="yt-link" href="https://www.youtube.com/watch?v=cFNDMpd3u7Q" target="_blank" rel="noopener">https://www.youtube.com/watch?v=cFNDMpd3u7Q</a></p>
+<details class="meta"><summary>元信息 / 字幕说明</summary><dl class="meta-grid"><div class="meta-row"><dt>节目</dt><dd>Sharp Tech Podcast</dd></div><div class="meta-row"><dt>发布时间</dt><dd>2026-12-18</dd></div><div class="meta-row"><dt>时长</dt><dd>约 107 分钟（6408 秒）</dd></div><div class="meta-row"><dt>字幕来源</dt><dd>yt-dlp 自动生成英文字幕（en-orig）。中文为全文通顺改写。</dd></div><div class="meta-row"><dt>视频 ID</dt><dd>cFNDMpd3u7Q</dd></div></dl></details></header>
+<section class="card intro">
+<h3>一句话概述</h3><p>在 2026 年倒数第二期《Sharp Tech》节目中，安德鲁·夏普（Andrew Sharp）与本·汤普森（Ben Thompson）身穿圣诞丑毛衣，围绕本在地下室搭建的六英尺工作台电脑展开深度交锋，探讨下一代个人计算的核心范式。两人从树莓派、脚踏板与本地语音模型切入，延伸讨论“多设备、单一 AI”如何取代智能手机的中心地位、为何 OpenAI 新发布的电脑操控产品 Skydive 在本看来只是过渡性视觉拐杖、Claude iOS 小组件能否复刻当年 Widgetsmith 的病毒式传播、OpenRouter 3.1 千万亿 Token 年度报告揭示的智能体爆发趋势，以及苹果在 Vision Pro、Siri 与无 App 智能家居硬件上的得失，最后澄清“AI 消灭 App”的真实边界，并以听众制作的“Totally”口头禅统计网站欢乐收尾。</p>
+<h3>核心要点 / 章节概览</h3><ul><li>砍掉人机交互中间层：本在 6 英尺工作台上用树莓派（Raspberry Pi）、Kinesis 脚踏板、摄像头与本地语音模型搭建免手打测量系统，核心不是为了“玩电脑”，而是让 AI 直接坍缩从物理测量到 3D 建模之间的繁琐界面操作。</li><li>“多设备、单一 AI”与自动化运维：计算中心正从单一手机转移到跨电视、工作台、Mac 随时在线的同一个 AI；针对“不想维护更多设备”的顾虑，本展示了由智能体全天候监控并在 5 秒内自动重启掉线设备的无感运维体验。</li><li>为何看淡 OpenAI Skydive 却看好 Claude 小组件：传统 GUI 只是人类操纵底层 0 和 1 的桥梁，让 AI 模拟人类点按界面（Skydive）在纯数字世界终将被直接调用取代；相反，回顾 2020 年 Widgetsmith 在 TikTok 爆红的历史，降低软件定制门槛总会指数级扩大市场，唯独 Anthropic 排斥广告的商业模式限制了免费破圈。</li><li>OpenRouter 数据印证智能体接管计算：智能体工作负载占 Token 消耗比重在一年内从 19% 飙升至 79%，且 84% 的流量涌向近三个月发布的新模型；大语言模型的本质是用“概率化自然语言接口”去高效驱动“确定性计算机工具”。</li><li>科技巨头的物理世界护城河与苹果机遇：当纯数字中间层被压缩，真正稳固的护城河属于物理世界资产（苹果的硬件、亚马逊的物流、Meta 背后真实的人际关系网、谷歌将搜索现金流转化为数据中心与芯片）；苹果在 HomeKit 中引入类似 AirPods 的无 App 一键配对，正是重回全屋第一方硬件霸主的契机。</li><li>澄清“App 灭绝论”的真实边界：社交网络（Instagram）、流媒体（YouTube/Netflix）和连接物理世界的服务（Uber/DoorDash）不会消失；真正被降级为“底层实现细节”的是帮人类操纵计算机完成具体任务的生产力与工具类软件——正如本如今每天调用家庭库存系统、打印上百个 3D 物件，却再也不打开任何库存界面或 3D 切片软件。</li></ul>
+<h3>值得看 / 可跳过</h3><p class="verdict">强烈推荐：近 1 小时 47 分钟的年末思想碰撞信息密度极高，本用自己亲手搭建的硬核地下室工作流把抽象的“后 App 时代计算架构”讲得极具画面感，而安德鲁代表普通高执行力用户提出的犀利反问也让辩论张力十足。</p>
+<h3>适合人群</h3><p>科技行业从业者、AI 智能体与硬件产品经理、苹果生态观察者、关注人机交互范式演进与商业战略的读者</p>
+</section>
+<nav class="summaries" id="summaries">
+<div class="sum-head"><h2>逐段总结</h2><p class="sum-hint">点某一段可跳到下方对应原文</p></div>
+<ol class="sum-list">
+<li class="sum-item">
+<a class="sum-card" href="#sec-s01">
+<div class="sum-top"><span class="sum-num">1</span><span class="sum-title">圣诞丑毛衣开箱与六英尺工作台电脑的缘起</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">节目在麦迪逊初雪的节日氛围中开场，本送给安德鲁一件藏有彩蛋的二手店圣诞丑毛衣，两人在节目现场上演首次“换装开箱”。随后安德鲁引用格蕾丝·克拉克（Grace Clark）的推文切入正题：本在周一文章中展示了一台重约 300 磅、长 6 英尺的 Uline 工作台电脑。本借与亚马逊 CEO 安迪·贾西（Andy Jassy）的交流以及采购播客录影棚器材的经历阐明核心洞见：传统电商只是把货架搬到手机上，而真正的“智能体购物（agentic shopping）”是在更高抽象层级与专家（或 AI）权衡方案，交易只是顺带结果——AI 的颠覆性正在于彻底重塑做事的中间流程。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s02">
+<div class="sum-top"><span class="sum-num">2</span><span class="sum-title">摄像头、卡尺与脚踏板：砍掉人机交互摩擦的本地语音测量流</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">本详细复盘了工作台系统的诞生痛点：最初他在工作台上安装了一台普通电脑，但在做 3D 打印建模时，每用卡尺量一个毫米数值，就得放下物件、走到电脑前打字或点开语音听写按钮，效率极低且容易输错。于是他改用树莓派连接三个 Kinesis 计算机脚踏板、麦克风、摄像头与显示屏，并在本地运行语音识别模型保障隐私：屏幕上直接按需展示待测部位，踩下踏板报出读数即可瞬间录入，耗时缩短至原来的五分之一。更关键的是，这背后的智能体与帮他管理录影棚的智能体共享同一套持续写入的上下文记忆。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s03">
+<div class="sum-top"><span class="sum-num">3</span><span class="sum-title">“多设备、单一 AI”范式：当智能体接管设备运维与后台并行计算</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">围绕“把一切写下来”的智能体记忆机制，本指出人类过去不得不充当自己生活的“底层系统管理员”，而如今同一个 AI 可以跨手机、电视、工作台与 Mac 随时调用，且在后台独立并行编写代码，不再受限于人类的串行注意力。面对安德鲁“普通人不想在家里维护十几个设备”的质疑，本以自己爱读宜家说明书为例反驳：人类根本不该亲自做电脑运维；他家里的设备数量远超常人，维护时间却极少，因为后台监控智能体一旦收到设备掉线通知，往往在 5 秒内就自动完成重启修复。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s04">
+<div class="sum-top"><span class="sum-num">4</span><span class="sum-title">为何 OpenAI 的 Skydive 未能打动本，以及机械臂能否接管工作台</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">谈及 OpenAI 新发布的电脑操控产品 Skydive（本屡次口误说成 Skyfall），本认为它虽然演示效果震撼、速度极快，且在企业软件留有 UI 壁垒的过渡期很有用，但从长远看并不性感：一切传统软件 UI 都只是人类大脑操纵处理器 0 和 1 的中间媒介，AI 完全可以绕过界面直接重构工作流，正如他新买的开源蓝牙卡尺连开口报数都能省掉。针对听众大卫（David）来信设想“2028 年机械臂是否会让这套工作台过时”，本区分了物理世界与数字世界：人类生活在改造成本高昂的物理世界，人形机器人和机械臂大有可为；但纯数字界面无需像自动驾驶迁就人类道路那样保留旧壳。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s05">
+<div class="sum-top"><span class="sum-num">5</span><span class="sum-title">从“总有一款应用适合你”到按需生成软件：工作台多机位演示是如何诞生的</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">本回顾了计算史的演进：从微软 Word 靠堆砌海量功能筑起护城河，到史蒂夫·乔布斯（Steve Jobs）用全触控屏取代固定实体键盘、靠“总有一款应用适合你（There's an App for That）”建立生态霸权，本质上都受限于全球开发者数量有限的“有限集合”。AI 则将软件供给从有限推向无限，自然语言大幅拓宽了人类的表达光谱，也瓦解了“把所有数字需求压缩进一台手机”的必要性。本以制作周一文章的 60 秒演示视频为例：同步录制三路摄像头、屏幕与 iPhone 画面并自动剪辑、实时改 UI、写树莓派踏板驱动，过去需要多种专业技能和数小时苦熬，如今只需构想点子并向 Claude 下达指令。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s06">
+<div class="sum-top"><span class="sum-num">6</span><span class="sum-title">听众反驳 Claude iOS 小组件：Widgetsmith 爆红史与广告商业模式之辩</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">听众乔纳森（Jonathan）与卡兰（Karan）来信猛烈吐槽本高估了 Claude iOS 小组件（Claude Widgets）的病毒传播潜力，卡兰还调侃了 Anthropic 不做广告的消费端变现悖论并附上仿特朗普语录的玩笑。本非但没生气反而大赞来信质量，随后复盘独立开发者 David_Smith 在 2020 年 iOS 推出桌面小组件首日上线 Widgetsmith、凭借一条 TikTok 视频引爆数千万下载的往事，论证只要给大众一点点创造与定制自由，市场规模就会爆发。安德鲁仍怀疑日常定制小组件的实用性，本则犀利反击这种“中央官僚式思维”，同时承认卡兰说中了一点：正因消费者在看清需求前不愿付费，广告才是普及顶尖 AI 工具、释放大众创造力的最佳商业模式，Anthropic 反广告立场实属短视。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s07">
+<div class="sum-top"><span class="sum-num">7</span><span class="sum-title">OpenRouter 年度报告解析：智能体占近八成 Token 与概率接口驱动确定性计算</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">结合赞助商 Stripe 旗下新成员 OpenRouter 分析 3.1 千万亿 Token 的年度 AI 报告，两人探讨了四组震撼数据：开源权重模型占 78% Token 消耗但闭源模型仍拿走近四分之三支出；智能体工作负载占比从 2025 年 12 月的 19% 暴涨至 2026 年 11 月的 79%；84% 的 Token 流向发布不满三个月的新模型。本回溯自己 2023 年撰写的《ChatGPT 获得一台电脑》，指出大众仍停留在“一问一答吐字”的初印象，却忽略了推理与工具调用的本质是用概率化大模型作为接口去操控确定性计算机。此外，他预测若未来算力投资过剩导致价格暴跌，OpenRouter 的商业模式将从“帮开发者找便宜算力”反转为“向背负贷款的算力方收费以导流开发者”。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s08">
+<div class="sum-top"><span class="sum-num">8</span><span class="sum-title">假如把 Vision Pro 交给 OpenAI：Siri 的短板与实时生成式界面</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">听众卢西亚诺（Luciano）提出思想实验：Vision Pro 的最大痛点是靠眼球和手指隔空操控，如果把它交给拥有顶级语音交互与智能体的 OpenAI，是否会成为终极消费级 AI 配件？本深表赞同，指出人们本就只在独处时佩戴头显，语音才是最自然的交互方式，苹果之所以做极致的眼动与手势追踪，某种程度上是在为糟糕透顶的 Siri 提供“硬件拐杖”。他进一步延展自己在 2022 年 DALL-E 2 时期提出的观点：未来的软件界面与 VR 世界都将实时按需生成（generative UI），就像他在工作台上一句话让 Claude 把段落式提示改成清晰的实时表格一样，AI 将彻底抹平虚拟现实高昂的资产制作成本。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s09">
+<div class="sum-top"><span class="sum-num">9</span><span class="sum-title">Siri 应用集成 vs. MCP 连接器，以及科技巨头的物理世界护城河</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">听众亚伦（Aaron）询问为何本反对苹果做 Siri 应用集成，却认可 Claude 与 ChatGPT 的 MCP 连接器生态。本指出连接器只是人们习惯旧 App 时的“早期桥梁”；长远来看，像提醒事项（Reminders）这类纯数据展示型应用根本没必要锁定在某个开发者预设的界面里，完全可以像 Claude Artifacts 那样直接针对底层数据按需生成排序视图——这才是更轻松而非更折腾的道路。谈到对苹果的焦虑，本阐述了宏大的“物理世界护城河”框架：当语音到芯片 0 和 1 之间的数字抽象层全面坍缩，拥有硬件（苹果）、物流实体（亚马逊）、真实人类社交关系（Meta）以及将搜索利润疯狂投入数据中心与芯片基建（谷歌）的巨头反而占据先机。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s10">
+<div class="sum-top"><span class="sum-num">10</span><span class="sum-title">苹果在智能家居的真正硬件机遇：像 AirPods 一样无 App 配对</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">延续苹果的物理护城河，本指出过去十五年苹果的故事是“把一背包电子产品压缩进一台 iPhone”，但在环境式 AI 时代，既然无需依赖第三方开发者写 App、也不用人类手动运维设备，人们反而需要更多各司其职的专用硬件，而不是每天盯着妥协的六寸小屏幕看六小时电视。安德鲁坦言如果本的方案能开箱即用他立刻买单；本由此盛赞苹果近期发布 Home View 时同步推出的 LG 温控器与施耐德（Schneider）智能门锁——它们彻底抛弃了繁琐的下载第三方 App 与热点配网流程，采用与 AirPods 完全相同的靠近弹窗一键接入体验。本认为苹果更进一步的机会是亲自下场打造全套苹果品牌的智能家居硬件。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s11">
+<div class="sum-top"><span class="sum-num">11</span><span class="sum-title">AI 究竟是不是 App 的灭绝事件？兼谈“Totally”口头禅年度盘点</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">针对听众爱德华多（Eduardo）质疑“没人会为了纯智能体设备放弃 TikTok、YouTube、Instagram 和游戏”，本澄清科技演进从来是层层叠加而非抹去过去（正如大型机与终端至今犹在）：社交网络连结的是人，Netflix/YouTube 本质是电视内容，Uber/DoorDash 交付的是物理世界的车与食物，这些当然不会消失；真正会退化为“底层实现细节”的是帮人类操纵电脑干活的工具软件。他举例自己用 Tailscale 统一身份鉴权、每天高频调用家庭零件库存系统却从不登录界面，以及打印了数百个 3D 物件却从未打开过任何 3D 建模或切片软件，并借 MacStories 创始人费德里科·维蒂奇（Federico Viticci）从死磕 iPad 生产力到全面拥抱 AI 的转变，重申自己走的是更省力的坦途。节目最后分享了听众维克什（Vikesh）用 AI 编写的“Totally”口头禅追踪网站（本以 182 胜 41 负碾压安德鲁），本也透露正用本地语音转写为节目自动生成带历史文章链接的提纲——当软件成本归零，一切需求都从“凭什么值得做”变成了“为什么不做呢”。</p>
+</a></li>
+</ol></nav>
+<div class="body-div" id="body"><h2 class="body-h">原文</h2></div>
+<div class="legend"><span class="spk-0">安德鲁·夏普（Andrew Sharp）<em>主持</em></span><span class="spk-1">本·汤普森（Ben Thompson）<em>主持</em></span></div>
+<main class="transcript" id="main">
+<section class="body-sec" id="sec-s01">
+<div class="body-sec-head"><h3>圣诞丑毛衣开箱与六英尺工作台电脑的缘起</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">安德鲁</span></div><div class="content">
+<p><span class="t">00:04</span>大家好，欢迎回到由 Stripe 为您呈现的《Sharp Tech》播客。我是安德鲁·夏普（Andrew Sharp），今天在演播室与我一同录制本年度“倒数第二期（penultimate）”节目的，是本·汤普森（Ben Thompson）。本，你最近怎么样？</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">00:18</span>我有点糊涂了，我得查一下。我印象里“penultimate”是倒数第二个的意思吧？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">安德鲁</span></div><div class="content">
+<p><span class="t">00:24</span>确实是倒数第二期。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">00:26</span>哦对！我刚才心想，这不就是你今年最后一次来这儿了吗？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">安德鲁</span></div><div class="content">
+<p><span class="t">00:29</span>我心里有数，别担心。下周我人不在演播室，不过依然随时欢迎你飞过来。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">00:35</span>我当然还是愿意飞过去，我超爱来麦迪逊（Madison）。不过你今天没穿圣诞毛衣啊。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">安德鲁</span></div><div class="content">
+<p><span class="t">00:39</span>给没在 YouTube 上看视频的听众交代一下，我们俩其实都穿了毛衣，只不过我穿的是一件普通的森林绿冬款毛衣。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">00:47</span>偏偏还是绿色的！我好失望，我本来多希望你穿件橙色、紫色之类完全不应景的衣服，这样我就能狠狠吐槽你一顿，然后再顺理成章地掏出我给你准备的礼物——就在这儿，快拆开看看。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">安德鲁</span></div><div class="content">
+<p><span class="t">01:04</span>天哪，我现在就拆吗？来看看里面是什么……我的老天爷。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">01:11</span>我给你买了一件圣诞丑毛衣（ugly sweater）。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">安德鲁</span></div><div class="content">
+<p><span class="t">01:14</span>行吧，那我脱掉身上这件不俗气的毛衣，直接换上。我们要在播客上迎来史上第一次现场换装，外加现场开箱了，直接进军网红博主赛道！</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">01:23</span>一边开箱礼物，一边“开箱”安德鲁，这节目走向越来越有意思了。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">安德鲁</span></div><div class="content">
+<p><span class="t">01:31</span>节日狂欢嘛，这期要聊的内容还特别多。趁我套毛衣的工夫，你要不要先撑一分钟场子？</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">01:37</span>我觉得我是得接管一下这期播客了，听起来今天有很多冲我来的火力啊，我有点隐隐担忧，感觉那些写邮件的听众给你撑腰壮胆了。对了，这件卫衣毛衣里其实藏了一个特别搞笑的彩蛋，我现在不能剧透，你得穿一阵子自己去发现。不过现在红配绿好看多了！我刚才看你穿绿毛衣进门真的特别郁闷。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">安德鲁</span></div><div class="content">
+<p><span class="t">02:04</span>现在效果拉满了，为了这个节目效果完全值了。说实话，我这辈子还真没拥有过一件俗气的圣诞丑毛衣，谢谢你！</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">02:12</span>其实直到今天早上之前我也没有。之前我陪女儿去一家二手店挑法兰绒衬衫，店里专门辟出了一整块丑毛衣专区，把我原本想找的衣服全挤到一边去了，当时我还挺恼火。结果今天早上一拍脑袋：“哎呀，为了圣诞特辑我得去弄一件！”今天还下了入冬第一场雪，所以我特意穿了雪地靴以示致敬。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">安德鲁</span></div><div class="content">
+<p><span class="t">02:36</span>看到地上积雪我太兴奋了！不知道华盛顿特区什么时候才下雪，当初定下每周录制的计划时，你可是向我许诺过威斯康星州的严冬的。现在雪落下来了，世界终于对味了。至于你刚才抱怨我挑选听众来信的口味，我们待会儿再算账。现在先从格蕾丝·克拉克（Grace Clark）在 Twitter（X）上的一段点评开始。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">02:59</span>顺便声明一句，我可没抱怨，我只是做好了迎战的准备。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">安德鲁</span></div><div class="content">
+<p><span class="t">03:03</span>好极了，全副武装。格蕾丝转发了你周一的文章并写道：“各位，请认识一下本·汤普森既天才又极具个人特色的一套 AI 装置：由多台设备组成的阵列，配有麦克风、摄像头，甚至还有一个类似架子鼓踩锤的脚踏板，无需拿起鼠标键盘点来点去就能直接输入；所有项目的实时画面可以在家里的任意显示器上查看；底下是一张巨大的 Uline 工业工作台托住这一切。本的这台‘电脑’长 6 英尺、重约 300 磅，却是我见过最优雅的人机沟通、对话与协作流。”我们今天当然不会扛着摄像机穿过整栋房子去你那间“地下室地牢”录制，没看过画面的听众可以点开节目说明里的链接。那张照片的配色拍得还挺好看的。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">03:58</span>每次在 Twitter 上刷到那张配图，我都觉得那完全是无心插柳撞出来的绝佳构图。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">安德鲁</span></div><div class="content">
+<p><span class="t">04:08</span>而且在向全世界展示之前你还收拾得挺干净。关于你这个仍在推进的工程项目，我有两个问题。第一个比较宏观：你在 Stratechery 上专门写它，是因为你觉得它对整个科技行业具有普遍启示。在你看来，这次实验里哪些元素对未来硬件走向具有预测价值？又有哪些纯粹属于你个人新近迷上的“折腾瘾”？</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">04:41</span>首先，我对折腾硬件可不是什么“新近上瘾”，顶多算是被超级放大了——我从小就是那种典型的爱把东西拆开再装回去的小孩。现在聊这些话题之所以很难，是因为不同人群之间横亘着一道巨大的鸿沟：一头是像我这样在旁人眼里近乎疯魔、却觉得未来走向显而易见的人；另一头则是觉得“你们染上了 AI 精神病”的人。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">安德鲁</span></div><div class="content">
+<p><span class="t">05:14</span>还有夹在中间的——比如我和约翰·格鲁伯（John Gruber）这样的人：道理我们都懂，但还不至于喝下这碗迷魂汤，跑去改造自家地下室亲手攒电脑。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">05:26</span>我想传达的核心——这也接续了上周我们聊彭博社马克·古尔曼（Mark Gurman）那篇“苹果迈向后 App 时代”报道时的讨论——究竟什么是未来计算的中心枢纽（nexus）？这可以从几个切面来看。几周前我们收到过一封绝佳的听众来信，我估计未来三年每周都能拿出来说一遍：电子商务和传统逛街购物到底有什么本质区别？电商确实更方便、能在手机上下单，但归根结底，你脑子里先有了一个想买的东西，然后再去一家商店买它。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">06:15</span>说来好笑，我这周和亚马逊 CEO 安迪·贾西（Andy Jassy）聊天时就试着向他解释这个逻辑。当然他是大公司 CEO，说话滴水不漏紧扣口径，但我至今不确定他有没有听懂我的意思——这责任在我。在传统电商逻辑里，各大平台拼死争夺的是“成为你买东西时去的那家店”，比如亚马逊觉得必须死磕生鲜杂货，因为“我现在急需买鸡蛋，顺便再带卷厨房纸吧”往往是一整趟购物旅程的触发点。但我一直以来的核心论点是：早在几年前我还没开始折腾这些硬件时我就说过，正因为 AI 的影响太过深远，它的全面落地反而会比人们想象的更久，因为它会彻底重构人类做一切事情的底层方式。我近期写的许多文章，都是在寻找具体案例来阐明这一点。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">07:26</span>拿我们买这间演播室的全套设备来说，当时吉姆（Jim）帮我们筹备，我的起点并不是“我要去 B&amp;H 网站下单某款相机”。我当然知道需要买相机，但真正的问题在上一层：我们要怎么拍？坐沙发上拍吗？（顺便一提，沙发计划泡汤了，也许下期我们能坐上正经椅子。）我们需要配什么镜头、哪几台机身、怎么把信号串起来、怎么布光？这些知识我多少懂一点，自己花时间做功课也能搞定，但直接找一位行家带着我梳理各种取舍和选项显然轻松得多，而最终“下单购买”只是这套方案自然而然滑落出来的副产品。所有真正有意思的部分都发生在更高一层的抽象维度上。在我眼里，这才叫“智能体购物（agentic shopping）”——至于最后在哪家结账成交，公司们当然在乎资金流向，但作为用户我根本不在乎，我只想把问题解决掉。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s02">
+<div class="body-sec-head"><h3>摄像头、卡尺与脚踏板：砍掉人机交互摩擦的本地语音测量流</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">08:48</span>顺便预告一下，我在写电商那篇文章时脑子里还构思了另一个小装置，以后打算专门给你做个小屏幕，随时提示“安德鲁坐直了，小心伤着腰”之类的。而工作台这套摄像头系统也是我早就想做的项目：当我在工作台上动手拼装物件，或者想给某个东西 3D 打印一个支架时，反复测量尺寸的过程简直令人抓狂。其实我改造工作台的第一步，就是往上面装了一台电脑，当时心想“这下肯定爽翻了”，结果根本不是那么回事——某种意义上固定安装的台式机甚至比能随手挪到手边的笔记本还难受。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">09:40</span>你想想看：我拿卡尺量出一个 3.34 毫米，就得放下卡尺和零件，走到电脑前敲键盘，或者用语音输入——可哪怕用语音输入，你也得伸手点一下录音听写按钮、说出数字、再点停止、按回车，然后走回来重新拿起零件量下一个尺寸，还得小心翼翼别手滑敲错小数点。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">安德鲁</span></div><div class="content">
+<p><span class="t">10:02</span>你所有的时间全花在工作台和电脑之间来回折腾上了。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">10:07</span>没错，所有这些摩擦之所以存在，纯粹是因为过去我们操作计算机的唯一途径就是迁就这些图形界面。我就想：我干嘛非得打开 Claude 客户端或者 OpenAI 客户端？为什么不能直接开口告诉模型我想要什么？于是我就在工作台上装了麦克风，配了一个脚踏板来触发收音（我下一步想做到连踏板都不用踩，直接开口就行）。顺便回应一下大家关心的隐私问题：我这套语音识别模型全是在本地运行的，音频和摄像头画面都在本地捕获处理，只有最终提取出的文本请求才会发往云端推理。现在我站在那儿，踩一下脚踏板报一个数、踩一下报一个数，而且面前的显示屏会实时标出我下一步该量哪个部位。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">安德鲁</span></div><div class="content">
+<p><span class="t">11:14</span>它听见你报数就自动填进去，懂了。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">11:17</span>对，完全不用低头看手机或跑去瞅电脑屏幕，整个流程行云流水，以前只够量两个尺寸的时间，我现在轻轻松松能量完十个。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">安德鲁</span></div><div class="content">
+<p><span class="t">11:31</span>而你是用一台树莓派（Raspberry Pi）加上几个看起来像乐器踩锤一样的踏板把这套系统攒出来的。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">11:41</span>那些踏板其实本来就是给电脑设计的，出自一家叫 Kinesis 的公司——我平时用的也是他们家的键盘——不过外形确实很像架子鼓踏板，我在桌下放了三个。但跳出技术细节看本质：我的目标根本不是“使用电脑”，我的目标是测量零件、制造东西！AI 所做的，就是把“动手测量”与“围绕测量结果生成后续产物”之间那一整层繁琐的中间环节彻底坍缩掉。这和刚才说的买演播室器材如出一辙：我只管规划办公室录影棚、拿到相机镜头灯光、坐下来录播客，中间那一大摊子事全都可以被 AI 折叠掉。更妙的是，干这些事的可以是同一个 AI——陪我在工作台上量热靴支架尺寸的 AI，早就知道这间演播室的来龙去脉，因为演播室控制应用也是它写的！几周前我写过一篇文章，说理解智能体（Agent）最好的方式就是：它们会把所有事情都记下来。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s03">
+<div class="body-sec-head"><h3>“多设备、单一 AI”范式：当智能体接管设备运维与后台并行计算</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">13:06</span>在现实生活里，把所有事情都白纸黑字记下来有多大好处？用处太大了！过去人们太习惯于给自己的日常生活充当“底层系统协调员”了——脑子里得记着干这个、记着干那个，顶多借助待办清单或备忘录之类的小工具，每天花大量精力给自己的人生做系统运维。有人享受这种掌控感，但我极度讨厌，也干得一塌糊涂。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">安德鲁</span></div><div class="content">
+<p><span class="t">13:53</span>所以 AI 等于把你解放了出来：你把这份苦差事交给唯一一个 AI，让它跨设备一路跟着你。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">14:02</span>没错！既然它是跟着我走的，我凭什么要把它囚禁在某一台设备里？这就引出了更深一层的推论，也是我对古尔曼引发的那场争论、以及我和你还有格鲁伯近期辩论的直接回应：手机不再是我计算体验的中心。我体验的中心是那个 AI——我当然可以通过手机访问它，但同样可以通过家里的电视、工作台上的屏幕、我的各台 Mac 去访问它。这绝不是传统意义上“多设备同步”的概念，不是我在这台设备上算一点、那台设备上算一点；计算本身是脱离终端独立存在的，甚至不再以我的实时注意力为中心。就在咱们录这期播客的此时此刻，我的后台就有好几个项目正在自动写代码。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">安德鲁</span></div><div class="content">
+<p><span class="t">15:00</span>你现在真是无时无刻不在写代码。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">15:02</span>某种程度上是这样，但那是因为它变成了完全独立的并行进程，不再受限于我个人的时间、注意力和协调精力去串行推进。这是一种截然不同的计算范式。我完全理解现在外人看起来会觉得古怪透顶，眼下也不会有普通人自己动手干这个——</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">安德鲁</span></div><div class="content">
+<p><span class="t">15:32</span>没人会像你这样亲手拼凑这一套系统来免去跑回电脑前的麻烦。不过我真正好奇的是，你在文章里写“多设备、单一 AI 或许是我们所有人未来的计算形态”，可问题在于：我并不想让生活里多出一堆设备，每多一台设备就意味着多一份操心、维护和系统更新的负担。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">16:09</span>你为什么要亲自干那些事呢？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">安德鲁</span></div><div class="content">
+<p><span class="t">16:12</span>也许不用，难道你指的是未来的设备都会像你工作间里那样极度简化？</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">16:19</span>不不不，重点不在于设备简不简单，重点在于“由 AI 来维护它们”！</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">安德鲁</span></div><div class="content">
+<p><span class="t">16:26</span>好吧，假设未来家里有十台设备，楼上有摄像头、每层楼都有麦克风，全都由 AI 在后台无感维护……</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">16:37</span>我观察过一个很有意思的生活现象：有时候别人拼装宜家家具之类的东西找我帮忙，我问“说明书在哪儿？”，他们居然说不知道。按理说论摸索拼装的能力我应该还算不错，可偏偏我是那个最一丝不苟逐字读说明书的人。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">安德鲁</span></div><div class="content">
+<p><span class="t">17:08</span>太真实了（Totally）！上周我们就聊过，我现在买新电子产品根本不看说明书，开箱要是不好使，直接找 ChatGPT 问怎么排障。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">17:22</span>哪怕在 AI 出现之前，绝大多数人也不好好看说明书。我想说的是，这个故事和设备运维是一个道理：认为你、我或者任何普通人应该亲自给自家电脑做繁重系统运维的想法，本身就荒谬透顶！AI 做这件事比人类强太多了。我家里的电子设备数量远比你多，但听完你的描述，我花在维护和排障上的时间反而比你少得多，因为它们全被自动打理好了。前阵子我甚至在考虑要不要关掉一部分通知：我家跑着一套全屋监控服务，任何设备掉线或闪断我都会收到推送；但往往才过 5 秒钟，第二条推送就来了：“已恢复在线”。有时候是设备自己闪了一下，但很多时候是因为我的智能体同样收到了告警，直接冲上去把它重启修好了。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">安德鲁</span></div><div class="content">
+<p><span class="t">18:37</span>到这个地步，你的系统里几乎已经不需要“人在回路（human in the loop）”了。明明你自己是完全有能力应付复杂界面的极客，甚至你内心深处还有点病态地享受折腾这些……</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s04">
+<div class="body-sec-head"><h3>为何 OpenAI 的 Skydive 未能打动本，以及机械臂能否接管工作台</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">18:57</span>不，现在一点也不享受了！我可能提前剧透了后面的话题，但这正是为什么我对 OpenAI 刚发布的那个叫……糟糕，我老把它叫成《大破天幕杀机（Skyfall）》——对，Skydive！我对 Skydive 提不起太大兴趣的原因就在这里。迄今为止所有的用户界面软件——也就是 Skydive 在屏幕上操控的那些东西——本质上都是专门给人类看的交互界面，底下真正干活的全是代码，全是在摆弄处理器上的 0 和 1。过去的路径是：我的大脑 → 某种输入设备 → 人类可交互的软件界面 → 最终改变处理器上的 0 和 1。既然如此，我们干嘛还要保留中间那一整套界面？AI 完全可以直接穿透到底层去！</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">安德鲁</span></div><div class="content">
+<p><span class="t">20:12</span>话虽如此，我觉得 Skydive 令人惊叹的地方在于，它直观展示了 AI 操控当今现有电脑的能力，而且动作快得惊人，这对很多普通人来说依然非常新鲜。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">20:26</span>这我绝对承认，它是个非常炸裂的演示，而且在现实过渡期确实重要——尤其是很多企业级软件嘴上说会提供无头（headless）API，心里打的算盘却是故意留几个关键功能逼你必须打开他们的客户端界面。现在这条路走不通了，因为电脑自己点按 UI 比人类还溜。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">安德鲁</span></div><div class="content">
+<p><span class="t">20:48</span>而且传统软件摩擦太大了。过去两年我重度使用 AI 后最大的感受就是，我对其他普通软件难用程度的忍耐力断崖式下降。如果能直接把 AI 对准旧软件动嘴指挥，这确实是近期很合理的计算形态；而你描绘的则是更长远、彻底推倒重构的终局。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">21:15</span>完全正确。太多人被今天的工作方式锚定死了：今天你得操作软件去画 3D 模型，于是大家欢呼“哇，AI 也能操作这款软件去画 3D 模型了！”我就纳闷：干嘛不让 AI 直接生成 3D 模型？人们总把“操作软件”当成待完成的任务本身（job to be done），其实根本不是——软件只是达成真实目标的跳板，不管是为了医疗健康结果，还是为了在现实世界里造出某个物件。我打印的小玩意儿当然无足轻重，但放眼整个制造业，过去许多所谓的“工作岗位”本质上只是“界面操作员”，负责在“我想要达成某个结果”和底层执行之间做人工翻译，而 AI 正在把这些中间步骤一次性折叠掉。对了，我刚又买了一把带蓝牙和开源框架的数显卡尺，还没来得及配置——我的终极目标是把零件放到摄像头底下按一下卡尺上的按钮，摄像头自动看清我在量哪条边，读数直接蓝牙飞进系统，连开口报数都省了！</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">安德鲁</span></div><div class="content">
+<p><span class="t">23:28</span>沿着这个思路，听众大卫（David）来信说：“我超爱本的 AI 电脑，也打算给自己的项目搭一套。但看完视频我不禁觉得，也许再过一年这套系统就会过时——目前人类在系统里充当的是 Claude 的灵巧双手，可考虑到前沿模型控制机械臂的进步速度，到 2028 年或许这一切都不再需要人类插手；又或者它不会淘汰，本只需给工作台升级一对机械臂，整个地下室就能变成全黑灯无人化工厂（lights-out factory）。”你怎么看？</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">24:12</span>真巧，我正好有个朋友在折腾机械臂！因为 3D 打印机有个典型痛点：打完一盘之后必须有人把成品从打印底板上铲下来，才能开始下一轮打印，我第一时间就动过用机械臂自动清盘的念头。不过从宏观战略上看，这里必须划清“物理世界”与“数字世界”的根本界限。我之所以对 Skydive 不感冒，是因为早在电脑操控（computer use）刚跑通却慢如蜗牛的时候，只要做科技圈最简单的线性外推——“一切计算都会越来越快，很快就会快上一百倍”——就能看清今天的局面；只是大众往往看不见芯片每秒几十亿次的数学运算，唯有亲眼看到光标在屏幕上飞速挪动时才会像被重锤击中一样震撼。（顺便说一句，我身上这件丑毛衣穿着真舒服，搞得我都想去二手店多淘几件了。）</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">26:28</span>回到正题：机械臂乃至人形机器人之所以拥有真正的长远未来，而 Skydive 没有，核心区别在于——我们人类肉身存在于物理世界里！我们会继续围绕人类的尺度去建造物理世界，而且在物理世界里替换基础设施既昂贵又艰难；反观数字世界，你和我并不活在 0 和 1 里面。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">安德鲁</span></div><div class="content">
+<p><span class="t">27:22</span>这就好比自动驾驶：理论上你可以重新铺设专门与无人车通信的智能道路，但现实中路上跑满了人类驾驶的旧车，自动驾驶汽车不得不与人类司机混行，难度就陡增了；要把整座城市按 Waymo 的理想重新翻修一遍，可比推倒重写软件技术栈难太多了。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s05">
+<div class="body-sec-head"><h3>从“总有一款应用适合你”到按需生成软件：工作台多机位演示是如何诞生的</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">27:55</span>这一点至关重要！过去我们对计算的认知全部建立在“尽可能通用的单一计算机”之上：配齐键盘、鼠标和屏幕，再写各式各样的软件去干不同的活。软件种类虽然繁多，但终究受限于全世界会写代码的人数上限。用户想办成一件事，只能去市面上祈祷恰好有开发者写过对应的软件；往往没有完全贴合的，于是就演变成了像微软 Word 那样塞进五百亿个功能的巨无霸——我明明只需要其中 20 个功能，但每个人需要的 20 个功能各不相同，这恰恰构成了微软 Word 的护城河。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">29:02</span>智能手机也是一模一样的逻辑。顺便问一句，我的折叠屏双屏手机（Duo）依然棒极了，你买了吗？现在错失恐惧症（FOMO）指数到几分了？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">安德鲁</span></div><div class="content">
+<p><span class="t">29:14</span>还没买。我在你和另外几个极客的群里天天听你们吹爆，目前心动指数大概 6 到 7 分吧，等攒到 8、9 分我就去剁手。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">29:33</span>好吧，我是挺卖力安利的。回想当年史蒂夫·乔布斯（Steve Jobs）发布初代 iPhone 时的神来之笔：他在大屏幕上放出当时市面上所有的智能手机，指出那些手机下半截永远焊死了一块实体键盘，不管你当下的场景需不需要按键它都占着一半机身；如果把整面机身都变成屏幕，需要按键时调出来、不需要时收回去呢？这极大地拓宽了人类与数字世界高效交互的可能性，但你依然被一道关卡死死卡住：有没有第三方开发者愿意为你想要的功能写出那个 App？苹果之所以称霸，是因为它聚集了最多的开发者、拥有最丰富的应用生态，当年铺天盖地的广告词就是“总有一款应用适合你（There's an App for That）”。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">30:59</span>但即便如此，那依然是在一个“有限集合（finite set）”里打转——开发者人数不是无限的，开发周期要花时间，哪怕你自己掏钱雇程序员定制，也没法百分百精准传达意图。而今天发生的历史性剧变，是从“有限集合”跃迁到了“无限集合”：你不再需要等待开发者，自然语言成了终极人类接口，交互的边界不再受制于触控或按键，只取决于你表达自身意图的能力。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">安德鲁</span></div><div class="content">
+<p><span class="t">32:34</span>而在这种语境下，具体的硬件终端之间也就变得可以互相替代了。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">32:39</span>准确地说，是“把所有数字需求强行压缩进随身携带的单一物理设备里”的必要性彻底消失了！既然软件生产成本归零，AI 可以随时随地在任何最顺手的终端上按需显化出你想要的软件。就拿我周一文章里顺手一笔带过的那段 60 秒工作台演示视频来说——放到几年前，光是“我怎么拍出这段演示”本身就够我写一整篇长文了：现场有三路不同机位的摄像头外加一路屏幕录制，专门写了一套程序同步采集四路画面，接着自动挑出我实时修改 UI 和连续测量的高光片段，剪成一支 60 秒短片。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">安德鲁</span></div><div class="content">
+<p><span class="t">33:36</span>太好了，我就想让你展开讲讲这个！我知道你是周日晚上动笔写那篇文章的，放在旧范式下，光剪出这么一段专业水准的多机位视频起码得折磨你四个小时以上。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">33:52</span>何止四个小时！我还得先到处找合适的导播剪辑软件、学会怎么调音画同步、怎么多轨混流……而这次我只是直接吩咐 Claude 去办。中间还出了个搞笑插曲：除了房间全景摄像头和顶置俯拍摄像头，我还架了一台 iPhone 当第三机位；几天前我就交代 AI 把多机位采集准备好，结果那台 iPhone 刚好自动升级了系统，卡在“欢迎体验新版本”的引导界面上导致 AI 连不进去。AI 当时提醒了我一句，我随手解锁后却把这茬给忘了；等周日正式开拍时它才告诉我“iPhone 端的采集 App 还没编译部署呢”，气得我直喊“我两天前不就交代你了吗！”不过即便如此，它现场花二十来分钟就把 iPhone 端采集程序写好装上，顺顺利利录完了全程。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">35:33</span>关键在于，外人总以为我是某种深不可测的技术专家，可我今天干成这件事所需的专业门槛，比五年前低了无数个数量级！五年前你得懂多机位视频编码、懂非线性剪辑、懂前端界面渲染，还得懂怎么在树莓派上给 Kinesis 脚踏板写底层驱动——我压根不知道世上有没有现成驱动，也完全不需要操心。放在以前，我连动这个念头都不会有，只会乖乖把一台电脑摆在工作台上敲键盘。这当然也折射出残酷的一面：当我说“专业门槛被抹平”时，某种程度上也是在描述部分传统技能岗位的消解。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">安德鲁</span></div><div class="content">
+<p><span class="t">37:02</span>不过大家之所以觉得你是怪咖，是因为你乐在其中地承受了搭建这套系统的摩擦——比如把树莓派挂到工作台背面、研究该买哪款脚踏板。99% 的普通人可不愿意折腾这些，还是得等硬件厂商把成熟方案端出来。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">37:37</span>那你猜我是怎么知道该买哪款脚踏板的？直接问我的智能体啊！外界以为很难的每一步其实都极其简单，整件事里唯一真正难的，是冒出“我想这么干”的那个念头。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s06">
+<div class="body-sec-head"><h3>听众反驳 Claude iOS 小组件：Widgetsmith 爆红史与广告商业模式之辩</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">安德鲁</span></div><div class="content">
+<p><span class="t">38:08</span>太疯狂了。在一连串关于苹果的提问之前，我们先看另一个热门争议点。听众乔纳森（Jonathan）来信说：“在周三的每日更新里，本说如果 Claude 小组件（Claude Widgets）真正实现病毒式传播他一点也不会惊讶；但我觉得这不太可能，因为大家根本不会觉得稀奇——所有想要桌面小组件的人早就用上 Widgetsmith 了。”这封信发来时我还没读你周三的文章，得知你居然断言 Claude 小组件能病毒式走红，我也吃了一惊。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">安德鲁</span></div><div class="content">
+<p><span class="t">38:35</span>紧接着就在咱们开录前，订阅了快十年的老读者卡兰（Karan）也发来长信：“我很喜欢本分享他自建硬件系统的近况，但本总爱把自己的个人偏好错误推广到大众身上，周三那篇长篇大论吹捧 Claude iOS 小组件制作器的文章就是集大成者——这波预测的保质期大概会和当年吹 Meta Vibes 一样短。第一，本不是整天说普通消费者绝不会掏钱买软件，而 Anthropic 又发誓绝不做广告吗？既然 Anthropic 压根不在乎普通消费端，诱导大家做一堆小组件有什么意义？这种生态锁定能帮他们赚到一分钱吗？第二，更核心的问题在于——虽然不想学保罗·克鲁格曼（Paul Krugman）当年看衰互联网那样武断——绝大多数人根本没有任何小组件需要自己动手做。固然会有极少数极客爱死这个功能，但把它拔高成什么宏大战略布局未免夸大其词；更离谱的是，居然声称 iOS 小组件是比 Skydive 更高明的‘银河级神机妙算’（Skydive 可是我用过最惊艳的产品之一），这说明本有点吸嗨了自己酿的迷魂汤了。依然爱你们，也爱新的视频版节目，希望你们喜欢身上的毛衣！如果说话太直还请见谅，毕竟某位名人曾说过：‘Stratechery 对我很不满意，没关系，我还是会继续读那堆垃圾的。’——唐纳德·特朗普（Donald Trump）。”本·汤普森，多棒的一封信啊！</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">40:08</span>他有没有顺手用 AI 生成一张伪造的特朗普推文截图附在邮件里？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">安德鲁</span></div><div class="content">
+<p><span class="t">40:13</span>他没做截图，放在今天要生成一张简直易如反掌。卡兰，下次还得再接再厉啊！你怎么回应？</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">40:19</span>很多人不明白什么样的读者来信会让我们读得津津有味。最让人烦躁的来信是曲解我的原话，或者完全脱离我一贯的写作脉络、用最狭隘的字面意思去抠某半句话；但如果你是正面迎战、火力全开地怼我？我爱死这种信了，卡兰这封信写得棒极了，毫无槽点！不过我想说，卡兰的看法代表了相当普遍的共识；而有意思的是，前面乔纳森拿“大家早就有 Widgetsmith 了”来反驳我，我从 Widgetsmith 这段历史里得出的结论却恰恰相反。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">40:55</span>2020 年苹果首次在 iPhone（iOS 14）上开放主屏幕小组件时，我专门写文章分析过 Widgetsmith 的故事。它的开发者名叫大卫·史密斯（David Smith，网名 _DavidSmith），曾和马可·阿门特（Marco Arment）长期合办过一档非常棒的 iOS 开发播客。他特别擅长在冷门细分生态里当“小池塘里的大鱼”——比如当年几乎没人给 Apple Watch 开发独立应用，他却第一时间利用苹果开放的新 API 做出了爆款计步器，靠着每次苹果一发新特性就在首日上线适配应用，建立起一整个应用矩阵，过上了非常体面的独立开发者生活。到了 2020 年 iOS 开放桌面小组件首日，他又第一时间推出了以自己姓氏命名的 Widgetsmith，允许用户像拼拼图一样自定义小组件配色、放个时钟或日历。结果呢？有人在 TikTok 上发了一条展示用它美化桌面的短视频（我文章里附了当年那条原视频链接），瞬间引爆全网，收获了成百上千万乃至数千万的下载量！</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">安德鲁</span></div><div class="content">
+<p><span class="t">42:36</span>所以你是因为这段历史，才觉得自定义小组件完全有可能实现病毒式破圈。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">42:43</span>对！这里的启示在于：苹果哪怕只是把极其微小的一丁点自定义空间释放给大众，人们都爱疯了、玩疯了！坦白讲，比起咱们很多写信的读者，我对全人类的创造力抱有高得多的评价。很多读者把普通大众看成只会乖乖吞下饲料的愚蠢牛羊——固然在面对不想干的苦差事时，很多人确实只会敷衍了事；我本人也确实处在光谱的极端，凡事都想亲手搞懂、拥有极高的主观能动性（agency），否则我也不会穿着圣诞毛衣坐在这儿聊聊天就能挣钱。但我依然愿意多给普通人一点信任：当年 App Store 为什么会大爆发？事前没有任何人预料到 App Store 会长成后来的庞然大物，正是因为普通人心里有无数想做的事，而苹果创造了条件，让大卫·史密斯这样的开发者能做出成千上万个解决小需求的小应用——而在当年每一步演进的路上，大概都有像卡兰这样的人在旁边泼冷水说“没人会用这些花里胡哨的东西，大家只想用 Excel”。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">44:26</span>纵观整部计算发展史，我看到的铁律是：技术门槛越民主化、做一件事变得越容易，整个市场的总盘子就会变得越大。过去总有克鲁格曼式的傲慢论调，就像计算机史上那句著名的断言“全世界总共只需要六台计算机”。结果呢？大家想自己跑程序，于是每张办公桌上都有了一台电脑；接着电脑装进了每个人的口袋里，每跨越一步，市场规模都呈指数级扩张。可偏偏到了今天——当你再也不需要祈祷某个程序员替你写软件、再也不需要迁就特定设备配置、真正可以用自然语言做任何事情的历史性时刻——大家却突然一口咬定“市场到此为止了，未来的需求盘子反而会比今天更小”？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">安德鲁</span></div><div class="content">
+<p><span class="t">45:23</span>这番辩护真是慷慨激昂，然而——Claude 小组件还是不会火出圈的。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">45:31</span>它确实未必会火，但那是另一码事——</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">安德鲁</span></div><div class="content">
+<p><span class="t">45:36</span>就小组件这个具体形态而言，我的第一反应和卡兰、乔纳森很像。我之前不了解 Widgetsmith，但我自认也算主观能动性挺高的人，同样穿着圣诞丑毛衣坐在这儿录播客——</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">45:50</span>我真是迫不及待想看你穿够次数之后发现毛衣上那个彩蛋时的爆笑表情了。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">安德鲁</span></div><div class="content">
+<p><span class="t">45:56</span>那个留到会员问答节目再揭晓吧。我看完 Claude 小组件的演示觉得挺酷，它显然通往我们过去一年一直在聊的“按需生成软件与动态 UI”；但每天自己捏定制小组件到底有多大实用价值？官方演示里展示的是做一个带 Zoom 会议链接的日程小组件，我实在看不出这能成为打动大众的刚需痛点。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">46:29</span>这就是为什么你总喜欢各种监管政策——因为你骨子里相信某个坐在中央的人能够穷尽想象出普通大众想要做的一切事情！</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">安德鲁</span></div><div class="content">
+<p><span class="t">46:42</span>我可没说不该允许它存在，我很开心他们发布了这个功能，我只是怀疑有没有真实的大众市场需求。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">46:50</span>我是故意损你一下，但这背后的底层逻辑是一脉相承的：为什么像我这样的人总在提醒“当心监管和设限带来的机会成本，想想那些因此永远不会诞生的创新”？相信市场，就是相信普通人会创造出任何中央官僚事前都觉得荒唐、绝不会批准的新鲜事物。如今整个科技圈弥漫着一种根深蒂固的“中央官僚心态”，天天眼巴巴盼着科技界最大的中央官僚——苹果公司——哪天开恩赏赐我们某个功能。世界不是这么运转的，一旦人们意识到自己能做更多事，创造力就会喷涌而出。不过话说回来，Claude 小组件真正的问题在于：我认为 Anthropic 排斥广告的立场愚蠢至极！卡兰信里那一点切中要害——如果这个小组件功能是发在免费带广告的 ChatGPT 里，它火出圈的概率会大得多。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">安德鲁</span></div><div class="content">
+<p><span class="t">47:53</span>如果是 ChatGPT 发的确实会火，这倒是真的。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">47:56</span>对啊！这恰恰印证了我一贯力挺广告商业模式的观点：因为大众在亲眼见识之前根本不知道自己想要什么，自然不会预先掏钱付费；而广告模式能把最顶尖的工具免费交到每个人手里，顺便教会他们怎么用。科技公司的人最糟糕的一点就是不会做贴近生活的演示，翻来覆去只会演示订机票或者刚才你吐槽的“带 Zoom 链接的会议卡片”；真正的魔法来自于解锁全人类的创造力，而能最大化释放这种创造力的商业模式就是广告。这就像为什么我一直反对文章搞“微支付（micropayments）”：写一篇文章要投入大量前期心血，事前根本不知道谁会买单，存在严重的时间错配；而订阅制卖的不是单篇文章，而是你对我长期持续创作的——等等，开录前 15 分钟我刚查过那个法语词怎么发音来着？“Oeuvre（全部作品集）”！结果为了把这个词编进段子里，我把自己原本想串起来的逻辑线彻底搞丢了，话筒都快撞翻了，真是搬起石头砸自己的脚。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s07">
+<div class="body-sec-head"><h3>OpenRouter 年度报告解析：智能体占近八成 Token 与概率接口驱动确定性计算</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">安德鲁</span></div><div class="content">
+<p><span class="t">49:45</span>没关系，我们待会儿再捡回来，后面还有一大串关于苹果的问题。在此之前，正如开场提到的，本期节目由 Stripe 赞助播出。本周我们要聊的是 Stripe 大家庭的最新成员 OpenRouter——他们刚刚发布了年度《AI 现状报告（State of AI）》，分析了高达 3.1 千万亿（quadrillion）个 Token 和 2090 亿次请求。报告发现，截至 11 月下旬，开源权重模型（open-weight models）占据了 OpenRouter 上 78% 的 Token 消耗量，但闭源模型（closed-weight models）依然拿走了近四分之三的资金支出；即便廉价模型日益普及，从 1 月到 11 月中旬，闭源模型上的总支出仍增长了近六倍。另外还有两组惊人的数据：智能体工作负载（agentic workloads）占 Token 消耗的比例从 2025 年 12 月的 19% 飙升至 2026 年 11 月的 79%；与此同时，AI 模型的保质期极短，11 月份有 84% 的 Token 流向了过去三个月内刚发布的新模型。在这些数据里，哪一项最让你眼前一亮？</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">51:01</span>最让我触动的肯定也是你最看重的那条：智能体工作负载的 Token 占比在一年间从 19% 暴涨到 79%。尽管我老早就写文章分析过这一趋势，但直到今天，无数人对大模型的认知依然停留在 ChatGPT 刚问世时的第一印象——你输入一个问题，模型每生成一个 Token 就往你的屏幕上实时吐出一个字。整个“推理时代（reasoning era）”的范式转移似乎完全从大众头顶略过了：如今为了得出一个回答，模型在幕后用于思维链推理、调用外部工具所消耗的 Token 数量，比最终呈现在你屏幕上的文字多出成百上千倍。我早在《ChatGPT 获得一台电脑（ChatGPT Gets a Computer）》那篇文章里就写过，长远的终局一定是你与模型交互，再由模型代表你去操控计算机——所以原谅我对 Skydive（差点又叫成 Skyfall）提不起兴致，AI 操控电脑这件事从一开始就是明牌。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">安德鲁</span></div><div class="content">
+<p><span class="t">52:31</span>容我插一句，你说“老早就写过”，其实也就九个月前写的吧？</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">52:36</span>不，是 2024 年写的！（稍后本更正为 2023 年）大家回头去读读《ChatGPT Gets a Computer》，我觉得相当有先见之明——看来演播室里真得装个铃铛，每次我自吹自擂拍自己肩膀时你就敲一下。当时我的核心论点是：世人太执着于大语言模型“概率化（probabilistic）”的本质，却完全看漏了真正的方向——正是大模型的概率化特性提供了极其灵活的自然语言接口，进而去驱动底层“确定性计算（deterministic computing）”！这才是所有智能体和工具调用的精髓，也是为什么大模型能做出惊人的数学发现：计算机本就是精密的逻辑机器，模型通过操控计算工具去海量迭代验证，做到了人类单凭大脑无法企及的探索。而 Skydive 不过是把幕后早已发生的一切渲染成屏幕上的像素动画展示给你看——它让人震撼是因为“肉眼可见”，而不是因为“技术全新”，甚至从架构上看反而是多套了一层视觉抽象的倒退。79% 的智能体 Token 占比，正是这一幕在全行业真实上演的铁证。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">安德鲁</span></div><div class="content">
+<p><span class="t">54:52</span>确实，我之所以喜欢这组数据，就是因为它用硬核数字量化了过去 12 个月我们在播客里聊的一切。另外“84% 的 Token 流向近三个月内发布的新模型”也很有意思，这简直是把前沿实验室架在高压锅上炙烤，必须一刻不停地砸钱迭代。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">55:20</span>这也恰恰体现了 OpenRouter“单一 API 一键切换模型”的价值。更耐人寻味的是，OpenRouter 本质上是对“AI 算力泡沫是否存在及其形态”的一场双向押注：眼下算力紧俏，它向开发者收费，帮你跨得州、巴西或印尼寻找性价比最高的模型推理算力；但假如未来真如怀疑论者担心的那样出现“过度基建、算力泛滥、推理价格跌向零”，届时真正火烧眉毛的将是那些举债买卡的数据中心老板以及借钱给他们的银行和信贷市场。到那一刻，OpenRouter 的商业模式就会瞬间反转——算力持有方会排着队付钱给 OpenRouter：“求求你把平台上已经接入统一 API 的全球开发者流量导给我们的机房吧，帮我们把闲置算力变现！”</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">56:50</span>从这个角度看，Stripe 收购整合 OpenRouter 简直顺理成章：Stripe 原本是资金流（美元与美分）的底层基础设施，现在则握住了 Token 流的底层基础设施。两者相似却有一处量级差异：当年网络中立性辩论中有人把宽带比作自来水管道那样的公用事业，马克·安德森（Mark Andreessen）曾粗俗但精准地反驳过一句——“人类的排泄量可不会每年翻十倍！”美元货币供应量和电商交易额固然每年稳步增长，但 AI Token 消耗量的十倍速爆炸完全是另一个维度的物种。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">安德鲁</span></div><div class="content">
+<p><span class="t">58:00</span>没错，OpenRouter 通过单一 API 提供数百个 AI 模型的接入，帮开发者按成本、性能与可靠性灵活路由请求。顺便说一句，我刚才之所以问你那篇文章的发表日期，是因为你说“好久好久以前”，结果也就两年前——AI 领域过去三年的演进密度实在太夸张，三年体感上像过了十五年一样。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">58:30</span>抱歉，我必须诚实纠正一下：我刚才记错了，那篇文章其实是 2023 年写的！</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s08">
+<div class="body-sec-head"><h3>假如把 Vision Pro 交给 OpenAI：Siri 的短板与实时生成式界面</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">安德鲁</span></div><div class="content">
+<p><span class="t">58:38</span>好吧，那我错得更离谱了！言归正传，我们来集中回答一批关于苹果的听众提问。卢西亚诺（Luciano）来信说（看你已经在揉肩膀准备自夸了，我真是无比期待假期赶紧到来）：“今年一月本曾撰文指出苹果依然没搞懂 Vision Pro，白白浪费了它在体育赛事直播上的潜力。或许本只猜对了一半——苹果确实没搞懂它，但本当时也没看透：也许 Vision Pro 从头到尾就不该围绕视频打转，它其实是生逢其时前夜的终极消费级 AI 配件！OpenAI 发布 Skydive 启发了我：头显最大的痛点一直在于需要用户靠眼球盯着、手指在半空中捏合来费力操控；如果直接开口跟它说话，这个痛点就迎刃而解了。我完全能想象自己置身于环绕四周的智能体窗口中，用视线和语音指挥每一个智能体；或者换成你的场景，大声口述一个 3D 模型构想，在头显里立体检视一番，再一键发给心爱的 3D 打印机。由此引出我的思想实验：假如苹果把 Vision Pro 的硬件与团队整体移交给 OpenAI，OpenAI 会拿它做出什么？我觉得他们会把它打造成爆款。”你怎么看？</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">59:55</span>容我先拉拉筋活动一下肩膀，准备回顾我的老观点了——这封信写得太好了！Vision Pro 最大的软肋之一，确实在于语音从第一天起就该是它最核心的交互界面。你想想看，绝大多数人本来就只在独自一人时才戴 Vision Pro，毕竟戴着它没法跟身边人正常社交。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">安德鲁</span></div><div class="content">
+<p><span class="t">1:00:23</span>我确实完完全全只有在自己独处时才会戴上 Vision Pro。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">1:00:27</span>既然反正是一个人待着，自言自语开口说话有什么好尴尬的？卢西亚诺这封信点醒了我一个此前被严重低估的事实：Siri 的糟糕透顶，在极大程度上拖垮了 Vision Pro 的产品魅力！苹果在 Vision Pro 上做出的隔空手势和眼动追踪固然炫酷好玩，但从某种意义上说，那整套叹为观止的硬件交互工程，全是为了掩盖“Siri 烂泥扶不上墙”而不得不发明出来的昂贵硬件拐杖！</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">安德鲁</span></div><div class="content">
+<p><span class="t">1:01:01</span>软件拉胯逼出来的硬件炫技。那要是真交给 OpenAI 呢？</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">1:01:08</span>早在 ChatGPT 问世之前、大概 2022 年初 DALL-E 2 刚出来那会儿，我就写过一篇文章断言：这就是虚拟现实（VR）的未来——不仅如此，长远来看我们所有的软件界面都将是实时生成的（generated interfaces）。传统软件设计讲究把界面流程焊死在石头上，产品经理们美其名曰打造“黄金路径（golden path）”，引导用户在正确的时机点击正确的按钮以达成目标；可比“黄金路径”更棒的是“黄金传送门”——你想要的结果直接达成，压根不用操心中间点击哪几个步骤！</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">1:02:01</span>这也正是我在工作台演示视频里特意展示的一幕：工作台屏幕上那张界面并不是预先写死的固定软件。最初搭好系统时，Claude 把我需要测量的尺寸要求写成了一大段文字显示在屏幕上，我一看就烦：“这跟用愚蠢的聊天窗口有什么区别？我想要一张一目了然的表格，清楚列出当前测到第几项、下一项量哪里，我报第 6 项啪地填进去、第 7 项啪地填进去！”于是我直接开口对它说：“别用段落显示，改成表格形式。”虽然前两轮迭代里 Claude 老把字号调得要么巨大无比、要么小得看不清，折腾了两三次才调到舒服的中间值，但本质上我就是在实时按需生成 UI！放到 VR 头显里更是如此：过去主机游戏和 VR 最大的瓶颈在于 4K 乃至全三维空间的数字资产制作成本高得吓人；一旦切入实时生成，你不仅能生成奇幻游戏世界，更能随时随地用语音“言出法随”地生成专属生产力工作空间。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">安德鲁</span></div><div class="content">
+<p><span class="t">1:04:27</span>不过对卢西亚诺设想的最大反驳在于，Vision Pro 一代硬件本身也太沉了、过度设计且方向跑偏，绝大多数人戴上 45 分钟以上就会难受；此外苹果也没能激励开发者为这个平台开发生态。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">1:04:52</span>激励开发者的唯一办法就是先拥有足够多的用户——这正是今年一月我提出“苹果应该全力买断体育赛事 VR 直播”的立论基础，因为那是苹果理论上能自己掌控、足以吸引海量消费者买单从而打破“先有鸡还是先有蛋”死循环的杀手级场景。可惜苹果在 Vision Pro 内容生态上毫无创意、一败涂地。但卢西亚诺的来信让我意识到另一条破局之路：解决“没有第三方开发者”的终极答案，不就是“不再需要人类开发者，让 AI 当终极开发者”吗？试想一下，如果戴上 Vision Pro，你只需动动嘴就能把任何你想要的工具和界面当场召唤出来，那该有多震撼！今天唯一阻挡这一切成真的，就是苹果糟糕的 Siri 以及苹果死活不肯放开系统权限——这也是为什么我对今年夏天外界吹嘘“Siri 终于追上来了”抓狂不已，Siri 里根本没有真正的智能体能力！我真心建议每一个对这行感兴趣的人，找一台备用电脑，把完整系统权限彻底交给 AI，亲手去造点东西试试，你真能造出任何东西。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s09">
+<div class="body-sec-head"><h3>Siri 应用集成 vs. MCP 连接器，以及科技巨头的物理世界护城河</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">安德鲁</span></div><div class="content">
+<p><span class="t">1:06:54</span>顺着 Siri 的话题，听众亚伦（Aaron）提问：“安德鲁、本，听你们讨论苹果应该推翻重做 iOS、放弃让 Siri 去逐一对接第三方应用（App Integrations），我很好奇这跟 Claude 和 ChatGPT 的连接器（Connectors）究竟有什么区别？在我自己的日常工作里，当初之所以放弃 ChatGPT 选择 Claude，最关键的因素之一就是 Claude 早期拥有更完善的连接器生态。既然如此，为什么 Siri 从其他应用拉取数据就不行？是底层架构差异导致它比构建 MCP（Model Context Protocol）连接器难得多吗？”</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">1:07:31</span>他这封信里最关键的限定词只有两个字，你猜是哪两个字？——“早期（early on）”！眼下确实存在一个过渡桥梁阶段：人们用惯了现有的某些应用，自然希望 AI 能和这些应用协同工作。接下来我要说的观点可能是我整套理论里最显得疯魔的部分——为此我都得坚持去健身房锻炼保持柔韧性，免得将来年纪大了伸手往后拍自己肩膀自夸时拉伤肌肉——在非常长远的终局里，几乎绝大多数应用都失去了继续存在的理由，因为它们本质上只是架在你真实需求之上的中间抽象层。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">1:08:43</span>我觉得 Claude 推出“Artifacts（工件/动态视图）”这个概念从一开始就摸准了脉搏——虽然他们把这个词注册成了品牌功能，害得我每次提这个词都像个 Claude 脑残粉。它的核心思想是：底层有真实的数据，而你想以不同的形态去呈现和查看这些数据，于是当场按需生成一个视图。拿我反复琢磨的“提醒事项（Reminders）”或电子表格来说：我真正想要的只是随口交代一句“提醒我某件事”，到时候准时收到提醒就够了；如果我偶尔想看一眼待办清单，压根不需要打开某个固定写死的提醒事项 App——直接开口让 AI 把待办列出来，它当场就能按我的要求生成视图！要是觉得排序不顺眼，补一句“按这个维度重新排一下，以后每次都按这个格式显示”，砰的一声就改好了。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">1:10:03</span>滑稽的是，你和外界所有人居然把“去 App Store 下载五十款不同的待办软件、挨个试用挑出一个勉强顺眼的、把自己锁死在某个开发者的设计框架里、再祈祷 Siri 能接入它”称为“轻松省事的路”，反倒把我说的“直接开口说‘给我看一眼提醒事项’”当成没人愿意折腾的极客苦修！欢迎发更多骂我的邮件来，骂得越狠越好，因为在这件事上我无比笃定——我笃定的原因不在于我的方案“功能更强大”，而在于它在每一个维度上都“简单轻松太多了”！大家习以为常的那条旧路看似容易，实则繁琐透顶。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">安德鲁</span></div><div class="content">
+<p><span class="t">1:11:14</span>说实话，你这番话确实打动我了。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">1:11:18</span>今天我把你惹毛到这个份上你居然还肯承认被打动，看来是真的引起共鸣了。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">安德鲁</span></div><div class="content">
+<p><span class="t">1:11:25</span>我今天之所以先送份礼物垫底，就是知道接下来要疯狂戳你的痛处了。（实际上礼物是本送的，两人互相打趣。）经过上周的长谈以及你和格鲁伯的持续交锋，我对苹果有两个顾虑：第一，指望苹果彻底弱化 App、把 Siri 打造成具备顶级竞争力的 AI 模型，我担心这就像强迫勒布朗·詹姆斯（LeBron James）改行去当斯蒂芬·库里（Steph Curry），哪怕他想做也根本做不到。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">1:12:05</span>库里好歹还是进攻核心呢，我觉得这更像是要求勒布朗·詹姆斯去打 P.J. 塔克（P.J. Tucker）那样的底角蓝领角色！</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">安德鲁</span></div><div class="content">
+<p><span class="t">1:12:18</span>这比喻也行。第二个问题是，过去几周你在 Stratechery 上反复流露出对苹果的恨铁不成钢，这种挫败感是不是源于你意识到：苹果在这个领域做或不做，将直接决定整整一代普通人如何体验 AI 技术？</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">1:12:36</span>倒不是因为这个。写科技评论十五年来我总结出一个经验：把抽象的技术趋势锚定在某家具体的现实公司身上会好懂得多。借苹果来对比我的工作台，能非常清晰地衬托出两种截然不同的世界观，尽管我内心也确实认为苹果应该往这个方向走。事实上，从理论上讲，这场变革对苹果而言反而是一次史诗级的巨大机遇！前面我们聊的所有“能力坍缩”，真正被压缩归零的是“纯数字空间”——从人类语音到处理器 0 和 1 之间的所有数字中间抽象层都在消亡。这意味着什么？意味着底层芯片（Silicon）无比重要，意味着硬件终端无比重要，意味着未来所有的就业、商机与潜力都将重新汇聚到“物理世界”！</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">1:13:58</span>以这个前提出发，放眼审视所有科技巨头，谁的位置最稳？拥有“物理世界护城河（physical moats）”的公司！苹果有一条，亚马逊有一条；如果你眯起眼睛仔细看，Meta 其实也有一条——</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">安德鲁</span></div><div class="content">
+<p><span class="t">1:14:14</span>你是说智能眼镜硬件？</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">1:14:17</span>不，是因为真实存在的“人”！归根结底，你刷 Instagram 是为了看真实的人，没人想跟机器人在社交网络上互动，平台上要是混进一堆机器人用户大家反而会暴怒。至于谷歌，我之前提出过“谷歌转型重资产资本公司”的论断：谷歌正在拼命从纯数字的传统搜索业务里榨取每一分现金流——毕竟拉远看纯搜索形态在未来世界里很难成立——然后把这些巨额资金疯狂砸向未来真正重要的物理世界重资产：数据中心、光纤网络、自研芯片。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">1:15:16</span>在这样的格局下，苹果的起跑线其实相当不错，它甚至未必需要自己拥有最顶尖的大模型，因为苹果擅长造顶尖的硬件！回顾过去十五年，苹果的主线故事一直是“硬件品类的收缩与坍缩”：早年他们还做 Wi-Fi 路由器等各种外设配件，后来全都砍掉了，收敛成以 iPhone 为绝对核心、辅以几个卫星配件的格局。当年很多人误以为 Android 会颠覆 iPhone，或者说 iPhone 颠覆了 iPod——其实 iPhone 比 iPod 贵得多、利润率也高得多，iPhone 真正干掉的是你原本需要背一整背包的各式独立电子产品：计算器、录音笔、卷尺、傻瓜相机……它们统统缩小变成了手机屏幕上的一个个 App。但在长远的 AI 时代，既然不再受制于第三方开发者写 App 的瓶颈，我们可以重新回归“专用设备体验更好”的物理常识！</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">1:17:02</span>想想节目开头你反对多设备的核心理由是什么？是因为管理多台设备太烦人了，全塞进一台 iPhone 最省心。可一旦“管理设备的烦心事”被 AI 彻底接管抹平，在每个生活场景下都拥有最契合当下需求的完美专用硬件岂不美哉？毕竟手机在很多场景下都是一种妥协——手机镜头再进化也比不上真正的专业相机；明明家里有大电视，谁会愿意捧着手机小屏幕看六个小时电视？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">安德鲁</span></div><div class="content">
+<p><span class="t">1:17:51</span>我可不愿意，但我太太真的天天拿手机看电视剧，我都想不通她是怎么忍受的，简直太折磨了。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">1:17:59</span>我知道，我太太也老拿手机看剧，我也完全无法理解！上周苹果硬件主管约翰·特纳斯（John Ternus）受访时还说什么“人们的生活都在自己的 iPhone 上”——不，我的生活不在 iPhone 上，我的生活是在物理世界里！AI 能够以环境式（ambient）的形态全天候陪伴在物理世界的我身边，这远超一台手机的局限；而既然 AI 依然是数字实体，它需要遍布各处的物理接口，这就意味着未来我们需要的是“更多硬件设备”，而不是更少！</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s10">
+<div class="body-sec-head"><h3>苹果在智能家居的真正硬件机遇：像 AirPods 一样无 App 配对</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">1:18:38</span>诚然，如果我的推演成真，App Store 抽成和谷歌每年付给苹果的默认搜索巨额分成都会面临严峻挑战，苹果旧有的软件服务变现模式会有大麻烦；但如果苹果能让 AI 遍布你的整栋房子，让室内永远自动保持最舒适的温度、门锁自动识别开关呢？这就是为什么前阵子苹果发布 Home View 时，我觉得必须站出来替它辩护几句——</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">安德鲁</span></div><div class="content">
+<p><span class="t">1:19:13</span>作为没那么爱折腾的普通消费者，我看你的地下室装置从来没生出过“天哪我也想自己攒一套”的冲动；但如果有厂商能把它装进一个包装盒里卖给我、让我 20 分钟内就能配好跑起来，我立马掏钱买！</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">1:19:33</span>凭什么还要花 20 分钟？连 20 分钟都不该要！这恰恰是我认为那场 HomeKit / Home View 发布会被严重低估的原因。虽然 Home View 本身做成触控屏应用有点拧巴——理想状态下根本不该用手戳屏幕，全靠语音就行，保留触控等于变相承认 Siri 依然拉胯——但整场发布会最让我振奋的细节，是他们同步宣布了与 LG 和施耐德（Schneider）合作推出的智能温控器与智能门锁。你想想平时配置传统智能家居有多痛苦：买回家先去搜对应的第三方 App 下载注册，接着让设备发射一个临时 Wi-Fi 热点，手机切过去连热点、输密码配网绑定……整套体验烂透了，每次弄我都火冒三丈！</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">1:20:30</span>但这次新发布的 LG 温控器和施耐德门锁完全不是这么回事——它们的配对方式和 AirPods 一模一样！你拆开包装通上电，iPhone 屏幕上直接弹出卡片，点一下按钮，苹果在底层自动把所有配网接入全部搞定，压根不需要下载任何第三方 App！</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">安德鲁</span></div><div class="content">
+<p><span class="t">1:21:17</span>这我就彻底心动了！苹果赶紧卖给我吧！</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">1:21:22</span>我唯一的怨念在于：这些硬件本该全部打上苹果自家的品牌！大多数消费者真正想要的是一台苹果温控器、一台真正的苹果电视机、苹果投影仪、苹果智能门锁——把人们生活里的每一件家电硬件全都重做一遍。以前大家觉得花 2000 美元买台折叠屏手机已经很夸张了，等着看以后大家花 20 万美元把整栋房子的苹果硬件配齐吧！就算没那么夸张，光换全屋门锁就是很大一笔钱：我现在家里装的那套智能密码锁贵得要死，体验却烂得令人发指。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">安德鲁</span></div><div class="content">
+<p><span class="t">1:22:21</span>我正想吐槽你家那个门锁呢！每次来你家录节目在门外按完密码，都得傻等五到十秒钟它才慢吞吞开锁。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">1:22:31</span>一提这事我就来气！所以我自己动手折腾这些系统固然是因为觉得好玩，但我绝不接受别人说“本走上了一条没人想跟的怪异死胡同”——不，我提前探出来的恰恰是苹果本该铺好红地毯、拍出精美绝伦的广告片、让普通大众开开心心轻松走上去的康庄大道！只要你有一个真正好使的 AI，这一切本来就无比轻松——当然，前提得先解决 Siri 这个老大难问题。（顺便同情一下安德鲁的宝华韦健耳机还得装 App 配对——要是插根有线或者 USB-C 就没这烦恼了，不过续航吊打 AirPods 确实没得黑。）</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s11">
+<div class="body-sec-head"><h3>AI 究竟是不是 App 的灭绝事件？兼谈“Totally”口头禅年度盘点</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">安德鲁</span></div><div class="content">
+<p><span class="t">1:23:38</span>接下来这封信我们前面埋过伏笔。听众爱德华多（Eduardo）写道：“安德鲁，我本来指望你能狠狠反驳一下本那个‘不久的将来人们不再使用 App’的疯狂暴论。本学识渊博，但我感觉他有点脱离群众了，得去摸摸草地接接地气（touch some grass）。绝大多数人在今天乃至可见的未来绝不会买一台只有智能体的设备或操作系统。拿 Muse 吊坠之类的硬件来说：我能在上面刷 TikTok 吗？不能。能看 YouTube 吗？不能。能跟朋友联机打游戏、刷 Instagram 吗？都不能！这些不仅是当今使用时长最高的应用，更是人们真心享受其中、绝不会为了所谓‘更高计算效率’而割舍的乐趣。我把当今 App Store 的大类列出来供你反驳本：社交媒体、游戏、AI 助手、流媒体、即时通讯，最后才是工具与生产力应用——只有最后这一类我预计会被智能体取代，可手机上绝大部分时间和金钱都花在了游戏、社交、流媒体和聊天上。最合理的未来显然是智能体 OS 与传统 App 并存共生，谷歌和苹果也会朝这个方向演进。你能就这一点逼问一下本吗？”</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">1:25:11</span>这封信真是让人哭笑不得。首先，早在 2013 年 4 月我就写过一篇《应用、人与待完成的任务（Apps, People, and Jobs to Be Done）》，明确指出人类永远渴望与人类交流，即时通讯和社交不可替代——这就是我开录前为什么要查“Oeuvre（过往全部作品脉络）”这个词！不过既然连安德鲁你也以为我是那个意思，那表达不清的责任我认了。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">安德鲁</span></div><div class="content">
+<p><span class="t">1:25:40</span>我上周之所以没反驳你，正是因为我清楚你绝不是在描绘一个“未来 Instagram 不再重要”的世界。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">1:25:50</span>科技演进的铁律从来都是“新范式叠加在旧范式之上”，而不是抹杀过去。顺便坦白一次我历史上的大翻车（免得大家老说我只会拍肩膀自吹）：早年我用“日食遮蔽（eclipse）”这个词预言谷歌移动搜索收入会迅速衰落、被 Facebook 反超，当时被一众读者狠狠打脸，事实证明他们在时间点上完全正确——谷歌在移动时代赚取暴利的时间比我预想的长太多了，尽管眼下 Meta 的营收似乎终于快要追上谷歌了。重点在于：谈论未来时最危险的陷阱，就是听众会把“描绘未来增量”听成“消灭当下存量”。直到今天我们依然有大型主机（mainframes），依然在用命令行终端（Terminal）——甚至在 AI 时代命令行终端反而重新变得无比核心！</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">1:27:23</span>怪我之前界定不够严谨：当我说“App 正在消亡”时，我特指的是“让你通过操纵计算机来办成某件具体任务的软件”。Instagram 算这种 App 吗？从手机桌面有个图标来看它技术上是个 App，但本质上它是一张人际社交网络；Netflix 是个 App 吗？不，它是电视剧频道（真正颠覆内容供给侧的其实是 YouTube，海量供给里虽有许多垃圾，但也孕育了全新的内容品类，然后 Netflix 再花冤枉钱高价把头部网红买过去）。这也正是我为什么力挺古尔曼那篇报道，并且不认同格鲁伯“AI 必须靠全新硬件形态取代 iPhone”的看法——iPhone（尤其是折叠屏 Duo）拿来刷社交网络和看视频已经近乎完美，蜂窝网络、大屏幕一应俱全，完全没必要推翻重来！</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">1:30:04</span>真正被颠覆的，是过去由“开发者稀缺性”所定义的整个工具与生产力软件世界。甚至我几个月前提出过一个很受好评的金句——“我的生活里有许多软件大小的窟窿（software-sized holes）”——现在回头看我都觉得自己当时说错了！我生活里真正存在的不是“软件大小的窟窿”，而是“把事办成的窟窿（getting-things-done holes）”。拿我最早给自己写的“家庭物品库存应用（Home Inventory App）”举例：你猜我现在多久登录一次那个应用的界面？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">安德鲁</span></div><div class="content">
+<p><span class="t">1:30:45</span>到今天这个阶段，我猜你一次也不会打开了。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">1:30:48</span>真要打开看界面反而烦死人！因为那是我早期还不懂套路时写的，傻乎乎地做了一套简陋的账号密码登录框，结果我每次都记不清管理员账号首字母是大写 A 还是小写 a。（现在我学聪明了，包括咱们播客剪辑用的编排看板和 Gecko 系统在内，所有内部工具全都直接走 Tailscale 组网身份识别，谁连进来直接按 Tailscale 账号自动展示对应权限的内容，零密码烦恼。）但最妙的事实是什么？我每天都在高频使用那套家庭库存系统，却再也不跟它的界面发生任何交互了！它退居幕后成了纯粹的“记录系统（system of record）”——甚至我连“请问 M8 螺栓放在哪个盒子里”这种问题都不用直接问 AI；我只需对 AI 说“这个新部件我打好了，拼装说明怎么写？”，AI 直接回复我：“你需要三颗 M4 螺栓，就在 L3 架 M8 号收纳盒里。”</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">1:32:42</span>你看，过去需要支撑起整个软件品类、甚至整条细分行业的工具软件，如今彻底退化成了服务于最终目标的“底层实现细节（implementation details）”！再比如 3D 打印：我已经 3D 打印了好几百个物件，未来肯定还会打印几百个，但我这辈子从未打开过任何一款 3D 建模或切片软件，今后大概率也永远不会打开一次！还有我超爱用、天天离不开的电视录制软件 Channels：他们最近刚推出了力度极大的全新界面改版，我心里甚至有点愧疚——因为我一次也没点开看过，往后余生恐怕也只有我的智能体会在后台调用它了。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">1:34:08</span>我承认我现在走得很超前、显得很另类，但请大家分辨清楚两种截然不同的“另类”。拿知名苹果科技博客 MacStories.net 的创始人费德里科·维蒂奇（Federico Viticci）来说：每次看到如今某些果粉护主时张口闭口“大多数普通人根本不想干那些事”，我都觉得这是对苹果历史灵魂的莫大背叛！当年的苹果可是接连做过 AppleScript、HyperCard（感谢灯光后面的吉姆举牌提醒我名字）、快捷指令（Shortcuts），以及乔布斯发布会上最打动我的 iPad 版库乐队（GarageBand）——“现在任何人都能创作音乐了”！乔布斯曾把个人电脑比作“心智的自行车”，而今天的 AI 就是一辆真正意义上“任何普通人跨上去就能骑走”的自行车；结果一群果粉的反应却是：“大众根本不想骑自行车，大众哪儿也不想去，只想躺平待在家里”，这简直让我感到悲哀。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">1:36:10</span>说回费德里科：早年他写 Mac 高阶玩法起家，后来却陷入了长达好几年的执念，非要把 iPad 当作主力电脑来用，发明了无数九曲十八弯的繁琐工作流，去强行实现 Mac 上轻而易举就能办到的事——我当年不仅毫无兴趣，甚至很反感苹果那段时期为了迎合“iPad 取代 Mac”而把纯粹的 iPad 改得越来越难用。而今天的费德里科呢？全面拥抱 AI，一口气做出了 15 个极其惊艳且真正实用的 Claude 小组件！我之所以提他，是因为很多读者冲我吼，以为我也像十年前死磕 iPad 的费德里科一样，在强行拼凑某种反人类的折腾路线；恰恰相反，旧世界里为了操纵电脑而绕的那些弯路才是“困难模式”，我现在走的是彻底卸掉包袱的“极简模式”——正因为它做任何事都更容易，所以它注定会赢！</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">安德鲁</span></div><div class="content">
+<p><span class="t">1:38:28</span>你这么说很有意思。上周聊这个话题时我之所以没有强烈反驳，是因为我回顾了自己过去三年的心路历程：2023 年初我还是个 AI 怀疑论者，把 ChatGPT 当成常出幻觉的杂耍把戏（现在回头看 2023 年的误判真有点职业尴尬）；但此后每个月我对 AI 的依赖都在加深，对非 AI 传统软件的容忍度降到了冰点。作为一个标准的普通消费者（normie），如果市场终将顺应我的偏好，我完全能预见未来会出现这样一种极简形态：手机里只有一个主 AI，外加 Uber、DoorDash 外卖、Instagram 这寥寥几个应用，其余杂七杂八的垃圾应用全部砍掉。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">1:39:48</span>而你刚点名的这几个应用本质是什么？Uber 是马路上的真车，DoorDash 是餐盒里的真食物，Instagram 是真实的人类！反观今天被奉为人机交互巅峰的 iPhone，假如我想拍张照问 AI 某个东西怎么弄，得经历多少步？拿起手机、Face ID 解锁、回到主屏、点开应用、关掉莫名其妙的弹窗、点加号、点相机、拍照、点“使用照片”、再点发送——足足七八个步骤！更轻松、更便利的体验永远通吃市场，这也是为什么在真正办实事的场景下，ChatGPT 正在把传统谷歌搜索按在地上摩擦。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">安德鲁</span></div><div class="content">
+<p><span class="t">1:41:31</span>哇，连谷歌的 AI 模式你也不买账吗？我还以为你挺看多谷歌的。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">1:41:42</span>只要是我对谷歌的判断，你直接反着买就对了，我看谷歌老看走眼！不过我们今天严重超时了，赶紧念最后一封信吧——花这么长时间去论证“AI 让一切变得多省事”，全是我的锅。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">安德鲁</span></div><div class="content">
+<p><span class="t">1:42:06</span>最后一封信看完让我嘴角疯狂上扬，必须分享！听众维克什（Vikesh）来信说：“安德鲁，临近年底，我觉得你和本值得拥有一份《Totally Sharp Tech》年度盘点！”给本补充一下背景：维克什专门做了一个项目，追踪记录我们俩在每一期《Sharp Tech》里说口头禅“Totally（完全同意/太对了）”的次数。起初他动手做这个项目，是因为觉得我在节目里说“Totally”的频率高得离谱；结果跑完数据一统计，发现你说“Totally”的次数居然比我还多！于是他用氛围编程（vibe-coded）做了一个专门监测我们节目的网站（链接已放进节目说明）。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">1:42:56</span>顺便问一句，“氛围编程做出的网站（vibe-coded website）”这个定语我们还要保留多久？毕竟在今天还靠纯手敲代码写个网站才叫疯了吧！</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">安德鲁</span></div><div class="content">
+<p><span class="t">1:43:09</span>确实，只是希望大家做网站的审美稍微多样化一点，别全网长得一模一样。重点是：你在“Totally”排行榜上彻底碾压了我！在第 283 期节目里，你一个人说了 16 次“Totally”，而我是 0 次；在总交手记录里，你赢了 182 期，我只赢了 41 期，剩下几期是平局！维克什在信末写道：“一想到我专门搭了一套契合主题配色的后端工具——用了《Sharp Tech》蓝和《Stratechery》橙——就为了圆这个梗，我自己都忍不住一直笑。虽然比不上本的工作台震撼，但至少足够欢乐。再次感谢你们一整年带来的精彩节目！”由衷感谢维克什这样可爱又硬核的听众，也感谢全年给我们写信的所有朋友。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">1:44:08</span>说到这个，我正好有个新玩意儿可以跟维克什梦幻联动一下！前面我提到我的语音数据从不离开自家本地网络，现在的本地语音转写模型强得不可思议——</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">安德鲁</span></div><div class="content">
+<p><span class="t">1:44:20</span>Totally！（两人爆笑）</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">1:44:22</span>今天这期节目就是第一期直接走我本地自动语音转写流水线的节目！这会带来两个直接好处：第一，录完立刻就能拿到完整文字稿；第二，我这周刚专门给你做了一个自动生成节目提纲与参考链接（rundown）的工具——虽然18小时前才交给你，你还没来得及用。以后我在节目里每次拍着肩膀自吹“我某年某月早就写过某篇文章”时，你就不用苦哈哈地去翻旧文找链接贴进节目说明了，AI 听完录音会自动去检索把我提到的所有历史文章链接打包送到你手边。甚至我还可以顺手加个“Totally 计数器”进去——你知道为什么吗？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">安德鲁</span></div><div class="content">
+<p><span class="t">1:45:14</span>因为易如反掌。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">1:45:16</span>因为“为什么不呢（Why not）”！整个人类软件开发史，在此刻之前永远是一个“为什么非做不可（Why）”的诘问——你要耗费程序员的工时和真金白银，就必须证明投入产出比；而从今往后，所有的软件需求都变成了拉塞尔·威斯布鲁克（Russell Westbrook）那句名言：“为什么不做呢？”</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="andrew"><div class="label"><span class="badge" title="安德鲁·夏普（Andrew Sharp）">安德鲁</span></div><div class="content">
+<p><span class="t">1:45:35</span>这真的是彻头彻尾的思维方式剧变。平时我们开电话会时你总得推着我走，告诉我“只要有哪点用着不顺心，指出来我们马上就能改”；而我过去习惯了传统科技产品的使用心态——遇到不顺手的地方要么忍着，要么自己绕道凑合，压根不敢奢望软件能按我的心意随时重塑。现在真的是一个全新的时代了！接下来我们还会回归录制今年的最后一期——也就是真正的“终极一期（ultimate episode）”。感谢全年来信的每一位听众，我们的邮箱是 email@sharptech.fm，也欢迎订阅 Stratechery 收听周日问答节目。祝所有听众圣诞快乐、节日愉快！本，我们很快再见。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="ben"><div class="label"><span class="badge" title="本·汤普森（Ben Thompson）">本</span></div><div class="content">
+<p><span class="t">1:46:37</span>圣诞快乐！</p>
+</div></div>
+</section>
+</main><footer class="note">字幕整理稿 · 仅供阅读参考</footer>
+</div>
+<button id="top" type="button" title="回到顶部">↑</button>
+<script id="data" type="application/json">{"channel":"Sharp Tech Podcast","title":"六英尺工作台电脑、“多设备单一 AI”范式、OpenAI Skydive 与 Claude 小组件之争，以及科技巨头的物理世界护城河｜本·汤普森、安德鲁·夏普","url":"https://www.youtube.com/watch?v=cFNDMpd3u7Q","videoId":"cFNDMpd3u7Q","published_at":"2026-12-18","duration":6408,"caption_source":"yt-dlp 自动生成英文字幕（en-orig）。中文为全文通顺改写。","guests":["本·汤普森（Ben Thompson，Stratechery 创始人）","安德鲁·夏普（Andrew Sharp，Sharp Tech 联合主播）"],"speakers":[{"id":"andrew","name":"安德鲁·夏普（Andrew Sharp）","role":"host","short":"安德鲁"},{"id":"ben","name":"本·汤普森（Ben Thompson）","role":"host","short":"本"}],"intro":{"summary":"在 2026 年倒数第二期《Sharp Tech》节目中，安德鲁·夏普（Andrew Sharp）与本·汤普森（Ben Thompson）身穿圣诞丑毛衣，围绕本在地下室搭建的六英尺工作台电脑展开深度交锋，探讨下一代个人计算的核心范式。两人从树莓派、脚踏板与本地语音模型切入，延伸讨论“多设备、单一 AI”如何取代智能手机的中心地位、为何 OpenAI 新发布的电脑操控产品 Skydive 在本看来只是过渡性视觉拐杖、Claude iOS 小组件能否复刻当年 Widgetsmith 的病毒式传播、OpenRouter 3.1 千万亿 Token 年度报告揭示的智能体爆发趋势，以及苹果在 Vision Pro、Siri 与无 App 智能家居硬件上的得失，最后澄清“AI 消灭 App”的真实边界，并以听众制作的“Totally”口头禅统计网站欢乐收尾。","points":["砍掉人机交互中间层：本在 6 英尺工作台上用树莓派（Raspberry Pi）、Kinesis 脚踏板、摄像头与本地语音模型搭建免手打测量系统，核心不是为了“玩电脑”，而是让 AI 直接坍缩从物理测量到 3D 建模之间的繁琐界面操作。","“多设备、单一 AI”与自动化运维：计算中心正从单一手机转移到跨电视、工作台、Mac 随时在线的同一个 AI；针对“不想维护更多设备”的顾虑，本展示了由智能体全天候监控并在 5 秒内自动重启掉线设备的无感运维体验。","为何看淡 OpenAI Skydive 却看好 Claude 小组件：传统 GUI 只是人类操纵底层 0 和 1 的桥梁，让 AI 模拟人类点按界面（Skydive）在纯数字世界终将被直接调用取代；相反，回顾 2020 年 Widgetsmith 在 TikTok 爆红的历史，降低软件定制门槛总会指数级扩大市场，唯独 Anthropic 排斥广告的商业模式限制了免费破圈。","OpenRouter 数据印证智能体接管计算：智能体工作负载占 Token 消耗比重在一年内从 19% 飙升至 79%，且 84% 的流量涌向近三个月发布的新模型；大语言模型的本质是用“概率化自然语言接口”去高效驱动“确定性计算机工具”。","科技巨头的物理世界护城河与苹果机遇：当纯数字中间层被压缩，真正稳固的护城河属于物理世界资产（苹果的硬件、亚马逊的物流、Meta 背后真实的人际关系网、谷歌将搜索现金流转化为数据中心与芯片）；苹果在 HomeKit 中引入类似 AirPods 的无 App 一键配对，正是重回全屋第一方硬件霸主的契机。","澄清“App 灭绝论”的真实边界：社交网络（Instagram）、流媒体（YouTube/Netflix）和连接物理世界的服务（Uber/DoorDash）不会消失；真正被降级为“底层实现细节”的是帮人类操纵计算机完成具体任务的生产力与工具类软件——正如本如今每天调用家庭库存系统、打印上百个 3D 物件，却再也不打开任何库存界面或 3D 切片软件。"],"verdict":"强烈推荐：近 1 小时 47 分钟的年末思想碰撞信息密度极高，本用自己亲手搭建的硬核地下室工作流把抽象的“后 App 时代计算架构”讲得极具画面感，而安德鲁代表普通高执行力用户提出的犀利反问也让辩论张力十足。","audience":"科技行业从业者、AI 智能体与硬件产品经理、苹果生态观察者、关注人机交互范式演进与商业战略的读者"},"sections":[{"id":"s01","title":"圣诞丑毛衣开箱与六英尺工作台电脑的缘起","summary":"节目在麦迪逊初雪的节日氛围中开场，本送给安德鲁一件藏有彩蛋的二手店圣诞丑毛衣，两人在节目现场上演首次“换装开箱”。随后安德鲁引用格蕾丝·克拉克（Grace Clark）的推文切入正题：本在周一文章中展示了一台重约 300 磅、长 6 英尺的 Uline 工作台电脑。本借与亚马逊 CEO 安迪·贾西（Andy Jassy）的交流以及采购播客录影棚器材的经历阐明核心洞见：传统电商只是把货架搬到手机上，而真正的“智能体购物（agentic shopping）”是在更高抽象层级与专家（或 AI）权衡方案，交易只是顺带结果——AI 的颠覆性正在于彻底重塑做事的中间流程。","start_sec":4},{"id":"s02","title":"摄像头、卡尺与脚踏板：砍掉人机交互摩擦的本地语音测量流","summary":"本详细复盘了工作台系统的诞生痛点：最初他在工作台上安装了一台普通电脑，但在做 3D 打印建模时，每用卡尺量一个毫米数值，就得放下物件、走到电脑前打字或点开语音听写按钮，效率极低且容易输错。于是他改用树莓派连接三个 Kinesis 计算机脚踏板、麦克风、摄像头与显示屏，并在本地运行语音识别模型保障隐私：屏幕上直接按需展示待测部位，踩下踏板报出读数即可瞬间录入，耗时缩短至原来的五分之一。更关键的是，这背后的智能体与帮他管理录影棚的智能体共享同一套持续写入的上下文记忆。","start_sec":541},{"id":"s03","title":"“多设备、单一 AI”范式：当智能体接管设备运维与后台并行计算","summary":"围绕“把一切写下来”的智能体记忆机制，本指出人类过去不得不充当自己生活的“底层系统管理员”，而如今同一个 AI 可以跨手机、电视、工作台与 Mac 随时调用，且在后台独立并行编写代码，不再受限于人类的串行注意力。面对安德鲁“普通人不想在家里维护十几个设备”的质疑，本以自己爱读宜家说明书为例反驳：人类根本不该亲自做电脑运维；他家里的设备数量远超常人，维护时间却极少，因为后台监控智能体一旦收到设备掉线通知，往往在 5 秒内就自动完成重启修复。","start_sec":786},{"id":"s04","title":"为何 OpenAI 的 Skydive 未能打动本，以及机械臂能否接管工作台","summary":"谈及 OpenAI 新发布的电脑操控产品 Skydive（本屡次口误说成 Skyfall），本认为它虽然演示效果震撼、速度极快，且在企业软件留有 UI 壁垒的过渡期很有用，但从长远看并不性感：一切传统软件 UI 都只是人类大脑操纵处理器 0 和 1 的中间媒介，AI 完全可以绕过界面直接重构工作流，正如他新买的开源蓝牙卡尺连开口报数都能省掉。针对听众大卫（David）来信设想“2028 年机械臂是否会让这套工作台过时”，本区分了物理世界与数字世界：人类生活在改造成本高昂的物理世界，人形机器人和机械臂大有可为；但纯数字界面无需像自动驾驶迁就人类道路那样保留旧壳。","start_sec":1137},{"id":"s05","title":"从“总有一款应用适合你”到按需生成软件：工作台多机位演示是如何诞生的","summary":"本回顾了计算史的演进：从微软 Word 靠堆砌海量功能筑起护城河，到史蒂夫·乔布斯（Steve Jobs）用全触控屏取代固定实体键盘、靠“总有一款应用适合你（There's an App for That）”建立生态霸权，本质上都受限于全球开发者数量有限的“有限集合”。AI 则将软件供给从有限推向无限，自然语言大幅拓宽了人类的表达光谱，也瓦解了“把所有数字需求压缩进一台手机”的必要性。本以制作周一文章的 60 秒演示视频为例：同步录制三路摄像头、屏幕与 iPhone 画面并自动剪辑、实时改 UI、写树莓派踏板驱动，过去需要多种专业技能和数小时苦熬，如今只需构想点子并向 Claude 下达指令。","start_sec":1704},{"id":"s06","title":"听众反驳 Claude iOS 小组件：Widgetsmith 爆红史与广告商业模式之辩","summary":"听众乔纳森（Jonathan）与卡兰（Karan）来信猛烈吐槽本高估了 Claude iOS 小组件（Claude Widgets）的病毒传播潜力，卡兰还调侃了 Anthropic 不做广告的消费端变现悖论并附上仿特朗普语录的玩笑。本非但没生气反而大赞来信质量，随后复盘独立开发者 David_Smith 在 2020 年 iOS 推出桌面小组件首日上线 Widgetsmith、凭借一条 TikTok 视频引爆数千万下载的往事，论证只要给大众一点点创造与定制自由，市场规模就会爆发。安德鲁仍怀疑日常定制小组件的实用性，本则犀利反击这种“中央官僚式思维”，同时承认卡兰说中了一点：正因消费者在看清需求前不愿付费，广告才是普及顶尖 AI 工具、释放大众创造力的最佳商业模式，Anthropic 反广告立场实属短视。","start_sec":2288},{"id":"s07","title":"OpenRouter 年度报告解析：智能体占近八成 Token 与概率接口驱动确定性计算","summary":"结合赞助商 Stripe 旗下新成员 OpenRouter 分析 3.1 千万亿 Token 的年度 AI 报告，两人探讨了四组震撼数据：开源权重模型占 78% Token 消耗但闭源模型仍拿走近四分之三支出；智能体工作负载占比从 2025 年 12 月的 19% 暴涨至 2026 年 11 月的 79%；84% 的 Token 流向发布不满三个月的新模型。本回溯自己 2023 年撰写的《ChatGPT 获得一台电脑》，指出大众仍停留在“一问一答吐字”的初印象，却忽略了推理与工具调用的本质是用概率化大模型作为接口去操控确定性计算机。此外，他预测若未来算力投资过剩导致价格暴跌，OpenRouter 的商业模式将从“帮开发者找便宜算力”反转为“向背负贷款的算力方收费以导流开发者”。","start_sec":2985},{"id":"s08","title":"假如把 Vision Pro 交给 OpenAI：Siri 的短板与实时生成式界面","summary":"听众卢西亚诺（Luciano）提出思想实验：Vision Pro 的最大痛点是靠眼球和手指隔空操控，如果把它交给拥有顶级语音交互与智能体的 OpenAI，是否会成为终极消费级 AI 配件？本深表赞同，指出人们本就只在独处时佩戴头显，语音才是最自然的交互方式，苹果之所以做极致的眼动与手势追踪，某种程度上是在为糟糕透顶的 Siri 提供“硬件拐杖”。他进一步延展自己在 2022 年 DALL-E 2 时期提出的观点：未来的软件界面与 VR 世界都将实时按需生成（generative UI），就像他在工作台上一句话让 Claude 把段落式提示改成清晰的实时表格一样，AI 将彻底抹平虚拟现实高昂的资产制作成本。","start_sec":3526},{"id":"s09","title":"Siri 应用集成 vs. MCP 连接器，以及科技巨头的物理世界护城河","summary":"听众亚伦（Aaron）询问为何本反对苹果做 Siri 应用集成，却认可 Claude 与 ChatGPT 的 MCP 连接器生态。本指出连接器只是人们习惯旧 App 时的“早期桥梁”；长远来看，像提醒事项（Reminders）这类纯数据展示型应用根本没必要锁定在某个开发者预设的界面里，完全可以像 Claude Artifacts 那样直接针对底层数据按需生成排序视图——这才是更轻松而非更折腾的道路。谈到对苹果的焦虑，本阐述了宏大的“物理世界护城河”框架：当语音到芯片 0 和 1 之间的数字抽象层全面坍缩，拥有硬件（苹果）、物流实体（亚马逊）、真实人类社交关系（Meta）以及将搜索利润疯狂投入数据中心与芯片基建（谷歌）的巨头反而占据先机。","start_sec":4011},{"id":"s10","title":"苹果在智能家居的真正硬件机遇：像 AirPods 一样无 App 配对","summary":"延续苹果的物理护城河，本指出过去十五年苹果的故事是“把一背包电子产品压缩进一台 iPhone”，但在环境式 AI 时代，既然无需依赖第三方开发者写 App、也不用人类手动运维设备，人们反而需要更多各司其职的专用硬件，而不是每天盯着妥协的六寸小屏幕看六小时电视。安德鲁坦言如果本的方案能开箱即用他立刻买单；本由此盛赞苹果近期发布 Home View 时同步推出的 LG 温控器与施耐德（Schneider）智能门锁——它们彻底抛弃了繁琐的下载第三方 App 与热点配网流程，采用与 AirPods 完全相同的靠近弹窗一键接入体验。本认为苹果更进一步的机会是亲自下场打造全套苹果品牌的智能家居硬件。","start_sec":4718},{"id":"s11","title":"AI 究竟是不是 App 的灭绝事件？兼谈“Totally”口头禅年度盘点","summary":"针对听众爱德华多（Eduardo）质疑“没人会为了纯智能体设备放弃 TikTok、YouTube、Instagram 和游戏”，本澄清科技演进从来是层层叠加而非抹去过去（正如大型机与终端至今犹在）：社交网络连结的是人，Netflix/YouTube 本质是电视内容，Uber/DoorDash 交付的是物理世界的车与食物，这些当然不会消失；真正会退化为“底层实现细节”的是帮人类操纵电脑干活的工具软件。他举例自己用 Tailscale 统一身份鉴权、每天高频调用家庭零件库存系统却从不登录界面，以及打印了数百个 3D 物件却从未打开过任何 3D 建模或切片软件，并借 MacStories 创始人费德里科·维蒂奇（Federico Viticci）从死磕 iPad 生产力到全面拥抱 AI 的转变，重申自己走的是更省力的坦途。节目最后分享了听众维克什（Vikesh）用 AI 编写的“Totally”口头禅追踪网站（本以 182 胜 41 负碾压安德鲁），本也透露正用本地语音转写为节目自动生成带历史文章链接的提纲——当软件成本归零，一切需求都从“凭什么值得做”变成了“为什么不做呢”。","start_sec":5018}],"paragraphs":[{"start_sec":4,"type":"text","speaker_id":"andrew","zh":"大家好，欢迎回到由 Stripe 为您呈现的《Sharp Tech》播客。我是安德鲁·夏普（Andrew Sharp），今天在演播室与我一同录制本年度“倒数第二期（penultimate）”节目的，是本·汤普森（Ben Thompson）。本，你最近怎么样？","section_id":"s01"},{"start_sec":18,"type":"text","speaker_id":"ben","zh":"我有点糊涂了，我得查一下。我印象里“penultimate”是倒数第二个的意思吧？","section_id":"s01"},{"start_sec":24,"type":"text","speaker_id":"andrew","zh":"确实是倒数第二期。","section_id":"s01"},{"start_sec":26,"type":"text","speaker_id":"ben","zh":"哦对！我刚才心想，这不就是你今年最后一次来这儿了吗？","section_id":"s01"},{"start_sec":29,"type":"text","speaker_id":"andrew","zh":"我心里有数，别担心。下周我人不在演播室，不过依然随时欢迎你飞过来。","section_id":"s01"},{"start_sec":35,"type":"text","speaker_id":"ben","zh":"我当然还是愿意飞过去，我超爱来麦迪逊（Madison）。不过你今天没穿圣诞毛衣啊。","section_id":"s01"},{"start_sec":39,"type":"text","speaker_id":"andrew","zh":"给没在 YouTube 上看视频的听众交代一下，我们俩其实都穿了毛衣，只不过我穿的是一件普通的森林绿冬款毛衣。","section_id":"s01"},{"start_sec":47,"type":"text","speaker_id":"ben","zh":"偏偏还是绿色的！我好失望，我本来多希望你穿件橙色、紫色之类完全不应景的衣服，这样我就能狠狠吐槽你一顿，然后再顺理成章地掏出我给你准备的礼物——就在这儿，快拆开看看。","section_id":"s01"},{"start_sec":64,"type":"text","speaker_id":"andrew","zh":"天哪，我现在就拆吗？来看看里面是什么……我的老天爷。","section_id":"s01"},{"start_sec":71,"type":"text","speaker_id":"ben","zh":"我给你买了一件圣诞丑毛衣（ugly sweater）。","section_id":"s01"},{"start_sec":74,"type":"text","speaker_id":"andrew","zh":"行吧，那我脱掉身上这件不俗气的毛衣，直接换上。我们要在播客上迎来史上第一次现场换装，外加现场开箱了，直接进军网红博主赛道！","section_id":"s01"},{"start_sec":83,"type":"text","speaker_id":"ben","zh":"一边开箱礼物，一边“开箱”安德鲁，这节目走向越来越有意思了。","section_id":"s01"},{"start_sec":91,"type":"text","speaker_id":"andrew","zh":"节日狂欢嘛，这期要聊的内容还特别多。趁我套毛衣的工夫，你要不要先撑一分钟场子？","section_id":"s01"},{"start_sec":97,"type":"text","speaker_id":"ben","zh":"我觉得我是得接管一下这期播客了，听起来今天有很多冲我来的火力啊，我有点隐隐担忧，感觉那些写邮件的听众给你撑腰壮胆了。对了，这件卫衣毛衣里其实藏了一个特别搞笑的彩蛋，我现在不能剧透，你得穿一阵子自己去发现。不过现在红配绿好看多了！我刚才看你穿绿毛衣进门真的特别郁闷。","section_id":"s01"},{"start_sec":124,"type":"text","speaker_id":"andrew","zh":"现在效果拉满了，为了这个节目效果完全值了。说实话，我这辈子还真没拥有过一件俗气的圣诞丑毛衣，谢谢你！","section_id":"s01"},{"start_sec":132,"type":"text","speaker_id":"ben","zh":"其实直到今天早上之前我也没有。之前我陪女儿去一家二手店挑法兰绒衬衫，店里专门辟出了一整块丑毛衣专区，把我原本想找的衣服全挤到一边去了，当时我还挺恼火。结果今天早上一拍脑袋：“哎呀，为了圣诞特辑我得去弄一件！”今天还下了入冬第一场雪，所以我特意穿了雪地靴以示致敬。","section_id":"s01"},{"start_sec":156,"type":"text","speaker_id":"andrew","zh":"看到地上积雪我太兴奋了！不知道华盛顿特区什么时候才下雪，当初定下每周录制的计划时，你可是向我许诺过威斯康星州的严冬的。现在雪落下来了，世界终于对味了。至于你刚才抱怨我挑选听众来信的口味，我们待会儿再算账。现在先从格蕾丝·克拉克（Grace Clark）在 Twitter（X）上的一段点评开始。","section_id":"s01"},{"start_sec":179,"type":"text","speaker_id":"ben","zh":"顺便声明一句，我可没抱怨，我只是做好了迎战的准备。","section_id":"s01"},{"start_sec":183,"type":"text","speaker_id":"andrew","zh":"好极了，全副武装。格蕾丝转发了你周一的文章并写道：“各位，请认识一下本·汤普森既天才又极具个人特色的一套 AI 装置：由多台设备组成的阵列，配有麦克风、摄像头，甚至还有一个类似架子鼓踩锤的脚踏板，无需拿起鼠标键盘点来点去就能直接输入；所有项目的实时画面可以在家里的任意显示器上查看；底下是一张巨大的 Uline 工业工作台托住这一切。本的这台‘电脑’长 6 英尺、重约 300 磅，却是我见过最优雅的人机沟通、对话与协作流。”我们今天当然不会扛着摄像机穿过整栋房子去你那间“地下室地牢”录制，没看过画面的听众可以点开节目说明里的链接。那张照片的配色拍得还挺好看的。","section_id":"s01"},{"start_sec":238,"type":"text","speaker_id":"ben","zh":"每次在 Twitter 上刷到那张配图，我都觉得那完全是无心插柳撞出来的绝佳构图。","section_id":"s01"},{"start_sec":248,"type":"text","speaker_id":"andrew","zh":"而且在向全世界展示之前你还收拾得挺干净。关于你这个仍在推进的工程项目，我有两个问题。第一个比较宏观：你在 Stratechery 上专门写它，是因为你觉得它对整个科技行业具有普遍启示。在你看来，这次实验里哪些元素对未来硬件走向具有预测价值？又有哪些纯粹属于你个人新近迷上的“折腾瘾”？","section_id":"s01"},{"start_sec":281,"type":"text","speaker_id":"ben","zh":"首先，我对折腾硬件可不是什么“新近上瘾”，顶多算是被超级放大了——我从小就是那种典型的爱把东西拆开再装回去的小孩。现在聊这些话题之所以很难，是因为不同人群之间横亘着一道巨大的鸿沟：一头是像我这样在旁人眼里近乎疯魔、却觉得未来走向显而易见的人；另一头则是觉得“你们染上了 AI 精神病”的人。","section_id":"s01"},{"start_sec":314,"type":"text","speaker_id":"andrew","zh":"还有夹在中间的——比如我和约翰·格鲁伯（John Gruber）这样的人：道理我们都懂，但还不至于喝下这碗迷魂汤，跑去改造自家地下室亲手攒电脑。","section_id":"s01"},{"start_sec":326,"type":"text","speaker_id":"ben","zh":"我想传达的核心——这也接续了上周我们聊彭博社马克·古尔曼（Mark Gurman）那篇“苹果迈向后 App 时代”报道时的讨论——究竟什么是未来计算的中心枢纽（nexus）？这可以从几个切面来看。几周前我们收到过一封绝佳的听众来信，我估计未来三年每周都能拿出来说一遍：电子商务和传统逛街购物到底有什么本质区别？电商确实更方便、能在手机上下单，但归根结底，你脑子里先有了一个想买的东西，然后再去一家商店买它。","section_id":"s01"},{"start_sec":375,"type":"text","speaker_id":"ben","zh":"说来好笑，我这周和亚马逊 CEO 安迪·贾西（Andy Jassy）聊天时就试着向他解释这个逻辑。当然他是大公司 CEO，说话滴水不漏紧扣口径，但我至今不确定他有没有听懂我的意思——这责任在我。在传统电商逻辑里，各大平台拼死争夺的是“成为你买东西时去的那家店”，比如亚马逊觉得必须死磕生鲜杂货，因为“我现在急需买鸡蛋，顺便再带卷厨房纸吧”往往是一整趟购物旅程的触发点。但我一直以来的核心论点是：早在几年前我还没开始折腾这些硬件时我就说过，正因为 AI 的影响太过深远，它的全面落地反而会比人们想象的更久，因为它会彻底重构人类做一切事情的底层方式。我近期写的许多文章，都是在寻找具体案例来阐明这一点。","section_id":"s01"},{"start_sec":446,"type":"text","speaker_id":"ben","zh":"拿我们买这间演播室的全套设备来说，当时吉姆（Jim）帮我们筹备，我的起点并不是“我要去 B&H 网站下单某款相机”。我当然知道需要买相机，但真正的问题在上一层：我们要怎么拍？坐沙发上拍吗？（顺便一提，沙发计划泡汤了，也许下期我们能坐上正经椅子。）我们需要配什么镜头、哪几台机身、怎么把信号串起来、怎么布光？这些知识我多少懂一点，自己花时间做功课也能搞定，但直接找一位行家带着我梳理各种取舍和选项显然轻松得多，而最终“下单购买”只是这套方案自然而然滑落出来的副产品。所有真正有意思的部分都发生在更高一层的抽象维度上。在我眼里，这才叫“智能体购物（agentic shopping）”——至于最后在哪家结账成交，公司们当然在乎资金流向，但作为用户我根本不在乎，我只想把问题解决掉。","section_id":"s01"},{"start_sec":528,"type":"text","speaker_id":"ben","zh":"顺便预告一下，我在写电商那篇文章时脑子里还构思了另一个小装置，以后打算专门给你做个小屏幕，随时提示“安德鲁坐直了，小心伤着腰”之类的。而工作台这套摄像头系统也是我早就想做的项目：当我在工作台上动手拼装物件，或者想给某个东西 3D 打印一个支架时，反复测量尺寸的过程简直令人抓狂。其实我改造工作台的第一步，就是往上面装了一台电脑，当时心想“这下肯定爽翻了”，结果根本不是那么回事——某种意义上固定安装的台式机甚至比能随手挪到手边的笔记本还难受。","section_id":"s02"},{"start_sec":580,"type":"text","speaker_id":"ben","zh":"你想想看：我拿卡尺量出一个 3.34 毫米，就得放下卡尺和零件，走到电脑前敲键盘，或者用语音输入——可哪怕用语音输入，你也得伸手点一下录音听写按钮、说出数字、再点停止、按回车，然后走回来重新拿起零件量下一个尺寸，还得小心翼翼别手滑敲错小数点。","section_id":"s02"},{"start_sec":602,"type":"text","speaker_id":"andrew","zh":"你所有的时间全花在工作台和电脑之间来回折腾上了。","section_id":"s02"},{"start_sec":607,"type":"text","speaker_id":"ben","zh":"没错，所有这些摩擦之所以存在，纯粹是因为过去我们操作计算机的唯一途径就是迁就这些图形界面。我就想：我干嘛非得打开 Claude 客户端或者 OpenAI 客户端？为什么不能直接开口告诉模型我想要什么？于是我就在工作台上装了麦克风，配了一个脚踏板来触发收音（我下一步想做到连踏板都不用踩，直接开口就行）。顺便回应一下大家关心的隐私问题：我这套语音识别模型全是在本地运行的，音频和摄像头画面都在本地捕获处理，只有最终提取出的文本请求才会发往云端推理。现在我站在那儿，踩一下脚踏板报一个数、踩一下报一个数，而且面前的显示屏会实时标出我下一步该量哪个部位。","section_id":"s02"},{"start_sec":674,"type":"text","speaker_id":"andrew","zh":"它听见你报数就自动填进去，懂了。","section_id":"s02"},{"start_sec":677,"type":"text","speaker_id":"ben","zh":"对，完全不用低头看手机或跑去瞅电脑屏幕，整个流程行云流水，以前只够量两个尺寸的时间，我现在轻轻松松能量完十个。","section_id":"s02"},{"start_sec":691,"type":"text","speaker_id":"andrew","zh":"而你是用一台树莓派（Raspberry Pi）加上几个看起来像乐器踩锤一样的踏板把这套系统攒出来的。","section_id":"s02"},{"start_sec":701,"type":"text","speaker_id":"ben","zh":"那些踏板其实本来就是给电脑设计的，出自一家叫 Kinesis 的公司——我平时用的也是他们家的键盘——不过外形确实很像架子鼓踏板，我在桌下放了三个。但跳出技术细节看本质：我的目标根本不是“使用电脑”，我的目标是测量零件、制造东西！AI 所做的，就是把“动手测量”与“围绕测量结果生成后续产物”之间那一整层繁琐的中间环节彻底坍缩掉。这和刚才说的买演播室器材如出一辙：我只管规划办公室录影棚、拿到相机镜头灯光、坐下来录播客，中间那一大摊子事全都可以被 AI 折叠掉。更妙的是，干这些事的可以是同一个 AI——陪我在工作台上量热靴支架尺寸的 AI，早就知道这间演播室的来龙去脉，因为演播室控制应用也是它写的！几周前我写过一篇文章，说理解智能体（Agent）最好的方式就是：它们会把所有事情都记下来。","section_id":"s02"},{"start_sec":786,"type":"text","speaker_id":"ben","zh":"在现实生活里，把所有事情都白纸黑字记下来有多大好处？用处太大了！过去人们太习惯于给自己的日常生活充当“底层系统协调员”了——脑子里得记着干这个、记着干那个，顶多借助待办清单或备忘录之类的小工具，每天花大量精力给自己的人生做系统运维。有人享受这种掌控感，但我极度讨厌，也干得一塌糊涂。","section_id":"s03"},{"start_sec":833,"type":"text","speaker_id":"andrew","zh":"所以 AI 等于把你解放了出来：你把这份苦差事交给唯一一个 AI，让它跨设备一路跟着你。","section_id":"s03"},{"start_sec":842,"type":"text","speaker_id":"ben","zh":"没错！既然它是跟着我走的，我凭什么要把它囚禁在某一台设备里？这就引出了更深一层的推论，也是我对古尔曼引发的那场争论、以及我和你还有格鲁伯近期辩论的直接回应：手机不再是我计算体验的中心。我体验的中心是那个 AI——我当然可以通过手机访问它，但同样可以通过家里的电视、工作台上的屏幕、我的各台 Mac 去访问它。这绝不是传统意义上“多设备同步”的概念，不是我在这台设备上算一点、那台设备上算一点；计算本身是脱离终端独立存在的，甚至不再以我的实时注意力为中心。就在咱们录这期播客的此时此刻，我的后台就有好几个项目正在自动写代码。","section_id":"s03"},{"start_sec":900,"type":"text","speaker_id":"andrew","zh":"你现在真是无时无刻不在写代码。","section_id":"s03"},{"start_sec":902,"type":"text","speaker_id":"ben","zh":"某种程度上是这样，但那是因为它变成了完全独立的并行进程，不再受限于我个人的时间、注意力和协调精力去串行推进。这是一种截然不同的计算范式。我完全理解现在外人看起来会觉得古怪透顶，眼下也不会有普通人自己动手干这个——","section_id":"s03"},{"start_sec":932,"type":"text","speaker_id":"andrew","zh":"没人会像你这样亲手拼凑这一套系统来免去跑回电脑前的麻烦。不过我真正好奇的是，你在文章里写“多设备、单一 AI 或许是我们所有人未来的计算形态”，可问题在于：我并不想让生活里多出一堆设备，每多一台设备就意味着多一份操心、维护和系统更新的负担。","section_id":"s03"},{"start_sec":969,"type":"text","speaker_id":"ben","zh":"你为什么要亲自干那些事呢？","section_id":"s03"},{"start_sec":972,"type":"text","speaker_id":"andrew","zh":"也许不用，难道你指的是未来的设备都会像你工作间里那样极度简化？","section_id":"s03"},{"start_sec":979,"type":"text","speaker_id":"ben","zh":"不不不，重点不在于设备简不简单，重点在于“由 AI 来维护它们”！","section_id":"s03"},{"start_sec":986,"type":"text","speaker_id":"andrew","zh":"好吧，假设未来家里有十台设备，楼上有摄像头、每层楼都有麦克风，全都由 AI 在后台无感维护……","section_id":"s03"},{"start_sec":997,"type":"text","speaker_id":"ben","zh":"我观察过一个很有意思的生活现象：有时候别人拼装宜家家具之类的东西找我帮忙，我问“说明书在哪儿？”，他们居然说不知道。按理说论摸索拼装的能力我应该还算不错，可偏偏我是那个最一丝不苟逐字读说明书的人。","section_id":"s03"},{"start_sec":1028,"type":"text","speaker_id":"andrew","zh":"太真实了（Totally）！上周我们就聊过，我现在买新电子产品根本不看说明书，开箱要是不好使，直接找 ChatGPT 问怎么排障。","section_id":"s03"},{"start_sec":1042,"type":"text","speaker_id":"ben","zh":"哪怕在 AI 出现之前，绝大多数人也不好好看说明书。我想说的是，这个故事和设备运维是一个道理：认为你、我或者任何普通人应该亲自给自家电脑做繁重系统运维的想法，本身就荒谬透顶！AI 做这件事比人类强太多了。我家里的电子设备数量远比你多，但听完你的描述，我花在维护和排障上的时间反而比你少得多，因为它们全被自动打理好了。前阵子我甚至在考虑要不要关掉一部分通知：我家跑着一套全屋监控服务，任何设备掉线或闪断我都会收到推送；但往往才过 5 秒钟，第二条推送就来了：“已恢复在线”。有时候是设备自己闪了一下，但很多时候是因为我的智能体同样收到了告警，直接冲上去把它重启修好了。","section_id":"s03"},{"start_sec":1117,"type":"text","speaker_id":"andrew","zh":"到这个地步，你的系统里几乎已经不需要“人在回路（human in the loop）”了。明明你自己是完全有能力应付复杂界面的极客，甚至你内心深处还有点病态地享受折腾这些……","section_id":"s03"},{"start_sec":1137,"type":"text","speaker_id":"ben","zh":"不，现在一点也不享受了！我可能提前剧透了后面的话题，但这正是为什么我对 OpenAI 刚发布的那个叫……糟糕，我老把它叫成《大破天幕杀机（Skyfall）》——对，Skydive！我对 Skydive 提不起太大兴趣的原因就在这里。迄今为止所有的用户界面软件——也就是 Skydive 在屏幕上操控的那些东西——本质上都是专门给人类看的交互界面，底下真正干活的全是代码，全是在摆弄处理器上的 0 和 1。过去的路径是：我的大脑 → 某种输入设备 → 人类可交互的软件界面 → 最终改变处理器上的 0 和 1。既然如此，我们干嘛还要保留中间那一整套界面？AI 完全可以直接穿透到底层去！","section_id":"s04"},{"start_sec":1212,"type":"text","speaker_id":"andrew","zh":"话虽如此，我觉得 Skydive 令人惊叹的地方在于，它直观展示了 AI 操控当今现有电脑的能力，而且动作快得惊人，这对很多普通人来说依然非常新鲜。","section_id":"s04"},{"start_sec":1226,"type":"text","speaker_id":"ben","zh":"这我绝对承认，它是个非常炸裂的演示，而且在现实过渡期确实重要——尤其是很多企业级软件嘴上说会提供无头（headless）API，心里打的算盘却是故意留几个关键功能逼你必须打开他们的客户端界面。现在这条路走不通了，因为电脑自己点按 UI 比人类还溜。","section_id":"s04"},{"start_sec":1248,"type":"text","speaker_id":"andrew","zh":"而且传统软件摩擦太大了。过去两年我重度使用 AI 后最大的感受就是，我对其他普通软件难用程度的忍耐力断崖式下降。如果能直接把 AI 对准旧软件动嘴指挥，这确实是近期很合理的计算形态；而你描绘的则是更长远、彻底推倒重构的终局。","section_id":"s04"},{"start_sec":1275,"type":"text","speaker_id":"ben","zh":"完全正确。太多人被今天的工作方式锚定死了：今天你得操作软件去画 3D 模型，于是大家欢呼“哇，AI 也能操作这款软件去画 3D 模型了！”我就纳闷：干嘛不让 AI 直接生成 3D 模型？人们总把“操作软件”当成待完成的任务本身（job to be done），其实根本不是——软件只是达成真实目标的跳板，不管是为了医疗健康结果，还是为了在现实世界里造出某个物件。我打印的小玩意儿当然无足轻重，但放眼整个制造业，过去许多所谓的“工作岗位”本质上只是“界面操作员”，负责在“我想要达成某个结果”和底层执行之间做人工翻译，而 AI 正在把这些中间步骤一次性折叠掉。对了，我刚又买了一把带蓝牙和开源框架的数显卡尺，还没来得及配置——我的终极目标是把零件放到摄像头底下按一下卡尺上的按钮，摄像头自动看清我在量哪条边，读数直接蓝牙飞进系统，连开口报数都省了！","section_id":"s04"},{"start_sec":1408,"type":"text","speaker_id":"andrew","zh":"沿着这个思路，听众大卫（David）来信说：“我超爱本的 AI 电脑，也打算给自己的项目搭一套。但看完视频我不禁觉得，也许再过一年这套系统就会过时——目前人类在系统里充当的是 Claude 的灵巧双手，可考虑到前沿模型控制机械臂的进步速度，到 2028 年或许这一切都不再需要人类插手；又或者它不会淘汰，本只需给工作台升级一对机械臂，整个地下室就能变成全黑灯无人化工厂（lights-out factory）。”你怎么看？","section_id":"s04"},{"start_sec":1452,"type":"text","speaker_id":"ben","zh":"真巧，我正好有个朋友在折腾机械臂！因为 3D 打印机有个典型痛点：打完一盘之后必须有人把成品从打印底板上铲下来，才能开始下一轮打印，我第一时间就动过用机械臂自动清盘的念头。不过从宏观战略上看，这里必须划清“物理世界”与“数字世界”的根本界限。我之所以对 Skydive 不感冒，是因为早在电脑操控（computer use）刚跑通却慢如蜗牛的时候，只要做科技圈最简单的线性外推——“一切计算都会越来越快，很快就会快上一百倍”——就能看清今天的局面；只是大众往往看不见芯片每秒几十亿次的数学运算，唯有亲眼看到光标在屏幕上飞速挪动时才会像被重锤击中一样震撼。（顺便说一句，我身上这件丑毛衣穿着真舒服，搞得我都想去二手店多淘几件了。）","section_id":"s04"},{"start_sec":1588,"type":"text","speaker_id":"ben","zh":"回到正题：机械臂乃至人形机器人之所以拥有真正的长远未来，而 Skydive 没有，核心区别在于——我们人类肉身存在于物理世界里！我们会继续围绕人类的尺度去建造物理世界，而且在物理世界里替换基础设施既昂贵又艰难；反观数字世界，你和我并不活在 0 和 1 里面。","section_id":"s04"},{"start_sec":1642,"type":"text","speaker_id":"andrew","zh":"这就好比自动驾驶：理论上你可以重新铺设专门与无人车通信的智能道路，但现实中路上跑满了人类驾驶的旧车，自动驾驶汽车不得不与人类司机混行，难度就陡增了；要把整座城市按 Waymo 的理想重新翻修一遍，可比推倒重写软件技术栈难太多了。","section_id":"s04"},{"start_sec":1675,"type":"text","speaker_id":"ben","zh":"这一点至关重要！过去我们对计算的认知全部建立在“尽可能通用的单一计算机”之上：配齐键盘、鼠标和屏幕，再写各式各样的软件去干不同的活。软件种类虽然繁多，但终究受限于全世界会写代码的人数上限。用户想办成一件事，只能去市面上祈祷恰好有开发者写过对应的软件；往往没有完全贴合的，于是就演变成了像微软 Word 那样塞进五百亿个功能的巨无霸——我明明只需要其中 20 个功能，但每个人需要的 20 个功能各不相同，这恰恰构成了微软 Word 的护城河。","section_id":"s05"},{"start_sec":1742,"type":"text","speaker_id":"ben","zh":"智能手机也是一模一样的逻辑。顺便问一句，我的折叠屏双屏手机（Duo）依然棒极了，你买了吗？现在错失恐惧症（FOMO）指数到几分了？","section_id":"s05"},{"start_sec":1754,"type":"text","speaker_id":"andrew","zh":"还没买。我在你和另外几个极客的群里天天听你们吹爆，目前心动指数大概 6 到 7 分吧，等攒到 8、9 分我就去剁手。","section_id":"s05"},{"start_sec":1773,"type":"text","speaker_id":"ben","zh":"好吧，我是挺卖力安利的。回想当年史蒂夫·乔布斯（Steve Jobs）发布初代 iPhone 时的神来之笔：他在大屏幕上放出当时市面上所有的智能手机，指出那些手机下半截永远焊死了一块实体键盘，不管你当下的场景需不需要按键它都占着一半机身；如果把整面机身都变成屏幕，需要按键时调出来、不需要时收回去呢？这极大地拓宽了人类与数字世界高效交互的可能性，但你依然被一道关卡死死卡住：有没有第三方开发者愿意为你想要的功能写出那个 App？苹果之所以称霸，是因为它聚集了最多的开发者、拥有最丰富的应用生态，当年铺天盖地的广告词就是“总有一款应用适合你（There's an App for That）”。","section_id":"s05"},{"start_sec":1859,"type":"text","speaker_id":"ben","zh":"但即便如此，那依然是在一个“有限集合（finite set）”里打转——开发者人数不是无限的，开发周期要花时间，哪怕你自己掏钱雇程序员定制，也没法百分百精准传达意图。而今天发生的历史性剧变，是从“有限集合”跃迁到了“无限集合”：你不再需要等待开发者，自然语言成了终极人类接口，交互的边界不再受制于触控或按键，只取决于你表达自身意图的能力。","section_id":"s05"},{"start_sec":1954,"type":"text","speaker_id":"andrew","zh":"而在这种语境下，具体的硬件终端之间也就变得可以互相替代了。","section_id":"s05"},{"start_sec":1959,"type":"text","speaker_id":"ben","zh":"准确地说，是“把所有数字需求强行压缩进随身携带的单一物理设备里”的必要性彻底消失了！既然软件生产成本归零，AI 可以随时随地在任何最顺手的终端上按需显化出你想要的软件。就拿我周一文章里顺手一笔带过的那段 60 秒工作台演示视频来说——放到几年前，光是“我怎么拍出这段演示”本身就够我写一整篇长文了：现场有三路不同机位的摄像头外加一路屏幕录制，专门写了一套程序同步采集四路画面，接着自动挑出我实时修改 UI 和连续测量的高光片段，剪成一支 60 秒短片。","section_id":"s05"},{"start_sec":2016,"type":"text","speaker_id":"andrew","zh":"太好了，我就想让你展开讲讲这个！我知道你是周日晚上动笔写那篇文章的，放在旧范式下，光剪出这么一段专业水准的多机位视频起码得折磨你四个小时以上。","section_id":"s05"},{"start_sec":2032,"type":"text","speaker_id":"ben","zh":"何止四个小时！我还得先到处找合适的导播剪辑软件、学会怎么调音画同步、怎么多轨混流……而这次我只是直接吩咐 Claude 去办。中间还出了个搞笑插曲：除了房间全景摄像头和顶置俯拍摄像头，我还架了一台 iPhone 当第三机位；几天前我就交代 AI 把多机位采集准备好，结果那台 iPhone 刚好自动升级了系统，卡在“欢迎体验新版本”的引导界面上导致 AI 连不进去。AI 当时提醒了我一句，我随手解锁后却把这茬给忘了；等周日正式开拍时它才告诉我“iPhone 端的采集 App 还没编译部署呢”，气得我直喊“我两天前不就交代你了吗！”不过即便如此，它现场花二十来分钟就把 iPhone 端采集程序写好装上，顺顺利利录完了全程。","section_id":"s05"},{"start_sec":2133,"type":"text","speaker_id":"ben","zh":"关键在于，外人总以为我是某种深不可测的技术专家，可我今天干成这件事所需的专业门槛，比五年前低了无数个数量级！五年前你得懂多机位视频编码、懂非线性剪辑、懂前端界面渲染，还得懂怎么在树莓派上给 Kinesis 脚踏板写底层驱动——我压根不知道世上有没有现成驱动，也完全不需要操心。放在以前，我连动这个念头都不会有，只会乖乖把一台电脑摆在工作台上敲键盘。这当然也折射出残酷的一面：当我说“专业门槛被抹平”时，某种程度上也是在描述部分传统技能岗位的消解。","section_id":"s05"},{"start_sec":2222,"type":"text","speaker_id":"andrew","zh":"不过大家之所以觉得你是怪咖，是因为你乐在其中地承受了搭建这套系统的摩擦——比如把树莓派挂到工作台背面、研究该买哪款脚踏板。99% 的普通人可不愿意折腾这些，还是得等硬件厂商把成熟方案端出来。","section_id":"s05"},{"start_sec":2257,"type":"text","speaker_id":"ben","zh":"那你猜我是怎么知道该买哪款脚踏板的？直接问我的智能体啊！外界以为很难的每一步其实都极其简单，整件事里唯一真正难的，是冒出“我想这么干”的那个念头。","section_id":"s05"},{"start_sec":2288,"type":"text","speaker_id":"andrew","zh":"太疯狂了。在一连串关于苹果的提问之前，我们先看另一个热门争议点。听众乔纳森（Jonathan）来信说：“在周三的每日更新里，本说如果 Claude 小组件（Claude Widgets）真正实现病毒式传播他一点也不会惊讶；但我觉得这不太可能，因为大家根本不会觉得稀奇——所有想要桌面小组件的人早就用上 Widgetsmith 了。”这封信发来时我还没读你周三的文章，得知你居然断言 Claude 小组件能病毒式走红，我也吃了一惊。","section_id":"s06"},{"start_sec":2315,"type":"text","speaker_id":"andrew","zh":"紧接着就在咱们开录前，订阅了快十年的老读者卡兰（Karan）也发来长信：“我很喜欢本分享他自建硬件系统的近况，但本总爱把自己的个人偏好错误推广到大众身上，周三那篇长篇大论吹捧 Claude iOS 小组件制作器的文章就是集大成者——这波预测的保质期大概会和当年吹 Meta Vibes 一样短。第一，本不是整天说普通消费者绝不会掏钱买软件，而 Anthropic 又发誓绝不做广告吗？既然 Anthropic 压根不在乎普通消费端，诱导大家做一堆小组件有什么意义？这种生态锁定能帮他们赚到一分钱吗？第二，更核心的问题在于——虽然不想学保罗·克鲁格曼（Paul Krugman）当年看衰互联网那样武断——绝大多数人根本没有任何小组件需要自己动手做。固然会有极少数极客爱死这个功能，但把它拔高成什么宏大战略布局未免夸大其词；更离谱的是，居然声称 iOS 小组件是比 Skydive 更高明的‘银河级神机妙算’（Skydive 可是我用过最惊艳的产品之一），这说明本有点吸嗨了自己酿的迷魂汤了。依然爱你们，也爱新的视频版节目，希望你们喜欢身上的毛衣！如果说话太直还请见谅，毕竟某位名人曾说过：‘Stratechery 对我很不满意，没关系，我还是会继续读那堆垃圾的。’——唐纳德·特朗普（Donald Trump）。”本·汤普森，多棒的一封信啊！","section_id":"s06"},{"start_sec":2408,"type":"text","speaker_id":"ben","zh":"他有没有顺手用 AI 生成一张伪造的特朗普推文截图附在邮件里？","section_id":"s06"},{"start_sec":2413,"type":"text","speaker_id":"andrew","zh":"他没做截图，放在今天要生成一张简直易如反掌。卡兰，下次还得再接再厉啊！你怎么回应？","section_id":"s06"},{"start_sec":2419,"type":"text","speaker_id":"ben","zh":"很多人不明白什么样的读者来信会让我们读得津津有味。最让人烦躁的来信是曲解我的原话，或者完全脱离我一贯的写作脉络、用最狭隘的字面意思去抠某半句话；但如果你是正面迎战、火力全开地怼我？我爱死这种信了，卡兰这封信写得棒极了，毫无槽点！不过我想说，卡兰的看法代表了相当普遍的共识；而有意思的是，前面乔纳森拿“大家早就有 Widgetsmith 了”来反驳我，我从 Widgetsmith 这段历史里得出的结论却恰恰相反。","section_id":"s06"},{"start_sec":2455,"type":"text","speaker_id":"ben","zh":"2020 年苹果首次在 iPhone（iOS 14）上开放主屏幕小组件时，我专门写文章分析过 Widgetsmith 的故事。它的开发者名叫大卫·史密斯（David Smith，网名 _DavidSmith），曾和马可·阿门特（Marco Arment）长期合办过一档非常棒的 iOS 开发播客。他特别擅长在冷门细分生态里当“小池塘里的大鱼”——比如当年几乎没人给 Apple Watch 开发独立应用，他却第一时间利用苹果开放的新 API 做出了爆款计步器，靠着每次苹果一发新特性就在首日上线适配应用，建立起一整个应用矩阵，过上了非常体面的独立开发者生活。到了 2020 年 iOS 开放桌面小组件首日，他又第一时间推出了以自己姓氏命名的 Widgetsmith，允许用户像拼拼图一样自定义小组件配色、放个时钟或日历。结果呢？有人在 TikTok 上发了一条展示用它美化桌面的短视频（我文章里附了当年那条原视频链接），瞬间引爆全网，收获了成百上千万乃至数千万的下载量！","section_id":"s06"},{"start_sec":2556,"type":"text","speaker_id":"andrew","zh":"所以你是因为这段历史，才觉得自定义小组件完全有可能实现病毒式破圈。","section_id":"s06"},{"start_sec":2563,"type":"text","speaker_id":"ben","zh":"对！这里的启示在于：苹果哪怕只是把极其微小的一丁点自定义空间释放给大众，人们都爱疯了、玩疯了！坦白讲，比起咱们很多写信的读者，我对全人类的创造力抱有高得多的评价。很多读者把普通大众看成只会乖乖吞下饲料的愚蠢牛羊——固然在面对不想干的苦差事时，很多人确实只会敷衍了事；我本人也确实处在光谱的极端，凡事都想亲手搞懂、拥有极高的主观能动性（agency），否则我也不会穿着圣诞毛衣坐在这儿聊聊天就能挣钱。但我依然愿意多给普通人一点信任：当年 App Store 为什么会大爆发？事前没有任何人预料到 App Store 会长成后来的庞然大物，正是因为普通人心里有无数想做的事，而苹果创造了条件，让大卫·史密斯这样的开发者能做出成千上万个解决小需求的小应用——而在当年每一步演进的路上，大概都有像卡兰这样的人在旁边泼冷水说“没人会用这些花里胡哨的东西，大家只想用 Excel”。","section_id":"s06"},{"start_sec":2666,"type":"text","speaker_id":"ben","zh":"纵观整部计算发展史，我看到的铁律是：技术门槛越民主化、做一件事变得越容易，整个市场的总盘子就会变得越大。过去总有克鲁格曼式的傲慢论调，就像计算机史上那句著名的断言“全世界总共只需要六台计算机”。结果呢？大家想自己跑程序，于是每张办公桌上都有了一台电脑；接着电脑装进了每个人的口袋里，每跨越一步，市场规模都呈指数级扩张。可偏偏到了今天——当你再也不需要祈祷某个程序员替你写软件、再也不需要迁就特定设备配置、真正可以用自然语言做任何事情的历史性时刻——大家却突然一口咬定“市场到此为止了，未来的需求盘子反而会比今天更小”？","section_id":"s06"},{"start_sec":2723,"type":"text","speaker_id":"andrew","zh":"这番辩护真是慷慨激昂，然而——Claude 小组件还是不会火出圈的。","section_id":"s06"},{"start_sec":2731,"type":"text","speaker_id":"ben","zh":"它确实未必会火，但那是另一码事——","section_id":"s06"},{"start_sec":2736,"type":"text","speaker_id":"andrew","zh":"就小组件这个具体形态而言，我的第一反应和卡兰、乔纳森很像。我之前不了解 Widgetsmith，但我自认也算主观能动性挺高的人，同样穿着圣诞丑毛衣坐在这儿录播客——","section_id":"s06"},{"start_sec":2750,"type":"text","speaker_id":"ben","zh":"我真是迫不及待想看你穿够次数之后发现毛衣上那个彩蛋时的爆笑表情了。","section_id":"s06"},{"start_sec":2756,"type":"text","speaker_id":"andrew","zh":"那个留到会员问答节目再揭晓吧。我看完 Claude 小组件的演示觉得挺酷，它显然通往我们过去一年一直在聊的“按需生成软件与动态 UI”；但每天自己捏定制小组件到底有多大实用价值？官方演示里展示的是做一个带 Zoom 会议链接的日程小组件，我实在看不出这能成为打动大众的刚需痛点。","section_id":"s06"},{"start_sec":2789,"type":"text","speaker_id":"ben","zh":"这就是为什么你总喜欢各种监管政策——因为你骨子里相信某个坐在中央的人能够穷尽想象出普通大众想要做的一切事情！","section_id":"s06"},{"start_sec":2802,"type":"text","speaker_id":"andrew","zh":"我可没说不该允许它存在，我很开心他们发布了这个功能，我只是怀疑有没有真实的大众市场需求。","section_id":"s06"},{"start_sec":2810,"type":"text","speaker_id":"ben","zh":"我是故意损你一下，但这背后的底层逻辑是一脉相承的：为什么像我这样的人总在提醒“当心监管和设限带来的机会成本，想想那些因此永远不会诞生的创新”？相信市场，就是相信普通人会创造出任何中央官僚事前都觉得荒唐、绝不会批准的新鲜事物。如今整个科技圈弥漫着一种根深蒂固的“中央官僚心态”，天天眼巴巴盼着科技界最大的中央官僚——苹果公司——哪天开恩赏赐我们某个功能。世界不是这么运转的，一旦人们意识到自己能做更多事，创造力就会喷涌而出。不过话说回来，Claude 小组件真正的问题在于：我认为 Anthropic 排斥广告的立场愚蠢至极！卡兰信里那一点切中要害——如果这个小组件功能是发在免费带广告的 ChatGPT 里，它火出圈的概率会大得多。","section_id":"s06"},{"start_sec":2873,"type":"text","speaker_id":"andrew","zh":"如果是 ChatGPT 发的确实会火，这倒是真的。","section_id":"s06"},{"start_sec":2876,"type":"text","speaker_id":"ben","zh":"对啊！这恰恰印证了我一贯力挺广告商业模式的观点：因为大众在亲眼见识之前根本不知道自己想要什么，自然不会预先掏钱付费；而广告模式能把最顶尖的工具免费交到每个人手里，顺便教会他们怎么用。科技公司的人最糟糕的一点就是不会做贴近生活的演示，翻来覆去只会演示订机票或者刚才你吐槽的“带 Zoom 链接的会议卡片”；真正的魔法来自于解锁全人类的创造力，而能最大化释放这种创造力的商业模式就是广告。这就像为什么我一直反对文章搞“微支付（micropayments）”：写一篇文章要投入大量前期心血，事前根本不知道谁会买单，存在严重的时间错配；而订阅制卖的不是单篇文章，而是你对我长期持续创作的——等等，开录前 15 分钟我刚查过那个法语词怎么发音来着？“Oeuvre（全部作品集）”！结果为了把这个词编进段子里，我把自己原本想串起来的逻辑线彻底搞丢了，话筒都快撞翻了，真是搬起石头砸自己的脚。","section_id":"s06"},{"start_sec":2985,"type":"text","speaker_id":"andrew","zh":"没关系，我们待会儿再捡回来，后面还有一大串关于苹果的问题。在此之前，正如开场提到的，本期节目由 Stripe 赞助播出。本周我们要聊的是 Stripe 大家庭的最新成员 OpenRouter——他们刚刚发布了年度《AI 现状报告（State of AI）》，分析了高达 3.1 千万亿（quadrillion）个 Token 和 2090 亿次请求。报告发现，截至 11 月下旬，开源权重模型（open-weight models）占据了 OpenRouter 上 78% 的 Token 消耗量，但闭源模型（closed-weight models）依然拿走了近四分之三的资金支出；即便廉价模型日益普及，从 1 月到 11 月中旬，闭源模型上的总支出仍增长了近六倍。另外还有两组惊人的数据：智能体工作负载（agentic workloads）占 Token 消耗的比例从 2025 年 12 月的 19% 飙升至 2026 年 11 月的 79%；与此同时，AI 模型的保质期极短，11 月份有 84% 的 Token 流向了过去三个月内刚发布的新模型。在这些数据里，哪一项最让你眼前一亮？","section_id":"s07"},{"start_sec":3061,"type":"text","speaker_id":"ben","zh":"最让我触动的肯定也是你最看重的那条：智能体工作负载的 Token 占比在一年间从 19% 暴涨到 79%。尽管我老早就写文章分析过这一趋势，但直到今天，无数人对大模型的认知依然停留在 ChatGPT 刚问世时的第一印象——你输入一个问题，模型每生成一个 Token 就往你的屏幕上实时吐出一个字。整个“推理时代（reasoning era）”的范式转移似乎完全从大众头顶略过了：如今为了得出一个回答，模型在幕后用于思维链推理、调用外部工具所消耗的 Token 数量，比最终呈现在你屏幕上的文字多出成百上千倍。我早在《ChatGPT 获得一台电脑（ChatGPT Gets a Computer）》那篇文章里就写过，长远的终局一定是你与模型交互，再由模型代表你去操控计算机——所以原谅我对 Skydive（差点又叫成 Skyfall）提不起兴致，AI 操控电脑这件事从一开始就是明牌。","section_id":"s07"},{"start_sec":3151,"type":"text","speaker_id":"andrew","zh":"容我插一句，你说“老早就写过”，其实也就九个月前写的吧？","section_id":"s07"},{"start_sec":3156,"type":"text","speaker_id":"ben","zh":"不，是 2024 年写的！（稍后本更正为 2023 年）大家回头去读读《ChatGPT Gets a Computer》，我觉得相当有先见之明——看来演播室里真得装个铃铛，每次我自吹自擂拍自己肩膀时你就敲一下。当时我的核心论点是：世人太执着于大语言模型“概率化（probabilistic）”的本质，却完全看漏了真正的方向——正是大模型的概率化特性提供了极其灵活的自然语言接口，进而去驱动底层“确定性计算（deterministic computing）”！这才是所有智能体和工具调用的精髓，也是为什么大模型能做出惊人的数学发现：计算机本就是精密的逻辑机器，模型通过操控计算工具去海量迭代验证，做到了人类单凭大脑无法企及的探索。而 Skydive 不过是把幕后早已发生的一切渲染成屏幕上的像素动画展示给你看——它让人震撼是因为“肉眼可见”，而不是因为“技术全新”，甚至从架构上看反而是多套了一层视觉抽象的倒退。79% 的智能体 Token 占比，正是这一幕在全行业真实上演的铁证。","section_id":"s07"},{"start_sec":3292,"type":"text","speaker_id":"andrew","zh":"确实，我之所以喜欢这组数据，就是因为它用硬核数字量化了过去 12 个月我们在播客里聊的一切。另外“84% 的 Token 流向近三个月内发布的新模型”也很有意思，这简直是把前沿实验室架在高压锅上炙烤，必须一刻不停地砸钱迭代。","section_id":"s07"},{"start_sec":3320,"type":"text","speaker_id":"ben","zh":"这也恰恰体现了 OpenRouter“单一 API 一键切换模型”的价值。更耐人寻味的是，OpenRouter 本质上是对“AI 算力泡沫是否存在及其形态”的一场双向押注：眼下算力紧俏，它向开发者收费，帮你跨得州、巴西或印尼寻找性价比最高的模型推理算力；但假如未来真如怀疑论者担心的那样出现“过度基建、算力泛滥、推理价格跌向零”，届时真正火烧眉毛的将是那些举债买卡的数据中心老板以及借钱给他们的银行和信贷市场。到那一刻，OpenRouter 的商业模式就会瞬间反转——算力持有方会排着队付钱给 OpenRouter：“求求你把平台上已经接入统一 API 的全球开发者流量导给我们的机房吧，帮我们把闲置算力变现！”","section_id":"s07"},{"start_sec":3410,"type":"text","speaker_id":"ben","zh":"从这个角度看，Stripe 收购整合 OpenRouter 简直顺理成章：Stripe 原本是资金流（美元与美分）的底层基础设施，现在则握住了 Token 流的底层基础设施。两者相似却有一处量级差异：当年网络中立性辩论中有人把宽带比作自来水管道那样的公用事业，马克·安德森（Mark Andreessen）曾粗俗但精准地反驳过一句——“人类的排泄量可不会每年翻十倍！”美元货币供应量和电商交易额固然每年稳步增长，但 AI Token 消耗量的十倍速爆炸完全是另一个维度的物种。","section_id":"s07"},{"start_sec":3480,"type":"text","speaker_id":"andrew","zh":"没错，OpenRouter 通过单一 API 提供数百个 AI 模型的接入，帮开发者按成本、性能与可靠性灵活路由请求。顺便说一句，我刚才之所以问你那篇文章的发表日期，是因为你说“好久好久以前”，结果也就两年前——AI 领域过去三年的演进密度实在太夸张，三年体感上像过了十五年一样。","section_id":"s07"},{"start_sec":3510,"type":"text","speaker_id":"ben","zh":"抱歉，我必须诚实纠正一下：我刚才记错了，那篇文章其实是 2023 年写的！","section_id":"s07"},{"start_sec":3518,"type":"text","speaker_id":"andrew","zh":"好吧，那我错得更离谱了！言归正传，我们来集中回答一批关于苹果的听众提问。卢西亚诺（Luciano）来信说（看你已经在揉肩膀准备自夸了，我真是无比期待假期赶紧到来）：“今年一月本曾撰文指出苹果依然没搞懂 Vision Pro，白白浪费了它在体育赛事直播上的潜力。或许本只猜对了一半——苹果确实没搞懂它，但本当时也没看透：也许 Vision Pro 从头到尾就不该围绕视频打转，它其实是生逢其时前夜的终极消费级 AI 配件！OpenAI 发布 Skydive 启发了我：头显最大的痛点一直在于需要用户靠眼球盯着、手指在半空中捏合来费力操控；如果直接开口跟它说话，这个痛点就迎刃而解了。我完全能想象自己置身于环绕四周的智能体窗口中，用视线和语音指挥每一个智能体；或者换成你的场景，大声口述一个 3D 模型构想，在头显里立体检视一番，再一键发给心爱的 3D 打印机。由此引出我的思想实验：假如苹果把 Vision Pro 的硬件与团队整体移交给 OpenAI，OpenAI 会拿它做出什么？我觉得他们会把它打造成爆款。”你怎么看？","section_id":"s08"},{"start_sec":3595,"type":"text","speaker_id":"ben","zh":"容我先拉拉筋活动一下肩膀，准备回顾我的老观点了——这封信写得太好了！Vision Pro 最大的软肋之一，确实在于语音从第一天起就该是它最核心的交互界面。你想想看，绝大多数人本来就只在独自一人时才戴 Vision Pro，毕竟戴着它没法跟身边人正常社交。","section_id":"s08"},{"start_sec":3623,"type":"text","speaker_id":"andrew","zh":"我确实完完全全只有在自己独处时才会戴上 Vision Pro。","section_id":"s08"},{"start_sec":3627,"type":"text","speaker_id":"ben","zh":"既然反正是一个人待着，自言自语开口说话有什么好尴尬的？卢西亚诺这封信点醒了我一个此前被严重低估的事实：Siri 的糟糕透顶，在极大程度上拖垮了 Vision Pro 的产品魅力！苹果在 Vision Pro 上做出的隔空手势和眼动追踪固然炫酷好玩，但从某种意义上说，那整套叹为观止的硬件交互工程，全是为了掩盖“Siri 烂泥扶不上墙”而不得不发明出来的昂贵硬件拐杖！","section_id":"s08"},{"start_sec":3661,"type":"text","speaker_id":"andrew","zh":"软件拉胯逼出来的硬件炫技。那要是真交给 OpenAI 呢？","section_id":"s08"},{"start_sec":3668,"type":"text","speaker_id":"ben","zh":"早在 ChatGPT 问世之前、大概 2022 年初 DALL-E 2 刚出来那会儿，我就写过一篇文章断言：这就是虚拟现实（VR）的未来——不仅如此，长远来看我们所有的软件界面都将是实时生成的（generated interfaces）。传统软件设计讲究把界面流程焊死在石头上，产品经理们美其名曰打造“黄金路径（golden path）”，引导用户在正确的时机点击正确的按钮以达成目标；可比“黄金路径”更棒的是“黄金传送门”——你想要的结果直接达成，压根不用操心中间点击哪几个步骤！","section_id":"s08"},{"start_sec":3721,"type":"text","speaker_id":"ben","zh":"这也正是我在工作台演示视频里特意展示的一幕：工作台屏幕上那张界面并不是预先写死的固定软件。最初搭好系统时，Claude 把我需要测量的尺寸要求写成了一大段文字显示在屏幕上，我一看就烦：“这跟用愚蠢的聊天窗口有什么区别？我想要一张一目了然的表格，清楚列出当前测到第几项、下一项量哪里，我报第 6 项啪地填进去、第 7 项啪地填进去！”于是我直接开口对它说：“别用段落显示，改成表格形式。”虽然前两轮迭代里 Claude 老把字号调得要么巨大无比、要么小得看不清，折腾了两三次才调到舒服的中间值，但本质上我就是在实时按需生成 UI！放到 VR 头显里更是如此：过去主机游戏和 VR 最大的瓶颈在于 4K 乃至全三维空间的数字资产制作成本高得吓人；一旦切入实时生成，你不仅能生成奇幻游戏世界，更能随时随地用语音“言出法随”地生成专属生产力工作空间。","section_id":"s08"},{"start_sec":3867,"type":"text","speaker_id":"andrew","zh":"不过对卢西亚诺设想的最大反驳在于，Vision Pro 一代硬件本身也太沉了、过度设计且方向跑偏，绝大多数人戴上 45 分钟以上就会难受；此外苹果也没能激励开发者为这个平台开发生态。","section_id":"s08"},{"start_sec":3892,"type":"text","speaker_id":"ben","zh":"激励开发者的唯一办法就是先拥有足够多的用户——这正是今年一月我提出“苹果应该全力买断体育赛事 VR 直播”的立论基础，因为那是苹果理论上能自己掌控、足以吸引海量消费者买单从而打破“先有鸡还是先有蛋”死循环的杀手级场景。可惜苹果在 Vision Pro 内容生态上毫无创意、一败涂地。但卢西亚诺的来信让我意识到另一条破局之路：解决“没有第三方开发者”的终极答案，不就是“不再需要人类开发者，让 AI 当终极开发者”吗？试想一下，如果戴上 Vision Pro，你只需动动嘴就能把任何你想要的工具和界面当场召唤出来，那该有多震撼！今天唯一阻挡这一切成真的，就是苹果糟糕的 Siri 以及苹果死活不肯放开系统权限——这也是为什么我对今年夏天外界吹嘘“Siri 终于追上来了”抓狂不已，Siri 里根本没有真正的智能体能力！我真心建议每一个对这行感兴趣的人，找一台备用电脑，把完整系统权限彻底交给 AI，亲手去造点东西试试，你真能造出任何东西。","section_id":"s08"},{"start_sec":4014,"type":"text","speaker_id":"andrew","zh":"顺着 Siri 的话题，听众亚伦（Aaron）提问：“安德鲁、本，听你们讨论苹果应该推翻重做 iOS、放弃让 Siri 去逐一对接第三方应用（App Integrations），我很好奇这跟 Claude 和 ChatGPT 的连接器（Connectors）究竟有什么区别？在我自己的日常工作里，当初之所以放弃 ChatGPT 选择 Claude，最关键的因素之一就是 Claude 早期拥有更完善的连接器生态。既然如此，为什么 Siri 从其他应用拉取数据就不行？是底层架构差异导致它比构建 MCP（Model Context Protocol）连接器难得多吗？”","section_id":"s09"},{"start_sec":4051,"type":"text","speaker_id":"ben","zh":"他这封信里最关键的限定词只有两个字，你猜是哪两个字？——“早期（early on）”！眼下确实存在一个过渡桥梁阶段：人们用惯了现有的某些应用，自然希望 AI 能和这些应用协同工作。接下来我要说的观点可能是我整套理论里最显得疯魔的部分——为此我都得坚持去健身房锻炼保持柔韧性，免得将来年纪大了伸手往后拍自己肩膀自夸时拉伤肌肉——在非常长远的终局里，几乎绝大多数应用都失去了继续存在的理由，因为它们本质上只是架在你真实需求之上的中间抽象层。","section_id":"s09"},{"start_sec":4123,"type":"text","speaker_id":"ben","zh":"我觉得 Claude 推出“Artifacts（工件/动态视图）”这个概念从一开始就摸准了脉搏——虽然他们把这个词注册成了品牌功能，害得我每次提这个词都像个 Claude 脑残粉。它的核心思想是：底层有真实的数据，而你想以不同的形态去呈现和查看这些数据，于是当场按需生成一个视图。拿我反复琢磨的“提醒事项（Reminders）”或电子表格来说：我真正想要的只是随口交代一句“提醒我某件事”，到时候准时收到提醒就够了；如果我偶尔想看一眼待办清单，压根不需要打开某个固定写死的提醒事项 App——直接开口让 AI 把待办列出来，它当场就能按我的要求生成视图！要是觉得排序不顺眼，补一句“按这个维度重新排一下，以后每次都按这个格式显示”，砰的一声就改好了。","section_id":"s09"},{"start_sec":4203,"type":"text","speaker_id":"ben","zh":"滑稽的是，你和外界所有人居然把“去 App Store 下载五十款不同的待办软件、挨个试用挑出一个勉强顺眼的、把自己锁死在某个开发者的设计框架里、再祈祷 Siri 能接入它”称为“轻松省事的路”，反倒把我说的“直接开口说‘给我看一眼提醒事项’”当成没人愿意折腾的极客苦修！欢迎发更多骂我的邮件来，骂得越狠越好，因为在这件事上我无比笃定——我笃定的原因不在于我的方案“功能更强大”，而在于它在每一个维度上都“简单轻松太多了”！大家习以为常的那条旧路看似容易，实则繁琐透顶。","section_id":"s09"},{"start_sec":4274,"type":"text","speaker_id":"andrew","zh":"说实话，你这番话确实打动我了。","section_id":"s09"},{"start_sec":4278,"type":"text","speaker_id":"ben","zh":"今天我把你惹毛到这个份上你居然还肯承认被打动，看来是真的引起共鸣了。","section_id":"s09"},{"start_sec":4285,"type":"text","speaker_id":"andrew","zh":"我今天之所以先送份礼物垫底，就是知道接下来要疯狂戳你的痛处了。（实际上礼物是本送的，两人互相打趣。）经过上周的长谈以及你和格鲁伯的持续交锋，我对苹果有两个顾虑：第一，指望苹果彻底弱化 App、把 Siri 打造成具备顶级竞争力的 AI 模型，我担心这就像强迫勒布朗·詹姆斯（LeBron James）改行去当斯蒂芬·库里（Steph Curry），哪怕他想做也根本做不到。","section_id":"s09"},{"start_sec":4325,"type":"text","speaker_id":"ben","zh":"库里好歹还是进攻核心呢，我觉得这更像是要求勒布朗·詹姆斯去打 P.J. 塔克（P.J. Tucker）那样的底角蓝领角色！","section_id":"s09"},{"start_sec":4338,"type":"text","speaker_id":"andrew","zh":"这比喻也行。第二个问题是，过去几周你在 Stratechery 上反复流露出对苹果的恨铁不成钢，这种挫败感是不是源于你意识到：苹果在这个领域做或不做，将直接决定整整一代普通人如何体验 AI 技术？","section_id":"s09"},{"start_sec":4356,"type":"text","speaker_id":"ben","zh":"倒不是因为这个。写科技评论十五年来我总结出一个经验：把抽象的技术趋势锚定在某家具体的现实公司身上会好懂得多。借苹果来对比我的工作台，能非常清晰地衬托出两种截然不同的世界观，尽管我内心也确实认为苹果应该往这个方向走。事实上，从理论上讲，这场变革对苹果而言反而是一次史诗级的巨大机遇！前面我们聊的所有“能力坍缩”，真正被压缩归零的是“纯数字空间”——从人类语音到处理器 0 和 1 之间的所有数字中间抽象层都在消亡。这意味着什么？意味着底层芯片（Silicon）无比重要，意味着硬件终端无比重要，意味着未来所有的就业、商机与潜力都将重新汇聚到“物理世界”！","section_id":"s09"},{"start_sec":4438,"type":"text","speaker_id":"ben","zh":"以这个前提出发，放眼审视所有科技巨头，谁的位置最稳？拥有“物理世界护城河（physical moats）”的公司！苹果有一条，亚马逊有一条；如果你眯起眼睛仔细看，Meta 其实也有一条——","section_id":"s09"},{"start_sec":4454,"type":"text","speaker_id":"andrew","zh":"你是说智能眼镜硬件？","section_id":"s09"},{"start_sec":4457,"type":"text","speaker_id":"ben","zh":"不，是因为真实存在的“人”！归根结底，你刷 Instagram 是为了看真实的人，没人想跟机器人在社交网络上互动，平台上要是混进一堆机器人用户大家反而会暴怒。至于谷歌，我之前提出过“谷歌转型重资产资本公司”的论断：谷歌正在拼命从纯数字的传统搜索业务里榨取每一分现金流——毕竟拉远看纯搜索形态在未来世界里很难成立——然后把这些巨额资金疯狂砸向未来真正重要的物理世界重资产：数据中心、光纤网络、自研芯片。","section_id":"s09"},{"start_sec":4516,"type":"text","speaker_id":"ben","zh":"在这样的格局下，苹果的起跑线其实相当不错，它甚至未必需要自己拥有最顶尖的大模型，因为苹果擅长造顶尖的硬件！回顾过去十五年，苹果的主线故事一直是“硬件品类的收缩与坍缩”：早年他们还做 Wi-Fi 路由器等各种外设配件，后来全都砍掉了，收敛成以 iPhone 为绝对核心、辅以几个卫星配件的格局。当年很多人误以为 Android 会颠覆 iPhone，或者说 iPhone 颠覆了 iPod——其实 iPhone 比 iPod 贵得多、利润率也高得多，iPhone 真正干掉的是你原本需要背一整背包的各式独立电子产品：计算器、录音笔、卷尺、傻瓜相机……它们统统缩小变成了手机屏幕上的一个个 App。但在长远的 AI 时代，既然不再受制于第三方开发者写 App 的瓶颈，我们可以重新回归“专用设备体验更好”的物理常识！","section_id":"s09"},{"start_sec":4622,"type":"text","speaker_id":"ben","zh":"想想节目开头你反对多设备的核心理由是什么？是因为管理多台设备太烦人了，全塞进一台 iPhone 最省心。可一旦“管理设备的烦心事”被 AI 彻底接管抹平，在每个生活场景下都拥有最契合当下需求的完美专用硬件岂不美哉？毕竟手机在很多场景下都是一种妥协——手机镜头再进化也比不上真正的专业相机；明明家里有大电视，谁会愿意捧着手机小屏幕看六个小时电视？","section_id":"s09"},{"start_sec":4671,"type":"text","speaker_id":"andrew","zh":"我可不愿意，但我太太真的天天拿手机看电视剧，我都想不通她是怎么忍受的，简直太折磨了。","section_id":"s09"},{"start_sec":4679,"type":"text","speaker_id":"ben","zh":"我知道，我太太也老拿手机看剧，我也完全无法理解！上周苹果硬件主管约翰·特纳斯（John Ternus）受访时还说什么“人们的生活都在自己的 iPhone 上”——不，我的生活不在 iPhone 上，我的生活是在物理世界里！AI 能够以环境式（ambient）的形态全天候陪伴在物理世界的我身边，这远超一台手机的局限；而既然 AI 依然是数字实体，它需要遍布各处的物理接口，这就意味着未来我们需要的是“更多硬件设备”，而不是更少！","section_id":"s09"},{"start_sec":4718,"type":"text","speaker_id":"ben","zh":"诚然，如果我的推演成真，App Store 抽成和谷歌每年付给苹果的默认搜索巨额分成都会面临严峻挑战，苹果旧有的软件服务变现模式会有大麻烦；但如果苹果能让 AI 遍布你的整栋房子，让室内永远自动保持最舒适的温度、门锁自动识别开关呢？这就是为什么前阵子苹果发布 Home View 时，我觉得必须站出来替它辩护几句——","section_id":"s10"},{"start_sec":4753,"type":"text","speaker_id":"andrew","zh":"作为没那么爱折腾的普通消费者，我看你的地下室装置从来没生出过“天哪我也想自己攒一套”的冲动；但如果有厂商能把它装进一个包装盒里卖给我、让我 20 分钟内就能配好跑起来，我立马掏钱买！","section_id":"s10"},{"start_sec":4773,"type":"text","speaker_id":"ben","zh":"凭什么还要花 20 分钟？连 20 分钟都不该要！这恰恰是我认为那场 HomeKit / Home View 发布会被严重低估的原因。虽然 Home View 本身做成触控屏应用有点拧巴——理想状态下根本不该用手戳屏幕，全靠语音就行，保留触控等于变相承认 Siri 依然拉胯——但整场发布会最让我振奋的细节，是他们同步宣布了与 LG 和施耐德（Schneider）合作推出的智能温控器与智能门锁。你想想平时配置传统智能家居有多痛苦：买回家先去搜对应的第三方 App 下载注册，接着让设备发射一个临时 Wi-Fi 热点，手机切过去连热点、输密码配网绑定……整套体验烂透了，每次弄我都火冒三丈！","section_id":"s10"},{"start_sec":4830,"type":"text","speaker_id":"ben","zh":"但这次新发布的 LG 温控器和施耐德门锁完全不是这么回事——它们的配对方式和 AirPods 一模一样！你拆开包装通上电，iPhone 屏幕上直接弹出卡片，点一下按钮，苹果在底层自动把所有配网接入全部搞定，压根不需要下载任何第三方 App！","section_id":"s10"},{"start_sec":4877,"type":"text","speaker_id":"andrew","zh":"这我就彻底心动了！苹果赶紧卖给我吧！","section_id":"s10"},{"start_sec":4882,"type":"text","speaker_id":"ben","zh":"我唯一的怨念在于：这些硬件本该全部打上苹果自家的品牌！大多数消费者真正想要的是一台苹果温控器、一台真正的苹果电视机、苹果投影仪、苹果智能门锁——把人们生活里的每一件家电硬件全都重做一遍。以前大家觉得花 2000 美元买台折叠屏手机已经很夸张了，等着看以后大家花 20 万美元把整栋房子的苹果硬件配齐吧！就算没那么夸张，光换全屋门锁就是很大一笔钱：我现在家里装的那套智能密码锁贵得要死，体验却烂得令人发指。","section_id":"s10"},{"start_sec":4941,"type":"text","speaker_id":"andrew","zh":"我正想吐槽你家那个门锁呢！每次来你家录节目在门外按完密码，都得傻等五到十秒钟它才慢吞吞开锁。","section_id":"s10"},{"start_sec":4951,"type":"text","speaker_id":"ben","zh":"一提这事我就来气！所以我自己动手折腾这些系统固然是因为觉得好玩，但我绝不接受别人说“本走上了一条没人想跟的怪异死胡同”——不，我提前探出来的恰恰是苹果本该铺好红地毯、拍出精美绝伦的广告片、让普通大众开开心心轻松走上去的康庄大道！只要你有一个真正好使的 AI，这一切本来就无比轻松——当然，前提得先解决 Siri 这个老大难问题。（顺便同情一下安德鲁的宝华韦健耳机还得装 App 配对——要是插根有线或者 USB-C 就没这烦恼了，不过续航吊打 AirPods 确实没得黑。）","section_id":"s10"},{"start_sec":5018,"type":"text","speaker_id":"andrew","zh":"接下来这封信我们前面埋过伏笔。听众爱德华多（Eduardo）写道：“安德鲁，我本来指望你能狠狠反驳一下本那个‘不久的将来人们不再使用 App’的疯狂暴论。本学识渊博，但我感觉他有点脱离群众了，得去摸摸草地接接地气（touch some grass）。绝大多数人在今天乃至可见的未来绝不会买一台只有智能体的设备或操作系统。拿 Muse 吊坠之类的硬件来说：我能在上面刷 TikTok 吗？不能。能看 YouTube 吗？不能。能跟朋友联机打游戏、刷 Instagram 吗？都不能！这些不仅是当今使用时长最高的应用，更是人们真心享受其中、绝不会为了所谓‘更高计算效率’而割舍的乐趣。我把当今 App Store 的大类列出来供你反驳本：社交媒体、游戏、AI 助手、流媒体、即时通讯，最后才是工具与生产力应用——只有最后这一类我预计会被智能体取代，可手机上绝大部分时间和金钱都花在了游戏、社交、流媒体和聊天上。最合理的未来显然是智能体 OS 与传统 App 并存共生，谷歌和苹果也会朝这个方向演进。你能就这一点逼问一下本吗？”","section_id":"s11"},{"start_sec":5111,"type":"text","speaker_id":"ben","zh":"这封信真是让人哭笑不得。首先，早在 2013 年 4 月我就写过一篇《应用、人与待完成的任务（Apps, People, and Jobs to Be Done）》，明确指出人类永远渴望与人类交流，即时通讯和社交不可替代——这就是我开录前为什么要查“Oeuvre（过往全部作品脉络）”这个词！不过既然连安德鲁你也以为我是那个意思，那表达不清的责任我认了。","section_id":"s11"},{"start_sec":5140,"type":"text","speaker_id":"andrew","zh":"我上周之所以没反驳你，正是因为我清楚你绝不是在描绘一个“未来 Instagram 不再重要”的世界。","section_id":"s11"},{"start_sec":5150,"type":"text","speaker_id":"ben","zh":"科技演进的铁律从来都是“新范式叠加在旧范式之上”，而不是抹杀过去。顺便坦白一次我历史上的大翻车（免得大家老说我只会拍肩膀自吹）：早年我用“日食遮蔽（eclipse）”这个词预言谷歌移动搜索收入会迅速衰落、被 Facebook 反超，当时被一众读者狠狠打脸，事实证明他们在时间点上完全正确——谷歌在移动时代赚取暴利的时间比我预想的长太多了，尽管眼下 Meta 的营收似乎终于快要追上谷歌了。重点在于：谈论未来时最危险的陷阱，就是听众会把“描绘未来增量”听成“消灭当下存量”。直到今天我们依然有大型主机（mainframes），依然在用命令行终端（Terminal）——甚至在 AI 时代命令行终端反而重新变得无比核心！","section_id":"s11"},{"start_sec":5243,"type":"text","speaker_id":"ben","zh":"怪我之前界定不够严谨：当我说“App 正在消亡”时，我特指的是“让你通过操纵计算机来办成某件具体任务的软件”。Instagram 算这种 App 吗？从手机桌面有个图标来看它技术上是个 App，但本质上它是一张人际社交网络；Netflix 是个 App 吗？不，它是电视剧频道（真正颠覆内容供给侧的其实是 YouTube，海量供给里虽有许多垃圾，但也孕育了全新的内容品类，然后 Netflix 再花冤枉钱高价把头部网红买过去）。这也正是我为什么力挺古尔曼那篇报道，并且不认同格鲁伯“AI 必须靠全新硬件形态取代 iPhone”的看法——iPhone（尤其是折叠屏 Duo）拿来刷社交网络和看视频已经近乎完美，蜂窝网络、大屏幕一应俱全，完全没必要推翻重来！","section_id":"s11"},{"start_sec":5404,"type":"text","speaker_id":"ben","zh":"真正被颠覆的，是过去由“开发者稀缺性”所定义的整个工具与生产力软件世界。甚至我几个月前提出过一个很受好评的金句——“我的生活里有许多软件大小的窟窿（software-sized holes）”——现在回头看我都觉得自己当时说错了！我生活里真正存在的不是“软件大小的窟窿”，而是“把事办成的窟窿（getting-things-done holes）”。拿我最早给自己写的“家庭物品库存应用（Home Inventory App）”举例：你猜我现在多久登录一次那个应用的界面？","section_id":"s11"},{"start_sec":5445,"type":"text","speaker_id":"andrew","zh":"到今天这个阶段，我猜你一次也不会打开了。","section_id":"s11"},{"start_sec":5448,"type":"text","speaker_id":"ben","zh":"真要打开看界面反而烦死人！因为那是我早期还不懂套路时写的，傻乎乎地做了一套简陋的账号密码登录框，结果我每次都记不清管理员账号首字母是大写 A 还是小写 a。（现在我学聪明了，包括咱们播客剪辑用的编排看板和 Gecko 系统在内，所有内部工具全都直接走 Tailscale 组网身份识别，谁连进来直接按 Tailscale 账号自动展示对应权限的内容，零密码烦恼。）但最妙的事实是什么？我每天都在高频使用那套家庭库存系统，却再也不跟它的界面发生任何交互了！它退居幕后成了纯粹的“记录系统（system of record）”——甚至我连“请问 M8 螺栓放在哪个盒子里”这种问题都不用直接问 AI；我只需对 AI 说“这个新部件我打好了，拼装说明怎么写？”，AI 直接回复我：“你需要三颗 M4 螺栓，就在 L3 架 M8 号收纳盒里。”","section_id":"s11"},{"start_sec":5562,"type":"text","speaker_id":"ben","zh":"你看，过去需要支撑起整个软件品类、甚至整条细分行业的工具软件，如今彻底退化成了服务于最终目标的“底层实现细节（implementation details）”！再比如 3D 打印：我已经 3D 打印了好几百个物件，未来肯定还会打印几百个，但我这辈子从未打开过任何一款 3D 建模或切片软件，今后大概率也永远不会打开一次！还有我超爱用、天天离不开的电视录制软件 Channels：他们最近刚推出了力度极大的全新界面改版，我心里甚至有点愧疚——因为我一次也没点开看过，往后余生恐怕也只有我的智能体会在后台调用它了。","section_id":"s11"},{"start_sec":5648,"type":"text","speaker_id":"ben","zh":"我承认我现在走得很超前、显得很另类，但请大家分辨清楚两种截然不同的“另类”。拿知名苹果科技博客 MacStories.net 的创始人费德里科·维蒂奇（Federico Viticci）来说：每次看到如今某些果粉护主时张口闭口“大多数普通人根本不想干那些事”，我都觉得这是对苹果历史灵魂的莫大背叛！当年的苹果可是接连做过 AppleScript、HyperCard（感谢灯光后面的吉姆举牌提醒我名字）、快捷指令（Shortcuts），以及乔布斯发布会上最打动我的 iPad 版库乐队（GarageBand）——“现在任何人都能创作音乐了”！乔布斯曾把个人电脑比作“心智的自行车”，而今天的 AI 就是一辆真正意义上“任何普通人跨上去就能骑走”的自行车；结果一群果粉的反应却是：“大众根本不想骑自行车，大众哪儿也不想去，只想躺平待在家里”，这简直让我感到悲哀。","section_id":"s11"},{"start_sec":5770,"type":"text","speaker_id":"ben","zh":"说回费德里科：早年他写 Mac 高阶玩法起家，后来却陷入了长达好几年的执念，非要把 iPad 当作主力电脑来用，发明了无数九曲十八弯的繁琐工作流，去强行实现 Mac 上轻而易举就能办到的事——我当年不仅毫无兴趣，甚至很反感苹果那段时期为了迎合“iPad 取代 Mac”而把纯粹的 iPad 改得越来越难用。而今天的费德里科呢？全面拥抱 AI，一口气做出了 15 个极其惊艳且真正实用的 Claude 小组件！我之所以提他，是因为很多读者冲我吼，以为我也像十年前死磕 iPad 的费德里科一样，在强行拼凑某种反人类的折腾路线；恰恰相反，旧世界里为了操纵电脑而绕的那些弯路才是“困难模式”，我现在走的是彻底卸掉包袱的“极简模式”——正因为它做任何事都更容易，所以它注定会赢！","section_id":"s11"},{"start_sec":5908,"type":"text","speaker_id":"andrew","zh":"你这么说很有意思。上周聊这个话题时我之所以没有强烈反驳，是因为我回顾了自己过去三年的心路历程：2023 年初我还是个 AI 怀疑论者，把 ChatGPT 当成常出幻觉的杂耍把戏（现在回头看 2023 年的误判真有点职业尴尬）；但此后每个月我对 AI 的依赖都在加深，对非 AI 传统软件的容忍度降到了冰点。作为一个标准的普通消费者（normie），如果市场终将顺应我的偏好，我完全能预见未来会出现这样一种极简形态：手机里只有一个主 AI，外加 Uber、DoorDash 外卖、Instagram 这寥寥几个应用，其余杂七杂八的垃圾应用全部砍掉。","section_id":"s11"},{"start_sec":5988,"type":"text","speaker_id":"ben","zh":"而你刚点名的这几个应用本质是什么？Uber 是马路上的真车，DoorDash 是餐盒里的真食物，Instagram 是真实的人类！反观今天被奉为人机交互巅峰的 iPhone，假如我想拍张照问 AI 某个东西怎么弄，得经历多少步？拿起手机、Face ID 解锁、回到主屏、点开应用、关掉莫名其妙的弹窗、点加号、点相机、拍照、点“使用照片”、再点发送——足足七八个步骤！更轻松、更便利的体验永远通吃市场，这也是为什么在真正办实事的场景下，ChatGPT 正在把传统谷歌搜索按在地上摩擦。","section_id":"s11"},{"start_sec":6091,"type":"text","speaker_id":"andrew","zh":"哇，连谷歌的 AI 模式你也不买账吗？我还以为你挺看多谷歌的。","section_id":"s11"},{"start_sec":6102,"type":"text","speaker_id":"ben","zh":"只要是我对谷歌的判断，你直接反着买就对了，我看谷歌老看走眼！不过我们今天严重超时了，赶紧念最后一封信吧——花这么长时间去论证“AI 让一切变得多省事”，全是我的锅。","section_id":"s11"},{"start_sec":6126,"type":"text","speaker_id":"andrew","zh":"最后一封信看完让我嘴角疯狂上扬，必须分享！听众维克什（Vikesh）来信说：“安德鲁，临近年底，我觉得你和本值得拥有一份《Totally Sharp Tech》年度盘点！”给本补充一下背景：维克什专门做了一个项目，追踪记录我们俩在每一期《Sharp Tech》里说口头禅“Totally（完全同意/太对了）”的次数。起初他动手做这个项目，是因为觉得我在节目里说“Totally”的频率高得离谱；结果跑完数据一统计，发现你说“Totally”的次数居然比我还多！于是他用氛围编程（vibe-coded）做了一个专门监测我们节目的网站（链接已放进节目说明）。","section_id":"s11"},{"start_sec":6176,"type":"text","speaker_id":"ben","zh":"顺便问一句，“氛围编程做出的网站（vibe-coded website）”这个定语我们还要保留多久？毕竟在今天还靠纯手敲代码写个网站才叫疯了吧！","section_id":"s11"},{"start_sec":6189,"type":"text","speaker_id":"andrew","zh":"确实，只是希望大家做网站的审美稍微多样化一点，别全网长得一模一样。重点是：你在“Totally”排行榜上彻底碾压了我！在第 283 期节目里，你一个人说了 16 次“Totally”，而我是 0 次；在总交手记录里，你赢了 182 期，我只赢了 41 期，剩下几期是平局！维克什在信末写道：“一想到我专门搭了一套契合主题配色的后端工具——用了《Sharp Tech》蓝和《Stratechery》橙——就为了圆这个梗，我自己都忍不住一直笑。虽然比不上本的工作台震撼，但至少足够欢乐。再次感谢你们一整年带来的精彩节目！”由衷感谢维克什这样可爱又硬核的听众，也感谢全年给我们写信的所有朋友。","section_id":"s11"},{"start_sec":6248,"type":"text","speaker_id":"ben","zh":"说到这个，我正好有个新玩意儿可以跟维克什梦幻联动一下！前面我提到我的语音数据从不离开自家本地网络，现在的本地语音转写模型强得不可思议——","section_id":"s11"},{"start_sec":6260,"type":"text","speaker_id":"andrew","zh":"Totally！（两人爆笑）","section_id":"s11"},{"start_sec":6262,"type":"text","speaker_id":"ben","zh":"今天这期节目就是第一期直接走我本地自动语音转写流水线的节目！这会带来两个直接好处：第一，录完立刻就能拿到完整文字稿；第二，我这周刚专门给你做了一个自动生成节目提纲与参考链接（rundown）的工具——虽然18小时前才交给你，你还没来得及用。以后我在节目里每次拍着肩膀自吹“我某年某月早就写过某篇文章”时，你就不用苦哈哈地去翻旧文找链接贴进节目说明了，AI 听完录音会自动去检索把我提到的所有历史文章链接打包送到你手边。甚至我还可以顺手加个“Totally 计数器”进去——你知道为什么吗？","section_id":"s11"},{"start_sec":6314,"type":"text","speaker_id":"andrew","zh":"因为易如反掌。","section_id":"s11"},{"start_sec":6316,"type":"text","speaker_id":"ben","zh":"因为“为什么不呢（Why not）”！整个人类软件开发史，在此刻之前永远是一个“为什么非做不可（Why）”的诘问——你要耗费程序员的工时和真金白银，就必须证明投入产出比；而从今往后，所有的软件需求都变成了拉塞尔·威斯布鲁克（Russell Westbrook）那句名言：“为什么不做呢？”","section_id":"s11"},{"start_sec":6335,"type":"text","speaker_id":"andrew","zh":"这真的是彻头彻尾的思维方式剧变。平时我们开电话会时你总得推着我走，告诉我“只要有哪点用着不顺心，指出来我们马上就能改”；而我过去习惯了传统科技产品的使用心态——遇到不顺手的地方要么忍着，要么自己绕道凑合，压根不敢奢望软件能按我的心意随时重塑。现在真的是一个全新的时代了！接下来我们还会回归录制今年的最后一期——也就是真正的“终极一期（ultimate episode）”。感谢全年来信的每一位听众，我们的邮箱是 email@sharptech.fm，也欢迎订阅 Stratechery 收听周日问答节目。祝所有听众圣诞快乐、节日愉快！本，我们很快再见。","section_id":"s11"},{"start_sec":6397,"type":"text","speaker_id":"ben","zh":"圣诞快乐！","section_id":"s11"}]}</script>
+<script>
+(function(){
+function safe(f){try{f()}catch(e){}}
+var doc=document,root=doc.documentElement,$=function(s){return doc.querySelector(s)},all=function(s){return Array.prototype.slice.call(doc.querySelectorAll(s))};
+var store={get:function(k){try{return window.localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{window.localStorage.setItem(k,v)}catch(e){}}};
+safe(function(){root.classList.add('js')});
+safe(function(){
+ if(store.get('tp-theme')==='light')root.classList.add('light');
+ $('#theme').onclick=function(){var l=root.classList.toggle('light');store.set('tp-theme',l?'light':'dark')}});
+safe(function(){var spk=$('#spk');if(!spk)return;spk.onchange=function(e){var v=e.target.value;
+ all('.turn').forEach(function(t){t.classList.toggle('hide',!!v&&t.getAttribute('data-spk')!==v)});all('.marker-line').forEach(function(a){a.classList.toggle('hide',!!v)})}});
+safe(function(){var p=$('#prog'),top=$('#top');
+ function onS(){safe(function(){var st=window.pageYOffset||root.scrollTop,mh=root.scrollHeight-window.innerHeight;p.style.width=(mh>0?st/mh*100:0)+'%';top.classList.toggle('on',st>600);})}
+ window.addEventListener('scroll',onS);onS();top.onclick=function(){try{window.scrollTo(0,0)}catch(e){}}});
+safe(function(){var M=doc.querySelector('.wrap'),marks=[],cur=-1,cnt=$('#cnt'),q=$('#q'),tm;
+ function clear(){marks.forEach(function(m){var t=doc.createTextNode(m.textContent),pa=m.parentNode;pa.replaceChild(t,m);pa.normalize()});marks=[];cur=-1}
+ function go(d){if(!marks.length)return;if(cur>=0)marks[cur].classList.remove('cur');cur=(cur+d+marks.length)%marks.length;var m=marks[cur];m.classList.add('cur');
+  try{m.scrollIntoView({block:'center'})}catch(e){m.scrollIntoView()}cnt.textContent=(cur+1)+'/'+marks.length}
+ function run(){safe(function(){clear();var s=q.value.trim();if(!s){cnt.textContent='';return}
+  var sl=s.toLowerCase(),w=doc.createTreeWalker(M,NodeFilter.SHOW_TEXT,null,false),ns=[];while(w.nextNode())ns.push(w.currentNode);
+  ns.forEach(function(n){var t=n.nodeValue,tl=t.toLowerCase(),i=tl.indexOf(sl);if(i<0)return;var fr=doc.createDocumentFragment(),j=0;
+   while(i>=0){fr.appendChild(doc.createTextNode(t.slice(j,i)));var m=doc.createElement('mark');m.textContent=t.slice(i,i+s.length);fr.appendChild(m);marks.push(m);j=i+s.length;i=tl.indexOf(sl,j)}
+   fr.appendChild(doc.createTextNode(t.slice(j)));n.parentNode.replaceChild(fr,n)});
+  cnt.textContent=marks.length?'':'无结果';go(1)})}
+ q.oninput=function(){clearTimeout(tm);tm=setTimeout(run,200)};
+ q.onkeydown=function(e){if(e.key==='Enter')go(e.shiftKey?-1:1)};$('#next').onclick=function(){go(1)};$('#prev').onclick=function(){go(-1)}});
+})();
+</script></body></html>

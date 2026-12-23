@@ -107,7 +107,7 @@ async function scanChannels({ days = 2, cookiesBrowser = "" } = {}) {
       if (ch.youtubeRssUrl) {
         try {
           const { stdout: xml } = await runCmd("curl.exe", ["-fsSL", "--max-time", "15", ch.youtubeRssUrl], 20000);
-          const entries = xml.split("<entry>").slice(1, 5);
+          const entries = xml.split("<entry>").slice(1, 16);
           for (const entry of entries) {
             const vid = entry.match(/<yt:videoId>([^<]+)<\/yt:videoId>/)?.[1]?.trim();
             const pub = entry.match(/<published>([^<]+)<\/published>/)?.[1]?.slice(0, 10);
@@ -224,26 +224,32 @@ async function extractEpisode({ slug, url, cookiesBrowser = "" }) {
       : [],
   };
 
-  // 1. 优先拉取 YouTube 字幕
-  try {
-    await runCmd(
-      "yt-dlp",
-      [
-        ...commonArgs,
-        "--skip-download",
-        "--write-subs",
-        "--write-auto-subs",
-        "--sub-langs",
-        "zh-Hans,zh-CN,zh,en-orig,en",
-        "--sub-format",
-        "json3/vtt/best",
-        "-o",
-        path.join(jobDir, "sub.%(ext)s"),
-        url,
-      ],
-      90000,
-    );
+  // 1. 优先单独拉取 en-orig 原生音轨字幕（避免同时请求翻译轨触发 YouTube HTTP 429 并忽略次要轨非零退出码）
+  for (const langSpec of ["en-orig", "en", "zh-Hans,zh-CN,zh"]) {
+    try {
+      await runCmd(
+        "yt-dlp",
+        [
+          ...commonArgs,
+          "--ignore-errors",
+          "--skip-download",
+          "--write-subs",
+          "--write-auto-subs",
+          "--sub-langs",
+          langSpec,
+          "--sub-format",
+          "json3/vtt/best",
+          "-o",
+          path.join(jobDir, "sub.%(ext)s"),
+          url,
+        ],
+        60000,
+      );
+    } catch {
+      // 即使 yt-dlp 返回非 0，只要字幕文件已落盘即可继续解析
+    }
     const files = (await readdir(jobDir)).filter((f) => /\.(json3|vtt|srt)$/i.test(f));
+    if (!files.length) continue;
     files.sort((a, b) => (a.endsWith(".json3") ? -1 : 1) - (b.endsWith(".json3") ? -1 : 1));
     for (const f of files) {
       const raw = await readFile(path.join(jobDir, f), "utf8");
@@ -263,8 +269,6 @@ async function extractEpisode({ slug, url, cookiesBrowser = "" }) {
         return;
       }
     }
-  } catch {
-    // fallback to audio download for Whisper WebGPU
   }
 
   // 2. 字幕不可用或 429 限流：下载音频并转为 16kHz 单声道 WAV 供 Whisper WebGPU 识别
@@ -299,6 +303,33 @@ async function renderCommand({ inputPath, outPath }) {
   console.log(JSON.stringify({ ok: true, outPath: outPath.replace(/\\/g, "/"), bytes: Buffer.byteLength(html) }));
 }
 
+async function assembleCommand({ headPath, parasPath, outPath }) {
+  const head = JSON.parse(await readFile(headPath, "utf8"));
+  const rawLines = (await readFile(parasPath, "utf8"))
+    .split(/\r?\n/)
+    .map((l) => l.trim())
+    .filter(Boolean);
+  const paragraphs = rawLines.map((line, i) => {
+    try {
+      return JSON.parse(line);
+    } catch (e) {
+      throw new Error(`Invalid JSON on line ${i + 1} of ${parasPath}: ${e.message}`);
+    }
+  });
+  const data = { ...head, paragraphs };
+  const html = renderEpisodeHtml(data);
+  await mkdir(path.dirname(outPath), { recursive: true });
+  await writeFile(outPath, html, "utf8");
+  console.log(
+    JSON.stringify({
+      ok: true,
+      outPath: outPath.replace(/\\/g, "/"),
+      paragraphsCount: paragraphs.length,
+      bytes: Buffer.byteLength(html),
+    }),
+  );
+}
+
 const [, , action, ...rest] = process.argv;
 function getArg(flag, def = "") {
   const i = rest.indexOf(flag);
@@ -319,6 +350,12 @@ if (action === "scan") {
 } else if (action === "render") {
   await renderCommand({
     inputPath: getArg("--input"),
+    outPath: getArg("--out"),
+  });
+} else if (action === "assemble") {
+  await assembleCommand({
+    headPath: getArg("--head"),
+    parasPath: getArg("--paras"),
     outPath: getArg("--out"),
   });
 } else {

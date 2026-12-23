@@ -315,32 +315,36 @@ async function handleYoutubeStream(req, res) {
     let fallbackReason = forceWhisper ? "已开启强制使用 Whisper WebGPU 语音转文字" : "";
 
     if (!forceWhisper) {
-      emit({ type: "progress", stage: "subs", message: "正在优先尝试拉取 YouTube 字幕…" });
-      try {
-        await runProcess(
-          "yt-dlp",
-          [
-            ...commonArgs,
-            "--skip-download",
-            "--write-subs",
-            "--write-auto-subs",
-            "--sub-langs",
-            "zh-Hans,zh-CN,zh,en-orig,en",
-            "--sub-format",
-            "json3/vtt/best",
-            "-o",
-            path.join(jobDir, "sub.%(ext)s"),
-            url,
-          ],
-          {
-            onLine: (line) => {
-              if (line.includes("[info]") || line.includes("[download]") || line.includes("WARNING")) {
-                emit({ type: "progress", stage: "subs", message: line.slice(0, 140) });
-              }
+      emit({ type: "progress", stage: "subs", message: "正在优先尝试拉取 YouTube 原生字幕…" });
+      for (const langSpec of ["en-orig", "en", "zh-Hans,zh-CN,zh"]) {
+        try {
+          await runProcess(
+            "yt-dlp",
+            [
+              ...commonArgs,
+              "--ignore-errors",
+              "--skip-download",
+              "--write-subs",
+              "--write-auto-subs",
+              "--sub-langs",
+              langSpec,
+              "--sub-format",
+              "json3/vtt/best",
+              "-o",
+              path.join(jobDir, "sub.%(ext)s"),
+              url,
+            ],
+            {
+              onLine: (line) => {
+                if (line.includes("[info]") || line.includes("[download]")) {
+                  emit({ type: "progress", stage: "subs", message: line.slice(0, 140) });
+                }
+              },
             },
-          },
-        );
-
+          );
+        } catch {
+          // 即使部分轨道返回 429，只要已有字幕文件落盘仍可读取
+        }
         const foundSub = await pickDownloadedSubtitle(jobDir);
         if (foundSub) {
           const sourceKind = meta.hasManualSubs ? "yt-dlp 官方字幕" : "yt-dlp 自动生成字幕";
@@ -354,10 +358,8 @@ async function handleYoutubeStream(req, res) {
           res.end();
           return;
         }
-        fallbackReason = "视频无可用中英文字幕，已自动切换为音频下载 + Whisper WebGPU 识别";
-      } catch (subErr) {
-        fallbackReason = `YouTube 字幕拉取失败（${String(subErr.message || subErr).slice(0, 120)}），自动切换为音频下载 + Whisper WebGPU 识别`;
       }
+      fallbackReason = "未拉取到可用字幕（或受 YouTube 限流），已自动切换为音频下载 + Whisper WebGPU 识别";
       emit({ type: "progress", stage: "fallback", message: fallbackReason });
     }
 

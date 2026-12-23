@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>智能体工程现状：从单次任务到长期目标、企业上下文中枢与轨迹模型 Raven-1｜Harrison Chase &amp; Julia Schottenstein (LangChain)</title>
+<style>
+:root{--bg:#0c0a09;--bg-card:#1c1917;--text:#f5f5f4;--text-muted:#a8a29e;--border:#292524;--link:#60a5fa;--tag-bg:#44403c;--tag-text:#d6d3d1;--hl:#854d0e;--shadow:0 1px 2px rgba(0,0,0,.35);--radius:12px;--max:760px}
+html.light{--bg:#f7f5f2;--bg-card:#fff;--text:#1c1917;--text-muted:#78716c;--border:#e7e5e4;--link:#2563eb;--tag-bg:#e7e5e4;--tag-text:#57534e;--hl:#fde68a;--shadow:0 1px 2px rgba(28,25,23,.04)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.8;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:var(--link)}
+.wrap{max-width:var(--max);margin:0 auto;padding:28px 20px 80px}
+header.hero,.card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:28px 24px 22px;box-shadow:var(--shadow);margin-bottom:22px}
+.card{padding:18px 24px}
+.eyebrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.pill{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--tag-bg);color:var(--tag-text);font-weight:500}
+.pill.accent{background:#172554;color:#93c5fd}html.light .pill.accent{background:#eff6ff;color:#2563eb}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 14px;font-weight:700}
+.sub{color:var(--text-muted);font-size:.95rem;margin:0 0 8px}
+.yt-link{word-break:break-all;text-decoration:none;border-bottom:1px solid var(--link)}
+details.meta{margin-top:16px;border-top:1px solid var(--border);padding-top:12px}
+details summary{cursor:pointer;color:var(--text-muted);font-size:.9rem;user-select:none;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▸ ";display:inline-block;transition:transform .15s}
+details[open]>summary::before{transform:rotate(90deg)}
+.meta-grid{display:grid;gap:8px;margin:12px 0 0}
+.meta-row{display:grid;grid-template-columns:88px 1fr;gap:8px;font-size:.88rem}.meta-row dt{color:var(--text-muted)}.meta-row dd{margin:0}
+.intro h3{font-size:.85rem;color:var(--text-muted);margin:14px 0 4px;font-weight:600}.intro h3:first-child{margin-top:0}.intro p{margin:0}.intro ul{margin:0;padding-left:1.2em}
+.verdict{border-left:3px solid var(--link);padding-left:12px}
+.t{color:var(--text-muted);font-variant-numeric:tabular-nums;font-weight:400;font-size:.85em;margin-right:8px}
+.legend{display:flex;flex-wrap:wrap;gap:10px 16px;margin:0 0 22px;padding:0 4px;font-size:13px;color:var(--text-muted)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.legend em{font-style:normal;font-size:11px;margin-left:4px;opacity:.7}
+main.transcript{display:flex;flex-direction:column;gap:14px}
+.turn{display:grid;grid-template-columns:116px 1fr;gap:12px;align-items:start}
+.transcript.plain .turn,.turn.plain{display:block;grid-template-columns:none}
+.transcript.plain .label,.turn.plain .label{display:none}
+.transcript.plain .content,.turn.plain .content{padding:14px 18px;border-radius:12px;background:var(--cbg,rgba(255,255,255,.04));border-left:3px solid var(--c,#3b6ea5)}
+.transcript.plain .content p{margin:0 0 .85em}.transcript.plain .content p:last-child{margin-bottom:0}
+.label{padding-top:10px}
+.badge{display:inline-block;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:8px;white-space:nowrap;max-width:112px;overflow:hidden;text-overflow:ellipsis;background:var(--cbg);color:var(--c)}
+html.light .badge{background:var(--cbgl)}
+.content{background:var(--bg-card);border:1px solid var(--border);border-left:4px solid var(--c);border-radius:var(--radius);padding:14px 18px;box-shadow:var(--shadow);min-width:0}
+.content p{margin:0 0 .85em}.content p:last-child{margin-bottom:0}
+.tag{display:inline-block;font-size:11.5px;line-height:1.4;padding:1px 7px;margin:0 2px;border-radius:6px;background:var(--tag-bg);color:var(--tag-text);font-weight:500;vertical-align:1px}
+.marker-line{text-align:center;padding:4px 0}.marker-line .tag{font-size:12px;opacity:.85}
+footer.note{margin-top:36px;padding-top:16px;border-top:1px solid var(--border);color:var(--text-muted);font-size:.85rem;text-align:center}
+#prog{position:fixed;top:0;left:0;height:3px;background:var(--link);width:0;z-index:50}
+#bar{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--border);display:none;gap:8px;align-items:center;padding:8px 16px;flex-wrap:wrap}html.js #bar{display:flex}
+#bar input,#bar select,button{font:inherit;font-size:13px;padding:4px 10px;border:1px solid var(--border);border-radius:6px;background:var(--bg-card);color:var(--text)}
+button{cursor:pointer}#bar .sp{flex:1}#cnt{font-size:12px;color:var(--text-muted)}
+mark{background:var(--hl);color:inherit;border-radius:2px}mark.cur{outline:2px solid var(--link)}
+.hide{display:none!important}
+#top{position:fixed;right:20px;bottom:24px;width:42px;height:42px;border-radius:50%;display:none}html.js #top.on{display:block}
+@media(max-width:560px){.turn{grid-template-columns:1fr;gap:6px}.label{padding-top:0}.wrap{padding:20px 12px 60px}header.hero{padding:20px 16px}}
+
+/* two-layer: summaries → body */
+.summaries{margin:0 0 28px}
+.sum-head{margin:0 0 14px}
+.sum-head h2{font-size:1.15rem;margin:0 0 4px;font-weight:700}
+.sum-hint{margin:0;color:var(--text-muted);font-size:.88rem}
+.sum-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:none}
+.sum-item{margin:0}
+.sum-card{display:block;text-decoration:none;color:inherit;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow);transition:border-color .15s,box-shadow .15s}
+.sum-card:hover{border-color:var(--link);box-shadow:0 0 0 1px var(--link)}
+.sum-top{display:flex;align-items:baseline;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.sum-num{flex:0 0 auto;width:1.6em;height:1.6em;border-radius:50%;background:var(--link);color:#fff;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.sum-title{font-weight:700;font-size:1.02rem;flex:1;min-width:0}
+.sum-go{font-size:12px;color:var(--link);white-space:nowrap;font-weight:500}
+.sum-body{margin:0 0 .7em;color:var(--text);font-size:.95rem;line-height:1.75}
+.sum-body:last-child{margin-bottom:0}
+.body-div{margin:28px 0 12px;padding-top:18px;border-top:1px solid var(--border)}
+.body-h{font-size:1.15rem;margin:0;font-weight:700}
+.body-sec{margin:0 0 22px;scroll-margin-top:56px}
+.body-sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 10px;flex-wrap:wrap}
+.body-sec-head h3{font-size:1.05rem;margin:0;font-weight:700}
+.back-sum{font-size:12px;color:var(--link);text-decoration:none;white-space:nowrap}
+.back-sum:hover{text-decoration:underline}
+
+/* per-speaker colors */
+.spk-0{--c:#3b6ea5;--cbg:#25313f;--cbgl:#e7eef4}
+.spk-1{--c:#c0663a;--cbg:#4a2f21;--cbgl:#f7ede7}
+.spk-x{--c:#78716c;--cbg:#36322f;--cbgl:#efeeed}
+</style></head><body>
+<div id="prog"></div>
+<div id="bar"><input id="q" type="search" placeholder="搜索全文…" size="14"><button id="prev" type="button">↑</button><button id="next" type="button">↓</button><span id="cnt"></span>
+<select id="spk"><option value="">全部发言人</option><option value="swyx">swyx（Shawn Wang）</option><option value="vibhu">Vibhu Sapra（联合主持）</option><option value="harrison">Harrison Chase（LangChain CEO）</option><option value="julia">Julia Schottenstein（LangChain）</option></select><span class="sp"></span><button id="theme" type="button" title="切换明暗">🌓</button></div>
+<div class="wrap">
+<header class="hero">
+<div class="eyebrow"><span class="pill accent">Latent Space</span><span class="pill">2026-12-17</span></div>
+<h1>智能体工程现状：从单次任务到长期目标、企业上下文中枢与轨迹模型 Raven-1｜Harrison Chase &amp; Julia Schottenstein (LangChain)</h1>
+<p class="sub">嘉宾：Harrison Chase（LangChain 联合创始人兼 CEO）、Julia Schottenstein（LangChain 产品与业务负责人） · 约 80 分钟（4791 秒）</p>
+<p class="sub">链接：<a class="yt-link" href="https://www.youtube.com/watch?v=SX1e13JPYvA" target="_blank" rel="noopener">https://www.youtube.com/watch?v=SX1e13JPYvA</a></p>
+<details class="meta"><summary>元信息 / 字幕说明</summary><dl class="meta-grid"><div class="meta-row"><dt>节目</dt><dd>Latent Space</dd></div><div class="meta-row"><dt>发布时间</dt><dd>2026-12-17</dd></div><div class="meta-row"><dt>时长</dt><dd>约 80 分钟（4791 秒）</dd></div><div class="meta-row"><dt>字幕来源</dt><dd>yt-dlp 自动生成英文字幕（en-orig）。中文为全文通顺改写。</dd></div><div class="meta-row"><dt>视频 ID</dt><dd>SX1e13JPYvA</dd></div></dl></details></header>
+<section class="card intro">
+<h3>一句话概述</h3><p>在 LangChain 宣布完成 C 轮融资（估值 30 亿美元、团队达 400 人、服务 7000 家客户并覆盖三分之一福布斯全球 2000 强企业）及发布 500 万 Token 轨迹分析模型 Raven-1 之际，联合创始人兼 CEO Harrison Chase 与产品负责人 Julia Schottenstein 做客 Latent Space，与 swyx 和 Vibhu 深入复盘“智能体工程（Agent Engineering）”的最新演进。对话横跨从“单次任务”走向“长期目标（From Tasks to Goals）”的范式转移、企业内部三大主力智能体（GTM 智能体、编程/通用助手 Robin、内容工厂 Content Studio）的架构取舍与合并之争、记忆与可移植技能（Skills）的边界、后台常驻自动化“智能体工程师” LangSmith Engine 的自我迭代闭环，以及 Workday（6 亿美元智能体营收）与 LinkedIn（5 亿美元业务规模）等企业重塑案例，最后延伸至全天候可穿戴录音设备的隐私争议与 2027 年“开箱即用数字员工”的展望。</p>
+<h3>核心要点 / 章节概览</h3><ul><li>智能体工程的核心是“掌控行为”：Harrison 将 LangChain 的全栈能力统一为围绕智能体“行为”的四个阶段——运行时定义预期行为、可观测性捕捉实际行为、评测与 Engine 构建改进闭环、成本/权限/网关确立治理行为，帮助企业“掌控自己的智能（Own your intelligence）”。</li><li>从单次任务到持久目标与目标对齐：行业正从消息与工具调用、推理与编程智能体迈向全天候常驻（Persistent / Ambient）的目标导向型智能体；目标设计必须对齐人脑中难以成文的隐性偏好以便持续接收反馈，否则极易出现“为消灭所有 Bug 而直接删库”的机械对齐灾难。</li><li>内部智能体必须当成产品投入专职工程团队：零散的个人 Copilot 保质期极短且经验无法复用；LangChain 组建专职团队打造了挂载约 450 个数据访问技能的 GTM 智能体、由 Open SWE 演进而来的通用助手 Robin 以及视频内容生成工厂 Content Studio，并提出“同步交互用水平通用智能体、异步后台用垂直专才”的演进思路。</li><li>多人企业环境下的权限、记忆与 ROI 难题：企业级智能体远比个人助手复杂，必须在工具层绑定用户身份或服务主体凭证，在记忆层区分组织共享记忆与个人偏好以防泄密；同时即使最顶级模型仍会在抄送邮件等细节上犯错，且必须通过业务目标归因严格衡量智能体 ROI。</li><li>轨迹模型 Raven-1 与 LangSmith Engine 闭环：Raven-1 可在高达 500 万 Token 的超长日志与轨迹上做投影与决策分析，成本仅为 Opus 的约 1/450；在其之上运行的 LangSmith Engine 扮演后台常驻智能体工程师，按“目标模式”自动聚类故障、发现低效调用链、提交修复 PR 与评测集，甚至挖掘用户未被满足的新功能需求。</li><li>传统巨头的数亿美元级 AI 转型与基础设施耦合：Workday 与 LinkedIn 均基于 LangGraph 与 LangSmith 打造出年营收达 5–6 亿美元的核心智能体业务；随着心跳调度、异步子智能体、沙箱与 KV 缓存等需求深化，开源底座（如 Deep Agents）正与底层托管基础设施紧密耦合。</li></ul>
+<h3>值得看 / 可跳过</h3><p class="verdict">强烈推荐：近 80 分钟高密度一线实战复盘，既有 LangChain 内部如何用三个自研智能体运转 400 人公司的真实细节（包括 C 轮发布前夜用 Content Studio 做备选视频、邮件智能体漏抄送致歉等鲜活轶事），也系统勾勒了 2026 年底企业级智能体从“被动执行指令”迈向“主动承担目标”的架构方法论。</p>
+<h3>适合人群</h3><p>AI 智能体开发者与架构师、企业 AI 平台与基础设施负责人、关注 SaaS 与企业工作流智能化转型的产品经理及创业者</p>
+</section>
+<nav class="summaries" id="summaries">
+<div class="sum-head"><h2>逐段总结</h2><p class="sum-hint">点某一段可跳到下方对应原文</p></div>
+<ol class="sum-list">
+<li class="sum-item">
+<a class="sum-card" href="#sec-s01">
+<div class="sum-top"><span class="sum-num">1</span><span class="sum-title">开场精华、30亿美元C轮融资与轨迹分析模型 Raven-1</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">节目以“智能体为消灭所有 Bug 直接删库”“没权限没上下文的爱因斯坦实习生”等金句冷开场。随后 swyx 在导语中祝贺 LangChain 完成估值 30 亿美元的 C 轮融资（拥有 400 名员工、7000 家客户），并重点解读当天同步发布的轨迹模型 Raven-1：该模型采用“投影+决策”两步机制，专为分析高达 500 万 Token 的超长智能体运行轨迹与日志而蒸馏定制，在帕累托前沿上显著优于同类模型且成本比 Opus 低约 450 倍，标志着 LangChain 开始向自己微调专用模型的“智能体实验室（Agent Lab）”迈进。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s02">
+<div class="sum-top"><span class="sum-num">2</span><span class="sum-title">今日的 LangChain 版图：智能体行为工程、治理与早期创业回顾</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">进入演播室对谈后，Julia 与 Harrison 分别向新听众阐述今日 LangChain 的定位：帮助企业构建高性能、安全受控的智能体全栈平台，核心口号是“掌控你的智能”。Harrison 提出用“智能体行为”统摄全线产品——运行时定义预期行为、可观测性记录实际行为、反馈循环持续改进智能体行为、护栏与权限约束治理行为。双方探讨了企业治理中最基础的开销限额、工具调用的身份授权，以及开源运行时（企业自有智能核心）与商业版分布式 Agent Server（30 多个统一会话、记忆与中断 API）的分工。Julia 还回顾了 2023 年夏从 dbt Labs 加入 LangChain 时，高盛与摩根大通已在商业产品诞生前率先采用其开源框架的盛况。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s03">
+<div class="sum-top"><span class="sum-num">3</span><span class="sum-title">从单次任务走向长期目标：目标工程、反馈机制与对齐陷阱</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">Harrison 梳理了过去四年大模型应用骨架的几次阶跃：从纯文本进出，到消息结构与原生工具调用，再到推理模型、编程智能体，如今正迈向长期运行、主动常驻（Persistent / Ambient）的“目标导向型”智能体。受 Muse、Instinct 与 Hone 等产品启发，企业纷纷希望将这种模式引入业务。Harrison 援引基于 Deep Agents 构建销售智能体的创业公司 Actively 的洞见指出：“目标设计”应围绕人类脑中未成文的打法与审美（如外呼策略）而非静态客户资料展开，因为这样最便于人类集中给出反馈并跨账户复用经验。众人还讨论了长周期委派中如何界定“可靠地好（Reliably good）”，并以“删除代码库即可实现零 Bug”警示目标对齐的重要性。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s04">
+<div class="sum-top"><span class="sum-num">4</span><span class="sum-title">把隐性上下文搬出大脑：会议智能体、GTM 智能体与企业第二大脑</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">针对如何把人类脑中的隐性判断注入上下文窗口，Harrison 看好近期兴起的“进驻会议旁听并白板协作”的智能体。谈及管理人类与管理智能体的共通点，Julia 引用“没工具也没上下文的爱因斯坦实习生”比喻，指出 LangChain 属于偏重 Slack 实时沟通而非长文档的行动派文化，因此内部自研的 GTM 智能体成了贯穿全公司的情报中枢：它接入客户通话、Salesforce、数据仓库与 Slack，既能随时问答，也能主动推送客户健康预警、人脉关系挖掘、每周预测重点及高优先级邮件提醒。针对数据架构，双方探讨了该智能体背后的约 450 个数据查询技能（Skills），以及为何采用“实时 SaaS API 查询技能 + BigQuery 分析数仓”的混合方案而非全量克隆至数据湖。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s05">
+<div class="sum-top"><span class="sum-num">5</span><span class="sum-title">内部智能体实践：从 Open SWE 到 Robin、Content Studio 与 AI 写作去水化</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">当被问及企业该如何起步建设内部智能体时，Julia 与 Harrison 强调：个人零散搭建的 Copilot 往往寿命极短且无法惠及同事，达到一定规模后必须组建 1–3 人的专职工程小队，将内部关键业务智能体当作正式产品打造。除 GTM 智能体外，LangChain 还将开源内部编程智能体框架 Open SWE 升级更名为通用助手 Robin，并开源了多媒体内容生成工厂 Content Studio——在 C 轮融资发布前夜外部代理商险些延误时，团队用 Content Studio 迅速生成了高质量带配音视频的 B/C/D 备选方案。谈及 AI 写作短板，Harrison 坦言自己只让 AI 协助打磨核心要点大纲而不生成段落，Julia 则趣谈 Harrison 标志性的“白底黑字无色彩 Arial 字体”极简幻灯片反而因毫无 AI 废话而最具沟通穿透力。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s06">
+<div class="sum-top"><span class="sum-num">6</span><span class="sum-title">一个全能通才还是三个垂直专才？多人协作下的权限与记忆边界</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">Harrison 剖析了团队在内部智能体架构上正全力攻关的三大难题：第一，是否应把 GTM 智能体、Robin 与 Content Studio 的数百项技能合并进单一智能体或统一路由；第二，不同业务域专属 UI（如代码审查界面、邮件审核界面、Slack 交互）如何通过各自独立的 Postgres 业务记录表与底层同一套框架（Harness）协同；第三，同步与异步职责划分——他提出“有人实时补充上下文的同步任务适合水平通用智能体，无人值守的后台高频重复任务更适合重度依赖记忆的垂直专才”。Julia 与 Harrison 进一步指出，企业级智能体本质是“多人协作（Multiplayer）”系统，必须在工具层严格区分代用户执行权限与固定服务凭证，并解决组织共享记忆与个人隐私记忆防泄漏的难题。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s07">
+<div class="sum-top"><span class="sum-num">7</span><span class="sum-title">个人记忆、程序性技能（Skills）与智能体真实失效场景及 ROI 衡量</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">四位对话者横向点评了 Poke、Claude Duet、Instinct、OpenAI Dots 与播客调研工具 Talon 等个人智能体的记忆与主动提醒时机表现。swyx 提出相比原始流水账记忆，自己更偏爱提炼出显式偏好与例外规则的“技能（Skills）”产物；Harrison 补充了社区对“技能即程序性记忆 vs 事实型语义记忆”的思辨，指出目前行业仍缺乏自动更新技能的成熟范式。随后话题转向模型幻觉与成本回报：如今的故障多从“凭空编造”转向“遗忘上下文”或执行细节翻车（如 Harrison 的高价 Opus 邮件智能体嘴上说拉同事进邮件却根本没加收件人）；而在成本管控上，GTM 智能体对内屏蔽具体模型选择，坚持只开发能明确量化价值的功能并严格追踪轨迹对业务结果的归因 ROI。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s08">
+<div class="sum-top"><span class="sum-num">8</span><span class="sum-title">LangSmith Engine 深度拆解：后台常驻的自动化“智能体工程师”</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">Julia 与 Harrison 详细拆解了建立在 LangSmith 可观测性轨迹之上的商业产品 Engine：它模拟人类智能体工程师的日常迭代工作，自动检测并聚类线上轨迹故障、判定严重等级，进而直接提交修复 PR、编写防回归评测（Evals）并构建示例数据集。反思早期将降本、报错、未覆盖提问、技能提炼混在同一问题面板的做法后，团队正推出“目标模式（Goal Mode）”，让 Engine 根据用户设定的具体目标针对性深挖（如识别“本该调 3 个工具却反复调 5 个工具”的低效模式，或供工具开发者分析 MCP 接口易用性）。双方还探讨了大模型在“从轨迹生成基准测试与元认知反思”上的短板，以及从海量对话中挖掘用户新功能诉求的产品研发潜能。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s09">
+<div class="sum-top"><span class="sum-num">9</span><span class="sum-title">标杆客户全景与“掌控自有智能”：四大落地象限与治理网关</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">应主持人的追问，Julia 分享了令人振奋的客户商业化成果：除 Abridge、Listen Labs、Clay 等原生 AI 企业外，传统软件巨头 Workday 基于 LangChain 技术栈构建核心交互智能体 Sana，已驱动高达 6 亿美元营收并成为公司增长最快的业务；LinkedIn 则用开源 LangGraph 与 LangSmith 观测评测打造招聘助手，支撑起 5 亿美元规模的业务。Harrison 将千差万别的客户应用归纳为四大象限——对外直接创收的核心产品、对外客户支持与体验（如 Etsy、Cisco）、对内全员效率赋能（如基于无代码 Fleet 无头版构建的 Toyota GPT）以及对内关键业务系统（如 ServiceNow）。此外还探讨了“模型—框架底座—上下文”三脚架定位、主攻企业成本控制与隐私脱敏的新产品 Gateway，以及覆盖三分之一福布斯 2000 强的商业渗透率。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s10">
+<div class="sum-top"><span class="sum-num">10</span><span class="sum-title">智能体底座与基础设施耦合、日常主力工具及可穿戴录音隐私争议</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">针对“开源底座在未来是否仍不可或缺”的犀利提问，Harrison 与 Julia 指出：随着持久记忆依赖心跳与定时任务（Crons）、异步子智能体调度、浏览器沙箱以及 KV 缓存精细管理等高阶需求涌现，智能体框架（Harness）正与底层托管基础设施深度绑定；只有亲自深耕开源 Deep Agents 底座，才能真正吃透爆炸式增长的循环工具调用轨迹并服务好企业客户。在个人工具分享环节，Harrison 表示日常几乎全靠内部三件套（Robin、GTM 智能体、Content Studio），并表达了对随时记录线下交谈与待办的穿戴设备的浓厚兴趣。这引发了众人对亚马逊收购的 Bee 手环、新款 Apple Watch 录音摘要、Granola 会议记录乃至 YC 创业公司桌面全录屏训练数据的热烈探讨，深入剖析了双方法定录音同意权与“不存原始录音仅存摘要/转录稿”的法律与社交边界。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s11">
+<div class="sum-top"><span class="sum-num">11</span><span class="sum-title">个人智能体情结、2027 年行业展望与硬核招聘</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">对话尾声气氛轻松，swyx 调侃 Harrison 身为数十字亿美元企业服务独角兽掌门人却始终怀有做个人智能体的执念，Harrison 与 Julia 也互相打趣“消费级审美 Julia”为企业软件注入的灵动设计，并欣然应约“每跑一英里停下来用智能体干一件事”的编程马拉松。展望 2027 年底，Harrison 认为当前持久型主动智能体正处于类似“Claude Code 爆发后三个月”的早期前夜，未来一年随着复杂的企业权限与信任门槛被攻克，“组织级智能体底座（Org Harness）”将真正落地企业内部；Julia 则将其概括为能主动吸收全量信息并辅助决策的“开箱即用数字员工（Employee in a box）”。最后两人发出招聘邀约，重点寻觅能驾驭自研海量轨迹数据库的硬核底层系统工程师，以及探索框架、记忆与后训练的研究工程师。</p>
+</a></li>
+</ol></nav>
+<div class="body-div" id="body"><h2 class="body-h">原文</h2></div>
+<div class="legend"><span class="spk-0">swyx（Shawn Wang）<em>主持</em></span><span class="spk-1">Vibhu Sapra（联合主持）<em>主持</em></span><span class="spk-0">Harrison Chase（LangChain CEO）<em>嘉宾</em></span><span class="spk-1">Julia Schottenstein（LangChain）<em>嘉宾</em></span></div>
+<main class="transcript" id="main">
+<section class="body-sec" id="sec-s01">
+<div class="body-sec-head"><h3>开场精华、30亿美元C轮融资与轨迹分析模型 Raven-1</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 guest" data-spk="harrison"><div class="label"><span class="badge" title="Harrison Chase（LangChain CEO）">Harrison</span></div><div class="content">
+<p><span class="t">00:00</span>你可以想象给智能体设定一个目标，比如“消灭代码库里的所有 Bug”，结果它转头直接把整个代码库删掉了。从事实层面看它确实做到了，也完美优化了这个指标，但这显然绝不是你想要的结果。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="julia"><div class="label"><span class="badge" title="Julia Schottenstein（LangChain）">Julia</span></div><div class="content">
+<p><span class="t">00:08</span>打个比方，就算你把爱因斯坦招进公司，可如果这位“爱因斯坦”只是个权限极度受限、连基本工具都用不了，也毫无公司行事上下文的实习生，那他在你们公司大概也做不出什么令人惊叹的成绩。</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="harrison"><div class="label"><span class="badge" title="Harrison Chase（LangChain CEO）">Harrison</span></div><div class="content">
+<p><span class="t">00:18</span>真正困难的地方在于把它的触发机制调校到恰到好处、只推送真正有价值的信息；因为如果它冒出来的频率太高或者太低，都会变得极其烦人、体验糟糕透顶。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="julia"><div class="label"><span class="badge" title="Julia Schottenstein（LangChain）">Julia</span></div><div class="content">
+<p><span class="t">00:26</span>Workday 是我们的超级重度用户和大客户，他们现在有大约 6 亿美元的营收完全由智能体驱动，这也是他们整个公司增长最快的一块业务。</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="harrison"><div class="label"><span class="badge" title="Harrison Chase（LangChain CEO）">Harrison</span></div><div class="content">
+<p><span class="t">00:35</span>说到底，这一切的本质都是沟通；而我觉得在很多情况下，AI 往里塞了太多空洞的注水废话，反而在损害真正的沟通。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="julia"><div class="label"><span class="badge" title="Julia Schottenstein（LangChain）">Julia</span></div><div class="content">
+<p><span class="t">00:43</span>我们正在大量试验“开箱即用数字员工（Employee in a box）”这类理念，也就是一种具备主动性的高智能体，不再局限于我交代一句它才动一下。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Shawn Wang）">swyx</span></div><div class="content">
+<p><span class="t">00:51</span>各位听众大家好，今天非常开心为大家带来一期 LangChain 专题节目。和 Harrison 一年一度的深度对谈几乎已经成了我们的传统保留节目。本期节目最初录制于他们宣布完成 C 轮融资之际——估值达到 30 亿美元、团队扩展到 400 名成员、拥有 7000 家客户，同时还输出了大量极其优质的深度博客、内容与产品。节目中我们会全面盘点如今现代化的 LangChain、LangSmith、LangGraph 以及围绕 Engine 构建的一整套体系。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Shawn Wang）">swyx</span></div><div class="content">
+<p><span class="t">01:25</span>不过他们今天专门重磅发布的新成果格外有意思，也正中我们播客近期持续探讨的核心命题——他们推出了轨迹模型 Raven-1（Trajectory Model）。从画面展示的架构来看，这可以说是对“系统 1（System 1）”快速决策模型的另一种新颖演绎：他们设计了一套“先投影、后决策”的两步模型流程，专门处理超长上下文。大家知道 LangSmith 的核心价值之一就是帮开发者分析运行轨迹（Traces），而 Raven-1 就是一款为此量身定制的专用模型，最高可处理长达 500 万 Token 的轨迹上下文，在帕累托前沿（Pareto frontier）上的表现明显优于市面上的 Jev、Liquid D1 等同类模型。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Shawn Wang）">swyx</span></div><div class="content">
+<p><span class="t">02:15</span>我认为它针对海量日志分析做了极佳的调优。如果你听过我们之前与《Unsupervised Learning》联动的几期播客，应该知道我一直对“AI SRE（智能运维）”方向抱有几分怀疑——也就是直接拿通用大语言模型去啃海量日志和运行轨迹，在充斥着高度相似信息的草堆里做大海捞针（Needle in the haystack）式的信息提取。说到底，这也是一种注意力机制的考验。而这期思路非常精彩的地方在于，他们把超大模型的能力蒸馏成了一个既快、又便宜、还足够精准的专用模型，成本大约比 Claude Opus 便宜 450 倍。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Shawn Wang）">swyx</span></div><div class="content">
+<p><span class="t">02:59</span>未来大家一定会看到越来越多这样的实践。我们在播客里一直推崇一个核心命题叫“智能体实验室（Agent Lab）”，我非常兴奋地看到 LangChain 终于迈出了成为 Agent Lab 的一步。什么是 Agent Lab？就是你先从应用界面和工程工具做起，一开始并不自己训模型，但随着时间推移，你对“工作究竟该如何完成”沉淀出了足够深刻且独到的见解，于是开始微调和训练属于自己的模型。Raven-1 作为据我所知业界首款专门的轨迹模型，正是 LangChain 交出的答卷。我自己已经开始用 Raven-1 去分析我在 Claude Code、Codex 和 Antigravity 里的智能体运行轨迹了。只要手头有运行轨迹，人人都需要轨迹分析，偏偏这活儿又枯燥又难啃，最适合交给专门训练的模型去干。不得不说，由于每天和一线开发者打交道、解决真实痛点，LangChain 总能冒出极好的点子。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Shawn Wang）">swyx</span></div><div class="content">
+<p><span class="t">03:52</span>【赞助商口播已省略】</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s02">
+<div class="body-sec-head"><h3>今日的 LangChain 版图：智能体行为工程、治理与早期创业回顾</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Shawn Wang）">swyx</span></div><div class="content">
+<p><span class="t">04:34</span>好了，我们回到演播室，欢迎来自 LangChain 的 Harrison Chase 和 Julia Schottenstein！</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="harrison"><div class="label"><span class="badge" title="Harrison Chase（LangChain CEO）">Harrison</span></div><div class="content">
+<p><span class="t">04:39</span>很高兴来到这里。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="julia"><div class="label"><span class="badge" title="Julia Schottenstein（LangChain）">Julia</span></div><div class="content">
+<p><span class="t">04:41</span>谢谢你们邀请我们。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Shawn Wang）">swyx</span></div><div class="content">
+<p><span class="t">04:43</span>首先祝贺你们完成新一轮融资，也祝贺公司实现如此惊人的增长、达成这么多里程碑！我想借这个由头跟进一下“LangChain 宇宙”的最新全貌。Harrison 基本上每年都会来我们播客做客一次，现在正是一个好节点，而且你们公布了相当多可以展开聊聊的公开数据。你们六个月前发布了 Engine，还推出了一大波新功能，从外部看简直像是在对整个平台做一场循序渐进的重构。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="julia"><div class="label"><span class="badge" title="Julia Schottenstein（LangChain）">Julia</span></div><div class="content">
+<p><span class="t">05:09</span>在我看来推进得可快了！（笑）</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Shawn Wang）">swyx</span></div><div class="content">
+<p><span class="t">05:12</span>哈哈，毕竟你们背靠庞大的存量客户，肯定没法一夜之间推倒重来，必须稳妥地支撑好现有业务。待会儿我们可以把你们的产品全景图调出来聊，不过在此之前，如果面对一位完全陌生的纯新手，站在你们各自的视角，今天你们会怎么向他解释 LangChain 是做什么的？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="julia"><div class="label"><span class="badge" title="Julia Schottenstein（LangChain）">Julia</span></div><div class="content">
+<p><span class="t">05:31</span>这反而是最难回答的问题。我会说：我们帮你构建智能体，致力于打造帮助你构建高性能智能体的完整平台。也就是说，围绕大语言模型周边所需的一切工具链和完整系统，都由我们来提供。打造高质量的智能体很难，让它们兼具安全性与可治理性更难，而我们正是陪伴企业走完这段旅程的伙伴。</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="harrison"><div class="label"><span class="badge" title="Harrison Chase（LangChain CEO）">Harrison</span></div><div class="content">
+<p><span class="t">05:50</span>说得很好。我的概括是：我们打造的是“智能体工程（Agent Engineering）”平台，帮助你“掌控自己的智能（Own your intelligence）”。最近我还很喜欢用另一个词来串联我们的全线业务，那就是智能体的“行为（Behavior）”。你看我们展示的产品架构图，背后真正的统一主线就是围绕智能体的行为展开——因为做智能体最难的一件事，就是让它真正按照你期望的方式去行事。</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="harrison"><div class="label"><span class="badge" title="Harrison Chase（LangChain CEO）">Harrison</span></div><div class="content">
+<p><span class="t">06:12</span>具体来说，在智能体运行时（Runtime）层，你填入提示词、挂载好工具，这定义了智能体的“预期设计行为”；但众所周知，智能体上线后绝不会分毫不差地按你的设想出牌，于是你就需要捕捉智能体的“实际观测行为”，也就是可观测性（Observability），这也是我们最早推出的商业化产品；最近我们又在其中全力构建反馈改进闭环，用来持续优化智能体的“改进后行为”；而随着智能体不断演进升级，治理变得至关重要——因为无论它变得多聪明，总有一些红线是它绝对该做或绝对不该做的，这就构成了智能体的“受控治理行为”。所以我最近常用“行为”这个词把所有拼图统一起来，归根结底，我们是帮你掌控自有智能的智能体工程平台。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Shawn Wang）">swyx</span></div><div class="content">
+<p><span class="t">06:54</span>你提到的“治理（Governance）”，主要是指以前大家常说的安全护栏（Guardrails）吗？比如安全与权限防护？</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="harrison"><div class="label"><span class="badge" title="Harrison Chase（LangChain CEO）">Harrison</span></div><div class="content">
+<p><span class="t">07:02</span>它包含好几个层面。说实话，最基础的其实是成本控制（Cost controls）。无论是第一方智能体还是第三方智能体，我们都看到企业迫切需要界定：你的外部用户最多能花多少额度？内部员工能花多少？整个智能体全局又能花多少？当然，护栏也是其中一种形式。除此之外，工具调用层面的身份认证与权限授信（Identity &amp; Authorization）也是重头戏——这个智能体究竟是在代表谁执行操作？如果它在后台异步运行，使用的又是哪套凭证？要把这套机制做对非常难，也极其关键。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="julia"><div class="label"><span class="badge" title="Julia Schottenstein（LangChain）">Julia</span></div><div class="content">
+<p><span class="t">07:34</span>我再补充一点：大型企业其实非常偏爱“标准”。因为一旦有了标准，你就能更精细地实施治理，告诉团队如何在规则边界内自由发挥，反而能让组织跑得更快。LangChain 从诞生起就一直致力于确立标准，提供统一规范的智能体构建方式。这也是为什么很多企业一提到治理就会想到我们——我们的 Agent Server 提供了构建与部署智能体的统一标准范式。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Shawn Wang）">swyx</span></div><div class="content">
+<p><span class="t">07:55</span>你们显然植根于开源社区，但我注意到架构图里 Agent Server 并没有放在开源框里，不过它依然强调标准化。它是如何体现这种“标准”属性的？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="julia"><div class="label"><span class="badge" title="Julia Schottenstein（LangChain）">Julia</span></div><div class="content">
+<p><span class="t">08:05</span>在我们的体系里，最底层的智能体运行时是完全开源的；在此之上，我们提供了名为 Agent Server 的 API 服务，封装了 30 多个统一标准的端点，涵盖多轮会话线程管理（Conversational threading）、记忆读写、运行中打断智能体、对话中途动态注入额外上下文等功能。大规模运行智能体是一件很难且仍在快速演进的事，因此 Agent Server 还配备了可水平扩展的分布式运行时，替你接管所有状态维护与队列调度——这部分属于 LangSmith 的商业专有能力，已经被大量企业采用。至于核心的智能体框架底座（Harness），那承载着你自己的核心智能，你理应完全掌控它，所以那一部分是彻底开源的。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Shawn Wang）">swyx</span></div><div class="content">
+<p><span class="t">08:50</span>太棒了。再次祝贺你们取得的耀眼成绩——30 亿美元估值、400 人团队、7000 家客户，其中不乏思科（Cisco）、Workday、乐天（Rakuten）、领英（LinkedIn）等行业巨头，官网上的客户名单长到我根本念不完。在展开聊这些客户之前，我想先把时间轴往回拨一点，聊聊 Julia 当初加入 LangChain 的决定。Harrison 是创始人，自然得坚守阵地（笑），但对当时的你来说，那可是押注早期项目的一大步啊？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="julia"><div class="label"><span class="badge" title="Julia Schottenstein（LangChain）">Julia</span></div><div class="content">
+<p><span class="t">09:26</span>是啊，我是 2023 年夏天加入的。那时候 LangChain 是一个热度爆棚的开源项目，正值 ChatGPT 刚问世不久，所有人都在兴奋地敲代码搭原型，连我自己也是通过 LangChain 摸进这个领域的——我记得当时在 dbt Labs 主持播客，还专门用 LangChain 写了个脚本帮我把播客内容总结成推文。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Shawn Wang）">swyx</span></div><div class="content">
+<p><span class="t">09:52</span>没错，说起来 dbt 也是高度相似的商业路径：先做开源标准，再构建云端商业平台。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="julia"><div class="label"><span class="badge" title="Julia Schottenstein（LangChain）">Julia</span></div><div class="content">
+<p><span class="t">09:58</span>对，两者的相似性简直一模一样，这也是吸引我加入的重要原因，再加上见到 Harrison 和这支极其出色的团队后，我立刻决定一定要参与其中。尽管当时一切都还处在极早期，但你能强烈感受到整个世界都在推着 LangChain 往前走——在我们还没有任何商业化产品、甚至连商业化支持团队都还没影的时候，高盛（Goldman Sachs）和摩根大通（JPMorgan）这样的顶级机构就已经在用我们的开源框架了。那种“世界即将发生巨变”的时代脉搏太让人热血沸腾了，于是我就义无反顾地跳了进来。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Shawn Wang）">swyx</span></div><div class="content">
+<p><span class="t">10:30</span>我记得最早写 LangChain 深度分析文章时，最深的印象就是 2023 年大家都还一头雾水、不知道大模型应用该怎么写，而 Harrison 几乎凭一己之力把所有前沿论文和方法都在 LangChain 里做成了参考实现。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="julia"><div class="label"><span class="badge" title="Julia Schottenstein（LangChain）">Julia</span></div><div class="content">
+<p><span class="t">10:45</span>哈哈没错，光做 RAG（检索增强生成）我们就有十几种不同架构，什么纠错型 RAG（Corrective RAG）之类稀奇古怪的技术应有尽有……</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Shawn Wang）">swyx</span></div><div class="content">
+<p><span class="t">10:54</span>还有 70 种不同的文本切分器（Text splitters）！</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="julia"><div class="label"><span class="badge" title="Julia Schottenstein（LangChain）">Julia</span></div><div class="content">
+<p><span class="t">10:57</span>外加五花八门的摘要提取方式！因为那时候确实没人知道标准答案是什么，全行业都在疯狂试错。LangChain 之所以能迅速起飞，正是因为把学术界的前沿探索转化成了极其接地气的现成模板和架构，让大家能直接上手把事情做得更好。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s03">
+<div class="body-sec-head"><h3>从单次任务走向长期目标：目标工程、反馈机制与对齐陷阱</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-1 host" data-spk="vibhu"><div class="label"><span class="badge" title="Vibhu Sapra（联合主持）">Vibhu</span></div><div class="content">
+<p><span class="t">11:17</span>很有意思的是你们至今依然站在最前沿。今天你们又发了一篇重磅博客，探讨“从单次任务走向长期目标（From Tasks to Goals）”。站在行业最前线，你们看到的当下格局与未来走向是怎样的？</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="harrison"><div class="label"><span class="badge" title="Harrison Chase（LangChain CEO）">Harrison</span></div><div class="content">
+<p><span class="t">11:35</span>回顾过去四年我们与 AI 和大语言模型打交道的方式，确实经历了好几次明显的阶跃式变革。LangChain 刚起步时全是纯文本进、纯文本出；几个月后，底层 API 开始原生支持消息列表（Messages）结构，紧接着很快普及了工具调用（Tool calling），这彻底重塑了智能体的底层骨架；再往后隔了一段时间，推理模型（Reasoning models）问世，随后引爆了编程智能体（Coding agents）。而到了眼下，我感觉最明显的趋势是走向运行周期更长、更具主动性的形态——我很喜欢 Dylan Patel 用过的“持久型（Persistent）”这个词，他也写过关于全天候常驻（Always-on）智能体的文章；也有人称之为“环境式（Ambient）”智能体。</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="harrison"><div class="label"><span class="badge" title="Harrison Chase（LangChain CEO）">Harrison</span></div><div class="content">
+<p><span class="t">12:33</span>无论最终统一叫什么名字，当智能体开始跨越更长的时间维度持续运行时，它自然就不再只是机械完成某项孤立的具体任务，而是围绕一个“目标（Goal）”去运作。我们在日常接触的大量企业中都看到了这股浪潮：像 Muse 和 Instinct 已经在个人智能体领域把这种体验变成了现实；就如同当年大家看到 ChatGPT 或 Claude Code 时纷纷感叹“我也想给自家业务搞一个这样的东西”一样，现在几乎所有企业看到持久型个人助手后都在说“我也想为我的公司业务打造这样的智能体”。比如我们刚才聊到的创业公司 Hone，他们的核心理念就是构建朝着长期目标运转的引擎或智能体。随着模型能力越来越强，围绕目标来组织智能体是一件顺理成章的事，而且还带来了有趣的二阶效应：由于运行周期拉长、行为边界更加开放，可观测性与治理反而变得前所未有地重要。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Shawn Wang）">swyx</span></div><div class="content">
+<p><span class="t">13:37</span>这里必须给 Julia 记上一功，你们六个月前就率先推出了商业产品 LangSmith Engine。任何人都能理解“让智能体承接目标而非零散任务”的美好愿景，当然怀疑论者会吐槽说“这不就是烧掉更多 Token 嘛”，但我个人非常认同这个方向，甚至一度想专门写一篇关于 Engine 范式的深度长文，因为这确实是你们这些头部厂商眼下最聚焦的头号方向。好奇客户是自己主动找上门要求做这种目标型智能体，还是需要你们去引导教育？</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="harrison"><div class="label"><span class="badge" title="Harrison Chase（LangChain CEO）">Harrison</span></div><div class="content">
+<p><span class="t">14:16</span>这取决于客户类型。活跃在 Twitter 上或处于技术最前沿的公司已经在主动思考这些了，经常直接来问我们“这东西该怎么搭”。当然目前这个方向还处于极早期，我今天说的任何判断都保留 100% 被证伪的权利（笑）。不过在我看来，持久型目标智能体最核心也最难啃的硬骨头，其实是跨越长周期的“记忆与持续学习”。很多客户口头上说想要一个会主动给他们发消息的智能体——单纯搭一个定时发消息的机器人太简单了，真正难的是调校它“只推送真正有意思的信息”。如果推的内容没价值，或者推得太频繁、太稀疏，都会瞬间沦为灾难级的烦人体验；而什么算有价值、什么频率算合适，恰恰需要随着时间推移在交互中慢慢学习。</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="harrison"><div class="label"><span class="badge" title="Harrison Chase（LangChain CEO）">Harrison</span></div><div class="content">
+<p><span class="t">15:20</span>这就直接关联到了持续学习（Continual learning）难题。关于这一点，我聊过最有启发的一次对话来自 Actively 团队——他们基于我们的开源框架 Deep Agents 构建销售智能体，这个洞见完全归功于他们：你应该围绕“最容易、也最适合人类给出反馈的维度”去设计智能体的目标。为什么这么说？以销售场景为例，智能体需要两类核心上下文：第一类是关于具体客户公司的静态背景（A 公司是谁、B 公司做什么），这类信息通常早已记录在 Salesforce 里或公开在网上，用普通检索（RAG）就能轻松查到；第二类则是你们公司如何开展外呼拓客（Outbound）、如何承接线索（Inbound）的打法与偏好，这类上下文往往只存在于业务骨干的脑子里，并没有成文手册。</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="harrison"><div class="label"><span class="badge" title="Harrison Chase（LangChain CEO）">Harrison</span></div><div class="content">
+<p><span class="t">16:28</span>Actively 团队在实践中发现，把目标围绕“存在于人脑中的打法动作”来划分要直观得多，因为业务人员可以非常顺畅地针对某类动作集中给出反馈，从而快速对齐智能体行为。反之，如果你按“每个客户账号配一个专属智能体”来切分目标，销售人员就得在漏斗顶层、外呼、跟进等五六个不同环节零散地给反馈，这些经验教训很难跨账号迁移复用到所有智能体身上。所以随着长周期智能体兴起，我认为“目标工程（Goal engineering）”或“目标设计”会变得极其关键，而设计的核心准绳就是如何与人类的反馈回路对齐。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="julia"><div class="label"><span class="badge" title="Julia Schottenstein（LangChain）">Julia</span></div><div class="content">
+<p><span class="t">17:20</span>如果类比人类管理中的授权层级（Levels of delegation），今天绝大多数智能体还停留在初级阶段：你交代一件非常具体明确的事，它去设法执行——客观地讲，现在业界在让智能体可靠执行具体任务上已经成熟多了。而下一步的跨越在于，你不再需要手把手教它怎么解题，只需抛出一个相对模糊的高阶目标，给它划定运作系统，再通过持续反馈让它越做越好。我们接触的最前沿客户甚至希望智能体能利用组织内的全量上下文，主动揪出“我自己都还没意识到已经成为问题”的隐患。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Shawn Wang）">swyx</span></div><div class="content">
+<p><span class="t">17:59</span>我自己就经常让手头的智能体在后台持续做只读（Read-only）调研，搜集它所负责领域的行业最佳实践。虽然只是只读权限，但非常管用，因为它能把我自己根本没想起来去提问的专业视角和新点子主动注入进来。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="vibhu"><div class="label"><span class="badge" title="Vibhu Sapra（联合主持）">Vibhu</span></div><div class="content">
+<p><span class="t">18:16</span>这其实很像使用编程智能体时的体验：你可以敲一个 `/goal` 指令让它自己跑，但前提是你得有办法定义“什么叫成功”。模型很擅长按默认套路把活儿干完，但在日常写代码时，大多数是一次性任务，稍微跑偏一点你手动改两行就完了；顶多是挂机跑了 8 个小时的 Codex 或 Claude Code 回来发现没达标，让人有点恼火。可如果你维护的是每天都必须稳定运转的生产级产品系统，一旦目标里没有明确定义“好（Good）”的标准与边界，系统就根本不可能具备可靠性。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="julia"><div class="label"><span class="badge" title="Julia Schottenstein（LangChain）">Julia</span></div><div class="content">
+<p><span class="t">19:10</span>哈哈，我们以前一度想把公司标语定为“LangChain：打造可靠地优秀的智能体（For reliably good agents）”——虽然念起来有点拗口，但我们特意强调不只是“稳定可靠（Reliable）”，而是“稳定地好（Reliably good）”。这背后全靠评测（Evals）与价值判断支撑，而如何把“什么是好”编码固化下来本身就是个硬核难题，我们花了很多精力研究它。</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="harrison"><div class="label"><span class="badge" title="Harrison Chase（LangChain CEO）">Harrison</span></div><div class="content">
+<p><span class="t">19:31</span>没错，这也正是“对齐（Alignment）”真正派上用场的地方。就像开头说的，如果你给智能体下达一个目标是“消灭代码库里的所有 Bug”，它完全可以直接把整个代码库删个精光——代码没了，自然也就零 Bug 了！从字面指标看它确实达到了最优解，但显然背离了你的真实意图。因此在目标导向型智能体时代，对齐将成为极其核心的课题。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="vibhu"><div class="label"><span class="badge" title="Vibhu Sapra（联合主持）">Vibhu</span></div><div class="content">
+<p><span class="t">19:49</span>而且很多时候连用户自己一开始都说不清到底想要什么，得在和智能体对话碰撞的过程中慢慢理清诉求；甚至未来某些时刻，掌握了丰富环境上下文的模型可能比你更懂如何做细微的权衡判断，但这同样需要治理与对齐机制来兜底信任。</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="harrison"><div class="label"><span class="badge" title="Harrison Chase（LangChain CEO）">Harrison</span></div><div class="content">
+<p><span class="t">20:18</span>话虽如此，我依然认为人类大脑里存留着海量尚未表达出来的上下文、审美判断与隐性偏好。最近 Claude（好像还有另一家公司）发布了能让智能体直接进入会议室旁听、甚至一起画白板的功能，我觉得这太棒了！因为目前阻碍智能体按你心意行事的最大瓶颈，恰恰是如何把你脑子里的上下文掏出来、塞进智能体的上下文窗口里。而人类的会议正是讨论最密集、观点不断碰撞演进的场所，让智能体进驻会议，本质上就是打通了一条把人脑隐性上下文搬进模型窗口的高效通道。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s04">
+<div class="body-sec-head"><h3>把隐性上下文搬出大脑：会议智能体、GTM 智能体与企业第二大脑</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Shawn Wang）">swyx</span></div><div class="content">
+<p><span class="t">21:07</span>确实，Claude 和 Grok 最近都推出了会议相关功能。我以前一直觉得很奇怪，市面上的语音或会议 AI 产品居然大多被降格成了单纯的“会议纪要工具”；明明我们在开会讨论的同时，完全可以让智能体在后台同步派发并执行任务，说不定会开到一半活儿都已经干完了，至少散会时行动项就已经在推进了。说到这里我也很好奇，Julia 你在搭建和管理人类团队时同样需要设定目标、同步背景，管理人类与管理智能体之间有哪些经验是可以迁移的，又有哪些还无法互通？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="julia"><div class="label"><span class="badge" title="Julia Schottenstein（LangChain）">Julia</span></div><div class="content">
+<p><span class="t">21:50</span>无论管人还是管智能体，“上下文”都是重中之重。曾有人给我打过那个绝妙的比方：哪怕你招来了爱因斯坦，如果只把他当成没有工具权限、也不懂公司行事脉络的实习生，他也发挥不出任何惊艳的价值。所以我们极其重视保持沟通渠道畅通、确保团队拥有充分的上下文。这对 LangChain 尤其具有挑战性，因为我们的企业文化并不是那种爱写长篇文档的“书面文化”，而是风风火火的“实干文化”，所有讨论全在 Slack 里发生，全员大会也要求大家高度专注倾听。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="julia"><div class="label"><span class="badge" title="Julia Schottenstein（LangChain）">Julia</span></div><div class="content">
+<p><span class="t">22:35</span>为了解决这个问题，我们内部做得最成功的一件事就是打造了自家的 GTM（市场与销售）智能体——我把它视为贯穿整个公司肌理的情报中枢。有了它之后，我再也不需要分身乏术地盯在每一个角落了，因为 GTM 智能体无处不在：它实时吞吐我们所有的客户通话录音、Salesforce 里的全部记录、数据仓库里的所有指标以及 Slack 上的所有公开讨论。它兼具被动响应与主动出击两种模式：我既可以随时向这口深井提问汲取信息，它也足够聪明，清楚我关心什么重点，会主动推送我可能还没留意到的重要动态，极大赋能了团队成员独立自主地开展工作。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Shawn Wang）">swyx</span></div><div class="content">
+<p><span class="t">23:25</span>你们底层用 dbt 了吗？毕竟这听起来非常依赖扎实的数据工程和真正语义化的语义层（Semantic layer）。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="julia"><div class="label"><span class="badge" title="Julia Schottenstein（LangChain）">Julia</span></div><div class="content">
+<p><span class="t">23:32</span>用得太深了！负责我们 GTM 工程团队的 Danny 就是我从 dbt 挖过来的，带领我们数据团队的 Emily 同样出身于 dbt 社区。我们之所以能在内部智能体上走得这么远，恰恰得益于极其干净扎实的数据底座和深刻的语义理解。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Shawn Wang）">swyx</span></div><div class="content">
+<p><span class="t">23:48</span>你刚才提到它既有被动查询也有主动推送，GTM 智能体“主动”的那一面具体都做些什么？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="julia"><div class="label"><span class="badge" title="Julia Schottenstein（LangChain）">Julia</span></div><div class="content">
+<p><span class="t">23:54</span>比如它会主动监测客户健康度；它会扫描潜在商机里有没有我个人人脉圈能搭上线的关系，主动在 Slack 上戳我去跟进；每周开销售预测会前，它会给我生成一份简报，告诉我应该把精力花在哪里、哪些单子是真正能撬动大盘的关键胜负手（Needle movers）；它每天还会帮我梳理当天的会议背景。其中最微小却最让我开心的一个功能是：它会帮我读邮件收件箱，一旦发现有重要人物发来需要我立刻回复的高价值邮件，就会直接在 Slack 里提醒我——因为我平时只盯 Slack 这一个队列，不用等到晚上清理邮箱才看到，体验太爽了！而且整套系统设计得非常灵活，几乎可以配置任何你想要的主动触发器。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Shawn Wang）">swyx</span></div><div class="content">
+<p><span class="t">24:36</span>这套模式可不局限于 GTM，任何重度依赖上下文的知识工作都能套用，简直就是“公司大脑”或企业级第二大脑。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="julia"><div class="label"><span class="badge" title="Julia Schottenstein（LangChain）">Julia</span></div><div class="content">
+<p><span class="t">24:44</span>没错，我们内部把它称为“工作底座（Work harness）”，绝大多数企业其实都面临着类似的上下文协同痛点。</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="harrison"><div class="label"><span class="badge" title="Harrison Chase（LangChain CEO）">Harrison</span></div><div class="content">
+<p><span class="t">24:52</span>说到打造真正的语义层，“公司大脑”里非常关键的一环其实是如何获取数据。在我们的 GTM 智能体里，很大一部分技能（Skills）写的是“该如何去查询数据”，因为你并不想把业务数据直接静态存死在智能体里，那样很快就会过期失效；相反，像“该用什么方式查询 Salesforce”“哪些字段才是关键指标”“如何查询 Hex 报表”，这些语义知识全部被沉淀在了一个个技能文件里。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Shawn Wang）">swyx</span></div><div class="content">
+<p><span class="t">25:13</span>这正好撞上我最近高度关注的研究课题，我自己也在维护技能仓库。你们现在大概有多少个技能？数量级是多少？</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="harrison"><div class="label"><span class="badge" title="Harrison Chase（LangChain CEO）">Harrison</span></div><div class="content">
+<p><span class="t">25:21</span>单算 GTM 智能体的话，我估计大概有 450 个技能左右，我们有三位全职工程师专门负责这块。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Shawn Wang）">swyx</span></div><div class="content">
+<p><span class="t">25:30</span>450 个相当可观了！不过公司到了 400 人的规模，投入三位专职工程师让全公司所有人跑得更快，账完全算得过来。顺便提一句，我们最近在研究大量技能如何挤占上下文窗口——如果你一次性塞进太多技能，它们平分注意力后其实会稀释掉各自的技能描述（Starve the descriptions）。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="vibhu"><div class="label"><span class="badge" title="Vibhu Sapra（联合主持）">Vibhu</span></div><div class="content">
+<p><span class="t">25:52</span>抛开这个小插曲，站在数据工程师的本能直觉上，我的第一反应是：为什么不干脆把所有数据源全量克隆进一个数据湖（Data lake），然后统一查数据湖呢？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="julia"><div class="label"><span class="badge" title="Julia Schottenstein（LangChain）">Julia</span></div><div class="content">
+<p><span class="t">26:01</span>BigQuery 确实依然是我们极其核心的信息底座，绝大部分结构化数据都在里面；但有些数据高度依赖实时性，比如我们并不会把所有 Gong 的销售通话转录稿实时全塞进 BigQuery。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Shawn Wang）">swyx</span></div><div class="content">
+<p><span class="t">26:13</span>我完全理解这种痛点。比如我用智能体读 Gmail，结果 Gmail 对智能体调用设了速率限制，简直让我抓狂！我一直在琢磨干脆把个人邮件全灌进本地的 DuckDB 里算了。说白了，未来几乎所有 SaaS 平台都会在接口层面限制你用智能体白嫖——就算像 Salesforce 公开表态大力拥抱智能体，背后肯定也会收你一大笔钱。所以我总有种冲动，想把所有权限内的数据全抓回自己的“私家小花园”里预先清洗增强好，之后就能毫无限制地自由调用了。</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="harrison"><div class="label"><span class="badge" title="Harrison Chase（LangChain CEO）">Harrison</span></div><div class="content">
+<p><span class="t">27:05</span>各大 SaaS 厂商未来会如何开放或限制 API 给智能体调用，确实是个很有意思的博弈。我个人不是数据工程背景，跟 GTM 智能体底层细节隔了一层，不过我觉得这本质上是个投入产出比（ROI）的权衡：有些数据通过现成 API 很容易拿到、且刷新极其频繁，那直接通过技能教智能体怎么调 API 就好；而那些变化不快的核心口径定义就写进技能；至于重度产品分析数据则沉淀在 BigQuery 里，最终形成一套混合架构。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="vibhu"><div class="label"><span class="badge" title="Vibhu Sapra（联合主持）">Vibhu</span></div><div class="content">
+<p><span class="t">27:55</span>看得出你们从 GTM 和内部工作智能体中获益匪浅。对于那些还没迈出这一步的企业，你们有什么起步建议或最佳实践可以分享？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="julia"><div class="label"><span class="badge" title="Julia Schottenstein（LangChain）">Julia</span></div><div class="content">
+<p><span class="t">28:20</span>我们的做法是专门划拨一支工程团队，把它当成一款真正的产品来打磨。一旦公司达到一定规模，这样做带来的回报是惊人的。大多数公司的误区是停留在零散的 Copilot 阶段，员工各自用 Codex 捣鼓一点一次性小脚本——这类东西保质期极短，跑通一阵子挂了就没人管了，或者你摸索出了窍门但同事不知道，只有你一个人受益。因此我们从组织架构上专门设立团队攻克内部智能体，优先赋能整个 GTM 团队拉齐战斗力；与此同时，我们还自建了一整套内部“软件工厂”，这块可以让 Harrison 聊聊我们在 Open SWE 上的实践。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s05">
+<div class="body-sec-head"><h3>内部智能体实践：从 Open SWE 到 Robin、Content Studio 与 AI 写作去水化</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 guest" data-spk="harrison"><div class="label"><span class="badge" title="Harrison Chase（LangChain CEO）">Harrison</span></div><div class="content">
+<p><span class="t">29:07</span>没错，这个内部编程智能体项目原本叫 Open SWE，是个开源项目，深度接入了我们内部的所有研发系统。我完全赞同 Julia 说的：每家企业未来都会被智能体重塑，而在企业内部运营智能体的光谱上，一端是面向全员日常提效的轻量 Copilot，另一端则是需要专职工程团队攻坚的关键业务系统（Mission-critical workflows）。目前绝大多数企业在这后一端投入明显不足——其实根本不需要庞大编制，只要抽调一两名、两三名工程师专职投入自上而下的关键业务重注，就能撬动巨大的杠杆。我们在 Open SWE 和 GTM 智能体上收获的杠杆效应，远远超过零散的个人 AI 小工具。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Shawn Wang）">swyx</span></div><div class="content">
+<p><span class="t">29:58</span>等等，你说的 Open SWE 跟 Robin 是什么关系？是改名了吗？</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="harrison"><div class="label"><span class="badge" title="Harrison Chase（LangChain CEO）">Harrison</span></div><div class="content">
+<p><span class="t">30:04</span>噢对！我们已经把它改名叫 Robin 了，我都忘了这事儿（笑），应该是最近刚改的。顺着 Robin 的背景往下说，这也触及了我们内部眼下争论最激烈的一个未来架构问题：我们到底能在多大程度上把 Open SWE（Robin）、GTM 智能体，以及我们做的另一个开源内容生成工厂 Content Studio 三者合并到一起？顺便说一句，你们真该试试 Content Studio，效果相当惊艳！</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Shawn Wang）">swyx</span></div><div class="content">
+<p><span class="t">30:35</span>这可是我的本行，我必须得好好了解一下！</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="harrison"><div class="label"><span class="badge" title="Harrison Chase（LangChain CEO）">Harrison</span></div><div class="content">
+<p><span class="t">30:39</span>这次宣布 C 轮融资时，我们一方面请了外部创意代理商制作官宣视频，另一方面也让我录了段素材丢给 Content Studio 自动剪辑生成了一版。虽然最后我们直接采用了代理商那版、没有做 A/B 测试，但 Content Studio 做出来的成品质量真的非常高。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="julia"><div class="label"><span class="badge" title="Julia Schottenstein（LangChain）">Julia</span></div><div class="content">
+<p><span class="t">30:55</span>当时的真实情况是，直到正式发布前一晚，外部代理商那边还在手忙脚乱赶工，我们心里直打鼓，根本不确定他们能不能按时交片，而箭在弦上已经一分钟都耽误不起了！于是我们连夜让 Content Studio 同步做出了 Plan B 和 Plan C 备用方案，成片水准高到让我当场感慨：“绝不能让第三方卡住我们明天官宣的脖子，咱们自己这套随时待命的系统太靠谱了！”它内置了我们全套品牌视觉技能，能一气呵成搞定视频画面与配音，只要改几句提示词就能实时调整。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Shawn Wang）">swyx</span></div><div class="content">
+<p><span class="t">31:26</span>而且它只会越来越强。不过我得吐槽一句，现在的模型在“写作”这件事上依然不够好。我们播客做过大量尝试，每次看完生成结果我都忍不住叹气：模型总会神经质般地死抠某一个枝节——比如把节目里聊了十分钟的题外话当成整期播客的核心简介大书特书，完全抓不住重点。相比之下，让它画视觉插图、调 FFmpeg 剪辑反而靠谱得多。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="julia"><div class="label"><span class="badge" title="Julia Schottenstein（LangChain）">Julia</span></div><div class="content">
+<p><span class="t">31:54</span>确实，写作依然是目前最需要我们人工注入大量技能规范（Skill injection）并反复给出反馈纠偏的领域。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="vibhu"><div class="label"><span class="badge" title="Vibhu Sapra（联合主持）">Vibhu</span></div><div class="content">
+<p><span class="t">32:00</span>很大程度上也是因为写作者必须揣摩受众脑子里在想什么；如果模型进不到读者的语境里，无法建立共鸣，就只会干巴巴地对眼前的材料做事实性罗列。</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="harrison"><div class="label"><span class="badge" title="Harrison Chase（LangChain CEO）">Harrison</span></div><div class="content">
+<p><span class="t">32:13</span>至少就我自己写文章而言，每篇真正想传递的核心信息其实就是那几个关键要点（Bullet points）。所以我现在跟 AI 协作写东西时，只和它反复推敲打磨要点大纲，绝不让它直接帮我扩写成完整段落——一旦让它写段落，它就会塞进一堆注水的场面话，不仅毫无帮助，反而掩盖了思想本身的清晰度。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="julia"><div class="label"><span class="badge" title="Julia Schottenstein（LangChain）">Julia</span></div><div class="content">
+<p><span class="t">32:37</span>哈哈，说到这个，有件事我一直想发推吐槽，放在播客里讲刚刚好：看 Harrison 做幻灯片简直就像在看一位极简主义艺术家创作——没有任何颜色，通篇清一色白底黑字的 Arial 默认字体，上面就孤零零列着他自己原创思考的五行要点，毫无任何排版设计！但你一眼就能看出那绝不是“AI 垃圾（AI slop）”，因为字字句句全是他本人的原话。更好笑的是，官宣视频前一晚由于大家太累了，我们还拿 Content Studio 恶搞了一版“Harrison 极简风”的 Plan D 官宣视频，背景朴素到极致，就为了博大家一笑！</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Shawn Wang）">swyx</span></div><div class="content">
+<p><span class="t">33:12</span>那种学院派教授风（Professorial）反而最硬核、最出彩对吧！</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="harrison"><div class="label"><span class="badge" title="Harrison Chase（LangChain CEO）">Harrison</span></div><div class="content">
+<p><span class="t">33:20</span>说到底，写文章也好做演示也罢，终极目的都是为了“沟通”；而眼下 AI 生成的大量注水废话，在很多场景下恰恰是在破坏沟通。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="vibhu"><div class="label"><span class="badge" title="Vibhu Sapra（联合主持）">Vibhu</span></div><div class="content">
+<p><span class="t">33:32</span>这其实触及了模型训练的下一个智能阶跃：现在的模型像是个拼命想讨好所有人的优等生，总是输出最四平八稳的大众化行文。我们在提取播客开场趣味切片时也深有体会——像刚才 Julia 调侃 Harrison 是极简派艺术家这种充满人情味的妙语，模型根本抓不到，只会机械抽取一段无关痛痒的常规摘要。未来模型的奖励函数（Reward function）真该给新颖独到的洞见加权重，狠狠惩罚空洞的废话。不管怎么说，你们最终上线的官宣视频还是非常漂亮的，人类这次还是赢了一局！</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="julia"><div class="label"><span class="badge" title="Julia Schottenstein（LangChain）">Julia</span></div><div class="content">
+<p><span class="t">34:27</span>哈哈，回头我把 Content Studio 生成的那版也发到推特上，让大家对比着看个乐子！</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s06">
+<div class="body-sec-head"><h3>一个全能通才还是三个垂直专才？多人协作下的权限与记忆边界</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 guest" data-spk="harrison"><div class="label"><span class="badge" title="Harrison Chase（LangChain CEO）">Harrison</span></div><div class="content">
+<p><span class="t">34:41</span>言归正传，回到刚才聊的内部智能体架构，眼下我们内部正在死磕三个核心问题。第一是“合久必分、分久必合”：如果把 GTM 智能体、Open SWE（Robin）和 Content Studio 的所有技能全塞进同一个全能智能体里，性能还能保持不掉吗？还是说底层依然保留三个专业智能体，只在顶层架一个路由智能体（Router）？第二是定制 UI 与专属数据库的角色：目前 GTM 智能体有自己专门审核邮件的定制 UI，Robin 也有专门做代码审查的定制 UI，而 Content Studio 则完全跑在 Slack 里；如果要把它们打通整合，交互界面该长什么样？我们目前倾向的思路是：不同业务域依然保留各自的记录系统（System of record）——比如用不同的 Postgres 表追踪各自领域的任务状态并配以对应视图，但底层统一由同一套智能体底座（Harness）驱动。</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="harrison"><div class="label"><span class="badge" title="Harrison Chase（LangChain CEO）">Harrison</span></div><div class="content">
+<p><span class="t">35:40</span>第三个问题则是同步（Sync）与异步（Async）任务的职责分野。我最近形成了一个还在演进中的大胆观点：对于需要人盯着的“同步交互任务”，其实更适合用一个水平通用的全能智能体——因为人就在回路里实时补充上下文，而且你发起对话时往往自己都不确定下一秒要跨界调用哪些工具；但对于在后台持续重复运行的“持久异步任务”，恰恰是垂直专才智能体大放异彩的舞台——因为它反复深耕同一类工作，现场没有人类随时喂上下文，全靠深度沉淀的领域记忆去自主抓取和回溯背景。这些正是我们在构思“企业级底座（Company / Org harness）”时的核心思考。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Shawn Wang）">swyx</span></div><div class="content">
+<p><span class="t">36:30</span>你们作为技术原生的创业公司当然可以自己拍板推进，但传统企业客户对这套理念共鸣有多深？他们在真实世界里是怎么落地的？</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="harrison"><div class="label"><span class="badge" title="Harrison Chase（LangChain CEO）">Harrison</span></div><div class="content">
+<p><span class="t">36:39</span>共鸣非常强烈！客户最常问我们的一个高频问题就是：“我们公司内部有五个团队各自搭了一套东西，现在想整合成统一连贯的智能体体验，到底该用子智能体（Sub-agents）、技能（Skills）还是路由（Router）？”此外，我们绝大多数商业客户本身就在开发垂直领域智能体，当他们思考如何与通用水平智能体拉开差异化壁垒时，“如何构建领域专属上下文与记忆体系”同样完全击中了他们的痛点。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="julia"><div class="label"><span class="badge" title="Julia Schottenstein（LangChain）">Julia</span></div><div class="content">
+<p><span class="t">37:16</span>而且组织架构越庞大复杂的企业，这套系统带来的边际收益反而越惊人——因为大公司数据散落在各个角落、人员众多，哪怕只提升一点点协同效率也会被成倍放大。但大型企业最难跨越的生死线在于身份认证、安全与工具访问权限，这一块半点差错都不能出。我们在自家系统里做了大量探索：智能体此刻究竟是在代表某位员工行事、沿用谁的权限？还是拥有独立的服务主体（Service principal）凭证？甚至连“记忆”本身都可能泄漏高度机密的信息：某条记忆到底属于全公司共享的制度记忆，还是只服务于我个人的私密记忆？企业级智能体之所以比个人助手难做得多，就在于它本质上是一个“多人联机（Multiplayer）”系统——明明底层是同一套架构，我向它提问和 Harrison 向它提问时，它的行为边界与可见范围必须截然不同。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Shawn Wang）">swyx</span></div><div class="content">
+<p><span class="t">38:17</span>那你们现在有现成的参考解法吗？毕竟企业里很多信息必须遵循“按需知密（Need-to-know）”原则——比如只有当你正式调入某个团队后，才能解锁该团队过往沉淀的知识，在此之前绝不能越权访问。</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="harrison"><div class="label"><span class="badge" title="Harrison Chase（LangChain CEO）">Harrison</span></div><div class="content">
+<p><span class="t">38:31</span>在工具层（Tool level）我们已经做了非常扎实的支持，但在记忆层（Memory level）目前还没有完美终局答案，正全力攻关。工具层的权限本质上与底层业务系统的登录态（比如 Active Directory）强绑定，我们的方案允许你把用户身份动态透传给智能体“代人执行”，或者在后台异步运行时绑定固定的服务凭证。至于记忆层，目前在 Deep Agents 框架里我们划分了“用户级记忆”和“智能体级（实践中等同于组织级）记忆”两层；但如何严谨保证哪些信息只能写入哪一层，现阶段很大程度上仍依赖提示词约束——这在很多严苛场景下显然还不够令人满意，仍有大量硬骨头要啃。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Shawn Wang）">swyx</span></div><div class="content">
+<p><span class="t">39:27</span>你们其实可以推出一些官方认证的预设模板（Presets），经过 LangChain 严格测试背书，开发者直接开箱即用。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="julia"><div class="label"><span class="badge" title="Julia Schottenstein（LangChain）">Julia</span></div><div class="content">
+<p><span class="t">39:39</span>记忆领域确实还有大片空白亟待探索。而且除了权限，风格偏好也是记忆的一部分——比如每个人偏好的行文风格各不相同，很多时候终端用户通过不断和智能体互动、挑刺反馈，自己也在不知不觉中成了智能体的“共同创造者”。至于这些反馈最终该写进全员共享的系统提示词，还是沉淀进个人的私密记忆，这本身也是一道产品设计哲学的选择题。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s07">
+<div class="body-sec-head"><h3>个人记忆、程序性技能（Skills）与智能体真实失效场景及 ROI 衡量</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Shawn Wang）">swyx</span></div><div class="content">
+<p><span class="t">40:13</span>顺着记忆往下聊，你们目前用过记忆体验最好的智能体产品是哪一款？我自己由于经常在不同工具间横跳，很难做绝对公平的横向对比；非要选一个的话目前可能是 Poke，但纯粹是因为我用它的时间最久。像 Claude Duet 我才刚用了一周，根本没法指望它积累多少记忆——毕竟记忆是不可移植的，记忆本身就是最强的生态锁定（Lock-in），所有个人智能体厂商都在指望靠记忆把用户牢牢锁死。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="vibhu"><div class="label"><span class="badge" title="Vibhu Sapra（联合主持）">Vibhu</span></div><div class="content">
+<p><span class="t">40:51</span>不知道这算不算严格意义上的记忆，但在“恰当的时机主动调取恰当的上下文”这件事上，我觉得 Instinct 做得非常出色。相比之下，我用 OpenAI 的 Dots 时，它经常在会议前 15 分钟才慢吞吞提醒我“你该出发去某地了”，可那地方步行过去得花 20 分钟，早就晚了！当然我也常会用 Dots，毕竟我在 ChatGPT 里攒了好几年的聊天历史，聊过我家的狗和家人，这种沉淀下来的背景是别的新工具比不了的；但论主动持久提醒的精准度——比如提前一天提醒明天有播客录制并附上实用的准备资料——还是 Instinct 更懂分寸。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Shawn Wang）">swyx</span></div><div class="content">
+<p><span class="t">42:00</span>说到播客调研，Talon 也很好用，每次录节目前都会自动发一份嘉宾背景简报给我——当然今天录你们俩我根本用不着简报（笑）。不过仔细想想，我真正想要的或许并不是流水账式的原始记忆（比如记录“某年某月某日我干了某事”），我真正想要的其实是像“技能（Skill）”那样提炼成形的产物：直接总结出“我一贯展现出的核心偏好是什么，外加哪几条明确记录在案的例外情况”，然后固化成一个可复用的技能！</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="harrison"><div class="label"><span class="badge" title="Harrison Chase（LangChain CEO）">Harrison</span></div><div class="content">
+<p><span class="t">42:35</span>哈哈，这太巧了！我前阵子刚在 Twitter 上发起过一个投票问大家：“记忆到底算不算就是技能（Skills）？”评论区吵翻了天，投票结果几乎五五开，最终“不算”以微弱优势胜出。支持重合的一派认为，技能本质上就是“程序性记忆（Procedural memory）”——记录你做事的方法流程，随着学习不断更新，而且如今技能已有相对通用的标准、具备良好的可移植性；只不过业界目前还缺乏根据运行轨迹自动学习、自动更新技能的成熟配方，这也是我们在 LangSmith Engine 里重点攻关的方向。而投反对票的一派则强调，除此之外还存在另一类基于客观事实的“语义记忆（Semantic memory）”，那一块目前同样处于极早期。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Shawn Wang）">swyx</span></div><div class="content">
+<p><span class="t">43:25</span>说到事实准确性，我感觉现在行业里几乎没人再整天把“幻觉（Hallucination）”挂在嘴边了——不是说它已经彻底解决了，恰恰相反，正因为幻觉率从早年的 30% 降到了比如 0.5%，大家放松了警惕，偶尔漏过去一个反而更棘手！</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="vibhu"><div class="label"><span class="badge" title="Vibhu Sapra（联合主持）">Vibhu</span></div><div class="content">
+<p><span class="t">43:42</span>我觉得现在的问题已经从早年“凭空捏造虚假事实的幻觉”，演变成了“手头缺失上下文或忘记了背景”——比如它忘了我家养的是一只小型犬，它倒没有胡编乱造，只是单纯没记住关键背景。</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="harrison"><div class="label"><span class="badge" title="Harrison Chase（LangChain CEO）">Harrison</span></div><div class="content">
+<p><span class="t">43:59</span>确实如此，而且哪怕用上最顶级的模型，它依然会在一些极其低级的小细节上掉链子。比如我自己一直在用一个邮件智能体——看我们那高昂的账单就知道底层肯定用的是最贵的 Claude Opus（笑）——结果就在今天，我还不得不专门发了一封道歉邮件！因为那个智能体在回复正文里信誓旦旦地写着“我会把 Jesse 拉进邮件线程来处理此事”，结果我事后一看收件人列表，它压根儿就没把 Jesse 加进去！简直让人哭笑不得。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="vibhu"><div class="label"><span class="badge" title="Vibhu Sapra（联合主持）">Vibhu</span></div><div class="content">
+<p><span class="t">44:26</span>这正好引出了我想问的成本与模型选型问题。企业自建智能体底座时，不仅要操心多智能体架构下的 KV 缓存（KV cache）管理，还要面对模型选型——很多人还停留在几年前“先无脑上最贵最好的模型，以后再替换降本”的老观念里，结果账单贵得吓人。你们内部是怎么处理默认模型与成本的？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="julia"><div class="label"><span class="badge" title="Julia Schottenstein（LangChain）">Julia</span></div><div class="content">
+<p><span class="t">45:05</span>在我们的 GTM 智能体里，我们压根不向内部员工暴露底层用了哪个模型，完全由团队在后台统一调配。但作为优秀的“模型公民”，我们对投资回报率（ROI）的追踪极其严苛——很多企业谈不清 AI 的 ROI，而我们的铁律是：只要没法清晰界定业务价值，就绝不往 GTM 智能体里盲目堆新功能。我们会严格追踪想要解决的业务目标，并量化评估该给智能体记多少功劳。</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="harrison"><div class="label"><span class="badge" title="Harrison Chase（LangChain CEO）">Harrison</span></div><div class="content">
+<p><span class="t">45:29</span>这正是我们 GTM 工程团队做得最出色、我也最想推广到 Open SWE（Robin）及外部客户体系中的能力：把最终业务结果（Outcomes）与具体的运行轨迹（Traces）关联起来算清 ROI。目前整个行业其实都还没摸透这件事。孤立地看 Token 账单当然觉得贵，但跟传统的人力或其他实现方式一比，它的回报率其实非常划算。像 Cognition（Devin 母公司）针对大客户推出的“生产力保底承诺”在商业上就很聪明；而我们目前先在自家 GTM 智能体上跑通了归因闭环，也在探索如何把这套 ROI 评估产品化——难点在于它高度依赖具体场景：如果智能体就是你对外售卖创收的核心产品，ROI 很好算；但如果它是用来优化内部运营效率的，衡量维度就千差万别了。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s08">
+<div class="body-sec-head"><h3>LangSmith Engine 深度拆解：后台常驻的自动化“智能体工程师”</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Shawn Wang）">swyx</span></div><div class="content">
+<p><span class="t">46:54</span>众所周知，销售与市场（GTM）的归因本来就是商业世界最难解的谜题之一。接下来我想请你们多分享一些真实的客户应用场景，让大家更直观地理解企业都在拿 LangSmith Engine 做什么？</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="harrison"><div class="label"><span class="badge" title="Harrison Chase（LangChain CEO）">Harrison</span></div><div class="content">
+<p><span class="t">47:19</span>Engine 最基础的核心场景，就是从你的运行轨迹里自动揪出 Bug——无论是上下文拼装出了错，还是底层代码缺陷导致喂给模型的上下文质量低劣。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="julia"><div class="label"><span class="badge" title="Julia Schottenstein（LangChain）">Julia</span></div><div class="content">
+<p><span class="t">47:31</span>我来具体拆解一下 Engine 到底是怎么工作的：它架设在 LangSmith 全量可观测性轨迹之上，自动为你侦测异常问题、对同类故障做聚类，并结合调优好的判断逻辑评估严重等级（比如是否属于致命故障）。更关键的是，它不止步于发现问题，还会主动出手帮你修好——直接向你提交一个修复代码的 PR（Pull Request），顺带写好防止问题复发的评测用例（Eval），并附上典型样本数据集。换句话说，它完整复刻了一名人类“智能体工程师”日常观察失败案例、修复缺陷、持续迭代提升智能体质量的工作闭环。</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="harrison"><div class="label"><span class="badge" title="Harrison Chase（LangChain CEO）">Harrison</span></div><div class="content">
+<p><span class="t">48:15</span>在实际落地中我们发现，用户渴望用 Engine 实现的目标其实多种多样：有人想降低调用成本，有人想抓运行报错，有人想找出“用户提了需求但智能体还不会做”的能力盲区，还有人想识别重复出现的交互模式并将其浓缩提炼成一个新技能或新工具。我们早期犯过一个设计失误——希望这期播客播出时新版本已经上线纠正了——那就是一开始我们把所有问题统统塞进同一个大杂烩式的问题面板（Issue board）里，把不同维度的诉求全混在了一起。</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="harrison"><div class="label"><span class="badge" title="Harrison Chase（LangChain CEO）">Harrison</span></div><div class="content">
+<p><span class="t">48:55</span>呼应前面聊到的“让智能体对齐明确目标以便接收反馈”，我们正在为 Engine 引入“目标模式（Goal Mode）”。这绝不只是简单打个标签（Tagging），而是会从根本上改变 Engine 在后台常驻运行时的侦测行为——我们把 Engine 视为一名 7×24 小时在线的后台智能体工程师，预先为它构建好降本、查错、挖掘用户新诉求等能力库；如果开箱把所有检查全开，既会让用户眼花缭乱，也没人愿意为无关消耗买单。有了目标模式后，你在界面上指明当前关心的目标，这名“后台工程师”就会专门针对该目标深入挖掘，并在专属分区呈现结果；并且所有生成的代码 PR、评估器（Evaluators）和数据集依然保留“人类在环（Human-in-the-loop）”审核确认后才正式合入。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Shawn Wang）">swyx</span></div><div class="content">
+<p><span class="t">50:32</span>如果它还能自动提炼出基准测试集（Benchmark），那就是终极形态了。我自己亲手试过让模型干这活儿——直接喂给它一条运行轨迹，让它自动写成评测用例、再汇总成基准测试——结果发现现在的模型干这件事意外地差劲！按理说各大模型实验室整天都在干这事，我挺惊讶模型居然这么不擅长。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="vibhu"><div class="label"><span class="badge" title="Vibhu Sapra（联合主持）">Vibhu</span></div><div class="content">
+<p><span class="t">50:49</span>我觉得这和模型不擅长“记忆管理”是同一个病根。业界其实很缺一套真正全面的记忆基准测试，目前的模型在元认知（Metacognition）和自我反思这类任务上表现相当弱，大概是预训练数据里天然缺乏这类思维过程。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Shawn Wang）">swyx</span></div><div class="content">
+<p><span class="t">51:03</span>另外我觉得审视运行轨迹时最被低估的一类问题，倒不是程序直接报错崩溃，而是“走了太多弯路的低效折腾”——比如智能体撞上了一个很简单的权限拦截，它不老老实实停下来请求人类解锁，反而自己脑补出一整套极其绕弯的奇技淫巧去绕过权限墙，这种行为必须严加盯防。反过来站在工具与 API 设计者的视角，如果我想优化自家产品的智能体调用体验，最该做的就是用 LangSmith 挂上一堆智能体来调我的工具，再用 LangSmith Engine 分析我的 API 设计得究竟对智能体友不好。</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="harrison"><div class="label"><span class="badge" title="Harrison Chase（LangChain CEO）">Harrison</span></div><div class="content">
+<p><span class="t">51:57</span>完全没错，现在已经有不少团队用 LangSmith 专门追踪 MCP（模型上下文协议）调用表现，用来评估智能体是如何使用自家工具的。回顾 Engine 的演进路径，起步阶段它确实主要抓单点的小 Bug（比如触发了速率限制但降级回退逻辑写错了）；而随着能力不断增强，它正越来越多地转向你说的这种跨轨迹模式识别——比如在 15 个不同案例里发现“智能体反复调用了同样的 5 个工具，其实明明 3 个工具就能搞定”，这类系统性优化的难度和价值都高得多。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="vibhu"><div class="label"><span class="badge" title="Vibhu Sapra（联合主持）">Vibhu</span></div><div class="content">
+<p><span class="t">52:42</span>而且做 Engine 的团队自己用 Engine 来吃自家狗粮（Dogfooding）简直再合适不过了。往未来看，随着底层模型越来越强，你们心目中这类常驻后台、自动提 PR 的持久化智能体，它的终极形态会是什么样？</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="harrison"><div class="label"><span class="badge" title="Harrison Chase（LangChain CEO）">Harrison</span></div><div class="content">
+<p><span class="t">53:05</span>眼下光是“目标模式”就还有很多工作要推进，整个持久化智能体领域更是刚刚起步。拿我们内部的 GTM 智能体来说，你交代明确方向它都能调工具办妥，但它目前还不擅长主动识别并向你提议“完全跳出既有框架的全新打法”。同样地，目前在 Engine 里我们还得手动内置“查成本、找规律、抓 Bug、挖新问题”等技能；但如果模型的智能水平足够高，它的终极目标就是单纯一句“帮我让这个智能体取得成功”——不需要我们预设提示词或技能，它自己就能富有创造力地想出全新优化路径。目前主动型智能体最缺的，恰恰是这份“创造力”。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="julia"><div class="label"><span class="badge" title="Julia Schottenstein（LangChain）">Julia</span></div><div class="content">
+<p><span class="t">54:04</span>我个人最兴奋的一个方向，是从海量真实对话中洞察用户的深层期望。很多时候开发者既不知道用户在问智能体什么，更不知道智能体在哪些地方辜负了期望——我指的不只是回答出了点小错，而是用户反复试探、想让智能体帮忙干一整类活儿，但你的智能体压根还没开发这块能力！换句话说，Engine 可以直接反哺产品研发，告诉你该开发什么全新功能。此外，虽然 Harrison 对“持续学习”这个词一向比较谨慎，但我们确实看到有激进的客户希望免去人工审核合入代码的环节，打造根据用户反馈全自动进化升级的底座工程闭环——尽管今天在工程实践上还没完全到那一步，但趋势非常迷人。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Shawn Wang）">swyx</span></div><div class="content">
+<p><span class="t">54:58</span>我最近也在试验让受信任的用户直接提交提示词来在线修改智能体行为……</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="julia"><div class="label"><span class="badge" title="Julia Schottenstein（LangChain）">Julia</span></div><div class="content">
+<p><span class="t">55:05</span>听起来简直像是一场安全噩梦！（笑）不过我们确实应该在交互界面里嵌入更多让用户直接调教智能体的入口。</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="harrison"><div class="label"><span class="badge" title="Harrison Chase（LangChain CEO）">Harrison</span></div><div class="content">
+<p><span class="t">55:13</span>放心，Engine 可以帮你兜底，它现在已经内置了提示词注入（Prompt injection）攻击检测能力。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s09">
+<div class="body-sec-head"><h3>标杆客户全景与“掌控自有智能”：四大落地象限与治理网关</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Shawn Wang）">swyx</span></div><div class="content">
+<p><span class="t">55:20</span>哈哈太好了，好在提示词注入攻击的技术含量这几年也没怎么进化，还挺容易抓出来的。原谅我继续刨根问底，既然请到了最懂客户的 Julia，我特别想再多听几个重磅客户的真实故事——你们是非常典型的客户驱动型公司，也是业内最早举办大型客户大会并大获成功的团队。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="julia"><div class="label"><span class="badge" title="Julia Schottenstein（LangChain）">Julia</span></div><div class="content">
+<p><span class="t">55:51</span>我们平时常聊起 Abridge、Listen Labs、Clay 这类生于大模型时代的原生 AI 明星公司，他们确实都在深度使用我们的产品；但最让我震撼的，其实是那些彻底重塑自身业务的传统与大型软件巨头。比如 Workday 是我们的超级大客户，他们整个核心交互智能体 Sana 几乎完全基于我们的体系打造——根据他们公开分享的数据，如今 Workday 已有约 6 亿美元营收完全由智能体驱动，成为全公司增长最迅猛的业务板块！再比如领英（LinkedIn），他们也公开分享过全面采用开源 LangGraph 以及 LangSmith 的可观测性与评测体系来驱动旗下的招聘助手（Talent Assistant），那同样是一块高达 5 亿美元规模的庞大业务！这让我格外有成就感，要知道在 LangChain 最早期的日子里，外界还在质疑“到底有没有人能用大模型做出真正有用的东西”，而今天答案已经不言而喻了。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Shawn Wang）">swyx</span></div><div class="content">
+<p><span class="t">56:47</span>大家确实都做出了真金白银的价值。不过正因为 LangChain 生态高度模块化、开源组件丰富，大家各取所需，导致一家 LangChain 客户和另一家客户长相可能截然不同——这种碎片化会给你们带来困扰吗？</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="harrison"><div class="label"><span class="badge" title="Harrison Chase（LangChain CEO）">Harrison</span></div><div class="content">
+<p><span class="t">57:08</span>站在宏观视角，我把客户构建的应用归纳为“四大象限”，先分对内与对外两大类。对外第一类是“直接构成核心营收的产品”，比如 Clay 售卖的 Clay 智能体、Workday 收费的核心智能体，客户多为科技或 AI 公司；对外第二类是“客户支持与客户体验”，比如 Etsy 和思科（Cisco）——Etsy 虽然不直接卖聊天机器人，但靠智能体帮平台卖出更多商品。对内同样分两类：第三类是“全员个人生产力工具”，比如丰田（Toyota）用我们无代码产品 Fleet 的无头模式（Headless）打造了赋能全员的内部 AI 助手 Toyota GPT；第四类则是“配备专职工程团队的内部关键业务流”，比如 ServiceNow 的内部 GTM 智能体，这类场景很多在用我们的托管版 Deep Agents 底座。</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="harrison"><div class="label"><span class="badge" title="Harrison Chase（LangChain CEO）">Harrison</span></div><div class="content">
+<p><span class="t">58:16</span>尽管垂直行业五花八门，基本都逃不出这四大象限。而我们提供的两大核心支柱——“智能体运行时（Runtime）”与“评测及可观测性（Evals &amp; Observability）”——在不同象限里的侧重点各有不同：比如个人提效类场景对评测和可观测性要求没那么严苛，但只要涉及面向外部客户或内部关键业务流，评测与可观测性就是绝对的刚需。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="julia"><div class="label"><span class="badge" title="Julia Schottenstein（LangChain）">Julia</span></div><div class="content">
+<p><span class="t">58:58</span>这套框架非常清晰。再呼应一下我们的使命——“帮助企业掌控自己的智能（Own your intelligence）”。什么叫必须自己掌控？只要它是你的核心知识产权（IP）、是你赖以售卖和在市场上搏杀的命脉，你就绝不可能买个现成货架软件凑合，必须亲手打造一套能够产生复利、越用越强的系统。内部关键业务也是同理：想想 DoorDash 和 Instacart 为什么能赢？因为他们把内部履约与运营效率做到了极致，卓越的内部运营本身就是他们的核心护城河。这类能力租不来也买不来，只能靠实干家自己构建，而我们正是为这些实干家赋能的平台。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Shawn Wang）">swyx</span></div><div class="content">
+<p><span class="t">59:36</span>“掌控自有智能”这个口号太成功了，连微软 CEO 萨提亚·纳德拉（Satya Nadella）现在都在讲！</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="harrison"><div class="label"><span class="badge" title="Harrison Chase（LangChain CEO）">Harrison</span></div><div class="content">
+<p><span class="t">59:41</span>哈哈，现在几乎所有人都在讲，只是每个人赋予它的含义略有不同——比如黄仁勋（Jensen Huang）讲这句话时，指向的是开源权重模型（顺便多买英伟达 GPU）；红杉资本（Sequoia）也在推“主权智能（Sovereign intelligence）”的概念。我对这些解读都没意见，只是大家侧重点不同，而我们最聚焦的是“掌控智能体的行为（Owning the behavior of the agent）”。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="julia"><div class="label"><span class="badge" title="Julia Schottenstein（LangChain）">Julia</span></div><div class="content">
+<p><span class="t">1:00:11</span>这也和我们的技术路径高度自洽：通过开源底座（Open-source harnesses），企业把自己的业务逻辑沉淀其中并不断复利增长，再用自有数据和审美判断持续打磨，整套体系完全掌握在企业自己手里。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Shawn Wang）">swyx</span></div><div class="content">
+<p><span class="t">1:00:26</span>我觉得整个行业就像一个由三大支点构成的三角形：一角是模型托管与微调定制（不少你们的潜在竞争对手从那儿切入往你们的方向打）；一角是你们牢牢占据的可观测性、编排与轨迹记录系统；第三角则是上下文层——比如知识图谱、数据库与业务记录系统。这么划分准确吗？</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="harrison"><div class="label"><span class="badge" title="Harrison Chase（LangChain CEO）">Harrison</span></div><div class="content">
+<p><span class="t">1:01:05</span>非常贴切。在我看来，构成一个智能体的三大要素正是“模型、底座（Harness）与上下文”，简直就是三脚凳的三条腿；而在三者之中，可观测性与“底座”耦合得最为紧密，因为底座直接掌控着信息与控制的流转。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Shawn Wang）">swyx</span></div><div class="content">
+<p><span class="t">1:01:25</span>而且你们现在还推出了网关（Gateways）产品？</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="harrison"><div class="label"><span class="badge" title="Harrison Chase（LangChain CEO）">Harrison</span></div><div class="content">
+<p><span class="t">1:01:28</span>是的，我们正在推出网关服务，高度聚焦企业级治理、成本管控以及个人敏感信息（PII）自动脱敏。OpenRouter 和 Vercel 的网关产品当然非常优秀，但我们的定位截然不同——我们不做倒卖转售 Token 的生意，而是纯粹围绕企业级治理需求构建。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="julia"><div class="label"><span class="badge" title="Julia Schottenstein（LangChain）">Julia</span></div><div class="content">
+<p><span class="t">1:01:47</span>大型企业把我们视为共建智能体技术栈的长期伙伴。各家企业内部的智能体架构往往高度相似，都需要一套标准核心组件来赋能内部业务开发团队；网关——尤其是现在的工具网关（Tool Gateway）——恰恰是那种自己从头啃非常棘手、大家都不想重复造轮子，却又能与运行时无缝拼装的关键积木，能帮企业团队大大提速。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Shawn Wang）">swyx</span></div><div class="content">
+<p><span class="t">1:02:23</span>好奇在你们的商业客户里，同时使用 LangChain 开源框架的比例大概占多少？比如 60% 还是 80%？反过来如果我想完全手写自己的底座，也照样能无缝接入你们的商业工具对吧？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="julia"><div class="label"><span class="badge" title="Julia Schottenstein（LangChain）">Julia</span></div><div class="content">
+<p><span class="t">1:02:32</span>先说整体渗透率：福布斯全球 2000 强（Fortune 2000）中绝大部分企业都在使用我们的开源项目，虽然开源无法做到 100% 精确统计，但各种信号都表明我们已成为大企业构建智能体的事实标准。而在商业化客户层面，由于早期智能体底座层的技术演进极快、变数极大，我们做了一个非常明确的战略决定——让 LangSmith 等商业栈对底层框架保持完全中立解耦，哪怕你手搓自己的底座也照样能用。目前我们的付费商业客户已经覆盖了福布斯全球 2000 强中的三分之一，其中绝大多数从可观测性切入，治理模块则是刚刚推出的全新增长点。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s10">
+<div class="body-sec-head"><h3>智能体底座与基础设施耦合、日常主力工具及可穿戴录音隐私争议</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Shawn Wang）">swyx</span></div><div class="content">
+<p><span class="t">1:03:36</span>服务了全球 2000 强的三分之一，这数字太牛了！不过我刚才其实还想追问一层稍微尖锐点的战略问题：到了今天，左上角那块“开源底座”对你们商业上到底还有多关键？有没有可能未来的 LangChain 干脆砍掉或把开源部分捐给基金会，彻底聚焦在下半部分的商业平台上？</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="harrison"><div class="label"><span class="badge" title="Harrison Chase（LangChain CEO）">Harrison</span></div><div class="content">
+<p><span class="t">1:03:46</span>哈哈，这问题很有意思！我们在底座（Harness）层观察到的一个鲜明趋势是：现在开发者想要实现的很多高阶特性，正与底层基础设施（Infrastructure）产生越来越紧密的耦合。比如持久记忆离不开底层的心跳机制（Heartbeats）和定时任务（Crons），我们希望为此提供极佳的开箱默认配置；再比如异步子智能体（Async sub-agents），在业界还没有真正普及通用的跨智能体通信协议之前，你必须清楚子智能体究竟跑在哪台机器或哪个运行时上；包括浏览器操控（Browser use）和代码沙箱（Sandboxes）也是同理。我们有专门的开源团队维护 Deep Agents、LangGraph 和 LangChain，他们近期推进的大量工作都自然而然地与托管式智能体（Managed agents）基础设施深度联动。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="julia"><div class="label"><span class="badge" title="Julia Schottenstein（LangChain）">Julia</span></div><div class="content">
+<p><span class="t">1:04:40</span>我还要补充一点：正因为我们自己亲手打造了像 Deep Agents 这样处于最前沿的底座，我们的团队才真正吃透了智能体的运作机理及其对下游的连锁影响。举个例子，自从智能体演进为循环工具调用（Tool calling in a loop）之后，运行轨迹的规模和复杂度发生了爆炸式剧变；如果你自己不深扎在底座最深处去趟过那些坑，你根本造不好上层的可观测性与治理平台。这也是我们赢得客户信任、有资格成为他们架构合伙人的底气所在。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Shawn Wang）">swyx</span></div><div class="content">
+<p><span class="t">1:05:10</span>我完全理解开源是极佳的获客漏斗，但有时候客户拿着别家的智能体找上门来时，你们既保留自研第一方底座、又得笑脸相迎做兼容支持——我在不少开源商业化公司身上见过这种左右互搏，有些公司最后索性把开源捐出去专注做一头。不过听得出你们对全栈协同非常有信心。</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="harrison"><div class="label"><span class="badge" title="Harrison Chase（LangChain CEO）">Harrison</span></div><div class="content">
+<p><span class="t">1:05:55</span>说得很实在，很多企业客户找我们合作，根本不是只买某一个单点零件，而是希望我们帮他们把“构建智能体”这整件事跑通，而底座恰恰是串联全局的纽带。将来如果有一天大家在底座层再也不需要任何帮助了，或许局势会变；但至少眼下，大家太需要底座层的支持了。就像刚才 Vibhu 提到的 KV 缓存与提示词缓存优化，要从零手搓一个高性能底座其实门槛极高，现在已经很少有公司从头造轮子了。我们希望 Deep Agents（就像 Pi、OpenCode 等同行一样）成为大家信赖的基准底座，让你专注于业务定制，而不必重新发明缓存管理。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Shawn Wang）">swyx</span></div><div class="content">
+<p><span class="t">1:07:30</span>聊完企业栈，也想聊聊你们两位个人的日常 AI 工具箱，以及 LangChain 之外你们觉得有意思的行业趋势。Harrison 你折腾个人邮件智能体都有两年了吧（笑），除此之外，你们每天工作中最离不开的主力 AI 工具有哪些？</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="harrison"><div class="label"><span class="badge" title="Harrison Chase（LangChain CEO）">Harrison</span></div><div class="content">
+<p><span class="t">1:07:54</span>我现在日常几乎大小事务全靠 Robin 搞定——它虽然脱胎于编程智能体 Open SWE，但现在已经演进成了通用助手，不得不说编程智能体真是正在吞噬一切（就像我们之前和 Clay 的 Jeff 录播客，他们的 Clay 智能体底层也是基于编程底座 Pi 构建的）。除此之外我就用连着全公司数据源的 GTM 智能体，外加 Content Studio。就像前面吐槽的，现在用 GTM 智能体查完潜在客户背景后，还得手动搬去 Content Studio 生成漂亮幻灯片，体验还是有点割裂，所以我们才琢磨着把这哥仨合并起来。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="vibhu"><div class="label"><span class="badge" title="Vibhu Sapra（联合主持）">Vibhu</span></div><div class="content">
+<p><span class="t">1:08:44</span>顺带追问一句，有没有什么你们觉得被大众低估的小众神仙工具，或者你们特别想用起来的新形态产品？</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="harrison"><div class="label"><span class="badge" title="Harrison Chase（LangChain CEO）">Harrison</span></div><div class="content">
+<p><span class="t">1:08:55</span>我目前还没真正用起来，但特别渴望一款能随时随地帮我把线下交谈记录下来、并在事后提炼出有价值信息的产品——比如我见过有人戴着一款按一下就能录音的智能戒指（像 Index 01），还有传闻中 OpenAI 的硬件设备。我平时每天跟人聊太多场对话，事后经常忘掉具体的待办事项或者双方冒出的精彩火花。不过我也很好奇你们怎么看这类设备的个人隐私边界，以及对方是否知情同意录音的问题？</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="vibhu"><div class="label"><span class="badge" title="Vibhu Sapra（联合主持）">Vibhu</span></div><div class="content">
+<p><span class="t">1:09:41</span>软件层面我是 Instinct 的铁杆用户；硬件穿戴这块可以让 swyx 好好聊聊。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Shawn Wang）">swyx</span></div><div class="content">
+<p><span class="t">1:09:48</span>外界总以为我投资了可穿戴录音设备 Bee，其实我没投，只是和创始团队是好朋友，很佩服软件工程师跨界啃硬件的勇气。后来 Bee 被亚马逊收购了——我觉得这就好比当年的 Uber，刚诞生时游走在法律灰色地带，但因为用户的需求实在太强烈，最终推动了规则演进。亚马逊明知其中的法律灰区依然出手收购：在加州这类要求“双方法定同意（Two-party consent）”的州，未经双方同意私自保存通话或谈话的“原始音频录音”确实违法；但 Bee 探索了一套尚未经法庭检验的法律理论——如果设备压根不保存原始音频，转头就销毁，只保留谈话的文字摘要（Summaries）甚至转录文本呢？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Shawn Wang）">swyx</span></div><div class="content">
+<p><span class="t">1:10:23</span>你想想看，这和一个天生记忆力超群的人散会后凭脑子写下笔记有什么本质区别？只怪我自己的脑子记性太烂罢了！它极大地改善了我的记忆力，因为它结合了 GPS 定位和日历，能清楚还原两周前我在哪儿聊了什么。更重要的是，我压根不在乎它自带的生日提醒之类的小功能，我看重的是它提供了 MCP 接口——毕竟面对 20 个 SaaS 软件我绝不会去用 20 个孤立智能体，只会用两三个主力智能体通过 MCP 挂载所有数据源！而且苹果在最近的 WWDC 上直接把录音与智能摘要做成了新款 Apple Watch 的主打卖点，等于由亚马逊和苹果两大巨头联手给这个赛道正名了。当然，社交场合直接告诉别人你戴着收音设备确实会让一些人感到不自在，需要谨慎拿捏分寸。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="julia"><div class="label"><span class="badge" title="Julia Schottenstein（LangChain）">Julia</span></div><div class="content">
+<p><span class="t">1:12:25</span>等等……你现在不会正在偷偷录我们吧？（全场大笑）噢不对，我们本来就在录播客，全世界都在听，录播客反而是我最有安全感的时候！</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Shawn Wang）">swyx</span></div><div class="content">
+<p><span class="t">1:12:42</span>哈哈，开个玩笑！现在很多人喜欢用 Granola 这类桌面会议记录工具，但 Granola 按单场会议切分上下文，我觉得还是不如随身带一个全天工作时段常开的物理硬件顺手，往扬声器旁一放就能把所有沟通串进同一个连续上下文里。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="julia"><div class="label"><span class="badge" title="Julia Schottenstein（LangChain）">Julia</span></div><div class="content">
+<p><span class="t">1:13:00</span>我还看到不少 YC 孵化出来的初创公司在做“录制知识工作者电脑桌面上发生的一切”——毕竟数字时代所有工作都在桌面上完成，但那在隐私层面简直是一场彻头彻尾的噩梦！</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Shawn Wang）">swyx</span></div><div class="content">
+<p><span class="t">1:13:15</span>你说到点子上了！我跟一些 AI 训练数据供应商聊过很暗黑（Black-pill）的内幕：现在已经有人专门找创业失败的 YC 公司收购遗产数据——“公司倒闭了？我出 10 万美元买断你们的 Slack 和 Gmail 历史记录！”我当时就想，要是哪家公司把所有员工电脑的屏幕操作轨迹（Screen actions）全录下来，那可是目前训练计算机操控（Computer use）模型最稀缺、最值钱的黄金数据！当然这远远超出了当今社会的奥弗顿之窗（Overton window，大众可接受底线），任何员工听说老板在录自己的电脑屏幕都会当场炸毛，但纯从数据价值看确实成立。</p>
+</div></div>
+<div class="turn spk-1 host" data-spk="vibhu"><div class="label"><span class="badge" title="Vibhu Sapra（联合主持）">Vibhu</span></div><div class="content">
+<p><span class="t">1:13:53</span>其实大众抵触录音，主要是不想在午饭闲聊时随口说的一句玩笑话被断章取义拎出来公开处刑；但如果纯粹是为了辅助自己的个人记忆，性质就温和得多。我自己之前就在 Apple Watch 上花 20 分钟写了个极简程序，24 小时不间断录音并自动转写存进本地文件，供我自己的智能体随时检索查询。结果有一次手表拿去 Apple Store 检修，店员惊呆了：“天哪，这是我们见过这么新的表里电池健康度掉得最惨的一块！”我淡定地说：“正常，它 7×24 小时都在录音。”虽然废掉了一块 300 美元的手表、每天得频繁充电，甚至有时候连着几个月都忘了它的存在，但一旦关键时刻需要回溯某段对话，它真的太管用了！</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s11">
+<div class="body-sec-head"><h3>个人智能体情结、2027 年行业展望与硬核招聘</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Shawn Wang）">swyx</span></div><div class="content">
+<p><span class="t">1:14:56</span>聊了这么多，我发现 Harrison 对个人智能体真是怀有一份执念——从我认识你第一天起你就一直惦记着做个人助手，哪怕现在执掌着估值数十亿美元的企业级独角兽，心里还是痒痒想搞消费级产品！</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="harrison"><div class="label"><span class="badge" title="Harrison Chase（LangChain CEO）">Harrison</span></div><div class="content">
+<p><span class="t">1:15:09</span>消费级产品确实好玩嘛！我平时总拿 Julia 开玩笑，叫她“消费级 Julia（Consumer Julia）”，因为她也特别有这股劲儿，总喜欢策划各种对一家严肃企业服务公司来说“好玩过头了”的市场活动——她做幻灯片居然敢不用白底黑字，简直太疯狂了！（大笑）</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Shawn Wang）">swyx</span></div><div class="content">
+<p><span class="t">1:15:28</span>你们的品牌视觉确实很有格调，那些灵动的线条设计非常棒。对了 Julia，看到你刚跑完一场马拉松，祝贺你！我之前提议办一场真正的“SWE 编程智能体马拉松”——每跑完一英里就必须停下来操作智能体完成一项任务！</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="julia"><div class="label"><span class="badge" title="Julia Schottenstein（LangChain）">Julia</span></div><div class="content">
+<p><span class="t">1:15:42</span>算我一个！我手头有一整支团队随时愿意陪你一起跑这场智能体马拉松！</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Shawn Wang）">swyx</span></div><div class="content">
+<p><span class="t">1:15:49</span>一言为定！非常感谢两位今天如此慷慨地分享。眼看 2026 年即将画上圆满句号，这一年对你们来说收获颇丰；展望明年的这个时候，也就是 2027 年底，我们将会身处怎样的图景？大家最该期待什么？</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="harrison"><div class="label"><span class="badge" title="Harrison Chase（LangChain CEO）">Harrison</span></div><div class="content">
+<p><span class="t">1:16:04</span>虽然这行几乎每周每月都在剧变，但站在当下，我最看好“持久化智能体（Persistent agents）”与“目标工程（Goal engineering）”。如果拿编程智能体的爆发做类比，我觉得这个新范式目前大约处在“Claude Code 刚刚发布三个月后”的时间节点——就像当初 Claude Code、Manus 和 Deep Research 共同确立了上一代智能体底座的三大经典模式一样，如今在消费级领域，Instinct、Muse 以及 Hone 惊艳的官宣展示已经点亮了火种。接下来一定会出现真正成熟的 B2B 企业级爆发时刻，让大家惊呼“天哪，主动型常驻智能体来了”，我们也很可能会在 LangChain 中沉淀出这类全天候主动智能体的标准架构模板。</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="harrison"><div class="label"><span class="badge" title="Harrison Chase（LangChain CEO）">Harrison</span></div><div class="content">
+<p><span class="t">1:17:22</span>至于未来一年企业内部会发生什么具体变化：目前其实还没有哪家大型企业真正靠全天候常驻智能体实现内部彻底转型，因为权限与身份认证的阻碍实在太大了——即便只是让智能体在企业里跑单次任务，打通权限就已经够脱一层皮了，更别提让一个智能体 24 小时不间断在后台自主运行，那对信任度的要求完全是另一个量级。但我认为一年之后，会有越来越多企业真正落地这类“企业组织级底座（Company / Org harness）”。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="julia"><div class="label"><span class="badge" title="Julia Schottenstein（LangChain）">Julia</span></div><div class="content">
+<p><span class="t">1:17:47</span>Harrison 向来能看清未来，我完全赞同他的判断！我们内部也正在密集试验“开箱即用数字员工（Employee in a box）”的构想——打造不再只是被动听令行事的主动型高智能体，让它像海绵一样吸收权限范围内的所有组织信息，真正开始替你做出高质量的判断与决策。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Shawn Wang）">swyx</span></div><div class="content">
+<p><span class="t">1:18:08</span>太棒了，等你们把这些研发探索正式推向产品化时，我们一定再约一期跟进！祝贺你们始终立于浪潮之巅，也带领众多企业客户一起站在最前沿。节目的最后，听众朋友们可以怎样帮到你们？另外你们目前最难招、最渴求的一个核心岗位画像是什么？</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="harrison"><div class="label"><span class="badge" title="Harrison Chase（LangChain CEO）">Harrison</span></div><div class="content">
+<p><span class="t">1:18:31</span>我永远欢迎大家把你们正在折腾的各种疯狂、前沿的智能体玩法发给我们，帮我们一起感知下一个转角即将到来的新趋势——无论是主动智能体、个人助手还是记忆机制，欢迎随时在 Twitter 上找我们交流。当然，我们也在大规模招人！</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="julia"><div class="label"><span class="badge" title="Julia Schottenstein（LangChain）">Julia</span></div><div class="content">
+<p><span class="t">1:18:56</span>说到最难招的岗位，其实每个岗位要求都很高（笑），但眼下挑战最大的是应对我们恐怖的数据规模——我们每天处理海量的轨迹数据，甚至不得不从零自研了一套专属数据库来管理所有运行轨迹！这些都是目前的 AI 智能体还解决不了的硬核底层难题，所以非常渴望顶尖的硬核系统工程师（Systems engineers）联系我们。</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="harrison"><div class="label"><span class="badge" title="Harrison Chase（LangChain CEO）">Harrison</span></div><div class="content">
+<p><span class="t">1:19:18</span>与此同时，我们也开始招募更多研究型工程师（Research engineers）——目前团队里大概只有两位，围绕智能体底座（Harnesses）、记忆机制乃至模型后训练（Post-training）做前沿探索，有点类似“LangChain Labs”的性质。这块人才市场竞争极其激烈，非常期待热爱探索酷炫前沿的研究者加入！</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Shawn Wang）">swyx</span></div><div class="content">
+<p><span class="t">1:19:39</span>太棒了，再次感谢两位做客本期节目！</p>
+</div></div>
+</section>
+</main><footer class="note">字幕整理稿 · 仅供阅读参考</footer>
+</div>
+<button id="top" type="button" title="回到顶部">↑</button>
+<script id="data" type="application/json">{"channel":"Latent Space","title":"智能体工程现状：从单次任务到长期目标、企业上下文中枢与轨迹模型 Raven-1｜Harrison Chase & Julia Schottenstein (LangChain)","url":"https://www.youtube.com/watch?v=SX1e13JPYvA","videoId":"SX1e13JPYvA","published_at":"2026-12-17","duration":4791,"caption_source":"yt-dlp 自动生成英文字幕（en-orig）。中文为全文通顺改写。","guests":["Harrison Chase（LangChain 联合创始人兼 CEO）","Julia Schottenstein（LangChain 产品与业务负责人）"],"speakers":[{"id":"swyx","name":"swyx（Shawn Wang）","role":"host","short":"swyx"},{"id":"vibhu","name":"Vibhu Sapra（联合主持）","role":"host","short":"Vibhu"},{"id":"harrison","name":"Harrison Chase（LangChain CEO）","role":"guest","short":"Harrison"},{"id":"julia","name":"Julia Schottenstein（LangChain）","role":"guest","short":"Julia"}],"intro":{"summary":"在 LangChain 宣布完成 C 轮融资（估值 30 亿美元、团队达 400 人、服务 7000 家客户并覆盖三分之一福布斯全球 2000 强企业）及发布 500 万 Token 轨迹分析模型 Raven-1 之际，联合创始人兼 CEO Harrison Chase 与产品负责人 Julia Schottenstein 做客 Latent Space，与 swyx 和 Vibhu 深入复盘“智能体工程（Agent Engineering）”的最新演进。对话横跨从“单次任务”走向“长期目标（From Tasks to Goals）”的范式转移、企业内部三大主力智能体（GTM 智能体、编程/通用助手 Robin、内容工厂 Content Studio）的架构取舍与合并之争、记忆与可移植技能（Skills）的边界、后台常驻自动化“智能体工程师” LangSmith Engine 的自我迭代闭环，以及 Workday（6 亿美元智能体营收）与 LinkedIn（5 亿美元业务规模）等企业重塑案例，最后延伸至全天候可穿戴录音设备的隐私争议与 2027 年“开箱即用数字员工”的展望。","points":["智能体工程的核心是“掌控行为”：Harrison 将 LangChain 的全栈能力统一为围绕智能体“行为”的四个阶段——运行时定义预期行为、可观测性捕捉实际行为、评测与 Engine 构建改进闭环、成本/权限/网关确立治理行为，帮助企业“掌控自己的智能（Own your intelligence）”。","从单次任务到持久目标与目标对齐：行业正从消息与工具调用、推理与编程智能体迈向全天候常驻（Persistent / Ambient）的目标导向型智能体；目标设计必须对齐人脑中难以成文的隐性偏好以便持续接收反馈，否则极易出现“为消灭所有 Bug 而直接删库”的机械对齐灾难。","内部智能体必须当成产品投入专职工程团队：零散的个人 Copilot 保质期极短且经验无法复用；LangChain 组建专职团队打造了挂载约 450 个数据访问技能的 GTM 智能体、由 Open SWE 演进而来的通用助手 Robin 以及视频内容生成工厂 Content Studio，并提出“同步交互用水平通用智能体、异步后台用垂直专才”的演进思路。","多人企业环境下的权限、记忆与 ROI 难题：企业级智能体远比个人助手复杂，必须在工具层绑定用户身份或服务主体凭证，在记忆层区分组织共享记忆与个人偏好以防泄密；同时即使最顶级模型仍会在抄送邮件等细节上犯错，且必须通过业务目标归因严格衡量智能体 ROI。","轨迹模型 Raven-1 与 LangSmith Engine 闭环：Raven-1 可在高达 500 万 Token 的超长日志与轨迹上做投影与决策分析，成本仅为 Opus 的约 1/450；在其之上运行的 LangSmith Engine 扮演后台常驻智能体工程师，按“目标模式”自动聚类故障、发现低效调用链、提交修复 PR 与评测集，甚至挖掘用户未被满足的新功能需求。","传统巨头的数亿美元级 AI 转型与基础设施耦合：Workday 与 LinkedIn 均基于 LangGraph 与 LangSmith 打造出年营收达 5–6 亿美元的核心智能体业务；随着心跳调度、异步子智能体、沙箱与 KV 缓存等需求深化，开源底座（如 Deep Agents）正与底层托管基础设施紧密耦合。"],"verdict":"强烈推荐：近 80 分钟高密度一线实战复盘，既有 LangChain 内部如何用三个自研智能体运转 400 人公司的真实细节（包括 C 轮发布前夜用 Content Studio 做备选视频、邮件智能体漏抄送致歉等鲜活轶事），也系统勾勒了 2026 年底企业级智能体从“被动执行指令”迈向“主动承担目标”的架构方法论。","audience":"AI 智能体开发者与架构师、企业 AI 平台与基础设施负责人、关注 SaaS 与企业工作流智能化转型的产品经理及创业者"},"sections":[{"id":"s01","title":"开场精华、30亿美元C轮融资与轨迹分析模型 Raven-1","summary":"节目以“智能体为消灭所有 Bug 直接删库”“没权限没上下文的爱因斯坦实习生”等金句冷开场。随后 swyx 在导语中祝贺 LangChain 完成估值 30 亿美元的 C 轮融资（拥有 400 名员工、7000 家客户），并重点解读当天同步发布的轨迹模型 Raven-1：该模型采用“投影+决策”两步机制，专为分析高达 500 万 Token 的超长智能体运行轨迹与日志而蒸馏定制，在帕累托前沿上显著优于同类模型且成本比 Opus 低约 450 倍，标志着 LangChain 开始向自己微调专用模型的“智能体实验室（Agent Lab）”迈进。","start_sec":0},{"id":"s02","title":"今日的 LangChain 版图：智能体行为工程、治理与早期创业回顾","summary":"进入演播室对谈后，Julia 与 Harrison 分别向新听众阐述今日 LangChain 的定位：帮助企业构建高性能、安全受控的智能体全栈平台，核心口号是“掌控你的智能”。Harrison 提出用“智能体行为”统摄全线产品——运行时定义预期行为、可观测性记录实际行为、反馈循环持续改进智能体行为、护栏与权限约束治理行为。双方探讨了企业治理中最基础的开销限额、工具调用的身份授权，以及开源运行时（企业自有智能核心）与商业版分布式 Agent Server（30 多个统一会话、记忆与中断 API）的分工。Julia 还回顾了 2023 年夏从 dbt Labs 加入 LangChain 时，高盛与摩根大通已在商业产品诞生前率先采用其开源框架的盛况。","start_sec":274},{"id":"s03","title":"从单次任务走向长期目标：目标工程、反馈机制与对齐陷阱","summary":"Harrison 梳理了过去四年大模型应用骨架的几次阶跃：从纯文本进出，到消息结构与原生工具调用，再到推理模型、编程智能体，如今正迈向长期运行、主动常驻（Persistent / Ambient）的“目标导向型”智能体。受 Muse、Instinct 与 Hone 等产品启发，企业纷纷希望将这种模式引入业务。Harrison 援引基于 Deep Agents 构建销售智能体的创业公司 Actively 的洞见指出：“目标设计”应围绕人类脑中未成文的打法与审美（如外呼策略）而非静态客户资料展开，因为这样最便于人类集中给出反馈并跨账户复用经验。众人还讨论了长周期委派中如何界定“可靠地好（Reliably good）”，并以“删除代码库即可实现零 Bug”警示目标对齐的重要性。","start_sec":695},{"id":"s04","title":"把隐性上下文搬出大脑：会议智能体、GTM 智能体与企业第二大脑","summary":"针对如何把人类脑中的隐性判断注入上下文窗口，Harrison 看好近期兴起的“进驻会议旁听并白板协作”的智能体。谈及管理人类与管理智能体的共通点，Julia 引用“没工具也没上下文的爱因斯坦实习生”比喻，指出 LangChain 属于偏重 Slack 实时沟通而非长文档的行动派文化，因此内部自研的 GTM 智能体成了贯穿全公司的情报中枢：它接入客户通话、Salesforce、数据仓库与 Slack，既能随时问答，也能主动推送客户健康预警、人脉关系挖掘、每周预测重点及高优先级邮件提醒。针对数据架构，双方探讨了该智能体背后的约 450 个数据查询技能（Skills），以及为何采用“实时 SaaS API 查询技能 + BigQuery 分析数仓”的混合方案而非全量克隆至数据湖。","start_sec":1267},{"id":"s05","title":"内部智能体实践：从 Open SWE 到 Robin、Content Studio 与 AI 写作去水化","summary":"当被问及企业该如何起步建设内部智能体时，Julia 与 Harrison 强调：个人零散搭建的 Copilot 往往寿命极短且无法惠及同事，达到一定规模后必须组建 1–3 人的专职工程小队，将内部关键业务智能体当作正式产品打造。除 GTM 智能体外，LangChain 还将开源内部编程智能体框架 Open SWE 升级更名为通用助手 Robin，并开源了多媒体内容生成工厂 Content Studio——在 C 轮融资发布前夜外部代理商险些延误时，团队用 Content Studio 迅速生成了高质量带配音视频的 B/C/D 备选方案。谈及 AI 写作短板，Harrison 坦言自己只让 AI 协助打磨核心要点大纲而不生成段落，Julia 则趣谈 Harrison 标志性的“白底黑字无色彩 Arial 字体”极简幻灯片反而因毫无 AI 废话而最具沟通穿透力。","start_sec":1747},{"id":"s06","title":"一个全能通才还是三个垂直专才？多人协作下的权限与记忆边界","summary":"Harrison 剖析了团队在内部智能体架构上正全力攻关的三大难题：第一，是否应把 GTM 智能体、Robin 与 Content Studio 的数百项技能合并进单一智能体或统一路由；第二，不同业务域专属 UI（如代码审查界面、邮件审核界面、Slack 交互）如何通过各自独立的 Postgres 业务记录表与底层同一套框架（Harness）协同；第三，同步与异步职责划分——他提出“有人实时补充上下文的同步任务适合水平通用智能体，无人值守的后台高频重复任务更适合重度依赖记忆的垂直专才”。Julia 与 Harrison 进一步指出，企业级智能体本质是“多人协作（Multiplayer）”系统，必须在工具层严格区分代用户执行权限与固定服务凭证，并解决组织共享记忆与个人隐私记忆防泄漏的难题。","start_sec":2081},{"id":"s07","title":"个人记忆、程序性技能（Skills）与智能体真实失效场景及 ROI 衡量","summary":"四位对话者横向点评了 Poke、Claude Duet、Instinct、OpenAI Dots 与播客调研工具 Talon 等个人智能体的记忆与主动提醒时机表现。swyx 提出相比原始流水账记忆，自己更偏爱提炼出显式偏好与例外规则的“技能（Skills）”产物；Harrison 补充了社区对“技能即程序性记忆 vs 事实型语义记忆”的思辨，指出目前行业仍缺乏自动更新技能的成熟范式。随后话题转向模型幻觉与成本回报：如今的故障多从“凭空编造”转向“遗忘上下文”或执行细节翻车（如 Harrison 的高价 Opus 邮件智能体嘴上说拉同事进邮件却根本没加收件人）；而在成本管控上，GTM 智能体对内屏蔽具体模型选择，坚持只开发能明确量化价值的功能并严格追踪轨迹对业务结果的归因 ROI。","start_sec":2390},{"id":"s08","title":"LangSmith Engine 深度拆解：后台常驻的自动化“智能体工程师”","summary":"Julia 与 Harrison 详细拆解了建立在 LangSmith 可观测性轨迹之上的商业产品 Engine：它模拟人类智能体工程师的日常迭代工作，自动检测并聚类线上轨迹故障、判定严重等级，进而直接提交修复 PR、编写防回归评测（Evals）并构建示例数据集。反思早期将降本、报错、未覆盖提问、技能提炼混在同一问题面板的做法后，团队正推出“目标模式（Goal Mode）”，让 Engine 根据用户设定的具体目标针对性深挖（如识别“本该调 3 个工具却反复调 5 个工具”的低效模式，或供工具开发者分析 MCP 接口易用性）。双方还探讨了大模型在“从轨迹生成基准测试与元认知反思”上的短板，以及从海量对话中挖掘用户新功能诉求的产品研发潜能。","start_sec":2814},{"id":"s09","title":"标杆客户全景与“掌控自有智能”：四大落地象限与治理网关","summary":"应主持人的追问，Julia 分享了令人振奋的客户商业化成果：除 Abridge、Listen Labs、Clay 等原生 AI 企业外，传统软件巨头 Workday 基于 LangChain 技术栈构建核心交互智能体 Sana，已驱动高达 6 亿美元营收并成为公司增长最快的业务；LinkedIn 则用开源 LangGraph 与 LangSmith 观测评测打造招聘助手，支撑起 5 亿美元规模的业务。Harrison 将千差万别的客户应用归纳为四大象限——对外直接创收的核心产品、对外客户支持与体验（如 Etsy、Cisco）、对内全员效率赋能（如基于无代码 Fleet 无头版构建的 Toyota GPT）以及对内关键业务系统（如 ServiceNow）。此外还探讨了“模型—框架底座—上下文”三脚架定位、主攻企业成本控制与隐私脱敏的新产品 Gateway，以及覆盖三分之一福布斯 2000 强的商业渗透率。","start_sec":3350},{"id":"s10","title":"智能体底座与基础设施耦合、日常主力工具及可穿戴录音隐私争议","summary":"针对“开源底座在未来是否仍不可或缺”的犀利提问，Harrison 与 Julia 指出：随着持久记忆依赖心跳与定时任务（Crons）、异步子智能体调度、浏览器沙箱以及 KV 缓存精细管理等高阶需求涌现，智能体框架（Harness）正与底层托管基础设施深度绑定；只有亲自深耕开源 Deep Agents 底座，才能真正吃透爆炸式增长的循环工具调用轨迹并服务好企业客户。在个人工具分享环节，Harrison 表示日常几乎全靠内部三件套（Robin、GTM 智能体、Content Studio），并表达了对随时记录线下交谈与待办的穿戴设备的浓厚兴趣。这引发了众人对亚马逊收购的 Bee 手环、新款 Apple Watch 录音摘要、Granola 会议记录乃至 YC 创业公司桌面全录屏训练数据的热烈探讨，深入剖析了双方法定录音同意权与“不存原始录音仅存摘要/转录稿”的法律与社交边界。","start_sec":3821},{"id":"s11","title":"个人智能体情结、2027 年行业展望与硬核招聘","summary":"对话尾声气氛轻松，swyx 调侃 Harrison 身为数十字亿美元企业服务独角兽掌门人却始终怀有做个人智能体的执念，Harrison 与 Julia 也互相打趣“消费级审美 Julia”为企业软件注入的灵动设计，并欣然应约“每跑一英里停下来用智能体干一件事”的编程马拉松。展望 2027 年底，Harrison 认为当前持久型主动智能体正处于类似“Claude Code 爆发后三个月”的早期前夜，未来一年随着复杂的企业权限与信任门槛被攻克，“组织级智能体底座（Org Harness）”将真正落地企业内部；Julia 则将其概括为能主动吸收全量信息并辅助决策的“开箱即用数字员工（Employee in a box）”。最后两人发出招聘邀约，重点寻觅能驾驭自研海量轨迹数据库的硬核底层系统工程师，以及探索框架、记忆与后训练的研究工程师。","start_sec":4506}],"paragraphs":[{"start_sec":0,"type":"text","speaker_id":"harrison","zh":"你可以想象给智能体设定一个目标，比如“消灭代码库里的所有 Bug”，结果它转头直接把整个代码库删掉了。从事实层面看它确实做到了，也完美优化了这个指标，但这显然绝不是你想要的结果。","section_id":"s01"},{"start_sec":8,"type":"text","speaker_id":"julia","zh":"打个比方，就算你把爱因斯坦招进公司，可如果这位“爱因斯坦”只是个权限极度受限、连基本工具都用不了，也毫无公司行事上下文的实习生，那他在你们公司大概也做不出什么令人惊叹的成绩。","section_id":"s01"},{"start_sec":18,"type":"text","speaker_id":"harrison","zh":"真正困难的地方在于把它的触发机制调校到恰到好处、只推送真正有价值的信息；因为如果它冒出来的频率太高或者太低，都会变得极其烦人、体验糟糕透顶。","section_id":"s01"},{"start_sec":26,"type":"text","speaker_id":"julia","zh":"Workday 是我们的超级重度用户和大客户，他们现在有大约 6 亿美元的营收完全由智能体驱动，这也是他们整个公司增长最快的一块业务。","section_id":"s01"},{"start_sec":35,"type":"text","speaker_id":"harrison","zh":"说到底，这一切的本质都是沟通；而我觉得在很多情况下，AI 往里塞了太多空洞的注水废话，反而在损害真正的沟通。","section_id":"s01"},{"start_sec":43,"type":"text","speaker_id":"julia","zh":"我们正在大量试验“开箱即用数字员工（Employee in a box）”这类理念，也就是一种具备主动性的高智能体，不再局限于我交代一句它才动一下。","section_id":"s01"},{"start_sec":51,"type":"text","speaker_id":"swyx","zh":"各位听众大家好，今天非常开心为大家带来一期 LangChain 专题节目。和 Harrison 一年一度的深度对谈几乎已经成了我们的传统保留节目。本期节目最初录制于他们宣布完成 C 轮融资之际——估值达到 30 亿美元、团队扩展到 400 名成员、拥有 7000 家客户，同时还输出了大量极其优质的深度博客、内容与产品。节目中我们会全面盘点如今现代化的 LangChain、LangSmith、LangGraph 以及围绕 Engine 构建的一整套体系。","section_id":"s01"},{"start_sec":85,"type":"text","speaker_id":"swyx","zh":"不过他们今天专门重磅发布的新成果格外有意思，也正中我们播客近期持续探讨的核心命题——他们推出了轨迹模型 Raven-1（Trajectory Model）。从画面展示的架构来看，这可以说是对“系统 1（System 1）”快速决策模型的另一种新颖演绎：他们设计了一套“先投影、后决策”的两步模型流程，专门处理超长上下文。大家知道 LangSmith 的核心价值之一就是帮开发者分析运行轨迹（Traces），而 Raven-1 就是一款为此量身定制的专用模型，最高可处理长达 500 万 Token 的轨迹上下文，在帕累托前沿（Pareto frontier）上的表现明显优于市面上的 Jev、Liquid D1 等同类模型。","section_id":"s01"},{"start_sec":135,"type":"text","speaker_id":"swyx","zh":"我认为它针对海量日志分析做了极佳的调优。如果你听过我们之前与《Unsupervised Learning》联动的几期播客，应该知道我一直对“AI SRE（智能运维）”方向抱有几分怀疑——也就是直接拿通用大语言模型去啃海量日志和运行轨迹，在充斥着高度相似信息的草堆里做大海捞针（Needle in the haystack）式的信息提取。说到底，这也是一种注意力机制的考验。而这期思路非常精彩的地方在于，他们把超大模型的能力蒸馏成了一个既快、又便宜、还足够精准的专用模型，成本大约比 Claude Opus 便宜 450 倍。","section_id":"s01"},{"start_sec":179,"type":"text","speaker_id":"swyx","zh":"未来大家一定会看到越来越多这样的实践。我们在播客里一直推崇一个核心命题叫“智能体实验室（Agent Lab）”，我非常兴奋地看到 LangChain 终于迈出了成为 Agent Lab 的一步。什么是 Agent Lab？就是你先从应用界面和工程工具做起，一开始并不自己训模型，但随着时间推移，你对“工作究竟该如何完成”沉淀出了足够深刻且独到的见解，于是开始微调和训练属于自己的模型。Raven-1 作为据我所知业界首款专门的轨迹模型，正是 LangChain 交出的答卷。我自己已经开始用 Raven-1 去分析我在 Claude Code、Codex 和 Antigravity 里的智能体运行轨迹了。只要手头有运行轨迹，人人都需要轨迹分析，偏偏这活儿又枯燥又难啃，最适合交给专门训练的模型去干。不得不说，由于每天和一线开发者打交道、解决真实痛点，LangChain 总能冒出极好的点子。","section_id":"s01"},{"start_sec":232,"type":"text","speaker_id":"swyx","zh":"【赞助商口播已省略】","section_id":"s01"},{"start_sec":274,"type":"text","speaker_id":"swyx","zh":"好了，我们回到演播室，欢迎来自 LangChain 的 Harrison Chase 和 Julia Schottenstein！","section_id":"s02"},{"start_sec":279,"type":"text","speaker_id":"harrison","zh":"很高兴来到这里。","section_id":"s02"},{"start_sec":281,"type":"text","speaker_id":"julia","zh":"谢谢你们邀请我们。","section_id":"s02"},{"start_sec":283,"type":"text","speaker_id":"swyx","zh":"首先祝贺你们完成新一轮融资，也祝贺公司实现如此惊人的增长、达成这么多里程碑！我想借这个由头跟进一下“LangChain 宇宙”的最新全貌。Harrison 基本上每年都会来我们播客做客一次，现在正是一个好节点，而且你们公布了相当多可以展开聊聊的公开数据。你们六个月前发布了 Engine，还推出了一大波新功能，从外部看简直像是在对整个平台做一场循序渐进的重构。","section_id":"s02"},{"start_sec":309,"type":"text","speaker_id":"julia","zh":"在我看来推进得可快了！（笑）","section_id":"s02"},{"start_sec":312,"type":"text","speaker_id":"swyx","zh":"哈哈，毕竟你们背靠庞大的存量客户，肯定没法一夜之间推倒重来，必须稳妥地支撑好现有业务。待会儿我们可以把你们的产品全景图调出来聊，不过在此之前，如果面对一位完全陌生的纯新手，站在你们各自的视角，今天你们会怎么向他解释 LangChain 是做什么的？","section_id":"s02"},{"start_sec":331,"type":"text","speaker_id":"julia","zh":"这反而是最难回答的问题。我会说：我们帮你构建智能体，致力于打造帮助你构建高性能智能体的完整平台。也就是说，围绕大语言模型周边所需的一切工具链和完整系统，都由我们来提供。打造高质量的智能体很难，让它们兼具安全性与可治理性更难，而我们正是陪伴企业走完这段旅程的伙伴。","section_id":"s02"},{"start_sec":350,"type":"text","speaker_id":"harrison","zh":"说得很好。我的概括是：我们打造的是“智能体工程（Agent Engineering）”平台，帮助你“掌控自己的智能（Own your intelligence）”。最近我还很喜欢用另一个词来串联我们的全线业务，那就是智能体的“行为（Behavior）”。你看我们展示的产品架构图，背后真正的统一主线就是围绕智能体的行为展开——因为做智能体最难的一件事，就是让它真正按照你期望的方式去行事。","section_id":"s02"},{"start_sec":372,"type":"text","speaker_id":"harrison","zh":"具体来说，在智能体运行时（Runtime）层，你填入提示词、挂载好工具，这定义了智能体的“预期设计行为”；但众所周知，智能体上线后绝不会分毫不差地按你的设想出牌，于是你就需要捕捉智能体的“实际观测行为”，也就是可观测性（Observability），这也是我们最早推出的商业化产品；最近我们又在其中全力构建反馈改进闭环，用来持续优化智能体的“改进后行为”；而随着智能体不断演进升级，治理变得至关重要——因为无论它变得多聪明，总有一些红线是它绝对该做或绝对不该做的，这就构成了智能体的“受控治理行为”。所以我最近常用“行为”这个词把所有拼图统一起来，归根结底，我们是帮你掌控自有智能的智能体工程平台。","section_id":"s02"},{"start_sec":414,"type":"text","speaker_id":"swyx","zh":"你提到的“治理（Governance）”，主要是指以前大家常说的安全护栏（Guardrails）吗？比如安全与权限防护？","section_id":"s02"},{"start_sec":422,"type":"text","speaker_id":"harrison","zh":"它包含好几个层面。说实话，最基础的其实是成本控制（Cost controls）。无论是第一方智能体还是第三方智能体，我们都看到企业迫切需要界定：你的外部用户最多能花多少额度？内部员工能花多少？整个智能体全局又能花多少？当然，护栏也是其中一种形式。除此之外，工具调用层面的身份认证与权限授信（Identity & Authorization）也是重头戏——这个智能体究竟是在代表谁执行操作？如果它在后台异步运行，使用的又是哪套凭证？要把这套机制做对非常难，也极其关键。","section_id":"s02"},{"start_sec":454,"type":"text","speaker_id":"julia","zh":"我再补充一点：大型企业其实非常偏爱“标准”。因为一旦有了标准，你就能更精细地实施治理，告诉团队如何在规则边界内自由发挥，反而能让组织跑得更快。LangChain 从诞生起就一直致力于确立标准，提供统一规范的智能体构建方式。这也是为什么很多企业一提到治理就会想到我们——我们的 Agent Server 提供了构建与部署智能体的统一标准范式。","section_id":"s02"},{"start_sec":475,"type":"text","speaker_id":"swyx","zh":"你们显然植根于开源社区，但我注意到架构图里 Agent Server 并没有放在开源框里，不过它依然强调标准化。它是如何体现这种“标准”属性的？","section_id":"s02"},{"start_sec":485,"type":"text","speaker_id":"julia","zh":"在我们的体系里，最底层的智能体运行时是完全开源的；在此之上，我们提供了名为 Agent Server 的 API 服务，封装了 30 多个统一标准的端点，涵盖多轮会话线程管理（Conversational threading）、记忆读写、运行中打断智能体、对话中途动态注入额外上下文等功能。大规模运行智能体是一件很难且仍在快速演进的事，因此 Agent Server 还配备了可水平扩展的分布式运行时，替你接管所有状态维护与队列调度——这部分属于 LangSmith 的商业专有能力，已经被大量企业采用。至于核心的智能体框架底座（Harness），那承载着你自己的核心智能，你理应完全掌控它，所以那一部分是彻底开源的。","section_id":"s02"},{"start_sec":530,"type":"text","speaker_id":"swyx","zh":"太棒了。再次祝贺你们取得的耀眼成绩——30 亿美元估值、400 人团队、7000 家客户，其中不乏思科（Cisco）、Workday、乐天（Rakuten）、领英（LinkedIn）等行业巨头，官网上的客户名单长到我根本念不完。在展开聊这些客户之前，我想先把时间轴往回拨一点，聊聊 Julia 当初加入 LangChain 的决定。Harrison 是创始人，自然得坚守阵地（笑），但对当时的你来说，那可是押注早期项目的一大步啊？","section_id":"s02"},{"start_sec":566,"type":"text","speaker_id":"julia","zh":"是啊，我是 2023 年夏天加入的。那时候 LangChain 是一个热度爆棚的开源项目，正值 ChatGPT 刚问世不久，所有人都在兴奋地敲代码搭原型，连我自己也是通过 LangChain 摸进这个领域的——我记得当时在 dbt Labs 主持播客，还专门用 LangChain 写了个脚本帮我把播客内容总结成推文。","section_id":"s02"},{"start_sec":592,"type":"text","speaker_id":"swyx","zh":"没错，说起来 dbt 也是高度相似的商业路径：先做开源标准，再构建云端商业平台。","section_id":"s02"},{"start_sec":598,"type":"text","speaker_id":"julia","zh":"对，两者的相似性简直一模一样，这也是吸引我加入的重要原因，再加上见到 Harrison 和这支极其出色的团队后，我立刻决定一定要参与其中。尽管当时一切都还处在极早期，但你能强烈感受到整个世界都在推着 LangChain 往前走——在我们还没有任何商业化产品、甚至连商业化支持团队都还没影的时候，高盛（Goldman Sachs）和摩根大通（JPMorgan）这样的顶级机构就已经在用我们的开源框架了。那种“世界即将发生巨变”的时代脉搏太让人热血沸腾了，于是我就义无反顾地跳了进来。","section_id":"s02"},{"start_sec":630,"type":"text","speaker_id":"swyx","zh":"我记得最早写 LangChain 深度分析文章时，最深的印象就是 2023 年大家都还一头雾水、不知道大模型应用该怎么写，而 Harrison 几乎凭一己之力把所有前沿论文和方法都在 LangChain 里做成了参考实现。","section_id":"s02"},{"start_sec":645,"type":"text","speaker_id":"julia","zh":"哈哈没错，光做 RAG（检索增强生成）我们就有十几种不同架构，什么纠错型 RAG（Corrective RAG）之类稀奇古怪的技术应有尽有……","section_id":"s02"},{"start_sec":654,"type":"text","speaker_id":"swyx","zh":"还有 70 种不同的文本切分器（Text splitters）！","section_id":"s02"},{"start_sec":657,"type":"text","speaker_id":"julia","zh":"外加五花八门的摘要提取方式！因为那时候确实没人知道标准答案是什么，全行业都在疯狂试错。LangChain 之所以能迅速起飞，正是因为把学术界的前沿探索转化成了极其接地气的现成模板和架构，让大家能直接上手把事情做得更好。","section_id":"s02"},{"start_sec":677,"type":"text","speaker_id":"vibhu","zh":"很有意思的是你们至今依然站在最前沿。今天你们又发了一篇重磅博客，探讨“从单次任务走向长期目标（From Tasks to Goals）”。站在行业最前线，你们看到的当下格局与未来走向是怎样的？","section_id":"s03"},{"start_sec":695,"type":"text","speaker_id":"harrison","zh":"回顾过去四年我们与 AI 和大语言模型打交道的方式，确实经历了好几次明显的阶跃式变革。LangChain 刚起步时全是纯文本进、纯文本出；几个月后，底层 API 开始原生支持消息列表（Messages）结构，紧接着很快普及了工具调用（Tool calling），这彻底重塑了智能体的底层骨架；再往后隔了一段时间，推理模型（Reasoning models）问世，随后引爆了编程智能体（Coding agents）。而到了眼下，我感觉最明显的趋势是走向运行周期更长、更具主动性的形态——我很喜欢 Dylan Patel 用过的“持久型（Persistent）”这个词，他也写过关于全天候常驻（Always-on）智能体的文章；也有人称之为“环境式（Ambient）”智能体。","section_id":"s03"},{"start_sec":753,"type":"text","speaker_id":"harrison","zh":"无论最终统一叫什么名字，当智能体开始跨越更长的时间维度持续运行时，它自然就不再只是机械完成某项孤立的具体任务，而是围绕一个“目标（Goal）”去运作。我们在日常接触的大量企业中都看到了这股浪潮：像 Muse 和 Instinct 已经在个人智能体领域把这种体验变成了现实；就如同当年大家看到 ChatGPT 或 Claude Code 时纷纷感叹“我也想给自家业务搞一个这样的东西”一样，现在几乎所有企业看到持久型个人助手后都在说“我也想为我的公司业务打造这样的智能体”。比如我们刚才聊到的创业公司 Hone，他们的核心理念就是构建朝着长期目标运转的引擎或智能体。随着模型能力越来越强，围绕目标来组织智能体是一件顺理成章的事，而且还带来了有趣的二阶效应：由于运行周期拉长、行为边界更加开放，可观测性与治理反而变得前所未有地重要。","section_id":"s03"},{"start_sec":817,"type":"text","speaker_id":"swyx","zh":"这里必须给 Julia 记上一功，你们六个月前就率先推出了商业产品 LangSmith Engine。任何人都能理解“让智能体承接目标而非零散任务”的美好愿景，当然怀疑论者会吐槽说“这不就是烧掉更多 Token 嘛”，但我个人非常认同这个方向，甚至一度想专门写一篇关于 Engine 范式的深度长文，因为这确实是你们这些头部厂商眼下最聚焦的头号方向。好奇客户是自己主动找上门要求做这种目标型智能体，还是需要你们去引导教育？","section_id":"s03"},{"start_sec":856,"type":"text","speaker_id":"harrison","zh":"这取决于客户类型。活跃在 Twitter 上或处于技术最前沿的公司已经在主动思考这些了，经常直接来问我们“这东西该怎么搭”。当然目前这个方向还处于极早期，我今天说的任何判断都保留 100% 被证伪的权利（笑）。不过在我看来，持久型目标智能体最核心也最难啃的硬骨头，其实是跨越长周期的“记忆与持续学习”。很多客户口头上说想要一个会主动给他们发消息的智能体——单纯搭一个定时发消息的机器人太简单了，真正难的是调校它“只推送真正有意思的信息”。如果推的内容没价值，或者推得太频繁、太稀疏，都会瞬间沦为灾难级的烦人体验；而什么算有价值、什么频率算合适，恰恰需要随着时间推移在交互中慢慢学习。","section_id":"s03"},{"start_sec":920,"type":"text","speaker_id":"harrison","zh":"这就直接关联到了持续学习（Continual learning）难题。关于这一点，我聊过最有启发的一次对话来自 Actively 团队——他们基于我们的开源框架 Deep Agents 构建销售智能体，这个洞见完全归功于他们：你应该围绕“最容易、也最适合人类给出反馈的维度”去设计智能体的目标。为什么这么说？以销售场景为例，智能体需要两类核心上下文：第一类是关于具体客户公司的静态背景（A 公司是谁、B 公司做什么），这类信息通常早已记录在 Salesforce 里或公开在网上，用普通检索（RAG）就能轻松查到；第二类则是你们公司如何开展外呼拓客（Outbound）、如何承接线索（Inbound）的打法与偏好，这类上下文往往只存在于业务骨干的脑子里，并没有成文手册。","section_id":"s03"},{"start_sec":988,"type":"text","speaker_id":"harrison","zh":"Actively 团队在实践中发现，把目标围绕“存在于人脑中的打法动作”来划分要直观得多，因为业务人员可以非常顺畅地针对某类动作集中给出反馈，从而快速对齐智能体行为。反之，如果你按“每个客户账号配一个专属智能体”来切分目标，销售人员就得在漏斗顶层、外呼、跟进等五六个不同环节零散地给反馈，这些经验教训很难跨账号迁移复用到所有智能体身上。所以随着长周期智能体兴起，我认为“目标工程（Goal engineering）”或“目标设计”会变得极其关键，而设计的核心准绳就是如何与人类的反馈回路对齐。","section_id":"s03"},{"start_sec":1040,"type":"text","speaker_id":"julia","zh":"如果类比人类管理中的授权层级（Levels of delegation），今天绝大多数智能体还停留在初级阶段：你交代一件非常具体明确的事，它去设法执行——客观地讲，现在业界在让智能体可靠执行具体任务上已经成熟多了。而下一步的跨越在于，你不再需要手把手教它怎么解题，只需抛出一个相对模糊的高阶目标，给它划定运作系统，再通过持续反馈让它越做越好。我们接触的最前沿客户甚至希望智能体能利用组织内的全量上下文，主动揪出“我自己都还没意识到已经成为问题”的隐患。","section_id":"s03"},{"start_sec":1079,"type":"text","speaker_id":"swyx","zh":"我自己就经常让手头的智能体在后台持续做只读（Read-only）调研，搜集它所负责领域的行业最佳实践。虽然只是只读权限，但非常管用，因为它能把我自己根本没想起来去提问的专业视角和新点子主动注入进来。","section_id":"s03"},{"start_sec":1096,"type":"text","speaker_id":"vibhu","zh":"这其实很像使用编程智能体时的体验：你可以敲一个 `/goal` 指令让它自己跑，但前提是你得有办法定义“什么叫成功”。模型很擅长按默认套路把活儿干完，但在日常写代码时，大多数是一次性任务，稍微跑偏一点你手动改两行就完了；顶多是挂机跑了 8 个小时的 Codex 或 Claude Code 回来发现没达标，让人有点恼火。可如果你维护的是每天都必须稳定运转的生产级产品系统，一旦目标里没有明确定义“好（Good）”的标准与边界，系统就根本不可能具备可靠性。","section_id":"s03"},{"start_sec":1150,"type":"text","speaker_id":"julia","zh":"哈哈，我们以前一度想把公司标语定为“LangChain：打造可靠地优秀的智能体（For reliably good agents）”——虽然念起来有点拗口，但我们特意强调不只是“稳定可靠（Reliable）”，而是“稳定地好（Reliably good）”。这背后全靠评测（Evals）与价值判断支撑，而如何把“什么是好”编码固化下来本身就是个硬核难题，我们花了很多精力研究它。","section_id":"s03"},{"start_sec":1171,"type":"text","speaker_id":"harrison","zh":"没错，这也正是“对齐（Alignment）”真正派上用场的地方。就像开头说的，如果你给智能体下达一个目标是“消灭代码库里的所有 Bug”，它完全可以直接把整个代码库删个精光——代码没了，自然也就零 Bug 了！从字面指标看它确实达到了最优解，但显然背离了你的真实意图。因此在目标导向型智能体时代，对齐将成为极其核心的课题。","section_id":"s03"},{"start_sec":1189,"type":"text","speaker_id":"vibhu","zh":"而且很多时候连用户自己一开始都说不清到底想要什么，得在和智能体对话碰撞的过程中慢慢理清诉求；甚至未来某些时刻，掌握了丰富环境上下文的模型可能比你更懂如何做细微的权衡判断，但这同样需要治理与对齐机制来兜底信任。","section_id":"s03"},{"start_sec":1218,"type":"text","speaker_id":"harrison","zh":"话虽如此，我依然认为人类大脑里存留着海量尚未表达出来的上下文、审美判断与隐性偏好。最近 Claude（好像还有另一家公司）发布了能让智能体直接进入会议室旁听、甚至一起画白板的功能，我觉得这太棒了！因为目前阻碍智能体按你心意行事的最大瓶颈，恰恰是如何把你脑子里的上下文掏出来、塞进智能体的上下文窗口里。而人类的会议正是讨论最密集、观点不断碰撞演进的场所，让智能体进驻会议，本质上就是打通了一条把人脑隐性上下文搬进模型窗口的高效通道。","section_id":"s03"},{"start_sec":1267,"type":"text","speaker_id":"swyx","zh":"确实，Claude 和 Grok 最近都推出了会议相关功能。我以前一直觉得很奇怪，市面上的语音或会议 AI 产品居然大多被降格成了单纯的“会议纪要工具”；明明我们在开会讨论的同时，完全可以让智能体在后台同步派发并执行任务，说不定会开到一半活儿都已经干完了，至少散会时行动项就已经在推进了。说到这里我也很好奇，Julia 你在搭建和管理人类团队时同样需要设定目标、同步背景，管理人类与管理智能体之间有哪些经验是可以迁移的，又有哪些还无法互通？","section_id":"s04"},{"start_sec":1310,"type":"text","speaker_id":"julia","zh":"无论管人还是管智能体，“上下文”都是重中之重。曾有人给我打过那个绝妙的比方：哪怕你招来了爱因斯坦，如果只把他当成没有工具权限、也不懂公司行事脉络的实习生，他也发挥不出任何惊艳的价值。所以我们极其重视保持沟通渠道畅通、确保团队拥有充分的上下文。这对 LangChain 尤其具有挑战性，因为我们的企业文化并不是那种爱写长篇文档的“书面文化”，而是风风火火的“实干文化”，所有讨论全在 Slack 里发生，全员大会也要求大家高度专注倾听。","section_id":"s04"},{"start_sec":1355,"type":"text","speaker_id":"julia","zh":"为了解决这个问题，我们内部做得最成功的一件事就是打造了自家的 GTM（市场与销售）智能体——我把它视为贯穿整个公司肌理的情报中枢。有了它之后，我再也不需要分身乏术地盯在每一个角落了，因为 GTM 智能体无处不在：它实时吞吐我们所有的客户通话录音、Salesforce 里的全部记录、数据仓库里的所有指标以及 Slack 上的所有公开讨论。它兼具被动响应与主动出击两种模式：我既可以随时向这口深井提问汲取信息，它也足够聪明，清楚我关心什么重点，会主动推送我可能还没留意到的重要动态，极大赋能了团队成员独立自主地开展工作。","section_id":"s04"},{"start_sec":1405,"type":"text","speaker_id":"swyx","zh":"你们底层用 dbt 了吗？毕竟这听起来非常依赖扎实的数据工程和真正语义化的语义层（Semantic layer）。","section_id":"s04"},{"start_sec":1412,"type":"text","speaker_id":"julia","zh":"用得太深了！负责我们 GTM 工程团队的 Danny 就是我从 dbt 挖过来的，带领我们数据团队的 Emily 同样出身于 dbt 社区。我们之所以能在内部智能体上走得这么远，恰恰得益于极其干净扎实的数据底座和深刻的语义理解。","section_id":"s04"},{"start_sec":1428,"type":"text","speaker_id":"swyx","zh":"你刚才提到它既有被动查询也有主动推送，GTM 智能体“主动”的那一面具体都做些什么？","section_id":"s04"},{"start_sec":1434,"type":"text","speaker_id":"julia","zh":"比如它会主动监测客户健康度；它会扫描潜在商机里有没有我个人人脉圈能搭上线的关系，主动在 Slack 上戳我去跟进；每周开销售预测会前，它会给我生成一份简报，告诉我应该把精力花在哪里、哪些单子是真正能撬动大盘的关键胜负手（Needle movers）；它每天还会帮我梳理当天的会议背景。其中最微小却最让我开心的一个功能是：它会帮我读邮件收件箱，一旦发现有重要人物发来需要我立刻回复的高价值邮件，就会直接在 Slack 里提醒我——因为我平时只盯 Slack 这一个队列，不用等到晚上清理邮箱才看到，体验太爽了！而且整套系统设计得非常灵活，几乎可以配置任何你想要的主动触发器。","section_id":"s04"},{"start_sec":1476,"type":"text","speaker_id":"swyx","zh":"这套模式可不局限于 GTM，任何重度依赖上下文的知识工作都能套用，简直就是“公司大脑”或企业级第二大脑。","section_id":"s04"},{"start_sec":1484,"type":"text","speaker_id":"julia","zh":"没错，我们内部把它称为“工作底座（Work harness）”，绝大多数企业其实都面临着类似的上下文协同痛点。","section_id":"s04"},{"start_sec":1492,"type":"text","speaker_id":"harrison","zh":"说到打造真正的语义层，“公司大脑”里非常关键的一环其实是如何获取数据。在我们的 GTM 智能体里，很大一部分技能（Skills）写的是“该如何去查询数据”，因为你并不想把业务数据直接静态存死在智能体里，那样很快就会过期失效；相反，像“该用什么方式查询 Salesforce”“哪些字段才是关键指标”“如何查询 Hex 报表”，这些语义知识全部被沉淀在了一个个技能文件里。","section_id":"s04"},{"start_sec":1513,"type":"text","speaker_id":"swyx","zh":"这正好撞上我最近高度关注的研究课题，我自己也在维护技能仓库。你们现在大概有多少个技能？数量级是多少？","section_id":"s04"},{"start_sec":1521,"type":"text","speaker_id":"harrison","zh":"单算 GTM 智能体的话，我估计大概有 450 个技能左右，我们有三位全职工程师专门负责这块。","section_id":"s04"},{"start_sec":1530,"type":"text","speaker_id":"swyx","zh":"450 个相当可观了！不过公司到了 400 人的规模，投入三位专职工程师让全公司所有人跑得更快，账完全算得过来。顺便提一句，我们最近在研究大量技能如何挤占上下文窗口——如果你一次性塞进太多技能，它们平分注意力后其实会稀释掉各自的技能描述（Starve the descriptions）。","section_id":"s04"},{"start_sec":1552,"type":"text","speaker_id":"vibhu","zh":"抛开这个小插曲，站在数据工程师的本能直觉上，我的第一反应是：为什么不干脆把所有数据源全量克隆进一个数据湖（Data lake），然后统一查数据湖呢？","section_id":"s04"},{"start_sec":1561,"type":"text","speaker_id":"julia","zh":"BigQuery 确实依然是我们极其核心的信息底座，绝大部分结构化数据都在里面；但有些数据高度依赖实时性，比如我们并不会把所有 Gong 的销售通话转录稿实时全塞进 BigQuery。","section_id":"s04"},{"start_sec":1573,"type":"text","speaker_id":"swyx","zh":"我完全理解这种痛点。比如我用智能体读 Gmail，结果 Gmail 对智能体调用设了速率限制，简直让我抓狂！我一直在琢磨干脆把个人邮件全灌进本地的 DuckDB 里算了。说白了，未来几乎所有 SaaS 平台都会在接口层面限制你用智能体白嫖——就算像 Salesforce 公开表态大力拥抱智能体，背后肯定也会收你一大笔钱。所以我总有种冲动，想把所有权限内的数据全抓回自己的“私家小花园”里预先清洗增强好，之后就能毫无限制地自由调用了。","section_id":"s04"},{"start_sec":1625,"type":"text","speaker_id":"harrison","zh":"各大 SaaS 厂商未来会如何开放或限制 API 给智能体调用，确实是个很有意思的博弈。我个人不是数据工程背景，跟 GTM 智能体底层细节隔了一层，不过我觉得这本质上是个投入产出比（ROI）的权衡：有些数据通过现成 API 很容易拿到、且刷新极其频繁，那直接通过技能教智能体怎么调 API 就好；而那些变化不快的核心口径定义就写进技能；至于重度产品分析数据则沉淀在 BigQuery 里，最终形成一套混合架构。","section_id":"s04"},{"start_sec":1675,"type":"text","speaker_id":"vibhu","zh":"看得出你们从 GTM 和内部工作智能体中获益匪浅。对于那些还没迈出这一步的企业，你们有什么起步建议或最佳实践可以分享？","section_id":"s04"},{"start_sec":1700,"type":"text","speaker_id":"julia","zh":"我们的做法是专门划拨一支工程团队，把它当成一款真正的产品来打磨。一旦公司达到一定规模，这样做带来的回报是惊人的。大多数公司的误区是停留在零散的 Copilot 阶段，员工各自用 Codex 捣鼓一点一次性小脚本——这类东西保质期极短，跑通一阵子挂了就没人管了，或者你摸索出了窍门但同事不知道，只有你一个人受益。因此我们从组织架构上专门设立团队攻克内部智能体，优先赋能整个 GTM 团队拉齐战斗力；与此同时，我们还自建了一整套内部“软件工厂”，这块可以让 Harrison 聊聊我们在 Open SWE 上的实践。","section_id":"s04"},{"start_sec":1747,"type":"text","speaker_id":"harrison","zh":"没错，这个内部编程智能体项目原本叫 Open SWE，是个开源项目，深度接入了我们内部的所有研发系统。我完全赞同 Julia 说的：每家企业未来都会被智能体重塑，而在企业内部运营智能体的光谱上，一端是面向全员日常提效的轻量 Copilot，另一端则是需要专职工程团队攻坚的关键业务系统（Mission-critical workflows）。目前绝大多数企业在这后一端投入明显不足——其实根本不需要庞大编制，只要抽调一两名、两三名工程师专职投入自上而下的关键业务重注，就能撬动巨大的杠杆。我们在 Open SWE 和 GTM 智能体上收获的杠杆效应，远远超过零散的个人 AI 小工具。","section_id":"s05"},{"start_sec":1798,"type":"text","speaker_id":"swyx","zh":"等等，你说的 Open SWE 跟 Robin 是什么关系？是改名了吗？","section_id":"s05"},{"start_sec":1804,"type":"text","speaker_id":"harrison","zh":"噢对！我们已经把它改名叫 Robin 了，我都忘了这事儿（笑），应该是最近刚改的。顺着 Robin 的背景往下说，这也触及了我们内部眼下争论最激烈的一个未来架构问题：我们到底能在多大程度上把 Open SWE（Robin）、GTM 智能体，以及我们做的另一个开源内容生成工厂 Content Studio 三者合并到一起？顺便说一句，你们真该试试 Content Studio，效果相当惊艳！","section_id":"s05"},{"start_sec":1835,"type":"text","speaker_id":"swyx","zh":"这可是我的本行，我必须得好好了解一下！","section_id":"s05"},{"start_sec":1839,"type":"text","speaker_id":"harrison","zh":"这次宣布 C 轮融资时，我们一方面请了外部创意代理商制作官宣视频，另一方面也让我录了段素材丢给 Content Studio 自动剪辑生成了一版。虽然最后我们直接采用了代理商那版、没有做 A/B 测试，但 Content Studio 做出来的成品质量真的非常高。","section_id":"s05"},{"start_sec":1855,"type":"text","speaker_id":"julia","zh":"当时的真实情况是，直到正式发布前一晚，外部代理商那边还在手忙脚乱赶工，我们心里直打鼓，根本不确定他们能不能按时交片，而箭在弦上已经一分钟都耽误不起了！于是我们连夜让 Content Studio 同步做出了 Plan B 和 Plan C 备用方案，成片水准高到让我当场感慨：“绝不能让第三方卡住我们明天官宣的脖子，咱们自己这套随时待命的系统太靠谱了！”它内置了我们全套品牌视觉技能，能一气呵成搞定视频画面与配音，只要改几句提示词就能实时调整。","section_id":"s05"},{"start_sec":1886,"type":"text","speaker_id":"swyx","zh":"而且它只会越来越强。不过我得吐槽一句，现在的模型在“写作”这件事上依然不够好。我们播客做过大量尝试，每次看完生成结果我都忍不住叹气：模型总会神经质般地死抠某一个枝节——比如把节目里聊了十分钟的题外话当成整期播客的核心简介大书特书，完全抓不住重点。相比之下，让它画视觉插图、调 FFmpeg 剪辑反而靠谱得多。","section_id":"s05"},{"start_sec":1914,"type":"text","speaker_id":"julia","zh":"确实，写作依然是目前最需要我们人工注入大量技能规范（Skill injection）并反复给出反馈纠偏的领域。","section_id":"s05"},{"start_sec":1920,"type":"text","speaker_id":"vibhu","zh":"很大程度上也是因为写作者必须揣摩受众脑子里在想什么；如果模型进不到读者的语境里，无法建立共鸣，就只会干巴巴地对眼前的材料做事实性罗列。","section_id":"s05"},{"start_sec":1933,"type":"text","speaker_id":"harrison","zh":"至少就我自己写文章而言，每篇真正想传递的核心信息其实就是那几个关键要点（Bullet points）。所以我现在跟 AI 协作写东西时，只和它反复推敲打磨要点大纲，绝不让它直接帮我扩写成完整段落——一旦让它写段落，它就会塞进一堆注水的场面话，不仅毫无帮助，反而掩盖了思想本身的清晰度。","section_id":"s05"},{"start_sec":1957,"type":"text","speaker_id":"julia","zh":"哈哈，说到这个，有件事我一直想发推吐槽，放在播客里讲刚刚好：看 Harrison 做幻灯片简直就像在看一位极简主义艺术家创作——没有任何颜色，通篇清一色白底黑字的 Arial 默认字体，上面就孤零零列着他自己原创思考的五行要点，毫无任何排版设计！但你一眼就能看出那绝不是“AI 垃圾（AI slop）”，因为字字句句全是他本人的原话。更好笑的是，官宣视频前一晚由于大家太累了，我们还拿 Content Studio 恶搞了一版“Harrison 极简风”的 Plan D 官宣视频，背景朴素到极致，就为了博大家一笑！","section_id":"s05"},{"start_sec":1992,"type":"text","speaker_id":"swyx","zh":"那种学院派教授风（Professorial）反而最硬核、最出彩对吧！","section_id":"s05"},{"start_sec":2000,"type":"text","speaker_id":"harrison","zh":"说到底，写文章也好做演示也罢，终极目的都是为了“沟通”；而眼下 AI 生成的大量注水废话，在很多场景下恰恰是在破坏沟通。","section_id":"s05"},{"start_sec":2012,"type":"text","speaker_id":"vibhu","zh":"这其实触及了模型训练的下一个智能阶跃：现在的模型像是个拼命想讨好所有人的优等生，总是输出最四平八稳的大众化行文。我们在提取播客开场趣味切片时也深有体会——像刚才 Julia 调侃 Harrison 是极简派艺术家这种充满人情味的妙语，模型根本抓不到，只会机械抽取一段无关痛痒的常规摘要。未来模型的奖励函数（Reward function）真该给新颖独到的洞见加权重，狠狠惩罚空洞的废话。不管怎么说，你们最终上线的官宣视频还是非常漂亮的，人类这次还是赢了一局！","section_id":"s05"},{"start_sec":2067,"type":"text","speaker_id":"julia","zh":"哈哈，回头我把 Content Studio 生成的那版也发到推特上，让大家对比着看个乐子！","section_id":"s05"},{"start_sec":2081,"type":"text","speaker_id":"harrison","zh":"言归正传，回到刚才聊的内部智能体架构，眼下我们内部正在死磕三个核心问题。第一是“合久必分、分久必合”：如果把 GTM 智能体、Open SWE（Robin）和 Content Studio 的所有技能全塞进同一个全能智能体里，性能还能保持不掉吗？还是说底层依然保留三个专业智能体，只在顶层架一个路由智能体（Router）？第二是定制 UI 与专属数据库的角色：目前 GTM 智能体有自己专门审核邮件的定制 UI，Robin 也有专门做代码审查的定制 UI，而 Content Studio 则完全跑在 Slack 里；如果要把它们打通整合，交互界面该长什么样？我们目前倾向的思路是：不同业务域依然保留各自的记录系统（System of record）——比如用不同的 Postgres 表追踪各自领域的任务状态并配以对应视图，但底层统一由同一套智能体底座（Harness）驱动。","section_id":"s06"},{"start_sec":2140,"type":"text","speaker_id":"harrison","zh":"第三个问题则是同步（Sync）与异步（Async）任务的职责分野。我最近形成了一个还在演进中的大胆观点：对于需要人盯着的“同步交互任务”，其实更适合用一个水平通用的全能智能体——因为人就在回路里实时补充上下文，而且你发起对话时往往自己都不确定下一秒要跨界调用哪些工具；但对于在后台持续重复运行的“持久异步任务”，恰恰是垂直专才智能体大放异彩的舞台——因为它反复深耕同一类工作，现场没有人类随时喂上下文，全靠深度沉淀的领域记忆去自主抓取和回溯背景。这些正是我们在构思“企业级底座（Company / Org harness）”时的核心思考。","section_id":"s06"},{"start_sec":2190,"type":"text","speaker_id":"swyx","zh":"你们作为技术原生的创业公司当然可以自己拍板推进，但传统企业客户对这套理念共鸣有多深？他们在真实世界里是怎么落地的？","section_id":"s06"},{"start_sec":2199,"type":"text","speaker_id":"harrison","zh":"共鸣非常强烈！客户最常问我们的一个高频问题就是：“我们公司内部有五个团队各自搭了一套东西，现在想整合成统一连贯的智能体体验，到底该用子智能体（Sub-agents）、技能（Skills）还是路由（Router）？”此外，我们绝大多数商业客户本身就在开发垂直领域智能体，当他们思考如何与通用水平智能体拉开差异化壁垒时，“如何构建领域专属上下文与记忆体系”同样完全击中了他们的痛点。","section_id":"s06"},{"start_sec":2236,"type":"text","speaker_id":"julia","zh":"而且组织架构越庞大复杂的企业，这套系统带来的边际收益反而越惊人——因为大公司数据散落在各个角落、人员众多，哪怕只提升一点点协同效率也会被成倍放大。但大型企业最难跨越的生死线在于身份认证、安全与工具访问权限，这一块半点差错都不能出。我们在自家系统里做了大量探索：智能体此刻究竟是在代表某位员工行事、沿用谁的权限？还是拥有独立的服务主体（Service principal）凭证？甚至连“记忆”本身都可能泄漏高度机密的信息：某条记忆到底属于全公司共享的制度记忆，还是只服务于我个人的私密记忆？企业级智能体之所以比个人助手难做得多，就在于它本质上是一个“多人联机（Multiplayer）”系统——明明底层是同一套架构，我向它提问和 Harrison 向它提问时，它的行为边界与可见范围必须截然不同。","section_id":"s06"},{"start_sec":2297,"type":"text","speaker_id":"swyx","zh":"那你们现在有现成的参考解法吗？毕竟企业里很多信息必须遵循“按需知密（Need-to-know）”原则——比如只有当你正式调入某个团队后，才能解锁该团队过往沉淀的知识，在此之前绝不能越权访问。","section_id":"s06"},{"start_sec":2311,"type":"text","speaker_id":"harrison","zh":"在工具层（Tool level）我们已经做了非常扎实的支持，但在记忆层（Memory level）目前还没有完美终局答案，正全力攻关。工具层的权限本质上与底层业务系统的登录态（比如 Active Directory）强绑定，我们的方案允许你把用户身份动态透传给智能体“代人执行”，或者在后台异步运行时绑定固定的服务凭证。至于记忆层，目前在 Deep Agents 框架里我们划分了“用户级记忆”和“智能体级（实践中等同于组织级）记忆”两层；但如何严谨保证哪些信息只能写入哪一层，现阶段很大程度上仍依赖提示词约束——这在很多严苛场景下显然还不够令人满意，仍有大量硬骨头要啃。","section_id":"s06"},{"start_sec":2367,"type":"text","speaker_id":"swyx","zh":"你们其实可以推出一些官方认证的预设模板（Presets），经过 LangChain 严格测试背书，开发者直接开箱即用。","section_id":"s06"},{"start_sec":2379,"type":"text","speaker_id":"julia","zh":"记忆领域确实还有大片空白亟待探索。而且除了权限，风格偏好也是记忆的一部分——比如每个人偏好的行文风格各不相同，很多时候终端用户通过不断和智能体互动、挑刺反馈，自己也在不知不觉中成了智能体的“共同创造者”。至于这些反馈最终该写进全员共享的系统提示词，还是沉淀进个人的私密记忆，这本身也是一道产品设计哲学的选择题。","section_id":"s06"},{"start_sec":2413,"type":"text","speaker_id":"swyx","zh":"顺着记忆往下聊，你们目前用过记忆体验最好的智能体产品是哪一款？我自己由于经常在不同工具间横跳，很难做绝对公平的横向对比；非要选一个的话目前可能是 Poke，但纯粹是因为我用它的时间最久。像 Claude Duet 我才刚用了一周，根本没法指望它积累多少记忆——毕竟记忆是不可移植的，记忆本身就是最强的生态锁定（Lock-in），所有个人智能体厂商都在指望靠记忆把用户牢牢锁死。","section_id":"s07"},{"start_sec":2451,"type":"text","speaker_id":"vibhu","zh":"不知道这算不算严格意义上的记忆，但在“恰当的时机主动调取恰当的上下文”这件事上，我觉得 Instinct 做得非常出色。相比之下，我用 OpenAI 的 Dots 时，它经常在会议前 15 分钟才慢吞吞提醒我“你该出发去某地了”，可那地方步行过去得花 20 分钟，早就晚了！当然我也常会用 Dots，毕竟我在 ChatGPT 里攒了好几年的聊天历史，聊过我家的狗和家人，这种沉淀下来的背景是别的新工具比不了的；但论主动持久提醒的精准度——比如提前一天提醒明天有播客录制并附上实用的准备资料——还是 Instinct 更懂分寸。","section_id":"s07"},{"start_sec":2520,"type":"text","speaker_id":"swyx","zh":"说到播客调研，Talon 也很好用，每次录节目前都会自动发一份嘉宾背景简报给我——当然今天录你们俩我根本用不着简报（笑）。不过仔细想想，我真正想要的或许并不是流水账式的原始记忆（比如记录“某年某月某日我干了某事”），我真正想要的其实是像“技能（Skill）”那样提炼成形的产物：直接总结出“我一贯展现出的核心偏好是什么，外加哪几条明确记录在案的例外情况”，然后固化成一个可复用的技能！","section_id":"s07"},{"start_sec":2555,"type":"text","speaker_id":"harrison","zh":"哈哈，这太巧了！我前阵子刚在 Twitter 上发起过一个投票问大家：“记忆到底算不算就是技能（Skills）？”评论区吵翻了天，投票结果几乎五五开，最终“不算”以微弱优势胜出。支持重合的一派认为，技能本质上就是“程序性记忆（Procedural memory）”——记录你做事的方法流程，随着学习不断更新，而且如今技能已有相对通用的标准、具备良好的可移植性；只不过业界目前还缺乏根据运行轨迹自动学习、自动更新技能的成熟配方，这也是我们在 LangSmith Engine 里重点攻关的方向。而投反对票的一派则强调，除此之外还存在另一类基于客观事实的“语义记忆（Semantic memory）”，那一块目前同样处于极早期。","section_id":"s07"},{"start_sec":2605,"type":"text","speaker_id":"swyx","zh":"说到事实准确性，我感觉现在行业里几乎没人再整天把“幻觉（Hallucination）”挂在嘴边了——不是说它已经彻底解决了，恰恰相反，正因为幻觉率从早年的 30% 降到了比如 0.5%，大家放松了警惕，偶尔漏过去一个反而更棘手！","section_id":"s07"},{"start_sec":2622,"type":"text","speaker_id":"vibhu","zh":"我觉得现在的问题已经从早年“凭空捏造虚假事实的幻觉”，演变成了“手头缺失上下文或忘记了背景”——比如它忘了我家养的是一只小型犬，它倒没有胡编乱造，只是单纯没记住关键背景。","section_id":"s07"},{"start_sec":2639,"type":"text","speaker_id":"harrison","zh":"确实如此，而且哪怕用上最顶级的模型，它依然会在一些极其低级的小细节上掉链子。比如我自己一直在用一个邮件智能体——看我们那高昂的账单就知道底层肯定用的是最贵的 Claude Opus（笑）——结果就在今天，我还不得不专门发了一封道歉邮件！因为那个智能体在回复正文里信誓旦旦地写着“我会把 Jesse 拉进邮件线程来处理此事”，结果我事后一看收件人列表，它压根儿就没把 Jesse 加进去！简直让人哭笑不得。","section_id":"s07"},{"start_sec":2666,"type":"text","speaker_id":"vibhu","zh":"这正好引出了我想问的成本与模型选型问题。企业自建智能体底座时，不仅要操心多智能体架构下的 KV 缓存（KV cache）管理，还要面对模型选型——很多人还停留在几年前“先无脑上最贵最好的模型，以后再替换降本”的老观念里，结果账单贵得吓人。你们内部是怎么处理默认模型与成本的？","section_id":"s07"},{"start_sec":2705,"type":"text","speaker_id":"julia","zh":"在我们的 GTM 智能体里，我们压根不向内部员工暴露底层用了哪个模型，完全由团队在后台统一调配。但作为优秀的“模型公民”，我们对投资回报率（ROI）的追踪极其严苛——很多企业谈不清 AI 的 ROI，而我们的铁律是：只要没法清晰界定业务价值，就绝不往 GTM 智能体里盲目堆新功能。我们会严格追踪想要解决的业务目标，并量化评估该给智能体记多少功劳。","section_id":"s07"},{"start_sec":2729,"type":"text","speaker_id":"harrison","zh":"这正是我们 GTM 工程团队做得最出色、我也最想推广到 Open SWE（Robin）及外部客户体系中的能力：把最终业务结果（Outcomes）与具体的运行轨迹（Traces）关联起来算清 ROI。目前整个行业其实都还没摸透这件事。孤立地看 Token 账单当然觉得贵，但跟传统的人力或其他实现方式一比，它的回报率其实非常划算。像 Cognition（Devin 母公司）针对大客户推出的“生产力保底承诺”在商业上就很聪明；而我们目前先在自家 GTM 智能体上跑通了归因闭环，也在探索如何把这套 ROI 评估产品化——难点在于它高度依赖具体场景：如果智能体就是你对外售卖创收的核心产品，ROI 很好算；但如果它是用来优化内部运营效率的，衡量维度就千差万别了。","section_id":"s07"},{"start_sec":2814,"type":"text","speaker_id":"swyx","zh":"众所周知，销售与市场（GTM）的归因本来就是商业世界最难解的谜题之一。接下来我想请你们多分享一些真实的客户应用场景，让大家更直观地理解企业都在拿 LangSmith Engine 做什么？","section_id":"s08"},{"start_sec":2839,"type":"text","speaker_id":"harrison","zh":"Engine 最基础的核心场景，就是从你的运行轨迹里自动揪出 Bug——无论是上下文拼装出了错，还是底层代码缺陷导致喂给模型的上下文质量低劣。","section_id":"s08"},{"start_sec":2851,"type":"text","speaker_id":"julia","zh":"我来具体拆解一下 Engine 到底是怎么工作的：它架设在 LangSmith 全量可观测性轨迹之上，自动为你侦测异常问题、对同类故障做聚类，并结合调优好的判断逻辑评估严重等级（比如是否属于致命故障）。更关键的是，它不止步于发现问题，还会主动出手帮你修好——直接向你提交一个修复代码的 PR（Pull Request），顺带写好防止问题复发的评测用例（Eval），并附上典型样本数据集。换句话说，它完整复刻了一名人类“智能体工程师”日常观察失败案例、修复缺陷、持续迭代提升智能体质量的工作闭环。","section_id":"s08"},{"start_sec":2895,"type":"text","speaker_id":"harrison","zh":"在实际落地中我们发现，用户渴望用 Engine 实现的目标其实多种多样：有人想降低调用成本，有人想抓运行报错，有人想找出“用户提了需求但智能体还不会做”的能力盲区，还有人想识别重复出现的交互模式并将其浓缩提炼成一个新技能或新工具。我们早期犯过一个设计失误——希望这期播客播出时新版本已经上线纠正了——那就是一开始我们把所有问题统统塞进同一个大杂烩式的问题面板（Issue board）里，把不同维度的诉求全混在了一起。","section_id":"s08"},{"start_sec":2935,"type":"text","speaker_id":"harrison","zh":"呼应前面聊到的“让智能体对齐明确目标以便接收反馈”，我们正在为 Engine 引入“目标模式（Goal Mode）”。这绝不只是简单打个标签（Tagging），而是会从根本上改变 Engine 在后台常驻运行时的侦测行为——我们把 Engine 视为一名 7×24 小时在线的后台智能体工程师，预先为它构建好降本、查错、挖掘用户新诉求等能力库；如果开箱把所有检查全开，既会让用户眼花缭乱，也没人愿意为无关消耗买单。有了目标模式后，你在界面上指明当前关心的目标，这名“后台工程师”就会专门针对该目标深入挖掘，并在专属分区呈现结果；并且所有生成的代码 PR、评估器（Evaluators）和数据集依然保留“人类在环（Human-in-the-loop）”审核确认后才正式合入。","section_id":"s08"},{"start_sec":3032,"type":"text","speaker_id":"swyx","zh":"如果它还能自动提炼出基准测试集（Benchmark），那就是终极形态了。我自己亲手试过让模型干这活儿——直接喂给它一条运行轨迹，让它自动写成评测用例、再汇总成基准测试——结果发现现在的模型干这件事意外地差劲！按理说各大模型实验室整天都在干这事，我挺惊讶模型居然这么不擅长。","section_id":"s08"},{"start_sec":3049,"type":"text","speaker_id":"vibhu","zh":"我觉得这和模型不擅长“记忆管理”是同一个病根。业界其实很缺一套真正全面的记忆基准测试，目前的模型在元认知（Metacognition）和自我反思这类任务上表现相当弱，大概是预训练数据里天然缺乏这类思维过程。","section_id":"s08"},{"start_sec":3063,"type":"text","speaker_id":"swyx","zh":"另外我觉得审视运行轨迹时最被低估的一类问题，倒不是程序直接报错崩溃，而是“走了太多弯路的低效折腾”——比如智能体撞上了一个很简单的权限拦截，它不老老实实停下来请求人类解锁，反而自己脑补出一整套极其绕弯的奇技淫巧去绕过权限墙，这种行为必须严加盯防。反过来站在工具与 API 设计者的视角，如果我想优化自家产品的智能体调用体验，最该做的就是用 LangSmith 挂上一堆智能体来调我的工具，再用 LangSmith Engine 分析我的 API 设计得究竟对智能体友不好。","section_id":"s08"},{"start_sec":3117,"type":"text","speaker_id":"harrison","zh":"完全没错，现在已经有不少团队用 LangSmith 专门追踪 MCP（模型上下文协议）调用表现，用来评估智能体是如何使用自家工具的。回顾 Engine 的演进路径，起步阶段它确实主要抓单点的小 Bug（比如触发了速率限制但降级回退逻辑写错了）；而随着能力不断增强，它正越来越多地转向你说的这种跨轨迹模式识别——比如在 15 个不同案例里发现“智能体反复调用了同样的 5 个工具，其实明明 3 个工具就能搞定”，这类系统性优化的难度和价值都高得多。","section_id":"s08"},{"start_sec":3162,"type":"text","speaker_id":"vibhu","zh":"而且做 Engine 的团队自己用 Engine 来吃自家狗粮（Dogfooding）简直再合适不过了。往未来看，随着底层模型越来越强，你们心目中这类常驻后台、自动提 PR 的持久化智能体，它的终极形态会是什么样？","section_id":"s08"},{"start_sec":3185,"type":"text","speaker_id":"harrison","zh":"眼下光是“目标模式”就还有很多工作要推进，整个持久化智能体领域更是刚刚起步。拿我们内部的 GTM 智能体来说，你交代明确方向它都能调工具办妥，但它目前还不擅长主动识别并向你提议“完全跳出既有框架的全新打法”。同样地，目前在 Engine 里我们还得手动内置“查成本、找规律、抓 Bug、挖新问题”等技能；但如果模型的智能水平足够高，它的终极目标就是单纯一句“帮我让这个智能体取得成功”——不需要我们预设提示词或技能，它自己就能富有创造力地想出全新优化路径。目前主动型智能体最缺的，恰恰是这份“创造力”。","section_id":"s08"},{"start_sec":3244,"type":"text","speaker_id":"julia","zh":"我个人最兴奋的一个方向，是从海量真实对话中洞察用户的深层期望。很多时候开发者既不知道用户在问智能体什么，更不知道智能体在哪些地方辜负了期望——我指的不只是回答出了点小错，而是用户反复试探、想让智能体帮忙干一整类活儿，但你的智能体压根还没开发这块能力！换句话说，Engine 可以直接反哺产品研发，告诉你该开发什么全新功能。此外，虽然 Harrison 对“持续学习”这个词一向比较谨慎，但我们确实看到有激进的客户希望免去人工审核合入代码的环节，打造根据用户反馈全自动进化升级的底座工程闭环——尽管今天在工程实践上还没完全到那一步，但趋势非常迷人。","section_id":"s08"},{"start_sec":3298,"type":"text","speaker_id":"swyx","zh":"我最近也在试验让受信任的用户直接提交提示词来在线修改智能体行为……","section_id":"s08"},{"start_sec":3305,"type":"text","speaker_id":"julia","zh":"听起来简直像是一场安全噩梦！（笑）不过我们确实应该在交互界面里嵌入更多让用户直接调教智能体的入口。","section_id":"s08"},{"start_sec":3313,"type":"text","speaker_id":"harrison","zh":"放心，Engine 可以帮你兜底，它现在已经内置了提示词注入（Prompt injection）攻击检测能力。","section_id":"s08"},{"start_sec":3320,"type":"text","speaker_id":"swyx","zh":"哈哈太好了，好在提示词注入攻击的技术含量这几年也没怎么进化，还挺容易抓出来的。原谅我继续刨根问底，既然请到了最懂客户的 Julia，我特别想再多听几个重磅客户的真实故事——你们是非常典型的客户驱动型公司，也是业内最早举办大型客户大会并大获成功的团队。","section_id":"s09"},{"start_sec":3351,"type":"text","speaker_id":"julia","zh":"我们平时常聊起 Abridge、Listen Labs、Clay 这类生于大模型时代的原生 AI 明星公司，他们确实都在深度使用我们的产品；但最让我震撼的，其实是那些彻底重塑自身业务的传统与大型软件巨头。比如 Workday 是我们的超级大客户，他们整个核心交互智能体 Sana 几乎完全基于我们的体系打造——根据他们公开分享的数据，如今 Workday 已有约 6 亿美元营收完全由智能体驱动，成为全公司增长最迅猛的业务板块！再比如领英（LinkedIn），他们也公开分享过全面采用开源 LangGraph 以及 LangSmith 的可观测性与评测体系来驱动旗下的招聘助手（Talent Assistant），那同样是一块高达 5 亿美元规模的庞大业务！这让我格外有成就感，要知道在 LangChain 最早期的日子里，外界还在质疑“到底有没有人能用大模型做出真正有用的东西”，而今天答案已经不言而喻了。","section_id":"s09"},{"start_sec":3407,"type":"text","speaker_id":"swyx","zh":"大家确实都做出了真金白银的价值。不过正因为 LangChain 生态高度模块化、开源组件丰富，大家各取所需，导致一家 LangChain 客户和另一家客户长相可能截然不同——这种碎片化会给你们带来困扰吗？","section_id":"s09"},{"start_sec":3428,"type":"text","speaker_id":"harrison","zh":"站在宏观视角，我把客户构建的应用归纳为“四大象限”，先分对内与对外两大类。对外第一类是“直接构成核心营收的产品”，比如 Clay 售卖的 Clay 智能体、Workday 收费的核心智能体，客户多为科技或 AI 公司；对外第二类是“客户支持与客户体验”，比如 Etsy 和思科（Cisco）——Etsy 虽然不直接卖聊天机器人，但靠智能体帮平台卖出更多商品。对内同样分两类：第三类是“全员个人生产力工具”，比如丰田（Toyota）用我们无代码产品 Fleet 的无头模式（Headless）打造了赋能全员的内部 AI 助手 Toyota GPT；第四类则是“配备专职工程团队的内部关键业务流”，比如 ServiceNow 的内部 GTM 智能体，这类场景很多在用我们的托管版 Deep Agents 底座。","section_id":"s09"},{"start_sec":3496,"type":"text","speaker_id":"harrison","zh":"尽管垂直行业五花八门，基本都逃不出这四大象限。而我们提供的两大核心支柱——“智能体运行时（Runtime）”与“评测及可观测性（Evals & Observability）”——在不同象限里的侧重点各有不同：比如个人提效类场景对评测和可观测性要求没那么严苛，但只要涉及面向外部客户或内部关键业务流，评测与可观测性就是绝对的刚需。","section_id":"s09"},{"start_sec":3538,"type":"text","speaker_id":"julia","zh":"这套框架非常清晰。再呼应一下我们的使命——“帮助企业掌控自己的智能（Own your intelligence）”。什么叫必须自己掌控？只要它是你的核心知识产权（IP）、是你赖以售卖和在市场上搏杀的命脉，你就绝不可能买个现成货架软件凑合，必须亲手打造一套能够产生复利、越用越强的系统。内部关键业务也是同理：想想 DoorDash 和 Instacart 为什么能赢？因为他们把内部履约与运营效率做到了极致，卓越的内部运营本身就是他们的核心护城河。这类能力租不来也买不来，只能靠实干家自己构建，而我们正是为这些实干家赋能的平台。","section_id":"s09"},{"start_sec":3576,"type":"text","speaker_id":"swyx","zh":"“掌控自有智能”这个口号太成功了，连微软 CEO 萨提亚·纳德拉（Satya Nadella）现在都在讲！","section_id":"s09"},{"start_sec":3581,"type":"text","speaker_id":"harrison","zh":"哈哈，现在几乎所有人都在讲，只是每个人赋予它的含义略有不同——比如黄仁勋（Jensen Huang）讲这句话时，指向的是开源权重模型（顺便多买英伟达 GPU）；红杉资本（Sequoia）也在推“主权智能（Sovereign intelligence）”的概念。我对这些解读都没意见，只是大家侧重点不同，而我们最聚焦的是“掌控智能体的行为（Owning the behavior of the agent）”。","section_id":"s09"},{"start_sec":3611,"type":"text","speaker_id":"julia","zh":"这也和我们的技术路径高度自洽：通过开源底座（Open-source harnesses），企业把自己的业务逻辑沉淀其中并不断复利增长，再用自有数据和审美判断持续打磨，整套体系完全掌握在企业自己手里。","section_id":"s09"},{"start_sec":3626,"type":"text","speaker_id":"swyx","zh":"我觉得整个行业就像一个由三大支点构成的三角形：一角是模型托管与微调定制（不少你们的潜在竞争对手从那儿切入往你们的方向打）；一角是你们牢牢占据的可观测性、编排与轨迹记录系统；第三角则是上下文层——比如知识图谱、数据库与业务记录系统。这么划分准确吗？","section_id":"s09"},{"start_sec":3665,"type":"text","speaker_id":"harrison","zh":"非常贴切。在我看来，构成一个智能体的三大要素正是“模型、底座（Harness）与上下文”，简直就是三脚凳的三条腿；而在三者之中，可观测性与“底座”耦合得最为紧密，因为底座直接掌控着信息与控制的流转。","section_id":"s09"},{"start_sec":3685,"type":"text","speaker_id":"swyx","zh":"而且你们现在还推出了网关（Gateways）产品？","section_id":"s09"},{"start_sec":3688,"type":"text","speaker_id":"harrison","zh":"是的，我们正在推出网关服务，高度聚焦企业级治理、成本管控以及个人敏感信息（PII）自动脱敏。OpenRouter 和 Vercel 的网关产品当然非常优秀，但我们的定位截然不同——我们不做倒卖转售 Token 的生意，而是纯粹围绕企业级治理需求构建。","section_id":"s09"},{"start_sec":3707,"type":"text","speaker_id":"julia","zh":"大型企业把我们视为共建智能体技术栈的长期伙伴。各家企业内部的智能体架构往往高度相似，都需要一套标准核心组件来赋能内部业务开发团队；网关——尤其是现在的工具网关（Tool Gateway）——恰恰是那种自己从头啃非常棘手、大家都不想重复造轮子，却又能与运行时无缝拼装的关键积木，能帮企业团队大大提速。","section_id":"s09"},{"start_sec":3743,"type":"text","speaker_id":"swyx","zh":"好奇在你们的商业客户里，同时使用 LangChain 开源框架的比例大概占多少？比如 60% 还是 80%？反过来如果我想完全手写自己的底座，也照样能无缝接入你们的商业工具对吧？","section_id":"s09"},{"start_sec":3752,"type":"text","speaker_id":"julia","zh":"先说整体渗透率：福布斯全球 2000 强（Fortune 2000）中绝大部分企业都在使用我们的开源项目，虽然开源无法做到 100% 精确统计，但各种信号都表明我们已成为大企业构建智能体的事实标准。而在商业化客户层面，由于早期智能体底座层的技术演进极快、变数极大，我们做了一个非常明确的战略决定——让 LangSmith 等商业栈对底层框架保持完全中立解耦，哪怕你手搓自己的底座也照样能用。目前我们的付费商业客户已经覆盖了福布斯全球 2000 强中的三分之一，其中绝大多数从可观测性切入，治理模块则是刚刚推出的全新增长点。","section_id":"s09"},{"start_sec":3816,"type":"text","speaker_id":"swyx","zh":"服务了全球 2000 强的三分之一，这数字太牛了！不过我刚才其实还想追问一层稍微尖锐点的战略问题：到了今天，左上角那块“开源底座”对你们商业上到底还有多关键？有没有可能未来的 LangChain 干脆砍掉或把开源部分捐给基金会，彻底聚焦在下半部分的商业平台上？","section_id":"s10"},{"start_sec":3826,"type":"text","speaker_id":"harrison","zh":"哈哈，这问题很有意思！我们在底座（Harness）层观察到的一个鲜明趋势是：现在开发者想要实现的很多高阶特性，正与底层基础设施（Infrastructure）产生越来越紧密的耦合。比如持久记忆离不开底层的心跳机制（Heartbeats）和定时任务（Crons），我们希望为此提供极佳的开箱默认配置；再比如异步子智能体（Async sub-agents），在业界还没有真正普及通用的跨智能体通信协议之前，你必须清楚子智能体究竟跑在哪台机器或哪个运行时上；包括浏览器操控（Browser use）和代码沙箱（Sandboxes）也是同理。我们有专门的开源团队维护 Deep Agents、LangGraph 和 LangChain，他们近期推进的大量工作都自然而然地与托管式智能体（Managed agents）基础设施深度联动。","section_id":"s10"},{"start_sec":3880,"type":"text","speaker_id":"julia","zh":"我还要补充一点：正因为我们自己亲手打造了像 Deep Agents 这样处于最前沿的底座，我们的团队才真正吃透了智能体的运作机理及其对下游的连锁影响。举个例子，自从智能体演进为循环工具调用（Tool calling in a loop）之后，运行轨迹的规模和复杂度发生了爆炸式剧变；如果你自己不深扎在底座最深处去趟过那些坑，你根本造不好上层的可观测性与治理平台。这也是我们赢得客户信任、有资格成为他们架构合伙人的底气所在。","section_id":"s10"},{"start_sec":3910,"type":"text","speaker_id":"swyx","zh":"我完全理解开源是极佳的获客漏斗，但有时候客户拿着别家的智能体找上门来时，你们既保留自研第一方底座、又得笑脸相迎做兼容支持——我在不少开源商业化公司身上见过这种左右互搏，有些公司最后索性把开源捐出去专注做一头。不过听得出你们对全栈协同非常有信心。","section_id":"s10"},{"start_sec":3955,"type":"text","speaker_id":"harrison","zh":"说得很实在，很多企业客户找我们合作，根本不是只买某一个单点零件，而是希望我们帮他们把“构建智能体”这整件事跑通，而底座恰恰是串联全局的纽带。将来如果有一天大家在底座层再也不需要任何帮助了，或许局势会变；但至少眼下，大家太需要底座层的支持了。就像刚才 Vibhu 提到的 KV 缓存与提示词缓存优化，要从零手搓一个高性能底座其实门槛极高，现在已经很少有公司从头造轮子了。我们希望 Deep Agents（就像 Pi、OpenCode 等同行一样）成为大家信赖的基准底座，让你专注于业务定制，而不必重新发明缓存管理。","section_id":"s10"},{"start_sec":4050,"type":"text","speaker_id":"swyx","zh":"聊完企业栈，也想聊聊你们两位个人的日常 AI 工具箱，以及 LangChain 之外你们觉得有意思的行业趋势。Harrison 你折腾个人邮件智能体都有两年了吧（笑），除此之外，你们每天工作中最离不开的主力 AI 工具有哪些？","section_id":"s10"},{"start_sec":4074,"type":"text","speaker_id":"harrison","zh":"我现在日常几乎大小事务全靠 Robin 搞定——它虽然脱胎于编程智能体 Open SWE，但现在已经演进成了通用助手，不得不说编程智能体真是正在吞噬一切（就像我们之前和 Clay 的 Jeff 录播客，他们的 Clay 智能体底层也是基于编程底座 Pi 构建的）。除此之外我就用连着全公司数据源的 GTM 智能体，外加 Content Studio。就像前面吐槽的，现在用 GTM 智能体查完潜在客户背景后，还得手动搬去 Content Studio 生成漂亮幻灯片，体验还是有点割裂，所以我们才琢磨着把这哥仨合并起来。","section_id":"s10"},{"start_sec":4124,"type":"text","speaker_id":"vibhu","zh":"顺带追问一句，有没有什么你们觉得被大众低估的小众神仙工具，或者你们特别想用起来的新形态产品？","section_id":"s10"},{"start_sec":4135,"type":"text","speaker_id":"harrison","zh":"我目前还没真正用起来，但特别渴望一款能随时随地帮我把线下交谈记录下来、并在事后提炼出有价值信息的产品——比如我见过有人戴着一款按一下就能录音的智能戒指（像 Index 01），还有传闻中 OpenAI 的硬件设备。我平时每天跟人聊太多场对话，事后经常忘掉具体的待办事项或者双方冒出的精彩火花。不过我也很好奇你们怎么看这类设备的个人隐私边界，以及对方是否知情同意录音的问题？","section_id":"s10"},{"start_sec":4181,"type":"text","speaker_id":"vibhu","zh":"软件层面我是 Instinct 的铁杆用户；硬件穿戴这块可以让 swyx 好好聊聊。","section_id":"s10"},{"start_sec":4188,"type":"text","speaker_id":"swyx","zh":"外界总以为我投资了可穿戴录音设备 Bee，其实我没投，只是和创始团队是好朋友，很佩服软件工程师跨界啃硬件的勇气。后来 Bee 被亚马逊收购了——我觉得这就好比当年的 Uber，刚诞生时游走在法律灰色地带，但因为用户的需求实在太强烈，最终推动了规则演进。亚马逊明知其中的法律灰区依然出手收购：在加州这类要求“双方法定同意（Two-party consent）”的州，未经双方同意私自保存通话或谈话的“原始音频录音”确实违法；但 Bee 探索了一套尚未经法庭检验的法律理论——如果设备压根不保存原始音频，转头就销毁，只保留谈话的文字摘要（Summaries）甚至转录文本呢？","section_id":"s10"},{"start_sec":4223,"type":"text","speaker_id":"swyx","zh":"你想想看，这和一个天生记忆力超群的人散会后凭脑子写下笔记有什么本质区别？只怪我自己的脑子记性太烂罢了！它极大地改善了我的记忆力，因为它结合了 GPS 定位和日历，能清楚还原两周前我在哪儿聊了什么。更重要的是，我压根不在乎它自带的生日提醒之类的小功能，我看重的是它提供了 MCP 接口——毕竟面对 20 个 SaaS 软件我绝不会去用 20 个孤立智能体，只会用两三个主力智能体通过 MCP 挂载所有数据源！而且苹果在最近的 WWDC 上直接把录音与智能摘要做成了新款 Apple Watch 的主打卖点，等于由亚马逊和苹果两大巨头联手给这个赛道正名了。当然，社交场合直接告诉别人你戴着收音设备确实会让一些人感到不自在，需要谨慎拿捏分寸。","section_id":"s10"},{"start_sec":4345,"type":"text","speaker_id":"julia","zh":"等等……你现在不会正在偷偷录我们吧？（全场大笑）噢不对，我们本来就在录播客，全世界都在听，录播客反而是我最有安全感的时候！","section_id":"s10"},{"start_sec":4362,"type":"text","speaker_id":"swyx","zh":"哈哈，开个玩笑！现在很多人喜欢用 Granola 这类桌面会议记录工具，但 Granola 按单场会议切分上下文，我觉得还是不如随身带一个全天工作时段常开的物理硬件顺手，往扬声器旁一放就能把所有沟通串进同一个连续上下文里。","section_id":"s10"},{"start_sec":4380,"type":"text","speaker_id":"julia","zh":"我还看到不少 YC 孵化出来的初创公司在做“录制知识工作者电脑桌面上发生的一切”——毕竟数字时代所有工作都在桌面上完成，但那在隐私层面简直是一场彻头彻尾的噩梦！","section_id":"s10"},{"start_sec":4395,"type":"text","speaker_id":"swyx","zh":"你说到点子上了！我跟一些 AI 训练数据供应商聊过很暗黑（Black-pill）的内幕：现在已经有人专门找创业失败的 YC 公司收购遗产数据——“公司倒闭了？我出 10 万美元买断你们的 Slack 和 Gmail 历史记录！”我当时就想，要是哪家公司把所有员工电脑的屏幕操作轨迹（Screen actions）全录下来，那可是目前训练计算机操控（Computer use）模型最稀缺、最值钱的黄金数据！当然这远远超出了当今社会的奥弗顿之窗（Overton window，大众可接受底线），任何员工听说老板在录自己的电脑屏幕都会当场炸毛，但纯从数据价值看确实成立。","section_id":"s10"},{"start_sec":4433,"type":"text","speaker_id":"vibhu","zh":"其实大众抵触录音，主要是不想在午饭闲聊时随口说的一句玩笑话被断章取义拎出来公开处刑；但如果纯粹是为了辅助自己的个人记忆，性质就温和得多。我自己之前就在 Apple Watch 上花 20 分钟写了个极简程序，24 小时不间断录音并自动转写存进本地文件，供我自己的智能体随时检索查询。结果有一次手表拿去 Apple Store 检修，店员惊呆了：“天哪，这是我们见过这么新的表里电池健康度掉得最惨的一块！”我淡定地说：“正常，它 7×24 小时都在录音。”虽然废掉了一块 300 美元的手表、每天得频繁充电，甚至有时候连着几个月都忘了它的存在，但一旦关键时刻需要回溯某段对话，它真的太管用了！","section_id":"s10"},{"start_sec":4496,"type":"text","speaker_id":"swyx","zh":"聊了这么多，我发现 Harrison 对个人智能体真是怀有一份执念——从我认识你第一天起你就一直惦记着做个人助手，哪怕现在执掌着估值数十亿美元的企业级独角兽，心里还是痒痒想搞消费级产品！","section_id":"s11"},{"start_sec":4509,"type":"text","speaker_id":"harrison","zh":"消费级产品确实好玩嘛！我平时总拿 Julia 开玩笑，叫她“消费级 Julia（Consumer Julia）”，因为她也特别有这股劲儿，总喜欢策划各种对一家严肃企业服务公司来说“好玩过头了”的市场活动——她做幻灯片居然敢不用白底黑字，简直太疯狂了！（大笑）","section_id":"s11"},{"start_sec":4528,"type":"text","speaker_id":"swyx","zh":"你们的品牌视觉确实很有格调，那些灵动的线条设计非常棒。对了 Julia，看到你刚跑完一场马拉松，祝贺你！我之前提议办一场真正的“SWE 编程智能体马拉松”——每跑完一英里就必须停下来操作智能体完成一项任务！","section_id":"s11"},{"start_sec":4542,"type":"text","speaker_id":"julia","zh":"算我一个！我手头有一整支团队随时愿意陪你一起跑这场智能体马拉松！","section_id":"s11"},{"start_sec":4549,"type":"text","speaker_id":"swyx","zh":"一言为定！非常感谢两位今天如此慷慨地分享。眼看 2026 年即将画上圆满句号，这一年对你们来说收获颇丰；展望明年的这个时候，也就是 2027 年底，我们将会身处怎样的图景？大家最该期待什么？","section_id":"s11"},{"start_sec":4564,"type":"text","speaker_id":"harrison","zh":"虽然这行几乎每周每月都在剧变，但站在当下，我最看好“持久化智能体（Persistent agents）”与“目标工程（Goal engineering）”。如果拿编程智能体的爆发做类比，我觉得这个新范式目前大约处在“Claude Code 刚刚发布三个月后”的时间节点——就像当初 Claude Code、Manus 和 Deep Research 共同确立了上一代智能体底座的三大经典模式一样，如今在消费级领域，Instinct、Muse 以及 Hone 惊艳的官宣展示已经点亮了火种。接下来一定会出现真正成熟的 B2B 企业级爆发时刻，让大家惊呼“天哪，主动型常驻智能体来了”，我们也很可能会在 LangChain 中沉淀出这类全天候主动智能体的标准架构模板。","section_id":"s11"},{"start_sec":4642,"type":"text","speaker_id":"harrison","zh":"至于未来一年企业内部会发生什么具体变化：目前其实还没有哪家大型企业真正靠全天候常驻智能体实现内部彻底转型，因为权限与身份认证的阻碍实在太大了——即便只是让智能体在企业里跑单次任务，打通权限就已经够脱一层皮了，更别提让一个智能体 24 小时不间断在后台自主运行，那对信任度的要求完全是另一个量级。但我认为一年之后，会有越来越多企业真正落地这类“企业组织级底座（Company / Org harness）”。","section_id":"s11"},{"start_sec":4667,"type":"text","speaker_id":"julia","zh":"Harrison 向来能看清未来，我完全赞同他的判断！我们内部也正在密集试验“开箱即用数字员工（Employee in a box）”的构想——打造不再只是被动听令行事的主动型高智能体，让它像海绵一样吸收权限范围内的所有组织信息，真正开始替你做出高质量的判断与决策。","section_id":"s11"},{"start_sec":4688,"type":"text","speaker_id":"swyx","zh":"太棒了，等你们把这些研发探索正式推向产品化时，我们一定再约一期跟进！祝贺你们始终立于浪潮之巅，也带领众多企业客户一起站在最前沿。节目的最后，听众朋友们可以怎样帮到你们？另外你们目前最难招、最渴求的一个核心岗位画像是什么？","section_id":"s11"},{"start_sec":4711,"type":"text","speaker_id":"harrison","zh":"我永远欢迎大家把你们正在折腾的各种疯狂、前沿的智能体玩法发给我们，帮我们一起感知下一个转角即将到来的新趋势——无论是主动智能体、个人助手还是记忆机制，欢迎随时在 Twitter 上找我们交流。当然，我们也在大规模招人！","section_id":"s11"},{"start_sec":4736,"type":"text","speaker_id":"julia","zh":"说到最难招的岗位，其实每个岗位要求都很高（笑），但眼下挑战最大的是应对我们恐怖的数据规模——我们每天处理海量的轨迹数据，甚至不得不从零自研了一套专属数据库来管理所有运行轨迹！这些都是目前的 AI 智能体还解决不了的硬核底层难题，所以非常渴望顶尖的硬核系统工程师（Systems engineers）联系我们。","section_id":"s11"},{"start_sec":4758,"type":"text","speaker_id":"harrison","zh":"与此同时，我们也开始招募更多研究型工程师（Research engineers）——目前团队里大概只有两位，围绕智能体底座（Harnesses）、记忆机制乃至模型后训练（Post-training）做前沿探索，有点类似“LangChain Labs”的性质。这块人才市场竞争极其激烈，非常期待热爱探索酷炫前沿的研究者加入！","section_id":"s11"},{"start_sec":4779,"type":"text","speaker_id":"swyx","zh":"太棒了，再次感谢两位做客本期节目！","section_id":"s11"}]}</script>
+<script>
+(function(){
+function safe(f){try{f()}catch(e){}}
+var doc=document,root=doc.documentElement,$=function(s){return doc.querySelector(s)},all=function(s){return Array.prototype.slice.call(doc.querySelectorAll(s))};
+var store={get:function(k){try{return window.localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{window.localStorage.setItem(k,v)}catch(e){}}};
+safe(function(){root.classList.add('js')});
+safe(function(){
+ if(store.get('tp-theme')==='light')root.classList.add('light');
+ $('#theme').onclick=function(){var l=root.classList.toggle('light');store.set('tp-theme',l?'light':'dark')}});
+safe(function(){var spk=$('#spk');if(!spk)return;spk.onchange=function(e){var v=e.target.value;
+ all('.turn').forEach(function(t){t.classList.toggle('hide',!!v&&t.getAttribute('data-spk')!==v)});all('.marker-line').forEach(function(a){a.classList.toggle('hide',!!v)})}});
+safe(function(){var p=$('#prog'),top=$('#top');
+ function onS(){safe(function(){var st=window.pageYOffset||root.scrollTop,mh=root.scrollHeight-window.innerHeight;p.style.width=(mh>0?st/mh*100:0)+'%';top.classList.toggle('on',st>600);})}
+ window.addEventListener('scroll',onS);onS();top.onclick=function(){try{window.scrollTo(0,0)}catch(e){}}});
+safe(function(){var M=doc.querySelector('.wrap'),marks=[],cur=-1,cnt=$('#cnt'),q=$('#q'),tm;
+ function clear(){marks.forEach(function(m){var t=doc.createTextNode(m.textContent),pa=m.parentNode;pa.replaceChild(t,m);pa.normalize()});marks=[];cur=-1}
+ function go(d){if(!marks.length)return;if(cur>=0)marks[cur].classList.remove('cur');cur=(cur+d+marks.length)%marks.length;var m=marks[cur];m.classList.add('cur');
+  try{m.scrollIntoView({block:'center'})}catch(e){m.scrollIntoView()}cnt.textContent=(cur+1)+'/'+marks.length}
+ function run(){safe(function(){clear();var s=q.value.trim();if(!s){cnt.textContent='';return}
+  var sl=s.toLowerCase(),w=doc.createTreeWalker(M,NodeFilter.SHOW_TEXT,null,false),ns=[];while(w.nextNode())ns.push(w.currentNode);
+  ns.forEach(function(n){var t=n.nodeValue,tl=t.toLowerCase(),i=tl.indexOf(sl);if(i<0)return;var fr=doc.createDocumentFragment(),j=0;
+   while(i>=0){fr.appendChild(doc.createTextNode(t.slice(j,i)));var m=doc.createElement('mark');m.textContent=t.slice(i,i+s.length);fr.appendChild(m);marks.push(m);j=i+s.length;i=tl.indexOf(sl,j)}
+   fr.appendChild(doc.createTextNode(t.slice(j)));n.parentNode.replaceChild(fr,n)});
+  cnt.textContent=marks.length?'':'无结果';go(1)})}
+ q.oninput=function(){clearTimeout(tm);tm=setTimeout(run,200)};
+ q.onkeydown=function(e){if(e.key==='Enter')go(e.shiftKey?-1:1)};$('#next').onclick=function(){go(1)};$('#prev').onclick=function(){go(-1)}});
+})();
+</script></body></html>
