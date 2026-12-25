@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>大模型真的懂语言吗？从 50 微米脑切片、省略句大考到布罗卡区神经实证｜神经语言学先驱约瑟夫·格罗津斯基</title>
+<style>
+:root{--bg:#0c0a09;--bg-card:#1c1917;--text:#f5f5f4;--text-muted:#a8a29e;--border:#292524;--link:#60a5fa;--tag-bg:#44403c;--tag-text:#d6d3d1;--hl:#854d0e;--shadow:0 1px 2px rgba(0,0,0,.35);--radius:12px;--max:760px}
+html.light{--bg:#f7f5f2;--bg-card:#fff;--text:#1c1917;--text-muted:#78716c;--border:#e7e5e4;--link:#2563eb;--tag-bg:#e7e5e4;--tag-text:#57534e;--hl:#fde68a;--shadow:0 1px 2px rgba(28,25,23,.04)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.8;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:var(--link)}
+.wrap{max-width:var(--max);margin:0 auto;padding:28px 20px 80px}
+header.hero,.card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:28px 24px 22px;box-shadow:var(--shadow);margin-bottom:22px}
+.card{padding:18px 24px}
+.eyebrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.pill{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--tag-bg);color:var(--tag-text);font-weight:500}
+.pill.accent{background:#172554;color:#93c5fd}html.light .pill.accent{background:#eff6ff;color:#2563eb}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 14px;font-weight:700}
+.sub{color:var(--text-muted);font-size:.95rem;margin:0 0 8px}
+.yt-link{word-break:break-all;text-decoration:none;border-bottom:1px solid var(--link)}
+details.meta{margin-top:16px;border-top:1px solid var(--border);padding-top:12px}
+details summary{cursor:pointer;color:var(--text-muted);font-size:.9rem;user-select:none;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▸ ";display:inline-block;transition:transform .15s}
+details[open]>summary::before{transform:rotate(90deg)}
+.meta-grid{display:grid;gap:8px;margin:12px 0 0}
+.meta-row{display:grid;grid-template-columns:88px 1fr;gap:8px;font-size:.88rem}.meta-row dt{color:var(--text-muted)}.meta-row dd{margin:0}
+.intro h3{font-size:.85rem;color:var(--text-muted);margin:14px 0 4px;font-weight:600}.intro h3:first-child{margin-top:0}.intro p{margin:0}.intro ul{margin:0;padding-left:1.2em}
+.verdict{border-left:3px solid var(--link);padding-left:12px}
+.t{color:var(--text-muted);font-variant-numeric:tabular-nums;font-weight:400;font-size:.85em;margin-right:8px}
+.legend{display:flex;flex-wrap:wrap;gap:10px 16px;margin:0 0 22px;padding:0 4px;font-size:13px;color:var(--text-muted)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.legend em{font-style:normal;font-size:11px;margin-left:4px;opacity:.7}
+main.transcript{display:flex;flex-direction:column;gap:14px}
+.turn{display:grid;grid-template-columns:116px 1fr;gap:12px;align-items:start}
+.transcript.plain .turn,.turn.plain{display:block;grid-template-columns:none}
+.transcript.plain .label,.turn.plain .label{display:none}
+.transcript.plain .content,.turn.plain .content{padding:14px 18px;border-radius:12px;background:var(--cbg,rgba(255,255,255,.04));border-left:3px solid var(--c,#3b6ea5)}
+.transcript.plain .content p{margin:0 0 .85em}.transcript.plain .content p:last-child{margin-bottom:0}
+.label{padding-top:10px}
+.badge{display:inline-block;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:8px;white-space:nowrap;max-width:112px;overflow:hidden;text-overflow:ellipsis;background:var(--cbg);color:var(--c)}
+html.light .badge{background:var(--cbgl)}
+.content{background:var(--bg-card);border:1px solid var(--border);border-left:4px solid var(--c);border-radius:var(--radius);padding:14px 18px;box-shadow:var(--shadow);min-width:0}
+.content p{margin:0 0 .85em}.content p:last-child{margin-bottom:0}
+.tag{display:inline-block;font-size:11.5px;line-height:1.4;padding:1px 7px;margin:0 2px;border-radius:6px;background:var(--tag-bg);color:var(--tag-text);font-weight:500;vertical-align:1px}
+.marker-line{text-align:center;padding:4px 0}.marker-line .tag{font-size:12px;opacity:.85}
+footer.note{margin-top:36px;padding-top:16px;border-top:1px solid var(--border);color:var(--text-muted);font-size:.85rem;text-align:center}
+#prog{position:fixed;top:0;left:0;height:3px;background:var(--link);width:0;z-index:50}
+#bar{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--border);display:none;gap:8px;align-items:center;padding:8px 16px;flex-wrap:wrap}html.js #bar{display:flex}
+#bar input,#bar select,button{font:inherit;font-size:13px;padding:4px 10px;border:1px solid var(--border);border-radius:6px;background:var(--bg-card);color:var(--text)}
+button{cursor:pointer}#bar .sp{flex:1}#cnt{font-size:12px;color:var(--text-muted)}
+mark{background:var(--hl);color:inherit;border-radius:2px}mark.cur{outline:2px solid var(--link)}
+.hide{display:none!important}
+#top{position:fixed;right:20px;bottom:24px;width:42px;height:42px;border-radius:50%;display:none}html.js #top.on{display:block}
+@media(max-width:560px){.turn{grid-template-columns:1fr;gap:6px}.label{padding-top:0}.wrap{padding:20px 12px 60px}header.hero{padding:20px 16px}}
+
+/* two-layer: summaries → body */
+.summaries{margin:0 0 28px}
+.sum-head{margin:0 0 14px}
+.sum-head h2{font-size:1.15rem;margin:0 0 4px;font-weight:700}
+.sum-hint{margin:0;color:var(--text-muted);font-size:.88rem}
+.sum-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:none}
+.sum-item{margin:0}
+.sum-card{display:block;text-decoration:none;color:inherit;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow);transition:border-color .15s,box-shadow .15s}
+.sum-card:hover{border-color:var(--link);box-shadow:0 0 0 1px var(--link)}
+.sum-top{display:flex;align-items:baseline;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.sum-num{flex:0 0 auto;width:1.6em;height:1.6em;border-radius:50%;background:var(--link);color:#fff;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.sum-title{font-weight:700;font-size:1.02rem;flex:1;min-width:0}
+.sum-go{font-size:12px;color:var(--link);white-space:nowrap;font-weight:500}
+.sum-body{margin:0 0 .7em;color:var(--text);font-size:.95rem;line-height:1.75}
+.sum-body:last-child{margin-bottom:0}
+.body-div{margin:28px 0 12px;padding-top:18px;border-top:1px solid var(--border)}
+.body-h{font-size:1.15rem;margin:0;font-weight:700}
+.body-sec{margin:0 0 22px;scroll-margin-top:56px}
+.body-sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 10px;flex-wrap:wrap}
+.body-sec-head h3{font-size:1.05rem;margin:0;font-weight:700}
+.back-sum{font-size:12px;color:var(--link);text-decoration:none;white-space:nowrap}
+.back-sum:hover{text-decoration:underline}
+
+/* per-speaker colors */
+.spk-0{--c:#3b6ea5;--cbg:#25313f;--cbgl:#e7eef4}
+.spk-1{--c:#c0663a;--cbg:#4a2f21;--cbgl:#f7ede7}
+.spk-x{--c:#78716c;--cbg:#36322f;--cbgl:#efeeed}
+</style></head><body>
+<div id="prog"></div>
+<div id="bar"><input id="q" type="search" placeholder="搜索全文…" size="14"><button id="prev" type="button">↑</button><button id="next" type="button">↓</button><span id="cnt"></span>
+<select id="spk"><option value="">全部发言人</option><option value="tim">蒂姆·斯卡夫（Tim Scarfe）</option><option value="yosef">约瑟夫·格罗津斯基（Yosef Grodzinsky）</option><option value="chomsky">诺姆·乔姆斯基（Noam Chomsky）</option><option value="lab">于利希脑实验室团队（Jülich INM-1）</option><option value="clips">历史片段 / 其他受访者</option></select><span class="sp"></span><button id="theme" type="button" title="切换明暗">🌓</button></div>
+<div class="wrap">
+<header class="hero">
+<div class="eyebrow"><span class="pill accent">Machine Learning Street Talk</span><span class="pill">2026-12-24</span></div>
+<h1>大模型真的懂语言吗？从 50 微米脑切片、省略句大考到布罗卡区神经实证｜神经语言学先驱约瑟夫·格罗津斯基</h1>
+<p class="sub">嘉宾：约瑟夫·格罗津斯基（Yosef Grodzinsky，神经语言学家、乔姆斯基门生） · 约 80 分钟（4825 秒）</p>
+<p class="sub">链接：<a class="yt-link" href="https://www.youtube.com/watch?v=gNyceR67wOg" target="_blank" rel="noopener">https://www.youtube.com/watch?v=gNyceR67wOg</a></p>
+<details class="meta"><summary>元信息 / 字幕说明</summary><dl class="meta-grid"><div class="meta-row"><dt>节目</dt><dd>Machine Learning Street Talk</dd></div><div class="meta-row"><dt>发布时间</dt><dd>2026-12-24</dd></div><div class="meta-row"><dt>时长</dt><dd>约 80 分钟（4825 秒）</dd></div><div class="meta-row"><dt>字幕来源</dt><dd>YouTube 英文字幕（yt-dlp 提取），中文为全文通顺改写。</dd></div><div class="meta-row"><dt>视频 ID</dt><dd>gNyceR67wOg</dd></div></dl></details></header>
+<section class="card intro">
+<h3>一句话概述</h3><p>机器学习深度播客 Machine Learning Street Talk（MLST）走进德国于利希研究中心（Forschungszentrum Jülich）的脑科学实验室，专访神经语言学先驱、诺姆·乔姆斯基（Noam Chomsky）的长期门生约瑟夫·格罗津斯基（Yosef Grodzinsky）。围绕“大语言模型究竟是在理解语言，还是仅仅在表演语言”这一核心争议，双方从 50 微米人类脑切片与偏振光纤维成像出发，结合省略句白板测试、六层中心嵌套反例、布罗卡区（Broca's area）失语症与清醒开颅手术实证，以及首次公开的 2023 年乔姆斯基访谈片段，系统回应了杰弗里·辛顿（Geoffrey Hinton）的“预测即理解”论断，并探讨语言学与 AI 工程携手合作的现实路径。</p>
+<h3>核心要点 / 章节概览</h3><ul><li>评测基准的错位：辛顿宣称神经网络在语言处理上远胜乔姆斯基学派，但约瑟夫指出 AI 界依赖的是“普通人版图灵测试”和纯文本任务，就像只在笔直高速公路上测自动驾驶，根本未触及语言的极端结构约束。</li><li>省略句与 GPT-5.5 实测：针对“没有下一个词可预测”的省略句（如 John walked his dog and so did Bill and Mary），3 岁儿童即可凭极少语料掌握其严格约束；Claude 仍过度宽松，GPT-5.5 虽通过测试却直接套用了语义学教科书的 λ 抽象符号，暴露出“死记应用”而非“自主习得”的可解释性黑箱。</li><li>“太好”的机器与 GPT-N 悖论：人类在三层中心嵌套句上就会认知崩溃，ChatGPT 却能像剥洋葱一样轻松拆解六层——若要模拟人类认知，机器恰恰必须在人类崩溃之处崩溃，一味堆叠算力和注意力头只会背道而驰。</li><li>抽象语法在脑组织中的物理实证：通过布罗卡区脑卒中失语症实验、健康人 fMRI 结合于利希精细脑图谱，以及杜塞尔多夫胶质瘤清醒开颅微电流刺激手术，约瑟夫证实句法“移位（MOVE）”确实定位于布罗卡区，而“逻辑否定”则坐落于语言区与前额叶推理区之间的过渡地带。</li><li>击穿“频率与预测”假说的临床反例：英语中最高频词“the”恰恰在布罗卡失语症患者口中系统性脱落，这让单纯基于词频和下一词预测的模型陷入无法解释的困境。</li><li>语言学如何赋能 AI 工程：语言学家可帮助 AI 告别低效重复的维基百科灌料、构建覆盖稀有结构的基准与训练集（防范合同暗藏歧义），并利用认知结构约束将无效注意力矩阵置零以大幅降低电费；援引经济史学家乔尔·莫基尔（Joel Mokyr）的洞见，缺乏科学认识论支撑的纯工程终将陷入边际收益递减。</li></ul>
+<h3>值得看 / 可跳过</h3><p class="verdict">强烈推荐完整观看或精读。这并非一场非黑即白的意识形态口水战，而是一次难得的跨学科深度对话——既有德国脑切片实验室与超算中心的实地探访、乔姆斯基中风前最后一次未公开访谈，也有极具杀伤力的语言学与神经科学反例，能让 AI 从业者跳出“堆参数即正义”的思维定式。</p>
+<h3>适合人群</h3><p>大模型与 NLP 研发工程师、AI 可解释性与评测研究者、认知科学与神经语言学爱好者，以及关心“AI 是否真正具备理解力”的深度科技读者。</p>
+</section>
+<nav class="summaries" id="summaries">
+<div class="sum-head"><h2>逐段总结</h2><p class="sum-hint">点某一段可跳到下方对应原文</p></div>
+<ol class="sum-list">
+<li class="sum-item">
+<a class="sum-card" href="#sec-s01">
+<div class="sum-top"><span class="sum-num">1</span><span class="sum-title">00:00 开场：乔姆斯基学派与辛顿 AI 革命的世纪交锋</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">开篇直指当代语言与 AI 领域的两大阵营对立：一方是以诺姆·乔姆斯基为代表的规则与结构学派，另一方是以杰弗里·辛顿为代表的统计预测与深度学习阵营。约瑟夫反驳辛顿“神经网络语言处理远胜乔姆斯基学派”的论断，直指其基准有误；随后回顾 1980 年代 MIT 礼堂的一段历史交锋——面对哲学家杰里·福多关于“心智模块化”的质询，年轻的辛顿回答“我完全不反对由多个小型神经网络构成不同模块”。这句话启发约瑟夫用毕生精力去探索“认知碎片”如何落脚于“大脑碎片”。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s02">
+<div class="sum-top"><span class="sum-num">2</span><span class="sum-title">03:42 认知碎片与大脑碎片：于利希超算、布罗卡区与省略句谜题</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">节目组来到德国于利希研究中心，这里仅相隔 200 米便坐落着全球顶级 AI 超算 JUPITER 与顶尖神经解剖研究所 INM-1。实验室团队展示人类大脑沟回如同指纹般因人而异，且三分之二的大脑皮层隐藏在脑沟褶皱深处，导致布罗卡区（44/45 区）根本无法靠肉眼地形划定边界，必须沿袭布罗德曼 125 年前的思想，通过显微镜下的细胞构筑学（cytoarchitecture）精细分区。紧接着，约瑟夫在白板上亮出核心语言规则范例——省略句“John walked his dog and so did Bill and Mary”，抛出灵魂拷问：当“下一个词根本不存在”时，大模型究竟在预测什么？</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s03">
+<div class="sum-top"><span class="sum-num">3</span><span class="sum-title">08:06 切片大脑与失语症起点：50 微米显微成像与语言定位</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">在实验室里，博士生丹尼斯·卡尔贝演示如何在零下 50℃ 下将冷冻固定的人脑切成 50 微米薄片，并与 MRI 空间配准重建 3D 脑图谱。约瑟夫敏锐区分了弥漫性神经退行病变与局灶性脑卒中病灶在研究方法上的根本差异；随后研究员展示偏振光成像如何利用神经髓鞘的双折射物理特性还原脑内纤维束走向（并提及以此数据训练人脑基础模型）。略过 GiveDirectly 赞助口播后，对话回到约瑟夫的学术起点：1980 年代初，他如何从脑卒中失语症出发，突破自 1860 年以来将语言拆解为“听、说、读、写、复述”的传统模态观，转向追问抽象语法结构在脑中的解剖定位。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s04">
+<div class="sum-top"><span class="sum-num">4</span><span class="sum-title">15:26 错误的记分牌：为何图灵测试与纯文本基准误导了 AI 评估</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">约瑟夫回忆辛顿在刚得知获颁 2024 年诺贝尔物理学奖半小时后，接受诺奖官网主持人亚当·史密斯采访时的发言：辛顿直言希望诺奖能让乔姆斯基学派认真对待他，并坚称神经网络真正理解自己所说的话。约瑟夫对此提出尖锐质疑：辛顿凭什么下此断语？AI 界长期使用的其实是一种“普通语言理解者版图灵测试”，只看写故事、做摘要等纯文本表现。然而日常文本中的句法结构极为有限，用纯文本测试大模型，无异于只在笔直的 61 号公路上检验自动驾驶汽车，或把物理学等同于研究桌椅板凳而非基本粒子。要真正评估语言能力，必须先重建正确的基准与训练集。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s05">
+<div class="sum-top"><span class="sum-num">5</span><span class="sum-title">20:18 语法大考：省略句测试、GPT-5.5“吃下语义学教材”与乔姆斯基未公开访谈</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">对比人类习得与大模型训练的数据量：儿童 6 岁前最多接触约 3000 万句、3 岁仅约 1500 万句，却已能精准掌握动词短语省略及代词约束——例如在“John walked his dog and so did Bill and Mary”中，只能是全员遛约翰的狗或各自遛自己的狗，严禁“比尔遛玛丽的狗、玛丽遛比尔的狗”的交叉解读。约瑟夫实测发现，Claude 依然过度宽松，而 GPT-5.5 虽然答对，却在推理中直接引用语义学教材的 λ 抽象符号，说明它只是“吃下并套用了教科书”，而非从零悟出约束；结合苏巴劳·坎巴帕蒂关于思维链（CoT）实为潜在空间因果而非真实思维写照的观点，凸显了大模型的可解释性黑箱。随后约瑟夫解释新书名《语言有多深刻地属于人类？》的双关含义，并穿插 2023 年 6 月乔姆斯基中风前最后一次未公开访谈：乔姆斯基指出大模型训练的是高度规整且混杂短期记忆等非语言因素的产出样本，犹如好用的推土机，能铲雪却算不上科学贡献。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s06">
+<div class="sum-top"><span class="sum-num">6</span><span class="sum-title">35:35 “太好”的机器：中心嵌套、GPT-N 悖论与可解释性黑箱</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">针对新书中的经典案例，人类面对三层中心嵌套句（如“The man who the woman who the child kissed saw fell”）便会彻底宕机，ChatGPT 却能像剥洋葱一样轻松拆解六层。约瑟夫指出，若目标是造一个理解人类认知的科学模型，它恰恰应该在人类崩溃的地方崩溃，而大模型唯一的招数就是不断堆叠算力，这只会让它离人类认知机制越来越远。他引用 MIT 学者丹尼·福克斯提出的“GPT-N 问题”：每当你指出 GPT-N 的局限，工程师就说“那 GPT-(N+1) 呢”，却根本给不出为何增加注意力头或万亿参数就能奏效的因果解释。面对“追求清晰语法规则过于浪漫”的质疑，他反问粒子物理学家每天做实验写方程难道也算浪漫吗，并回忆当年与史蒂文·平克就莫里斯·哈勒音系理论的辩论，强调自己从不说“永远无法知道”，只看方法论与经验证据。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s07">
+<div class="sum-top"><span class="sum-num">7</span><span class="sum-title">45:13 名为“移位（MOVE）”的规则：长距离依赖、理想化方法论与最简方案</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">以疑问句“Which boy is the girl pushing?”为例，阐释语言学中的“移位（MOVE）”规则与底层逻辑形式。约瑟夫展示移位约束绝非简单的线性距离问题：跨越多个宾语从句的长距离提问完全合法，但一旦试图从“听说某个谣言”这类名词补语结构中提取疑问词就会立刻违反语法。面对“现实语言太复杂，逻辑形式过于理想化”的常见反驳，他借用中学物理实验课上的无摩擦气垫导轨指出，所有科学都必须通过理想化来隔离变量、逐个击破。最后梳理了生成语法的演进：从早期像写 Lisp 程序一样堆砌繁复的短语结构规则，逐步归约提炼为乔姆斯基的“最简方案（Minimalist Program）”，最终收敛为“合并（Merge，二元集合形成）”与“移位（Move）”两大极简而普适的核心操作。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s08">
+<div class="sum-top"><span class="sum-num">8</span><span class="sum-title">52:21 语法的神经地址：布罗卡区、清醒开颅手术与逻辑否定的脑定位</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">如何证明白板上的“移位”在物理大脑中真实存在？约瑟夫亮出三重硬核神经科学证据：第一，布罗卡区受损的失语症患者在理解主语关系从句时表现正常，但在涉及复杂移位的宾语关系从句上正确率骤降至 50%（纯靠猜）；第二，健康人的 fMRI 扫描结合于利希细胞构筑脑图谱，精准锁定了布罗卡区激活；第三，他在杜塞尔多夫参与胶质瘤清醒开颅手术，在术中唤醒患者并用微电流制造局部暂时性麻痹，直接观察到含句法移位与语义否定的复杂句理解能力断崖式下降。他还以负向极性词（如 ever 与 less/more 的搭配差异）揭示了“逻辑否定”的脑区定位恰好位于语言区与背外侧前额叶（DLPFC）推理区之间，充当将自然语言翻译为逻辑语言的桥梁。面对“语言遍布全脑或颞中回”的质疑，他以 2021/2022 年严格元分析回击（唯一跨实验稳定浮现的只有布罗卡区），并辛辣批评某些用 NPR 播客做“自然语料”扫描的研究无异于“往粒子加速器里扔椅子”。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s09">
+<div class="sum-top"><span class="sum-num">9</span><span class="sum-title">1:03:38 什么会改变他的看法？模块化神经网络、定冠词反例与 NLP 课程的“四页幻灯片”</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">当被问及如果未来大模型彻底攻克代词、省略句和移位，是否会退守“它仍不懂语言”时，约瑟夫坦然表示那绝非退缩而是巨大进步——若大模型能系统性复现语言学理论的各个模块，恰恰印证了 40 年前辛顿向福多提出的“模块化神经网络”构想（尽管乔姆斯基在插入片段中仍坚持硅基复现难以揭示有机体本质）。针对辛顿“下一词预测必然内化深层结构”的强论证，约瑟夫抛出一个临床杀手锏：英语中出现频率最高的词“the”，恰恰在布罗卡失语症患者口中系统性脱落，任何纯频率或预测模型都必须先解释这一事实。接着他剖析为何“零频率不合语法句”与“零频率荒诞合语法句”只能依靠语法原则加以区分，并幽默吐槽现代大学 NLP 课程千篇一律的四页开场 PPT（第一页乔姆斯基，第二页 IBM 贾里尼克“每开除一个语言学家性能就上升”，第三页宾州树库，第四页直接上公式、拜拜语言学）。最后强调，一个好理论必须同时回答“为何如此”与“为何不能如此”，并且必须符合人类没有核电站拖在身后的生物学约束。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s10">
+<div class="sum-top"><span class="sum-num">10</span><span class="sum-title">1:12:03 语言学家能为 AI 提供什么：高质语料、稀疏节能与莫基尔的科学史警示</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">收官部分转向建设性合作，约瑟夫向 AI 工程师提出三项具体方案：首先，停止用句式高度雷同的维基百科暴力灌料，借助语言学构造覆盖稀有复杂句式的精炼训练集与严苛基准——试想若机器起草的百万美元合同中暗藏句法歧义，没人敢直接签字；其次，把语言学与脑科学的功能约束引入架构，将注意力头中大量冗余矩阵乘法置零，直接帮大模型省下巨额电费；再次，向视觉神经科学（如 DiCarlo、Yamins、Poggio 团队）学习，打造可解析、可对照测量的机制模型。最后，他援引 2025 年诺贝尔经济学奖得主、经济史学家乔尔·莫基尔（Joel Mokyr）关于英国工业革命（以及人类从嚼柳树皮到化学提纯阿司匹林）的研究作结：没有不断拓宽的科学认识论基础，纯靠工程技巧终将撞上边际收益递减的南墙——语言学家与 AI 社区必须坐到一起，携手前行。</p>
+</a></li>
+</ol></nav>
+<div class="body-div" id="body"><h2 class="body-h">原文</h2></div>
+<div class="legend"><span class="spk-0">蒂姆·斯卡夫（Tim Scarfe）<em>主持</em></span><span class="spk-1">约瑟夫·格罗津斯基（Yosef Grodzinsky）<em>嘉宾</em></span><span class="spk-0">诺姆·乔姆斯基（Noam Chomsky）<em>嘉宾</em></span><span class="spk-1">于利希脑实验室团队（Jülich INM-1）<em>嘉宾</em></span><span class="spk-0">历史片段 / 其他受访者<em>嘉宾</em></span></div>
+<main class="transcript" id="main">
+<section class="body-sec" id="sec-s01">
+<div class="body-sec-head"><h3>00:00 开场：乔姆斯基学派与辛顿 AI 革命的世纪交锋</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 guest" data-spk="clips"><div class="label"><span class="badge" title="历史片段 / 其他受访者">片段</span></div><div class="content">
+<p><span class="t">00:00</span>（开场混剪 · 杰弗里·辛顿原声）说到杰弗里·辛顿（Geoffrey Hinton），他曾表示：“我们的神经网络在语言处理方面的表现，远胜乔姆斯基学派语言学（Chomsky school of linguistics）迄今为止所取得的任何成就。”</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="yosef"><div class="label"><span class="badge" title="约瑟夫·格罗津斯基（Yosef Grodzinsky）">约瑟夫</span></div><div class="content">
+<p><span class="t">00:12</span>他凭什么这么说？他到底用了什么评测基准（benchmarks）才敢下如此武断的结论？我可以向你保证，他用的根本不是正确的基准。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="tim"><div class="label"><span class="badge" title="蒂姆·斯卡夫（Tim Scarfe）">蒂姆</span></div><div class="content">
+<p><span class="t">00:24</span>一边从规则出发建构语言，另一边靠预测下一个词来学习语言。为此，我们专程前往德国的一座脑科学实验室，去追问两个谜题：为什么有些脑卒中患者会专门漏掉“the”这个词？又为什么人类在面对某些句子时会彻底宕机，而 ChatGPT 却能像剥洋葱一样轻松把它们一层层拆开？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="yosef"><div class="label"><span class="badge" title="约瑟夫·格罗津斯基（Yosef Grodzinsky）">约瑟夫</span></div><div class="content">
+<p><span class="t">00:41</span>IBM 的弗雷德·贾里尼克（Fred Jelinek）曾说过一句名言：“每当我开除一名语言学家，我的系统性能就会上升一点。”</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="chomsky"><div class="label"><span class="badge" title="诺姆·乔姆斯基（Noam Chomsky）">乔姆斯基</span></div><div class="content">
+<p><span class="t">00:49</span>（预告片段）那么它能告诉我们任何关于语言的洞见吗？理论上或许可能，但举证责任在那些认为它能提供洞见的人身上。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="yosef"><div class="label"><span class="badge" title="约瑟夫·格罗津斯基（Yosef Grodzinsky）">约瑟夫</span></div><div class="content">
+<p><span class="t">00:58</span>（预告片段）人工智能不可能仅仅靠不断堆砌越来越多的注意力头（attention heads），就在语言领域取得真正的突破。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="tim"><div class="label"><span class="badge" title="蒂姆·斯卡夫（Tim Scarfe）">蒂姆</span></div><div class="content">
+<p><span class="t">01:08</span>（预告片段）那你是否同意这样一种说法：我们永远也无法知道一个 GPT 模型是否真的理解了我们？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="yosef"><div class="label"><span class="badge" title="约瑟夫·格罗津斯基（Yosef Grodzinsky）">约瑟夫</span></div><div class="content">
+<p><span class="t">01:23</span>这场学术冲突的两位旗手，一边是著名语言学家、也是我多年来的个人导师诺姆·乔姆斯基（Noam Chomsky），另一边是过去二三十年来引领人工智能革命的杰弗里·辛顿。在我看来，真正正确的做法是设法让这两大阵营坐下来对话，这会让所有人受益。</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="clips"><div class="label"><span class="badge" title="历史片段 / 其他受访者">片段</span></div><div class="content">
+<p><span class="t">01:51</span>（历史片段 · 辛顿等 AI 学者观点）乔姆斯基最著名的论断之一是：单靠统计模型无法解决语言习得问题。我想现在完全可以说，这一论断已经被证伪了。我认为当下这些系统的运作方式，恰恰印证了我们当初的信念——每当你试图用明文规则去写下语法规范时，立刻就会冒出无穷无尽的边界特例，最终变成一个无解的难题。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="tim"><div class="label"><span class="badge" title="蒂姆·斯卡夫（Tim Scarfe）">蒂姆</span></div><div class="content">
+<p><span class="t">02:18</span>其实，这两大阵营早在几十年前就曾正面交锋，而且约瑟夫当时就在现场。那是 1980 年代的麻省理工学院（MIT），年轻的杰弗里·辛顿正在台上介绍神经网络，台下坐着刚刚提出“心智的不同部分以独立模块运作”的哲学家杰里·福多（Jerry Fodor）。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="yosef"><div class="label"><span class="badge" title="约瑟夫·格罗津斯基（Yosef Grodzinsky）">约瑟夫</span></div><div class="content">
+<p><span class="t">02:41</span>辛顿讲完后，福多站起身问道：“那模块化（modularity）怎么说？”辛顿回答道：“听着，我完全不反对模块化。就我而言，完全可以存在许多小型模块，每个模块各自用一个小型的神经网络搭建而成。我对此非常乐意。”福多听了只说了一句“好吧”，便坐了下来。我一辈子都没忘掉这个回答，因为那是有史以来第一次，有人给了我哪怕一丝线索，让我开始思考语言学原理究竟如何在大脑中被物理实例化。从那以后我所做的一切，正是怀着这个念头去寻找“认知碎片”与“大脑碎片”之间的对应关系。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s02">
+<div class="body-sec-head"><h3>03:42 认知碎片与大脑碎片：于利希超算、布罗卡区与省略句谜题</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="tim"><div class="label"><span class="badge" title="蒂姆·斯卡夫（Tim Scarfe）">蒂姆</span></div><div class="content">
+<p><span class="t">03:30</span>为了寻找那些“大脑碎片”，约瑟夫与一群解剖学家展开合作，他们正以极其精细的微观尺度绘制整个人脑图谱。我们专程去拜访了他们，而这种级别的脑图谱绘制，需要耗费惊人的算力。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="lab"><div class="label"><span class="badge" title="于利希脑实验室团队（Jülich INM-1）">实验室</span></div><div class="content">
+<p><span class="t">03:43</span>（于利希超算中心主任托马斯·利珀特 / Thomas Lippert）我们现在身处德国于利希研究中心（Forschungszentrum Jülich）。就在离这里仅仅 200 米远的地方，坐落着于利希超级计算中心（Jülich Supercomputing Center），里面运行着一台名为 JUPITER 的超级计算机，它很可能是目前全球规模最大的 AI 训练机器之一。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="tim"><div class="label"><span class="badge" title="蒂姆·斯卡夫（Tim Scarfe）">蒂姆</span></div><div class="content">
+<p><span class="t">03:58</span>如果你想画一张标注“语言位于大脑何处”的地图，它必须适用于每一个人的大脑。但这恰恰是一个巨大的难题。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="lab"><div class="label"><span class="badge" title="于利希脑实验室团队（Jülich INM-1）">实验室</span></div><div class="content">
+<p><span class="t">04:07</span>（实验室研究员）如果你见过一只大鼠的大脑，那你就等于见过所有大鼠的大脑了。但如果你观察人类的大脑，就会发现每个人的大脑表面形态都截然不同，就像指纹一样独一无二。你所做的每一件事都会改变你的大脑，你没做的事同样会改变它；大脑形态与你的遗传基因、所受教育以及日常所有活动都息息相关。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="yosef"><div class="label"><span class="badge" title="约瑟夫·格罗津斯基（Yosef Grodzinsky）">约瑟夫</span></div><div class="content">
+<p><span class="t">04:32</span>语言可以被拆解为许许多多的功能组件，而我多年来一直在努力寻找这些功能各自栖身的解剖学组件。你们在这里绘制的精细脑图谱（Julich-Brain）对我而言简直是天作之合。原因可以追溯到大约 125 年前布罗德曼（Korbinian Brodmann）提出的构想：功能实际上是从细胞构筑（cytoarchitecture）中涌现出来的。因此，如果能依据细胞构筑来划分大脑区域，或许也就顺理成章地按功能划分了大脑。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="lab"><div class="label"><span class="badge" title="于利希脑实验室团队（Jülich INM-1）">实验室</span></div><div class="content">
+<p><span class="t">05:13</span>这是一个用于学生教学演示的人类大脑标本。从宏观解剖上看，它的结构很清晰：前端、后端，以及左右两个大脑半球。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="yosef"><div class="label"><span class="badge" title="约瑟夫·格罗津斯基（Yosef Grodzinsky）">约瑟夫</span></div><div class="content">
+<p><span class="t">05:32</span>这里就是布罗卡区（Broca's area）的两个组成部分：后半部分称为 44 区（area 44），前半部分称为 45 区（area 45），这正是我们最核心的研究对象。但正如你看到的，肉眼观察非常模糊，你根本看不清每个区域的边界在哪里。首先，大约三分之二的大脑皮层组织都深埋在这些名为“脑沟（sulci）”的小山谷里——整整三分之二！这意味着仅凭表面地形起伏根本说明不了问题，因为绝大多数关键组织都藏在折叠深处。这其实也是这座研究所的卡尔·齐勒斯（Karl Zilles）多年前得出的著名结论。其次，即便你想依赖表面地形，边界究竟该划在这里还是那里？完全看不清楚。要解开这个难题，就必须把大脑放到显微镜下去看——我想马库斯（Markus Cremer）待会儿就会向我们展示这一步。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="tim"><div class="label"><span class="badge" title="蒂姆·斯卡夫（Tim Scarfe）">蒂姆</span></div><div class="content">
+<p><span class="t">06:38</span>先稍等一下，我们一会儿再回到大脑标本上来。在此之前，我先带大家看看约瑟夫真正在寻找的“语言规则”究竟长什么样。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="yosef"><div class="label"><span class="badge" title="约瑟夫·格罗津斯基（Yosef Grodzinsky）">约瑟夫</span></div><div class="content">
+<p><span class="t">06:45</span>来看白板上这个很好的例子：“John walked his dog and so did Bill and Mary.”（约翰遛了他的狗，比尔和玛丽也是。）这句话由两个分句组成，前半句是“John walked his dog”，接着是连词“and”，后面是“so did Bill and Mary”。第一个谜题是：比尔和玛丽到底干了什么？答案非常明确——他们遛了某条狗。这句话绝不可能意味着他们煮了一条狗，也不可能意味着他们买了一只猫，它只能表示他们遛了某条狗。这就是语言学中的“省略（ellipsis）”。之所以它特别值得关注，是因为大语言模型的核心机制是“预测下一个词（next word prediction）”，那么问题来了：当下一个词根本缺失时，模型究竟在预测什么？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="tim"><div class="label"><span class="badge" title="蒂姆·斯卡夫（Tim Scarfe）">蒂姆</span></div><div class="content">
+<p><span class="t">07:42</span>而且被省略的含义并不是随意填补的。英语允许每个人各自遛自己的狗，也允许大家一起遛同一条狗，但它绝对禁止“交叉互换”——也就是不允许解读为比尔遛了玛丽的狗、而玛丽遛了比尔的狗。学校里从来没人教过这条规矩，但每个人似乎都能凭直觉精准把握。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s03">
+<div class="body-sec-head"><h3>08:06 切片大脑与失语症起点：50 微米显微成像与语言定位</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="tim"><div class="label"><span class="badge" title="蒂姆·斯卡夫（Tim Scarfe）">蒂姆</span></div><div class="content">
+<p><span class="t">08:06</span>现在我们回到大脑实验室。约瑟夫说必须靠显微镜才能看清布罗卡区从哪儿开始、到哪儿结束，但光线无法穿透一整颗大脑，因此研究人员必须把大脑切成极其纤薄的垂直切片。我们到访时，丹尼斯（Denise Kalbe）正好切到其中一颗大脑的一半。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="lab"><div class="label"><span class="badge" title="于利希脑实验室团队（Jülich INM-1）">实验室</span></div><div class="content">
+<p><span class="t">08:27</span>（博士生丹尼斯·卡尔贝 / Denise Kalbe）我是丹尼斯·卡尔贝，神经科学与医学研究所（INM-1）的博士生。我研究一种罕见的神经退行性疾病，重点观察患者大脑中神经纤维构筑和细胞构筑的变化。眼前这颗患者的大脑，我们正从后往前逐片切开，目前大概完成了三分之一。我们会先获取患者的核磁共振（MRI）影像，再在每切下一刀时拍摄脑块断面照片（block-face images）。最终把所有图像在 MRI 空间中三维重建起来，并将后续通过偏振光成像（polarized light imaging）、散射光成像及组织染色得到的每一片数据全部配准融合，从而构建出这位患者大脑病变的三维精细图谱。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="tim"><div class="label"><span class="badge" title="蒂姆·斯卡夫（Tim Scarfe）">蒂姆</span></div><div class="content">
+<p><span class="t">09:20</span>参观前，约瑟夫和我一直在聊脑卒中（stroke）。当他看到丹尼斯的工作时，特意强调了一个非常关键的区别。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="yosef"><div class="label"><span class="badge" title="约瑟夫·格罗津斯基（Yosef Grodzinsky）">约瑟夫</span></div><div class="content">
+<p><span class="t">09:32</span>我想特别指出，这类病理研究与我们先前讨论的脑卒中在根本性质上是不同的。神经退行性病变在解剖学上是弥漫性（diffuse）的，它广泛影响不同部位的神经纤维；而脑卒中则是局灶性（focal）的——如果运气够好，我们能够非常精确地界定病灶边界、测量病灶体积，并看清它究竟在多大程度上落在布罗卡区等特定区域内。所以两者的研究范式截然不同。另外你们快看，刚切下来的这一片有多皱巴！每一片有多厚？50 微米！薄到难以想象。接下来你必须把这片卷曲的组织展平，同时把形变降到最低、还要精确计算形变误差——这极其困难，你们今天看到的可是非常难得的画面。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="lab"><div class="label"><span class="badge" title="于利希脑实验室团队（Jülich INM-1）">实验室</span></div><div class="content">
+<p><span class="t">10:58</span>（丹尼斯·卡尔贝）顺带一提，这颗大脑经过了固定和冷冻处理，切片是在零下 50 摄氏度的低温下进行的，所以你们看到的整套装置都非常冰冷。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="tim"><div class="label"><span class="badge" title="蒂姆·斯卡夫（Tim Scarfe）">蒂姆</span></div><div class="content">
+<p><span class="t">11:14</span>布罗卡区并不是孤立运作的，它通过一束束神经纤维与大脑其他区域相连，而同样的切片也能把这些纤维清晰地显现出来。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="lab"><div class="label"><span class="badge" title="于利希脑实验室团队（Jülich INM-1）">实验室</span></div><div class="content">
+<p><span class="t">11:25</span>（马库斯·克雷默 / Markus Cremer）我们分析神经纤维利用的是它本身的一种物理特性。这里有两片偏振滤光片：如果方向一致叠放，光线就会透过去；如果把其中一片旋转 90 度，光线就会被完全阻挡。当我们把脑切片夹在两片正交滤光片中间时，你们看，部分神经纤维亮了起来！这是因为神经髓鞘（myelin）的双折射（birefringence）效应改变了光路，让光线穿透了滤光片。随着我手动旋转偏振片，不同角度下就能捕获到不同的光学信息，从而精确推算出每束纤维的三维走向。把所有这些脑切片拼合起来，就构成了三维人类脑图谱——而借助这套海量数据，我们甚至可以训练出人类大脑的基础模型（foundation model）。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="tim"><div class="label"><span class="badge" title="蒂姆·斯卡夫（Tim Scarfe）">蒂姆</span></div><div class="content">
+<p><span class="t">12:48</span>[本段为公益组织 GiveDirectly 商业赞助口播，略去。]</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="tim"><div class="label"><span class="badge" title="蒂姆·斯卡夫（Tim Scarfe）">蒂姆</span></div><div class="content">
+<p><span class="t">13:29</span>约瑟夫的学术生涯正是从研究失语症（aphasia）起步的。失语症往往发生在脑卒中之后，患者会丧失某一部分特定的语言能力。研究者自然要查看大脑，找出受损的部位究竟在哪里。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="yosef"><div class="label"><span class="badge" title="约瑟夫·格罗津斯基（Yosef Grodzinsky）">约瑟夫</span></div><div class="content">
+<p><span class="t">13:48</span>当时的核心理念是：语言是一种可定位的功能，它在大脑中拥有专属的神经位点，我们应该去研究它们。这种神经定位研究纲领从 1860 年代起就一直存在，但在 1980 年代初，绝大多数人依然是从“模态”或“活动”的角度来切分语言的——也就是说，把语言等同于说、听、复述、读、写这几种行为。但仔细一想，语言远不止这些。诚然，我们通过说、听等模态使用语言，但语言本身是有结构的：句子是结构化对象，段落有结构，故事也有结构。于是问题来了：这种结构从何而来，又该如何研究？语言学家（过去一个世纪最著名的当属乔姆斯基）已经钻研了很久，但我们面临的关键问题是：人类在语法和语法对象上的能力，究竟如何对应到大脑的物理定位上？这就是我的起点——失语症。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s04">
+<div class="body-sec-head"><h3>15:26 错误的记分牌：为何图灵测试与纯文本基准误导了 AI 评估</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="tim"><div class="label"><span class="badge" title="蒂姆·斯卡夫（Tim Scarfe）">蒂姆</span></div><div class="content">
+<p><span class="t">15:29</span>好，现在让我们回到大语言模型，回到节目开头提到的那个论断。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="yosef"><div class="label"><span class="badge" title="约瑟夫·格罗津斯基（Yosef Grodzinsky）">约瑟夫</span></div><div class="content">
+<p><span class="t">15:35</span>来聊聊杰弗里·辛顿吧。在他刚刚得知自己荣获诺贝尔物理学奖——这大概是任何学者梦寐以求的巅峰时刻——仅仅半小时后，诺贝尔奖官网那位非常聪明的英国主持人亚当·史密斯（Adam Smith）给他打去电话，做了一段十分钟的采访。采访中史密斯问他：“你觉得诺贝尔奖会给你的职业生涯带来什么改变吗？”辛顿回答说：“嗯，也许人们终于会认真对待我了。”史密斯大吃一惊：“你的意思是以前没人认真对待你？”辛顿说：“有那么一个以乔姆斯基为首的语言学派，他们就不把我当回事。但我可以告诉你，我们的神经网络在语言处理上远比乔姆斯基学派迄今做出的任何东西都要强得多。”</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="clips"><div class="label"><span class="badge" title="历史片段 / 其他受访者">片段</span></div><div class="content">
+<p><span class="t">16:47</span>（蒂姆插入辛顿通话原声）辛顿当时原话是这么说的：“希望这能让我更有说服力，当我说这些东西真的理解自己在说什么的时候。”</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="yosef"><div class="label"><span class="badge" title="约瑟夫·格罗津斯基（Yosef Grodzinsky）">约瑟夫</span></div><div class="content">
+<p><span class="t">17:00</span>首先让人玩味的是：为什么他在刚拿了诺贝尔物理学奖、站在人生之巅的那一刻，偏偏急着提这一茬？这是个值得琢磨的问题。但更核心的问题是：他凭什么知道神经网络更强？他用了什么评测基准？作为仔细审视过大量大模型语言研究的人，我可以拍胸脯保证，他用的根本不是正确的基准。当然，并非所有人如此，业内确实有一小撮懂语言学的人在努力建立标准；但总体而言，让语言学背上骂名的那个所谓“基准”，其实就是图灵测试（Turing test）。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="yosef"><div class="label"><span class="badge" title="约瑟夫·格罗津斯基（Yosef Grodzinsky）">约瑟夫</span></div><div class="content">
+<p><span class="t">17:56</span>艾伦·图灵（Alan Turing）1950 年那篇《计算机器与智能》我读过很多遍，那本质上是一个思想实验。但在大多数人眼里，图灵测试的意思是让一台机器和一个人隔着屏障与另一个人对话，由普通人类裁判来分辨谁是机器。也就是说，图灵测试的评判标准取决于一个普通的日常语言理解者。可谁说过这就是正确的科学基准？它根本不是！当你翻看那些吹捧大模型多么神奇的文献，夸的永远是它多擅长编故事、多擅长写文本摘要。可谁说这些就是正确的测试？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="yosef"><div class="label"><span class="badge" title="约瑟夫·格罗津斯基（Yosef Grodzinsky）">约瑟夫</span></div><div class="content">
+<p><span class="t">19:12</span>换个角度想：目前绝大多数大模型的训练集和测试集都是普通纯文本（plain texts）。学界早就知道，普通文本里出现的语言结构种类其实相当有限。那极端边界情况呢？如果只看日常表面现象，那物理学就该只研究桌子和椅子，而不去研究电子和基本粒子了。现实世界是由更底层的要素构成的。仅仅拿日常文本去训练和测试机器，就好比造了一辆只能在笔直的 61 号公路上开直线的自动驾驶汽车，这太荒唐了。所以首要任务，是讨论如何构建正确的评测基准，紧接着才是如何构建正确的训练集。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s05">
+<div class="body-sec-head"><h3>20:18 语法大考：省略句测试、GPT-5.5“吃下语义学教材”与乔姆斯基未公开访谈</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="tim"><div class="label"><span class="badge" title="蒂姆·斯卡夫（Tim Scarfe）">蒂姆</span></div><div class="content">
+<p><span class="t">20:18</span>那我们先从训练集说起。人们常常把大语言模型比作牙牙学语的孩童，但一个人类孩子在学说话时，手头究竟有多少输入数据？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="yosef"><div class="label"><span class="badge" title="约瑟夫·格罗津斯基（Yosef Grodzinsky）">约瑟夫</span></div><div class="content">
+<p><span class="t">20:30</span>即便按相当宽松的估算，一个孩子从出生到 6 岁——就算把子宫里那几个月也算上——总共听到的句子大约只有 3000 万句。相比如今动辄吞下数百亿句语料的大语言模型，这简直微不足道。这是第一个铁一般的事实。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="tim"><div class="label"><span class="badge" title="蒂姆·斯卡夫（Tim Scarfe）">蒂姆</span></div><div class="content">
+<p><span class="t">21:02</span>那评测基准呢？来看看孩子们必须弄懂的这类句子：“John baked bread and Mary a cake.”（约翰烤了面包，玛丽一个蛋糕。）后半句省略了哪个动词？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="yosef"><div class="label"><span class="badge" title="约瑟夫·格罗津斯基（Yosef Grodzinsky）">约瑟夫</span></div><div class="content">
+<p><span class="t">21:11</span>只能是“玛丽烤了一个蛋糕”，绝无其他可能！这句话为真的唯一条件就是玛丽“烤”了蛋糕——你绝不会把它理解成玛丽吃了蛋糕、渴望蛋糕或买了个蛋糕。另一种具备同样性质的句式叫动词短语省略（verb phrase ellipsis），比如“John likes cake and so does Mary”。我为什么专门挑这些句子？因为它们是对当下大模型核心技术——“下一词预测”——的绝佳试金石。AI 界的核心人物伊利亚·苏茨克维（Ilya Sutskever）曾说，能够精准预测下一个词元，就意味着你深刻理解了背后的底层系统。那好，我们来测试一下“根本没有下一个词”的情况：缺失的成分必须被完整补全。而且在语言习得研究中我们有确凿证据：人类儿童早在 3 岁时——那时他们最多只听过约 1500 万个句子——就能准确无误地完成省略句理解。可几乎没人拿这种任务去考大语言模型，于是我亲自去测了。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="tim"><div class="label"><span class="badge" title="蒂姆·斯卡夫（Tim Scarfe）">蒂姆</span></div><div class="content">
+<p><span class="t">23:38</span>回到白板上那句话：“John walked his dog and so did Bill and Mary.”比尔和玛丽遛的到底是谁的狗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="yosef"><div class="label"><span class="badge" title="约瑟夫·格罗津斯基（Yosef Grodzinsky）">约瑟夫</span></div><div class="content">
+<p><span class="t">23:47</span>从排列组合看，这里可以有很多种情况，比如约翰遛自己的狗，而比尔遛玛丽的狗、玛丽遛比尔的狗。但英语语法的奇妙之处在于它施加了极强的约束，只允许两种合法解读：要么三个人都遛了约翰的狗，要么三个人各自遛自己的狗。因为约束如此严格，我就用它去测了 ChatGPT，前两天也测了 Claude。我特意给它们设定了极其明确的语境：每个人都有自己的狗，也允许不止一个人遛同一条狗，从而在现实逻辑上放开所有可能性，专门检验模型能否识别出“被语法禁止”的那些解读。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="yosef"><div class="label"><span class="badge" title="约瑟夫·格罗津斯基（Yosef Grodzinsky）">约瑟夫</span></div><div class="content">
+<p><span class="t">24:55</span>结果早期的机器来者不拒，把所有可能性都接受了；事实上直到现在，Claude 依然过度宽松，什么组合都认。但 ChatGPT 已经迈入了一个新阶段，它现在能明确排除除那两种以外的所有可能。这就引出了两个极其重要的问题：首先，我们真的明白为什么 ChatGPT 5.5 在这方面比 GPT-3 强吗？一年前它还答错，一年后它答对了，但它是怎么做到的？在这个案例里，我们恰好以一种略带讽刺的方式看穿了它的底细——因为它不仅给了答案，还附上了推理过程。一看那段推理就知道，它在回答之前简直像“把一本形式语义学教材当晚饭吃了”！它的文字解释里直接搬出了语义学教科书里的专业符号，比如 λ 抽象（lambda abstraction）表达式。机器显然不可能在自主学习约束的过程中恰好重新发明了人类教材里的 λ 记号。这说明它并不是从零习得了语法，而是非常聪明地把教科书里现成的“省略句代词约束”知识套用到了这道题上。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="tim"><div class="label"><span class="badge" title="蒂姆·斯卡夫（Tim Scarfe）">蒂姆</span></div><div class="content">
+<p><span class="t">27:06</span>我们在节目里经常探讨这个问题。不久前在悉尼的 NeurIPS 大会上，我们再次采访了苏巴劳·坎巴帕蒂（Subbarao Kambhampati）。这里存在一个经典争议：模型的思维链（chain of thought）或口头解释，究竟能不能反映它得出答案的真实过程？思维链到底是“新闻发言人”，还是真正的“指挥官”？说不定它只是事后编造了一套听起来头头是道的说辞。</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="clips"><div class="label"><span class="badge" title="历史片段 / 其他受访者">片段</span></div><div class="content">
+<p><span class="t">27:33</span>（苏巴劳·坎巴帕蒂原声）中间生成的词元确实对最终答案具有因果效应，但那是在什么空间里？是在大语言模型的潜在空间（latent space）里，而绝不是在你阅读文字轨迹时以为的“哦，这就是它的思考过程和理由”那个意义上。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="yosef"><div class="label"><span class="badge" title="约瑟夫·格罗津斯基（Yosef Grodzinsky）">约瑟夫</span></div><div class="content">
+<p><span class="t">27:50</span>也许吧，但它的回答极其精准，巧合编造出一整套严丝合缝的语义学教科书解释的概率微乎其微，更可能的情况就是它学会了如何机智地把教材知识套用到这个典型例题上。归根结底，我们根本不知道它内部的生成过程究竟是什么，手里只有最终输出——它就像一台行为主义的黑箱机器，这就是可解释性难题（interpretability problem）。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="tim"><div class="label"><span class="badge" title="蒂姆·斯卡夫（Tim Scarfe）">蒂姆</span></div><div class="content">
+<p><span class="t">28:27</span>你觉得语言究竟有多深刻地属于人类（How deeply human is language）？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="yosef"><div class="label"><span class="badge" title="约瑟夫·格罗津斯基（Yosef Grodzinsky）">约瑟夫</span></div><div class="content">
+<p><span class="t">28:31</span>我觉得非常深刻。我起这个书名其实是对两边阵营的一个小致敬：深度学习（deep learning）界天天把“deep”挂在嘴边，而乔姆斯基理论早期引发诸多争议的一个核心技术术语叫“深层结构（deep structure）”。撇开这两个词不谈，我真心认为语言或许正是使人成为人的最核心特质。但这绝不意味着我们不该寻求科学解释或数学建模——称它“深刻”并不先验地排斥任何研究方法。当年乔姆斯基最吸引世人想象力的，是他提出的“语言使用的创造性（creative aspect of language use）”：凭借有限的规则和庞大但仍有限的词汇量，人类就能构造出任意长度、无穷无尽的句子。至于这是否延伸到艺术与文学创造力，我不敢妄言，但伽利略（Galileo）在他的对话录里就曾由衷赞叹过：人类竟然能用有限的符号在脑海中构筑出无穷的思想。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="tim"><div class="label"><span class="badge" title="蒂姆·斯卡夫（Tim Scarfe）">蒂姆</span></div><div class="content">
+<p><span class="t">30:45</span>乔姆斯基最著名的例句是“Colorless green ideas sleep furiously”（无色的绿色思想狂怒地沉睡）。它毫无语义逻辑，但每个英语母语者一听就知道它完全符合语法，而且在他说出来之前世上从未有人说过这句话——其实我们日常说的很多句子都是如此。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="yosef"><div class="label"><span class="badge" title="约瑟夫·格罗津斯基（Yosef Grodzinsky）">约瑟夫</span></div><div class="content">
+<p><span class="t">31:02</span>没错。我教了多年《语言学导论》和《认知科学导论》，每次开课为了激发学生兴趣，我都会说：“你们看，这难道不神奇吗？我随便造一句‘那颗绿色卫星五分钟后将降落在这里，一个戴着红帽子、手持十字军盾牌的家伙会从里面走出来’——咱们都同意你这辈子从没听过这句话，可你瞬间就完全听懂了。这到底是怎么做到的？”结果我看向台下学生的眼睛，他们根本无动于衷！尤其是过去这十年，他们完全不觉得稀奇，因为大家手机里都有 ChatGPT，他们会说：“ChatGPT 也懂啊，这有什么了不起的？”</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="tim"><div class="label"><span class="badge" title="蒂姆·斯卡夫（Tim Scarfe）">蒂姆</span></div><div class="content">
+<p><span class="t">31:59</span>那么诺姆·乔姆斯基本人会如何回应这一点？接下来我们放一段从未公开过的珍贵影像，录于 2023 年 6 月——我们认为这很可能是乔姆斯基在突发严重中风之前接受的最后一次采访。提问的是我们的联合主持人基思·杜格（Keith Duggar）。</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="clips"><div class="label"><span class="badge" title="历史片段 / 其他受访者">片段</span></div><div class="content">
+<p><span class="t">32:18</span>（2023 年 6 月未公开采访 · 基思·杜格提问）我想请教您：一旦大语言模型训练完成，我们仅仅通过与它互动、拿特定结构去探测它的反应，难道完全没有可能从中发现一些关于自然语言的有趣洞见吗？</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="chomsky"><div class="label"><span class="badge" title="诺姆·乔姆斯基（Noam Chomsky）">乔姆斯基</span></div><div class="content">
+<p><span class="t">32:37</span>一切皆有可能。按你的描述，它关心的不是语言如何习得，而是直接被喂进了海量语言样本。那么它能告诉我们什么关于语言的秘密吗？理论上或许可能，但举证责任是反过来的——谁主张它能提供洞见，谁就该拿出证据来。实际上这非常不可能，因为大模型研究的样本只是“已经产出的文本”，而且还是经过高度规范化处理的出版物文本（人们平时说话可不像发表的文章那样规整），所以它本身就是一个有偏的产出样本。更关键的是，人类的语言产出受到许多非语言因素的影响——诚然它涉及你掌握的语言（比如我说英语而不是斯瓦希里语），但也夹杂着大量其他因素，例如短期记忆。短期记忆与语言本身无关，却极大制约了人们实际能说出什么句子。六十年前我和乔治·米勒（George Miller）就研究过这一点。研究产出样本里的记忆限制，根本告诉不了你语言本身的规律——就像你心算乘法时受限于短期记忆，但这丝毫改变不了你脑中编码了一套完整算术理论的事实。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="tim"><div class="label"><span class="badge" title="蒂姆·斯卡夫（Tim Scarfe）">蒂姆</span></div><div class="content">
+<p><span class="t">34:33</span>（回到演播室访谈）我们在 MLST 经常讨论：AI 模型真的必须像人类一样思考吗？如果它们能通过完全不同的路径达到同样的效果，难道不行吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="yosef"><div class="label"><span class="badge" title="约瑟夫·格罗津斯基（Yosef Grodzinsky）">约瑟夫</span></div><div class="content">
+<p><span class="t">34:45</span>如果你的目标是工程目标，那么大语言模型现在的做法也许就是对的——我没资格评判工程路线，虽然我能帮上点忙。但作为一名懂一点语言和大脑的研究者，我可以非常明确地说：如果你的目标是科学解释，是为了探索人类认知的结构以及它如何在神经组织中物理实现，那你绝对必须走一条与他们截然不同的道路。</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="chomsky"><div class="label"><span class="badge" title="诺姆·乔姆斯基（Noam Chomsky）">乔姆斯基</span></div><div class="content">
+<p><span class="t">35:23</span>（插入 2023 年访谈片段）比如我很喜欢语音转文字工具，用起来确实方便。我也很喜欢推土机啊，比徒手铲雪省事多了，但推土机可算不上对科学的贡献。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s06">
+<div class="body-sec-head"><h3>35:35 “太好”的机器：中心嵌套、GPT-N 悖论与可解释性黑箱</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="tim"><div class="label"><span class="badge" title="蒂姆·斯卡夫（Tim Scarfe）">蒂姆</span></div><div class="content">
+<p><span class="t">35:36</span>你书里有个非常精彩的例子：当句子里的嵌套从句（nested embeddings）超过大约两层时，人类就完全无法理解了，但 ChatGPT 却能像剥洋葱一样轻松解开。我想普通工程师肯定会觉得：“太棒了，我就要它超越人类极限！”但你的看法显然不同。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="yosef"><div class="label"><span class="badge" title="约瑟夫·格罗津斯基（Yosef Grodzinsky）">约瑟夫</span></div><div class="content">
+<p><span class="t">36:03</span>说实话，这现象不是我发明的，1950 年代学界就已经很清楚这种特定主语位置的中心嵌套存在处理上限。比如“The man who the woman saw fell”（那个被女人看见的男人摔倒了）没问题，“The woman who the child kissed saw the man”（那个被孩子亲吻的女人看见了男人）也没问题；可一旦把三层套在一起，变成“The man who the woman who the child kissed saw fell”，人类就彻底解析不了了，得拿纸笔琢磨半天。我只做了一件小事：我拿六层嵌套去测 ChatGPT，正如你说的，它像剥洋葱一样轻松拆解了。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="yosef"><div class="label"><span class="badge" title="约瑟夫·格罗津斯基（Yosef Grodzinsky）">约瑟夫</span></div><div class="content">
+<p><span class="t">37:12</span>这个例子之所以极具启发性，是因为它表明：即便你按照惯常套路不断增强机器的算力，也绝不可能弥合机器与人类之间的这种错位。机器在记忆容量、前瞻机制上远超人类，这毫不奇怪。如果你想造一台能处理无限层嵌套的机器，那很好；但如果你想造一个哪怕只是在最基本层面模拟人类的模型，你就必须让它在人类崩溃的地方同样崩溃！然而大语言模型目前唯一的手段就是不断堆砌算力肌肉，而这恰恰是“算力越强、离人类认知越远”的典型案例。答案很明显：机器必须受到某种内在约束，否则它连模拟人类行为都做不到，更别提遵循相同的底层原理了。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="yosef"><div class="label"><span class="badge" title="约瑟夫·格罗津斯基（Yosef Grodzinsky）">约瑟夫</span></div><div class="content">
+<p><span class="t">38:33</span>概括来说，关于大模型有三点很清楚：第一，大模型架构与人类大脑的联系微乎其微（尽管他们也把里面的节点叫“神经元”）；第二，它们对语言结构的掌握与我们已知的语言学事实相比“还算过得去，但也就仅此而已”；第三，也是最重要的一点，当我们追问“事情为什么会是这样”时，大模型彻底哑火了，因为你根本不知道它内部发生了什么。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="yosef"><div class="label"><span class="badge" title="约瑟夫·格罗津斯基（Yosef Grodzinsky）">约瑟夫</span></div><div class="content">
+<p><span class="t">39:24</span>我每次去给神经科学家和计算机科学家做关于语言与 AI 的演讲，几乎都会遇到同一种反驳——我在 MIT 的朋友丹尼·福克斯（Danny Fox）给它起了个绝妙的名字，叫“GPT-N 问题”。套路是这样的：你展示 GPT-3 的失误，他们就问“那 GPT-5 呢？”你展示 GPT-5 的问题，他们就问“那 GPT-(5+1) 呢？”永远留着一个更大的 N 作为退路。好吧，我承认下一个版本可能会答对，但你真的明白为什么性能会从 GPT-N 提升到 GPT-(N+1) 吗？比如当年的 BERT 有 144 个注意力头，如今大概翻倍甚至更多，英伟达（Nvidia）肯定很高兴，但你真能给出因果推演，解释为什么增加注意力头或把参数乘以一万亿，就会恰好改善这一特定语言领域的表现吗？当然不能！你可以嘲笑语言学家总盯着生僻例句，但我们追寻的是解释。那些试图把注意力头与语言依存关系对应起来的论文都非常模糊——不是作者水平差，他们都是极其严肃的学者，而是因为机器内部机制本身就是个黑箱，你最多只能把它当作一台预测机器。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="tim"><div class="label"><span class="badge" title="蒂姆·斯卡夫（Tim Scarfe）">蒂姆</span></div><div class="content">
+<p><span class="t">41:44</span>我在你书里划了一段很精彩的话：你说自己后来也在反思，坚持认为科学语言学理论必须具备一套清晰可读、放之四海而皆准的规则，这种执念是不是“无可救药地过于浪漫”了？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="yosef"><div class="label"><span class="badge" title="约瑟夫·格罗津斯基（Yosef Grodzinsky）">约瑟夫</span></div><div class="content">
+<p><span class="t">42:05</span>真希望我多懂点物理学，那样我就可以把这个问题甩给物理学家：把一束粒子打进十英里长的加速器里，期待得到一个可量化、能用一组简洁方程表达的明确答案，这算太浪漫吗？当然不，这正是物理学家每周一、三、五都在干的日常工作，科学本来就是这样运作的！我实在不理解为什么同样的科学标准不能用在语言科学上。说白了，这有时只是学术品味问题。很多年前我曾和后来大名鼎鼎的史蒂文·平克（Steven Pinker）聊过一次，他当时嘲笑著名语言学家莫里斯·哈勒（Morris Halle）为了解释英语不规则动词 run/ran 的变化而提出的一个底层形式假设，边笑边说“这也太荒唐了”。我反问他：“为什么荒唐？如果严密推导的结论就是如此，说不定它就是对的呢？”他只是咯咯一笑就把我打发了。用修辞腔调嘲讽一个理论“疯狂”很容易，但真正讲清楚它为什么错却难得多。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="tim"><div class="label"><span class="badge" title="蒂姆·斯卡夫（Tim Scarfe）">蒂姆</span></div><div class="content">
+<p><span class="t">44:11</span>那你同意“我们永远无法知道一个 GPT 模型是否真的理解我们”这种说法吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="yosef"><div class="label"><span class="badge" title="约瑟夫·格罗津斯基（Yosef Grodzinsky）">约瑟夫</span></div><div class="content">
+<p><span class="t">44:18</span>我希望你永远不会抓到我说“我们永远无法知道”这种绝对的话——我哪知道人类将来能不能知道呢？这种论断对我来说太武断了。我毕生只做一件事：审视摆在眼前的东西，从方法论和经验证据两个维度去评估它。就像刚才你在实验室看到偏振光显微技术画出绚丽的神经纤维图像，你丝毫不怀疑它，可你怎么知道那些图画得对呢？你其实并不知道，除非你深入检验它的物理论证和实验逻辑，然后才决定信任它。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s07">
+<div class="body-sec-head"><h3>45:13 名为“移位（MOVE）”的规则：长距离依赖、理想化方法论与最简方案</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="tim"><div class="label"><span class="badge" title="蒂姆·斯卡夫（Tim Scarfe）">蒂姆</span></div><div class="content">
+<p><span class="t">45:13</span>好，我们来看另一条核心语法规则。拿一个疑问句举例：“Which boy is the girl pushing?”（女孩正在推哪个男孩？）你最先听到的是“which boy”，但从语义角色上看，它本来应该位于“pushing”后面。语言学家说，它是通过一种叫“移位（move）”的操作被搬到句首的。如果写成逻辑形式，大概就是：“对于哪个男孩 x 而言，女孩正在推 x 为真？”很多观众可能会觉得惊讶，因为我们平时并没有有意识地按逻辑形式思考，但这里的假设是大脑在潜意识里可能正是这么处理的。不过我马上就能想到反驳：有人会说，这种逻辑形式不过是众多可能表征中的一种罢了。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="yosef"><div class="label"><span class="badge" title="约瑟夫·格罗津斯基（Yosef Grodzinsky）">约瑟夫</span></div><div class="content">
+<p><span class="t">46:02</span>与其泛泛质疑，不如换成一个科学的问法：这一概括的覆盖面有多广？它还能解释哪些其他事实？这类现象其实多得惊人。更重要的是，尽管“which X”和它原本的位置可以相隔很远，但它们之间的关系受到极其严格的限制——这些都是早在 1960 年代初就发现的经典规律。你不能随便对句子里的任何成分发问。比如你可以说“John heard the rumor that Mary loves Sue”（约翰听说了玛丽爱苏的谣言），但如果你想针对“苏”发问，说“Which girl did John hear the rumor that Mary loves?”，英语母语者会告诉你这完全不合语法！这绝不是因为距离太远，因为如果换作“John heard that Mary knows that Bill loves Sue”，你完全可以跨过好几层从句问：“Which girl did John hear that Mary knows that Bill loves?”——哪怕我不是英语母语者，也能脱口而出这句完全合法的长句。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="yosef"><div class="label"><span class="badge" title="约瑟夫·格罗津斯基（Yosef Grodzinsky）">约瑟夫</span></div><div class="content">
+<p><span class="t">47:45</span>数十年来，世界上无数最聪明的大脑都在钻研这些约束，而偷懒的人最容易的应对方式就是假装看不见。想想九年级学牛顿定律、十年级进物理实验室看气垫导轨（air track）：导轨上的小孔喷出气流，让滑块近似无摩擦地滑动。从来没有哪个十年级学生会跳出来喊：“这太荒唐了！这是理想化条件，现实世界哪有没摩擦的！”人人都明白，做实验、做科学思考就必须隔离变量。语言学完全一样。现实生活当然比理想模型复杂得多，但科学的办法就是一步步抽丝剥茧地攻克它，而不是一见到反例或复杂性就全盘否定。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="tim"><div class="label"><span class="badge" title="蒂姆·斯卡夫（Tim Scarfe）">蒂姆</span></div><div class="content">
+<p><span class="t">49:08</span>那我们能聊聊最简方案（Minimalist Program）以及“移位”这一学术脉络是如何演变而来的吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="yosef"><div class="label"><span class="badge" title="约瑟夫·格罗津斯基（Yosef Grodzinsky）">约瑟夫</span></div><div class="content">
+<p><span class="t">49:14</span>生成语法（generative grammar）刚起步时，大家热衷于写一条条具体的规则。任何学过五分钟编程的人都知道，只要规则写得够多，你想要什么输出都能凑出来。我当年也上过 Lisp 编程课——现在很多年轻听众大概只把它当成传说——写规则写得不亦乐乎。但关键问题是：人类大脑真的是靠一堆随意拼凑的规则清单运作的吗？很快大家就发现并非如此，你不能随心所欲地堆砌名词、动词、形容词的改写规则，那什么都解释不了。科学追求的是化繁为简、用更底层更抽象的理论统摄繁杂的现象——最终演化出乔姆斯基三十年前提出的“最简方案”。它高度抽象，保留了需要通过语言习得输入去填充的空白。</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="chomsky"><div class="label"><span class="badge" title="诺姆·乔姆斯基（Noam Chomsky）">乔姆斯基</span></div><div class="content">
+<p><span class="t">51:20</span>（插入 2023 年访谈片段）我们现在对此有了真正的解释：原来这一切都直接源于最简单的组合运算——二元集合形成（binary set formation），也就是当代文献中所说的“合并（Merge）”。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="yosef"><div class="label"><span class="badge" title="约瑟夫·格罗津斯基（Yosef Grodzinsky）">约瑟夫</span></div><div class="content">
+<p><span class="t">51:35</span>对，一类规则负责构建句子的基本层级结构，过去叫短语结构规则或产生式规则，如今全部归结为“合并（Merge）”这一普适操作的具体实例；另一类则是树结构内部不同位置之间的关系，过去叫“转换（transformation）”，如今称为“移位（Move）”。这绝不只是换了个名字，而是意味着理论变得更加高度统一和普适。</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="chomsky"><div class="label"><span class="badge" title="诺姆·乔姆斯基（Noam Chomsky）">乔姆斯基</span></div><div class="content">
+<p><span class="t">52:18</span>（插入片段）我们内在拥有某种机制，决定了我们说的是英语而不是他加禄语（Tagalog）——某种内在于我们自身的机制。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s08">
+<div class="body-sec-head"><h3>52:21 语法的神经地址：布罗卡区、清醒开颅手术与逻辑否定的脑定位</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="tim"><div class="label"><span class="badge" title="蒂姆·斯卡夫（Tim Scarfe）">蒂姆</span></div><div class="content">
+<p><span class="t">52:36</span>到目前为止，我们一直是在白板上画图讨论“移位”。但如果它在物理上是真实存在的，它就应该落脚在大脑的某个位置；一旦那个部位受损，它就应该失灵。于是我问约瑟夫：究竟有什么硬证据表明这真的在大脑里发生？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="yosef"><div class="label"><span class="badge" title="约瑟夫·格罗津斯基（Yosef Grodzinsky）">约瑟夫</span></div><div class="content">
+<p><span class="t">52:54</span>来看关系从句的经典实验。我们给受试者看两张图：一张是男孩推女孩，另一张是女孩推男孩，然后请患者指出正确的那张。结果发现，布罗卡区受损的失语症患者，在听到“Show me the girl who is pushing the boy”（指出正在推男孩的那个女孩）时，总能准确指对；但一旦换成“Show me the girl who the boy is pushing”（指出男孩正在推的那个女孩），他们的表现立刻跌到随机瞎猜的水平——给 20 道题，差不多对 10 道、错 10 道！这两句话分别对应“移位”操作的简单情形与复杂情形，而且这一结果极其稳定。不仅如此，在健康人的功能核磁共振（fMRI）研究中，处理复杂移位时被激活的同样是布罗卡区。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="yosef"><div class="label"><span class="badge" title="约瑟夫·格罗津斯基（Yosef Grodzinsky）">约瑟夫</span></div><div class="content">
+<p><span class="t">54:00</span>我们今天站在这座解剖学研究所里可不是平白无故的。我的研究正是把这两头连起来：首先，通过 MRI 定量勾勒失语症患者的病灶，然后对照于利希研究所绘制的现代版布罗德曼微观解剖图谱，精确量化各个语言区的受损程度，结果证实布罗卡区确实是决定这些句法缺陷的最主导区域。第三重证据来自我过去六七年一直在杜塞尔多夫（Düsseldorf）参与的临床实验——直接走进神经外科手术室！我与两位顶尖神经外科医生合作，在切除脑胶质瘤（gliomas）的清醒开颅手术（awake surgery）中，医生会在术中唤醒患者，用微电极施加微弱电流制造局部的暂时性功能麻痹，以防误切关键语言区，而我的任务就是设计语言测试题。实验结果毫无悬念：无论是句法上涉及“移位”的复杂句，还是语义上多加一层“否定”的复杂句，患者的表现都会出现大幅下滑。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="tim"><div class="label"><span class="badge" title="蒂姆·斯卡夫（Tim Scarfe）">蒂姆</span></div><div class="content">
+<p><span class="t">56:03</span>刚才是句法层面的“移位”，但你还提到了“否定（negation）”，这属于语义层面的构件。大脑里也能找到“否定”的定位吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="yosef"><div class="label"><span class="badge" title="约瑟夫·格罗津斯基（Yosef Grodzinsky）">约瑟夫</span></div><div class="content">
+<p><span class="t">56:15</span>语言里有一类成分叫负向极性词（negative polarity items），它们特别喜欢待在否定词旁边，比如英语里的“any”或“ever”。你可以说“I have never been to Jülich before”（我以前从未去过于利希），因为“never”自带否定；但你绝不能说“I have ever been to Jülich before”，这不合语法。现在换个角度看：你可以说“Less than half of the people I know have ever been to Jülich”（我认识的人里不到一半曾经去过于利希），这完全自然；可一旦把“less”换成“more”——“More than half of the people I know have ever been to Jülich”——听起来就极其别扭。一个合乎直觉的推论是：“less”（少于）内部暗含着一个否定算子！我们在大脑里研究的正是“more”与“less”这类对比，结合反应时差异，我们成功地在脑中定位了逻辑否定。我一直喊着“认知碎片落脚于大脑碎片”的口号：在语言领域，正确的“认知碎片”是语言学理论中可形式化定义的功能组件；而正确的“大脑碎片”就是于利希绘制的细胞构筑图谱——我推崇他们不是因为私交好或喜欢德国，而是因为他们按细胞构筑与功能的内在关联划分脑区的方法论真正做对了。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="tim"><div class="label"><span class="badge" title="蒂姆·斯卡夫（Tim Scarfe）">蒂姆</span></div><div class="content">
+<p><span class="t">58:47</span>布罗卡失语症患者在语法上困难重重，但他们的逻辑推理能力会受影响吗？我把这个疑问抛给了约瑟夫。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="yosef"><div class="label"><span class="badge" title="约瑟夫·格罗津斯基（Yosef Grodzinsky）">约瑟夫</span></div><div class="content">
+<p><span class="t">59:06</span>我不认为传统的语言区在一般推理实验中起什么核心作用，早年也有研究测过失语症患者的通用智力，基本没有相关性。目前已知参与推理的主要是背外侧前额叶皮层（dorsolateral prefrontal cortex，DLPFC）。而我最看重的是我们在这里发表的那篇关于“否定”的论文所揭示的发现：逻辑否定的脑区激活位点，恰好坐落在传统语言区与前额叶推理区的中间过渡地带！这在我看来再合理不过了——句子的含义本质上要表达为某种包含否定算子的逻辑语言，而推理正是对这些逻辑对象进行运算。因此在语言区与推理区之间存在一条把自然语言翻译成逻辑语言的神经通路，完全合情合理。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="tim"><div class="label"><span class="badge" title="蒂姆·斯卡夫（Tim Scarfe）">蒂姆</span></div><div class="content">
+<p><span class="t">1:00:54</span>你关于布罗卡区定位的立场有没有遭到过挑战？比如很多研究声称前颞叶和中颞叶区域（anterior and mid-temporal region）也频频亮起，这值得注意吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="yosef"><div class="label"><span class="badge" title="约瑟夫·格罗津斯基（Yosef Grodzinsky）">约瑟夫</span></div><div class="content">
+<p><span class="t">1:01:07</span>当然啦，天哪，我整个职业生涯都在四面受敌，简直成了大家眼里专门发表“错误言论”的反派！有人说语言遍布全脑，有人说在颞中回，还有人说双侧都有。于是我和这里的彼得·皮珀霍夫（Peter Pieperhoff）在 2021 或 2022 年发了一篇严格的元分析（meta-analysis）：我们用公开透明的标准筛选纳入与剔除的论文，汇总了所有实验的激活峰值。结果清晰得不容置疑——尽管实验数据充满噪声，但在每一项研究中唯一稳定浮现的脑区，只有布罗卡区！而且至今没有任何人能反驳这篇论文。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="yosef"><div class="label"><span class="badge" title="约瑟夫·格罗津斯基（Yosef Grodzinsky）">约瑟夫</span></div><div class="content">
+<p><span class="t">1:02:21</span>相反，我在书里点名批评了两项很流行的研究：一项是 MIT 一批心理语言学家做的，他们仅仅把任意句子与打乱词序的词表做对比——这种对比在任何语言学理论里都根本无法定义，到底在测什么？另一项是普林斯顿大学一个团队做的，他们主打所谓“自然语料（naturalistic speech）”，给受试者放美国国家公共电台（NPR）《美国生活》节目里一段关于大猩猩抢走摄影师相机玩自拍的录音。这故事挺逗，可它跟科学有什么关系？这就好比往粒子加速器里扔椅子，然后辩称“现实世界本来就是由椅子、桌子和树干构成的，这叫自然主义”！我实在搞不懂这背后的逻辑——往实验里塞进无结构的数据，自然只能得到一团毫无结构的结果。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s09">
+<div class="body-sec-head"><h3>1:03:38 什么会改变他的看法？模块化神经网络、定冠词反例与 NLP 课程的“四页幻灯片”</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="tim"><div class="label"><span class="badge" title="蒂姆·斯卡夫（Tim Scarfe）">蒂姆</span></div><div class="content">
+<p><span class="t">1:03:38</span>假设有一天，某个大语言模型把代词、省略句和移位全都处理得滴水不漏，约瑟夫会承认它学会了这些约束吗？还是会继续退守，说它“并没有真正理解”？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="yosef"><div class="label"><span class="badge" title="约瑟夫·格罗津斯基（Yosef Grodzinsky）">约瑟夫</span></div><div class="content">
+<p><span class="t">1:03:54</span>我会欢呼雀跃！那绝不是退缩，而是巨大的进步，也是我真心期盼发生的事。如果大语言模型能够以系统性的方式，精准模拟语言学理论中每一个功能模块所做出的预测，那恰恰证明这些模型内在遵循了语言学理论的模块化结构。对所有人而言，这都会是了不起的进展。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="tim"><div class="label"><span class="badge" title="蒂姆·斯卡夫（Tim Scarfe）">蒂姆</span></div><div class="content">
+<p><span class="t">1:04:48</span>一个内部带有模块的神经网络——这正是四十年前辛顿在 MIT 给福多提出的构想。不过，乔姆斯基本人对此的看法却截然不同。</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="chomsky"><div class="label"><span class="badge" title="诺姆·乔姆斯基（Noam Chomsky）">乔姆斯基</span></div><div class="content">
+<p><span class="t">1:04:57</span>（插入 2023 年访谈片段）以我们目前的理解水平，我看不出有任何理由怀疑我们和自然界万物一样是有机生命体，大脑中发生的一切本质上是有机物质的某种属性。即便它能在硅基系统中被复制出来，本质上也告诉不了我们什么——最多只能说明这个有机系统的某些普遍属性，在另一种系统里也能存在罢了。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="tim"><div class="label"><span class="badge" title="蒂姆·斯卡夫（Tim Scarfe）">蒂姆</span></div><div class="content">
+<p><span class="t">1:05:27</span>我们来替杰弗里·辛顿做一次最强有力的辩护（steelman）：他的核心观点是，为了准确预测下一个词，模型被迫在内部建立起深层、抽象且有意义的语言结构——也就是说，你几乎不可能在“并不真正理解”的前提下，表现得完全像理解了一样。那么，人类大脑处理语言靠的也是预测吗？我们该如何检验？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="yosef"><div class="label"><span class="badge" title="约瑟夫·格罗津斯基（Yosef Grodzinsky）">约瑟夫</span></div><div class="content">
+<p><span class="t">1:05:55</span>关于预测，大家都知道一个最基本的事实：当你听到定冠词“the”时，后面最可能跟着一个名词（比如 the book，或者 the blue book）。与此同时，很多人宣称失语症患者的语言障碍可以用“词频”来解释——越生僻、频率越低的词，越容易丢失。可英语里使用频率最高的词是谁？正是“the”！然而在布罗卡失语症患者口中，系统性脱落的恰恰就是“the”这些最高频的功能词，而不是低频词！患者依然能连贯地表达意思，却偏偏把最高频的词给丢了。如果你想把“下一词预测”作为核心机制纳入语言模型，你就必须先解释清楚这一铁板钉钉的临床事实。如果你不打算把这些事实纳入考量，那请便，只不过你我已经不在同一个科学讨论维度里了。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="tim"><div class="label"><span class="badge" title="蒂姆·斯卡夫（Tim Scarfe）">蒂姆</span></div><div class="content">
+<p><span class="t">1:07:33</span>语言学的核心事业是界定人类可能语言表现的边界。如果大语言模型已经能搞定几乎所有实际任务，唯一剩下的只是那些现实中根本没人会说的“不合语法的怪胎句子”，那如果我们干脆不再做这门科学，究竟会损失什么？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="yosef"><div class="label"><span class="badge" title="约瑟夫·格罗津斯基（Yosef Grodzinsky）">约瑟夫</span></div><div class="content">
+<p><span class="t">1:07:59</span>我平时不太爱奉承说“这是个好问题”，但这个问题确实问到了点子上。那些没人说的不合语法句子，在语料库里的出现频率是零或趋近于零。可问题在于，前面我随口编的那句“绿色卫星五分钟后降落、戴红帽子的家伙走出来”，它在全人类历史上的出现频率同样是零！然而一个句子频率为零是因为它荒诞离奇（就像“无色的绿色思想狂怒地沉睡”），另一个句子频率为零则是因为它违反了语法原则。我们一眼就能分清前者合语法、后者不合语法，大模型也能解析并总结前者，却对后者无从下手。除了诉诸语法原则，你根本没有任何办法把这两类“零频率句子”区分开来。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="yosef"><div class="label"><span class="badge" title="约瑟夫·格罗津斯基（Yosef Grodzinsky）">约瑟夫</span></div><div class="content">
+<p><span class="t">1:09:26</span>顺便告诉你为什么现在的计算机科学家压根不提语言学问题。前几年我有点像“跟踪狂”一样，到处翻看各所大学自然语言处理（NLP）课程的教学大纲和课件，因为我很纳闷：为什么他们大谈特谈语言，却对语言学一无所知？结果我发现，这些课程的开场 PPT 结构如出一辙（现在恐怕连这几页都省了）：第一页，从前有个叫乔姆斯基的家伙区分了形式与意义，“无色的绿色思想狂怒地沉睡”，大家研究了一阵；第二页，二十年后 IBM 的弗雷德·贾里尼克说“每开除一个语言学家，我的系统性能就提升一点”；第三页，幸好米奇·马库斯（Mitch Marcus）带来了语言的概率视角和宾州树库（Penn Treebank）；第四页，好了，开始推公式吧，拜拜语言学！</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="tim"><div class="label"><span class="badge" title="蒂姆·斯卡夫（Tim Scarfe）">蒂姆</span></div><div class="content">
+<p><span class="t">1:10:45</span>不过，你又如何从分析上确定自己找到了“唯一正确的语法”呢？它不也只是经受住了现有纠错检验、在被推翻前“目前已知最好的理论”吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="yosef"><div class="label"><span class="badge" title="约瑟夫·格罗津斯基（Yosef Grodzinsky）">约瑟夫</span></div><div class="content">
+<p><span class="t">1:10:55</span>所有科学理论都是如此啊，没有任何一门学科拥有终极理论。物理学至今还在为统一弱核力、强核力等难题绞尽脑汁，我希望这些谜题能多陪伴我们一阵子，不然科学家干嘛去呢？</p>
+</div></div>
+<div class="turn spk-0 guest" data-spk="chomsky"><div class="label"><span class="badge" title="诺姆·乔姆斯基（Noam Chomsky）">乔姆斯基</span></div><div class="content">
+<p><span class="t">1:11:16</span>（插入 2023 年访谈片段）当你提出一个理论时，必须回答两个问题：为什么事情是这样？以及，为什么事情不能是那样？如果你答不出第二个问题，那你等于什么也没做。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="tim"><div class="label"><span class="badge" title="蒂姆·斯卡夫（Tim Scarfe）">蒂姆</span></div><div class="content">
+<p><span class="t">1:11:29</span>也就是说，一个好的科学理论不仅要能解释会发生什么，还得能界定什么绝不会发生，对吧？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="yosef"><div class="label"><span class="badge" title="约瑟夫·格罗津斯基（Yosef Grodzinsky）">约瑟夫</span></div><div class="content">
+<p><span class="t">1:11:36</span>我希望如此，但光有这一点还不够——它还必须满足心理学和生物学约束。举个例子，如果某个语言模型运转起来，屁股后面必须拖着一座核电站供电（就像如今许多大型算力集群那样），那它恐怕称不上什么关于人类的理论，因为我们人类走路时身后可没拖着核反应堆。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s10">
+<div class="body-sec-head"><h3>1:12:03 语言学家能为 AI 提供什么：高质语料、稀疏节能与莫基尔的科学史警示</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="tim"><div class="label"><span class="badge" title="蒂姆·斯卡夫（Tim Scarfe）">蒂姆</span></div><div class="content">
+<p><span class="t">1:12:05</span>那么，约瑟夫具体希望 AI 工程师们做些什么呢？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="yosef"><div class="label"><span class="badge" title="约瑟夫·格罗津斯基（Yosef Grodzinsky）">约瑟夫</span></div><div class="content">
+<p><span class="t">1:12:10</span>我确实有一些非常具体的建议。第一，把整个维基百科抓下来一股脑喂给机器做训练集，其实极其浪费！维基百科里绝大多数句子的语法结构都千篇一律，反复喂这些有什么意义？结果是一方面严重过度供给，另一方面却严重供给不足——大量复杂而关键的句型在语料库里几乎从未露面，可它们在现实中真实存在。别觉得这无关紧要：试想一下，如果这份即将签署的合同是机器起草的，涉及一百万美元，而里面因为复杂句式暗藏了某种歧义——不先逐字人工核查，你敢直接签字吗？这就是最现实的试金石，我想没人敢这么信任机器。语言学家完全可以帮你们大幅优化训练集，更能提供真正过硬的评测基准；如果你们还愿意让我们参与思考系统架构，那简直太棒了。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="tim"><div class="label"><span class="badge" title="蒂姆·斯卡夫（Tim Scarfe）">蒂姆</span></div><div class="content">
+<p><span class="t">1:13:38</span>我们有没有可能两全其美——把从脑图谱中学到的规律用来约束大模型？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="yosef"><div class="label"><span class="badge" title="约瑟夫·格罗津斯基（Yosef Grodzinsky）">约瑟夫</span></div><div class="content">
+<p><span class="t">1:13:46</span>绝对可以！想想注意力头里那些庞大的矩阵乘法吧，它们消耗着惊人的电力。如果我们搞清楚了各个功能模块与注意力头的分工，把语言学和认知约束内建进去，让大量本就无需计算的矩阵乘法直接置零，就能大幅砍掉耗电量！说起来连我自己都觉得不可思议，我这辈子从没想过自己会说出这样一句话：“快用我们的语言学知识吧，我们能帮你们省电费！”但这千真万确。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="tim"><div class="label"><span class="badge" title="蒂姆·斯卡夫（Tim Scarfe）">蒂姆</span></div><div class="content">
+<p><span class="t">1:14:34</span>那视觉科学呢？你之前提到视觉研究堪称这方面的黄金标杆。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="yosef"><div class="label"><span class="badge" title="约瑟夫·格罗津斯基（Yosef Grodzinsky）">约瑟夫</span></div><div class="content">
+<p><span class="t">1:14:38</span>不敢说是绝对的黄金标杆，但确实是极佳的典范。视觉神经科学里很多神经网络模型高度可解析，并且支持动物实验验证——我在书里讨论了两组代表性工作，一组来自丹·亚明斯（Dan Yamins）、罗莎·曹（Rosa Cao）和吉姆·迪卡洛（Jim DiCarlo），另一组来自 MIT 的托马索·波焦（Tommy Poggio）团队。他们的模型结构清晰，可以与生物视觉皮层一一对照，在不同状态下实测神经活动并与模型预测直接比对，这才是严肃的科学。反观如今的大语言模型，你只能在最末端测几个笼统的输出指标，测的还都是结构雷同的句子；一遇到省略句这种缺失成分的硬骨头，连该测什么都不知道。我的态度一贯是“拿出真凭实据来（show me the money）”——先证明你的预测真正经得起硬核检验，再一起来剖析系统架构。当你偶然撞见某种奇特现象时，如果手头没有一个理论框架去诠释它、或被它证伪与挑战，你就会大摇大摆地擦肩而过，白白错失良机。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="yosef"><div class="label"><span class="badge" title="约瑟夫·格罗津斯基（Yosef Grodzinsky）">约瑟夫</span></div><div class="content">
+<p><span class="t">1:16:50</span>最后，我想从一个更宏大的视角，谈谈为什么大模型社区必须与语言学家、神经语言学家展开更深入的合作。这个启发主要来自经济史学家乔尔·莫基尔（Joel Mokyr）——他刚刚在 2025 年荣获诺贝尔经济学奖。莫基尔毕生研究 1750 年代至 1920、30 年代的英国工业革命。他反复揭示了一个历史规律：起初，埋头发明的工程师与实干家们——无论是想炼出更坚固的钢铁、配制新药，还是降低产房死亡率——对基础科学毫无兴趣，结果进展停滞不前；而一旦工程师、医生等应用界人士开始拥抱科学，并与科学家并肩合作，技术进步便瞬间突飞猛进。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="tim"><div class="label"><span class="badge" title="蒂姆·斯卡夫（Tim Scarfe）">蒂姆</span></div><div class="content">
+<p><span class="t">1:18:15</span>当然，莫基尔并不是说科学必须永远走在工程前面。人类早在古代就会嚼柳树皮止痛，直到 1970 年代才真正弄清其药理机制；但要把树皮变成安全稳定的药物，离不开化学——1897 年，拜耳（Bayer）实验室的费利克斯·霍夫曼（Felix Hoffmann）合成了纯净稳定的版本，这就是阿司匹林。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="yosef"><div class="label"><span class="badge" title="约瑟夫·格罗津斯基（Yosef Grodzinsky）">约瑟夫</span></div><div class="content">
+<p><span class="t">1:18:44</span>请允许我直接念一段莫基尔书里极其发人深省的原话：“如果没有不断拓宽的认识论基础（widening epistemic base），技术的持续演进终将陷入边际收益递减，原因很简单——人们对于自然现象的理解始终只能是片面乃至浮于表面的。”对于那些只顾研发大语言模型、却对语言学与神经科学视而不见的人来说，这是一条极其重要的警世恒言。如果说我今天有什么想呼吁的，那就是：让我们携手合作吧，这真的无比重要。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="tim"><div class="label"><span class="badge" title="蒂姆·斯卡夫（Tim Scarfe）">蒂姆</span></div><div class="content">
+<p><span class="t">1:19:27</span>所以回到那个价值百万美元的终极问题：ChatGPT 真的“理解”语言吗？被追问时，约瑟夫并未断言未来在原则上绝无可能；但他明确指出，它目前的理解方式绝非人类的理解方式，而且我们一直拿错了考卷。如果你想要一个真正刻画人类理解机制的模型，它就应该在人类崩溃的地方崩溃，真正契合人脑运作的方式。显然，这与辛顿的学派截然不同，但看到两种思想体系如此正面交锋，实在令人着迷。格罗津斯基教授，非常荣幸邀请您做客本期节目，万分感谢！</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="yosef"><div class="label"><span class="badge" title="约瑟夫·格罗津斯基（Yosef Grodzinsky）">约瑟夫</span></div><div class="content">
+<p><span class="t">1:20:12</span>我同样倍感荣幸，谢谢邀请。</p>
+</div></div>
+</section>
+</main><footer class="note">字幕整理稿 · 仅供阅读参考</footer>
+</div>
+<button id="top" type="button" title="回到顶部">↑</button>
+<script id="data" type="application/json">{"showSlug":"machine-learning-street-talk","channel":"Machine Learning Street Talk","title":"大模型真的懂语言吗？从 50 微米脑切片、省略句大考到布罗卡区神经实证｜神经语言学先驱约瑟夫·格罗津斯基","url":"https://www.youtube.com/watch?v=gNyceR67wOg","videoId":"gNyceR67wOg","published_at":"2026-12-24","duration":4825,"caption_source":"YouTube 英文字幕（yt-dlp 提取），中文为全文通顺改写。","guests":["约瑟夫·格罗津斯基（Yosef Grodzinsky，神经语言学家、乔姆斯基门生）"],"speakers":[{"id":"tim","name":"蒂姆·斯卡夫（Tim Scarfe）","short":"蒂姆","role":"host"},{"id":"yosef","name":"约瑟夫·格罗津斯基（Yosef Grodzinsky）","short":"约瑟夫","role":"guest"},{"id":"chomsky","name":"诺姆·乔姆斯基（Noam Chomsky）","short":"乔姆斯基","role":"guest"},{"id":"lab","name":"于利希脑实验室团队（Jülich INM-1）","short":"实验室","role":"guest"},{"id":"clips","name":"历史片段 / 其他受访者","short":"片段","role":"guest"}],"intro":{"summary":"机器学习深度播客 Machine Learning Street Talk（MLST）走进德国于利希研究中心（Forschungszentrum Jülich）的脑科学实验室，专访神经语言学先驱、诺姆·乔姆斯基（Noam Chomsky）的长期门生约瑟夫·格罗津斯基（Yosef Grodzinsky）。围绕“大语言模型究竟是在理解语言，还是仅仅在表演语言”这一核心争议，双方从 50 微米人类脑切片与偏振光纤维成像出发，结合省略句白板测试、六层中心嵌套反例、布罗卡区（Broca's area）失语症与清醒开颅手术实证，以及首次公开的 2023 年乔姆斯基访谈片段，系统回应了杰弗里·辛顿（Geoffrey Hinton）的“预测即理解”论断，并探讨语言学与 AI 工程携手合作的现实路径。","points":["评测基准的错位：辛顿宣称神经网络在语言处理上远胜乔姆斯基学派，但约瑟夫指出 AI 界依赖的是“普通人版图灵测试”和纯文本任务，就像只在笔直高速公路上测自动驾驶，根本未触及语言的极端结构约束。","省略句与 GPT-5.5 实测：针对“没有下一个词可预测”的省略句（如 John walked his dog and so did Bill and Mary），3 岁儿童即可凭极少语料掌握其严格约束；Claude 仍过度宽松，GPT-5.5 虽通过测试却直接套用了语义学教科书的 λ 抽象符号，暴露出“死记应用”而非“自主习得”的可解释性黑箱。","“太好”的机器与 GPT-N 悖论：人类在三层中心嵌套句上就会认知崩溃，ChatGPT 却能像剥洋葱一样轻松拆解六层——若要模拟人类认知，机器恰恰必须在人类崩溃之处崩溃，一味堆叠算力和注意力头只会背道而驰。","抽象语法在脑组织中的物理实证：通过布罗卡区脑卒中失语症实验、健康人 fMRI 结合于利希精细脑图谱，以及杜塞尔多夫胶质瘤清醒开颅微电流刺激手术，约瑟夫证实句法“移位（MOVE）”确实定位于布罗卡区，而“逻辑否定”则坐落于语言区与前额叶推理区之间的过渡地带。","击穿“频率与预测”假说的临床反例：英语中最高频词“the”恰恰在布罗卡失语症患者口中系统性脱落，这让单纯基于词频和下一词预测的模型陷入无法解释的困境。","语言学如何赋能 AI 工程：语言学家可帮助 AI 告别低效重复的维基百科灌料、构建覆盖稀有结构的基准与训练集（防范合同暗藏歧义），并利用认知结构约束将无效注意力矩阵置零以大幅降低电费；援引经济史学家乔尔·莫基尔（Joel Mokyr）的洞见，缺乏科学认识论支撑的纯工程终将陷入边际收益递减。"],"verdict":"强烈推荐完整观看或精读。这并非一场非黑即白的意识形态口水战，而是一次难得的跨学科深度对话——既有德国脑切片实验室与超算中心的实地探访、乔姆斯基中风前最后一次未公开访谈，也有极具杀伤力的语言学与神经科学反例，能让 AI 从业者跳出“堆参数即正义”的思维定式。","audience":"大模型与 NLP 研发工程师、AI 可解释性与评测研究者、认知科学与神经语言学爱好者，以及关心“AI 是否真正具备理解力”的深度科技读者。"},"sections":[{"id":"s01","title":"00:00 开场：乔姆斯基学派与辛顿 AI 革命的世纪交锋","start_sec":0,"summary":"开篇直指当代语言与 AI 领域的两大阵营对立：一方是以诺姆·乔姆斯基为代表的规则与结构学派，另一方是以杰弗里·辛顿为代表的统计预测与深度学习阵营。约瑟夫反驳辛顿“神经网络语言处理远胜乔姆斯基学派”的论断，直指其基准有误；随后回顾 1980 年代 MIT 礼堂的一段历史交锋——面对哲学家杰里·福多关于“心智模块化”的质询，年轻的辛顿回答“我完全不反对由多个小型神经网络构成不同模块”。这句话启发约瑟夫用毕生精力去探索“认知碎片”如何落脚于“大脑碎片”。"},{"id":"s02","title":"03:42 认知碎片与大脑碎片：于利希超算、布罗卡区与省略句谜题","start_sec":222,"summary":"节目组来到德国于利希研究中心，这里仅相隔 200 米便坐落着全球顶级 AI 超算 JUPITER 与顶尖神经解剖研究所 INM-1。实验室团队展示人类大脑沟回如同指纹般因人而异，且三分之二的大脑皮层隐藏在脑沟褶皱深处，导致布罗卡区（44/45 区）根本无法靠肉眼地形划定边界，必须沿袭布罗德曼 125 年前的思想，通过显微镜下的细胞构筑学（cytoarchitecture）精细分区。紧接着，约瑟夫在白板上亮出核心语言规则范例——省略句“John walked his dog and so did Bill and Mary”，抛出灵魂拷问：当“下一个词根本不存在”时，大模型究竟在预测什么？"},{"id":"s03","title":"08:06 切片大脑与失语症起点：50 微米显微成像与语言定位","start_sec":486,"summary":"在实验室里，博士生丹尼斯·卡尔贝演示如何在零下 50℃ 下将冷冻固定的人脑切成 50 微米薄片，并与 MRI 空间配准重建 3D 脑图谱。约瑟夫敏锐区分了弥漫性神经退行病变与局灶性脑卒中病灶在研究方法上的根本差异；随后研究员展示偏振光成像如何利用神经髓鞘的双折射物理特性还原脑内纤维束走向（并提及以此数据训练人脑基础模型）。略过 GiveDirectly 赞助口播后，对话回到约瑟夫的学术起点：1980 年代初，他如何从脑卒中失语症出发，突破自 1860 年以来将语言拆解为“听、说、读、写、复述”的传统模态观，转向追问抽象语法结构在脑中的解剖定位。"},{"id":"s04","title":"15:26 错误的记分牌：为何图灵测试与纯文本基准误导了 AI 评估","start_sec":926,"summary":"约瑟夫回忆辛顿在刚得知获颁 2024 年诺贝尔物理学奖半小时后，接受诺奖官网主持人亚当·史密斯采访时的发言：辛顿直言希望诺奖能让乔姆斯基学派认真对待他，并坚称神经网络真正理解自己所说的话。约瑟夫对此提出尖锐质疑：辛顿凭什么下此断语？AI 界长期使用的其实是一种“普通语言理解者版图灵测试”，只看写故事、做摘要等纯文本表现。然而日常文本中的句法结构极为有限，用纯文本测试大模型，无异于只在笔直的 61 号公路上检验自动驾驶汽车，或把物理学等同于研究桌椅板凳而非基本粒子。要真正评估语言能力，必须先重建正确的基准与训练集。"},{"id":"s05","title":"20:18 语法大考：省略句测试、GPT-5.5“吃下语义学教材”与乔姆斯基未公开访谈","start_sec":1218,"summary":"对比人类习得与大模型训练的数据量：儿童 6 岁前最多接触约 3000 万句、3 岁仅约 1500 万句，却已能精准掌握动词短语省略及代词约束——例如在“John walked his dog and so did Bill and Mary”中，只能是全员遛约翰的狗或各自遛自己的狗，严禁“比尔遛玛丽的狗、玛丽遛比尔的狗”的交叉解读。约瑟夫实测发现，Claude 依然过度宽松，而 GPT-5.5 虽然答对，却在推理中直接引用语义学教材的 λ 抽象符号，说明它只是“吃下并套用了教科书”，而非从零悟出约束；结合苏巴劳·坎巴帕蒂关于思维链（CoT）实为潜在空间因果而非真实思维写照的观点，凸显了大模型的可解释性黑箱。随后约瑟夫解释新书名《语言有多深刻地属于人类？》的双关含义，并穿插 2023 年 6 月乔姆斯基中风前最后一次未公开访谈：乔姆斯基指出大模型训练的是高度规整且混杂短期记忆等非语言因素的产出样本，犹如好用的推土机，能铲雪却算不上科学贡献。"},{"id":"s06","title":"35:35 “太好”的机器：中心嵌套、GPT-N 悖论与可解释性黑箱","start_sec":2135,"summary":"针对新书中的经典案例，人类面对三层中心嵌套句（如“The man who the woman who the child kissed saw fell”）便会彻底宕机，ChatGPT 却能像剥洋葱一样轻松拆解六层。约瑟夫指出，若目标是造一个理解人类认知的科学模型，它恰恰应该在人类崩溃的地方崩溃，而大模型唯一的招数就是不断堆叠算力，这只会让它离人类认知机制越来越远。他引用 MIT 学者丹尼·福克斯提出的“GPT-N 问题”：每当你指出 GPT-N 的局限，工程师就说“那 GPT-(N+1) 呢”，却根本给不出为何增加注意力头或万亿参数就能奏效的因果解释。面对“追求清晰语法规则过于浪漫”的质疑，他反问粒子物理学家每天做实验写方程难道也算浪漫吗，并回忆当年与史蒂文·平克就莫里斯·哈勒音系理论的辩论，强调自己从不说“永远无法知道”，只看方法论与经验证据。"},{"id":"s07","title":"45:13 名为“移位（MOVE）”的规则：长距离依赖、理想化方法论与最简方案","start_sec":2713,"summary":"以疑问句“Which boy is the girl pushing?”为例，阐释语言学中的“移位（MOVE）”规则与底层逻辑形式。约瑟夫展示移位约束绝非简单的线性距离问题：跨越多个宾语从句的长距离提问完全合法，但一旦试图从“听说某个谣言”这类名词补语结构中提取疑问词就会立刻违反语法。面对“现实语言太复杂，逻辑形式过于理想化”的常见反驳，他借用中学物理实验课上的无摩擦气垫导轨指出，所有科学都必须通过理想化来隔离变量、逐个击破。最后梳理了生成语法的演进：从早期像写 Lisp 程序一样堆砌繁复的短语结构规则，逐步归约提炼为乔姆斯基的“最简方案（Minimalist Program）”，最终收敛为“合并（Merge，二元集合形成）”与“移位（Move）”两大极简而普适的核心操作。"},{"id":"s08","title":"52:21 语法的神经地址：布罗卡区、清醒开颅手术与逻辑否定的脑定位","start_sec":3141,"summary":"如何证明白板上的“移位”在物理大脑中真实存在？约瑟夫亮出三重硬核神经科学证据：第一，布罗卡区受损的失语症患者在理解主语关系从句时表现正常，但在涉及复杂移位的宾语关系从句上正确率骤降至 50%（纯靠猜）；第二，健康人的 fMRI 扫描结合于利希细胞构筑脑图谱，精准锁定了布罗卡区激活；第三，他在杜塞尔多夫参与胶质瘤清醒开颅手术，在术中唤醒患者并用微电流制造局部暂时性麻痹，直接观察到含句法移位与语义否定的复杂句理解能力断崖式下降。他还以负向极性词（如 ever 与 less/more 的搭配差异）揭示了“逻辑否定”的脑区定位恰好位于语言区与背外侧前额叶（DLPFC）推理区之间，充当将自然语言翻译为逻辑语言的桥梁。面对“语言遍布全脑或颞中回”的质疑，他以 2021/2022 年严格元分析回击（唯一跨实验稳定浮现的只有布罗卡区），并辛辣批评某些用 NPR 播客做“自然语料”扫描的研究无异于“往粒子加速器里扔椅子”。"},{"id":"s09","title":"1:03:38 什么会改变他的看法？模块化神经网络、定冠词反例与 NLP 课程的“四页幻灯片”","start_sec":3818,"summary":"当被问及如果未来大模型彻底攻克代词、省略句和移位，是否会退守“它仍不懂语言”时，约瑟夫坦然表示那绝非退缩而是巨大进步——若大模型能系统性复现语言学理论的各个模块，恰恰印证了 40 年前辛顿向福多提出的“模块化神经网络”构想（尽管乔姆斯基在插入片段中仍坚持硅基复现难以揭示有机体本质）。针对辛顿“下一词预测必然内化深层结构”的强论证，约瑟夫抛出一个临床杀手锏：英语中出现频率最高的词“the”，恰恰在布罗卡失语症患者口中系统性脱落，任何纯频率或预测模型都必须先解释这一事实。接着他剖析为何“零频率不合语法句”与“零频率荒诞合语法句”只能依靠语法原则加以区分，并幽默吐槽现代大学 NLP 课程千篇一律的四页开场 PPT（第一页乔姆斯基，第二页 IBM 贾里尼克“每开除一个语言学家性能就上升”，第三页宾州树库，第四页直接上公式、拜拜语言学）。最后强调，一个好理论必须同时回答“为何如此”与“为何不能如此”，并且必须符合人类没有核电站拖在身后的生物学约束。"},{"id":"s10","title":"1:12:03 语言学家能为 AI 提供什么：高质语料、稀疏节能与莫基尔的科学史警示","start_sec":4323,"summary":"收官部分转向建设性合作，约瑟夫向 AI 工程师提出三项具体方案：首先，停止用句式高度雷同的维基百科暴力灌料，借助语言学构造覆盖稀有复杂句式的精炼训练集与严苛基准——试想若机器起草的百万美元合同中暗藏句法歧义，没人敢直接签字；其次，把语言学与脑科学的功能约束引入架构，将注意力头中大量冗余矩阵乘法置零，直接帮大模型省下巨额电费；再次，向视觉神经科学（如 DiCarlo、Yamins、Poggio 团队）学习，打造可解析、可对照测量的机制模型。最后，他援引 2025 年诺贝尔经济学奖得主、经济史学家乔尔·莫基尔（Joel Mokyr）关于英国工业革命（以及人类从嚼柳树皮到化学提纯阿司匹林）的研究作结：没有不断拓宽的科学认识论基础，纯靠工程技巧终将撞上边际收益递减的南墙——语言学家与 AI 社区必须坐到一起，携手前行。"}],"paragraphs":[{"start_sec":0,"type":"text","speaker_id":"clips","zh":"（开场混剪 · 杰弗里·辛顿原声）说到杰弗里·辛顿（Geoffrey Hinton），他曾表示：“我们的神经网络在语言处理方面的表现，远胜乔姆斯基学派语言学（Chomsky school of linguistics）迄今为止所取得的任何成就。”","section_id":"s01"},{"start_sec":12,"type":"text","speaker_id":"yosef","zh":"他凭什么这么说？他到底用了什么评测基准（benchmarks）才敢下如此武断的结论？我可以向你保证，他用的根本不是正确的基准。","section_id":"s01"},{"start_sec":24,"type":"text","speaker_id":"tim","zh":"一边从规则出发建构语言，另一边靠预测下一个词来学习语言。为此，我们专程前往德国的一座脑科学实验室，去追问两个谜题：为什么有些脑卒中患者会专门漏掉“the”这个词？又为什么人类在面对某些句子时会彻底宕机，而 ChatGPT 却能像剥洋葱一样轻松把它们一层层拆开？","section_id":"s01"},{"start_sec":41,"type":"text","speaker_id":"yosef","zh":"IBM 的弗雷德·贾里尼克（Fred Jelinek）曾说过一句名言：“每当我开除一名语言学家，我的系统性能就会上升一点。”","section_id":"s01"},{"start_sec":49,"type":"text","speaker_id":"chomsky","zh":"（预告片段）那么它能告诉我们任何关于语言的洞见吗？理论上或许可能，但举证责任在那些认为它能提供洞见的人身上。","section_id":"s01"},{"start_sec":58,"type":"text","speaker_id":"yosef","zh":"（预告片段）人工智能不可能仅仅靠不断堆砌越来越多的注意力头（attention heads），就在语言领域取得真正的突破。","section_id":"s01"},{"start_sec":68,"type":"text","speaker_id":"tim","zh":"（预告片段）那你是否同意这样一种说法：我们永远也无法知道一个 GPT 模型是否真的理解了我们？","section_id":"s01"},{"start_sec":83,"type":"text","speaker_id":"yosef","zh":"这场学术冲突的两位旗手，一边是著名语言学家、也是我多年来的个人导师诺姆·乔姆斯基（Noam Chomsky），另一边是过去二三十年来引领人工智能革命的杰弗里·辛顿。在我看来，真正正确的做法是设法让这两大阵营坐下来对话，这会让所有人受益。","section_id":"s01"},{"start_sec":111,"type":"text","speaker_id":"clips","zh":"（历史片段 · 辛顿等 AI 学者观点）乔姆斯基最著名的论断之一是：单靠统计模型无法解决语言习得问题。我想现在完全可以说，这一论断已经被证伪了。我认为当下这些系统的运作方式，恰恰印证了我们当初的信念——每当你试图用明文规则去写下语法规范时，立刻就会冒出无穷无尽的边界特例，最终变成一个无解的难题。","section_id":"s01"},{"start_sec":138,"type":"text","speaker_id":"tim","zh":"其实，这两大阵营早在几十年前就曾正面交锋，而且约瑟夫当时就在现场。那是 1980 年代的麻省理工学院（MIT），年轻的杰弗里·辛顿正在台上介绍神经网络，台下坐着刚刚提出“心智的不同部分以独立模块运作”的哲学家杰里·福多（Jerry Fodor）。","section_id":"s01"},{"start_sec":161,"type":"text","speaker_id":"yosef","zh":"辛顿讲完后，福多站起身问道：“那模块化（modularity）怎么说？”辛顿回答道：“听着，我完全不反对模块化。就我而言，完全可以存在许多小型模块，每个模块各自用一个小型的神经网络搭建而成。我对此非常乐意。”福多听了只说了一句“好吧”，便坐了下来。我一辈子都没忘掉这个回答，因为那是有史以来第一次，有人给了我哪怕一丝线索，让我开始思考语言学原理究竟如何在大脑中被物理实例化。从那以后我所做的一切，正是怀着这个念头去寻找“认知碎片”与“大脑碎片”之间的对应关系。","section_id":"s01"},{"start_sec":210,"type":"text","speaker_id":"tim","zh":"为了寻找那些“大脑碎片”，约瑟夫与一群解剖学家展开合作，他们正以极其精细的微观尺度绘制整个人脑图谱。我们专程去拜访了他们，而这种级别的脑图谱绘制，需要耗费惊人的算力。","section_id":"s02"},{"start_sec":223,"type":"text","speaker_id":"lab","zh":"（于利希超算中心主任托马斯·利珀特 / Thomas Lippert）我们现在身处德国于利希研究中心（Forschungszentrum Jülich）。就在离这里仅仅 200 米远的地方，坐落着于利希超级计算中心（Jülich Supercomputing Center），里面运行着一台名为 JUPITER 的超级计算机，它很可能是目前全球规模最大的 AI 训练机器之一。","section_id":"s02"},{"start_sec":238,"type":"text","speaker_id":"tim","zh":"如果你想画一张标注“语言位于大脑何处”的地图，它必须适用于每一个人的大脑。但这恰恰是一个巨大的难题。","section_id":"s02"},{"start_sec":247,"type":"text","speaker_id":"lab","zh":"（实验室研究员）如果你见过一只大鼠的大脑，那你就等于见过所有大鼠的大脑了。但如果你观察人类的大脑，就会发现每个人的大脑表面形态都截然不同，就像指纹一样独一无二。你所做的每一件事都会改变你的大脑，你没做的事同样会改变它；大脑形态与你的遗传基因、所受教育以及日常所有活动都息息相关。","section_id":"s02"},{"start_sec":272,"type":"text","speaker_id":"yosef","zh":"语言可以被拆解为许许多多的功能组件，而我多年来一直在努力寻找这些功能各自栖身的解剖学组件。你们在这里绘制的精细脑图谱（Julich-Brain）对我而言简直是天作之合。原因可以追溯到大约 125 年前布罗德曼（Korbinian Brodmann）提出的构想：功能实际上是从细胞构筑（cytoarchitecture）中涌现出来的。因此，如果能依据细胞构筑来划分大脑区域，或许也就顺理成章地按功能划分了大脑。","section_id":"s02"},{"start_sec":313,"type":"text","speaker_id":"lab","zh":"这是一个用于学生教学演示的人类大脑标本。从宏观解剖上看，它的结构很清晰：前端、后端，以及左右两个大脑半球。","section_id":"s02"},{"start_sec":332,"type":"text","speaker_id":"yosef","zh":"这里就是布罗卡区（Broca's area）的两个组成部分：后半部分称为 44 区（area 44），前半部分称为 45 区（area 45），这正是我们最核心的研究对象。但正如你看到的，肉眼观察非常模糊，你根本看不清每个区域的边界在哪里。首先，大约三分之二的大脑皮层组织都深埋在这些名为“脑沟（sulci）”的小山谷里——整整三分之二！这意味着仅凭表面地形起伏根本说明不了问题，因为绝大多数关键组织都藏在折叠深处。这其实也是这座研究所的卡尔·齐勒斯（Karl Zilles）多年前得出的著名结论。其次，即便你想依赖表面地形，边界究竟该划在这里还是那里？完全看不清楚。要解开这个难题，就必须把大脑放到显微镜下去看——我想马库斯（Markus Cremer）待会儿就会向我们展示这一步。","section_id":"s02"},{"start_sec":398,"type":"text","speaker_id":"tim","zh":"先稍等一下，我们一会儿再回到大脑标本上来。在此之前，我先带大家看看约瑟夫真正在寻找的“语言规则”究竟长什么样。","section_id":"s02"},{"start_sec":405,"type":"text","speaker_id":"yosef","zh":"来看白板上这个很好的例子：“John walked his dog and so did Bill and Mary.”（约翰遛了他的狗，比尔和玛丽也是。）这句话由两个分句组成，前半句是“John walked his dog”，接着是连词“and”，后面是“so did Bill and Mary”。第一个谜题是：比尔和玛丽到底干了什么？答案非常明确——他们遛了某条狗。这句话绝不可能意味着他们煮了一条狗，也不可能意味着他们买了一只猫，它只能表示他们遛了某条狗。这就是语言学中的“省略（ellipsis）”。之所以它特别值得关注，是因为大语言模型的核心机制是“预测下一个词（next word prediction）”，那么问题来了：当下一个词根本缺失时，模型究竟在预测什么？","section_id":"s02"},{"start_sec":462,"type":"text","speaker_id":"tim","zh":"而且被省略的含义并不是随意填补的。英语允许每个人各自遛自己的狗，也允许大家一起遛同一条狗，但它绝对禁止“交叉互换”——也就是不允许解读为比尔遛了玛丽的狗、而玛丽遛了比尔的狗。学校里从来没人教过这条规矩，但每个人似乎都能凭直觉精准把握。","section_id":"s02"},{"start_sec":486,"type":"text","speaker_id":"tim","zh":"现在我们回到大脑实验室。约瑟夫说必须靠显微镜才能看清布罗卡区从哪儿开始、到哪儿结束，但光线无法穿透一整颗大脑，因此研究人员必须把大脑切成极其纤薄的垂直切片。我们到访时，丹尼斯（Denise Kalbe）正好切到其中一颗大脑的一半。","section_id":"s03"},{"start_sec":507,"type":"text","speaker_id":"lab","zh":"（博士生丹尼斯·卡尔贝 / Denise Kalbe）我是丹尼斯·卡尔贝，神经科学与医学研究所（INM-1）的博士生。我研究一种罕见的神经退行性疾病，重点观察患者大脑中神经纤维构筑和细胞构筑的变化。眼前这颗患者的大脑，我们正从后往前逐片切开，目前大概完成了三分之一。我们会先获取患者的核磁共振（MRI）影像，再在每切下一刀时拍摄脑块断面照片（block-face images）。最终把所有图像在 MRI 空间中三维重建起来，并将后续通过偏振光成像（polarized light imaging）、散射光成像及组织染色得到的每一片数据全部配准融合，从而构建出这位患者大脑病变的三维精细图谱。","section_id":"s03"},{"start_sec":560,"type":"text","speaker_id":"tim","zh":"参观前，约瑟夫和我一直在聊脑卒中（stroke）。当他看到丹尼斯的工作时，特意强调了一个非常关键的区别。","section_id":"s03"},{"start_sec":572,"type":"text","speaker_id":"yosef","zh":"我想特别指出，这类病理研究与我们先前讨论的脑卒中在根本性质上是不同的。神经退行性病变在解剖学上是弥漫性（diffuse）的，它广泛影响不同部位的神经纤维；而脑卒中则是局灶性（focal）的——如果运气够好，我们能够非常精确地界定病灶边界、测量病灶体积，并看清它究竟在多大程度上落在布罗卡区等特定区域内。所以两者的研究范式截然不同。另外你们快看，刚切下来的这一片有多皱巴！每一片有多厚？50 微米！薄到难以想象。接下来你必须把这片卷曲的组织展平，同时把形变降到最低、还要精确计算形变误差——这极其困难，你们今天看到的可是非常难得的画面。","section_id":"s03"},{"start_sec":658,"type":"text","speaker_id":"lab","zh":"（丹尼斯·卡尔贝）顺带一提，这颗大脑经过了固定和冷冻处理，切片是在零下 50 摄氏度的低温下进行的，所以你们看到的整套装置都非常冰冷。","section_id":"s03"},{"start_sec":674,"type":"text","speaker_id":"tim","zh":"布罗卡区并不是孤立运作的，它通过一束束神经纤维与大脑其他区域相连，而同样的切片也能把这些纤维清晰地显现出来。","section_id":"s03"},{"start_sec":685,"type":"text","speaker_id":"lab","zh":"（马库斯·克雷默 / Markus Cremer）我们分析神经纤维利用的是它本身的一种物理特性。这里有两片偏振滤光片：如果方向一致叠放，光线就会透过去；如果把其中一片旋转 90 度，光线就会被完全阻挡。当我们把脑切片夹在两片正交滤光片中间时，你们看，部分神经纤维亮了起来！这是因为神经髓鞘（myelin）的双折射（birefringence）效应改变了光路，让光线穿透了滤光片。随着我手动旋转偏振片，不同角度下就能捕获到不同的光学信息，从而精确推算出每束纤维的三维走向。把所有这些脑切片拼合起来，就构成了三维人类脑图谱——而借助这套海量数据，我们甚至可以训练出人类大脑的基础模型（foundation model）。","section_id":"s03"},{"start_sec":768,"type":"text","speaker_id":"tim","zh":"[本段为公益组织 GiveDirectly 商业赞助口播，略去。]","section_id":"s03"},{"start_sec":809,"type":"text","speaker_id":"tim","zh":"约瑟夫的学术生涯正是从研究失语症（aphasia）起步的。失语症往往发生在脑卒中之后，患者会丧失某一部分特定的语言能力。研究者自然要查看大脑，找出受损的部位究竟在哪里。","section_id":"s03"},{"start_sec":828,"type":"text","speaker_id":"yosef","zh":"当时的核心理念是：语言是一种可定位的功能，它在大脑中拥有专属的神经位点，我们应该去研究它们。这种神经定位研究纲领从 1860 年代起就一直存在，但在 1980 年代初，绝大多数人依然是从“模态”或“活动”的角度来切分语言的——也就是说，把语言等同于说、听、复述、读、写这几种行为。但仔细一想，语言远不止这些。诚然，我们通过说、听等模态使用语言，但语言本身是有结构的：句子是结构化对象，段落有结构，故事也有结构。于是问题来了：这种结构从何而来，又该如何研究？语言学家（过去一个世纪最著名的当属乔姆斯基）已经钻研了很久，但我们面临的关键问题是：人类在语法和语法对象上的能力，究竟如何对应到大脑的物理定位上？这就是我的起点——失语症。","section_id":"s03"},{"start_sec":929,"type":"text","speaker_id":"tim","zh":"好，现在让我们回到大语言模型，回到节目开头提到的那个论断。","section_id":"s04"},{"start_sec":935,"type":"text","speaker_id":"yosef","zh":"来聊聊杰弗里·辛顿吧。在他刚刚得知自己荣获诺贝尔物理学奖——这大概是任何学者梦寐以求的巅峰时刻——仅仅半小时后，诺贝尔奖官网那位非常聪明的英国主持人亚当·史密斯（Adam Smith）给他打去电话，做了一段十分钟的采访。采访中史密斯问他：“你觉得诺贝尔奖会给你的职业生涯带来什么改变吗？”辛顿回答说：“嗯，也许人们终于会认真对待我了。”史密斯大吃一惊：“你的意思是以前没人认真对待你？”辛顿说：“有那么一个以乔姆斯基为首的语言学派，他们就不把我当回事。但我可以告诉你，我们的神经网络在语言处理上远比乔姆斯基学派迄今做出的任何东西都要强得多。”","section_id":"s04"},{"start_sec":1007,"type":"text","speaker_id":"clips","zh":"（蒂姆插入辛顿通话原声）辛顿当时原话是这么说的：“希望这能让我更有说服力，当我说这些东西真的理解自己在说什么的时候。”","section_id":"s04"},{"start_sec":1020,"type":"text","speaker_id":"yosef","zh":"首先让人玩味的是：为什么他在刚拿了诺贝尔物理学奖、站在人生之巅的那一刻，偏偏急着提这一茬？这是个值得琢磨的问题。但更核心的问题是：他凭什么知道神经网络更强？他用了什么评测基准？作为仔细审视过大量大模型语言研究的人，我可以拍胸脯保证，他用的根本不是正确的基准。当然，并非所有人如此，业内确实有一小撮懂语言学的人在努力建立标准；但总体而言，让语言学背上骂名的那个所谓“基准”，其实就是图灵测试（Turing test）。","section_id":"s04"},{"start_sec":1076,"type":"text","speaker_id":"yosef","zh":"艾伦·图灵（Alan Turing）1950 年那篇《计算机器与智能》我读过很多遍，那本质上是一个思想实验。但在大多数人眼里，图灵测试的意思是让一台机器和一个人隔着屏障与另一个人对话，由普通人类裁判来分辨谁是机器。也就是说，图灵测试的评判标准取决于一个普通的日常语言理解者。可谁说过这就是正确的科学基准？它根本不是！当你翻看那些吹捧大模型多么神奇的文献，夸的永远是它多擅长编故事、多擅长写文本摘要。可谁说这些就是正确的测试？","section_id":"s04"},{"start_sec":1152,"type":"text","speaker_id":"yosef","zh":"换个角度想：目前绝大多数大模型的训练集和测试集都是普通纯文本（plain texts）。学界早就知道，普通文本里出现的语言结构种类其实相当有限。那极端边界情况呢？如果只看日常表面现象，那物理学就该只研究桌子和椅子，而不去研究电子和基本粒子了。现实世界是由更底层的要素构成的。仅仅拿日常文本去训练和测试机器，就好比造了一辆只能在笔直的 61 号公路上开直线的自动驾驶汽车，这太荒唐了。所以首要任务，是讨论如何构建正确的评测基准，紧接着才是如何构建正确的训练集。","section_id":"s04"},{"start_sec":1218,"type":"text","speaker_id":"tim","zh":"那我们先从训练集说起。人们常常把大语言模型比作牙牙学语的孩童，但一个人类孩子在学说话时，手头究竟有多少输入数据？","section_id":"s05"},{"start_sec":1230,"type":"text","speaker_id":"yosef","zh":"即便按相当宽松的估算，一个孩子从出生到 6 岁——就算把子宫里那几个月也算上——总共听到的句子大约只有 3000 万句。相比如今动辄吞下数百亿句语料的大语言模型，这简直微不足道。这是第一个铁一般的事实。","section_id":"s05"},{"start_sec":1262,"type":"text","speaker_id":"tim","zh":"那评测基准呢？来看看孩子们必须弄懂的这类句子：“John baked bread and Mary a cake.”（约翰烤了面包，玛丽一个蛋糕。）后半句省略了哪个动词？","section_id":"s05"},{"start_sec":1271,"type":"text","speaker_id":"yosef","zh":"只能是“玛丽烤了一个蛋糕”，绝无其他可能！这句话为真的唯一条件就是玛丽“烤”了蛋糕——你绝不会把它理解成玛丽吃了蛋糕、渴望蛋糕或买了个蛋糕。另一种具备同样性质的句式叫动词短语省略（verb phrase ellipsis），比如“John likes cake and so does Mary”。我为什么专门挑这些句子？因为它们是对当下大模型核心技术——“下一词预测”——的绝佳试金石。AI 界的核心人物伊利亚·苏茨克维（Ilya Sutskever）曾说，能够精准预测下一个词元，就意味着你深刻理解了背后的底层系统。那好，我们来测试一下“根本没有下一个词”的情况：缺失的成分必须被完整补全。而且在语言习得研究中我们有确凿证据：人类儿童早在 3 岁时——那时他们最多只听过约 1500 万个句子——就能准确无误地完成省略句理解。可几乎没人拿这种任务去考大语言模型，于是我亲自去测了。","section_id":"s05"},{"start_sec":1418,"type":"text","speaker_id":"tim","zh":"回到白板上那句话：“John walked his dog and so did Bill and Mary.”比尔和玛丽遛的到底是谁的狗？","section_id":"s05"},{"start_sec":1427,"type":"text","speaker_id":"yosef","zh":"从排列组合看，这里可以有很多种情况，比如约翰遛自己的狗，而比尔遛玛丽的狗、玛丽遛比尔的狗。但英语语法的奇妙之处在于它施加了极强的约束，只允许两种合法解读：要么三个人都遛了约翰的狗，要么三个人各自遛自己的狗。因为约束如此严格，我就用它去测了 ChatGPT，前两天也测了 Claude。我特意给它们设定了极其明确的语境：每个人都有自己的狗，也允许不止一个人遛同一条狗，从而在现实逻辑上放开所有可能性，专门检验模型能否识别出“被语法禁止”的那些解读。","section_id":"s05"},{"start_sec":1495,"type":"text","speaker_id":"yosef","zh":"结果早期的机器来者不拒，把所有可能性都接受了；事实上直到现在，Claude 依然过度宽松，什么组合都认。但 ChatGPT 已经迈入了一个新阶段，它现在能明确排除除那两种以外的所有可能。这就引出了两个极其重要的问题：首先，我们真的明白为什么 ChatGPT 5.5 在这方面比 GPT-3 强吗？一年前它还答错，一年后它答对了，但它是怎么做到的？在这个案例里，我们恰好以一种略带讽刺的方式看穿了它的底细——因为它不仅给了答案，还附上了推理过程。一看那段推理就知道，它在回答之前简直像“把一本形式语义学教材当晚饭吃了”！它的文字解释里直接搬出了语义学教科书里的专业符号，比如 λ 抽象（lambda abstraction）表达式。机器显然不可能在自主学习约束的过程中恰好重新发明了人类教材里的 λ 记号。这说明它并不是从零习得了语法，而是非常聪明地把教科书里现成的“省略句代词约束”知识套用到了这道题上。","section_id":"s05"},{"start_sec":1626,"type":"text","speaker_id":"tim","zh":"我们在节目里经常探讨这个问题。不久前在悉尼的 NeurIPS 大会上，我们再次采访了苏巴劳·坎巴帕蒂（Subbarao Kambhampati）。这里存在一个经典争议：模型的思维链（chain of thought）或口头解释，究竟能不能反映它得出答案的真实过程？思维链到底是“新闻发言人”，还是真正的“指挥官”？说不定它只是事后编造了一套听起来头头是道的说辞。","section_id":"s05"},{"start_sec":1653,"type":"text","speaker_id":"clips","zh":"（苏巴劳·坎巴帕蒂原声）中间生成的词元确实对最终答案具有因果效应，但那是在什么空间里？是在大语言模型的潜在空间（latent space）里，而绝不是在你阅读文字轨迹时以为的“哦，这就是它的思考过程和理由”那个意义上。","section_id":"s05"},{"start_sec":1670,"type":"text","speaker_id":"yosef","zh":"也许吧，但它的回答极其精准，巧合编造出一整套严丝合缝的语义学教科书解释的概率微乎其微，更可能的情况就是它学会了如何机智地把教材知识套用到这个典型例题上。归根结底，我们根本不知道它内部的生成过程究竟是什么，手里只有最终输出——它就像一台行为主义的黑箱机器，这就是可解释性难题（interpretability problem）。","section_id":"s05"},{"start_sec":1707,"type":"text","speaker_id":"tim","zh":"你觉得语言究竟有多深刻地属于人类（How deeply human is language）？","section_id":"s05"},{"start_sec":1711,"type":"text","speaker_id":"yosef","zh":"我觉得非常深刻。我起这个书名其实是对两边阵营的一个小致敬：深度学习（deep learning）界天天把“deep”挂在嘴边，而乔姆斯基理论早期引发诸多争议的一个核心技术术语叫“深层结构（deep structure）”。撇开这两个词不谈，我真心认为语言或许正是使人成为人的最核心特质。但这绝不意味着我们不该寻求科学解释或数学建模——称它“深刻”并不先验地排斥任何研究方法。当年乔姆斯基最吸引世人想象力的，是他提出的“语言使用的创造性（creative aspect of language use）”：凭借有限的规则和庞大但仍有限的词汇量，人类就能构造出任意长度、无穷无尽的句子。至于这是否延伸到艺术与文学创造力，我不敢妄言，但伽利略（Galileo）在他的对话录里就曾由衷赞叹过：人类竟然能用有限的符号在脑海中构筑出无穷的思想。","section_id":"s05"},{"start_sec":1845,"type":"text","speaker_id":"tim","zh":"乔姆斯基最著名的例句是“Colorless green ideas sleep furiously”（无色的绿色思想狂怒地沉睡）。它毫无语义逻辑，但每个英语母语者一听就知道它完全符合语法，而且在他说出来之前世上从未有人说过这句话——其实我们日常说的很多句子都是如此。","section_id":"s05"},{"start_sec":1862,"type":"text","speaker_id":"yosef","zh":"没错。我教了多年《语言学导论》和《认知科学导论》，每次开课为了激发学生兴趣，我都会说：“你们看，这难道不神奇吗？我随便造一句‘那颗绿色卫星五分钟后将降落在这里，一个戴着红帽子、手持十字军盾牌的家伙会从里面走出来’——咱们都同意你这辈子从没听过这句话，可你瞬间就完全听懂了。这到底是怎么做到的？”结果我看向台下学生的眼睛，他们根本无动于衷！尤其是过去这十年，他们完全不觉得稀奇，因为大家手机里都有 ChatGPT，他们会说：“ChatGPT 也懂啊，这有什么了不起的？”","section_id":"s05"},{"start_sec":1919,"type":"text","speaker_id":"tim","zh":"那么诺姆·乔姆斯基本人会如何回应这一点？接下来我们放一段从未公开过的珍贵影像，录于 2023 年 6 月——我们认为这很可能是乔姆斯基在突发严重中风之前接受的最后一次采访。提问的是我们的联合主持人基思·杜格（Keith Duggar）。","section_id":"s05"},{"start_sec":1938,"type":"text","speaker_id":"clips","zh":"（2023 年 6 月未公开采访 · 基思·杜格提问）我想请教您：一旦大语言模型训练完成，我们仅仅通过与它互动、拿特定结构去探测它的反应，难道完全没有可能从中发现一些关于自然语言的有趣洞见吗？","section_id":"s05"},{"start_sec":1957,"type":"text","speaker_id":"chomsky","zh":"一切皆有可能。按你的描述，它关心的不是语言如何习得，而是直接被喂进了海量语言样本。那么它能告诉我们什么关于语言的秘密吗？理论上或许可能，但举证责任是反过来的——谁主张它能提供洞见，谁就该拿出证据来。实际上这非常不可能，因为大模型研究的样本只是“已经产出的文本”，而且还是经过高度规范化处理的出版物文本（人们平时说话可不像发表的文章那样规整），所以它本身就是一个有偏的产出样本。更关键的是，人类的语言产出受到许多非语言因素的影响——诚然它涉及你掌握的语言（比如我说英语而不是斯瓦希里语），但也夹杂着大量其他因素，例如短期记忆。短期记忆与语言本身无关，却极大制约了人们实际能说出什么句子。六十年前我和乔治·米勒（George Miller）就研究过这一点。研究产出样本里的记忆限制，根本告诉不了你语言本身的规律——就像你心算乘法时受限于短期记忆，但这丝毫改变不了你脑中编码了一套完整算术理论的事实。","section_id":"s05"},{"start_sec":2073,"type":"text","speaker_id":"tim","zh":"（回到演播室访谈）我们在 MLST 经常讨论：AI 模型真的必须像人类一样思考吗？如果它们能通过完全不同的路径达到同样的效果，难道不行吗？","section_id":"s05"},{"start_sec":2085,"type":"text","speaker_id":"yosef","zh":"如果你的目标是工程目标，那么大语言模型现在的做法也许就是对的——我没资格评判工程路线，虽然我能帮上点忙。但作为一名懂一点语言和大脑的研究者，我可以非常明确地说：如果你的目标是科学解释，是为了探索人类认知的结构以及它如何在神经组织中物理实现，那你绝对必须走一条与他们截然不同的道路。","section_id":"s05"},{"start_sec":2123,"type":"text","speaker_id":"chomsky","zh":"（插入 2023 年访谈片段）比如我很喜欢语音转文字工具，用起来确实方便。我也很喜欢推土机啊，比徒手铲雪省事多了，但推土机可算不上对科学的贡献。","section_id":"s05"},{"start_sec":2136,"type":"text","speaker_id":"tim","zh":"你书里有个非常精彩的例子：当句子里的嵌套从句（nested embeddings）超过大约两层时，人类就完全无法理解了，但 ChatGPT 却能像剥洋葱一样轻松解开。我想普通工程师肯定会觉得：“太棒了，我就要它超越人类极限！”但你的看法显然不同。","section_id":"s06"},{"start_sec":2163,"type":"text","speaker_id":"yosef","zh":"说实话，这现象不是我发明的，1950 年代学界就已经很清楚这种特定主语位置的中心嵌套存在处理上限。比如“The man who the woman saw fell”（那个被女人看见的男人摔倒了）没问题，“The woman who the child kissed saw the man”（那个被孩子亲吻的女人看见了男人）也没问题；可一旦把三层套在一起，变成“The man who the woman who the child kissed saw fell”，人类就彻底解析不了了，得拿纸笔琢磨半天。我只做了一件小事：我拿六层嵌套去测 ChatGPT，正如你说的，它像剥洋葱一样轻松拆解了。","section_id":"s06"},{"start_sec":2232,"type":"text","speaker_id":"yosef","zh":"这个例子之所以极具启发性，是因为它表明：即便你按照惯常套路不断增强机器的算力，也绝不可能弥合机器与人类之间的这种错位。机器在记忆容量、前瞻机制上远超人类，这毫不奇怪。如果你想造一台能处理无限层嵌套的机器，那很好；但如果你想造一个哪怕只是在最基本层面模拟人类的模型，你就必须让它在人类崩溃的地方同样崩溃！然而大语言模型目前唯一的手段就是不断堆砌算力肌肉，而这恰恰是“算力越强、离人类认知越远”的典型案例。答案很明显：机器必须受到某种内在约束，否则它连模拟人类行为都做不到，更别提遵循相同的底层原理了。","section_id":"s06"},{"start_sec":2313,"type":"text","speaker_id":"yosef","zh":"概括来说，关于大模型有三点很清楚：第一，大模型架构与人类大脑的联系微乎其微（尽管他们也把里面的节点叫“神经元”）；第二，它们对语言结构的掌握与我们已知的语言学事实相比“还算过得去，但也就仅此而已”；第三，也是最重要的一点，当我们追问“事情为什么会是这样”时，大模型彻底哑火了，因为你根本不知道它内部发生了什么。","section_id":"s06"},{"start_sec":2364,"type":"text","speaker_id":"yosef","zh":"我每次去给神经科学家和计算机科学家做关于语言与 AI 的演讲，几乎都会遇到同一种反驳——我在 MIT 的朋友丹尼·福克斯（Danny Fox）给它起了个绝妙的名字，叫“GPT-N 问题”。套路是这样的：你展示 GPT-3 的失误，他们就问“那 GPT-5 呢？”你展示 GPT-5 的问题，他们就问“那 GPT-(5+1) 呢？”永远留着一个更大的 N 作为退路。好吧，我承认下一个版本可能会答对，但你真的明白为什么性能会从 GPT-N 提升到 GPT-(N+1) 吗？比如当年的 BERT 有 144 个注意力头，如今大概翻倍甚至更多，英伟达（Nvidia）肯定很高兴，但你真能给出因果推演，解释为什么增加注意力头或把参数乘以一万亿，就会恰好改善这一特定语言领域的表现吗？当然不能！你可以嘲笑语言学家总盯着生僻例句，但我们追寻的是解释。那些试图把注意力头与语言依存关系对应起来的论文都非常模糊——不是作者水平差，他们都是极其严肃的学者，而是因为机器内部机制本身就是个黑箱，你最多只能把它当作一台预测机器。","section_id":"s06"},{"start_sec":2504,"type":"text","speaker_id":"tim","zh":"我在你书里划了一段很精彩的话：你说自己后来也在反思，坚持认为科学语言学理论必须具备一套清晰可读、放之四海而皆准的规则，这种执念是不是“无可救药地过于浪漫”了？","section_id":"s06"},{"start_sec":2525,"type":"text","speaker_id":"yosef","zh":"真希望我多懂点物理学，那样我就可以把这个问题甩给物理学家：把一束粒子打进十英里长的加速器里，期待得到一个可量化、能用一组简洁方程表达的明确答案，这算太浪漫吗？当然不，这正是物理学家每周一、三、五都在干的日常工作，科学本来就是这样运作的！我实在不理解为什么同样的科学标准不能用在语言科学上。说白了，这有时只是学术品味问题。很多年前我曾和后来大名鼎鼎的史蒂文·平克（Steven Pinker）聊过一次，他当时嘲笑著名语言学家莫里斯·哈勒（Morris Halle）为了解释英语不规则动词 run/ran 的变化而提出的一个底层形式假设，边笑边说“这也太荒唐了”。我反问他：“为什么荒唐？如果严密推导的结论就是如此，说不定它就是对的呢？”他只是咯咯一笑就把我打发了。用修辞腔调嘲讽一个理论“疯狂”很容易，但真正讲清楚它为什么错却难得多。","section_id":"s06"},{"start_sec":2651,"type":"text","speaker_id":"tim","zh":"那你同意“我们永远无法知道一个 GPT 模型是否真的理解我们”这种说法吗？","section_id":"s06"},{"start_sec":2658,"type":"text","speaker_id":"yosef","zh":"我希望你永远不会抓到我说“我们永远无法知道”这种绝对的话——我哪知道人类将来能不能知道呢？这种论断对我来说太武断了。我毕生只做一件事：审视摆在眼前的东西，从方法论和经验证据两个维度去评估它。就像刚才你在实验室看到偏振光显微技术画出绚丽的神经纤维图像，你丝毫不怀疑它，可你怎么知道那些图画得对呢？你其实并不知道，除非你深入检验它的物理论证和实验逻辑，然后才决定信任它。","section_id":"s06"},{"start_sec":2713,"type":"text","speaker_id":"tim","zh":"好，我们来看另一条核心语法规则。拿一个疑问句举例：“Which boy is the girl pushing?”（女孩正在推哪个男孩？）你最先听到的是“which boy”，但从语义角色上看，它本来应该位于“pushing”后面。语言学家说，它是通过一种叫“移位（move）”的操作被搬到句首的。如果写成逻辑形式，大概就是：“对于哪个男孩 x 而言，女孩正在推 x 为真？”很多观众可能会觉得惊讶，因为我们平时并没有有意识地按逻辑形式思考，但这里的假设是大脑在潜意识里可能正是这么处理的。不过我马上就能想到反驳：有人会说，这种逻辑形式不过是众多可能表征中的一种罢了。","section_id":"s07"},{"start_sec":2762,"type":"text","speaker_id":"yosef","zh":"与其泛泛质疑，不如换成一个科学的问法：这一概括的覆盖面有多广？它还能解释哪些其他事实？这类现象其实多得惊人。更重要的是，尽管“which X”和它原本的位置可以相隔很远，但它们之间的关系受到极其严格的限制——这些都是早在 1960 年代初就发现的经典规律。你不能随便对句子里的任何成分发问。比如你可以说“John heard the rumor that Mary loves Sue”（约翰听说了玛丽爱苏的谣言），但如果你想针对“苏”发问，说“Which girl did John hear the rumor that Mary loves?”，英语母语者会告诉你这完全不合语法！这绝不是因为距离太远，因为如果换作“John heard that Mary knows that Bill loves Sue”，你完全可以跨过好几层从句问：“Which girl did John hear that Mary knows that Bill loves?”——哪怕我不是英语母语者，也能脱口而出这句完全合法的长句。","section_id":"s07"},{"start_sec":2865,"type":"text","speaker_id":"yosef","zh":"数十年来，世界上无数最聪明的大脑都在钻研这些约束，而偷懒的人最容易的应对方式就是假装看不见。想想九年级学牛顿定律、十年级进物理实验室看气垫导轨（air track）：导轨上的小孔喷出气流，让滑块近似无摩擦地滑动。从来没有哪个十年级学生会跳出来喊：“这太荒唐了！这是理想化条件，现实世界哪有没摩擦的！”人人都明白，做实验、做科学思考就必须隔离变量。语言学完全一样。现实生活当然比理想模型复杂得多，但科学的办法就是一步步抽丝剥茧地攻克它，而不是一见到反例或复杂性就全盘否定。","section_id":"s07"},{"start_sec":2948,"type":"text","speaker_id":"tim","zh":"那我们能聊聊最简方案（Minimalist Program）以及“移位”这一学术脉络是如何演变而来的吗？","section_id":"s07"},{"start_sec":2954,"type":"text","speaker_id":"yosef","zh":"生成语法（generative grammar）刚起步时，大家热衷于写一条条具体的规则。任何学过五分钟编程的人都知道，只要规则写得够多，你想要什么输出都能凑出来。我当年也上过 Lisp 编程课——现在很多年轻听众大概只把它当成传说——写规则写得不亦乐乎。但关键问题是：人类大脑真的是靠一堆随意拼凑的规则清单运作的吗？很快大家就发现并非如此，你不能随心所欲地堆砌名词、动词、形容词的改写规则，那什么都解释不了。科学追求的是化繁为简、用更底层更抽象的理论统摄繁杂的现象——最终演化出乔姆斯基三十年前提出的“最简方案”。它高度抽象，保留了需要通过语言习得输入去填充的空白。","section_id":"s07"},{"start_sec":3080,"type":"text","speaker_id":"chomsky","zh":"（插入 2023 年访谈片段）我们现在对此有了真正的解释：原来这一切都直接源于最简单的组合运算——二元集合形成（binary set formation），也就是当代文献中所说的“合并（Merge）”。","section_id":"s07"},{"start_sec":3095,"type":"text","speaker_id":"yosef","zh":"对，一类规则负责构建句子的基本层级结构，过去叫短语结构规则或产生式规则，如今全部归结为“合并（Merge）”这一普适操作的具体实例；另一类则是树结构内部不同位置之间的关系，过去叫“转换（transformation）”，如今称为“移位（Move）”。这绝不只是换了个名字，而是意味着理论变得更加高度统一和普适。","section_id":"s07"},{"start_sec":3138,"type":"text","speaker_id":"chomsky","zh":"（插入片段）我们内在拥有某种机制，决定了我们说的是英语而不是他加禄语（Tagalog）——某种内在于我们自身的机制。","section_id":"s07"},{"start_sec":3156,"type":"text","speaker_id":"tim","zh":"到目前为止，我们一直是在白板上画图讨论“移位”。但如果它在物理上是真实存在的，它就应该落脚在大脑的某个位置；一旦那个部位受损，它就应该失灵。于是我问约瑟夫：究竟有什么硬证据表明这真的在大脑里发生？","section_id":"s08"},{"start_sec":3174,"type":"text","speaker_id":"yosef","zh":"来看关系从句的经典实验。我们给受试者看两张图：一张是男孩推女孩，另一张是女孩推男孩，然后请患者指出正确的那张。结果发现，布罗卡区受损的失语症患者，在听到“Show me the girl who is pushing the boy”（指出正在推男孩的那个女孩）时，总能准确指对；但一旦换成“Show me the girl who the boy is pushing”（指出男孩正在推的那个女孩），他们的表现立刻跌到随机瞎猜的水平——给 20 道题，差不多对 10 道、错 10 道！这两句话分别对应“移位”操作的简单情形与复杂情形，而且这一结果极其稳定。不仅如此，在健康人的功能核磁共振（fMRI）研究中，处理复杂移位时被激活的同样是布罗卡区。","section_id":"s08"},{"start_sec":3240,"type":"text","speaker_id":"yosef","zh":"我们今天站在这座解剖学研究所里可不是平白无故的。我的研究正是把这两头连起来：首先，通过 MRI 定量勾勒失语症患者的病灶，然后对照于利希研究所绘制的现代版布罗德曼微观解剖图谱，精确量化各个语言区的受损程度，结果证实布罗卡区确实是决定这些句法缺陷的最主导区域。第三重证据来自我过去六七年一直在杜塞尔多夫（Düsseldorf）参与的临床实验——直接走进神经外科手术室！我与两位顶尖神经外科医生合作，在切除脑胶质瘤（gliomas）的清醒开颅手术（awake surgery）中，医生会在术中唤醒患者，用微电极施加微弱电流制造局部的暂时性功能麻痹，以防误切关键语言区，而我的任务就是设计语言测试题。实验结果毫无悬念：无论是句法上涉及“移位”的复杂句，还是语义上多加一层“否定”的复杂句，患者的表现都会出现大幅下滑。","section_id":"s08"},{"start_sec":3363,"type":"text","speaker_id":"tim","zh":"刚才是句法层面的“移位”，但你还提到了“否定（negation）”，这属于语义层面的构件。大脑里也能找到“否定”的定位吗？","section_id":"s08"},{"start_sec":3375,"type":"text","speaker_id":"yosef","zh":"语言里有一类成分叫负向极性词（negative polarity items），它们特别喜欢待在否定词旁边，比如英语里的“any”或“ever”。你可以说“I have never been to Jülich before”（我以前从未去过于利希），因为“never”自带否定；但你绝不能说“I have ever been to Jülich before”，这不合语法。现在换个角度看：你可以说“Less than half of the people I know have ever been to Jülich”（我认识的人里不到一半曾经去过于利希），这完全自然；可一旦把“less”换成“more”——“More than half of the people I know have ever been to Jülich”——听起来就极其别扭。一个合乎直觉的推论是：“less”（少于）内部暗含着一个否定算子！我们在大脑里研究的正是“more”与“less”这类对比，结合反应时差异，我们成功地在脑中定位了逻辑否定。我一直喊着“认知碎片落脚于大脑碎片”的口号：在语言领域，正确的“认知碎片”是语言学理论中可形式化定义的功能组件；而正确的“大脑碎片”就是于利希绘制的细胞构筑图谱——我推崇他们不是因为私交好或喜欢德国，而是因为他们按细胞构筑与功能的内在关联划分脑区的方法论真正做对了。","section_id":"s08"},{"start_sec":3527,"type":"text","speaker_id":"tim","zh":"布罗卡失语症患者在语法上困难重重，但他们的逻辑推理能力会受影响吗？我把这个疑问抛给了约瑟夫。","section_id":"s08"},{"start_sec":3546,"type":"text","speaker_id":"yosef","zh":"我不认为传统的语言区在一般推理实验中起什么核心作用，早年也有研究测过失语症患者的通用智力，基本没有相关性。目前已知参与推理的主要是背外侧前额叶皮层（dorsolateral prefrontal cortex，DLPFC）。而我最看重的是我们在这里发表的那篇关于“否定”的论文所揭示的发现：逻辑否定的脑区激活位点，恰好坐落在传统语言区与前额叶推理区的中间过渡地带！这在我看来再合理不过了——句子的含义本质上要表达为某种包含否定算子的逻辑语言，而推理正是对这些逻辑对象进行运算。因此在语言区与推理区之间存在一条把自然语言翻译成逻辑语言的神经通路，完全合情合理。","section_id":"s08"},{"start_sec":3654,"type":"text","speaker_id":"tim","zh":"你关于布罗卡区定位的立场有没有遭到过挑战？比如很多研究声称前颞叶和中颞叶区域（anterior and mid-temporal region）也频频亮起，这值得注意吗？","section_id":"s08"},{"start_sec":3667,"type":"text","speaker_id":"yosef","zh":"当然啦，天哪，我整个职业生涯都在四面受敌，简直成了大家眼里专门发表“错误言论”的反派！有人说语言遍布全脑，有人说在颞中回，还有人说双侧都有。于是我和这里的彼得·皮珀霍夫（Peter Pieperhoff）在 2021 或 2022 年发了一篇严格的元分析（meta-analysis）：我们用公开透明的标准筛选纳入与剔除的论文，汇总了所有实验的激活峰值。结果清晰得不容置疑——尽管实验数据充满噪声，但在每一项研究中唯一稳定浮现的脑区，只有布罗卡区！而且至今没有任何人能反驳这篇论文。","section_id":"s08"},{"start_sec":3741,"type":"text","speaker_id":"yosef","zh":"相反，我在书里点名批评了两项很流行的研究：一项是 MIT 一批心理语言学家做的，他们仅仅把任意句子与打乱词序的词表做对比——这种对比在任何语言学理论里都根本无法定义，到底在测什么？另一项是普林斯顿大学一个团队做的，他们主打所谓“自然语料（naturalistic speech）”，给受试者放美国国家公共电台（NPR）《美国生活》节目里一段关于大猩猩抢走摄影师相机玩自拍的录音。这故事挺逗，可它跟科学有什么关系？这就好比往粒子加速器里扔椅子，然后辩称“现实世界本来就是由椅子、桌子和树干构成的，这叫自然主义”！我实在搞不懂这背后的逻辑——往实验里塞进无结构的数据，自然只能得到一团毫无结构的结果。","section_id":"s08"},{"start_sec":3818,"type":"text","speaker_id":"tim","zh":"假设有一天，某个大语言模型把代词、省略句和移位全都处理得滴水不漏，约瑟夫会承认它学会了这些约束吗？还是会继续退守，说它“并没有真正理解”？","section_id":"s09"},{"start_sec":3834,"type":"text","speaker_id":"yosef","zh":"我会欢呼雀跃！那绝不是退缩，而是巨大的进步，也是我真心期盼发生的事。如果大语言模型能够以系统性的方式，精准模拟语言学理论中每一个功能模块所做出的预测，那恰恰证明这些模型内在遵循了语言学理论的模块化结构。对所有人而言，这都会是了不起的进展。","section_id":"s09"},{"start_sec":3888,"type":"text","speaker_id":"tim","zh":"一个内部带有模块的神经网络——这正是四十年前辛顿在 MIT 给福多提出的构想。不过，乔姆斯基本人对此的看法却截然不同。","section_id":"s09"},{"start_sec":3897,"type":"text","speaker_id":"chomsky","zh":"（插入 2023 年访谈片段）以我们目前的理解水平，我看不出有任何理由怀疑我们和自然界万物一样是有机生命体，大脑中发生的一切本质上是有机物质的某种属性。即便它能在硅基系统中被复制出来，本质上也告诉不了我们什么——最多只能说明这个有机系统的某些普遍属性，在另一种系统里也能存在罢了。","section_id":"s09"},{"start_sec":3927,"type":"text","speaker_id":"tim","zh":"我们来替杰弗里·辛顿做一次最强有力的辩护（steelman）：他的核心观点是，为了准确预测下一个词，模型被迫在内部建立起深层、抽象且有意义的语言结构——也就是说，你几乎不可能在“并不真正理解”的前提下，表现得完全像理解了一样。那么，人类大脑处理语言靠的也是预测吗？我们该如何检验？","section_id":"s09"},{"start_sec":3955,"type":"text","speaker_id":"yosef","zh":"关于预测，大家都知道一个最基本的事实：当你听到定冠词“the”时，后面最可能跟着一个名词（比如 the book，或者 the blue book）。与此同时，很多人宣称失语症患者的语言障碍可以用“词频”来解释——越生僻、频率越低的词，越容易丢失。可英语里使用频率最高的词是谁？正是“the”！然而在布罗卡失语症患者口中，系统性脱落的恰恰就是“the”这些最高频的功能词，而不是低频词！患者依然能连贯地表达意思，却偏偏把最高频的词给丢了。如果你想把“下一词预测”作为核心机制纳入语言模型，你就必须先解释清楚这一铁板钉钉的临床事实。如果你不打算把这些事实纳入考量，那请便，只不过你我已经不在同一个科学讨论维度里了。","section_id":"s09"},{"start_sec":4053,"type":"text","speaker_id":"tim","zh":"语言学的核心事业是界定人类可能语言表现的边界。如果大语言模型已经能搞定几乎所有实际任务，唯一剩下的只是那些现实中根本没人会说的“不合语法的怪胎句子”，那如果我们干脆不再做这门科学，究竟会损失什么？","section_id":"s09"},{"start_sec":4079,"type":"text","speaker_id":"yosef","zh":"我平时不太爱奉承说“这是个好问题”，但这个问题确实问到了点子上。那些没人说的不合语法句子，在语料库里的出现频率是零或趋近于零。可问题在于，前面我随口编的那句“绿色卫星五分钟后降落、戴红帽子的家伙走出来”，它在全人类历史上的出现频率同样是零！然而一个句子频率为零是因为它荒诞离奇（就像“无色的绿色思想狂怒地沉睡”），另一个句子频率为零则是因为它违反了语法原则。我们一眼就能分清前者合语法、后者不合语法，大模型也能解析并总结前者，却对后者无从下手。除了诉诸语法原则，你根本没有任何办法把这两类“零频率句子”区分开来。","section_id":"s09"},{"start_sec":4166,"type":"text","speaker_id":"yosef","zh":"顺便告诉你为什么现在的计算机科学家压根不提语言学问题。前几年我有点像“跟踪狂”一样，到处翻看各所大学自然语言处理（NLP）课程的教学大纲和课件，因为我很纳闷：为什么他们大谈特谈语言，却对语言学一无所知？结果我发现，这些课程的开场 PPT 结构如出一辙（现在恐怕连这几页都省了）：第一页，从前有个叫乔姆斯基的家伙区分了形式与意义，“无色的绿色思想狂怒地沉睡”，大家研究了一阵；第二页，二十年后 IBM 的弗雷德·贾里尼克说“每开除一个语言学家，我的系统性能就提升一点”；第三页，幸好米奇·马库斯（Mitch Marcus）带来了语言的概率视角和宾州树库（Penn Treebank）；第四页，好了，开始推公式吧，拜拜语言学！","section_id":"s09"},{"start_sec":4245,"type":"text","speaker_id":"tim","zh":"不过，你又如何从分析上确定自己找到了“唯一正确的语法”呢？它不也只是经受住了现有纠错检验、在被推翻前“目前已知最好的理论”吗？","section_id":"s09"},{"start_sec":4255,"type":"text","speaker_id":"yosef","zh":"所有科学理论都是如此啊，没有任何一门学科拥有终极理论。物理学至今还在为统一弱核力、强核力等难题绞尽脑汁，我希望这些谜题能多陪伴我们一阵子，不然科学家干嘛去呢？","section_id":"s09"},{"start_sec":4276,"type":"text","speaker_id":"chomsky","zh":"（插入 2023 年访谈片段）当你提出一个理论时，必须回答两个问题：为什么事情是这样？以及，为什么事情不能是那样？如果你答不出第二个问题，那你等于什么也没做。","section_id":"s09"},{"start_sec":4289,"type":"text","speaker_id":"tim","zh":"也就是说，一个好的科学理论不仅要能解释会发生什么，还得能界定什么绝不会发生，对吧？","section_id":"s09"},{"start_sec":4296,"type":"text","speaker_id":"yosef","zh":"我希望如此，但光有这一点还不够——它还必须满足心理学和生物学约束。举个例子，如果某个语言模型运转起来，屁股后面必须拖着一座核电站供电（就像如今许多大型算力集群那样），那它恐怕称不上什么关于人类的理论，因为我们人类走路时身后可没拖着核反应堆。","section_id":"s09"},{"start_sec":4325,"type":"text","speaker_id":"tim","zh":"那么，约瑟夫具体希望 AI 工程师们做些什么呢？","section_id":"s10"},{"start_sec":4330,"type":"text","speaker_id":"yosef","zh":"我确实有一些非常具体的建议。第一，把整个维基百科抓下来一股脑喂给机器做训练集，其实极其浪费！维基百科里绝大多数句子的语法结构都千篇一律，反复喂这些有什么意义？结果是一方面严重过度供给，另一方面却严重供给不足——大量复杂而关键的句型在语料库里几乎从未露面，可它们在现实中真实存在。别觉得这无关紧要：试想一下，如果这份即将签署的合同是机器起草的，涉及一百万美元，而里面因为复杂句式暗藏了某种歧义——不先逐字人工核查，你敢直接签字吗？这就是最现实的试金石，我想没人敢这么信任机器。语言学家完全可以帮你们大幅优化训练集，更能提供真正过硬的评测基准；如果你们还愿意让我们参与思考系统架构，那简直太棒了。","section_id":"s10"},{"start_sec":4418,"type":"text","speaker_id":"tim","zh":"我们有没有可能两全其美——把从脑图谱中学到的规律用来约束大模型？","section_id":"s10"},{"start_sec":4426,"type":"text","speaker_id":"yosef","zh":"绝对可以！想想注意力头里那些庞大的矩阵乘法吧，它们消耗着惊人的电力。如果我们搞清楚了各个功能模块与注意力头的分工，把语言学和认知约束内建进去，让大量本就无需计算的矩阵乘法直接置零，就能大幅砍掉耗电量！说起来连我自己都觉得不可思议，我这辈子从没想过自己会说出这样一句话：“快用我们的语言学知识吧，我们能帮你们省电费！”但这千真万确。","section_id":"s10"},{"start_sec":4474,"type":"text","speaker_id":"tim","zh":"那视觉科学呢？你之前提到视觉研究堪称这方面的黄金标杆。","section_id":"s10"},{"start_sec":4478,"type":"text","speaker_id":"yosef","zh":"不敢说是绝对的黄金标杆，但确实是极佳的典范。视觉神经科学里很多神经网络模型高度可解析，并且支持动物实验验证——我在书里讨论了两组代表性工作，一组来自丹·亚明斯（Dan Yamins）、罗莎·曹（Rosa Cao）和吉姆·迪卡洛（Jim DiCarlo），另一组来自 MIT 的托马索·波焦（Tommy Poggio）团队。他们的模型结构清晰，可以与生物视觉皮层一一对照，在不同状态下实测神经活动并与模型预测直接比对，这才是严肃的科学。反观如今的大语言模型，你只能在最末端测几个笼统的输出指标，测的还都是结构雷同的句子；一遇到省略句这种缺失成分的硬骨头，连该测什么都不知道。我的态度一贯是“拿出真凭实据来（show me the money）”——先证明你的预测真正经得起硬核检验，再一起来剖析系统架构。当你偶然撞见某种奇特现象时，如果手头没有一个理论框架去诠释它、或被它证伪与挑战，你就会大摇大摆地擦肩而过，白白错失良机。","section_id":"s10"},{"start_sec":4610,"type":"text","speaker_id":"yosef","zh":"最后，我想从一个更宏大的视角，谈谈为什么大模型社区必须与语言学家、神经语言学家展开更深入的合作。这个启发主要来自经济史学家乔尔·莫基尔（Joel Mokyr）——他刚刚在 2025 年荣获诺贝尔经济学奖。莫基尔毕生研究 1750 年代至 1920、30 年代的英国工业革命。他反复揭示了一个历史规律：起初，埋头发明的工程师与实干家们——无论是想炼出更坚固的钢铁、配制新药，还是降低产房死亡率——对基础科学毫无兴趣，结果进展停滞不前；而一旦工程师、医生等应用界人士开始拥抱科学，并与科学家并肩合作，技术进步便瞬间突飞猛进。","section_id":"s10"},{"start_sec":4695,"type":"text","speaker_id":"tim","zh":"当然，莫基尔并不是说科学必须永远走在工程前面。人类早在古代就会嚼柳树皮止痛，直到 1970 年代才真正弄清其药理机制；但要把树皮变成安全稳定的药物，离不开化学——1897 年，拜耳（Bayer）实验室的费利克斯·霍夫曼（Felix Hoffmann）合成了纯净稳定的版本，这就是阿司匹林。","section_id":"s10"},{"start_sec":4724,"type":"text","speaker_id":"yosef","zh":"请允许我直接念一段莫基尔书里极其发人深省的原话：“如果没有不断拓宽的认识论基础（widening epistemic base），技术的持续演进终将陷入边际收益递减，原因很简单——人们对于自然现象的理解始终只能是片面乃至浮于表面的。”对于那些只顾研发大语言模型、却对语言学与神经科学视而不见的人来说，这是一条极其重要的警世恒言。如果说我今天有什么想呼吁的，那就是：让我们携手合作吧，这真的无比重要。","section_id":"s10"},{"start_sec":4767,"type":"text","speaker_id":"tim","zh":"所以回到那个价值百万美元的终极问题：ChatGPT 真的“理解”语言吗？被追问时，约瑟夫并未断言未来在原则上绝无可能；但他明确指出，它目前的理解方式绝非人类的理解方式，而且我们一直拿错了考卷。如果你想要一个真正刻画人类理解机制的模型，它就应该在人类崩溃的地方崩溃，真正契合人脑运作的方式。显然，这与辛顿的学派截然不同，但看到两种思想体系如此正面交锋，实在令人着迷。格罗津斯基教授，非常荣幸邀请您做客本期节目，万分感谢！","section_id":"s10"},{"start_sec":4812,"type":"text","speaker_id":"yosef","zh":"我同样倍感荣幸，谢谢邀请。","section_id":"s10"}]}</script>
+<script>
+(function(){
+function safe(f){try{f()}catch(e){}}
+var doc=document,root=doc.documentElement,$=function(s){return doc.querySelector(s)},all=function(s){return Array.prototype.slice.call(doc.querySelectorAll(s))};
+var store={get:function(k){try{return window.localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{window.localStorage.setItem(k,v)}catch(e){}}};
+safe(function(){root.classList.add('js')});
+safe(function(){
+ if(store.get('tp-theme')==='light')root.classList.add('light');
+ $('#theme').onclick=function(){var l=root.classList.toggle('light');store.set('tp-theme',l?'light':'dark')}});
+safe(function(){var spk=$('#spk');if(!spk)return;spk.onchange=function(e){var v=e.target.value;
+ all('.turn').forEach(function(t){t.classList.toggle('hide',!!v&&t.getAttribute('data-spk')!==v)});all('.marker-line').forEach(function(a){a.classList.toggle('hide',!!v)})}});
+safe(function(){var p=$('#prog'),top=$('#top');
+ function onS(){safe(function(){var st=window.pageYOffset||root.scrollTop,mh=root.scrollHeight-window.innerHeight;p.style.width=(mh>0?st/mh*100:0)+'%';top.classList.toggle('on',st>600);})}
+ window.addEventListener('scroll',onS);onS();top.onclick=function(){try{window.scrollTo(0,0)}catch(e){}}});
+safe(function(){var M=doc.querySelector('.wrap'),marks=[],cur=-1,cnt=$('#cnt'),q=$('#q'),tm;
+ function clear(){marks.forEach(function(m){var t=doc.createTextNode(m.textContent),pa=m.parentNode;pa.replaceChild(t,m);pa.normalize()});marks=[];cur=-1}
+ function go(d){if(!marks.length)return;if(cur>=0)marks[cur].classList.remove('cur');cur=(cur+d+marks.length)%marks.length;var m=marks[cur];m.classList.add('cur');
+  try{m.scrollIntoView({block:'center'})}catch(e){m.scrollIntoView()}cnt.textContent=(cur+1)+'/'+marks.length}
+ function run(){safe(function(){clear();var s=q.value.trim();if(!s){cnt.textContent='';return}
+  var sl=s.toLowerCase(),w=doc.createTreeWalker(M,NodeFilter.SHOW_TEXT,null,false),ns=[];while(w.nextNode())ns.push(w.currentNode);
+  ns.forEach(function(n){var t=n.nodeValue,tl=t.toLowerCase(),i=tl.indexOf(sl);if(i<0)return;var fr=doc.createDocumentFragment(),j=0;
+   while(i>=0){fr.appendChild(doc.createTextNode(t.slice(j,i)));var m=doc.createElement('mark');m.textContent=t.slice(i,i+s.length);fr.appendChild(m);marks.push(m);j=i+s.length;i=tl.indexOf(sl,j)}
+   fr.appendChild(doc.createTextNode(t.slice(j)));n.parentNode.replaceChild(fr,n)});
+  cnt.textContent=marks.length?'':'无结果';go(1)})}
+ q.oninput=function(){clearTimeout(tm);tm=setTimeout(run,200)};
+ q.onkeydown=function(e){if(e.key==='Enter')go(e.shiftKey?-1:1)};$('#next').onclick=function(){go(1)};$('#prev').onclick=function(){go(-1)}});
+})();
+</script></body></html>
