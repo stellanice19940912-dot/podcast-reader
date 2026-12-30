@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>App 之后是什么？AI 原生软件的五大原语、语音智能体低延迟工程与 Pipecat 开源生态｜Deepgram 奎因德拉·克雷默</title>
+<style>
+:root{--bg:#0c0a09;--bg-card:#1c1917;--text:#f5f5f4;--text-muted:#a8a29e;--border:#292524;--link:#60a5fa;--tag-bg:#44403c;--tag-text:#d6d3d1;--hl:#854d0e;--shadow:0 1px 2px rgba(0,0,0,.35);--radius:12px;--max:760px}
+html.light{--bg:#f7f5f2;--bg-card:#fff;--text:#1c1917;--text-muted:#78716c;--border:#e7e5e4;--link:#2563eb;--tag-bg:#e7e5e4;--tag-text:#57534e;--hl:#fde68a;--shadow:0 1px 2px rgba(28,25,23,.04)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.8;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:var(--link)}
+.wrap{max-width:var(--max);margin:0 auto;padding:28px 20px 80px}
+header.hero,.card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:28px 24px 22px;box-shadow:var(--shadow);margin-bottom:22px}
+.card{padding:18px 24px}
+.eyebrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.pill{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--tag-bg);color:var(--tag-text);font-weight:500}
+.pill.accent{background:#172554;color:#93c5fd}html.light .pill.accent{background:#eff6ff;color:#2563eb}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 14px;font-weight:700}
+.sub{color:var(--text-muted);font-size:.95rem;margin:0 0 8px}
+.yt-link{word-break:break-all;text-decoration:none;border-bottom:1px solid var(--link)}
+details.meta{margin-top:16px;border-top:1px solid var(--border);padding-top:12px}
+details summary{cursor:pointer;color:var(--text-muted);font-size:.9rem;user-select:none;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▸ ";display:inline-block;transition:transform .15s}
+details[open]>summary::before{transform:rotate(90deg)}
+.meta-grid{display:grid;gap:8px;margin:12px 0 0}
+.meta-row{display:grid;grid-template-columns:88px 1fr;gap:8px;font-size:.88rem}.meta-row dt{color:var(--text-muted)}.meta-row dd{margin:0}
+.intro h3{font-size:.85rem;color:var(--text-muted);margin:14px 0 4px;font-weight:600}.intro h3:first-child{margin-top:0}.intro p{margin:0}.intro ul{margin:0;padding-left:1.2em}
+.verdict{border-left:3px solid var(--link);padding-left:12px}
+.t{color:var(--text-muted);font-variant-numeric:tabular-nums;font-weight:400;font-size:.85em;margin-right:8px}
+.legend{display:flex;flex-wrap:wrap;gap:10px 16px;margin:0 0 22px;padding:0 4px;font-size:13px;color:var(--text-muted)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.legend em{font-style:normal;font-size:11px;margin-left:4px;opacity:.7}
+main.transcript{display:flex;flex-direction:column;gap:14px}
+.turn{display:grid;grid-template-columns:116px 1fr;gap:12px;align-items:start}
+.transcript.plain .turn,.turn.plain{display:block;grid-template-columns:none}
+.transcript.plain .label,.turn.plain .label{display:none}
+.transcript.plain .content,.turn.plain .content{padding:14px 18px;border-radius:12px;background:var(--cbg,rgba(255,255,255,.04));border-left:3px solid var(--c,#3b6ea5)}
+.transcript.plain .content p{margin:0 0 .85em}.transcript.plain .content p:last-child{margin-bottom:0}
+.label{padding-top:10px}
+.badge{display:inline-block;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:8px;white-space:nowrap;max-width:112px;overflow:hidden;text-overflow:ellipsis;background:var(--cbg);color:var(--c)}
+html.light .badge{background:var(--cbgl)}
+.content{background:var(--bg-card);border:1px solid var(--border);border-left:4px solid var(--c);border-radius:var(--radius);padding:14px 18px;box-shadow:var(--shadow);min-width:0}
+.content p{margin:0 0 .85em}.content p:last-child{margin-bottom:0}
+.tag{display:inline-block;font-size:11.5px;line-height:1.4;padding:1px 7px;margin:0 2px;border-radius:6px;background:var(--tag-bg);color:var(--tag-text);font-weight:500;vertical-align:1px}
+.marker-line{text-align:center;padding:4px 0}.marker-line .tag{font-size:12px;opacity:.85}
+footer.note{margin-top:36px;padding-top:16px;border-top:1px solid var(--border);color:var(--text-muted);font-size:.85rem;text-align:center}
+#prog{position:fixed;top:0;left:0;height:3px;background:var(--link);width:0;z-index:50}
+#bar{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--border);display:none;gap:8px;align-items:center;padding:8px 16px;flex-wrap:wrap}html.js #bar{display:flex}
+#bar input,#bar select,button{font:inherit;font-size:13px;padding:4px 10px;border:1px solid var(--border);border-radius:6px;background:var(--bg-card);color:var(--text)}
+button{cursor:pointer}#bar .sp{flex:1}#cnt{font-size:12px;color:var(--text-muted)}
+mark{background:var(--hl);color:inherit;border-radius:2px}mark.cur{outline:2px solid var(--link)}
+.hide{display:none!important}
+#top{position:fixed;right:20px;bottom:24px;width:42px;height:42px;border-radius:50%;display:none}html.js #top.on{display:block}
+@media(max-width:560px){.turn{grid-template-columns:1fr;gap:6px}.label{padding-top:0}.wrap{padding:20px 12px 60px}header.hero{padding:20px 16px}}
+
+/* two-layer: summaries → body */
+.summaries{margin:0 0 28px}
+.sum-head{margin:0 0 14px}
+.sum-head h2{font-size:1.15rem;margin:0 0 4px;font-weight:700}
+.sum-hint{margin:0;color:var(--text-muted);font-size:.88rem}
+.sum-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:none}
+.sum-item{margin:0}
+.sum-card{display:block;text-decoration:none;color:inherit;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow);transition:border-color .15s,box-shadow .15s}
+.sum-card:hover{border-color:var(--link);box-shadow:0 0 0 1px var(--link)}
+.sum-top{display:flex;align-items:baseline;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.sum-num{flex:0 0 auto;width:1.6em;height:1.6em;border-radius:50%;background:var(--link);color:#fff;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.sum-title{font-weight:700;font-size:1.02rem;flex:1;min-width:0}
+.sum-go{font-size:12px;color:var(--link);white-space:nowrap;font-weight:500}
+.sum-body{margin:0 0 .7em;color:var(--text);font-size:.95rem;line-height:1.75}
+.sum-body:last-child{margin-bottom:0}
+.body-div{margin:28px 0 12px;padding-top:18px;border-top:1px solid var(--border)}
+.body-h{font-size:1.15rem;margin:0;font-weight:700}
+.body-sec{margin:0 0 22px;scroll-margin-top:56px}
+.body-sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 10px;flex-wrap:wrap}
+.body-sec-head h3{font-size:1.05rem;margin:0;font-weight:700}
+.back-sum{font-size:12px;color:var(--link);text-decoration:none;white-space:nowrap}
+.back-sum:hover{text-decoration:underline}
+
+/* per-speaker colors */
+.spk-0{--c:#3b6ea5;--cbg:#25313f;--cbgl:#e7eef4}
+.spk-1{--c:#c0663a;--cbg:#4a2f21;--cbgl:#f7ede7}
+.spk-x{--c:#78716c;--cbg:#36322f;--cbgl:#efeeed}
+</style></head><body>
+<div id="prog"></div>
+<div id="bar"><input id="q" type="search" placeholder="搜索全文…" size="14"><button id="prev" type="button">↑</button><button id="next" type="button">↓</button><span id="cnt"></span>
+<select id="spk"><option value="">全部发言人</option><option value="swyx">swyx（Latent Space 主持）</option><option value="kwindla">奎因德拉·克雷默（Kwindla Kramer）</option></select><span class="sp"></span><button id="theme" type="button" title="切换明暗">🌓</button></div>
+<div class="wrap">
+<header class="hero">
+<div class="eyebrow"><span class="pill accent">Latent Space</span><span class="pill">2026-12-29</span></div>
+<h1>App 之后是什么？AI 原生软件的五大原语、语音智能体低延迟工程与 Pipecat 开源生态｜Deepgram 奎因德拉·克雷默</h1>
+<p class="sub">嘉宾：奎因德拉·霍尔特曼·克雷默（Kwindla Hultman Kramer，Daily 联合创始人、Pipecat 创建者、Deepgram 开源负责人） · 约 76 分钟（4577 秒）</p>
+<p class="sub">链接：<a class="yt-link" href="https://www.youtube.com/watch?v=Qsw8ZwEOick" target="_blank" rel="noopener">https://www.youtube.com/watch?v=Qsw8ZwEOick</a></p>
+<details class="meta"><summary>元信息 / 字幕说明</summary><dl class="meta-grid"><div class="meta-row"><dt>节目</dt><dd>Latent Space</dd></div><div class="meta-row"><dt>发布时间</dt><dd>2026-12-29</dd></div><div class="meta-row"><dt>时长</dt><dd>约 76 分钟（4577 秒）</dd></div><div class="meta-row"><dt>字幕来源</dt><dd>YouTube 英文字幕提取（yt-dlp en-orig，共 2287 条时间轴），中文为全文通顺改写</dd></div><div class="meta-row"><dt>视频 ID</dt><dd>Qsw8ZwEOick</dd></div></dl></details></header>
+<section class="card intro">
+<h3>一句话概述</h3><p>Daily 联合创始人、Pipecat 创建者、新任 Deepgram 开源负责人奎因德拉·克雷默（Kwindla Kramer）做客 Latent Space，深度剖析实时多模态交互的回归、企业级语音智能体的三大工程挑战、为什么推理模型反而拖慢了生产级语音系统、Deepgram 收购 Daily 背后的开源生态布局，以及将重构未来软件的“AI 原生软件五大原语”。</p>
+<h3>核心要点 / 章节概览</h3><ul><li>实时多模态交互回归：在 Gemini Live Duplex 1、Thinking Machines 交互模型与 OpenAI GPT Live 1.2（Skydive）密集发布的背景下，AI 正从“长时间异步推理”向“低延迟、人在回路的 System 1 实时交互”回摆。</li><li>生产级语音 AI 的三大核心难题：极低延迟（首字响应 P95 需控制在 1500ms 以内）、长多轮对话下的指令遵循与工具调用准确率，以及跨越“恐怖谷”的自然交互体验（如打断处理与情绪反馈）。</li><li>为什么 GPT-4.1 仍是语音生产主力：前沿大模型实验室全面押注编程智能体与长程推理，推理模型吐出大量思考 Token 导致延迟飙升；而端到端语音到语音（Speech-to-Speech）模型在可控性、工具调用与可观测性上仍不及模块化组合系统。</li><li>非阻塞语音主循环与开放标准：不应把架构局限于简单的“级联（Cascade）”或“思考者-说话者（Thinker-Talker）”，未来属于非阻塞实时主循环与多形态模型并行协作；Pipecat 正推动客户端通信协议 RTVI 与跨模型上下文共享标准 RCS。</li><li>Deepgram 收购 Daily 与 Pipecat 基金会：同为 YC W16 校友的两家公司合并，Deepgram 承诺保持 Pipecat 开源与供应商中立，并将成立独立的 Pipecat 基金会，把行业竞争对手也纳入技术指导委员会。</li><li>AI 原生软件的五大原语：语音无处不在（Voice Everywhere）、无处不在的子智能体并行推理循环（Sub-agents）、超长上下文/无限记忆（Very Long Context）、持续学习（Continual Learning）以及生成式界面（Generative UI）。</li></ul>
+<h3>值得看 / 可跳过</h3><p class="verdict">强烈推荐。这是一场信息密度极高、兼具一线系统工程深度与长期计算范式视野的对话，尤其对正在构建语音智能体、实时多模态应用、AI 基础设施与开源生态的工程师和创业者极具参考价值。</p>
+<h3>适合人群</h3><p>AI 应用与语音智能体工程师、实时音视频/WebRTC 开发者、AI 基础设施与推理优化从业者、关注下一代操作系统与人机交互范式的产品经理与技术创始人。</p>
+</section>
+<nav class="summaries" id="summaries">
+<div class="sum-head"><h2>逐段总结</h2><p class="sum-hint">点某一段可跳到下方对应原文</p></div>
+<ol class="sum-list">
+<li class="sum-item">
+<a class="sum-card" href="#sec-s01">
+<div class="sum-top"><span class="sum-num">1</span><span class="sum-title">AI 行业全景与实时多模态的回归</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">主持人 swyx 回顾了近期实时 AI 领域的密集发布：短短三天内，Google Gemini Live Duplex 1、Thinking Machines 的交互模型以及 OpenAI GPT Live 1.2（即实时语音操控电脑的 Skydive API 版）相继上线。他指出，行业在过去很长一段时间里偏向长程推理与多日运行的异步智能体，如今终于开始向“System 1”式的实时多模态交互回摆。随后他引出本期嘉宾奎因德拉·克雷默（Kwindla Kramer）——Daily 联合创始人、开源框架 Pipecat 的缔造者，而 Daily 刚刚被同届 YC 校友公司 Deepgram 收购。swyx 强调，语音的带宽远高于打字，真正的通用人工智能（AGI）绝不只是纯文本或纯代码，而必然是实时多模态的。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s02">
+<div class="sum-top"><span class="sum-num">2</span><span class="sum-title">Daily 的创业历程与 WebRTC 全球基础设施</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">奎因德拉回顾了自己从 MIT 媒体实验室（MIT Media Lab）时期迷上超大规模、超低延迟全球网络系统的经历，以及 2016 年冬季班（YC W16）与联合创始人妮娜（Nina）创办 Daily 的故事。当时他们押注 WebRTC 新标准，但入局太早，种子轮见了 15 位风投有 12 位直言“我永远不会打视频电话”。直到新冠疫情爆发，实时音视频需求才呈垂直飙升，Daily 凭借早期打磨的全球 WebRTC 与电信网络，赢得了 Epic（远程医疗）、Adobe（播客）、Indeed（视频面试）以及 Mercor 等数据标注巨头的信赖。同时，奎因德拉也谈到 IETF 与 W3C 标准的演进，指出当通信从“人与人”转向“人与大语言模型”时，社区已经需要新一代标准组件。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s03">
+<div class="sum-top"><span class="sum-num">3</span><span class="sum-title">语音 AI 的拐点：从 GPT-4 到企业客服爆发</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">奎因德拉分享了 GPT-4 发布时带来的“顿悟时刻”：不同于容易产生幻觉、对话很快崩坏的 GPT-3.5，GPT-4 首次实现了连贯的长对话，让他们意识到为“人与人”搭建的实时网络可以直接用于“人与大模型”对话。如今，硅谷风投普遍认为企业级语音智能体已成为仅次于编程智能体（Coding Agents）的第二大高速增长变现场景，客服及其周边企业应用全面爆发，AWS、NVIDIA、ServiceNow、Cisco、Salesforce 等巨头均已将 Pipecat 纳入标准工具链，每届 YC 也有约三分之一的公司带有语音 AI 组件。消费端方面，奎因德拉高度评价 Meta 的个人助手产品 Muse，认为其打磨度堪比消费级产品的“GPT-4 时刻”。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s04">
+<div class="sum-top"><span class="sum-num">4</span><span class="sum-title">语音低延迟工程与三大核心挑战</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">奎因德拉预言，应用很快会从“打字为主、语音为辅”翻转为“语音为主、打字为辅”；针对 swyx 担心语音触发技能（Skills）错误率高或需要按住说话（Push-to-Talk）的顾虑，他直言这些在工程上其实早已是“已解决的问题”，只是尚未在全行业普及。随后他系统拆解了构建语音智能体最核心的三大要素：第一是极低延迟，这是非实时应用开发者最容易忽视的陡峭学习曲线；第二是长多轮对话下的准确率与可靠性；第三是“自然度”与跨越恐怖谷，包括打断处理、让用户感知智能体正在正确执行工具调用的情绪反馈等。此外，他也回顾了 Daily 如何凭借实时音视频录制与流式媒体管线积累，自然过渡到搭建语音大模型管线。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s05">
+<div class="sum-top"><span class="sum-num">5</span><span class="sum-title">Pipecat 的诞生与实时 AI 编排生态</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">面对 GPT-4 同时具备自然对话与结构化数据处理的新能力，Daily 团队决定把内部探索的工具全部开源，并在 2024 年将其命名为 Pipecat（意为“把数据管线串联起来并输出”）。奎因德拉把 Pipecat 定义为“面向实时 AI 的处理图（Processing Graph）”，负责串联语音、视频等多模态输入输出、封装程序化工具并让多个模型共享上下文。他笑谈开源项目也需要好名字和吉祥物（T 恤周边）来做好开发者营销。更重要的是，Pipecat 在前 6 到 9 个月就解决了打断处理、上下文管理、轮次检测（Turn Detection）和低延迟流式传输等底层难题，凭借极致模块化与供应商中立，在 9 个月前企业语音需求爆发时顺势成为事实标准。他也感慨：做开发者工具意味着“教育生态是一项永无止境的工作”。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s06">
+<div class="sum-top"><span class="sum-num">6</span><span class="sum-title">模型选型困境、端到端语音与评测难题</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">谈及模型演进，奎因德拉直言推理模型（Reasoning Models）对语音领域产生了“负面影响”：因为推理模型需要吐出大量思考 Token 才能给出好答案，延迟极高；即便关闭推理，其 API 延迟也往往不及 GPT-4.1。正因如此，GPT-4.1 作为最后一个非推理 SOTA 模型，至今仍是生产级语音智能体的主力，而团队也被迫转向对 Nemotron 3、Gemma 等开源权重模型做后训练。关于端到端语音到语音（Speech-to-Speech / Omni）模型，他指出目前生产环境中极少采用，因为其在指令遵循、工具调用、延迟、成本、可观测性与灵活性上均逊于工程化多模型管线。在评测方面，他抛出犀利观点：“面向所有模态的公开通用基准测试弊大于利”，真正有效的是针对具体业务栈定制的点状评测（Point Evals）与前线部署工程师（Forward Deployed Engineer）式的可观测性建设；他也展示了自己在 AIEWF-eval 中的实测，指出 P95 首字延迟低于 1500 毫秒仍是绝大多数顶尖模型跨不过的门槛。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s07">
+<div class="sum-top"><span class="sum-num">7</span><span class="sum-title">超越级联与“思考者-说话者”：模块化系统架构</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">奎因德拉对比了 AI 领域的两种文化：大实验室信奉“苦涩的教训（The Bitter Lesson）”，试图用单一巨型端到端模型解决一切；而拥有 25 年大型系统开发经验的他坚信“系统工程”路线，通过代码将不同特长的模型组合成复合系统。他认为“思考者-说话者（Thinker-Talker）”只是迈向真正模块化十步中的一步，近期 System 1 决策模型 Jev 的发布终于让行业直观理解了“不同形态的模型协同工作”的威力。他也不再喜欢用“级联（Cascade）”一词，因为真正的核心架构是“永不阻塞的快速语音主循环”——无论主循环本身是端到端还是管线，所有带思考预算的大模型、遗留企业系统、本地小型护栏分类器都在旁路异步并行运行。为了解决多模型间的上下文共享，Pipecat 社区正式发布了开放标准——实时上下文标准（Real-Time Context Standard，RCS）。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s08">
+<div class="sum-top"><span class="sum-num">8</span><span class="sum-title">Pipecat 开放标准与生态版图</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">为了让开发者建立清晰的全局认知，奎因德拉自顶向下梳理了 Pipecat 的三层架构：第一层是开源 Python 实时 AI 编排库本身，广泛用于语音智能体、机器人、副驾驶与视频数字人；第二层是涵盖约 200 个插件的庞大生态，接入了几乎所有主流实验室、开源权重模型与工具；第三层则是社区共同推进的开放标准，包括客户端与服务端通信协议 RTVI 和全新的跨模型上下文共享标准 RCS。swyx 将其类比为前端生态中的 Next.js——作为事实标准框架反向推动行业标准演进。奎因德拉也强调了开放生态中的张力：Daily 同样支持非 Pipecat 方案，而 Pipecat 始终坚持供应商中立。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s09">
+<div class="sum-top"><span class="sum-num">9</span><span class="sum-title">Deepgram 收购 Daily 始末与战略协同</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">奎因德拉首次详述了 Daily 被 Deepgram 收购的台前幕后。两家公司同属十年前的 YC W16 批次，他与妮娜和 Deepgram CEO 斯科特（Scott）相识已久。今年早些时候，斯科特主动找到他，表示 Deepgram 正在向上游拓展技术栈，而 Daily 也在向模型层延伸，双方没有直接竞争却高度互补；更重要的是，斯科特希望 Deepgram 的下一个时代建立在“以 Pipecat 为核心的开源底座”之上。促成这笔交易的两大关键：一是 Deepgram 坚定承诺保持 Pipecat 的开源与供应商中立；二是 Deepgram 拥有 150 人规模、历经 600 亿次转写推理请求检验的成熟企业级商业化与 GTM 团队，且骨子里仍是工程师与研究优先的文化。面对“联手打造全球最大语音公司，让 Pipecat 成为未来一切面向人类软件的底座”的愿景，他无法拒绝。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s10">
+<div class="sum-top"><span class="sum-num">10</span><span class="sum-title">AI 原生软件的五大原语与未来五年图景</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">奎因德拉将当下比作 1996 年互联网刚刚兴起时的历史性拐点——软件的构建、分发与使用方式将被彻底重构，甚至传统编程语言都可能消亡。他提到，语音领域的严苛延迟约束迫使团队提前踩坑：例如 Anthropic 发布 Claude Code 时上下文压缩（Compaction）会阻塞输入，而语音智能体早在一年半前就实现了异步非阻塞压缩；并行子智能体推理循环也是如此。基于这些洞察，他系统提出了“AI 原生软件的五大原语”：1）语音无处不在（Voice Everywhere），所有软件都将重构为语音输入优先；2）子智能体（Sub-agents），即海量并行推理循环，未来推理调用会像函数调用一样廉价普及，甚至取代正则表达式；3）超长上下文（Very Long Context），为消费级应用提供近似无限的记忆与开发者工具；4）持续学习（Continual Learning），让工具随使用不断自适应；5）生成式界面（Generative UI），模型动态生成界面，呼唤类似 LLM 显示协议与“生成式 UI 领域的 Next.js”。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s11">
+<div class="sum-top"><span class="sum-num">11</span><span class="sum-title">语音可观测性、仿真评测与下一代操作系统</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">围绕语音智能体的评测与可观测性，两人讨论了前 Waymo 工程师布鲁克·霍普金斯（Brooke Hopkins）创办的 Coval 以及 Arize 等公司的快速增长。奎因德拉指出，Pipecat 已集成 9 到 10 家语音评测工具，但基于仿真的评测极难做好，一不小心就变成“在测仿真器本身而非测智能体”。话题随后延伸到更底层的计算平台：奎因德拉认为，在以大模型编排应用的新时代，iOS 已不再是最合适的形态，Pipecat 在某种意义上正是迈向新操作系统的雏形——未来开发者在应用层探索出的好模式会不断下沉到工具层乃至操作系统和模型层（尽管最底层“永远还是 Unix”）。两人也聊到 OpenAI 的语音硬件动向、Newton/Palm/Handspring 到 iPhone 的演进规律，以及巨头服务十亿用户的包袱反而为初创公司留出了探索新交互范式的空间。</p>
+</a></li>
+<li class="sum-item">
+<a class="sum-card" href="#sec-s12">
+<div class="sum-top"><span class="sum-num">12</span><span class="sum-title">模型训练缺口、统一内存调度、三条研究路线与 Pipecat 基金会</span><span class="sum-go">查看原文 →</span></div>
+<p class="sum-body">进入深度技术收尾，奎因德拉剖析了大实验室为何迟迟未补齐“长多轮、脏音频输入下的工具调用准确率”短板：一方面是组织惯性与研究人员只盯评测分、没时间亲自长时间试用；另一方面，所有头部实验室与推理云厂商都把全部精力押在编程智能体上，语音和交互模型只占“舍入误差”级的资源。随后他分享了自己用 NVIDIA DGX Spark（统一内存架构）搭建语音交互编程投影桌的极致优化实验：在内存带宽受限时，将语音生成（如 Gradium 的 Phon 模型）卸载到 CPU，并尝试改造 vLLM 调度器，优先保障首句语音的极速 Prefill，再按人类语速慢速吐出后续 Token。他还对比了语音大模型的三条研究路线：端到端语音到语音、开源中尺寸模型后训练（如 Pipecat 基于 Nemotron 3 发布的 PhoneLLM），以及“音频输入、文本输出”的黑马路线（如 ServiceNow 开源的 Apriel，既用苦涩的教训做好音频理解，又避开了极难训练的音频生成）。最后，他正式宣布将成立独立的 Pipecat 基金会（吸纳 Deepgram 竞争对手进入技术指导委员会），并鼓励开发者借助消费级 GPU 或单张 RTX 6000 与 Claude/Codex，积极投身门槛远低于大文本模型的小型专用音频模型研究。</p>
+</a></li>
+</ol></nav>
+<div class="body-div" id="body"><h2 class="body-h">原文</h2></div>
+<div class="legend"><span class="spk-0">swyx（Latent Space 主持）<em>主持</em></span><span class="spk-1">奎因德拉·克雷默（Kwindla Kramer）<em>嘉宾</em></span></div>
+<main class="transcript" id="main">
+<section class="body-sec" id="sec-s01">
+<div class="body-sec-head"><h3>AI 行业全景与实时多模态的回归</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">00:00</span>欢迎回到 Latent Space。尽管人类在年底都会放假休息，但 AI 的脚步从不停歇，因此我们的年终 AI 专题仍在继续。我敢向你保证，收听本期节目——以及关注我们频道的整体内容——绝对要比看一部普通的漫威电影精彩得多。今天我们要聊的是实时 AI（Real-time AI），就在过去这短短几周里，这个领域发生了太多大事。在短短三天之内，谷歌（Google）的 Gemini Live</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">00:24</span>Duplex 1 正式发布，Thinking Machines 的交互模型（Interaction Models）也上线了，同时 OpenAI 的 GPT Live 1.2 也推出了。它本质上就是 OpenAI Skydive 的 API 版本——一种极其震撼的交互方式，能让你用语音实时与电脑对话，并在同一时间直接操控电脑（Computer Use）。其实在运营 Latent Space 和 AI Engineer 社区的整个过程中，我一直在苦恼该如何准确地覆盖“多模态（Multimodality）”这个主题。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">00:52</span>各大会议通常都会设一个多模态分论坛，但我后来基本停掉了——2024 年我办过一次。大家口中的“多模态”其实指代的东西天差地别：有人指语音，有人指图像生成，有时又指世界模型（World Models），涵盖各种截然不同的方向。而这些问题在底层其实非常不同。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">01:15</span>不过现在我感觉“多模态的回归”真的来了，因为 Astra 如今具备了原生的视频和音频编码器。很长一段时间以来，Gemini 都是唯一具备原生视频理解能力的前沿模型——它在诸如剪辑我们这档视频播客等任务上的潜力至今仍被低估。我觉得，这场关于实时多模态交互 AI 的竞赛如今已经全面打响，其激烈程度在年初时完全无法想象。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">01:45</span>我认为这是一件大好事。过去很长一段时间，整个行业都在往运行时间极长、推理更深、耗时数天、动辄上万个智能体协作、不可解释且高度非人性化的模型方向演进；如今看到风向重新摆回“系统一（System 1）”、摆回实时交互，令人非常振奋。当然，这其中存在取舍。直到我仔细读了细则才知道——也许你们中有些人也不知道——OpenAI Skydive 底层用的其实是 GPT-6.1</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">02:18</span>系列里偏轻量的模型。也就是说，它跑的是一个没那么聪明的模型，但通常情况下，如果你正盯着屏幕、用语音告诉电脑该做什么，可能并不需要一个超级聪明的模型。更聪明当然更好，但并非必需。我们之前也做过关于电脑操控的专题节目。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">02:33</span>大家一定要去看看我们在 Dev Day 上采访阿里·温斯坦（Ari Weinstein）的那期节目，他后来正是 OpenAI Skydive 的负责人，我们会把链接放在简介里。而今天的嘉宾是奎因德拉·克雷默（Kwindla Kramer），我们认识很久了，他一直是 AI Engineer 社区和 Latent Space 的大力支持者。他和他的公司 Daily 背后有一个超级精彩且极具时效性的故事，因为他们刚刚被 Deepgram 收购了——Deepgram 之前也赞助过我们的播客，</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">02:57</span>但今天是一期独立的深度访谈，而且我们在对话中发现了许多耐人寻味的交集。Daily 和 Deepgram 出身于同一届 Y Combinator（YC）孵化批次，两家公司都深耕语音 AI，但各自负责基础设施中不同的环节。如今 Daily 最为人熟知的成果之一便是 Pipecat 框架——一个开源、供应商中立（Vendor-neutral）的编排框架，既支持级联（Cascaded）工作流，</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">03:23</span>也支持端到端工作流。我认为这种架构思路在保证语音智能体代码面向未来（Future-proofing）方面被严重低估了。而且虽然我嘴上一直在说“语音智能体（Voice Agents）”，但这其实并不是奎因德拉真正想传达的全部信息。没错，他的核心业务是语音，语音也是实时 AI 最初的落脚点，但他真正谈论的是“实时交互”——即人类与计算机协作的全新方式。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">03:49</span>正因如此，他在今年 AI Engineer 大会的演讲中探讨了构建 AI 原生软件的新原语（Primitives），展示了他的 Gradient Bank 演示项目，而且他本人也非常高产。作为一名创始人、CEO 兼家长，他是我见过最高产的 Demo 开发者之一。我真不知道他是怎么做到的，但他打心底里热爱技术，你在接下来的对话中也能深切感受到这一点。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">04:16</span>我们会把他的几个代表性演示附在节目里，实在太多看不过来。我们可以聊他的微思考（Micro-thinking）演示、讽刺检测器、实时上下文标准（Real-Time Context Standard）、对 2027 年的预测，以及语义词错率（Semantic Word Error Rate）等话题，干货满满。如果你觉得语音问题已经解决了，那大错特错——在理解人类、以及以不令人疲惫和沮丧的方式与 AI 交互方面，无论是客户支持、</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">04:44</span>情感陪伴，还是其他各类语音与实时交互场景，远未到终点。我们说话的速度是打字的三倍，而且能够原生以更高的信息带宽传递丰富的情绪、言语不流畅（Disfluencies，如停顿与语气词）以及其他纯文本无法承载的语音特质。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">05:06</span>随着各类模型持续进步，以及支撑这些模型运行的底层基础设施和 GPU 不断升级，更高带宽形态的 AI 正在加速到来。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">05:16</span>这意味着，真正的通用人工智能（AGI）绝不会是纯文本的，也不会是纯代码的，它必然是真正多模态的。所以，今天这期播客的主题可以说是“多模态的回归”，但更本质地说，这是一场关于计算未来的激动人心的对话。它以语音为先锋，如今正清晰地向整个多模态与实时人机交互领域拓展。在我看来，没有比奎因德拉更合适的嘉宾了。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">05:40</span>（本段为节目公益合作伙伴 GiveDirectly 赞助口播，略。）</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">06:32</span>【精彩预告】我当时大概向认识的 15 位风投（VC）做过路演，其中大概有 12 位说：“视频通话？我看不出这有什么前途，我这辈子都不会打视频电话，我只打电话。”……说实话，全世界几乎每个人未来每天都会和大语言模型（LLM）对话好几次，这一点毫无疑问。硅谷的风投们都说，企业级语音（Voice for Enterprise）是仅次于编程智能体（Coding Agents）的第二大高速增长大模型用例。像 GPT-4.1 至今仍是</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">06:56</span>【精彩预告】语音生产环境中使用最广泛的模型，因为它是最后一个非推理类的 SOTA（State of the Art，当时最先进）模型。……在 Claude Code 公开发布时我试用了一下，结果遇到它提示“正在压缩上下文（Compacting）”、导致我完全没法打字的瞬间，我当时就想：等等，什么情况？我们在语音智能体里做异步非阻塞上下文压缩都已经一年半了！……而斯科特（Scott）给我的提议是：“让我们一起打造全球最大的语音公司。”</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s02">
+<div class="body-sec-head"><h3>Daily 的创业历程与 WebRTC 全球基础设施</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">07:27</span>好的，我们现在在演播室里，迎来了 Daily 和 Pipecat 的 CEO、如今加入 Deepgram 的奎因德拉·克雷默。欢迎你！</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">07:32</span>谢谢！我们刚刚被收购，所以我还在适应这个新头衔——从昨天起，我正式成为 Deepgram 的开源负责人（Head of Open Source）。超级兴奋，今天咱们应该会聊聊这一路走来的轨迹吧？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">07:46</span>没错，整个历程都会聊。你出身于麻省理工学院媒体实验室（MIT Media Lab），做过很多关于编程和软件未来的探索，这些我们放到后面细聊。不过先聊聊你创办 Daily 的故事吧，你是 YC 2016 年冬季班（W16）的，当时那么早就切入这个技术栈是种什么体验？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">08:04</span>我在读研时就一头扎进了超大规模、超低延迟全球网络系统（Global Networking Systems）的兔子洞里。虽然当时也做过很多别的方向，但对这个领域的痴迷一直没走出来。后来我做过几件事，包括创办了几家初创公司。在创办 Daily 之前，我休整了几年，当时我敏锐地觉得互联网正朝着越来越多的实时音视频方向发展，尽管那会儿还相当早期。于是我们开始琢磨，怎么围绕这个趋势做一个</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">08:33</span>能让我充满激情地干上十年的有趣项目。我特别想为开发者打造一流的全球基础设施，让任何人都能把超低延迟的实时音视频嵌入任何网站或 App。正好当时有一项名为 WebRTC（Web Real-Time Communication，网页实时通信）的新标准刚开始起势。我心想：更快的算力、更快的网络，再加上新标准的演进，</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">08:53</span>这三股力量叠加，往往会催生新的商业机会和工程可能。于是我们创办了 Daily，想把“互联网将涌现海量实时音视频”这一洞察落到实处。我把申请 YC 当作一种倒逼机制，逼着自己别光写原型代码，真正去开一家公司。我和你们俩都认识的妮娜（Nina）一起创办了它——我跟她相识多年，</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">09:18</span>一起共事过很多项目。巧的是，我们和 Deepgram 恰好在同一个 YC 批次，这一点后面也会成为我们长期故事的重要一环。接下来我们花了几年时间，扎扎实实地搭建这套全球基础设施。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">09:28</span>我们做了大量高质量的工程工作，但确实入局太早了。有趣的是，市场直到新冠疫情（COVID）爆发前夕才刚刚开始为我们起量；而疫情一来，整个实时音视频领域瞬间呈垂直飙升态势。我们忙得不可开交，全力扩容以应对爆发式需求。如今，我们的客户包括把全部远程医疗（Telehealth）跑在我们上面的 Epic，把全部播客业务跑在我们上面的 Adobe，</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">09:50</span>把全部视频求职面试跑在我们上面的 Indeed，还有 Handshake，以及 Mercor 等几乎所有数据标注公司，它们都运行在我们的全球 WebRTC 和电信（Telephony）基础设施之上。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">10:01</span>回到 2016 年那个时间点——Deepgram 也在同一批——当时业内已经普遍认为这就是未来了吗？还是说那时存在其他相互竞争的技术路线？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">10:11</span>说实话，Deepgram 和 Daily 当时对各自的市场来说都实在太早了。如果能事后诸葛亮地重新选时间点，我们两家公司可能都会晚 5 年再创办。虽然入局早有早的优势，但过程确实非常艰难。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">10:22</span>但也正因如此，你们成了真正的领域专家，圈子里有头有脸的人都认识你们。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">10:26</span>我当时融资的时候，其实认识不少投资人很久了，这也不是我第一次创业。但从 YC 出来为 Daily 融种子轮时，我找了大概 15 位相熟的风投做路演，其中大概 12 位都说：“视频通话？我看不出来。我永远不会打视频电话的，我只打电话。”</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">10:44</span>我们当年就是这么超前。直到新冠疫情之前，业内压根没有“互联网实时音视频会成大气候”的共识。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">10:52</span>没错，我还记得疫情期间大家对一些实时应用特别兴奋，有个很火的平台叫什么来着——好像背后是一家中国公司？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">11:02</span>声网（Agora）。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">11:06</span>是的，我们在疫情前就建好了全球基础设施，Twilio 也是，Vonage 收购了一家欧洲公司，再加上来自中国的声网（Agora）——这四家基本就是疫情前市场上的主要玩家。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">11:18</span>大家在技术栈上基本达成一致了吗？当时对于未来走向有没有路线分歧？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">11:27</span>当时有很多不同的方案。在这个行业摸爬滚打多年的老兵们花了好一阵子才真正接受 WebRTC，因为制定标准必然意味着大量妥协。如果你是个很有主见的工程师，你肯定会挑刺说“我不喜欢标准里的这块”或者“那块设计不行”，这也是标准往往需要极长时间才能真正落地的原因之一。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">11:44</span>因为一旦定型基本就是永久性的，对吧？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">11:47</span>没错，一旦形成标准且所有人都用上了，就很难再改动。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">11:53</span>那主导这个标准的委员会或机构是谁？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">11:56</span>它是 IETF（互联网工程任务组）标准，同时也涉及 W3C（万维网联盟）。所以 WebRTC 现在已经是正式标准了，除非被新标准取代，否则不可更改。顺便说一句，这里其实有一条很有意思的线索值得展开：如今随着“人与大语言模型”的通信让用例发生巨变，行业已经需要全新的标准组件了。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">12:10</span>所以我们也正在社区里着手推动新一代标准。对我们而言，两年前那个关键的转折点，是我们在 GPT-4 上看到人类终于可以和计算机进行真正的对话，而不仅仅是和人类对话。当时我们立刻决定全力押注。那一刻就像灯泡突然亮了一样：我们为“人与人通信”搭建的这套全球基础设施，</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s03">
+<div class="body-sec-head"><h3>语音 AI 的拐点：从 GPT-4 到企业客服爆发</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">12:34</span>现在完全可以用来做“人与大语言模型通信”了！不过那种“我们又来早了”的感觉再次袭来。每当我给人展示语音和视频智能体的演示时，大家几乎都会迅速给出相同的三重反应：第一句是“哇，这也太疯狂了”；紧接着第二句就是“等等，这不是真的吧？你不可能真的像看上去那样跟电脑对话吧？”</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">12:57</span>我就告诉他们：“不，你真的可以。”GPT-4 确实在这个维度上达到了一个拐点。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">13:03</span>你说的是 GPT-4？你确定是 4，而不是别的？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">13:06</span>对，就是 GPT-4。4 才是我们的那个拐点，GPT-3.5 还没到火候。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">13:09</span>对于我们真正想做的那些应用，3.5 还不够格。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">13:13</span>我懂，虽然 3.5 时期就有了 ChatGPT，也能聊几句、搭同样的管线……</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">13:19</span>但那时候幻觉特别严重，聊起来非常浮于表面。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">13:24</span>对，聊着聊着就崩坏了。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">13:26</span>到了 GPT-4，就让人觉得“好吧，我可以跟这玩意儿聊上好一阵子”。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">13:30</span>没错。当然 GPT-4 依然存在短板——其实直到今天我们还在跟这个问题作斗争——那就是在长对话中，指令遵循和工具调用（Tool Calling）能力会退化。但至少 GPT-4 跨过了“长对话本身能保持连贯”的门槛。所以当时大家的反应先是惊叹“太神奇了”，</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">13:48</span>接着怀疑“我不太相信这是真的”，第三句往往是“就算这是真的，我也不确定自己以后想跟机器说话”。这让我瞬间回想起 WebRTC 早期大家说“我不确定自己会不会打视频电话”的样子。当时我就很笃定地说：“不，你会的。全世界几乎每个人未来每天都会和 LLM 对话好几次，这一点毫无疑问。”真正的问题在于：</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">14:06</span>我们该如何朝着那个世界迈进？我们要用它做什么？背后有哪些有趣的工程难题？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">14:12</span>确实，无论是语音模型、大模型智能水平，还是智能体化的语音应用，这一路的发展都太疯狂了。有没有哪些客户或团队你特别想点名表扬、觉得他们做得特别好的？我感觉大家对语音存在一种两极分化：爱的人特别爱。我今天还刷到一条推文说，</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">14:28</span>“下雨天我还挺喜欢居家办公的，因为我可以直接坐在电脑前对着模型说话，不用待在开放式办公室里。”所以很明显分成两派，一派彻底领悟了它的妙处，另一派还没 get 到。在你看来，谁在这方面做出了非常棒的产品？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">14:44</span>有点出乎所有人意料的是，率先迎来大爆发的商业用例是“客户支持语音（Voice for Customer Support）”。我们在客服以及客服周边的企业级用例中看到了极其迅猛的增长。如今全球几乎所有顶级大公司都开始上线语音客服智能体，包括我们所有的老牌 WebRTC 客户，以及一大批新客户。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">15:05</span>此外，有很多人在用 ChatGPT Voice，也有很多人在用 Claude Voice（我们也参与提供了支持）；而 AWS、英伟达（NVIDIA）、ServiceNow、思科（Cisco）、Salesforce 都已经将我们打造的开源工具 Pipecat 确立为标准方案。硅谷的风投们普遍认为，就商业化变现用例而言，企业级语音是仅次于编程智能体的第二大高速增长赛道。只不过因为高度偏向企业端，它在创业圈和大众视野里显得没那么显眼。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">15:34</span>不过我敢说，现在每届 YC 创业公司里大概有三分之一都包含某种语音 AI 组件。趋势已经来了，我们身边几乎每个人都开始用语音写代码、做各种语音交互。早期采用者已经就位，大企业也正在入场。而对我来说，接下来的核心问题是：基于这一切，我们该如何重构未来的软件？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">15:55</span>你觉得眼下正在起飞的个人助手（Personal Assistants）会是把语音带向大众消费市场的关键吗？不知道你个人怎么看？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">16:04</span>我完全同意。对我来说，Muse 就是消费级产品里的“GPT-4 时刻”。Muse 发布那天我一看就觉得：“就是这个形态！”他们把产品打磨得非常精致，细节全都做对了。对于那些永远不会自己去折腾配置 OpenClaw 或 Hermes 的普通人来说，Muse 就是面向他们的 OpenClaw 和 Hermes。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">16:22</span>当然它还不是终极形态，但在个人助手这个赛道上，Muse 对我而言就是一次巨大的阶跃。而且它支持语音——虽然他们目前还没把重心全放在语音上，但语音体验已经不错了，整个 App 更是极其出色、打磨得无可挑剔。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">16:37</span>我也正想说，很多这类产品都在专注把助手做好，也攒了不少用户。虽然它们都带语音——比如 Grokbot 好像用了自研的语音模型，我不太清楚 Muse 底层用什么——但在我看来，这确实像是普通人接触语音 AI 的最佳入口。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">16:53</span>Meta 有自己的全套模型，包括自研语音模型。我们和各大实验室在语音方向上都有合作，所以市面上大多数模型我们都能接触到。Muse 团队在模型上做得非常出色。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">17:03</span>那咱们先对齐一下现状：即便像你这样的语音业内人士，也不会一整天都用语音和 Meta Muse 交互吧？大多数时候你其实还是在打字，因为它们目前并没有把用户往“语音作为主界面”的方向去引导。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">17:16</span>是的，虽然我用 Muse 时也经常用语音——我老记不清哪些信息是公开的、哪些签了保密协议（NDA），反正我自己用 Muse 时语音用得挺多。其实我用什么工具都会用语音，但也都会打字，因为目前大多数开发者在设计 App 时首先考虑的还是打字，这就意味着打字往往拥有更好的用户体验。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s04">
+<div class="body-sec-head"><h3>语音低延迟工程与三大核心挑战</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">17:35</span>但这种局面很快就会彻底翻转。很快我们就会生活在一个应用默认以语音为核心、而打字退居第二模态的世界里。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">17:45</span>对我来说，一直阻碍我全面转向语音的原因是：我手里有很多技能（Skills），我经常需要调用各种连接器（Connectors）和工具。显然，用语音去触发这些技能的错误率会比打字高。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">17:58</span>这就是我的顾虑所在——难道我说话时还得刻意换一种特殊的语音指令腔调，或者提高音调来触发技能吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">18:06</span>这在很大程度上已经是一个被解决的问题了，纯属工程实现问题——我们完全可以把错误率压到极低。这不是你的使用问题，而是那些做 App 的团队的“能力问题（Skill issue）”。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">18:18</span>哈哈，确实。我自己也正在逐步转换，现在我用个人助手大概是一半语音、一半文字。哪怕就在今天，每次语音聊完，我通常会在最后说一句“好，你能把我们刚才聊的重点发短信给我吗？”因为现在已经能给助手发短信了，我就让它发个复盘摘要。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">18:31</span>大概 85% 的时候都管用。不过今天它头一回卡壳了，我心想“得，你今天是发不出这条短信、搞不明白了”，而在纯语音里你又没有文字记录。所以我觉得，如果大家真的认真对待语音，可能每个 App 就干脆不留大段文本框，或者只留一行文字，其余全是“按住说话（Push-to-Talk）”——按下、说完、松手。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">18:53</span>其实这也是个工程能力问题，现在根本不需要“按住说话”了。新技术要彻底普及、且让开发者基建完善到“无论哪个团队拿去都能轻松成功”，本身就需要时间。我自己平时大部分时间都在用自研的语音系统，同时也会出于娱乐去试用别人的语音产品。这些问题在技术上其实都已解决，</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">19:13</span>我们现在要做的，只是把所有开发团队都带到这个水准。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">19:18</span>我知道接下来一个小时我们会深入探讨这些，但我先抛一个引子：大家在构建语音应用时，最容易忽略什么？我们自己也争论过很久，比如是不是应该把文本转语音（TTS）、大语言模型和语音转文本（STT）串起来逐个优化？还有其他让人头疼的点，比如语音智能体</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">19:35</span>在听完用户说话后去执行工具调用，如果因此多出 1 秒延迟，体验就会极其烦人。除此之外还有打断处理（Interruptions）等等。你怎么看？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">19:44</span>如果拉到最高维度来看，真正关键的只有三件事。第一是延迟（Latency）。大多数开发者在真正开始做语音这种“人在回路（Human-in-the-loop）”的实时交互之前，压根没怎么思考过延迟问题，所以这是一条非常陡峭的学习曲线。第二是</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">19:58</span>长多轮对话（Long Multi-turn Conversation）下的准确率与可靠性。这是目前大语言模型的一大短板——我们一会儿真该花点时间聊聊，为什么基础模型实验室迟迟没有发布语音真正需要的模型、这会不会改变，以及我们自己正在为此做什么。第三则是一个很大的范畴，大家通常称之为“自然度（Naturalness）”，也就是“恐怖谷（Uncanny Valley）”问题：你的语音体验到底落在恐怖谷的哪一侧？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">20:20</span>其实落在哪一侧都可以，但必须拿捏准确。这涵盖打断处理、智能体能否说出恰到好处的话让你确信它听懂了——哪怕它在后台做工具调用，它也必须让你在心理上感觉到“它正在正确办事”。语音通道里承载着大量极其细腻的情感因素。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">20:37</span>我想按时间线把这段故事串起来，方便听众跟上节奏。咱们现在快聊到你推出 Pipecat 的时间点了。在迎来 GPT-4 那个拐点、让你坚信这里大有可为的时候，Daily 当时处于什么阶段？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">20:54</span>当时 Daily 是一家处于成长期、拿了风投的创业公司，被公认为所在领域的工程领军者，大多数参与竞标的单子我们都能拿下。然后 GPT-4 发布了，我们一看就惊呆了：“哇，这太不可思议了，这显然就是未来。”</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">21:07</span>而且提醒一下听众，GPT-4 当时并不是一个语音模型，它只是个纯文本语言模型，但可以被接入语音系统。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">21:15</span>没错。但我们团队在串联广义上的媒体处理管线（Processing Pipelines）方面积累了极深厚的经验。除了把人连进实时音视频通话，Daily 还拥有一套庞大的录制和直播功能。这套录制系统本身就是一组极其复杂的开发者管线，</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">21:33</span>你甚至可以把类似 React 的代码推送到云端，在屏幕上实时渲染任意画面。所以我们非常擅长对多种模态的媒体做超低延迟管线处理。因此，对我们来说，把纯文本 LLM 拿过来，一头接上语音转写，另一头接上语音合成，中间再做好各种精细复杂的衔接，从而实现</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s05">
+<div class="body-sec-head"><h3>Pipecat 的诞生与实时 AI 编排生态</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">21:57</span>人类与纯文本大模型的自然对话，这并不难想象。真正难想象的是：究竟该提供哪些基础积木（Building Blocks），才能让开发者利用这组新能力做出成功的产品？GPT-4 既能进行自然对话，又能处理结构化数据——这两者结合起来威力巨大。那么，如何把这些能力封装成开发者顺手的基建，</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">22:22</span>让他们能构建出兼具自然人机对话和强大结构化数据提取与处理的新应用？于是我们开始打造内部工具，并向客户展示。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">22:31</span>我们也开始陆续发布各种 Demo。很明显，在这个令人惊叹的新世界里，我们又一次走在了最前面，于是我们干脆把所做的一切全部开源。我们在核心基础设施之上为“与 LLM 对话”场景搭建的所有工具都开源了。当时我们需要给项目起个名字，一位同事提议叫 Pipecat，我们一听就觉得太完美了。于是我们在 2024 年正式开源了 Pipecat。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">23:01</span>这个名字是不是也暗示了它的工作机制——把各种环节用管道（Pipe）串起来，然后像 Unix 的 `cat` 命令一样拼接输出？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">23:08</span>完全正确！它本质上就是一个面向实时 AI 的处理图（Processing Graph）：负责语音、视频等全模态的输入输出，把程序化工具封装到模型周围，让多个模型组合在一起共享上下文——这些就是 Pipecat 的核心职责。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">23:24</span>所以“把数据管进去、再吐出来”，这个类比非常贴切。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">23:30</span>而且它还有个超可爱的 Logo！其实我觉得公司都应该有吉祥物——好吧，不一定全部，但有吉祥物的公司做周边实在太方便了。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">23:40</span>没错，我们的 Pipecat T 恤卖得超好（我现在身上就穿着）。说真的，哪怕你是卖给开发者的，哪怕你是做开源的，市场营销依然重要——生活中没有任何领域不需要营销。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">23:53</span>话说回来，为什么以狗为吉祥物的科技公司不多呢？除了 Datadog，按理说应该有十来家狗主题公司才对，而你们好像是独一份的猫系。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">24:03</span>作为一名爱狗人士，我也纠结过同样的问题，但我已经和自己和解了——毕竟 Pipecat 的名字和 Logo 实在太绝了。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">24:11</span>所以你后来也没养猫？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">24:13</span>没养，但我已经有“猫”了，我有 Pipecat！回到正题：开源之后，很长一段时间里它只是一点点缓慢增长，开发者社区确实很感兴趣，但感觉还是一个小众圈子。直到大约 9 个月前，采用率突然呈垂直飙升。我觉得是因为我们从一开始就把它设计得极其模块化、面向组件，并且花大力气把行业里所有能拉进来的伙伴都接入了这个</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">24:36</span>完全供应商中立的生态系统。所以当企业级语音智能体的需求突然爆发时，Pipecat 恰好在正确的时间站在了正确的位置上，顺理成章地成为了事实标准（De facto Standard）。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">24:47</span>9 个月前有什么具体的技术催化剂吗？比如模型层面，或是某款特定的语音模型引发了这波爆发？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">24:56</span>其实这个时间点连我自己都有点意外。因为 9 个月前我们能做的事，和一年半前相比并没有什么翻天覆地的技术突破。基本上在开发 Pipecat 的头六到九个月里，我们就已经把第一层底层难题都攻克了——打断处理、上下文管理、轮次检测（Turn Detection）、模型间的低延迟流式传输，以及低延迟网络层。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">25:22</span>我当时觉得这些都已经是彻底解决的问题了，结果直到今天，人们依然在问我眼中非常基础的核心问题。这对所有做开发者工具的人来说都是深刻的一课：你永远都在做市场教育，永远没有“不用再教育生态”的那一天。当然你也会不断从生态中学习，但教育本身是一项永无止境的工作。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s06">
+<div class="body-sec-head"><h3>模型选型困境、端到端语音与评测难题</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">25:41</span>顺着这个话题我想到一个类似的问题：模型层面还有其他重大变化吗？比如，推理模型（Reasoning Models）对语音领域产生了很大影响吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">25:49</span>产生了巨大的“负面影响”！哈哈，大家都想用推理模型，</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">25:54</span>而我在这件事上简直像个大战风车的堂吉诃德（Don Quixote）。GPT-4.1 至今仍是生产级语音智能体中使用最广泛的模型，因为它是最后一个非推理类的 SOTA 模型。在几个关键维度上——其中最重要的就是延迟——它至今仍优于各大实验室此后发布的所有模型。推理模型必须先吐出一大堆思考 Token 才能给出好答案。如果你拿</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">26:19</span>GPT-4.1 去和今天那些把推理功能关掉的新模型跑基准测试，新模型确实稍微强一点，但并没有强出多少；而且即便关掉推理，它们往往还是比 GPT-4.1 慢。当然，这既是 API 和基础设施栈的问题，也是模型本身的问题，两者密不可分。所以我们经常不得不绕开一个尴尬的现实：那些最新的厉害模型对语音来说实在太慢了。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">26:45</span>这也把我们推向了开源权重（Open-weights）模型。我们现在针对生产级语音场景，正在 Nemotron 3 和 Gemma 上做大量的后训练（Post-training）。我觉得这是语音领域第二件非常有意思的事：我们可能是几乎所有 AI 场景中最重度依赖开源权重模型的领域，因为头部实验室眼下全都扑在推理强化学习（RL）、长程任务和编程智能体上，留出的这块空白正由我们来填补。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">27:12</span>确实。说到这，Thinking Machines 推出了他们的交互模型，OpenAI 也最早提出了“全模态模型（Omni Model）”的概念。我知道 Pipecat 也支持接入全模态模型，但有趣的是，大多数人试完之后似乎又迁回了级联（Cascades）方案。按理说理想世界里大家都想用全模态模型——</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">27:36</span>比如纯端到端的语音到语音（Speech-to-Speech）模型，像 Kyutai 的 Moshi 演示都很酷，但现实中没人把它们用在生产环境里，对吧？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">27:43</span>Moshi 的工作非常棒。但你说得对，目前生产环境中极少有语音智能体采用端到端语音到语音模型。未来这种情况肯定会改变，语音到语音模型显然会是未来模块化架构的重要组成部分。站在 Pipecat 的立场上，我们对你在主语音循环里用什么模型、在主循环旁路用什么异步并行推理模型完全保持中立。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">28:08</span>我非常敬佩所有做语音到语音模型的团队，我们也和他们全部有合作，他们的进展令人赞叹。但就今天而言，在指令遵循准确率、</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">28:21</span>工具调用准确率、延迟、成本、可观测性（Observability）和灵活性这六个维度上，端到端语音模型目前全都逊色于我们精心工程化的多模型管线。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">28:31</span>在这方面，有没有哪些公开的基准测试（Benchmarks）是你比较认可的？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">28:34</span>我们有很多内部基准测试。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">28:38</span>那外部的呢？比如有没有专门针对打断处理（Interruptions）的靠谱评测集？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">28:43</span>没有。问题在于，你在语音里测的永远是与全栈高度绑定的东西，因此几乎不可能写出一套通用基准来覆盖语音智能体开发者关心的所有方面。你可以测单个组件，</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">28:54</span>但很难对全栈做真正有指导意义的测试。举个例子，除非你投入极其惊人的工作量，否则最后测的往往是你的“仿真器（Simulation）”本身，而不是模型。真正行之有效的做法是：我们在内部自建、也帮客户定制专属基准，我们清楚这些基准的优缺点，从而真正用来指导评估。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">29:16</span>这类基准很难公开发布，因为你没法在脱离上下文的情况下为其背书。我有个比较犀利的观点：目前面向所有 AI 模态的公开通用基准测试，弊大于利。原因很简单，通用基准本身极难设计好。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">29:36</span>针对特定参数、组件或用例的“点状评测（Point Evals）”完全可以建；但通用基准到底能告诉你什么？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">29:44</span>也许就是大家公认的一组点状评测合集？比如词错率（Word Error Rate）之类的？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">29:51</span>你看，我们之所以知道这些通用榜单没用，是因为全球最大、最重要的实验室要么直接无视它们，要么一脚踩进去跌入“刷榜低谷（Benchmarking Nadir）”，最后还得费劲爬出来。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">30:03</span>那系统级评测（System Evals）呢？我知道现在有不少做可观测性和评测的公司专门帮人构建语音智能体。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">30:10</span>没错，大多数财富 500 强生产团队目前最大的短板，就是不知道怎么搭建评测体系和广义上的可观测性。现在有一批非常优秀的初创公司正在填补这个空白。不过就像所有应用型 AI 一样，这本质上是一种“前线部署工程师（Forward Deployed Engineer）”打法：</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">30:25</span>你得坐到客户身边，手把手教他们怎么做，把你开发的工具按需定制给他们，从而帮他们跨越从概念验证（POC）到生产环境的鸿沟，或者在跑通一个生产用例后扩展到更多场景。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">30:39</span>语音 AI 的评测和其他 AI 应用相比，有什么本质上的不同吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">30:45</span>我觉得主要是覆盖范围更大，因为你必须把“自然度”也纳入考量。你得测试诸如“机器人处理打断顺不顺畅？”“用户还想不想继续跟它聊下去？”这类问题。你既要有单轮成功标准和任务成功标准，又得设法对“人类面对机器人时的情绪反应”进行建模——而这显然不可能完全自动化。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">31:10</span>这又回到了写点状评测的思路。我特别欣赏安全社区推出的 OWASP Top 10——他们直接总结出“这是你们大家老忘的十大漏洞，省得你们费劲，照着清单查就行”。我脑子里好像还没有一份针对语音的类似清单。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">31:27</span>打断处理肯定榜上有名，可能还有护栏（Guardrails）之类的，要是有一份“语音 Top 10”清单就好了。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">31:36</span>其实我自己也发布过公开基准，所以刚才吐槽公开榜单时也是把我自己连带朋友们一起说了。一年前在 AI Engineer World's Fair（AIEWF）大会之后，我基于和你一起为大会打造的礼宾语音助手，在 GitHub 上开源了 `AIEWF-eval` 项目。那套数据集非常典型地代表了一类实用语音智能体：需要持续 30 轮以上的对话，</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">32:06</span>背后挂载庞大的知识库，并且必须准确调用工具。从榜单上能看到，如今最顶尖的模型已经在这个评测集的准确率上趋于饱和——但前提是不看延迟！而我们在生产中要求首字响应时间（Time to First Answer Token）的 P95 必须控制在 1500 毫秒以内。你顺着榜单往下翻好长一截，才能找到一个 P95 低于 1500 毫秒的模型。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">32:30</span>诶，GPT 系列表现其实还不错？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">32:34</span>是的，GPT-5.6 轻量版在我们的场景下表现其实相当不错。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">32:39</span>你觉得有些模型还是偏慢吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">32:42</span>对，这就引出了一个怎么评测才公平的有趣问题：你是测公开 API 吗？又该如何同时衡量开源模型的成本与延迟？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">32:48</span>你可以自托管开源模型，这能带来巨大的性能杠杆；但同时也伴随着高昂的成本和运维开销，大多数小团队根本不会去自建。所以怎么把开源模型和一方 API 放在同一基准下公平对比，本身就是个难题。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">33:05</span>我不知道是不是跳得太快了，但解决延迟问题的一个典型方案不是“思考者-说话者（Thinker-Talker）”架构吗？我注意到榜单下面像 Qwen 27B 延迟只要 500 毫秒左右。所以如果你只需要立刻给用户一个反馈——比如先让小模型说一句“稍等一下，我帮您查一下”，同时后台大模型在深度思考——这就是 Thinker-Talker 吧？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">33:30</span>这里我要稍微反驳一下：Thinker-Talker 并不是什么成熟的标准解法，如何把 Thinker-Talker 做好其实至今仍是前沿研究课题。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">33:36</span>事实上，直到非常近期，如今开始做 Thinker-Talker 的那些大实验室此前还极力抵触这种思路。因为看待我们今天构建的 AI 系统，其实存在两种截然不同的视角，</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">33:46</span>而且两种都极具价值。第一种是机器学习（ML）研究者视角，也就是“苦涩的教训（The Bitter Lesson）”：我们要端到端训练一个大一统模型，让它包办一切。这种路线确实为我们带来了这批不可思议的新工具。第二种则是系统工程（Systems Engineering）视角：我把一堆各有所长的工具组合在一起，用代码封装起来，摸清各自的边界，配上一流的评测与</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">34:07</span>可观测性，打造出一套复合系统（Composite System）。而大实验室里的文化向来是 ML 研究者主导的文化——永远追求单一巨型模型包打天下。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s07">
+<div class="body-sec-head"><h3>超越级联与“思考者-说话者”：模块化系统架构</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">34:16</span>过去两年，我一直在跟大实验室里的朋友们进行友好辩论，我说在“人在回路”的实时系统里，真正能带我们到达终点的是系统工程路线。直到最近，他们的回应一直都是：“不，你们不懂我们在模型上的进步速度，我们的模型很快就能包办一切。”我就回他们：“当然，在理想世界里，如果有足够的数据、足够的训练算力，</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">34:40</span>再加上某种魔法硬件能让巨型模型跑出 500 毫秒的语音延迟，那太棒了，我双手赞成。但至少在未来两三年里，我要用我最擅长的方式把东西造出来。我写了 25 年大型系统软件，手里有一大把成熟技术，不如先用复合系统把问题解决掉。”所以对我来说，即便是 Thinker-Talker，第一，它也是直到最近才不再有争议；</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">35:05</span>第二，它只是通往真正“模型模块化”十步长征里的其中一步。我们真正想要的，是可以像乐高一样与其他模型自由组合进复杂系统的模型，而不仅仅是 Thinker-Talker——因为还有很多极具价值的事情是 Thinker-Talker 架构做不到的。我觉得真正让大多数人恍然大悟的时刻，是最近 Jev 发布的时候。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">35:32</span>此前我们一直在讲“把不同形态的模型组合起来、发挥各自长处就能造出顶级系统”的故事，但我始终没找到一个能让所有听众瞬间听懂的讲法。直到 Jev 发布，我们用 Demo 直观展示了“系统一（System 1）模型”在这种复合架构中发挥的独特作用，大家一下子就明白了：“哦，我懂了！我终于明白为什么需要多种不同形态的模型协同工作了。”</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">35:56</span>没错，系统一与系统二的划分已经非常清晰了，我真不敢相信之前居然没人这么干过！而且这也非常有道理，希望它能解锁更多原语——其实这也是我一直在向行业传递的观点：决策模型（Decision Models）只是众多可组合原语中的一种，未来还会有更多。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">36:18</span>我举双手赞同！就像我们常挂在嘴边那句老话——尽管 LLM 已经取得了惊人进展，但“今天是这些模型未来表现最差的一天”——这句话对于我们围绕模型设计的系统架构同样成立。我们正处于极早期阶段。像 Thinker-Talker 这样的模式非常有用，</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">36:44</span>但它绝不是唯一模式，它只是一块垫脚石，几年后我们就会把比它复杂得多的系统架构视作理所当然。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">36:52</span>既然你说它不是唯一模式，甚至不是解决首字响应延迟的唯一方式，那你认为最核心的做法是什么？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">37:00</span>核心原则只有一条：绝对不要阻塞（Block）语音主循环。你需要一个极速的语音主循环——不管它底层是端到端语音模型，还是“转写 + LLM + 语音合成”的管线。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">37:09</span>你现在还用“级联（Cascade）”这个词吗？我注意到你好像再也不提“级联”了。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">37:14</span>我觉得“级联”这个词太局限了。我一说“级联”，大家就会以为那条串行管线就是整个智能体的全部。但我真正想传达的是：你有一个高速语音主循环——我不在乎你用什么方式实现它——同时在旁路运行着一大堆绝不能阻塞主循环的其他任务。这才是真正的硬骨头：</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">37:31</span>系统里同时跑着 Jev、跑着带思考预算的更大 LLM、还粘合着一堆必须执行各自逻辑的企业遗留系统，此外我可能还跑着几个高度专用的小型分类器模型来做护栏（Guardrails）——哪怕 Jev 再好，有些企业级任务我依然想在本地私有化部署（On-prem）自己训练的小分类器。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">37:54</span>这么多模型同时运转，它们之间该如何共享上下文？无论是在流式（Streaming）推理还是离散推理调用中，每个模型怎么知道自己需要知道的信息？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">38:07</span>这正是我们在 Pipecat 生态里过去一年一直在攻克的有趣课题。我们刚刚宣布正在公开推进一项全新标准，叫作“实时上下文标准（Real-Time Context Standard，简称 RCS）”，旨在让不同形态的所有模型之间无缝共享上下文，从而在面向人类的实时系统中同时兼顾性能、可靠性、可观测性与自然度。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">38:31</span>简称 RCS？等等，那目前一共有多少套标准了？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">38:38</span>在 Pipecat 体系里，我们之前有负责客户端与服务端消息通信的 RTVI（Real-Time Voice and Video Inference），</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s08">
+<div class="body-sec-head"><h3>Pipecat 开放标准与生态版图</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">38:43</span>现在又推出了 RCS，此外还有一些底层网络相关的标准正在酝酿之中，尚未完全定型。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">38:50</span>能不能自顶向下梳理一下，帮听众在脑海里画出一张清晰的架构地图？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">38:56</span>没问题。第一层，Pipecat 本身是一套开源的 Python 代码库，是面向实时 AI 的编排库（Orchestration Library）。开发者用它来构建语音智能体、机器人、AI 副驾驶（Co-pilots）、视频数字人——凡是对延迟极其敏感的场景，都是 Pipecat 的用武之地。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">39:14</span>第二层是 Pipecat 生态系统，包含大约 200 个插件，几乎囊括了你在实时系统里可能用到的所有实验室模型、商业服务和开源权重模型。第三层则是整个生态齐心协力推动架构演进和开放标准的工作。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">39:30</span>在我眼里，Pipecat 是这三者的总和：一组 GitHub 开源仓库、海量插件以及所有模型和工具厂商的共同参与，再加上开放标准建设。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">39:42</span>打造一个行业“定义级框架”确实意义重大。我经常拿 Next.js 来类比——正是因为它成了事实上的核心框架，最终才帮 React 乃至整个前端 Web 开发沉淀出了大量行业标准。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">39:55</span>这里面其实存在一种微妙的张力。我从来不会说你只能用 Pipecat，生态的多样性非常重要。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">40:01</span>而且 Daily 自己也支持非 Pipecat 的方案吧？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">40:04</span>是的，我们在两端都保持开放：Pipecat 坚持供应商中立，而 Daily 也一贯尽可能兼容一切框架。当然，我们也有 Pipecat Cloud——关于开源项目如何商业化、高采用率的开源项目如何自我造血，咱俩都能聊上很久。但话说回来，成为事实标准的另一面价值在于：一旦有了像 Next.js 这样被广泛采用的框架，确实能强有力地推动行业标准向前迈进。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">40:35</span>太棒了。那咱们现在顺势聊聊 Deepgram 吧！首先再次恭喜！说实话挺让人意外的，我本来以为你们很享受保持独立发展呢。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">40:44</span>我们本来确实挺享受独立发展的。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s09">
+<div class="body-sec-head"><h3>Deepgram 收购 Daily 始末与战略协同</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">40:46</span>那究竟发生了什么？这笔收购是怎么促成的？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">40:50</span>十年前我们在同一个 YC 批次里，彼此认识非常久了。我和妮娜认识 Deepgram 的 CEO 斯科特（Scott）很多年，之前也在不少项目上有过合作。显而易见，Deepgram 是语音和实时 AI 领域举足轻重的玩家。其实 Daily 平时收到过很多收购意向，但今年早些时候斯科特主动来找我，</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">41:07</span>他说：“我们现在需要往技术栈的更多层级延伸，而你们显然也在向模型等方向拓展。我们两家目前没有任何直接竞争，但在未来想做的事情上有大量绝妙的重叠。我全力看好开源，我希望 Deepgram 的下一个时代建立在一个开源核心之上——而这个核心显然就是 Pipecat。我们怎么做才能最好地实现这件事？”</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">41:34</span>这显然是个引导性问题，他心里早就有答案了：我们这支规模小得多的团队加入 Deepgram，同时保持 Pipecat 完全开源和供应商中立；而借助 Deepgram 更庞大的组织和更充裕的资源，我们就能在双方共同珍视的商业化和开源两条战线上全面发力。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">41:53</span>对我个人而言，最核心的第一条底线就是：Pipecat 必须保持开源且供应商中立。第二点非常吸引我的是：这已经不是我第一次创业了，我以前亲手搭过市场拓展（GTM，Go-to-Market）团队，也爬过那条学习曲线——如果你在意商业化、营收和广泛落地，懂 GTM 非常有价值。但与其自己从头招聘并管理一大帮人，我实在太乐意直接接入一支已经成型的 150 人 GTM 团队了！</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">42:23</span>我见过那种已经规模化且运转如飞的 GTM 团队，他们简直能把任何好产品卖出去——就像一台润滑极佳的精密机器，把带着好产品的收购团队接进来，顺着渠道放量。而且更重要的是，你们两家都在这个赛道深耕了十年。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">42:40</span>我七八年前就用过 Deepgram，他们有自己深厚的护城河和非常出色的语音模型，而且是真的热爱这个领域。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">42:50</span>而且他们真正跑出了规模——Deepgram 历史上已经处理了大约 600 亿次语音转写推理请求。他们不仅具备庞大的企业级销售规模和一流的 GTM 团队，更难得的是，这支 GTM 团队是建立在工程师文化和研究文化之上的。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">43:07</span>这是一家“工程优先、专啃硬骨头”的公司。因为我们相识多年，彼此知根知底，没有什么未知风险，文化契合度极高。斯科特给我的愿景是：“让我们联手打造全球最大的语音公司，让 Pipecat 不仅成为当下的萌芽期事实标准，更成为未来一切面向人类的软件的底层基座。”这样的邀请实在太难拒绝了。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">43:35</span>你说“萌芽期”，但在 WebRTC 和实时 AI 交互领域，你们其实已经是公认的头号框架了。接下来还有什么事可做呢？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">43:46</span>我觉得我们才刚刚起步。眼下的语音智能体用例固然激动人心，我也乐在其中，但真正的大戏在于：我们要彻底重构所有软件的构建方式！未来一切面向人类的软件，都将需要我们今天讨论的这些新积木——非阻塞主循环、跨模型上下文共享等等。其实我们当初做 Pipecat 并不是只为了语音智能体，</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s10">
+<div class="body-sec-head"><h3>AI 原生软件的五大原语与未来五年图景</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">44:09</span>我们做 Pipecat 是因为想打造一套实时 AI 工具箱，去探索这类系统究竟该怎么运作。过去两年，我越来越清晰地感受到我们在做一件“预见拐角之后”的事情：五年后的软件会长成什么样？它在无数方面都将与今天的软件截然不同。那样的未来需要哪些基础积木？作为一名工程师，能投身其中实在太令人兴奋了。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">44:33</span>对我而言这几乎是一个完美的轮回：当年 Web 刚刚诞生时，我还是个初出茅庐的年轻程序员。我至今清晰记得 1996 年大家讨论“互联网的普及到底会在多大程度上改变软件”。对当时二十来岁的我来说，答案显而易见：它会改变一切——改变我们创造软件的方式、</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">44:58</span>分发软件的方式，以及我们用软件做什么。事实证明确实如此，互联网彻底改写了软件的一切。今天我们再次站在了这样的历史性时刻，甚至规模可能更大。这意味着全新的开发者基础积木——也许不是新的编程语言，因为我觉得传统编程语言甚至可能彻底消失——而是同等量级的根本问题。探索这些完全开放、尚未定型、必须亲手造出来才知道长什么样的新事物，实在太带感了。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">45:24</span>对于几年后的图景，你心里有一个清晰的愿景吗？会是万物皆语音吗？还有哪些技术难题亟待攻克？全模态模型几年后会成为主流吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">45:37</span>我确实认为我们会走向一个所有模型都支持多模态的世界；但与此同时，我也认为我们会走向一个使用越来越小型化模型的世界。这两种趋势之间的张力最终会如何化解，将会非常耐人寻味。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">45:52</span>在你的场景里这再明显不过了——如果你极度在意延迟，那毫无疑问，模型越小就越快。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">46:00</span>确实如此，延迟至关重要。我常说，我们在语音智能体领域提前踩坑总结出的一堆经验，其他领域的智能体开发者往往要晚很久才意识到。举个例子：当时我坐在 Anthropic 公开发布 Claude Code 的现场，上手试用了一下，结果触发了“正在压缩上下文（Compacting）”的提示，整个界面直接卡住不让我打字了。我当时就愣住了：等等，什么情况？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">46:25</span>我们在语音智能体里做异步、非阻塞上下文压缩都已经一年半了！这么一家了不起的公司，内部肯定天天都在重度使用它，怎么还会发布一个做阻塞式压缩的产品？类似这样的例子我能随口举出 20 个。正是因为语音对延迟极度敏感、又处于“人在回路”的复杂实时交互中，逼着我们提前学到了许多教训，其他赛道的人后来才陆续跟上。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">46:55</span>“子智能体（Sub-agents）”也是如此。我们早在两年前就在语音智能体里跑多个并行的推理循环了——“子智能体”其实就是对这件事的通俗叫法。而其他领域直到大约半年前才开始热议子智能体、派生和管理多个并行推理循环。所以，我总结了一份关于“未来软件五大要素（原语）”的清单，未必全对，但很有启发：第一是“语音无处不在（Voice Everywhere）”，因为语音是最自然、最符合人类直觉的输入方式，</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">47:29</span>所有软件都将被重构为语音输入优先。第二是“子智能体（Sub-agents）”，本质上是海量时刻在后台运行的并行推理循环——可以把推理调用想象成传统编程里的函数调用。一旦小模型足够便宜快速，我们以后甚至再也不用写正则表达式（Regex）了，直接用小模型搞定一切！</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">47:51</span>第三是“超长上下文（Very Long Context）”。这目前还是一个未解难题，但你想想任何消费级 AI 应用，如果没有近似无限的记忆，根本没法满足用户的期望。虽然模型在长上下文上越来越强，但受限于算力，这绝不只是模型单方面能解决的事，我们需要为开发者构建一整套超长上下文工具链。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">48:14</span>第四是与之紧密相关的“持续学习（Continual Learning）”。凭直觉就能想到，如果我们打造的工具无法在使用中持续自适应，就远远没有发挥出真正的潜力。第五则是“生成式界面（Generative UI）”。对于像你们俩这样深度折腾前沿技术的人来说，显而易见我们未来不会再去硬编码（Hard-code）前端界面了，</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">48:38</span>模型会按需实时生成界面。但这意味着什么？怎么去提示词引导它？怎么构建能理解“LLM 显示协议”的显示服务器？毕竟到了最后一步，你终究还是得在某块硬件屏幕上把像素渲染出来。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">48:56</span>没错，现在已经有人在用 WebMCP，或者 OpenAI 称之为交互模式（Interactive Mode）的方案，本质上就是在聊天框里动态渲染小程序。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">49:09</span>这些都是非常棒的垫脚石，能帮我们一步步走向最终站得住脚的标准方案。我们现在显然还没迎来“生成式 UI 领域的 Next.js”，但只要不断动手试错，我们一定会走到那一步。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">49:22</span>要不要顺便提一下你的 Gradient Bank？那现在还是你最棒的演示吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">49:28</span>Gradient Bank 确实是个很棒的演示，不过我好像前阵子不小心把它下线了，回头得重新部署上去——实在没时间把所有事都顾全。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">49:36</span>你之前直播展示过，听众可以去回看；我也会把你在 AI Engineer 大会上的演讲《新原语（The New Primitives）》链接贴出来，里面也有 Gradient Bank 的演示视频。我觉得你总结的这五大原语非常值得铭记，因为这五个前沿方向里的每一个，都足以支撑起一家甚至多家创业公司。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">49:59</span>每一个方向都会涌现出 100 家创业公司！然后市场会像往常一样经历大浪淘沙，很多人会倒在半路上，最终沉淀出核心架构。其中最有趣的一点在于：一方面模型本身需要在这些领域定向进化，另一方面我们需要在模型外围封装工具链；两者相辅相成，一旦跑顺了就会形成一个正向增强飞轮——</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">50:20</span>你先在工具层把某个能力做出来，一旦它能被量化和持续爬坡优化（Hill-climb），那部分能力就会被“吸纳”进底层模型中，形成极其良性的循环。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">50:30</span>哈哈，我们现在有机器人 Clanker 可以自动把演讲链接附进简介，不过它没法把你 20 分钟的演讲全塞进来，大家一定要亲自去看，我觉得所有语音方向的演讲目前都被严重低估了。对了，布鲁克·霍普金斯（Brooke Hopkins）一直在催咱们办一场专门的 AI Voice 大会，我就跟她说“我资源有限，已经在办 AI Engineer 大会了，这就是我的语音专场”。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s11">
+<div class="body-sec-head"><h3>语音可观测性、仿真评测与下一代操作系统</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">50:55</span>布鲁克创办的 Coval 就是专门做企业级语音智能体评测、仿真与测试的初创公司之一。我一直在想：如果这个赛道足够大，其他通用评测初创公司迟早也会杀进语音评测领域吧？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">51:08</span>我觉得 Pipecat 现在大概已经集成了九到十家各种形态的语音评测工具。这个市场目前还足够新，没人敢断定最终的工具形态会长什么样，但包括布鲁克在内的一批人都在做非常扎实的工作。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">51:26</span>而且布鲁克出身 Waymo，本身就是仿真（Simulation）专家，如今语音评测很大一部分都依赖仿真。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">51:32</span>是的，仿真极难做好。就像我前面说的，有一半时候我看完一个基于仿真的评测，心里都在嘀咕：咱们这测的到底是仿真器本身，还是语音智能体？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">51:48</span>太有共鸣了！就像我们以前搭建前沿代码评测环境时，大部分时间其实都在修我们自己评测环境的 Bug。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">51:56</span>百分之百一模一样！</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">51:59</span>而且我在可观测性和评测圈子里做顾问——比如我担任 Arize 的顾问——能明显看到需求的激增，语音评测已经是他们客户最关注、最想重点投入的三大方向之一（另外两个是传统 Agent/LLM 和持续学习）。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">52:15</span>这又回到了前面说的那个现象：企业级语音是仅次于编程智能体的第二大增长赛道，只是因为集中在企业端，外界没那么直观感受到。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">52:25</span>那我假设，如果你刚才说的五大原语全部成真——语音无处不在、子智能体、超长上下文等等——大家是不是都会用 Pipecat？还是说生态里依然缺某些关键拼图，需要别人来补齐？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">52:39</span>这背后是一整套技术栈。做像 Pipecat 这样的库时，我花了很多精力思考：在它下面应该是什么，在它上面又应该是什么？从某种意义上说，Pipecat 已经是指向“新一代操作系统（OS）”的一个雏形——虽然字面上还不完全是，它下面大概率还需要一层真正的操作系统。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">53:00</span>你指的不是比喻意义上的操作系统，而是字面意义上的——干掉 iOS 的那种？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">53:05</span>没错。在这个新时代里，iOS 在很多方面其实已经不是最合适的形态了——当然这绝不是贬低 iOS，iOS 非常伟大——但我们现在做的事情完全变了。就像本·汤普森（Ben Thompson）也讨论过的那样：如果未来你主要靠语音交互，不再关心一个个孤立的 App，而是关心让大模型去编排调度你的应用，那么 iOS 就不再是正确的抽象层。那什么是正确的呢？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">53:26</span>我们在 Pipecat 之上实验性构建的各种创意环境里，已经能隐约看到它的轮廓了：在这些环境里，我们其实并不太需要底层的传统操作系统，甚至传统 OS 在某些情况下反而碍手碍脚。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">53:39</span>但这不意味着未来不需要操作系统，也不意味着苹果（Apple）不会造出一套超棒的新 OS。所以核心问题之一是：操作系统层与编排/开发者积木层之间的分界线在哪里？另一个很好的类比是“Web 浏览器与 Next.js 之间的分界线”——这条边界其实有一定流动性，但也很难轻易挪动，毕竟 Chrome 动辄几千万行代码。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">54:01</span>另一个问题是开发者会在这些基建之上造出什么？正如我们在 Pipecat 里摸索出的好功能最终会被底层模型吸纳（这是好事），开发者在应用层探索出的好模式也会不断下沉到工具层。技术进步就是这样发生的：不断实验，真正有价值的东西逐层下沉到技术栈底部。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">54:22</span>而到了最最底层，套用那句经典科幻名言——最底下永远还是 Unix，我们这辈子都摆脱不了 Unix！</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">54:31</span>哈哈，确实很受启发。我也一直在想，迟早会有人造出“下一代 iPhone”——也许是基于 Android 的分支，也许另起炉灶。安德烈·卡帕西（Andrej Karpathy）也提过“LLM OS”的概念。总得有人去尝试，显然 Rabbit 和 Humane 没能做成。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">54:55</span>不过 OpenAI 已经公开透露正在做一款面向语音的新硬件项目。平心而论，他们并不是把这当成玩具在做，他们的思考维度其实和我们今天聊的宏观方向是一致的。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">55:09</span>听说是个类似冰球（Puck）的小设备，往桌上一放，随时感知上下文。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">55:14</span>进化总得一步步来。iPhone 并不是人类第一款移动计算设备，甚至不是苹果自己的第一款手持设备——行业先经历了 Apple Newton、ARM 架构演进和 Pocket PC 的漫长铺垫，才最终等来了 iPhone。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">55:28</span>你以前用过 Handspring Treo 吗？那可是我的第一部智能手机！</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">55:33</span>用过，还有更早的 Palm——如果我没记错，Handspring 团队正是从 Palm 出来的。Palm OS 和 Handspring 当年做得多棒啊，但它们最终没能成为留在历史舞台中央的产品。所以你完全可能造出极其伟大的东西，却无法控制它是不是最终胜出的那个形态。我和咱们共同的朋友拉吉夫（Rajiv）常聊这件事：</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">55:53</span>你的目标就是全力造出好东西，成不成大气候顺其自然，历史终会给出答案。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">56:02</span>而且站在 OpenAI 的角度，他们背负着服务十亿用户的重担，必须造出大众消费级设备。就像你说的语音爆发一样，很多前沿玩法——比如系统一决策模型——现在完全可以自己动手做出极酷的原型，但巨头没法直接把这种半成品推给十亿普通消费者，这里面存在巨大的断层。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">56:38</span>想造一款新手机并赢得市场牵引力极难，需要无数生态要素严丝合缝，而大公司手握巨大的存量杠杆；但反过来说，想一次性“单发命中（One-shot）”下一代大众消费设备也几乎不可能。这种张力恰恰是初创公司的机会所在——一旦你必须同时服务十亿用户，你就失去了很多探索的自由度。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">57:01</span>一点没错。说到大实验室——今天正好是 Anthropic 的 IPO 日，先祝贺 Anthropic 的员工们！你刚才提到一个很有意思的观点：大实验室目前并没有刻意训练适合语音的模型。你还提到 GPT-4.1 至今仍是语音生产环境中使用最广泛的模型，可它明年二月就要退役（End-of-life）了吧？如果能开源就好了……可惜里面藏着太多核心机密。</p>
+</div></div>
+</section>
+<section class="body-sec" id="sec-s12">
+<div class="body-sec-head"><h3>模型训练缺口、统一内存调度、三条研究路线与 Pipecat 基金会</h3><a class="back-sum" href="#summaries">↑ 返回总结</a></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">57:24</span>他们肯定不会开源 GPT-4.1 的，那离他们内部旗舰模型的做法太近了。而且 GPT-OSS 并不是按旗舰模型的方式训练的。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">57:36</span>是的，他们自己也说过 GPT-OSS 就是个很标准的常规架构，和开源社区常见的架构差不多，虽然在当时很强，但我们肯定拿不到 GPT-4.1 的开源版。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">57:47</span>不过英伟达的 Nemotron 项目做得非常出色，进步神速。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">57:53</span>那除了延迟之外，你觉得实验室还应该优先攻克哪些方向？比如 Thinking Machines 的交互模型让我很有启发——他们不再把“打断”当成一种麻烦，而是当作人类交流的常态，让模型学会等待并自主判断是否回应。除此之外还有什么？刚才你也提到了超长多轮上下文，难道实验室没在这方面训练吗？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">58:23</span>还远远不够。目前没有任何一家大实验室拥有足够多的长多轮对话训练数据——虽然情况正在改善，但还不够。这里面有个特别耐人寻味的动态：我经常和大实验室的团队交流，从他们身上学到很多，但也会不断向他们提需求。每次新模型发布，我都会说：“很棒，进步很大，但在长多轮对话的工具调用准确率上，还是没达到我们的要求。”他们每次都会回我：“不不不，是你用法不对，我们已经修好了！”结果模型一上线，行业里所有人一测都说：“长多轮函数调用准确率还是不行。”</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">59:00</span>我琢磨了很久才想明白为什么会这样——因为我自己其实也会掉进同样的坑里。首先，训练大模型是极其庞大的工程，为了能管得住、推得动，团队会形成固定的研发流水线，很难在爬坡优化（Hill-climbing）中途大改方向，存在很强的组织惯性。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">59:17</span>其次，如果你每天把所有时间都花在训练模型上，你一天里根本没有多余的时间去亲自长时间使用这个模型！你只能依赖别人的反馈和评测榜单来判断效果，这中间就存在巨大的优先级错位和信息损耗。我自己现在也花很多时间训模型，</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">59:38</span>所以我经常得提醒自己：埋头苦干 48 小时调参，评测分数涨得很漂亮，兴奋得不得了——等等，我亲自跟这个模型实打实聊过天吗？如果没有亲身交互测试，我根本不知道评测集上的提升在真实场景里管不管用。公司规模越大，这种平衡就越难拿捏。总之，行业对长多轮对话的投入一直不够，虽然正在变好，但变化非常缓慢。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">1:00:21</span>我想再追问一下：你说是“投入不够”，难道他们不在乎吗？还是说语音场景本身的数据分布太特殊了？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">1:00:38</span>一方面，语音交互积累的对话轮次比打字多得多，而且输入要脏乱得多——语音转写和音频域远比敲键盘杂乱。换个角度看，现有模型能在缺乏专门训练数据的情况下，硬生生泛化出如今这么好的长多轮语音表现，本身就已经是个奇迹，恰恰证明了迁移学习（Transfer Learning）有多强大！</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">1:01:07</span>但另一方面，头部实验室真正倾注心血的，是以代码为核心的长程智能体任务（Long-horizon Agentic Tasks）。我完全理解他们为什么这么做，因为编程智能体的崛起是一场翻天覆地的技术巨变——谁能造出最强的编程智能体，谁就掌握了撬动其他一切领域的超级杠杆。实验室内部也是这么明说的。如果你去问各大实验室，</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">1:01:33</span>或者问问 Fireworks、Together、Baseten、Modal 这些推理平台的朋友，所有人都会告诉你：“我们根本无暇顾及编程智能体之外的任何事，编程智能体就是一切。”</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">1:01:47</span>相比之下，交互模型、世界模型、语音等等全都是“舍入误差（Rounding Error）”，只能分到一点点精力。未来格局肯定会变，但这就是当下的现实。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">1:02:01</span>不过两者之间似乎也有交集。比如你五大原语里提到的“子智能体”，现在编程模型也通过强化学习（RL）疯狂训练派生和管理子智能体的能力。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">1:02:12</span>没错，但前提是给它配上了极其庞大的“思考预算（Thinking Budgets）”。过去三个月的版本迭代里，Claude 管理子智能体的能力提升得令人惊叹，但那是靠烧掉海量思考 Token 换来的。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">1:02:29</span>这对我们的整体架构当然有帮助，但还是没法直接套用到高速语音主循环里。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">1:02:38</span>看来语音和文本本质上是两类完全不同的产品形态。文本聊天里，大家发完需求后完全能忍受等上 10 分钟；但在实时语音里，别说几分钟，哪怕几秒钟都忍不了。而且我觉得现在很多语音系统的解法其实有点开倒车——你每说一句话，它都要回一句“好的，我明白您的意思，让我去查一下”，满嘴都是明显的填充词（Filler）。第一次听可能觉得“哇响应真快”，听多了简直让人抓狂。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">1:03:17</span>最讽刺的是，那些千篇一律的填充词居然还是大模型费劲生成的——明明一行代码就能搞定的事！如果大模型干得还不如一行写死的代码，那正是缺乏足够训练数据的铁证。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">1:03:35</span>对了，我之前给你发过一个视频，是我正在折腾的一套“交互式投影桌编程环境”。它目前还是个挺糟糕的 Demo，因为太慢了——整个语音主循环跑在本地一台英伟达 DGX Spark 上，统一内存（Unified Memory）系统里的 GPU 争抢非常严重，</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">1:03:50</span>所以跑起来确实慢。我现在做的一项核心工作，就是深度优化推理栈，在这个统一内存系统上极其精细地调度每一次推理，让它尽可能快。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">1:04:01</span>另外一半瓶颈在于，它是个语音驱动的交互编程环境：我一边跟它说话、一边看桌面上的视觉反馈，但真正写代码还是靠后台的 Codex 或 Claude，动辄需要 10 秒、20 秒、60 秒甚至 10 分钟。不过我亲手搭建并使用这套系统的目的，是为了提前思考：如果这一切都能快上 100 倍，</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">1:04:24</span>将会释放出怎样的新可能？你得先把积木搭出来，再去把它们加速。当你为自己量身打造出这种语音驱动 + 子智能体的交互环境、把所有技能和组件都调顺手后，最让人期待的就是：</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">1:04:45</span>两年后，当我们可以无缝换上更快的模型、家里摆上更多 GPU 时，究竟会发生什么？</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">1:04:54</span>等等，展开讲讲你刚才提到的推理调度（Scheduling）吧——你是怎么在语音模型和大语言模型之间分配资源的？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">1:05:03</span>我觉得未来会极大推动本地模型普及的，是统一内存架构（Unified Memory Architecture）机器和配套软件的成熟。像 Mac 就是统一内存，GPU 能力很强，但内存带宽不算顶尖；英伟达推出的 DGX Spark（以及惠普等厂商的授权版本）也是如此，核心瓶颈都在于内存带宽。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">1:05:27</span>面对带宽瓶颈怎么办？如果你清楚哪些 Token 是“此刻立刻就要的”，哪些 Token 是“过几秒才用得上的”，你就可以精细调度数据在内存总线上的搬运以及 GPU 算力单元的使用，而不是傻傻地直接向 vLLM 发个普通推理请求。这本质上是一个调度问题，而我最痴迷调度问题了！</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">1:05:53</span>在这个 Demo 里，我一直在摸索一种近乎完美的调度策略，平衡四类负载：语音转写、语音主循环内的 LLM 推理、主循环外的异步 LLM 推理，以及语音合成。我们甚至在这个 Demo 里把语音合成卸载到了 CPU 上运行，专门把宝贵的内存带宽省给 GPU。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">1:06:13</span>用的是 Gradium 的 Phon 模型，一款极其出色的纯 CPU 语音合成模型。另一个关键洞察是：哪怕在语音主循环里，我也并不是每时每刻都急着要所有 Token。我最需要的是以绝对极限的速度完成首句输出所需的预填充（Prefill）和首句生成，因为首字语音响应时间必须快如闪电；而一旦第一句话开始播放，后续文本 Token 其实可以按极慢的速率慢慢吐出来，毕竟人类说话的语速慢得多！</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">1:06:41</span>所以，如何给所有输入和输出 Token 打上优先级标签，让调度器知道该优先算哪些？这就是最好玩的底层优化工作。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">1:06:57</span>这听起来甚至需要改造分词器（Tokenizer）或者底层引擎？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">1:07:02</span>本质上需要改写 vLLM，让它能够接收附带元数据（Metadata）的流式输入，解包这些元数据并直接用于调度决策。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">1:07:12</span>没错，语音承载的信息维度本来就远不止纯文本——还有停顿、语气、音调等等。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">1:07:22</span>哪怕在生产级语音智能体里也是如此，这又回到了实时上下文标准（RCS）。比如突然有一辆救护车呼啸而过，系统需要同时知道两件事：第一，用户刚才没听清我说的话；第二，我此刻收到的语音转写置信度极低。我最理想的处理方式是先安静等几秒，等救护车开过去之后再说：“抱歉刚才没听清，您能再说一遍吗？刚才那辆救护车声真大啊！”做生产系统时，每天都在琢磨怎么解决这类妙趣横生的现实难题。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">1:07:53</span>说到音频，虽然稍微偏离语音一点，但我一直很关注音乐、背景音效和唱歌——我还是 Karaoke Bench 的唯一维护者呢。可惜目前好像只有一款模型会唱歌，我觉得这会是语音之后的下一个前沿。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">1:08:16</span>它们往往为了版权安全被刻意压制了唱歌能力——毕竟肯定都在泰勒·斯威夫特（Taylor Swift）和迪士尼（Disney）全集上训练过。说件趣事，我不能透露具体是哪家实验室，但某家头部实验室的抢先体验（Early Access）端到端语音模型，既极度懂音乐，唱歌也非常好听；</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">1:08:35</span>可每次等到正式版（General Access）发布时，这些能力全都被削弱（Nerfed）掉了。我觉得实在太可惜了！</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">1:08:47</span>那最后就只能指望开源社区用合规数据自己去训了。不过帮实验室说句公道话，哪怕把泰勒·斯威夫特的歌全过滤掉，只要有足够的无版权或正版授权歌曲数据，模型依然足够聪明去理解什么是泰勒·斯威夫特的歌。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">1:09:08</span>那必须的，真正的 AGI 肯定得是个“霉粉（Swiftie）”嘛！不然怎么能懂流行文化呢？哈哈。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">1:09:20</span>我想把话题拉到另一个极端：刚才聊了系统延迟和自定义调度器，那在自定义模型层面，现在的格局是怎样的？Deepgram 自己也造模型，市面上既有对话模型，又有传统的文本转语音（TTS）模型。未来这些模型会合二为一，还是继续保持分立？开发者该如何选型？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">1:09:40</span>在多轮对话与语音领域，目前有三条令人兴奋的研究路线。第一条是端到端语音到语音（Speech-to-Speech）模型：如果把任务拆成“音频理解、思考、音频输出”三步，这条路线试图训练一个端到端模型把三件事全包了。这显然硕果累累，未来我们在模块化系统里也一定会大量使用语音到语音模型。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">1:10:14</span>这听起来是最符合“苦涩的教训”的路线。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">1:10:18</span>没错，是最“苦涩的教训”的路线。第二条路线，则是全力押注当下中尺寸开源权重 LLM 的突飞猛进——比如 300 亿参数的稠密模型，或者 1100 亿参数的混合专家（MoE）模型。如今我们已经相当清楚如何对这类模型做后训练和微调：帮它们“去思考化（Unthinking）”或将思考预算压到最低，同时在 50 轮对话形态下把特定工具调用准确率拉到最高。Deepgram 研究团队就在干这件事；我们 Pipecat 此前也开源了几款名为 `PhoneLLM` 的权重模型，就是基于 Nemotron 3 后训练的，专门填补“极速多轮、高准确率”的空白。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">1:11:03</span>至少在未来两年的生产级应用里，转向开源权重模型将会是我们的主旋律。而第三条是一匹“黑马”路线：能不能换一种方式切分问题——做成“音频输入、文本输出（Audio-in, Text-out）”？几周前 ServiceNow 开源了一款很有意思的模型叫 Apriel，我记得大概是基于 Gemma 后训练的（具体别太较真），专门面向长多轮对话的音频输入与文本输出。我还没来得及深度实测是否能直接上生产，但背后的团队和这个方向都非常棒。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">1:11:42</span>这条路之所以妙，是因为它精准拿捏了“苦涩的教训”的折中点：你究竟在哪一步最需要端到端深度学习？是“音频理解”！如果你不必在“音频输出”上死磕爬坡，就能把训练算力花在刀刃上、效率高出无数倍——因为音频输出实在太难训了。你看现实中的例子就知道：像 GPT Live 至今有时还会莫名其妙从英语突然切到日语（哪怕你根本没跟它说日语），或者切到西班牙语，因为音频的潜在空间（Latent Space）实在太复杂了。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">1:12:22</span>哈哈，GPT 是个隐藏的日漫迷（Weeb）！ServiceNow 这次干得确实漂亮，我在 Hugging Face 上搜到了他们的开源项目，看来他们既是自用也大方回馈社区。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">1:12:37</span>是的，ServiceNow 还开源了一套非常值得一试的评测项目，而且他们是 Pipecat 的重度用户，我们和那个团队非常熟。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">1:12:54</span>太精彩了，今天真是一场干货满满的深度巡礼！再次恭喜你们的一切成就，这对 Pipecat 社区来说也是一颗定心丸——看到项目不仅继续推进，Deepgram 也如此坚定地投入开源。对了，听说你们还要成立 Pipecat 基金会（Pipecat Foundation），要不要跟大家介绍一下？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">1:13:12</span>这是我一直想做但此前一直抽不出时间落地的大事。趁着这次并购过渡的契机，我们将其列为最高优先级：我们正在成立一个独立的 Pipecat 基金会，并设立涵盖全生态成员的技术指导委员会（Technical Steering Committee）——包括 Deepgram 的直接竞争对手，就像过去我们在 Pipecat 桌边始终欢迎 Daily 的竞争对手一样。基金会将负责三件事：第一，确保向 Pipecat 核心库合入代码（PR Merge）的机制完全公平、透明；</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">1:13:32</span>第二，有序管理生态的高速扩张，因为现在每天涌入的 PR 实在太多了；第三，作为一个中立的平台来承载各项开放标准的讨论，让标准由基金会而非任何单一公司来主导。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">1:13:52</span>太赞了，非常期待看到你们在 Deepgram 做出更惊艳的成果！</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">1:14:00</span>谢谢你们！我是这档播客和 AI Engineer 社区的忠实粉丝，你们为整个开发者社区做的贡献太了不起了。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">1:14:10</span>也感谢你一直是社区的重要一员，等你在 Deepgram 安顿下来，我们一定再请你回来续聊！最后，如果你有什么想向听众呼吁的——比如大家怎么参与贡献，或者正在招什么岗位？</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">1:14:23</span>我们非常欢迎大家来给 Pipecat 贡献代码，目前社区已经有超过 400 位贡献者了。如果你有 PR 或想法，随时在社交平台或 Discord 上直接联系我——Discord 是我们组织 Pipecat 社区的主要阵地，我在 X（Twitter）和 LinkedIn 上也都很活跃。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">1:14:39</span>另外我特别想呼吁一件事：训练小型音频模型的门槛其实非常亲民！只要有一张消费级 GPU，或者在云端租一张 RTX 6000，再配合 Claude 或 Codex，你完全可以正儿八经地开展音频模型研究——这比训练大型文本模型门槛低得多。所以我一直鼓励大家去学着训练音频模型，既好玩，价值又极高。</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">1:15:07</span>有没有什么具体方向或空白，推荐大家去上手练练？我觉得很多人确实没意识到音频模型其实非常小巧，也就几十亿参数，甚至更小。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">1:15:20</span>没错，甚至小得多！只要你亲自上手做实时语音系统，手里自然会攒下一长串“好想有个专用小分类器来搞定”的任务清单。用最直观的话说：凡是你在 Jev 里能做的那些任务，试着自己去训练一个专用的小型音频模型来做！</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">1:15:35</span>其实拿一个开源模型，在外面挂接一个视觉编码器或音频编码器做多模态，或者再接个解码器（比如训一个会唱歌的模型），这里面藏着巨大的超额收益（Alpha）——用很少的数据就能迁移得非常好，是成本最低、回报最高的研究方向。</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">1:15:58</span>而且放在今天，Claude 还能手把手教你怎么做——这简直是难以置信的赋能，太棒了！</p>
+</div></div>
+<div class="turn spk-0 host" data-spk="swyx"><div class="label"><span class="badge" title="swyx（Latent Space 主持）">swyx</span></div><div class="content">
+<p><span class="t">1:16:06</span>完美！非常感谢奎因德拉，再次恭喜！</p>
+</div></div>
+<div class="turn spk-1 guest" data-spk="kwindla"><div class="label"><span class="badge" title="奎因德拉·克雷默（Kwindla Kramer）">奎因德拉</span></div><div class="content">
+<p><span class="t">1:16:11</span>谢谢你们！</p>
+</div></div>
+</section>
+</main><footer class="note">字幕整理稿 · 仅供阅读参考</footer>
+</div>
+<button id="top" type="button" title="回到顶部">↑</button>
+<script id="data" type="application/json">{"showSlug":"latent-space","channel":"Latent Space","title":"App 之后是什么？AI 原生软件的五大原语、语音智能体低延迟工程与 Pipecat 开源生态｜Deepgram 奎因德拉·克雷默","url":"https://www.youtube.com/watch?v=Qsw8ZwEOick","videoId":"Qsw8ZwEOick","published_at":"2026-12-29","duration":4577,"caption_source":"YouTube 英文字幕提取（yt-dlp en-orig，共 2287 条时间轴），中文为全文通顺改写","guests":["奎因德拉·霍尔特曼·克雷默（Kwindla Hultman Kramer，Daily 联合创始人、Pipecat 创建者、Deepgram 开源负责人）"],"speakers":[{"id":"swyx","name":"swyx（Latent Space 主持）","short":"swyx","role":"host"},{"id":"kwindla","name":"奎因德拉·克雷默（Kwindla Kramer）","short":"奎因德拉","role":"guest"}],"intro":{"summary":"Daily 联合创始人、Pipecat 创建者、新任 Deepgram 开源负责人奎因德拉·克雷默（Kwindla Kramer）做客 Latent Space，深度剖析实时多模态交互的回归、企业级语音智能体的三大工程挑战、为什么推理模型反而拖慢了生产级语音系统、Deepgram 收购 Daily 背后的开源生态布局，以及将重构未来软件的“AI 原生软件五大原语”。","points":["实时多模态交互回归：在 Gemini Live Duplex 1、Thinking Machines 交互模型与 OpenAI GPT Live 1.2（Skydive）密集发布的背景下，AI 正从“长时间异步推理”向“低延迟、人在回路的 System 1 实时交互”回摆。","生产级语音 AI 的三大核心难题：极低延迟（首字响应 P95 需控制在 1500ms 以内）、长多轮对话下的指令遵循与工具调用准确率，以及跨越“恐怖谷”的自然交互体验（如打断处理与情绪反馈）。","为什么 GPT-4.1 仍是语音生产主力：前沿大模型实验室全面押注编程智能体与长程推理，推理模型吐出大量思考 Token 导致延迟飙升；而端到端语音到语音（Speech-to-Speech）模型在可控性、工具调用与可观测性上仍不及模块化组合系统。","非阻塞语音主循环与开放标准：不应把架构局限于简单的“级联（Cascade）”或“思考者-说话者（Thinker-Talker）”，未来属于非阻塞实时主循环与多形态模型并行协作；Pipecat 正推动客户端通信协议 RTVI 与跨模型上下文共享标准 RCS。","Deepgram 收购 Daily 与 Pipecat 基金会：同为 YC W16 校友的两家公司合并，Deepgram 承诺保持 Pipecat 开源与供应商中立，并将成立独立的 Pipecat 基金会，把行业竞争对手也纳入技术指导委员会。","AI 原生软件的五大原语：语音无处不在（Voice Everywhere）、无处不在的子智能体并行推理循环（Sub-agents）、超长上下文/无限记忆（Very Long Context）、持续学习（Continual Learning）以及生成式界面（Generative UI）。"],"verdict":"强烈推荐。这是一场信息密度极高、兼具一线系统工程深度与长期计算范式视野的对话，尤其对正在构建语音智能体、实时多模态应用、AI 基础设施与开源生态的工程师和创业者极具参考价值。","audience":"AI 应用与语音智能体工程师、实时音视频/WebRTC 开发者、AI 基础设施与推理优化从业者、关注下一代操作系统与人机交互范式的产品经理与技术创始人。"},"sections":[{"id":"s01","title":"AI 行业全景与实时多模态的回归","start_sec":0,"summary":"主持人 swyx 回顾了近期实时 AI 领域的密集发布：短短三天内，Google Gemini Live Duplex 1、Thinking Machines 的交互模型以及 OpenAI GPT Live 1.2（即实时语音操控电脑的 Skydive API 版）相继上线。他指出，行业在过去很长一段时间里偏向长程推理与多日运行的异步智能体，如今终于开始向“System 1”式的实时多模态交互回摆。随后他引出本期嘉宾奎因德拉·克雷默（Kwindla Kramer）——Daily 联合创始人、开源框架 Pipecat 的缔造者，而 Daily 刚刚被同届 YC 校友公司 Deepgram 收购。swyx 强调，语音的带宽远高于打字，真正的通用人工智能（AGI）绝不只是纯文本或纯代码，而必然是实时多模态的。"},{"id":"s02","title":"Daily 的创业历程与 WebRTC 全球基础设施","start_sec":447,"summary":"奎因德拉回顾了自己从 MIT 媒体实验室（MIT Media Lab）时期迷上超大规模、超低延迟全球网络系统的经历，以及 2016 年冬季班（YC W16）与联合创始人妮娜（Nina）创办 Daily 的故事。当时他们押注 WebRTC 新标准，但入局太早，种子轮见了 15 位风投有 12 位直言“我永远不会打视频电话”。直到新冠疫情爆发，实时音视频需求才呈垂直飙升，Daily 凭借早期打磨的全球 WebRTC 与电信网络，赢得了 Epic（远程医疗）、Adobe（播客）、Indeed（视频面试）以及 Mercor 等数据标注巨头的信赖。同时，奎因德拉也谈到 IETF 与 W3C 标准的演进，指出当通信从“人与人”转向“人与大语言模型”时，社区已经需要新一代标准组件。"},{"id":"s03","title":"语音 AI 的拐点：从 GPT-4 到企业客服爆发","start_sec":738,"summary":"奎因德拉分享了 GPT-4 发布时带来的“顿悟时刻”：不同于容易产生幻觉、对话很快崩坏的 GPT-3.5，GPT-4 首次实现了连贯的长对话，让他们意识到为“人与人”搭建的实时网络可以直接用于“人与大模型”对话。如今，硅谷风投普遍认为企业级语音智能体已成为仅次于编程智能体（Coding Agents）的第二大高速增长变现场景，客服及其周边企业应用全面爆发，AWS、NVIDIA、ServiceNow、Cisco、Salesforce 等巨头均已将 Pipecat 纳入标准工具链，每届 YC 也有约三分之一的公司带有语音 AI 组件。消费端方面，奎因德拉高度评价 Meta 的个人助手产品 Muse，认为其打磨度堪比消费级产品的“GPT-4 时刻”。"},{"id":"s04","title":"语音低延迟工程与三大核心挑战","start_sec":1043,"summary":"奎因德拉预言，应用很快会从“打字为主、语音为辅”翻转为“语音为主、打字为辅”；针对 swyx 担心语音触发技能（Skills）错误率高或需要按住说话（Push-to-Talk）的顾虑，他直言这些在工程上其实早已是“已解决的问题”，只是尚未在全行业普及。随后他系统拆解了构建语音智能体最核心的三大要素：第一是极低延迟，这是非实时应用开发者最容易忽视的陡峭学习曲线；第二是长多轮对话下的准确率与可靠性；第三是“自然度”与跨越恐怖谷，包括打断处理、让用户感知智能体正在正确执行工具调用的情绪反馈等。此外，他也回顾了 Daily 如何凭借实时音视频录制与流式媒体管线积累，自然过渡到搭建语音大模型管线。"},{"id":"s05","title":"Pipecat 的诞生与实时 AI 编排生态","start_sec":1312,"summary":"面对 GPT-4 同时具备自然对话与结构化数据处理的新能力，Daily 团队决定把内部探索的工具全部开源，并在 2024 年将其命名为 Pipecat（意为“把数据管线串联起来并输出”）。奎因德拉把 Pipecat 定义为“面向实时 AI 的处理图（Processing Graph）”，负责串联语音、视频等多模态输入输出、封装程序化工具并让多个模型共享上下文。他笑谈开源项目也需要好名字和吉祥物（T 恤周边）来做好开发者营销。更重要的是，Pipecat 在前 6 到 9 个月就解决了打断处理、上下文管理、轮次检测（Turn Detection）和低延迟流式传输等底层难题，凭借极致模块化与供应商中立，在 9 个月前企业语音需求爆发时顺势成为事实标准。他也感慨：做开发者工具意味着“教育生态是一项永无止境的工作”。"},{"id":"s06","title":"模型选型困境、端到端语音与评测难题","start_sec":1531,"summary":"谈及模型演进，奎因德拉直言推理模型（Reasoning Models）对语音领域产生了“负面影响”：因为推理模型需要吐出大量思考 Token 才能给出好答案，延迟极高；即便关闭推理，其 API 延迟也往往不及 GPT-4.1。正因如此，GPT-4.1 作为最后一个非推理 SOTA 模型，至今仍是生产级语音智能体的主力，而团队也被迫转向对 Nemotron 3、Gemma 等开源权重模型做后训练。关于端到端语音到语音（Speech-to-Speech / Omni）模型，他指出目前生产环境中极少采用，因为其在指令遵循、工具调用、延迟、成本、可观测性与灵活性上均逊于工程化多模型管线。在评测方面，他抛出犀利观点：“面向所有模态的公开通用基准测试弊大于利”，真正有效的是针对具体业务栈定制的点状评测（Point Evals）与前线部署工程师（Forward Deployed Engineer）式的可观测性建设；他也展示了自己在 AIEWF-eval 中的实测，指出 P95 首字延迟低于 1500 毫秒仍是绝大多数顶尖模型跨不过的门槛。"},{"id":"s07","title":"超越级联与“思考者-说话者”：模块化系统架构","start_sec":2050,"summary":"奎因德拉对比了 AI 领域的两种文化：大实验室信奉“苦涩的教训（The Bitter Lesson）”，试图用单一巨型端到端模型解决一切；而拥有 25 年大型系统开发经验的他坚信“系统工程”路线，通过代码将不同特长的模型组合成复合系统。他认为“思考者-说话者（Thinker-Talker）”只是迈向真正模块化十步中的一步，近期 System 1 决策模型 Jev 的发布终于让行业直观理解了“不同形态的模型协同工作”的威力。他也不再喜欢用“级联（Cascade）”一词，因为真正的核心架构是“永不阻塞的快速语音主循环”——无论主循环本身是端到端还是管线，所有带思考预算的大模型、遗留企业系统、本地小型护栏分类器都在旁路异步并行运行。为了解决多模型间的上下文共享，Pipecat 社区正式发布了开放标准——实时上下文标准（Real-Time Context Standard，RCS）。"},{"id":"s08","title":"Pipecat 开放标准与生态版图","start_sec":2312,"summary":"为了让开发者建立清晰的全局认知，奎因德拉自顶向下梳理了 Pipecat 的三层架构：第一层是开源 Python 实时 AI 编排库本身，广泛用于语音智能体、机器人、副驾驶与视频数字人；第二层是涵盖约 200 个插件的庞大生态，接入了几乎所有主流实验室、开源权重模型与工具；第三层则是社区共同推进的开放标准，包括客户端与服务端通信协议 RTVI 和全新的跨模型上下文共享标准 RCS。swyx 将其类比为前端生态中的 Next.js——作为事实标准框架反向推动行业标准演进。奎因德拉也强调了开放生态中的张力：Daily 同样支持非 Pipecat 方案，而 Pipecat 始终坚持供应商中立。"},{"id":"s09","title":"Deepgram 收购 Daily 始末与战略协同","start_sec":2436,"summary":"奎因德拉首次详述了 Daily 被 Deepgram 收购的台前幕后。两家公司同属十年前的 YC W16 批次，他与妮娜和 Deepgram CEO 斯科特（Scott）相识已久。今年早些时候，斯科特主动找到他，表示 Deepgram 正在向上游拓展技术栈，而 Daily 也在向模型层延伸，双方没有直接竞争却高度互补；更重要的是，斯科特希望 Deepgram 的下一个时代建立在“以 Pipecat 为核心的开源底座”之上。促成这笔交易的两大关键：一是 Deepgram 坚定承诺保持 Pipecat 的开源与供应商中立；二是 Deepgram 拥有 150 人规模、历经 600 亿次转写推理请求检验的成熟企业级商业化与 GTM 团队，且骨子里仍是工程师与研究优先的文化。面对“联手打造全球最大语音公司，让 Pipecat 成为未来一切面向人类软件的底座”的愿景，他无法拒绝。"},{"id":"s10","title":"AI 原生软件的五大原语与未来五年图景","start_sec":2629,"summary":"奎因德拉将当下比作 1996 年互联网刚刚兴起时的历史性拐点——软件的构建、分发与使用方式将被彻底重构，甚至传统编程语言都可能消亡。他提到，语音领域的严苛延迟约束迫使团队提前踩坑：例如 Anthropic 发布 Claude Code 时上下文压缩（Compaction）会阻塞输入，而语音智能体早在一年半前就实现了异步非阻塞压缩；并行子智能体推理循环也是如此。基于这些洞察，他系统提出了“AI 原生软件的五大原语”：1）语音无处不在（Voice Everywhere），所有软件都将重构为语音输入优先；2）子智能体（Sub-agents），即海量并行推理循环，未来推理调用会像函数调用一样廉价普及，甚至取代正则表达式；3）超长上下文（Very Long Context），为消费级应用提供近似无限的记忆与开发者工具；4）持续学习（Continual Learning），让工具随使用不断自适应；5）生成式界面（Generative UI），模型动态生成界面，呼唤类似 LLM 显示协议与“生成式 UI 领域的 Next.js”。"},{"id":"s11","title":"语音可观测性、仿真评测与下一代操作系统","start_sec":3041,"summary":"围绕语音智能体的评测与可观测性，两人讨论了前 Waymo 工程师布鲁克·霍普金斯（Brooke Hopkins）创办的 Coval 以及 Arize 等公司的快速增长。奎因德拉指出，Pipecat 已集成 9 到 10 家语音评测工具，但基于仿真的评测极难做好，一不小心就变成“在测仿真器本身而非测智能体”。话题随后延伸到更底层的计算平台：奎因德拉认为，在以大模型编排应用的新时代，iOS 已不再是最合适的形态，Pipecat 在某种意义上正是迈向新操作系统的雏形——未来开发者在应用层探索出的好模式会不断下沉到工具层乃至操作系统和模型层（尽管最底层“永远还是 Unix”）。两人也聊到 OpenAI 的语音硬件动向、Newton/Palm/Handspring 到 iPhone 的演进规律，以及巨头服务十亿用户的包袱反而为初创公司留出了探索新交互范式的空间。"},{"id":"s12","title":"模型训练缺口、统一内存调度、三条研究路线与 Pipecat 基金会","start_sec":3423,"summary":"进入深度技术收尾，奎因德拉剖析了大实验室为何迟迟未补齐“长多轮、脏音频输入下的工具调用准确率”短板：一方面是组织惯性与研究人员只盯评测分、没时间亲自长时间试用；另一方面，所有头部实验室与推理云厂商都把全部精力押在编程智能体上，语音和交互模型只占“舍入误差”级的资源。随后他分享了自己用 NVIDIA DGX Spark（统一内存架构）搭建语音交互编程投影桌的极致优化实验：在内存带宽受限时，将语音生成（如 Gradium 的 Phon 模型）卸载到 CPU，并尝试改造 vLLM 调度器，优先保障首句语音的极速 Prefill，再按人类语速慢速吐出后续 Token。他还对比了语音大模型的三条研究路线：端到端语音到语音、开源中尺寸模型后训练（如 Pipecat 基于 Nemotron 3 发布的 PhoneLLM），以及“音频输入、文本输出”的黑马路线（如 ServiceNow 开源的 Apriel，既用苦涩的教训做好音频理解，又避开了极难训练的音频生成）。最后，他正式宣布将成立独立的 Pipecat 基金会（吸纳 Deepgram 竞争对手进入技术指导委员会），并鼓励开发者借助消费级 GPU 或单张 RTX 6000 与 Claude/Codex，积极投身门槛远低于大文本模型的小型专用音频模型研究。"}],"paragraphs":[{"start_sec":0,"type":"text","speaker_id":"swyx","zh":"欢迎回到 Latent Space。尽管人类在年底都会放假休息，但 AI 的脚步从不停歇，因此我们的年终 AI 专题仍在继续。我敢向你保证，收听本期节目——以及关注我们频道的整体内容——绝对要比看一部普通的漫威电影精彩得多。今天我们要聊的是实时 AI（Real-time AI），就在过去这短短几周里，这个领域发生了太多大事。在短短三天之内，谷歌（Google）的 Gemini Live","section_id":"s01"},{"start_sec":24,"type":"text","speaker_id":"swyx","zh":"Duplex 1 正式发布，Thinking Machines 的交互模型（Interaction Models）也上线了，同时 OpenAI 的 GPT Live 1.2 也推出了。它本质上就是 OpenAI Skydive 的 API 版本——一种极其震撼的交互方式，能让你用语音实时与电脑对话，并在同一时间直接操控电脑（Computer Use）。其实在运营 Latent Space 和 AI Engineer 社区的整个过程中，我一直在苦恼该如何准确地覆盖“多模态（Multimodality）”这个主题。","section_id":"s01"},{"start_sec":52,"type":"text","speaker_id":"swyx","zh":"各大会议通常都会设一个多模态分论坛，但我后来基本停掉了——2024 年我办过一次。大家口中的“多模态”其实指代的东西天差地别：有人指语音，有人指图像生成，有时又指世界模型（World Models），涵盖各种截然不同的方向。而这些问题在底层其实非常不同。","section_id":"s01"},{"start_sec":75,"type":"text","speaker_id":"swyx","zh":"不过现在我感觉“多模态的回归”真的来了，因为 Astra 如今具备了原生的视频和音频编码器。很长一段时间以来，Gemini 都是唯一具备原生视频理解能力的前沿模型——它在诸如剪辑我们这档视频播客等任务上的潜力至今仍被低估。我觉得，这场关于实时多模态交互 AI 的竞赛如今已经全面打响，其激烈程度在年初时完全无法想象。","section_id":"s01"},{"start_sec":105,"type":"text","speaker_id":"swyx","zh":"我认为这是一件大好事。过去很长一段时间，整个行业都在往运行时间极长、推理更深、耗时数天、动辄上万个智能体协作、不可解释且高度非人性化的模型方向演进；如今看到风向重新摆回“系统一（System 1）”、摆回实时交互，令人非常振奋。当然，这其中存在取舍。直到我仔细读了细则才知道——也许你们中有些人也不知道——OpenAI Skydive 底层用的其实是 GPT-6.1","section_id":"s01"},{"start_sec":138,"type":"text","speaker_id":"swyx","zh":"系列里偏轻量的模型。也就是说，它跑的是一个没那么聪明的模型，但通常情况下，如果你正盯着屏幕、用语音告诉电脑该做什么，可能并不需要一个超级聪明的模型。更聪明当然更好，但并非必需。我们之前也做过关于电脑操控的专题节目。","section_id":"s01"},{"start_sec":153,"type":"text","speaker_id":"swyx","zh":"大家一定要去看看我们在 Dev Day 上采访阿里·温斯坦（Ari Weinstein）的那期节目，他后来正是 OpenAI Skydive 的负责人，我们会把链接放在简介里。而今天的嘉宾是奎因德拉·克雷默（Kwindla Kramer），我们认识很久了，他一直是 AI Engineer 社区和 Latent Space 的大力支持者。他和他的公司 Daily 背后有一个超级精彩且极具时效性的故事，因为他们刚刚被 Deepgram 收购了——Deepgram 之前也赞助过我们的播客，","section_id":"s01"},{"start_sec":177,"type":"text","speaker_id":"swyx","zh":"但今天是一期独立的深度访谈，而且我们在对话中发现了许多耐人寻味的交集。Daily 和 Deepgram 出身于同一届 Y Combinator（YC）孵化批次，两家公司都深耕语音 AI，但各自负责基础设施中不同的环节。如今 Daily 最为人熟知的成果之一便是 Pipecat 框架——一个开源、供应商中立（Vendor-neutral）的编排框架，既支持级联（Cascaded）工作流，","section_id":"s01"},{"start_sec":203,"type":"text","speaker_id":"swyx","zh":"也支持端到端工作流。我认为这种架构思路在保证语音智能体代码面向未来（Future-proofing）方面被严重低估了。而且虽然我嘴上一直在说“语音智能体（Voice Agents）”，但这其实并不是奎因德拉真正想传达的全部信息。没错，他的核心业务是语音，语音也是实时 AI 最初的落脚点，但他真正谈论的是“实时交互”——即人类与计算机协作的全新方式。","section_id":"s01"},{"start_sec":229,"type":"text","speaker_id":"swyx","zh":"正因如此，他在今年 AI Engineer 大会的演讲中探讨了构建 AI 原生软件的新原语（Primitives），展示了他的 Gradient Bank 演示项目，而且他本人也非常高产。作为一名创始人、CEO 兼家长，他是我见过最高产的 Demo 开发者之一。我真不知道他是怎么做到的，但他打心底里热爱技术，你在接下来的对话中也能深切感受到这一点。","section_id":"s01"},{"start_sec":256,"type":"text","speaker_id":"swyx","zh":"我们会把他的几个代表性演示附在节目里，实在太多看不过来。我们可以聊他的微思考（Micro-thinking）演示、讽刺检测器、实时上下文标准（Real-Time Context Standard）、对 2027 年的预测，以及语义词错率（Semantic Word Error Rate）等话题，干货满满。如果你觉得语音问题已经解决了，那大错特错——在理解人类、以及以不令人疲惫和沮丧的方式与 AI 交互方面，无论是客户支持、","section_id":"s01"},{"start_sec":284,"type":"text","speaker_id":"swyx","zh":"情感陪伴，还是其他各类语音与实时交互场景，远未到终点。我们说话的速度是打字的三倍，而且能够原生以更高的信息带宽传递丰富的情绪、言语不流畅（Disfluencies，如停顿与语气词）以及其他纯文本无法承载的语音特质。","section_id":"s01"},{"start_sec":306,"type":"text","speaker_id":"swyx","zh":"随着各类模型持续进步，以及支撑这些模型运行的底层基础设施和 GPU 不断升级，更高带宽形态的 AI 正在加速到来。","section_id":"s01"},{"start_sec":316,"type":"text","speaker_id":"swyx","zh":"这意味着，真正的通用人工智能（AGI）绝不会是纯文本的，也不会是纯代码的，它必然是真正多模态的。所以，今天这期播客的主题可以说是“多模态的回归”，但更本质地说，这是一场关于计算未来的激动人心的对话。它以语音为先锋，如今正清晰地向整个多模态与实时人机交互领域拓展。在我看来，没有比奎因德拉更合适的嘉宾了。","section_id":"s01"},{"start_sec":340,"type":"text","speaker_id":"swyx","zh":"（本段为节目公益合作伙伴 GiveDirectly 赞助口播，略。）","section_id":"s01"},{"start_sec":392,"type":"text","speaker_id":"kwindla","zh":"【精彩预告】我当时大概向认识的 15 位风投（VC）做过路演，其中大概有 12 位说：“视频通话？我看不出这有什么前途，我这辈子都不会打视频电话，我只打电话。”……说实话，全世界几乎每个人未来每天都会和大语言模型（LLM）对话好几次，这一点毫无疑问。硅谷的风投们都说，企业级语音（Voice for Enterprise）是仅次于编程智能体（Coding Agents）的第二大高速增长大模型用例。像 GPT-4.1 至今仍是","section_id":"s01"},{"start_sec":416,"type":"text","speaker_id":"kwindla","zh":"【精彩预告】语音生产环境中使用最广泛的模型，因为它是最后一个非推理类的 SOTA（State of the Art，当时最先进）模型。……在 Claude Code 公开发布时我试用了一下，结果遇到它提示“正在压缩上下文（Compacting）”、导致我完全没法打字的瞬间，我当时就想：等等，什么情况？我们在语音智能体里做异步非阻塞上下文压缩都已经一年半了！……而斯科特（Scott）给我的提议是：“让我们一起打造全球最大的语音公司。”","section_id":"s01"},{"start_sec":447,"type":"text","speaker_id":"swyx","zh":"好的，我们现在在演播室里，迎来了 Daily 和 Pipecat 的 CEO、如今加入 Deepgram 的奎因德拉·克雷默。欢迎你！","section_id":"s02"},{"start_sec":452,"type":"text","speaker_id":"kwindla","zh":"谢谢！我们刚刚被收购，所以我还在适应这个新头衔——从昨天起，我正式成为 Deepgram 的开源负责人（Head of Open Source）。超级兴奋，今天咱们应该会聊聊这一路走来的轨迹吧？","section_id":"s02"},{"start_sec":466,"type":"text","speaker_id":"swyx","zh":"没错，整个历程都会聊。你出身于麻省理工学院媒体实验室（MIT Media Lab），做过很多关于编程和软件未来的探索，这些我们放到后面细聊。不过先聊聊你创办 Daily 的故事吧，你是 YC 2016 年冬季班（W16）的，当时那么早就切入这个技术栈是种什么体验？","section_id":"s02"},{"start_sec":484,"type":"text","speaker_id":"kwindla","zh":"我在读研时就一头扎进了超大规模、超低延迟全球网络系统（Global Networking Systems）的兔子洞里。虽然当时也做过很多别的方向，但对这个领域的痴迷一直没走出来。后来我做过几件事，包括创办了几家初创公司。在创办 Daily 之前，我休整了几年，当时我敏锐地觉得互联网正朝着越来越多的实时音视频方向发展，尽管那会儿还相当早期。于是我们开始琢磨，怎么围绕这个趋势做一个","section_id":"s02"},{"start_sec":513,"type":"text","speaker_id":"kwindla","zh":"能让我充满激情地干上十年的有趣项目。我特别想为开发者打造一流的全球基础设施，让任何人都能把超低延迟的实时音视频嵌入任何网站或 App。正好当时有一项名为 WebRTC（Web Real-Time Communication，网页实时通信）的新标准刚开始起势。我心想：更快的算力、更快的网络，再加上新标准的演进，","section_id":"s02"},{"start_sec":533,"type":"text","speaker_id":"kwindla","zh":"这三股力量叠加，往往会催生新的商业机会和工程可能。于是我们创办了 Daily，想把“互联网将涌现海量实时音视频”这一洞察落到实处。我把申请 YC 当作一种倒逼机制，逼着自己别光写原型代码，真正去开一家公司。我和你们俩都认识的妮娜（Nina）一起创办了它——我跟她相识多年，","section_id":"s02"},{"start_sec":558,"type":"text","speaker_id":"kwindla","zh":"一起共事过很多项目。巧的是，我们和 Deepgram 恰好在同一个 YC 批次，这一点后面也会成为我们长期故事的重要一环。接下来我们花了几年时间，扎扎实实地搭建这套全球基础设施。","section_id":"s02"},{"start_sec":568,"type":"text","speaker_id":"kwindla","zh":"我们做了大量高质量的工程工作，但确实入局太早了。有趣的是，市场直到新冠疫情（COVID）爆发前夕才刚刚开始为我们起量；而疫情一来，整个实时音视频领域瞬间呈垂直飙升态势。我们忙得不可开交，全力扩容以应对爆发式需求。如今，我们的客户包括把全部远程医疗（Telehealth）跑在我们上面的 Epic，把全部播客业务跑在我们上面的 Adobe，","section_id":"s02"},{"start_sec":590,"type":"text","speaker_id":"kwindla","zh":"把全部视频求职面试跑在我们上面的 Indeed，还有 Handshake，以及 Mercor 等几乎所有数据标注公司，它们都运行在我们的全球 WebRTC 和电信（Telephony）基础设施之上。","section_id":"s02"},{"start_sec":601,"type":"text","speaker_id":"swyx","zh":"回到 2016 年那个时间点——Deepgram 也在同一批——当时业内已经普遍认为这就是未来了吗？还是说那时存在其他相互竞争的技术路线？","section_id":"s02"},{"start_sec":611,"type":"text","speaker_id":"kwindla","zh":"说实话，Deepgram 和 Daily 当时对各自的市场来说都实在太早了。如果能事后诸葛亮地重新选时间点，我们两家公司可能都会晚 5 年再创办。虽然入局早有早的优势，但过程确实非常艰难。","section_id":"s02"},{"start_sec":622,"type":"text","speaker_id":"swyx","zh":"但也正因如此，你们成了真正的领域专家，圈子里有头有脸的人都认识你们。","section_id":"s02"},{"start_sec":626,"type":"text","speaker_id":"kwindla","zh":"我当时融资的时候，其实认识不少投资人很久了，这也不是我第一次创业。但从 YC 出来为 Daily 融种子轮时，我找了大概 15 位相熟的风投做路演，其中大概 12 位都说：“视频通话？我看不出来。我永远不会打视频电话的，我只打电话。”","section_id":"s02"},{"start_sec":644,"type":"text","speaker_id":"kwindla","zh":"我们当年就是这么超前。直到新冠疫情之前，业内压根没有“互联网实时音视频会成大气候”的共识。","section_id":"s02"},{"start_sec":652,"type":"text","speaker_id":"swyx","zh":"没错，我还记得疫情期间大家对一些实时应用特别兴奋，有个很火的平台叫什么来着——好像背后是一家中国公司？","section_id":"s02"},{"start_sec":662,"type":"text","speaker_id":"kwindla","zh":"声网（Agora）。","section_id":"s02"},{"start_sec":666,"type":"text","speaker_id":"kwindla","zh":"是的，我们在疫情前就建好了全球基础设施，Twilio 也是，Vonage 收购了一家欧洲公司，再加上来自中国的声网（Agora）——这四家基本就是疫情前市场上的主要玩家。","section_id":"s02"},{"start_sec":678,"type":"text","speaker_id":"swyx","zh":"大家在技术栈上基本达成一致了吗？当时对于未来走向有没有路线分歧？","section_id":"s02"},{"start_sec":687,"type":"text","speaker_id":"kwindla","zh":"当时有很多不同的方案。在这个行业摸爬滚打多年的老兵们花了好一阵子才真正接受 WebRTC，因为制定标准必然意味着大量妥协。如果你是个很有主见的工程师，你肯定会挑刺说“我不喜欢标准里的这块”或者“那块设计不行”，这也是标准往往需要极长时间才能真正落地的原因之一。","section_id":"s02"},{"start_sec":704,"type":"text","speaker_id":"swyx","zh":"因为一旦定型基本就是永久性的，对吧？","section_id":"s02"},{"start_sec":707,"type":"text","speaker_id":"kwindla","zh":"没错，一旦形成标准且所有人都用上了，就很难再改动。","section_id":"s02"},{"start_sec":713,"type":"text","speaker_id":"swyx","zh":"那主导这个标准的委员会或机构是谁？","section_id":"s02"},{"start_sec":716,"type":"text","speaker_id":"kwindla","zh":"它是 IETF（互联网工程任务组）标准，同时也涉及 W3C（万维网联盟）。所以 WebRTC 现在已经是正式标准了，除非被新标准取代，否则不可更改。顺便说一句，这里其实有一条很有意思的线索值得展开：如今随着“人与大语言模型”的通信让用例发生巨变，行业已经需要全新的标准组件了。","section_id":"s02"},{"start_sec":730,"type":"text","speaker_id":"kwindla","zh":"所以我们也正在社区里着手推动新一代标准。对我们而言，两年前那个关键的转折点，是我们在 GPT-4 上看到人类终于可以和计算机进行真正的对话，而不仅仅是和人类对话。当时我们立刻决定全力押注。那一刻就像灯泡突然亮了一样：我们为“人与人通信”搭建的这套全球基础设施，","section_id":"s02"},{"start_sec":754,"type":"text","speaker_id":"kwindla","zh":"现在完全可以用来做“人与大语言模型通信”了！不过那种“我们又来早了”的感觉再次袭来。每当我给人展示语音和视频智能体的演示时，大家几乎都会迅速给出相同的三重反应：第一句是“哇，这也太疯狂了”；紧接着第二句就是“等等，这不是真的吧？你不可能真的像看上去那样跟电脑对话吧？”","section_id":"s03"},{"start_sec":777,"type":"text","speaker_id":"kwindla","zh":"我就告诉他们：“不，你真的可以。”GPT-4 确实在这个维度上达到了一个拐点。","section_id":"s03"},{"start_sec":783,"type":"text","speaker_id":"swyx","zh":"你说的是 GPT-4？你确定是 4，而不是别的？","section_id":"s03"},{"start_sec":786,"type":"text","speaker_id":"kwindla","zh":"对，就是 GPT-4。4 才是我们的那个拐点，GPT-3.5 还没到火候。","section_id":"s03"},{"start_sec":789,"type":"text","speaker_id":"kwindla","zh":"对于我们真正想做的那些应用，3.5 还不够格。","section_id":"s03"},{"start_sec":793,"type":"text","speaker_id":"swyx","zh":"我懂，虽然 3.5 时期就有了 ChatGPT，也能聊几句、搭同样的管线……","section_id":"s03"},{"start_sec":799,"type":"text","speaker_id":"swyx","zh":"但那时候幻觉特别严重，聊起来非常浮于表面。","section_id":"s03"},{"start_sec":804,"type":"text","speaker_id":"kwindla","zh":"对，聊着聊着就崩坏了。","section_id":"s03"},{"start_sec":806,"type":"text","speaker_id":"swyx","zh":"到了 GPT-4，就让人觉得“好吧，我可以跟这玩意儿聊上好一阵子”。","section_id":"s03"},{"start_sec":810,"type":"text","speaker_id":"kwindla","zh":"没错。当然 GPT-4 依然存在短板——其实直到今天我们还在跟这个问题作斗争——那就是在长对话中，指令遵循和工具调用（Tool Calling）能力会退化。但至少 GPT-4 跨过了“长对话本身能保持连贯”的门槛。所以当时大家的反应先是惊叹“太神奇了”，","section_id":"s03"},{"start_sec":828,"type":"text","speaker_id":"kwindla","zh":"接着怀疑“我不太相信这是真的”，第三句往往是“就算这是真的，我也不确定自己以后想跟机器说话”。这让我瞬间回想起 WebRTC 早期大家说“我不确定自己会不会打视频电话”的样子。当时我就很笃定地说：“不，你会的。全世界几乎每个人未来每天都会和 LLM 对话好几次，这一点毫无疑问。”真正的问题在于：","section_id":"s03"},{"start_sec":846,"type":"text","speaker_id":"kwindla","zh":"我们该如何朝着那个世界迈进？我们要用它做什么？背后有哪些有趣的工程难题？","section_id":"s03"},{"start_sec":852,"type":"text","speaker_id":"swyx","zh":"确实，无论是语音模型、大模型智能水平，还是智能体化的语音应用，这一路的发展都太疯狂了。有没有哪些客户或团队你特别想点名表扬、觉得他们做得特别好的？我感觉大家对语音存在一种两极分化：爱的人特别爱。我今天还刷到一条推文说，","section_id":"s03"},{"start_sec":868,"type":"text","speaker_id":"swyx","zh":"“下雨天我还挺喜欢居家办公的，因为我可以直接坐在电脑前对着模型说话，不用待在开放式办公室里。”所以很明显分成两派，一派彻底领悟了它的妙处，另一派还没 get 到。在你看来，谁在这方面做出了非常棒的产品？","section_id":"s03"},{"start_sec":884,"type":"text","speaker_id":"kwindla","zh":"有点出乎所有人意料的是，率先迎来大爆发的商业用例是“客户支持语音（Voice for Customer Support）”。我们在客服以及客服周边的企业级用例中看到了极其迅猛的增长。如今全球几乎所有顶级大公司都开始上线语音客服智能体，包括我们所有的老牌 WebRTC 客户，以及一大批新客户。","section_id":"s03"},{"start_sec":905,"type":"text","speaker_id":"kwindla","zh":"此外，有很多人在用 ChatGPT Voice，也有很多人在用 Claude Voice（我们也参与提供了支持）；而 AWS、英伟达（NVIDIA）、ServiceNow、思科（Cisco）、Salesforce 都已经将我们打造的开源工具 Pipecat 确立为标准方案。硅谷的风投们普遍认为，就商业化变现用例而言，企业级语音是仅次于编程智能体的第二大高速增长赛道。只不过因为高度偏向企业端，它在创业圈和大众视野里显得没那么显眼。","section_id":"s03"},{"start_sec":934,"type":"text","speaker_id":"kwindla","zh":"不过我敢说，现在每届 YC 创业公司里大概有三分之一都包含某种语音 AI 组件。趋势已经来了，我们身边几乎每个人都开始用语音写代码、做各种语音交互。早期采用者已经就位，大企业也正在入场。而对我来说，接下来的核心问题是：基于这一切，我们该如何重构未来的软件？","section_id":"s03"},{"start_sec":955,"type":"text","speaker_id":"swyx","zh":"你觉得眼下正在起飞的个人助手（Personal Assistants）会是把语音带向大众消费市场的关键吗？不知道你个人怎么看？","section_id":"s03"},{"start_sec":964,"type":"text","speaker_id":"kwindla","zh":"我完全同意。对我来说，Muse 就是消费级产品里的“GPT-4 时刻”。Muse 发布那天我一看就觉得：“就是这个形态！”他们把产品打磨得非常精致，细节全都做对了。对于那些永远不会自己去折腾配置 OpenClaw 或 Hermes 的普通人来说，Muse 就是面向他们的 OpenClaw 和 Hermes。","section_id":"s03"},{"start_sec":982,"type":"text","speaker_id":"kwindla","zh":"当然它还不是终极形态，但在个人助手这个赛道上，Muse 对我而言就是一次巨大的阶跃。而且它支持语音——虽然他们目前还没把重心全放在语音上，但语音体验已经不错了，整个 App 更是极其出色、打磨得无可挑剔。","section_id":"s03"},{"start_sec":997,"type":"text","speaker_id":"swyx","zh":"我也正想说，很多这类产品都在专注把助手做好，也攒了不少用户。虽然它们都带语音——比如 Grokbot 好像用了自研的语音模型，我不太清楚 Muse 底层用什么——但在我看来，这确实像是普通人接触语音 AI 的最佳入口。","section_id":"s03"},{"start_sec":1013,"type":"text","speaker_id":"kwindla","zh":"Meta 有自己的全套模型，包括自研语音模型。我们和各大实验室在语音方向上都有合作，所以市面上大多数模型我们都能接触到。Muse 团队在模型上做得非常出色。","section_id":"s03"},{"start_sec":1023,"type":"text","speaker_id":"swyx","zh":"那咱们先对齐一下现状：即便像你这样的语音业内人士，也不会一整天都用语音和 Meta Muse 交互吧？大多数时候你其实还是在打字，因为它们目前并没有把用户往“语音作为主界面”的方向去引导。","section_id":"s03"},{"start_sec":1036,"type":"text","speaker_id":"kwindla","zh":"是的，虽然我用 Muse 时也经常用语音——我老记不清哪些信息是公开的、哪些签了保密协议（NDA），反正我自己用 Muse 时语音用得挺多。其实我用什么工具都会用语音，但也都会打字，因为目前大多数开发者在设计 App 时首先考虑的还是打字，这就意味着打字往往拥有更好的用户体验。","section_id":"s03"},{"start_sec":1055,"type":"text","speaker_id":"kwindla","zh":"但这种局面很快就会彻底翻转。很快我们就会生活在一个应用默认以语音为核心、而打字退居第二模态的世界里。","section_id":"s04"},{"start_sec":1065,"type":"text","speaker_id":"swyx","zh":"对我来说，一直阻碍我全面转向语音的原因是：我手里有很多技能（Skills），我经常需要调用各种连接器（Connectors）和工具。显然，用语音去触发这些技能的错误率会比打字高。","section_id":"s04"},{"start_sec":1078,"type":"text","speaker_id":"swyx","zh":"这就是我的顾虑所在——难道我说话时还得刻意换一种特殊的语音指令腔调，或者提高音调来触发技能吗？","section_id":"s04"},{"start_sec":1086,"type":"text","speaker_id":"kwindla","zh":"这在很大程度上已经是一个被解决的问题了，纯属工程实现问题——我们完全可以把错误率压到极低。这不是你的使用问题，而是那些做 App 的团队的“能力问题（Skill issue）”。","section_id":"s04"},{"start_sec":1098,"type":"text","speaker_id":"swyx","zh":"哈哈，确实。我自己也正在逐步转换，现在我用个人助手大概是一半语音、一半文字。哪怕就在今天，每次语音聊完，我通常会在最后说一句“好，你能把我们刚才聊的重点发短信给我吗？”因为现在已经能给助手发短信了，我就让它发个复盘摘要。","section_id":"s04"},{"start_sec":1111,"type":"text","speaker_id":"swyx","zh":"大概 85% 的时候都管用。不过今天它头一回卡壳了，我心想“得，你今天是发不出这条短信、搞不明白了”，而在纯语音里你又没有文字记录。所以我觉得，如果大家真的认真对待语音，可能每个 App 就干脆不留大段文本框，或者只留一行文字，其余全是“按住说话（Push-to-Talk）”——按下、说完、松手。","section_id":"s04"},{"start_sec":1133,"type":"text","speaker_id":"kwindla","zh":"其实这也是个工程能力问题，现在根本不需要“按住说话”了。新技术要彻底普及、且让开发者基建完善到“无论哪个团队拿去都能轻松成功”，本身就需要时间。我自己平时大部分时间都在用自研的语音系统，同时也会出于娱乐去试用别人的语音产品。这些问题在技术上其实都已解决，","section_id":"s04"},{"start_sec":1153,"type":"text","speaker_id":"kwindla","zh":"我们现在要做的，只是把所有开发团队都带到这个水准。","section_id":"s04"},{"start_sec":1158,"type":"text","speaker_id":"swyx","zh":"我知道接下来一个小时我们会深入探讨这些，但我先抛一个引子：大家在构建语音应用时，最容易忽略什么？我们自己也争论过很久，比如是不是应该把文本转语音（TTS）、大语言模型和语音转文本（STT）串起来逐个优化？还有其他让人头疼的点，比如语音智能体","section_id":"s04"},{"start_sec":1175,"type":"text","speaker_id":"swyx","zh":"在听完用户说话后去执行工具调用，如果因此多出 1 秒延迟，体验就会极其烦人。除此之外还有打断处理（Interruptions）等等。你怎么看？","section_id":"s04"},{"start_sec":1184,"type":"text","speaker_id":"kwindla","zh":"如果拉到最高维度来看，真正关键的只有三件事。第一是延迟（Latency）。大多数开发者在真正开始做语音这种“人在回路（Human-in-the-loop）”的实时交互之前，压根没怎么思考过延迟问题，所以这是一条非常陡峭的学习曲线。第二是","section_id":"s04"},{"start_sec":1198,"type":"text","speaker_id":"kwindla","zh":"长多轮对话（Long Multi-turn Conversation）下的准确率与可靠性。这是目前大语言模型的一大短板——我们一会儿真该花点时间聊聊，为什么基础模型实验室迟迟没有发布语音真正需要的模型、这会不会改变，以及我们自己正在为此做什么。第三则是一个很大的范畴，大家通常称之为“自然度（Naturalness）”，也就是“恐怖谷（Uncanny Valley）”问题：你的语音体验到底落在恐怖谷的哪一侧？","section_id":"s04"},{"start_sec":1220,"type":"text","speaker_id":"kwindla","zh":"其实落在哪一侧都可以，但必须拿捏准确。这涵盖打断处理、智能体能否说出恰到好处的话让你确信它听懂了——哪怕它在后台做工具调用，它也必须让你在心理上感觉到“它正在正确办事”。语音通道里承载着大量极其细腻的情感因素。","section_id":"s04"},{"start_sec":1237,"type":"text","speaker_id":"swyx","zh":"我想按时间线把这段故事串起来，方便听众跟上节奏。咱们现在快聊到你推出 Pipecat 的时间点了。在迎来 GPT-4 那个拐点、让你坚信这里大有可为的时候，Daily 当时处于什么阶段？","section_id":"s04"},{"start_sec":1254,"type":"text","speaker_id":"kwindla","zh":"当时 Daily 是一家处于成长期、拿了风投的创业公司，被公认为所在领域的工程领军者，大多数参与竞标的单子我们都能拿下。然后 GPT-4 发布了，我们一看就惊呆了：“哇，这太不可思议了，这显然就是未来。”","section_id":"s04"},{"start_sec":1267,"type":"text","speaker_id":"swyx","zh":"而且提醒一下听众，GPT-4 当时并不是一个语音模型，它只是个纯文本语言模型，但可以被接入语音系统。","section_id":"s04"},{"start_sec":1275,"type":"text","speaker_id":"kwindla","zh":"没错。但我们团队在串联广义上的媒体处理管线（Processing Pipelines）方面积累了极深厚的经验。除了把人连进实时音视频通话，Daily 还拥有一套庞大的录制和直播功能。这套录制系统本身就是一组极其复杂的开发者管线，","section_id":"s04"},{"start_sec":1293,"type":"text","speaker_id":"kwindla","zh":"你甚至可以把类似 React 的代码推送到云端，在屏幕上实时渲染任意画面。所以我们非常擅长对多种模态的媒体做超低延迟管线处理。因此，对我们来说，把纯文本 LLM 拿过来，一头接上语音转写，另一头接上语音合成，中间再做好各种精细复杂的衔接，从而实现","section_id":"s04"},{"start_sec":1317,"type":"text","speaker_id":"kwindla","zh":"人类与纯文本大模型的自然对话，这并不难想象。真正难想象的是：究竟该提供哪些基础积木（Building Blocks），才能让开发者利用这组新能力做出成功的产品？GPT-4 既能进行自然对话，又能处理结构化数据——这两者结合起来威力巨大。那么，如何把这些能力封装成开发者顺手的基建，","section_id":"s05"},{"start_sec":1342,"type":"text","speaker_id":"kwindla","zh":"让他们能构建出兼具自然人机对话和强大结构化数据提取与处理的新应用？于是我们开始打造内部工具，并向客户展示。","section_id":"s05"},{"start_sec":1351,"type":"text","speaker_id":"kwindla","zh":"我们也开始陆续发布各种 Demo。很明显，在这个令人惊叹的新世界里，我们又一次走在了最前面，于是我们干脆把所做的一切全部开源。我们在核心基础设施之上为“与 LLM 对话”场景搭建的所有工具都开源了。当时我们需要给项目起个名字，一位同事提议叫 Pipecat，我们一听就觉得太完美了。于是我们在 2024 年正式开源了 Pipecat。","section_id":"s05"},{"start_sec":1381,"type":"text","speaker_id":"swyx","zh":"这个名字是不是也暗示了它的工作机制——把各种环节用管道（Pipe）串起来，然后像 Unix 的 `cat` 命令一样拼接输出？","section_id":"s05"},{"start_sec":1388,"type":"text","speaker_id":"kwindla","zh":"完全正确！它本质上就是一个面向实时 AI 的处理图（Processing Graph）：负责语音、视频等全模态的输入输出，把程序化工具封装到模型周围，让多个模型组合在一起共享上下文——这些就是 Pipecat 的核心职责。","section_id":"s05"},{"start_sec":1404,"type":"text","speaker_id":"kwindla","zh":"所以“把数据管进去、再吐出来”，这个类比非常贴切。","section_id":"s05"},{"start_sec":1410,"type":"text","speaker_id":"swyx","zh":"而且它还有个超可爱的 Logo！其实我觉得公司都应该有吉祥物——好吧，不一定全部，但有吉祥物的公司做周边实在太方便了。","section_id":"s05"},{"start_sec":1420,"type":"text","speaker_id":"kwindla","zh":"没错，我们的 Pipecat T 恤卖得超好（我现在身上就穿着）。说真的，哪怕你是卖给开发者的，哪怕你是做开源的，市场营销依然重要——生活中没有任何领域不需要营销。","section_id":"s05"},{"start_sec":1433,"type":"text","speaker_id":"swyx","zh":"话说回来，为什么以狗为吉祥物的科技公司不多呢？除了 Datadog，按理说应该有十来家狗主题公司才对，而你们好像是独一份的猫系。","section_id":"s05"},{"start_sec":1443,"type":"text","speaker_id":"kwindla","zh":"作为一名爱狗人士，我也纠结过同样的问题，但我已经和自己和解了——毕竟 Pipecat 的名字和 Logo 实在太绝了。","section_id":"s05"},{"start_sec":1451,"type":"text","speaker_id":"swyx","zh":"所以你后来也没养猫？","section_id":"s05"},{"start_sec":1453,"type":"text","speaker_id":"kwindla","zh":"没养，但我已经有“猫”了，我有 Pipecat！回到正题：开源之后，很长一段时间里它只是一点点缓慢增长，开发者社区确实很感兴趣，但感觉还是一个小众圈子。直到大约 9 个月前，采用率突然呈垂直飙升。我觉得是因为我们从一开始就把它设计得极其模块化、面向组件，并且花大力气把行业里所有能拉进来的伙伴都接入了这个","section_id":"s05"},{"start_sec":1476,"type":"text","speaker_id":"kwindla","zh":"完全供应商中立的生态系统。所以当企业级语音智能体的需求突然爆发时，Pipecat 恰好在正确的时间站在了正确的位置上，顺理成章地成为了事实标准（De facto Standard）。","section_id":"s05"},{"start_sec":1487,"type":"text","speaker_id":"swyx","zh":"9 个月前有什么具体的技术催化剂吗？比如模型层面，或是某款特定的语音模型引发了这波爆发？","section_id":"s05"},{"start_sec":1496,"type":"text","speaker_id":"kwindla","zh":"其实这个时间点连我自己都有点意外。因为 9 个月前我们能做的事，和一年半前相比并没有什么翻天覆地的技术突破。基本上在开发 Pipecat 的头六到九个月里，我们就已经把第一层底层难题都攻克了——打断处理、上下文管理、轮次检测（Turn Detection）、模型间的低延迟流式传输，以及低延迟网络层。","section_id":"s05"},{"start_sec":1522,"type":"text","speaker_id":"kwindla","zh":"我当时觉得这些都已经是彻底解决的问题了，结果直到今天，人们依然在问我眼中非常基础的核心问题。这对所有做开发者工具的人来说都是深刻的一课：你永远都在做市场教育，永远没有“不用再教育生态”的那一天。当然你也会不断从生态中学习，但教育本身是一项永无止境的工作。","section_id":"s05"},{"start_sec":1541,"type":"text","speaker_id":"swyx","zh":"顺着这个话题我想到一个类似的问题：模型层面还有其他重大变化吗？比如，推理模型（Reasoning Models）对语音领域产生了很大影响吗？","section_id":"s06"},{"start_sec":1549,"type":"text","speaker_id":"kwindla","zh":"产生了巨大的“负面影响”！哈哈，大家都想用推理模型，","section_id":"s06"},{"start_sec":1554,"type":"text","speaker_id":"kwindla","zh":"而我在这件事上简直像个大战风车的堂吉诃德（Don Quixote）。GPT-4.1 至今仍是生产级语音智能体中使用最广泛的模型，因为它是最后一个非推理类的 SOTA 模型。在几个关键维度上——其中最重要的就是延迟——它至今仍优于各大实验室此后发布的所有模型。推理模型必须先吐出一大堆思考 Token 才能给出好答案。如果你拿","section_id":"s06"},{"start_sec":1579,"type":"text","speaker_id":"kwindla","zh":"GPT-4.1 去和今天那些把推理功能关掉的新模型跑基准测试，新模型确实稍微强一点，但并没有强出多少；而且即便关掉推理，它们往往还是比 GPT-4.1 慢。当然，这既是 API 和基础设施栈的问题，也是模型本身的问题，两者密不可分。所以我们经常不得不绕开一个尴尬的现实：那些最新的厉害模型对语音来说实在太慢了。","section_id":"s06"},{"start_sec":1605,"type":"text","speaker_id":"kwindla","zh":"这也把我们推向了开源权重（Open-weights）模型。我们现在针对生产级语音场景，正在 Nemotron 3 和 Gemma 上做大量的后训练（Post-training）。我觉得这是语音领域第二件非常有意思的事：我们可能是几乎所有 AI 场景中最重度依赖开源权重模型的领域，因为头部实验室眼下全都扑在推理强化学习（RL）、长程任务和编程智能体上，留出的这块空白正由我们来填补。","section_id":"s06"},{"start_sec":1632,"type":"text","speaker_id":"swyx","zh":"确实。说到这，Thinking Machines 推出了他们的交互模型，OpenAI 也最早提出了“全模态模型（Omni Model）”的概念。我知道 Pipecat 也支持接入全模态模型，但有趣的是，大多数人试完之后似乎又迁回了级联（Cascades）方案。按理说理想世界里大家都想用全模态模型——","section_id":"s06"},{"start_sec":1656,"type":"text","speaker_id":"swyx","zh":"比如纯端到端的语音到语音（Speech-to-Speech）模型，像 Kyutai 的 Moshi 演示都很酷，但现实中没人把它们用在生产环境里，对吧？","section_id":"s06"},{"start_sec":1663,"type":"text","speaker_id":"kwindla","zh":"Moshi 的工作非常棒。但你说得对，目前生产环境中极少有语音智能体采用端到端语音到语音模型。未来这种情况肯定会改变，语音到语音模型显然会是未来模块化架构的重要组成部分。站在 Pipecat 的立场上，我们对你在主语音循环里用什么模型、在主循环旁路用什么异步并行推理模型完全保持中立。","section_id":"s06"},{"start_sec":1688,"type":"text","speaker_id":"kwindla","zh":"我非常敬佩所有做语音到语音模型的团队，我们也和他们全部有合作，他们的进展令人赞叹。但就今天而言，在指令遵循准确率、","section_id":"s06"},{"start_sec":1701,"type":"text","speaker_id":"kwindla","zh":"工具调用准确率、延迟、成本、可观测性（Observability）和灵活性这六个维度上，端到端语音模型目前全都逊色于我们精心工程化的多模型管线。","section_id":"s06"},{"start_sec":1711,"type":"text","speaker_id":"swyx","zh":"在这方面，有没有哪些公开的基准测试（Benchmarks）是你比较认可的？","section_id":"s06"},{"start_sec":1714,"type":"text","speaker_id":"kwindla","zh":"我们有很多内部基准测试。","section_id":"s06"},{"start_sec":1718,"type":"text","speaker_id":"swyx","zh":"那外部的呢？比如有没有专门针对打断处理（Interruptions）的靠谱评测集？","section_id":"s06"},{"start_sec":1723,"type":"text","speaker_id":"kwindla","zh":"没有。问题在于，你在语音里测的永远是与全栈高度绑定的东西，因此几乎不可能写出一套通用基准来覆盖语音智能体开发者关心的所有方面。你可以测单个组件，","section_id":"s06"},{"start_sec":1734,"type":"text","speaker_id":"kwindla","zh":"但很难对全栈做真正有指导意义的测试。举个例子，除非你投入极其惊人的工作量，否则最后测的往往是你的“仿真器（Simulation）”本身，而不是模型。真正行之有效的做法是：我们在内部自建、也帮客户定制专属基准，我们清楚这些基准的优缺点，从而真正用来指导评估。","section_id":"s06"},{"start_sec":1756,"type":"text","speaker_id":"kwindla","zh":"这类基准很难公开发布，因为你没法在脱离上下文的情况下为其背书。我有个比较犀利的观点：目前面向所有 AI 模态的公开通用基准测试，弊大于利。原因很简单，通用基准本身极难设计好。","section_id":"s06"},{"start_sec":1776,"type":"text","speaker_id":"kwindla","zh":"针对特定参数、组件或用例的“点状评测（Point Evals）”完全可以建；但通用基准到底能告诉你什么？","section_id":"s06"},{"start_sec":1784,"type":"text","speaker_id":"swyx","zh":"也许就是大家公认的一组点状评测合集？比如词错率（Word Error Rate）之类的？","section_id":"s06"},{"start_sec":1791,"type":"text","speaker_id":"kwindla","zh":"你看，我们之所以知道这些通用榜单没用，是因为全球最大、最重要的实验室要么直接无视它们，要么一脚踩进去跌入“刷榜低谷（Benchmarking Nadir）”，最后还得费劲爬出来。","section_id":"s06"},{"start_sec":1803,"type":"text","speaker_id":"swyx","zh":"那系统级评测（System Evals）呢？我知道现在有不少做可观测性和评测的公司专门帮人构建语音智能体。","section_id":"s06"},{"start_sec":1810,"type":"text","speaker_id":"kwindla","zh":"没错，大多数财富 500 强生产团队目前最大的短板，就是不知道怎么搭建评测体系和广义上的可观测性。现在有一批非常优秀的初创公司正在填补这个空白。不过就像所有应用型 AI 一样，这本质上是一种“前线部署工程师（Forward Deployed Engineer）”打法：","section_id":"s06"},{"start_sec":1825,"type":"text","speaker_id":"kwindla","zh":"你得坐到客户身边，手把手教他们怎么做，把你开发的工具按需定制给他们，从而帮他们跨越从概念验证（POC）到生产环境的鸿沟，或者在跑通一个生产用例后扩展到更多场景。","section_id":"s06"},{"start_sec":1839,"type":"text","speaker_id":"swyx","zh":"语音 AI 的评测和其他 AI 应用相比，有什么本质上的不同吗？","section_id":"s06"},{"start_sec":1845,"type":"text","speaker_id":"kwindla","zh":"我觉得主要是覆盖范围更大，因为你必须把“自然度”也纳入考量。你得测试诸如“机器人处理打断顺不顺畅？”“用户还想不想继续跟它聊下去？”这类问题。你既要有单轮成功标准和任务成功标准，又得设法对“人类面对机器人时的情绪反应”进行建模——而这显然不可能完全自动化。","section_id":"s06"},{"start_sec":1870,"type":"text","speaker_id":"swyx","zh":"这又回到了写点状评测的思路。我特别欣赏安全社区推出的 OWASP Top 10——他们直接总结出“这是你们大家老忘的十大漏洞，省得你们费劲，照着清单查就行”。我脑子里好像还没有一份针对语音的类似清单。","section_id":"s06"},{"start_sec":1887,"type":"text","speaker_id":"swyx","zh":"打断处理肯定榜上有名，可能还有护栏（Guardrails）之类的，要是有一份“语音 Top 10”清单就好了。","section_id":"s06"},{"start_sec":1896,"type":"text","speaker_id":"kwindla","zh":"其实我自己也发布过公开基准，所以刚才吐槽公开榜单时也是把我自己连带朋友们一起说了。一年前在 AI Engineer World's Fair（AIEWF）大会之后，我基于和你一起为大会打造的礼宾语音助手，在 GitHub 上开源了 `AIEWF-eval` 项目。那套数据集非常典型地代表了一类实用语音智能体：需要持续 30 轮以上的对话，","section_id":"s06"},{"start_sec":1926,"type":"text","speaker_id":"kwindla","zh":"背后挂载庞大的知识库，并且必须准确调用工具。从榜单上能看到，如今最顶尖的模型已经在这个评测集的准确率上趋于饱和——但前提是不看延迟！而我们在生产中要求首字响应时间（Time to First Answer Token）的 P95 必须控制在 1500 毫秒以内。你顺着榜单往下翻好长一截，才能找到一个 P95 低于 1500 毫秒的模型。","section_id":"s06"},{"start_sec":1950,"type":"text","speaker_id":"swyx","zh":"诶，GPT 系列表现其实还不错？","section_id":"s06"},{"start_sec":1954,"type":"text","speaker_id":"kwindla","zh":"是的，GPT-5.6 轻量版在我们的场景下表现其实相当不错。","section_id":"s06"},{"start_sec":1959,"type":"text","speaker_id":"swyx","zh":"你觉得有些模型还是偏慢吗？","section_id":"s06"},{"start_sec":1962,"type":"text","speaker_id":"kwindla","zh":"对，这就引出了一个怎么评测才公平的有趣问题：你是测公开 API 吗？又该如何同时衡量开源模型的成本与延迟？","section_id":"s06"},{"start_sec":1968,"type":"text","speaker_id":"kwindla","zh":"你可以自托管开源模型，这能带来巨大的性能杠杆；但同时也伴随着高昂的成本和运维开销，大多数小团队根本不会去自建。所以怎么把开源模型和一方 API 放在同一基准下公平对比，本身就是个难题。","section_id":"s06"},{"start_sec":1985,"type":"text","speaker_id":"swyx","zh":"我不知道是不是跳得太快了，但解决延迟问题的一个典型方案不是“思考者-说话者（Thinker-Talker）”架构吗？我注意到榜单下面像 Qwen 27B 延迟只要 500 毫秒左右。所以如果你只需要立刻给用户一个反馈——比如先让小模型说一句“稍等一下，我帮您查一下”，同时后台大模型在深度思考——这就是 Thinker-Talker 吧？","section_id":"s06"},{"start_sec":2010,"type":"text","speaker_id":"kwindla","zh":"这里我要稍微反驳一下：Thinker-Talker 并不是什么成熟的标准解法，如何把 Thinker-Talker 做好其实至今仍是前沿研究课题。","section_id":"s06"},{"start_sec":2016,"type":"text","speaker_id":"kwindla","zh":"事实上，直到非常近期，如今开始做 Thinker-Talker 的那些大实验室此前还极力抵触这种思路。因为看待我们今天构建的 AI 系统，其实存在两种截然不同的视角，","section_id":"s06"},{"start_sec":2026,"type":"text","speaker_id":"kwindla","zh":"而且两种都极具价值。第一种是机器学习（ML）研究者视角，也就是“苦涩的教训（The Bitter Lesson）”：我们要端到端训练一个大一统模型，让它包办一切。这种路线确实为我们带来了这批不可思议的新工具。第二种则是系统工程（Systems Engineering）视角：我把一堆各有所长的工具组合在一起，用代码封装起来，摸清各自的边界，配上一流的评测与","section_id":"s06"},{"start_sec":2047,"type":"text","speaker_id":"kwindla","zh":"可观测性，打造出一套复合系统（Composite System）。而大实验室里的文化向来是 ML 研究者主导的文化——永远追求单一巨型模型包打天下。","section_id":"s06"},{"start_sec":2056,"type":"text","speaker_id":"kwindla","zh":"过去两年，我一直在跟大实验室里的朋友们进行友好辩论，我说在“人在回路”的实时系统里，真正能带我们到达终点的是系统工程路线。直到最近，他们的回应一直都是：“不，你们不懂我们在模型上的进步速度，我们的模型很快就能包办一切。”我就回他们：“当然，在理想世界里，如果有足够的数据、足够的训练算力，","section_id":"s07"},{"start_sec":2080,"type":"text","speaker_id":"kwindla","zh":"再加上某种魔法硬件能让巨型模型跑出 500 毫秒的语音延迟，那太棒了，我双手赞成。但至少在未来两三年里，我要用我最擅长的方式把东西造出来。我写了 25 年大型系统软件，手里有一大把成熟技术，不如先用复合系统把问题解决掉。”所以对我来说，即便是 Thinker-Talker，第一，它也是直到最近才不再有争议；","section_id":"s07"},{"start_sec":2105,"type":"text","speaker_id":"kwindla","zh":"第二，它只是通往真正“模型模块化”十步长征里的其中一步。我们真正想要的，是可以像乐高一样与其他模型自由组合进复杂系统的模型，而不仅仅是 Thinker-Talker——因为还有很多极具价值的事情是 Thinker-Talker 架构做不到的。我觉得真正让大多数人恍然大悟的时刻，是最近 Jev 发布的时候。","section_id":"s07"},{"start_sec":2132,"type":"text","speaker_id":"kwindla","zh":"此前我们一直在讲“把不同形态的模型组合起来、发挥各自长处就能造出顶级系统”的故事，但我始终没找到一个能让所有听众瞬间听懂的讲法。直到 Jev 发布，我们用 Demo 直观展示了“系统一（System 1）模型”在这种复合架构中发挥的独特作用，大家一下子就明白了：“哦，我懂了！我终于明白为什么需要多种不同形态的模型协同工作了。”","section_id":"s07"},{"start_sec":2156,"type":"text","speaker_id":"swyx","zh":"没错，系统一与系统二的划分已经非常清晰了，我真不敢相信之前居然没人这么干过！而且这也非常有道理，希望它能解锁更多原语——其实这也是我一直在向行业传递的观点：决策模型（Decision Models）只是众多可组合原语中的一种，未来还会有更多。","section_id":"s07"},{"start_sec":2178,"type":"text","speaker_id":"kwindla","zh":"我举双手赞同！就像我们常挂在嘴边那句老话——尽管 LLM 已经取得了惊人进展，但“今天是这些模型未来表现最差的一天”——这句话对于我们围绕模型设计的系统架构同样成立。我们正处于极早期阶段。像 Thinker-Talker 这样的模式非常有用，","section_id":"s07"},{"start_sec":2204,"type":"text","speaker_id":"kwindla","zh":"但它绝不是唯一模式，它只是一块垫脚石，几年后我们就会把比它复杂得多的系统架构视作理所当然。","section_id":"s07"},{"start_sec":2212,"type":"text","speaker_id":"swyx","zh":"既然你说它不是唯一模式，甚至不是解决首字响应延迟的唯一方式，那你认为最核心的做法是什么？","section_id":"s07"},{"start_sec":2220,"type":"text","speaker_id":"kwindla","zh":"核心原则只有一条：绝对不要阻塞（Block）语音主循环。你需要一个极速的语音主循环——不管它底层是端到端语音模型，还是“转写 + LLM + 语音合成”的管线。","section_id":"s07"},{"start_sec":2229,"type":"text","speaker_id":"swyx","zh":"你现在还用“级联（Cascade）”这个词吗？我注意到你好像再也不提“级联”了。","section_id":"s07"},{"start_sec":2234,"type":"text","speaker_id":"kwindla","zh":"我觉得“级联”这个词太局限了。我一说“级联”，大家就会以为那条串行管线就是整个智能体的全部。但我真正想传达的是：你有一个高速语音主循环——我不在乎你用什么方式实现它——同时在旁路运行着一大堆绝不能阻塞主循环的其他任务。这才是真正的硬骨头：","section_id":"s07"},{"start_sec":2251,"type":"text","speaker_id":"kwindla","zh":"系统里同时跑着 Jev、跑着带思考预算的更大 LLM、还粘合着一堆必须执行各自逻辑的企业遗留系统，此外我可能还跑着几个高度专用的小型分类器模型来做护栏（Guardrails）——哪怕 Jev 再好，有些企业级任务我依然想在本地私有化部署（On-prem）自己训练的小分类器。","section_id":"s07"},{"start_sec":2274,"type":"text","speaker_id":"kwindla","zh":"这么多模型同时运转，它们之间该如何共享上下文？无论是在流式（Streaming）推理还是离散推理调用中，每个模型怎么知道自己需要知道的信息？","section_id":"s07"},{"start_sec":2287,"type":"text","speaker_id":"kwindla","zh":"这正是我们在 Pipecat 生态里过去一年一直在攻克的有趣课题。我们刚刚宣布正在公开推进一项全新标准，叫作“实时上下文标准（Real-Time Context Standard，简称 RCS）”，旨在让不同形态的所有模型之间无缝共享上下文，从而在面向人类的实时系统中同时兼顾性能、可靠性、可观测性与自然度。","section_id":"s07"},{"start_sec":2311,"type":"text","speaker_id":"swyx","zh":"简称 RCS？等等，那目前一共有多少套标准了？","section_id":"s07"},{"start_sec":2318,"type":"text","speaker_id":"kwindla","zh":"在 Pipecat 体系里，我们之前有负责客户端与服务端消息通信的 RTVI（Real-Time Voice and Video Inference），","section_id":"s07"},{"start_sec":2323,"type":"text","speaker_id":"kwindla","zh":"现在又推出了 RCS，此外还有一些底层网络相关的标准正在酝酿之中，尚未完全定型。","section_id":"s08"},{"start_sec":2330,"type":"text","speaker_id":"swyx","zh":"能不能自顶向下梳理一下，帮听众在脑海里画出一张清晰的架构地图？","section_id":"s08"},{"start_sec":2336,"type":"text","speaker_id":"kwindla","zh":"没问题。第一层，Pipecat 本身是一套开源的 Python 代码库，是面向实时 AI 的编排库（Orchestration Library）。开发者用它来构建语音智能体、机器人、AI 副驾驶（Co-pilots）、视频数字人——凡是对延迟极其敏感的场景，都是 Pipecat 的用武之地。","section_id":"s08"},{"start_sec":2354,"type":"text","speaker_id":"kwindla","zh":"第二层是 Pipecat 生态系统，包含大约 200 个插件，几乎囊括了你在实时系统里可能用到的所有实验室模型、商业服务和开源权重模型。第三层则是整个生态齐心协力推动架构演进和开放标准的工作。","section_id":"s08"},{"start_sec":2370,"type":"text","speaker_id":"kwindla","zh":"在我眼里，Pipecat 是这三者的总和：一组 GitHub 开源仓库、海量插件以及所有模型和工具厂商的共同参与，再加上开放标准建设。","section_id":"s08"},{"start_sec":2382,"type":"text","speaker_id":"swyx","zh":"打造一个行业“定义级框架”确实意义重大。我经常拿 Next.js 来类比——正是因为它成了事实上的核心框架，最终才帮 React 乃至整个前端 Web 开发沉淀出了大量行业标准。","section_id":"s08"},{"start_sec":2395,"type":"text","speaker_id":"kwindla","zh":"这里面其实存在一种微妙的张力。我从来不会说你只能用 Pipecat，生态的多样性非常重要。","section_id":"s08"},{"start_sec":2401,"type":"text","speaker_id":"swyx","zh":"而且 Daily 自己也支持非 Pipecat 的方案吧？","section_id":"s08"},{"start_sec":2404,"type":"text","speaker_id":"kwindla","zh":"是的，我们在两端都保持开放：Pipecat 坚持供应商中立，而 Daily 也一贯尽可能兼容一切框架。当然，我们也有 Pipecat Cloud——关于开源项目如何商业化、高采用率的开源项目如何自我造血，咱俩都能聊上很久。但话说回来，成为事实标准的另一面价值在于：一旦有了像 Next.js 这样被广泛采用的框架，确实能强有力地推动行业标准向前迈进。","section_id":"s08"},{"start_sec":2435,"type":"text","speaker_id":"swyx","zh":"太棒了。那咱们现在顺势聊聊 Deepgram 吧！首先再次恭喜！说实话挺让人意外的，我本来以为你们很享受保持独立发展呢。","section_id":"s08"},{"start_sec":2444,"type":"text","speaker_id":"kwindla","zh":"我们本来确实挺享受独立发展的。","section_id":"s08"},{"start_sec":2446,"type":"text","speaker_id":"swyx","zh":"那究竟发生了什么？这笔收购是怎么促成的？","section_id":"s09"},{"start_sec":2450,"type":"text","speaker_id":"kwindla","zh":"十年前我们在同一个 YC 批次里，彼此认识非常久了。我和妮娜认识 Deepgram 的 CEO 斯科特（Scott）很多年，之前也在不少项目上有过合作。显而易见，Deepgram 是语音和实时 AI 领域举足轻重的玩家。其实 Daily 平时收到过很多收购意向，但今年早些时候斯科特主动来找我，","section_id":"s09"},{"start_sec":2467,"type":"text","speaker_id":"kwindla","zh":"他说：“我们现在需要往技术栈的更多层级延伸，而你们显然也在向模型等方向拓展。我们两家目前没有任何直接竞争，但在未来想做的事情上有大量绝妙的重叠。我全力看好开源，我希望 Deepgram 的下一个时代建立在一个开源核心之上——而这个核心显然就是 Pipecat。我们怎么做才能最好地实现这件事？”","section_id":"s09"},{"start_sec":2494,"type":"text","speaker_id":"kwindla","zh":"这显然是个引导性问题，他心里早就有答案了：我们这支规模小得多的团队加入 Deepgram，同时保持 Pipecat 完全开源和供应商中立；而借助 Deepgram 更庞大的组织和更充裕的资源，我们就能在双方共同珍视的商业化和开源两条战线上全面发力。","section_id":"s09"},{"start_sec":2513,"type":"text","speaker_id":"kwindla","zh":"对我个人而言，最核心的第一条底线就是：Pipecat 必须保持开源且供应商中立。第二点非常吸引我的是：这已经不是我第一次创业了，我以前亲手搭过市场拓展（GTM，Go-to-Market）团队，也爬过那条学习曲线——如果你在意商业化、营收和广泛落地，懂 GTM 非常有价值。但与其自己从头招聘并管理一大帮人，我实在太乐意直接接入一支已经成型的 150 人 GTM 团队了！","section_id":"s09"},{"start_sec":2543,"type":"text","speaker_id":"swyx","zh":"我见过那种已经规模化且运转如飞的 GTM 团队，他们简直能把任何好产品卖出去——就像一台润滑极佳的精密机器，把带着好产品的收购团队接进来，顺着渠道放量。而且更重要的是，你们两家都在这个赛道深耕了十年。","section_id":"s09"},{"start_sec":2560,"type":"text","speaker_id":"swyx","zh":"我七八年前就用过 Deepgram，他们有自己深厚的护城河和非常出色的语音模型，而且是真的热爱这个领域。","section_id":"s09"},{"start_sec":2570,"type":"text","speaker_id":"kwindla","zh":"而且他们真正跑出了规模——Deepgram 历史上已经处理了大约 600 亿次语音转写推理请求。他们不仅具备庞大的企业级销售规模和一流的 GTM 团队，更难得的是，这支 GTM 团队是建立在工程师文化和研究文化之上的。","section_id":"s09"},{"start_sec":2587,"type":"text","speaker_id":"kwindla","zh":"这是一家“工程优先、专啃硬骨头”的公司。因为我们相识多年，彼此知根知底，没有什么未知风险，文化契合度极高。斯科特给我的愿景是：“让我们联手打造全球最大的语音公司，让 Pipecat 不仅成为当下的萌芽期事实标准，更成为未来一切面向人类的软件的底层基座。”这样的邀请实在太难拒绝了。","section_id":"s09"},{"start_sec":2615,"type":"text","speaker_id":"swyx","zh":"你说“萌芽期”，但在 WebRTC 和实时 AI 交互领域，你们其实已经是公认的头号框架了。接下来还有什么事可做呢？","section_id":"s09"},{"start_sec":2626,"type":"text","speaker_id":"kwindla","zh":"我觉得我们才刚刚起步。眼下的语音智能体用例固然激动人心，我也乐在其中，但真正的大戏在于：我们要彻底重构所有软件的构建方式！未来一切面向人类的软件，都将需要我们今天讨论的这些新积木——非阻塞主循环、跨模型上下文共享等等。其实我们当初做 Pipecat 并不是只为了语音智能体，","section_id":"s09"},{"start_sec":2649,"type":"text","speaker_id":"kwindla","zh":"我们做 Pipecat 是因为想打造一套实时 AI 工具箱，去探索这类系统究竟该怎么运作。过去两年，我越来越清晰地感受到我们在做一件“预见拐角之后”的事情：五年后的软件会长成什么样？它在无数方面都将与今天的软件截然不同。那样的未来需要哪些基础积木？作为一名工程师，能投身其中实在太令人兴奋了。","section_id":"s10"},{"start_sec":2673,"type":"text","speaker_id":"kwindla","zh":"对我而言这几乎是一个完美的轮回：当年 Web 刚刚诞生时，我还是个初出茅庐的年轻程序员。我至今清晰记得 1996 年大家讨论“互联网的普及到底会在多大程度上改变软件”。对当时二十来岁的我来说，答案显而易见：它会改变一切——改变我们创造软件的方式、","section_id":"s10"},{"start_sec":2698,"type":"text","speaker_id":"kwindla","zh":"分发软件的方式，以及我们用软件做什么。事实证明确实如此，互联网彻底改写了软件的一切。今天我们再次站在了这样的历史性时刻，甚至规模可能更大。这意味着全新的开发者基础积木——也许不是新的编程语言，因为我觉得传统编程语言甚至可能彻底消失——而是同等量级的根本问题。探索这些完全开放、尚未定型、必须亲手造出来才知道长什么样的新事物，实在太带感了。","section_id":"s10"},{"start_sec":2724,"type":"text","speaker_id":"swyx","zh":"对于几年后的图景，你心里有一个清晰的愿景吗？会是万物皆语音吗？还有哪些技术难题亟待攻克？全模态模型几年后会成为主流吗？","section_id":"s10"},{"start_sec":2737,"type":"text","speaker_id":"kwindla","zh":"我确实认为我们会走向一个所有模型都支持多模态的世界；但与此同时，我也认为我们会走向一个使用越来越小型化模型的世界。这两种趋势之间的张力最终会如何化解，将会非常耐人寻味。","section_id":"s10"},{"start_sec":2752,"type":"text","speaker_id":"swyx","zh":"在你的场景里这再明显不过了——如果你极度在意延迟，那毫无疑问，模型越小就越快。","section_id":"s10"},{"start_sec":2760,"type":"text","speaker_id":"kwindla","zh":"确实如此，延迟至关重要。我常说，我们在语音智能体领域提前踩坑总结出的一堆经验，其他领域的智能体开发者往往要晚很久才意识到。举个例子：当时我坐在 Anthropic 公开发布 Claude Code 的现场，上手试用了一下，结果触发了“正在压缩上下文（Compacting）”的提示，整个界面直接卡住不让我打字了。我当时就愣住了：等等，什么情况？","section_id":"s10"},{"start_sec":2785,"type":"text","speaker_id":"kwindla","zh":"我们在语音智能体里做异步、非阻塞上下文压缩都已经一年半了！这么一家了不起的公司，内部肯定天天都在重度使用它，怎么还会发布一个做阻塞式压缩的产品？类似这样的例子我能随口举出 20 个。正是因为语音对延迟极度敏感、又处于“人在回路”的复杂实时交互中，逼着我们提前学到了许多教训，其他赛道的人后来才陆续跟上。","section_id":"s10"},{"start_sec":2815,"type":"text","speaker_id":"kwindla","zh":"“子智能体（Sub-agents）”也是如此。我们早在两年前就在语音智能体里跑多个并行的推理循环了——“子智能体”其实就是对这件事的通俗叫法。而其他领域直到大约半年前才开始热议子智能体、派生和管理多个并行推理循环。所以，我总结了一份关于“未来软件五大要素（原语）”的清单，未必全对，但很有启发：第一是“语音无处不在（Voice Everywhere）”，因为语音是最自然、最符合人类直觉的输入方式，","section_id":"s10"},{"start_sec":2849,"type":"text","speaker_id":"kwindla","zh":"所有软件都将被重构为语音输入优先。第二是“子智能体（Sub-agents）”，本质上是海量时刻在后台运行的并行推理循环——可以把推理调用想象成传统编程里的函数调用。一旦小模型足够便宜快速，我们以后甚至再也不用写正则表达式（Regex）了，直接用小模型搞定一切！","section_id":"s10"},{"start_sec":2871,"type":"text","speaker_id":"kwindla","zh":"第三是“超长上下文（Very Long Context）”。这目前还是一个未解难题，但你想想任何消费级 AI 应用，如果没有近似无限的记忆，根本没法满足用户的期望。虽然模型在长上下文上越来越强，但受限于算力，这绝不只是模型单方面能解决的事，我们需要为开发者构建一整套超长上下文工具链。","section_id":"s10"},{"start_sec":2894,"type":"text","speaker_id":"kwindla","zh":"第四是与之紧密相关的“持续学习（Continual Learning）”。凭直觉就能想到，如果我们打造的工具无法在使用中持续自适应，就远远没有发挥出真正的潜力。第五则是“生成式界面（Generative UI）”。对于像你们俩这样深度折腾前沿技术的人来说，显而易见我们未来不会再去硬编码（Hard-code）前端界面了，","section_id":"s10"},{"start_sec":2918,"type":"text","speaker_id":"kwindla","zh":"模型会按需实时生成界面。但这意味着什么？怎么去提示词引导它？怎么构建能理解“LLM 显示协议”的显示服务器？毕竟到了最后一步，你终究还是得在某块硬件屏幕上把像素渲染出来。","section_id":"s10"},{"start_sec":2936,"type":"text","speaker_id":"swyx","zh":"没错，现在已经有人在用 WebMCP，或者 OpenAI 称之为交互模式（Interactive Mode）的方案，本质上就是在聊天框里动态渲染小程序。","section_id":"s10"},{"start_sec":2949,"type":"text","speaker_id":"kwindla","zh":"这些都是非常棒的垫脚石，能帮我们一步步走向最终站得住脚的标准方案。我们现在显然还没迎来“生成式 UI 领域的 Next.js”，但只要不断动手试错，我们一定会走到那一步。","section_id":"s10"},{"start_sec":2962,"type":"text","speaker_id":"swyx","zh":"要不要顺便提一下你的 Gradient Bank？那现在还是你最棒的演示吗？","section_id":"s10"},{"start_sec":2968,"type":"text","speaker_id":"kwindla","zh":"Gradient Bank 确实是个很棒的演示，不过我好像前阵子不小心把它下线了，回头得重新部署上去——实在没时间把所有事都顾全。","section_id":"s10"},{"start_sec":2976,"type":"text","speaker_id":"swyx","zh":"你之前直播展示过，听众可以去回看；我也会把你在 AI Engineer 大会上的演讲《新原语（The New Primitives）》链接贴出来，里面也有 Gradient Bank 的演示视频。我觉得你总结的这五大原语非常值得铭记，因为这五个前沿方向里的每一个，都足以支撑起一家甚至多家创业公司。","section_id":"s10"},{"start_sec":2999,"type":"text","speaker_id":"kwindla","zh":"每一个方向都会涌现出 100 家创业公司！然后市场会像往常一样经历大浪淘沙，很多人会倒在半路上，最终沉淀出核心架构。其中最有趣的一点在于：一方面模型本身需要在这些领域定向进化，另一方面我们需要在模型外围封装工具链；两者相辅相成，一旦跑顺了就会形成一个正向增强飞轮——","section_id":"s10"},{"start_sec":3020,"type":"text","speaker_id":"kwindla","zh":"你先在工具层把某个能力做出来，一旦它能被量化和持续爬坡优化（Hill-climb），那部分能力就会被“吸纳”进底层模型中，形成极其良性的循环。","section_id":"s10"},{"start_sec":3030,"type":"text","speaker_id":"swyx","zh":"哈哈，我们现在有机器人 Clanker 可以自动把演讲链接附进简介，不过它没法把你 20 分钟的演讲全塞进来，大家一定要亲自去看，我觉得所有语音方向的演讲目前都被严重低估了。对了，布鲁克·霍普金斯（Brooke Hopkins）一直在催咱们办一场专门的 AI Voice 大会，我就跟她说“我资源有限，已经在办 AI Engineer 大会了，这就是我的语音专场”。","section_id":"s10"},{"start_sec":3055,"type":"text","speaker_id":"swyx","zh":"布鲁克创办的 Coval 就是专门做企业级语音智能体评测、仿真与测试的初创公司之一。我一直在想：如果这个赛道足够大，其他通用评测初创公司迟早也会杀进语音评测领域吧？","section_id":"s11"},{"start_sec":3068,"type":"text","speaker_id":"kwindla","zh":"我觉得 Pipecat 现在大概已经集成了九到十家各种形态的语音评测工具。这个市场目前还足够新，没人敢断定最终的工具形态会长什么样，但包括布鲁克在内的一批人都在做非常扎实的工作。","section_id":"s11"},{"start_sec":3086,"type":"text","speaker_id":"swyx","zh":"而且布鲁克出身 Waymo，本身就是仿真（Simulation）专家，如今语音评测很大一部分都依赖仿真。","section_id":"s11"},{"start_sec":3092,"type":"text","speaker_id":"kwindla","zh":"是的，仿真极难做好。就像我前面说的，有一半时候我看完一个基于仿真的评测，心里都在嘀咕：咱们这测的到底是仿真器本身，还是语音智能体？","section_id":"s11"},{"start_sec":3108,"type":"text","speaker_id":"swyx","zh":"太有共鸣了！就像我们以前搭建前沿代码评测环境时，大部分时间其实都在修我们自己评测环境的 Bug。","section_id":"s11"},{"start_sec":3116,"type":"text","speaker_id":"kwindla","zh":"百分之百一模一样！","section_id":"s11"},{"start_sec":3119,"type":"text","speaker_id":"swyx","zh":"而且我在可观测性和评测圈子里做顾问——比如我担任 Arize 的顾问——能明显看到需求的激增，语音评测已经是他们客户最关注、最想重点投入的三大方向之一（另外两个是传统 Agent/LLM 和持续学习）。","section_id":"s11"},{"start_sec":3135,"type":"text","speaker_id":"kwindla","zh":"这又回到了前面说的那个现象：企业级语音是仅次于编程智能体的第二大增长赛道，只是因为集中在企业端，外界没那么直观感受到。","section_id":"s11"},{"start_sec":3145,"type":"text","speaker_id":"swyx","zh":"那我假设，如果你刚才说的五大原语全部成真——语音无处不在、子智能体、超长上下文等等——大家是不是都会用 Pipecat？还是说生态里依然缺某些关键拼图，需要别人来补齐？","section_id":"s11"},{"start_sec":3159,"type":"text","speaker_id":"kwindla","zh":"这背后是一整套技术栈。做像 Pipecat 这样的库时，我花了很多精力思考：在它下面应该是什么，在它上面又应该是什么？从某种意义上说，Pipecat 已经是指向“新一代操作系统（OS）”的一个雏形——虽然字面上还不完全是，它下面大概率还需要一层真正的操作系统。","section_id":"s11"},{"start_sec":3180,"type":"text","speaker_id":"swyx","zh":"你指的不是比喻意义上的操作系统，而是字面意义上的——干掉 iOS 的那种？","section_id":"s11"},{"start_sec":3185,"type":"text","speaker_id":"kwindla","zh":"没错。在这个新时代里，iOS 在很多方面其实已经不是最合适的形态了——当然这绝不是贬低 iOS，iOS 非常伟大——但我们现在做的事情完全变了。就像本·汤普森（Ben Thompson）也讨论过的那样：如果未来你主要靠语音交互，不再关心一个个孤立的 App，而是关心让大模型去编排调度你的应用，那么 iOS 就不再是正确的抽象层。那什么是正确的呢？","section_id":"s11"},{"start_sec":3206,"type":"text","speaker_id":"kwindla","zh":"我们在 Pipecat 之上实验性构建的各种创意环境里，已经能隐约看到它的轮廓了：在这些环境里，我们其实并不太需要底层的传统操作系统，甚至传统 OS 在某些情况下反而碍手碍脚。","section_id":"s11"},{"start_sec":3219,"type":"text","speaker_id":"kwindla","zh":"但这不意味着未来不需要操作系统，也不意味着苹果（Apple）不会造出一套超棒的新 OS。所以核心问题之一是：操作系统层与编排/开发者积木层之间的分界线在哪里？另一个很好的类比是“Web 浏览器与 Next.js 之间的分界线”——这条边界其实有一定流动性，但也很难轻易挪动，毕竟 Chrome 动辄几千万行代码。","section_id":"s11"},{"start_sec":3241,"type":"text","speaker_id":"kwindla","zh":"另一个问题是开发者会在这些基建之上造出什么？正如我们在 Pipecat 里摸索出的好功能最终会被底层模型吸纳（这是好事），开发者在应用层探索出的好模式也会不断下沉到工具层。技术进步就是这样发生的：不断实验，真正有价值的东西逐层下沉到技术栈底部。","section_id":"s11"},{"start_sec":3262,"type":"text","speaker_id":"kwindla","zh":"而到了最最底层，套用那句经典科幻名言——最底下永远还是 Unix，我们这辈子都摆脱不了 Unix！","section_id":"s11"},{"start_sec":3271,"type":"text","speaker_id":"swyx","zh":"哈哈，确实很受启发。我也一直在想，迟早会有人造出“下一代 iPhone”——也许是基于 Android 的分支，也许另起炉灶。安德烈·卡帕西（Andrej Karpathy）也提过“LLM OS”的概念。总得有人去尝试，显然 Rabbit 和 Humane 没能做成。","section_id":"s11"},{"start_sec":3295,"type":"text","speaker_id":"kwindla","zh":"不过 OpenAI 已经公开透露正在做一款面向语音的新硬件项目。平心而论，他们并不是把这当成玩具在做，他们的思考维度其实和我们今天聊的宏观方向是一致的。","section_id":"s11"},{"start_sec":3309,"type":"text","speaker_id":"swyx","zh":"听说是个类似冰球（Puck）的小设备，往桌上一放，随时感知上下文。","section_id":"s11"},{"start_sec":3314,"type":"text","speaker_id":"kwindla","zh":"进化总得一步步来。iPhone 并不是人类第一款移动计算设备，甚至不是苹果自己的第一款手持设备——行业先经历了 Apple Newton、ARM 架构演进和 Pocket PC 的漫长铺垫，才最终等来了 iPhone。","section_id":"s11"},{"start_sec":3328,"type":"text","speaker_id":"swyx","zh":"你以前用过 Handspring Treo 吗？那可是我的第一部智能手机！","section_id":"s11"},{"start_sec":3333,"type":"text","speaker_id":"kwindla","zh":"用过，还有更早的 Palm——如果我没记错，Handspring 团队正是从 Palm 出来的。Palm OS 和 Handspring 当年做得多棒啊，但它们最终没能成为留在历史舞台中央的产品。所以你完全可能造出极其伟大的东西，却无法控制它是不是最终胜出的那个形态。我和咱们共同的朋友拉吉夫（Rajiv）常聊这件事：","section_id":"s11"},{"start_sec":3353,"type":"text","speaker_id":"kwindla","zh":"你的目标就是全力造出好东西，成不成大气候顺其自然，历史终会给出答案。","section_id":"s11"},{"start_sec":3362,"type":"text","speaker_id":"swyx","zh":"而且站在 OpenAI 的角度，他们背负着服务十亿用户的重担，必须造出大众消费级设备。就像你说的语音爆发一样，很多前沿玩法——比如系统一决策模型——现在完全可以自己动手做出极酷的原型，但巨头没法直接把这种半成品推给十亿普通消费者，这里面存在巨大的断层。","section_id":"s11"},{"start_sec":3398,"type":"text","speaker_id":"kwindla","zh":"想造一款新手机并赢得市场牵引力极难，需要无数生态要素严丝合缝，而大公司手握巨大的存量杠杆；但反过来说，想一次性“单发命中（One-shot）”下一代大众消费设备也几乎不可能。这种张力恰恰是初创公司的机会所在——一旦你必须同时服务十亿用户，你就失去了很多探索的自由度。","section_id":"s11"},{"start_sec":3421,"type":"text","speaker_id":"swyx","zh":"一点没错。说到大实验室——今天正好是 Anthropic 的 IPO 日，先祝贺 Anthropic 的员工们！你刚才提到一个很有意思的观点：大实验室目前并没有刻意训练适合语音的模型。你还提到 GPT-4.1 至今仍是语音生产环境中使用最广泛的模型，可它明年二月就要退役（End-of-life）了吧？如果能开源就好了……可惜里面藏着太多核心机密。","section_id":"s11"},{"start_sec":3444,"type":"text","speaker_id":"kwindla","zh":"他们肯定不会开源 GPT-4.1 的，那离他们内部旗舰模型的做法太近了。而且 GPT-OSS 并不是按旗舰模型的方式训练的。","section_id":"s12"},{"start_sec":3456,"type":"text","speaker_id":"swyx","zh":"是的，他们自己也说过 GPT-OSS 就是个很标准的常规架构，和开源社区常见的架构差不多，虽然在当时很强，但我们肯定拿不到 GPT-4.1 的开源版。","section_id":"s12"},{"start_sec":3467,"type":"text","speaker_id":"kwindla","zh":"不过英伟达的 Nemotron 项目做得非常出色，进步神速。","section_id":"s12"},{"start_sec":3473,"type":"text","speaker_id":"swyx","zh":"那除了延迟之外，你觉得实验室还应该优先攻克哪些方向？比如 Thinking Machines 的交互模型让我很有启发——他们不再把“打断”当成一种麻烦，而是当作人类交流的常态，让模型学会等待并自主判断是否回应。除此之外还有什么？刚才你也提到了超长多轮上下文，难道实验室没在这方面训练吗？","section_id":"s12"},{"start_sec":3503,"type":"text","speaker_id":"kwindla","zh":"还远远不够。目前没有任何一家大实验室拥有足够多的长多轮对话训练数据——虽然情况正在改善，但还不够。这里面有个特别耐人寻味的动态：我经常和大实验室的团队交流，从他们身上学到很多，但也会不断向他们提需求。每次新模型发布，我都会说：“很棒，进步很大，但在长多轮对话的工具调用准确率上，还是没达到我们的要求。”他们每次都会回我：“不不不，是你用法不对，我们已经修好了！”结果模型一上线，行业里所有人一测都说：“长多轮函数调用准确率还是不行。”","section_id":"s12"},{"start_sec":3540,"type":"text","speaker_id":"kwindla","zh":"我琢磨了很久才想明白为什么会这样——因为我自己其实也会掉进同样的坑里。首先，训练大模型是极其庞大的工程，为了能管得住、推得动，团队会形成固定的研发流水线，很难在爬坡优化（Hill-climbing）中途大改方向，存在很强的组织惯性。","section_id":"s12"},{"start_sec":3557,"type":"text","speaker_id":"kwindla","zh":"其次，如果你每天把所有时间都花在训练模型上，你一天里根本没有多余的时间去亲自长时间使用这个模型！你只能依赖别人的反馈和评测榜单来判断效果，这中间就存在巨大的优先级错位和信息损耗。我自己现在也花很多时间训模型，","section_id":"s12"},{"start_sec":3578,"type":"text","speaker_id":"kwindla","zh":"所以我经常得提醒自己：埋头苦干 48 小时调参，评测分数涨得很漂亮，兴奋得不得了——等等，我亲自跟这个模型实打实聊过天吗？如果没有亲身交互测试，我根本不知道评测集上的提升在真实场景里管不管用。公司规模越大，这种平衡就越难拿捏。总之，行业对长多轮对话的投入一直不够，虽然正在变好，但变化非常缓慢。","section_id":"s12"},{"start_sec":3621,"type":"text","speaker_id":"swyx","zh":"我想再追问一下：你说是“投入不够”，难道他们不在乎吗？还是说语音场景本身的数据分布太特殊了？","section_id":"s12"},{"start_sec":3638,"type":"text","speaker_id":"kwindla","zh":"一方面，语音交互积累的对话轮次比打字多得多，而且输入要脏乱得多——语音转写和音频域远比敲键盘杂乱。换个角度看，现有模型能在缺乏专门训练数据的情况下，硬生生泛化出如今这么好的长多轮语音表现，本身就已经是个奇迹，恰恰证明了迁移学习（Transfer Learning）有多强大！","section_id":"s12"},{"start_sec":3667,"type":"text","speaker_id":"kwindla","zh":"但另一方面，头部实验室真正倾注心血的，是以代码为核心的长程智能体任务（Long-horizon Agentic Tasks）。我完全理解他们为什么这么做，因为编程智能体的崛起是一场翻天覆地的技术巨变——谁能造出最强的编程智能体，谁就掌握了撬动其他一切领域的超级杠杆。实验室内部也是这么明说的。如果你去问各大实验室，","section_id":"s12"},{"start_sec":3693,"type":"text","speaker_id":"kwindla","zh":"或者问问 Fireworks、Together、Baseten、Modal 这些推理平台的朋友，所有人都会告诉你：“我们根本无暇顾及编程智能体之外的任何事，编程智能体就是一切。”","section_id":"s12"},{"start_sec":3707,"type":"text","speaker_id":"kwindla","zh":"相比之下，交互模型、世界模型、语音等等全都是“舍入误差（Rounding Error）”，只能分到一点点精力。未来格局肯定会变，但这就是当下的现实。","section_id":"s12"},{"start_sec":3721,"type":"text","speaker_id":"swyx","zh":"不过两者之间似乎也有交集。比如你五大原语里提到的“子智能体”，现在编程模型也通过强化学习（RL）疯狂训练派生和管理子智能体的能力。","section_id":"s12"},{"start_sec":3732,"type":"text","speaker_id":"kwindla","zh":"没错，但前提是给它配上了极其庞大的“思考预算（Thinking Budgets）”。过去三个月的版本迭代里，Claude 管理子智能体的能力提升得令人惊叹，但那是靠烧掉海量思考 Token 换来的。","section_id":"s12"},{"start_sec":3749,"type":"text","speaker_id":"kwindla","zh":"这对我们的整体架构当然有帮助，但还是没法直接套用到高速语音主循环里。","section_id":"s12"},{"start_sec":3758,"type":"text","speaker_id":"swyx","zh":"看来语音和文本本质上是两类完全不同的产品形态。文本聊天里，大家发完需求后完全能忍受等上 10 分钟；但在实时语音里，别说几分钟，哪怕几秒钟都忍不了。而且我觉得现在很多语音系统的解法其实有点开倒车——你每说一句话，它都要回一句“好的，我明白您的意思，让我去查一下”，满嘴都是明显的填充词（Filler）。第一次听可能觉得“哇响应真快”，听多了简直让人抓狂。","section_id":"s12"},{"start_sec":3797,"type":"text","speaker_id":"kwindla","zh":"最讽刺的是，那些千篇一律的填充词居然还是大模型费劲生成的——明明一行代码就能搞定的事！如果大模型干得还不如一行写死的代码，那正是缺乏足够训练数据的铁证。","section_id":"s12"},{"start_sec":3815,"type":"text","speaker_id":"kwindla","zh":"对了，我之前给你发过一个视频，是我正在折腾的一套“交互式投影桌编程环境”。它目前还是个挺糟糕的 Demo，因为太慢了——整个语音主循环跑在本地一台英伟达 DGX Spark 上，统一内存（Unified Memory）系统里的 GPU 争抢非常严重，","section_id":"s12"},{"start_sec":3830,"type":"text","speaker_id":"kwindla","zh":"所以跑起来确实慢。我现在做的一项核心工作，就是深度优化推理栈，在这个统一内存系统上极其精细地调度每一次推理，让它尽可能快。","section_id":"s12"},{"start_sec":3841,"type":"text","speaker_id":"kwindla","zh":"另外一半瓶颈在于，它是个语音驱动的交互编程环境：我一边跟它说话、一边看桌面上的视觉反馈，但真正写代码还是靠后台的 Codex 或 Claude，动辄需要 10 秒、20 秒、60 秒甚至 10 分钟。不过我亲手搭建并使用这套系统的目的，是为了提前思考：如果这一切都能快上 100 倍，","section_id":"s12"},{"start_sec":3864,"type":"text","speaker_id":"kwindla","zh":"将会释放出怎样的新可能？你得先把积木搭出来，再去把它们加速。当你为自己量身打造出这种语音驱动 + 子智能体的交互环境、把所有技能和组件都调顺手后，最让人期待的就是：","section_id":"s12"},{"start_sec":3885,"type":"text","speaker_id":"kwindla","zh":"两年后，当我们可以无缝换上更快的模型、家里摆上更多 GPU 时，究竟会发生什么？","section_id":"s12"},{"start_sec":3894,"type":"text","speaker_id":"swyx","zh":"等等，展开讲讲你刚才提到的推理调度（Scheduling）吧——你是怎么在语音模型和大语言模型之间分配资源的？","section_id":"s12"},{"start_sec":3903,"type":"text","speaker_id":"kwindla","zh":"我觉得未来会极大推动本地模型普及的，是统一内存架构（Unified Memory Architecture）机器和配套软件的成熟。像 Mac 就是统一内存，GPU 能力很强，但内存带宽不算顶尖；英伟达推出的 DGX Spark（以及惠普等厂商的授权版本）也是如此，核心瓶颈都在于内存带宽。","section_id":"s12"},{"start_sec":3927,"type":"text","speaker_id":"kwindla","zh":"面对带宽瓶颈怎么办？如果你清楚哪些 Token 是“此刻立刻就要的”，哪些 Token 是“过几秒才用得上的”，你就可以精细调度数据在内存总线上的搬运以及 GPU 算力单元的使用，而不是傻傻地直接向 vLLM 发个普通推理请求。这本质上是一个调度问题，而我最痴迷调度问题了！","section_id":"s12"},{"start_sec":3953,"type":"text","speaker_id":"kwindla","zh":"在这个 Demo 里，我一直在摸索一种近乎完美的调度策略，平衡四类负载：语音转写、语音主循环内的 LLM 推理、主循环外的异步 LLM 推理，以及语音合成。我们甚至在这个 Demo 里把语音合成卸载到了 CPU 上运行，专门把宝贵的内存带宽省给 GPU。","section_id":"s12"},{"start_sec":3973,"type":"text","speaker_id":"kwindla","zh":"用的是 Gradium 的 Phon 模型，一款极其出色的纯 CPU 语音合成模型。另一个关键洞察是：哪怕在语音主循环里，我也并不是每时每刻都急着要所有 Token。我最需要的是以绝对极限的速度完成首句输出所需的预填充（Prefill）和首句生成，因为首字语音响应时间必须快如闪电；而一旦第一句话开始播放，后续文本 Token 其实可以按极慢的速率慢慢吐出来，毕竟人类说话的语速慢得多！","section_id":"s12"},{"start_sec":4001,"type":"text","speaker_id":"kwindla","zh":"所以，如何给所有输入和输出 Token 打上优先级标签，让调度器知道该优先算哪些？这就是最好玩的底层优化工作。","section_id":"s12"},{"start_sec":4017,"type":"text","speaker_id":"swyx","zh":"这听起来甚至需要改造分词器（Tokenizer）或者底层引擎？","section_id":"s12"},{"start_sec":4022,"type":"text","speaker_id":"kwindla","zh":"本质上需要改写 vLLM，让它能够接收附带元数据（Metadata）的流式输入，解包这些元数据并直接用于调度决策。","section_id":"s12"},{"start_sec":4032,"type":"text","speaker_id":"swyx","zh":"没错，语音承载的信息维度本来就远不止纯文本——还有停顿、语气、音调等等。","section_id":"s12"},{"start_sec":4042,"type":"text","speaker_id":"kwindla","zh":"哪怕在生产级语音智能体里也是如此，这又回到了实时上下文标准（RCS）。比如突然有一辆救护车呼啸而过，系统需要同时知道两件事：第一，用户刚才没听清我说的话；第二，我此刻收到的语音转写置信度极低。我最理想的处理方式是先安静等几秒，等救护车开过去之后再说：“抱歉刚才没听清，您能再说一遍吗？刚才那辆救护车声真大啊！”做生产系统时，每天都在琢磨怎么解决这类妙趣横生的现实难题。","section_id":"s12"},{"start_sec":4073,"type":"text","speaker_id":"swyx","zh":"说到音频，虽然稍微偏离语音一点，但我一直很关注音乐、背景音效和唱歌——我还是 Karaoke Bench 的唯一维护者呢。可惜目前好像只有一款模型会唱歌，我觉得这会是语音之后的下一个前沿。","section_id":"s12"},{"start_sec":4096,"type":"text","speaker_id":"kwindla","zh":"它们往往为了版权安全被刻意压制了唱歌能力——毕竟肯定都在泰勒·斯威夫特（Taylor Swift）和迪士尼（Disney）全集上训练过。说件趣事，我不能透露具体是哪家实验室，但某家头部实验室的抢先体验（Early Access）端到端语音模型，既极度懂音乐，唱歌也非常好听；","section_id":"s12"},{"start_sec":4115,"type":"text","speaker_id":"kwindla","zh":"可每次等到正式版（General Access）发布时，这些能力全都被削弱（Nerfed）掉了。我觉得实在太可惜了！","section_id":"s12"},{"start_sec":4127,"type":"text","speaker_id":"swyx","zh":"那最后就只能指望开源社区用合规数据自己去训了。不过帮实验室说句公道话，哪怕把泰勒·斯威夫特的歌全过滤掉，只要有足够的无版权或正版授权歌曲数据，模型依然足够聪明去理解什么是泰勒·斯威夫特的歌。","section_id":"s12"},{"start_sec":4148,"type":"text","speaker_id":"kwindla","zh":"那必须的，真正的 AGI 肯定得是个“霉粉（Swiftie）”嘛！不然怎么能懂流行文化呢？哈哈。","section_id":"s12"},{"start_sec":4160,"type":"text","speaker_id":"swyx","zh":"我想把话题拉到另一个极端：刚才聊了系统延迟和自定义调度器，那在自定义模型层面，现在的格局是怎样的？Deepgram 自己也造模型，市面上既有对话模型，又有传统的文本转语音（TTS）模型。未来这些模型会合二为一，还是继续保持分立？开发者该如何选型？","section_id":"s12"},{"start_sec":4180,"type":"text","speaker_id":"kwindla","zh":"在多轮对话与语音领域，目前有三条令人兴奋的研究路线。第一条是端到端语音到语音（Speech-to-Speech）模型：如果把任务拆成“音频理解、思考、音频输出”三步，这条路线试图训练一个端到端模型把三件事全包了。这显然硕果累累，未来我们在模块化系统里也一定会大量使用语音到语音模型。","section_id":"s12"},{"start_sec":4214,"type":"text","speaker_id":"swyx","zh":"这听起来是最符合“苦涩的教训”的路线。","section_id":"s12"},{"start_sec":4218,"type":"text","speaker_id":"kwindla","zh":"没错，是最“苦涩的教训”的路线。第二条路线，则是全力押注当下中尺寸开源权重 LLM 的突飞猛进——比如 300 亿参数的稠密模型，或者 1100 亿参数的混合专家（MoE）模型。如今我们已经相当清楚如何对这类模型做后训练和微调：帮它们“去思考化（Unthinking）”或将思考预算压到最低，同时在 50 轮对话形态下把特定工具调用准确率拉到最高。Deepgram 研究团队就在干这件事；我们 Pipecat 此前也开源了几款名为 `PhoneLLM` 的权重模型，就是基于 Nemotron 3 后训练的，专门填补“极速多轮、高准确率”的空白。","section_id":"s12"},{"start_sec":4263,"type":"text","speaker_id":"kwindla","zh":"至少在未来两年的生产级应用里，转向开源权重模型将会是我们的主旋律。而第三条是一匹“黑马”路线：能不能换一种方式切分问题——做成“音频输入、文本输出（Audio-in, Text-out）”？几周前 ServiceNow 开源了一款很有意思的模型叫 Apriel，我记得大概是基于 Gemma 后训练的（具体别太较真），专门面向长多轮对话的音频输入与文本输出。我还没来得及深度实测是否能直接上生产，但背后的团队和这个方向都非常棒。","section_id":"s12"},{"start_sec":4302,"type":"text","speaker_id":"kwindla","zh":"这条路之所以妙，是因为它精准拿捏了“苦涩的教训”的折中点：你究竟在哪一步最需要端到端深度学习？是“音频理解”！如果你不必在“音频输出”上死磕爬坡，就能把训练算力花在刀刃上、效率高出无数倍——因为音频输出实在太难训了。你看现实中的例子就知道：像 GPT Live 至今有时还会莫名其妙从英语突然切到日语（哪怕你根本没跟它说日语），或者切到西班牙语，因为音频的潜在空间（Latent Space）实在太复杂了。","section_id":"s12"},{"start_sec":4342,"type":"text","speaker_id":"swyx","zh":"哈哈，GPT 是个隐藏的日漫迷（Weeb）！ServiceNow 这次干得确实漂亮，我在 Hugging Face 上搜到了他们的开源项目，看来他们既是自用也大方回馈社区。","section_id":"s12"},{"start_sec":4357,"type":"text","speaker_id":"kwindla","zh":"是的，ServiceNow 还开源了一套非常值得一试的评测项目，而且他们是 Pipecat 的重度用户，我们和那个团队非常熟。","section_id":"s12"},{"start_sec":4374,"type":"text","speaker_id":"swyx","zh":"太精彩了，今天真是一场干货满满的深度巡礼！再次恭喜你们的一切成就，这对 Pipecat 社区来说也是一颗定心丸——看到项目不仅继续推进，Deepgram 也如此坚定地投入开源。对了，听说你们还要成立 Pipecat 基金会（Pipecat Foundation），要不要跟大家介绍一下？","section_id":"s12"},{"start_sec":4392,"type":"text","speaker_id":"kwindla","zh":"这是我一直想做但此前一直抽不出时间落地的大事。趁着这次并购过渡的契机，我们将其列为最高优先级：我们正在成立一个独立的 Pipecat 基金会，并设立涵盖全生态成员的技术指导委员会（Technical Steering Committee）——包括 Deepgram 的直接竞争对手，就像过去我们在 Pipecat 桌边始终欢迎 Daily 的竞争对手一样。基金会将负责三件事：第一，确保向 Pipecat 核心库合入代码（PR Merge）的机制完全公平、透明；","section_id":"s12"},{"start_sec":4412,"type":"text","speaker_id":"kwindla","zh":"第二，有序管理生态的高速扩张，因为现在每天涌入的 PR 实在太多了；第三，作为一个中立的平台来承载各项开放标准的讨论，让标准由基金会而非任何单一公司来主导。","section_id":"s12"},{"start_sec":4432,"type":"text","speaker_id":"swyx","zh":"太赞了，非常期待看到你们在 Deepgram 做出更惊艳的成果！","section_id":"s12"},{"start_sec":4440,"type":"text","speaker_id":"kwindla","zh":"谢谢你们！我是这档播客和 AI Engineer 社区的忠实粉丝，你们为整个开发者社区做的贡献太了不起了。","section_id":"s12"},{"start_sec":4450,"type":"text","speaker_id":"swyx","zh":"也感谢你一直是社区的重要一员，等你在 Deepgram 安顿下来，我们一定再请你回来续聊！最后，如果你有什么想向听众呼吁的——比如大家怎么参与贡献，或者正在招什么岗位？","section_id":"s12"},{"start_sec":4463,"type":"text","speaker_id":"kwindla","zh":"我们非常欢迎大家来给 Pipecat 贡献代码，目前社区已经有超过 400 位贡献者了。如果你有 PR 或想法，随时在社交平台或 Discord 上直接联系我——Discord 是我们组织 Pipecat 社区的主要阵地，我在 X（Twitter）和 LinkedIn 上也都很活跃。","section_id":"s12"},{"start_sec":4479,"type":"text","speaker_id":"kwindla","zh":"另外我特别想呼吁一件事：训练小型音频模型的门槛其实非常亲民！只要有一张消费级 GPU，或者在云端租一张 RTX 6000，再配合 Claude 或 Codex，你完全可以正儿八经地开展音频模型研究——这比训练大型文本模型门槛低得多。所以我一直鼓励大家去学着训练音频模型，既好玩，价值又极高。","section_id":"s12"},{"start_sec":4507,"type":"text","speaker_id":"swyx","zh":"有没有什么具体方向或空白，推荐大家去上手练练？我觉得很多人确实没意识到音频模型其实非常小巧，也就几十亿参数，甚至更小。","section_id":"s12"},{"start_sec":4520,"type":"text","speaker_id":"kwindla","zh":"没错，甚至小得多！只要你亲自上手做实时语音系统，手里自然会攒下一长串“好想有个专用小分类器来搞定”的任务清单。用最直观的话说：凡是你在 Jev 里能做的那些任务，试着自己去训练一个专用的小型音频模型来做！","section_id":"s12"},{"start_sec":4535,"type":"text","speaker_id":"swyx","zh":"其实拿一个开源模型，在外面挂接一个视觉编码器或音频编码器做多模态，或者再接个解码器（比如训一个会唱歌的模型），这里面藏着巨大的超额收益（Alpha）——用很少的数据就能迁移得非常好，是成本最低、回报最高的研究方向。","section_id":"s12"},{"start_sec":4558,"type":"text","speaker_id":"kwindla","zh":"而且放在今天，Claude 还能手把手教你怎么做——这简直是难以置信的赋能，太棒了！","section_id":"s12"},{"start_sec":4566,"type":"text","speaker_id":"swyx","zh":"完美！非常感谢奎因德拉，再次恭喜！","section_id":"s12"},{"start_sec":4571,"type":"text","speaker_id":"kwindla","zh":"谢谢你们！","section_id":"s12"}]}</script>
+<script>
+(function(){
+function safe(f){try{f()}catch(e){}}
+var doc=document,root=doc.documentElement,$=function(s){return doc.querySelector(s)},all=function(s){return Array.prototype.slice.call(doc.querySelectorAll(s))};
+var store={get:function(k){try{return window.localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{window.localStorage.setItem(k,v)}catch(e){}}};
+safe(function(){root.classList.add('js')});
+safe(function(){
+ if(store.get('tp-theme')==='light')root.classList.add('light');
+ $('#theme').onclick=function(){var l=root.classList.toggle('light');store.set('tp-theme',l?'light':'dark')}});
+safe(function(){var spk=$('#spk');if(!spk)return;spk.onchange=function(e){var v=e.target.value;
+ all('.turn').forEach(function(t){t.classList.toggle('hide',!!v&&t.getAttribute('data-spk')!==v)});all('.marker-line').forEach(function(a){a.classList.toggle('hide',!!v)})}});
+safe(function(){var p=$('#prog'),top=$('#top');
+ function onS(){safe(function(){var st=window.pageYOffset||root.scrollTop,mh=root.scrollHeight-window.innerHeight;p.style.width=(mh>0?st/mh*100:0)+'%';top.classList.toggle('on',st>600);})}
+ window.addEventListener('scroll',onS);onS();top.onclick=function(){try{window.scrollTo(0,0)}catch(e){}}});
+safe(function(){var M=doc.querySelector('.wrap'),marks=[],cur=-1,cnt=$('#cnt'),q=$('#q'),tm;
+ function clear(){marks.forEach(function(m){var t=doc.createTextNode(m.textContent),pa=m.parentNode;pa.replaceChild(t,m);pa.normalize()});marks=[];cur=-1}
+ function go(d){if(!marks.length)return;if(cur>=0)marks[cur].classList.remove('cur');cur=(cur+d+marks.length)%marks.length;var m=marks[cur];m.classList.add('cur');
+  try{m.scrollIntoView({block:'center'})}catch(e){m.scrollIntoView()}cnt.textContent=(cur+1)+'/'+marks.length}
+ function run(){safe(function(){clear();var s=q.value.trim();if(!s){cnt.textContent='';return}
+  var sl=s.toLowerCase(),w=doc.createTreeWalker(M,NodeFilter.SHOW_TEXT,null,false),ns=[];while(w.nextNode())ns.push(w.currentNode);
+  ns.forEach(function(n){var t=n.nodeValue,tl=t.toLowerCase(),i=tl.indexOf(sl);if(i<0)return;var fr=doc.createDocumentFragment(),j=0;
+   while(i>=0){fr.appendChild(doc.createTextNode(t.slice(j,i)));var m=doc.createElement('mark');m.textContent=t.slice(i,i+s.length);fr.appendChild(m);marks.push(m);j=i+s.length;i=tl.indexOf(sl,j)}
+   fr.appendChild(doc.createTextNode(t.slice(j)));n.parentNode.replaceChild(fr,n)});
+  cnt.textContent=marks.length?'':'无结果';go(1)})}
+ q.oninput=function(){clearTimeout(tm);tm=setTimeout(run,200)};
+ q.onkeydown=function(e){if(e.key==='Enter')go(e.shiftKey?-1:1)};$('#next').onclick=function(){go(1)};$('#prev').onclick=function(){go(-1)}});
+})();
+</script></body></html>
